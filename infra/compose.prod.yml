@@ -104,7 +104,7 @@ services:
       - ${JENKINS_HOME_DIR:?JENKINS_HOME_DIR is required}:${JENKINS_HOME_DIR:?JENKINS_HOME_DIR is required}
       - /var/run/docker.sock:/var/run/docker.sock
       - ${BOMI_SOURCE_DIR:-/home/ubuntu/bomi/deploy/source}:${BOMI_SOURCE_DIR:-/home/ubuntu/bomi/deploy/source}
-      - /home/ubuntu/bomi/secrets/production.env:/home/ubuntu/bomi/secrets/production.env
+      - ${BOMI_SECRETS_DIR:-/home/ubuntu/bomi/secrets}:${BOMI_SECRETS_DIR:-/home/ubuntu/bomi/secrets}
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/jenkins/login"]
       interval: 15s

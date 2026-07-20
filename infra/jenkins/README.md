@@ -9,6 +9,8 @@ Jenkins는 Docker socket을 통해 호스트 Docker를 제어합니다. 이 권�
 관리자 권한과 동일하므로 Jenkins 관리자와 Pipeline 수정 권한을 최소 인원에게만
 부여해야 합니다. GitLab Deploy Token, Webhook Secret, 관리자 비밀번호는 Jenkins
 Credentials 또는 EC2 secrets에만 보관하고 Git에 커밋하지 않습니다.
+운영 배포 스크립트가 이미지 태그를 원자적으로 갱신할 수 있도록 EC2의 `secrets`
+디렉터리를 Jenkins에 마운트하므로 Pipeline 열람·수정 권한도 관리자에게만 부여합니다.
 
 ## EC2 사전 준비
 
