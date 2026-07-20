@@ -406,6 +406,19 @@ chmod 750 scripts/deploy/renew-certificates.sh
 scripts/deploy/renew-certificates.sh
 ```
 
+운영 EC2는 UTC 기준 매일 03:17(한국 시간 12:17)에 갱신 여부를 확인합니다.
+
+```bash
+(
+  crontab -l 2>/dev/null | grep -v 'renew-certificates.sh'
+  echo '17 3 * * * /home/ubuntu/bomi/deploy/source/scripts/deploy/renew-certificates.sh >> /home/ubuntu/bomi/logs/certbot-renew.log 2>&1'
+) | crontab -
+
+crontab -l
+```
+
+갱신 로그는 `/home/ubuntu/bomi/logs/certbot-renew.log`에서 확인합니다.
+
 ## Mosquitto 주의사항
 
 현재 Mosquitto 설정은 로컬 개발 편의를 위해 익명 접속을 허용합니다. 운영 환경에
