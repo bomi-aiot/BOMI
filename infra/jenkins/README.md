@@ -62,6 +62,14 @@ Jenkins URL은 `https://i15e102.p.ssafy.io/jenkins/`로 설정합니다.
 최초 잠금 해제 비밀번호가 터미널 로그나 채팅에 노출되었다면 설정을 마친 직후 새로
 생성한 관리자 계정만 사용하고 안전한 비밀번호로 관리합니다.
 
+## Pipeline 작업공간
+
+`Jenkinsfile`은 `/home/ubuntu/bomi/data/jenkins/workspace/bomi-production`을 고정
+작업공간으로 사용합니다. 이 경로를 컨테이너 안팎에서 동일하게 마운트하여 Docker
+Compose의 bind mount 경로가 EC2 호스트에서도 정확히 해석되도록 합니다. Pipeline은
+동시 실행을 금지하고 Compose 검증, 이미지 빌드, 기존 운영 배포 스크립트를 차례로
+실행합니다.
+
 ## 상태 및 영속성 확인
 
 ```bash
