@@ -1,6 +1,7 @@
 pipeline {
     agent {
         node {
+            label 'built-in'
             customWorkspace '/home/ubuntu/bomi/data/jenkins/workspace/bomi-production'
         }
     }
