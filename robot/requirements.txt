@@ -1,2 +1,4 @@
 paho-mqtt>=2.1,<3
 requests>=2.32,<3
+adafruit-circuitpython-motor
+adafruit-circuitpython-pca9685
