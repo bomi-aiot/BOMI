@@ -1,0 +1,35 @@
+motor_controller:
+  ros__parameters:
+    cmd_vel_topic: /cmd_vel
+
+    # 사진으로 확인한 Waveshare Motor Driver HAT
+    motor_hat_i2c_address: 64  # 0x40
+    motor_channel: 2           # MB1/MB2 단자
+    motor_pwm_frequency_hz: 50
+    motor_inverted: false
+    min_motor_throttle: 0.20
+    max_motor_throttle: 0.40  # 첫 시험용 저속 제한
+    max_linear_speed: 0.50  # m/s
+    velocity_deadband: 0.01
+
+    # 자동차형 조향 기구의 뒷축-앞축 거리
+    wheelbase: 0.30  # m
+    max_steering_angle_deg: 30.0
+
+    # 별도 PCA9685 + MG996R. 1000Hz가 아니라 서보용 50Hz를 사용합니다.
+    pca9685_i2c_address: 96  # 0x60
+    servo_channel: 0
+    servo_frequency_hz: 50
+    servo_min_pulse_us: 600
+    servo_max_pulse_us: 2400
+    servo_left_angle: 60.0
+    servo_center_angle: 90.0
+    servo_right_angle: 120.0
+
+    command_timeout_sec: 0.5
+
+keyboard_controller:
+  ros__parameters:
+    cmd_vel_topic: /cmd_vel
+    linear_speed: 0.20
+    angular_speed: 0.80

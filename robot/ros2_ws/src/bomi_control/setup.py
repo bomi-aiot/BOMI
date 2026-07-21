@@ -1,3 +1,6 @@
+from glob import glob
+import os
+
 from setuptools import find_packages, setup
 
 package_name = 'robot_control'
@@ -10,12 +13,18 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
+        (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
     ],
-    install_requires=['setuptools'],
+    install_requires=[
+        'setuptools',
+        'adafruit-circuitpython-motor',
+        'adafruit-circuitpython-pca9685',
+    ],
     zip_safe=True,
     maintainer='hyeon',
     maintainer_email='khyeon.dev@gmail.com',
-    description='TODO: Package description',
+    description='Jetson Orin Nano car-like motor and steering control',
     license='Apache-2.0',
     extras_require={
         'test': [
@@ -25,6 +34,7 @@ setup(
     entry_points={
         "console_scripts": [
             "keyboard_controller = robot_control.keyboard_controller:main",
+            "motor_controller = robot_control.motor_controller:main",
         ],
     },
 )
