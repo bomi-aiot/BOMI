@@ -179,14 +179,31 @@ Backend의 HTTP 타임아웃은 이 시나리오 타임아웃보다 짧아야 �
 
 ## 9. 중복·순서 역전·재시도 정책
 
-- IoT 이벤트는 `eventId`로 멱등 처리합니다. 같은 `eventId`로 시나리오를 두 번 만들지 않습니다.
-- Robot 명령 결과는 `commandId`로 멱등 처리합니다. 완료된 명령의 같은 결과를 다시 적용하지 않습니다.
-- Vision 결과는 `eventId`로 멱등 처리하고 `scenarioId`의 현재 상태를 함께 검증합니다.
+### 이벤트 전달 중복
+
+- IoT, Robot, Vision이 동일한 논리 이벤트를 재전송할 때는 같은 `eventId`를 사용합니다.
+- Backend는 이미 처리한 `eventId`의 부수 효과를 다시 실행하지 않습니다.
+- 같은 `eventId`의 Vision Callback이 다시 도착하면 현재 시나리오 상태와 관계없이 기존 처리 결과를 조회해 `202 duplicate=true`를 반환합니다.
+- `eventId` 중복 검사는 시나리오 상태 검사보다 먼저 수행합니다.
+
+### Vision 작업 중복
+
+- `eventId`는 Callback 전달 중복을 식별하고 `requestId`는 Vision 작업 자체를 식별합니다.
+- 하나의 Vision `requestId`에는 하나의 최종 결과만 적용합니다.
+- Backend는 Vision 최종 결과 저장 시 `requestId`에 unique constraint를 적용하거나 원자적인 상태 전이를 수행합니다.
+- 서로 다른 `eventId`가 같은 `requestId`의 최종 결과로 도착하면 최초 결과만 적용합니다. 후속 결과가 저장된 결과와 같으면 `202 duplicate=true`, 충돌하면 `409 VISION_REQUEST_ALREADY_COMPLETED`를 반환하고 상태를 변경하지 않습니다.
+
+### Robot 명령 중복
+
+- Robot 상태와 결과의 동일 메시지 재전송은 `eventId`로 제거합니다.
+- 하나의 `commandId`에는 하나의 최종 결과만 적용합니다.
+- 완료된 `commandId`에 다른 최종 결과가 도착하면 기존 결과를 유지하고 경고 로그를 남깁니다.
+
 - 사람 감지 여부와 confidence 임계값 적용은 AI Vision이 책임집니다. Backend는 `PERSON_DETECTED` 결과를 임의의 별도 임계값으로 다시 판정하지 않습니다.
 - 대화·음성 AI 요청은 `commandId`를 멱등 키로 사용합니다. 제한적 재시도에서도 같은 값을 사용합니다.
 - 현재 상태에서 허용되지 않은 이전 단계 결과는 상태를 바꾸지 않고 경고 로그를 남깁니다.
 - MQTT QoS 1의 중복 전달을 정상 상황으로 간주합니다.
-- Backend 재시작 후에도 DB의 현재 상태와 명령 식별자로 처리를 이어갈 수 있어야 합니다.
+- Backend 재시작 후에도 DB에 저장된 `eventId`, `requestId`, `commandId`로 처리를 이어갑니다.
 - Backend는 Vision API 호출 전에 `requestId`와 `RECOGNIZING` 상태를 저장합니다. 따라서 AI Vision이 `202` 응답보다 Callback을 먼저 보내도 정상적으로 연결할 수 있습니다.
 
 ## 10. 취소 정책
