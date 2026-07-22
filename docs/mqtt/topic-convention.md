@@ -19,6 +19,7 @@ Robot 내부의 MQTT Bridge가 MQTT 메시지와 ROS 2 명령·결과를 변환�
 - MQTT에는 명령과 작은 상태·결과만 전송하고 영상·음성 바이너리는 전송하지 않습니다.
 - 모든 토픽은 `retain=false`를 사용합니다. 과거 명령이 재연결한 Robot에서 실행되면 안 됩니다.
 - 이번 시나리오 토픽은 전달 보장을 위해 QoS 1을 사용하고 수신자는 중복을 허용해야 합니다.
+- `eventId`는 생산자와 관계없이 BOMI 시스템 전체에서 충돌하지 않는 불투명 문자열을 사용합니다.
 
 ## 3. 토픽 구조
 
@@ -47,7 +48,7 @@ bomi/v1/robot/+/results
 
 | 필드 | 적용 메시지 | 설명 |
 | --- | --- | --- |
-| `eventId` | 이벤트·상태·결과 | 생산자가 생성한 메시지 식별자. 재전송 시 같은 값 유지 |
+| `eventId` | 이벤트·상태·결과 | BOMI 시스템 전체에서 유일한 논리 이벤트 식별자. 동일 이벤트 재전송 시 같은 값 유지 |
 | `scenarioId` | Robot 명령·상태·결과 | Backend가 생성한 E2E 시나리오 식별자 |
 | `commandId` | Robot 명령·상태·결과 | 명령과 상태·결과를 연결하는 식별자 |
 | `robotId` | Robot 메시지 | 토픽의 `{robotId}`와 반드시 동일해야 함 |
@@ -76,7 +77,7 @@ bomi/v1/robot/+/results
 
 | 필드 | 필수 | 설명 |
 | --- | --- | --- |
-| `eventId` | 예 | 이벤트 멱등 키 |
+| `eventId` | 예 | BOMI 시스템 전체에서 유일한 이벤트 멱등 키 |
 | `type` | 예 | `PRESENCE_DETECTED` 고정 |
 | `occurredAt` | 예 | 실제 감지 시각 |
 | `sourceId` | 예 | 토픽의 `{deviceId}`와 동일한 센서 ID |
@@ -310,6 +311,7 @@ Backend는 `CANCEL_RESULT`를 별도 명령 결과로 기록하고 시나리오�
 - 토픽의 `{deviceId}` 또는 `{robotId}`와 payload의 식별자가 다르면 메시지를 거부합니다.
 - 알 수 없는 `type`, `status`, `outcome`은 임의로 성공 처리하지 않습니다.
 - `occurredAt`이 파싱되지 않거나 필수 필드가 없으면 오류 로그를 남기고 폐기합니다.
+- Backend는 `eventId`에 시스템 전체 unique constraint를 적용하고 동일 이벤트의 부수 효과를 다시 실행하지 않습니다.
 - 로그에 전체 `audioUri`, 인증 토큰이나 개인정보를 기록하지 않습니다.
 - 운영 MQTT는 인증과 TLS를 적용합니다. 실제 인증정보는 저장소에 커밋하지 않습니다.
 - Backend와 Robot은 `eventId`, `commandId`를 기준으로 QoS 1 중복을 안전하게 처리합니다.
