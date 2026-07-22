@@ -52,6 +52,7 @@ bomi/v1/robot/+/results
 | `scenarioId` | Robot 명령·상태·결과 | Backend가 생성한 E2E 시나리오 식별자 |
 | `commandId` | Robot 명령·상태·결과 | 명령과 상태·결과를 연결하는 식별자 |
 | `robotId` | Robot 메시지 | 토픽의 `{robotId}`와 반드시 동일해야 함 |
+| `sequence` | Robot 진행 상태 | 동일한 `commandId` 안에서 단조 증가하는 상태 순서 |
 | `occurredAt` | 모든 메시지 | 이벤트 발생 시각. 전송 시각이 아님 |
 
 최초 IoT 이벤트에는 아직 `scenarioId`, `commandId`, `robotId`가 없을 수 있습니다. Backend가 시나리오와 명령을 생성한 이후의 메시지부터 해당 식별자를 사용합니다.
@@ -229,6 +230,7 @@ Robot MQTT Bridge는 `targetCommandId`의 작업을 찾고 ROS 2/Nav2 또는 음
   "scenarioId": "01K0M4Y80XD4J7C2H6P9N5Q3RS",
   "robotId": "robot-01",
   "type": "NAVIGATION_STATUS",
+  "sequence": 2,
   "occurredAt": "2026-07-21T10:30:10+09:00",
   "payload": {
     "status": "MOVING",
@@ -238,6 +240,21 @@ Robot MQTT Bridge는 `targetCommandId`의 작업을 찾고 ROS 2/Nav2 또는 음
 ```
 
 `payload.status`는 `ACCEPTED`, `MOVING` 중 하나입니다. Backend는 진행 상태만으로 시나리오를 `ARRIVED` 또는 실패 상태로 전환하지 않습니다.
+
+`sequence`는 동일한 `commandId`에서 발생한 진행 상태의 순서를 나타내는 1 이상의 정수입니다. Robot은 첫 상태부터 1씩 증가시킵니다.
+
+| `sequence` | `payload.status` |
+| ---: | --- |
+| 1 | `ACCEPTED` |
+| 2 | `MOVING` |
+
+Backend는 `(commandId, sequence)`를 기준으로 진행 상태를 적용합니다.
+
+- 마지막으로 적용한 값보다 작은 `sequence`는 늦게 도착한 이전 상태이므로 무시합니다.
+- 같은 `sequence`와 같은 `eventId`는 재전송으로 처리합니다.
+- 같은 `sequence`에 서로 다른 `eventId` 또는 다른 상태가 들어오면 계약 위반으로 기록합니다.
+- 최종 `NAVIGATION_RESULT`가 확정된 후 도착한 진행 상태는 저장만 하고 현재 상태를 변경하지 않습니다.
+- `occurredAt`은 표시와 장애 분석에 사용하며 처리 순서 판정에는 사용하지 않습니다.
 
 ## 8. Robot 최종 결과
 
@@ -366,6 +383,7 @@ Backend는 `CANCEL_RESULT`를 별도 명령 결과로 기록하고 시나리오�
 
 - [ ] MQTT Bridge가 `NAVIGATE`, `SPEAK`, `CANCEL`을 ROS 2 작업으로 변환함
 - [ ] 상태와 최종 결과를 구분해 발행함
+- [ ] 진행 상태의 `sequence`를 `commandId`별로 단조 증가시킴
 - [ ] 만료되거나 중복된 명령을 재실행하지 않음
 - [ ] 이동·재생 취소 결과를 `CANCEL_RESULT`로 반환함
 - [ ] 음성 바이너리를 MQTT로 요청하거나 발행하지 않음
