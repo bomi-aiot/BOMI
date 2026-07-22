@@ -203,7 +203,8 @@ Backend의 HTTP 타임아웃은 이 시나리오 타임아웃보다 짧아야 �
 - 하나의 `commandId`에는 하나의 최종 결과만 적용합니다.
 - 완료된 `commandId`에 다른 최종 결과가 도착하면 기존 결과를 유지하고 경고 로그를 남깁니다.
 
-- 사람 감지 여부와 confidence 임계값 적용은 AI Vision이 책임집니다. Backend는 `PERSON_DETECTED` 결과를 임의의 별도 임계값으로 다시 판정하지 않습니다.
+- 사람 존재 여부와 `detectionConfidence` 판정, 사용자 식별 결과와 `identificationConfidence` 산출은 AI Vision이 책임집니다.
+- Backend는 사용자 설정, 시나리오 상태와 대화 허용 정책을 확인해 능동 대화 시작 여부를 결정합니다. AI Vision은 `interactionAllowed` 같은 비즈니스 정책 결과를 결정하지 않습니다.
 - Vision 및 대화·음성 AI HTTP 요청은 `requestId`를 멱등 키로 사용합니다. 제한적 재시도에서도 같은 논리 요청에는 같은 값을 사용합니다.
 - AI 서비스는 이미 처리한 `requestId`를 다시 받으면 새 작업을 만들지 않고 기존 접수 또는 생성 결과를 반환합니다.
 - 현재 상태에서 허용되지 않은 이전 단계 결과는 상태를 바꾸지 않고 경고 로그를 남깁니다.
@@ -247,7 +248,7 @@ Backend의 HTTP 타임아웃은 이 시나리오 타임아웃보다 짧아야 �
 
 - [ ] IoT: `PRESENCE_DETECTED` 방향 판정에 사용하는 센서 조합과 발생 조건 확인
 - [ ] Robot: 명령·상태·결과 토픽과 MQTT Bridge 변환 규칙 확인
-- [ ] AI Vision: Callback API 필드, 상태와 신뢰도 의미 확인
+- [ ] AI Vision: Callback API 필드와 `detectionConfidence`, `identificationConfidence` 의미 확인
 - [ ] 대화·음성 AI: 생성 API와 음성 URI의 접근 방식 확인
 - [ ] Backend: 상태 전이, 멱등성, 타임아웃 및 오류 코드 확인
 - [ ] 전체: 샘플 식별자와 시간 형식으로 Mock E2E 수행

@@ -42,9 +42,10 @@ paths:
                   type: PERSON_DETECTED
                   occurredAt: '2026-07-21T10:30:18+09:00'
                   personCount: 1
-                  confidence: 0.91
-                  targetPersonId: user-3
-                  interactionAllowed: true
+                  detectionConfidence: 0.91
+                  identifiedPerson:
+                    personId: user-3
+                    identificationConfidence: 0.87
                   model:
                     name: bomi-person-detector
                     version: '1.0.0'
@@ -174,9 +175,7 @@ components:
         - type: object
           required:
             - personCount
-            - confidence
-            - interactionAllowed
-            - model
+            - detectionConfidence
           properties:
             type:
               type: string
@@ -185,19 +184,14 @@ components:
             personCount:
               type: integer
               minimum: 1
-            confidence:
+            detectionConfidence:
               type: number
               format: double
               minimum: 0
               maximum: 1
-              description: AI Vision이 최종 판정한 신뢰도
-            targetPersonId:
-              type: string
-              nullable: true
-              description: 사용자를 식별하지 못한 경우 null 또는 생략
-            interactionAllowed:
-              type: boolean
-              description: AI Vision 관점에서 능동 대화를 시작해도 되는지 여부
+              description: 화면에 사람이 존재한다는 판정의 신뢰도
+            identifiedPerson:
+              $ref: '#/components/schemas/IdentifiedPerson'
             model:
               $ref: '#/components/schemas/ModelInfo'
     PersonNotFoundResult:
@@ -237,6 +231,24 @@ components:
             message:
               type: string
               maxLength: 500
+    IdentifiedPerson:
+      type: object
+      additionalProperties: false
+      required:
+        - personId
+        - identificationConfidence
+      properties:
+        personId:
+          type: string
+          minLength: 1
+          maxLength: 64
+          description: AI Vision이 식별한 내부 사용자 ID
+        identificationConfidence:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          description: 해당 사용자가 `personId`와 일치한다는 판정의 신뢰도
     ModelInfo:
       type: object
       additionalProperties: false
