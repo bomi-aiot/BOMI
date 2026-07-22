@@ -1,0 +1,23 @@
+name: bomi-mqtt
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.22-openssl
+    container_name: bomi-mosquitto
+    restart: unless-stopped
+    volumes:
+      - ./docker/mosquitto/production/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./docker/mosquitto/production/acl:/mosquitto/config/acl:ro
+      - ${MQTT_PASSWORD_FILE:?MQTT_PASSWORD_FILE is required}:/mosquitto/config/passwords:ro
+      - ${MQTT_DATA_DIR:?MQTT_DATA_DIR is required}:/mosquitto/data
+      - ${MQTT_LOG_DIR:?MQTT_LOG_DIR is required}:/mosquitto/log
+    mem_limit: 256m
+    cpus: 0.5
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - mqtt-net
+
+networks:
+  mqtt-net:
+    name: bomi-mqtt-net
