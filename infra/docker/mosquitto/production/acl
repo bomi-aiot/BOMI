@@ -14,3 +14,6 @@ user bomi-jetson
 topic read bomi/v1/robot/+/commands
 topic write bomi/v1/robot/+/status
 topic write bomi/v1/robot/+/results
+
+user bomi-healthcheck
+topic readwrite bomi/v1/system/healthcheck/#
