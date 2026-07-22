@@ -57,8 +57,8 @@ sequenceDiagram
     IoT->>MQTT: PRESENCE_DETECTED
     MQTT->>BE: 센서 이벤트 전달
     BE->>BE: 시나리오 생성(DETECTED)
+    BE->>BE: NAVIGATING + NAVIGATE 명령·Outbox 저장
     BE->>MQTT: NAVIGATE
-    BE->>BE: NAVIGATING
     MQTT->>Robot: 이동 명령 전달
     Robot->>MQTT: NAVIGATION_STATUS
     MQTT->>BE: 이동 상태 전달
@@ -71,8 +71,8 @@ sequenceDiagram
     BE->>BE: PERSON_FOUND → GENERATING_RESPONSE
     BE->>Voice: 대화·음성 생성 요청
     Voice-->>BE: 응답 문장·음성 정보
+    BE->>BE: SPEAKING + SPEAK 명령·Outbox 저장
     BE->>MQTT: SPEAK
-    BE->>BE: SPEAKING
     MQTT->>Robot: 재생 명령 전달
     Robot->>MQTT: SPEAK_RESULT(COMPLETED)
     MQTT->>BE: 재생 완료 결과 전달
@@ -83,14 +83,16 @@ sequenceDiagram
 
 1. IoT 센서가 `PRESENCE_DETECTED`를 발행합니다.
 2. Backend는 `eventId` 중복 여부를 확인하고 시나리오를 `DETECTED`로 생성합니다.
-3. Backend는 `NAVIGATE` 명령을 발행한 뒤 시나리오를 `NAVIGATING`으로 변경합니다.
-4. Robot은 명령 수신과 진행 상태를 보고하고, 도착하면 `NAVIGATION_RESULT`를 발행합니다.
-5. Backend는 도착 결과를 확인해 `ARRIVED`를 기록한 뒤 `requestId`를 생성하고 `RECOGNIZING` 상태를 먼저 저장합니다.
-6. Backend는 `scenarioId`와 저장된 `requestId`로 AI Vision에 인식 시작을 요청하고, AI Vision은 처리 결과를 Callback API로 보냅니다.
-7. Backend는 사람 감지를 확인하고 대화·음성 AI용 `commandId`를 생성해 응답 생성을 요청합니다.
-8. Backend는 AI 응답을 저장한 뒤 Robot용 새 `commandId`를 생성하고, 문장과 음성 정보를 포함한 `SPEAK` 명령을 발행합니다.
-9. Robot은 음성을 재생한 뒤 `SPEAK_RESULT`를 발행합니다.
-10. Backend는 시나리오를 `COMPLETED`로 종료합니다.
+3. Backend는 Robot `commandId`를 생성하고 시나리오의 `NAVIGATING` 상태, `NAVIGATE` 명령, MQTT Outbox 메시지를 하나의 DB 트랜잭션으로 저장합니다.
+4. 트랜잭션이 커밋되면 Outbox Publisher가 저장된 `NAVIGATE` 명령을 MQTT로 발행합니다. 발행이 실패하면 새 명령을 만들지 않고 같은 `commandId`로 재발행합니다.
+5. Robot은 명령 수신과 진행 상태를 보고하고, 도착하면 `NAVIGATION_RESULT`를 발행합니다.
+6. Backend는 도착 결과를 확인해 `ARRIVED`를 기록한 뒤 `requestId`를 생성하고 `RECOGNIZING` 상태를 먼저 저장합니다.
+7. Backend는 `scenarioId`와 저장된 `requestId`로 AI Vision에 인식 시작을 요청하고, AI Vision은 처리 결과를 Callback API로 보냅니다.
+8. Backend는 사람 감지를 확인하고 대화·음성 AI용 `commandId`를 생성해 응답 생성을 요청합니다.
+9. Backend는 AI 응답을 저장한 뒤 Robot용 새 `commandId`, `SPEAKING` 상태, `SPEAK` 명령과 MQTT Outbox 메시지를 하나의 DB 트랜잭션으로 저장합니다.
+10. Outbox Publisher는 저장된 `SPEAK` 명령을 발행하며, 실패하면 같은 `commandId`로 재발행합니다.
+11. Robot은 음성을 재생한 뒤 `SPEAK_RESULT`를 발행합니다.
+12. Backend는 시나리오를 `COMPLETED`로 종료합니다.
 
 ## 5. 공통 식별자
 
@@ -120,12 +122,12 @@ Backend는 생산자가 보낸 `occurredAt`과 별도로 실제 수신 시각인
 | 상태 | 의미 | 진입 조건 |
 | --- | --- | --- |
 | `DETECTED` | 유효한 센서 이벤트로 시나리오가 생성됨 | 중복이 아닌 `PRESENCE_DETECTED` 수신 |
-| `NAVIGATING` | Robot이 현관으로 이동 중 | `NAVIGATE` 발행 성공 |
+| `NAVIGATING` | 이동 명령이 저장됐고 발행 대기 또는 Robot 실행 중 | `NAVIGATE` 명령과 Outbox 저장 완료 |
 | `ARRIVED` | Robot이 목적지에 도착함 | 성공한 `NAVIGATION_RESULT` 수신 |
 | `RECOGNIZING` | AI Vision 인식 요청을 시작했거나 결과를 기다리는 중 | `requestId` 생성과 상태 저장 완료 |
 | `PERSON_FOUND` | AI Vision이 사람을 감지함 | 유효한 `PERSON_DETECTED` 수신 |
 | `GENERATING_RESPONSE` | 대화·음성 AI가 응답을 생성 중 | 사람 감지 결과 처리 완료 |
-| `SPEAKING` | Robot이 응답 음성을 재생 중 | 대화·음성 응답 수신 및 `SPEAK` 발행 성공 |
+| `SPEAKING` | 음성 재생 명령이 저장됐고 발행 대기 또는 Robot 실행 중 | `SPEAK` 명령과 Outbox 저장 완료 |
 | `COMPLETED` | 귀가 환영 시나리오가 정상 종료됨 | 성공한 `SPEAK_RESULT` 수신 |
 
 `ARRIVED`와 `PERSON_FOUND`는 감사와 장애 분석을 위해 기록하는 체크포인트 상태입니다. Backend는 해당 상태를 저장한 뒤 다음 작업을 시작하면서 후속 상태로 전환합니다.
@@ -149,12 +151,12 @@ Backend는 생산자가 보낸 `occurredAt`과 별도로 실제 수신 시각인
 | 현재 상태 | 입력 또는 작업 결과 | 다음 상태 | 주요 부수 효과 |
 | --- | --- | --- | --- |
 | 없음 | `PRESENCE_DETECTED` | `DETECTED` | 이벤트·시나리오 생성 |
-| `DETECTED` | `NAVIGATE` 발행 성공 | `NAVIGATING` | Robot 명령 저장 |
+| `DETECTED` | `NAVIGATE` 명령·Outbox 저장 | `NAVIGATING` | 커밋 후 MQTT 발행 |
 | `NAVIGATING` | `NAVIGATION_RESULT: ARRIVED` | `ARRIVED` | 명령 성공 처리 |
 | `ARRIVED` | Vision `requestId` 생성 및 저장 | `RECOGNIZING` | 인식 타이머 시작 후 Vision API 호출 |
 | `RECOGNIZING` | `PERSON_DETECTED` | `PERSON_FOUND` | 인식 결과 저장 |
 | `PERSON_FOUND` | AI 요청 시작 | `GENERATING_RESPONSE` | AI 명령 저장 |
-| `GENERATING_RESPONSE` | AI 정상 응답 | `SPEAKING` | `SPEAK` 명령 발행 |
+| `GENERATING_RESPONSE` | AI 응답 및 `SPEAK` 명령·Outbox 저장 | `SPEAKING` | 커밋 후 MQTT 발행 |
 | `SPEAKING` | `SPEAK_RESULT: COMPLETED` | `COMPLETED` | 완료 시각 저장 |
 | `NAVIGATING` | 이동 실패 | `NAVIGATION_FAILED` | 실패 사유 저장 |
 | `RECOGNIZING` | 명시적 미감지 결과 | `PERSON_NOT_FOUND` | 미감지 사유 저장 |
@@ -170,10 +172,10 @@ Backend는 생산자가 보낸 `occurredAt`과 별도로 실제 수신 시각인
 
 | 단계 | 기본값 | 시작 시점 | 만료 처리 |
 | --- | ---: | --- | --- |
-| Robot 이동 | 60초 | `NAVIGATE` 발행 성공 | `TIMED_OUT` (`timeoutStage=NAVIGATING`) |
+| Robot 이동 | 60초 | `NAVIGATE` 명령과 Outbox 저장 | `TIMED_OUT` (`timeoutStage=NAVIGATING`) |
 | 사람 인식 | 15초 | `requestId`와 `RECOGNIZING` 상태 저장 | `PERSON_NOT_FOUND` |
 | 대화·음성 생성 | 10초 | AI HTTP 요청 시작 | 1회 제한 재시도 후 `AI_REQUEST_FAILED` |
-| 음성 재생 | 30초 | `SPEAK` 발행 성공 | `TIMED_OUT` (`timeoutStage=SPEAKING`) |
+| 음성 재생 | 30초 | `SPEAK` 명령과 Outbox 저장 | `TIMED_OUT` (`timeoutStage=SPEAKING`) |
 
 Backend의 HTTP 타임아웃은 이 시나리오 타임아웃보다 짧아야 합니다. 재시도로 전체 시나리오 제한 시간을 넘기지 않습니다.
 
