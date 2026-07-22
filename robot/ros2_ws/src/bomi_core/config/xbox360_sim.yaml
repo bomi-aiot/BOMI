@@ -1,0 +1,21 @@
+# 거북이 조이스틱 조종 후 추가된 파일
+# 조이스틱 방향과 속도 설정을 넣음
+joy_node:
+  ros__parameters:
+    device_id: 0
+    deadzone: 0.1
+    autorepeat_rate: 20.0
+
+teleop_node:
+  ros__parameters:
+    require_enable_button: false
+
+    axis_linear:
+      x: 1
+    scale_linear:
+      x: -0.5
+
+    axis_angular:
+      yaw: 0
+    scale_angular:
+      yaw: -1.0
