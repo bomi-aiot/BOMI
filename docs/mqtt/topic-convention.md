@@ -58,19 +58,48 @@ bomi/v1/robot/+/results
 
 ## 5. IoT 센서 이벤트
 
+문 열림 자체와 사람의 이동 방향 판정은 서로 다른 사건으로 취급합니다. 단순 문 열림 이벤트는 `DOOR_OPENED`로 발행할 수 있지만 귀가 환영 시나리오를 직접 시작하지 않습니다. 귀가 환영 시나리오는 방향 판정이 완료된 `PRESENCE_DETECTED` 중 `direction=INBOUND`인 이벤트만 사용합니다.
+
+### `DOOR_OPENED`
+
+단일 도어 센서가 문 열림을 감지했을 때 발행합니다. 이 이벤트만으로 사람의 존재나 이동 방향을 추론하지 않습니다.
+
+```json
+{
+  "eventId": "01K0M4Y6YQ6B9D2F7H3J5N8RSC",
+  "type": "DOOR_OPENED",
+  "occurredAt": "2026-07-21T10:29:59+09:00",
+  "sourceId": "door-sensor-01",
+  "payload": {
+    "location": "ENTRANCE"
+  }
+}
+```
+
+| 필드 | 필수 | 설명 |
+| --- | --- | --- |
+| `eventId` | 예 | BOMI 시스템 전체에서 유일한 이벤트 멱등 키 |
+| `type` | 예 | `DOOR_OPENED` 고정 |
+| `occurredAt` | 예 | 실제 문 열림 감지 시각 |
+| `sourceId` | 예 | 토픽의 `{deviceId}`와 동일한 도어 센서 ID |
+| `payload.location` | 예 | 등록된 논리 위치. 이번 시나리오는 `ENTRANCE` |
+
+Backend는 `DOOR_OPENED`를 감사 로그 또는 센서 상태 확인에 사용할 수 있지만 이 이벤트만으로 귀가 환영 시나리오를 시작하지 않습니다.
+
 ### `PRESENCE_DETECTED`
 
-현관 센서가 귀가 방향의 사람 또는 문 열림을 감지했을 때 발행합니다.
+IoT Gateway가 등록된 센서 조합으로 현관의 사람과 이동 방향을 판정했을 때 발행합니다. 단일 도어 센서의 문 열림만으로 이 이벤트를 생성해서는 안 됩니다.
 
 ```json
 {
   "eventId": "01K0M4Y7G1D8W3A9H2T6Q5R4NP",
   "type": "PRESENCE_DETECTED",
   "occurredAt": "2026-07-21T10:30:00+09:00",
-  "sourceId": "door-sensor-01",
+  "sourceId": "entrance-sensor-hub-01",
   "payload": {
     "location": "ENTRANCE",
-    "direction": "INBOUND"
+    "direction": "INBOUND",
+    "detectionMethod": "SENSOR_SEQUENCE"
   }
 }
 ```
@@ -79,12 +108,13 @@ bomi/v1/robot/+/results
 | --- | --- | --- |
 | `eventId` | 예 | BOMI 시스템 전체에서 유일한 이벤트 멱등 키 |
 | `type` | 예 | `PRESENCE_DETECTED` 고정 |
-| `occurredAt` | 예 | 실제 감지 시각 |
-| `sourceId` | 예 | 토픽의 `{deviceId}`와 동일한 센서 ID |
+| `occurredAt` | 예 | 사람과 이동 방향 판정이 확정된 시각 |
+| `sourceId` | 예 | 토픽의 `{deviceId}`와 동일한 IoT Gateway ID |
 | `payload.location` | 예 | 등록된 논리 위치. 이번 시나리오는 `ENTRANCE` |
 | `payload.direction` | 예 | `INBOUND`, `OUTBOUND`, `UNKNOWN` 중 하나 |
+| `payload.detectionMethod` | 예 | `SENSOR_SEQUENCE`, `VISION`, `MANUAL_OVERRIDE` 중 하나 |
 
-Backend는 `direction=INBOUND` 이벤트만 귀가 환영 시나리오의 트리거로 사용합니다. 같은 `eventId`가 다시 전달되면 기존 처리 결과를 유지합니다.
+Backend는 `type=PRESENCE_DETECTED`이면서 `direction=INBOUND`인 이벤트만 귀가 환영 시나리오의 트리거로 사용합니다. `DOOR_OPENED`와 `direction=UNKNOWN` 이벤트는 귀가 시나리오를 시작하지 않습니다. 같은 `eventId`가 다시 전달되면 기존 처리 결과를 유지합니다.
 
 ## 6. Backend → Robot 명령
 
@@ -320,7 +350,8 @@ Backend는 `CANCEL_RESULT`를 별도 명령 결과로 기록하고 시나리오�
 
 ### IoT
 
-- [ ] `PRESENCE_DETECTED` 예시를 그대로 발행할 수 있음
+- [ ] 단순 문 열림은 `DOOR_OPENED`, 방향 판정이 완료된 사람 감지는 `PRESENCE_DETECTED`로 구분함
+- [ ] `PRESENCE_DETECTED` 방향 판정에 사용하는 센서 조합과 `detectionMethod`를 합의함
 - [ ] 재전송 시 같은 `eventId`를 유지함
 - [ ] `sourceId`와 토픽의 장치 ID가 일치함
 

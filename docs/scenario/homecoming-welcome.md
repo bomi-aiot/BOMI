@@ -35,7 +35,7 @@ IoT, Backend, Robot, AI Vision, 대화·음성 AI 담당자는 이 문서를 공
 
 | 시스템 | 책임 | 하지 않는 일 |
 | --- | --- | --- |
-| IoT 센서 | 현관의 사람 또는 문 열림을 감지하고 이벤트를 발행 | 로봇 목적지나 시나리오 상태 결정 |
+| IoT 센서 | 현관 센서 신호를 수집하고 사람의 이동 방향을 판정해 이벤트를 발행 | 로봇 목적지나 시나리오 상태 결정 |
 | Spring Boot | 시나리오 생성, 명령 발행, 상태 전이, 실패 처리 및 기록 | 실시간 센서·카메라 데이터 처리 |
 | MQTT Broker | IoT·Backend·Robot 간 비동기 JSON 메시지 전달 | ROS 2 토픽이나 카메라 스트림 중계 |
 | Robot MQTT Bridge | MQTT 명령을 ROS 2 동작으로 변환하고 결과를 MQTT로 보고 | 비즈니스 시나리오 결정 |
@@ -245,7 +245,7 @@ Backend의 HTTP 타임아웃은 이 시나리오 타임아웃보다 짧아야 �
 
 ## 13. 담당자 합의 체크리스트
 
-- [ ] IoT: 센서 토픽, `PRESENCE_DETECTED` 필드와 발생 조건 확인
+- [ ] IoT: `PRESENCE_DETECTED` 방향 판정에 사용하는 센서 조합과 발생 조건 확인
 - [ ] Robot: 명령·상태·결과 토픽과 MQTT Bridge 변환 규칙 확인
 - [ ] AI Vision: Callback API 필드, 상태와 신뢰도 의미 확인
 - [ ] 대화·음성 AI: 생성 API와 음성 URI의 접근 방식 확인
