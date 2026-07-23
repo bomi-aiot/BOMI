@@ -498,6 +498,7 @@ UNIQUE는 `(senior_id, guardian_id)` 전체 조합에 둬 종료 후 재연결 �
 | `created_at` | `timestamptz` | N | `now()` | — | 생성 시각 | N | 기억 |
 | `updated_at` | `timestamptz` | N | `now()` | 서비스가 갱신 | 최종 변경 | N | 기억 |
 
+
 `memory_type` 허용값은 `PERSONAL_RELATIONSHIP`, `PREFERENCE`, `HOBBY`, `DAILY_ROUTINE`, `LIFE_EVENT`, `FAMILY_MEMORY`, `EMOTIONAL_EVENT`, `CONVERSATION_SUMMARY`, `OTHER`다. 검증 상태는 `UNVERIFIED`, `AUTO_ACCEPTED`, `USER_CONFIRMED`, `GUARDIAN_CONFIRMED`, `REJECTED`다.
 
 삭제 정책: 거부는 검증 상태, 분쟁·대체·만료·삭제는 생명주기 상태로 별도 기록한다. 삭제 tombstone은 `content`, `embedding`, 사람 이름·관계 설명을 NULL로 만들고 `lifecycle_status=DELETED`, `purged_at`을 기록한다. 주소, 전화번호, 약 복용량, 인증정보, 로봇 좌표는 애초에 임베딩하지 않는다.
@@ -582,8 +583,6 @@ MVP에서는 개인정보 삭제가 무심코 안전·감사 데이터를 연쇄
 | `robot.senior_id` | `ON DELETE SET NULL` | 장치 자산은 사용자와 독립적으로 존속할 수 있다. 삭제 오케스트레이션이 먼저 `is_active=false`, `unassigned_at`과 waypoint 제거를 커밋해야 활성 배정 CHECK와 충돌하지 않는다. |
 | `conversation.scenario_id`, `care_record.scenario_id` | `ON DELETE SET NULL` | 대화 요약·돌봄 결과가 시나리오보다 오래 남을 수 있다. |
 | `memory.source_conversation_id`, `care_record.source_conversation_id` | `ON DELETE SET NULL` | 원문 만료 때는 conversation 행을 유지한다. 세션 자체의 물리 삭제 때만 출처 FK가 사라진다. |
-| `care_record.recipient_guardian_id`, `created_by_user_id`, `audit_log.actor_user_id` | `ON DELETE SET NULL` | 결과/감사 행은 남기되 삭제 사용자의 직접 식별자를 제거한다. |
-| `parent_record_id`, `superseded_by_id` 자기참조 | 기본 `RESTRICT` | 계획-결과와 기억 대체 계보를 보존한 뒤 명시적으로 정리한다. |
 
 실제 FK action은 개인정보·안전 보존 정책 확정 후 Flyway DDL에 반영한다. 애플리케이션은 사용자 삭제 트랜잭션 전에 영향을 받는 행 수와 제거 대상 본문을 미리 계산해야 한다.
 
@@ -609,7 +608,6 @@ MVP에서는 개인정보 삭제가 무심코 안전·감사 데이터를 연쇄
   "preferredConversationWindows": ["09:00-11:00", "18:00-20:00"],
   "defaultReminderLeadMinutes": 60,
   "avoidedTopics": []
-}
 ```
 
 - 허용 타입: enum string, 작은 범위 integer, boolean, 짧은 string 배열.
