@@ -11,6 +11,17 @@
   <depend>std_msgs</depend>
   <depend>geometry_msgs</depend>
 
+  <!-- 조이스틱 입력 장치의 값을 읽어 /joy 토픽으로 발행 -->
+  <exec_depend>joy_linux</exec_depend>
+  <!-- /joy 값을 로봇 이동 명령인 /cmd_vel(Twist)로 변환 -->
+  <exec_depend>teleop_twist_joy</exec_depend>
+  <!-- Python launch 파일을 실행하는 기본 launch 기능 -->
+  <exec_depend>launch</exec_depend>
+  <!-- launch 파일에서 ROS2 노드(Node)를 실행하는 기능 -->
+  <exec_depend>launch_ros</exec_depend>
+  <!-- 설치된 bomi_core 패키지와 config 파일 경로를 찾는 기능 -->
+  <exec_depend>ament_index_python</exec_depend>
+
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
   <test_depend>ament_pep257</test_depend>

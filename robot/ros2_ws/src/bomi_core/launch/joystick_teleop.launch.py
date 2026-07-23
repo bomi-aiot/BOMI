@@ -28,8 +28,8 @@ def generate_launch_description():
         ),
 
         Node(
-            package='joy',
-            executable='joy_node',
+            package='joy_linux',
+            executable='joy_linux_node',
             name='joy_node',
             parameters=[config_file],
             output='screen',
