@@ -7,6 +7,8 @@ application-secret.yml
 **/config/*.yaml
 !**/config/*.example.yaml
 !robot/ros2_ws/src/bomi_core/config/xbox360_sim.yaml
+!robot/ros2_ws/src/core/config/xbox360_sim.yaml
+!robot/ros2_ws/src/core/config/twist_mux.yaml
 *.pem
 *.key
 

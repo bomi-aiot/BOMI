@@ -42,6 +42,7 @@ setup(
             "status_publisher = core.status_publisher:main",
             "mock_motor_driver = core.mock_motor_driver:main",
             "keyboard_teleop = core.keyboard_teleop:main",
+            "joy_cmd_filter = core.joy_cmd_filter:main",
         ],
     },
 )

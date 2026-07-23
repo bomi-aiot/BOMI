@@ -10,7 +10,7 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    package_share = get_package_share_directory('bomi_core')
+    package_share = get_package_share_directory('core')
 
     config_file = os.path.join(
         package_share,

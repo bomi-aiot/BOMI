@@ -18,11 +18,11 @@ teleop_node:
       x: 1
     # 최대 속도 크기
     scale_linear:
-      x: -0.5
+      x: 1.0
 
     # 0번 축 (좌우 회전)
     axis_angular:
       yaw: 0
     # 최대 속도 크기
     scale_angular:
-      yaw: -1.0
+      yaw: 2.0
