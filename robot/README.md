@@ -10,6 +10,8 @@ Ubuntu 22.04, ROS 2 Humble, Python 3.10을 기준으로 하는 로봇 워크스�
 - `communication`: 백엔드 MQTT/REST 통신
 - `scenario`: 귀가 환영 등 로봇 시나리오 조율
 
+현재 `core`는 Mock 단계이며 기존 자동차형 차량을 실제로 제어하지 않습니다. 4개 엔코더 모터, MDD10A와 Pico H를 사용하는 차동구동 장비는 구매 후 배송·세팅 예정으로, 장착 및 검증 완료 상태가 아닙니다. 하드웨어 구성과 안전한 검증 순서는 [`docs/hardware-control.md`](docs/hardware-control.md)를 참고합니다.
+
 ```bash
 cd robot/ros2_ws
 source /opt/ros/humble/setup.bash
