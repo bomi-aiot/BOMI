@@ -15,6 +15,11 @@ BOMI의 중앙 데이터베이스는 PostgreSQL 17과 pgvector를 사용합니�
 벡터 차원은 임베딩 모델 확정 전까지 `<EMBEDDING_DIM>` 자리표시자로 유지합니다.
 전체 PostgreSQL DDL과 JPA Entity는 아직 이 문서의 범위가 아닙니다.
 
+초기 설문 적용 판단, 동의 게이트, 휴식 상태 인지와 온습도 저장 경계는
+[`onboarding-rest-environment-design.md`](./onboarding-rest-environment-design.md)에
+정리합니다. 이 확장도 별도 설문·센서 테이블을 추가하지 않고 8개 MVP 테이블 안에서
+최종 사실·최신 상태·의미 있는 사건만 저장합니다.
+
 ## 연결 원칙
 
 - 운영 DB는 인터넷에 공개하지 않습니다.

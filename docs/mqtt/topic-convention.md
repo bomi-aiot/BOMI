@@ -3,7 +3,7 @@
 ## 1. 목적과 범위
 
 이 문서는 BOMI 외부 장치와 Spring Boot 사이의 MQTT 통신 계약을 정의합니다.
-이번 버전은 귀가 환영 시나리오에서 사용하는 센서 이벤트, Robot 이동, 음성 재생만 다룹니다.
+이번 버전은 귀가 환영 시나리오의 센서 이벤트·Robot 이동·음성 재생과, 백그라운드 휴식 전이·온습도 관측 이벤트를 다룹니다.
 
 Robot 내부의 MQTT Bridge가 MQTT 메시지와 ROS 2 명령·결과를 변환합니다. MQTT Broker가 ROS 2 노드나 토픽과 직접 연결되는 구조가 아닙니다.
 
@@ -55,7 +55,7 @@ bomi/v1/robot/+/results
 | `sequence` | Robot 진행 상태 | 동일한 `commandId` 안에서 단조 증가하는 상태 순서 |
 | `occurredAt` | 모든 메시지 | 이벤트 발생 시각. 전송 시각이 아님 |
 
-최초 IoT 이벤트에는 아직 `scenarioId`, `commandId`, `robotId`가 없을 수 있습니다. Backend가 시나리오와 명령을 생성한 이후의 메시지부터 해당 식별자를 사용합니다.
+최초 IoT 이벤트에는 아직 `scenarioId`, `commandId`, `robotId`가 없을 수 있습니다. Backend가 시나리오와 명령을 생성한 이후의 메시지부터 해당 식별자를 사용합니다. 명령 없이 계속되는 백그라운드 `REST_STATE_CHANGED`는 `robotId`와 `eventId`는 필수지만 `scenarioId`, `commandId`, `sequence`는 사용하지 않습니다.
 
 `scenarioId`는 PostgreSQL `scenario.id` UUID의 표준 문자열 표현입니다. `eventId`와 `commandId`는 오프라인 생산자와 외부 시스템이 만든 최대 64자의 불투명 식별자로, 팀이 확정한 UUIDv4/v7 또는 ULID 형식을 사용하고 재전송 시 원문을 유지합니다. `robotId`는 MQTT 토픽에 안전한 등록 코드이며 DB의 `robot.serial_number`와 매핑합니다. 서로 다른 종류의 ID를 같은 값으로 재사용하지 않습니다.
 
@@ -118,6 +118,38 @@ IoT Gateway가 등록된 센서 조합으로 현관의 사람과 이동 방향�
 | `payload.detectionMethod` | 예 | `SENSOR_SEQUENCE`, `VISION`, `MANUAL_OVERRIDE` 중 하나 |
 
 Backend는 `type=PRESENCE_DETECTED`이면서 `direction=INBOUND`인 이벤트만 귀가 환영 시나리오의 트리거로 사용합니다. `DOOR_OPENED`와 `direction=UNKNOWN` 이벤트는 귀가 시나리오를 시작하지 않습니다. 같은 `eventId`가 다시 전달되면 기존 처리 결과를 유지합니다.
+
+### `AMBIENT_ENVIRONMENT_OBSERVED`
+
+온습도 센서 또는 IoT Gateway가 최신 온습도 스냅샷을 발행합니다. 장치는 설정된 저주기, 의미 있는 변화 또는 임계값 초과 시에만 발행하고 초당 원시 스트림을 중앙으로 보내지 않습니다.
+
+```json
+{
+  "eventId": "01K0AMBIENT7G1D8W3A9H2T6Q",
+  "type": "AMBIENT_ENVIRONMENT_OBSERVED",
+  "occurredAt": "2026-07-23T14:20:00+09:00",
+  "sourceId": "living-room-ambient-01",
+  "payload": {
+    "temperatureC": 29.2,
+    "humidityPercent": 72.0,
+    "reason": "THRESHOLD_CROSSED",
+    "policyVersion": "ambient-policy-v1"
+  }
+}
+```
+
+| 필드 | 필수 | 설명 |
+| --- | --- | --- |
+| `eventId` | 예 | 동일 관측 재전송의 멱등 키 |
+| `type` | 예 | `AMBIENT_ENVIRONMENT_OBSERVED` 고정 |
+| `occurredAt` | 예 | 센서가 값을 관측한 시각 |
+| `sourceId` | 예 | 토픽의 `{deviceId}`와 동일한 센서 또는 Gateway ID |
+| `payload.temperatureC` | 예 | 섭씨 온도. 장치 지원 범위와 DB CHECK 범위 안의 숫자 |
+| `payload.humidityPercent` | 예 | 상대습도 `%RH`, 0~100 |
+| `payload.reason` | 예 | `PERIODIC`, `SIGNIFICANT_CHANGE`, `THRESHOLD_CROSSED`, `MANUAL_SAMPLE` |
+| `payload.policyVersion` | 예 | 발행 주기·변화량·임계값을 판정한 운영 정책 버전 |
+
+Backend는 `occurredAt`이 현재 `robot.ambient_observed_at`보다 새로울 때만 최신 스냅샷을 갱신합니다. `THRESHOLD_CROSSED`이거나 사용자가 덥고 춥고 습하고 건조하다고 확인한 경우에만 `ENVIRONMENT_OBSERVATION`을 생성합니다. 같은 `eventId`는 새 돌봄 기록을 만들지 않습니다.
 
 ## 6. Backend → Robot 명령
 
@@ -220,6 +252,66 @@ Backend는 대화·음성 AI 응답의 서버 기준 주소와 `downloadPath`를
 Robot MQTT Bridge는 `targetCommandId`의 작업을 찾고 ROS 2/Nav2 또는 음성 재생 노드에 취소를 요청합니다. 취소 요청을 받았다는 이유만으로 대상 작업을 성공 처리하지 않습니다.
 
 ## 7. Robot 진행 상태
+
+### `REST_STATE_CHANGED`
+
+Robot의 로컬 Vision이 설정된 지속시간 이상 누움 또는 기상 상태를 확정했을 때만 발행합니다. 프레임별 자세 후보는 발행하지 않습니다.
+
+휴식 진입 예시:
+
+```json
+{
+  "eventId": "01K0REST8B7F5M2N1Q9R6S3T8V",
+  "robotId": "robot-01",
+  "type": "REST_STATE_CHANGED",
+  "occurredAt": "2026-07-23T13:10:00+09:00",
+  "payload": {
+    "restState": "RESTING",
+    "posture": "LYING",
+    "detectionMethod": "VISION_POSTURE_DURATION",
+    "detectionDurationSeconds": 600,
+    "confidence": 0.94,
+    "policyVersion": "rest-policy-v1",
+    "robotMode": "REST_GUARD"
+  }
+}
+```
+
+기상 예시:
+
+```json
+{
+  "eventId": "01K0RESTAWAKE5M2N1Q9R6S3T8V",
+  "robotId": "robot-01",
+  "type": "REST_STATE_CHANGED",
+  "occurredAt": "2026-07-23T14:02:00+09:00",
+  "payload": {
+    "restState": "AWAKE",
+    "detectionMethod": "VISION_POSTURE_DURATION",
+    "confidence": 0.91,
+    "policyVersion": "rest-policy-v1",
+    "robotMode": "IDLE"
+  }
+}
+```
+
+| 필드 | 필수 | 설명 |
+| --- | --- | --- |
+| `eventId` | 예 | 휴식 시작 또는 종료 전이의 시스템 전체 멱등 키 |
+| `robotId` | 예 | 토픽의 `{robotId}`와 동일 |
+| `type` | 예 | `REST_STATE_CHANGED` 고정 |
+| `occurredAt` | 예 | 후보가 아니라 최종 전이가 확정된 시각 |
+| `payload.restState` | 예 | `RESTING`, `AWAKE` |
+| `payload.posture` | RESTING일 때 | MVP는 `LYING` |
+| `payload.detectionMethod` | 예 | `VISION_POSTURE_DURATION`, `USER_COMMAND`, `GUARDIAN_OVERRIDE` |
+| `payload.detectionDurationSeconds` | Vision RESTING일 때 | 임계값을 충족한 실제 지속시간 |
+| `payload.confidence` | Vision일 때 | 0~1 최종 판정 신뢰도 |
+| `payload.policyVersion` | 예 | 지속시간·해제 조건을 적용한 정책 버전 |
+| `payload.robotMode` | 예 | `RESTING`이면 `REST_GUARD`, `AWAKE`이면 `IDLE` 또는 진행할 허용 모드 |
+
+Backend는 `RESTING`에서 `robot.current_mode=REST_GUARD`와 `REST_OBSERVATION/ACTIVE`를 멱등 반영하고, `AWAKE`에서 관찰을 `COMPLETED` 처리합니다. Robot은 `REST_GUARD` 중 일반 능동 대화·비긴급 알림·자율 시나리오를 중지하지만 호출 감지, 안전 감지, 긴급 대응과 호출 시 안전 확인 후 접근은 계속 허용합니다.
+
+금지 payload: 이미지·영상·관절 좌표·bounding box·track ID·얼굴 특징·프레임별 자세 배열.
 
 ### `NAVIGATION_STATUS`
 
@@ -364,6 +456,8 @@ Backend는 `CANCEL_RESULT`를 별도 명령 결과로 기록하고 시나리오�
 - 로그에 전체 `audioUri`, 인증 토큰이나 개인정보를 기록하지 않습니다.
 - 운영 MQTT는 인증과 TLS를 적용합니다. 실제 인증정보는 저장소에 커밋하지 않습니다.
 - Backend와 Robot은 `eventId`, `commandId`를 기준으로 QoS 1 중복을 안전하게 처리합니다.
+- 더 오래된 `AMBIENT_ENVIRONMENT_OBSERVED.occurredAt`은 최신 `robot.ambient_*`를 덮어쓰지 않습니다.
+- `REST_STATE_CHANGED`에는 프레임·관절 좌표·track ID·얼굴 특징을 포함하지 않으며 휴식 후보가 아닌 최종 전이만 발행합니다.
 
 ## 10. 담당자 구현 체크리스트
 
@@ -371,6 +465,8 @@ Backend는 `CANCEL_RESULT`를 별도 명령 결과로 기록하고 시나리오�
 
 - [ ] 단순 문 열림은 `DOOR_OPENED`, 방향 판정이 완료된 사람 감지는 `PRESENCE_DETECTED`로 구분함
 - [ ] `PRESENCE_DETECTED` 방향 판정에 사용하는 센서 조합과 `detectionMethod`를 합의함
+- [ ] 온습도 단위·보정·발행 주기·의미 있는 변화량·임계 정책 버전을 합의함
+- [ ] 초당 원시 온습도 스트림을 중앙 MQTT/DB로 보내지 않음
 - [ ] 재전송 시 같은 `eventId`를 유지함
 - [ ] `sourceId`와 토픽의 장치 ID가 일치함
 
@@ -380,6 +476,8 @@ Backend는 `CANCEL_RESULT`를 별도 명령 결과로 기록하고 시나리오�
 - [ ] `eventId`, `commandId` 멱등 처리를 구현함
 - [ ] 8테이블 MVP에서는 명령 ID·업무 상태·발행 대기 상태를 먼저 저장하고 커밋 후 같은 `commandId`로 발행함(별도 Outbox는 측정된 필요가 생길 때 분리)
 - [ ] 만료·실패·순서 역전 결과를 처리함
+- [ ] 최신 온습도 스냅샷과 임계 사건 저장을 분리하고 오래된 관측의 역덮어쓰기를 차단함
+- [ ] 휴식 시작/종료 external event를 멱등 처리하고 `REST_OBSERVATION`을 연결함
 
 ### Robot
 
@@ -389,3 +487,6 @@ Backend는 `CANCEL_RESULT`를 별도 명령 결과로 기록하고 시나리오�
 - [ ] 만료되거나 중복된 명령을 재실행하지 않음
 - [ ] 이동·재생 취소 결과를 `CANCEL_RESULT`로 반환함
 - [ ] 음성 바이너리를 MQTT로 요청하거나 발행하지 않음
+- [ ] 누움 지속시간 미달 후보는 `REST_STATE_CHANGED`로 발행하지 않음
+- [ ] `REST_GUARD`에서 일반 능동 기능을 억제하고 호출·안전·긴급 기능 allowlist는 유지함
+- [ ] 프레임·관절 좌표·track ID·얼굴 특징을 휴식 이벤트에 포함하지 않음

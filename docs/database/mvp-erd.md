@@ -1,7 +1,7 @@
 # BOMI 1차 물리 ERD
 
-> 상태: 설계 기준안 · PostgreSQL 17 / pgvector · 2026-07-22
-> 범위: 귀가 환영 및 맞춤 대화 MVP를 우선하는 8개 테이블
+> 상태: 설계 기준안 · PostgreSQL 17 / pgvector · 2026-07-23
+> 범위: 귀가 환영, 맞춤 대화, 초기 온보딩, 휴식 보호, 온습도 인지 MVP를 수용하는 8개 테이블
 > 제외: 전체 DDL, JPA Entity, Flyway migration, 로봇 로컬 큐 구현
 
 이 문서는 정규화 모범답안이 아니다. 팀이 빠르게 구현하고 설명할 수 있도록 일부 NULL, 넓은 테이블, 제한된 JSONB와 메타데이터 중복을 의도적으로 허용한 1차 물리 모델이다. PostgreSQL에는 실시간 처리 과정 전체가 아니라 **동작 이유와 최종 업무 결과**를 저장한다.
@@ -15,20 +15,21 @@
 | 데이터 | 중앙 PostgreSQL 저장 | 원본 책임과 저장 방식 |
 | --- | --- | --- |
 | 사용자, 보호자 관계와 관계별 권한 | 저장 | Spring Backend가 권한 판정의 원본이다. 전역 역할만으로 접근을 허용하지 않는다. |
-| 로봇 현재 배정, 마지막 통신, 배터리, waypoint 참조 | 최신 상태만 저장 | 배정의 원본은 Backend, 실제 pose·경로·안전 판정의 원본은 ROS 2/Nav2이다. |
+| 온보딩 진행과 동의 | 현재 상태·정책 버전·변경 시각 저장 | 질문별 답변 테이블은 만들지 않는다. 동의 변경은 `audit_log`에 필드명만 남기고 민감한 답변 본문은 복제하지 않는다. |
+| 로봇 현재 배정, 마지막 통신, 배터리, waypoint, 최신 온습도 | 최신 상태만 저장 | 배정의 원본은 Backend, 실제 pose·경로·안전 판정과 고빈도 센서 원본은 ROS 2/장치다. |
 | 출입·귀가·낙상 시나리오 | 의미 있는 단계와 최종 결과 저장 | 장치가 `external_event_id`와 `occurred_at`을 만들고 Backend가 수신·멱등 처리 결과를 소유한다. |
-| Vision 결과 | 사람 수, 상호작용 가능 여부 등 최종 업무 판정만 저장 | 프레임·track의 원본은 Vision이며, track ID를 사람 ID로 승격하지 않는다. |
+| Vision 결과 | 사람 수·상호작용 가능 여부와 일정 시간 이상 누움이 확정된 휴식 구간만 저장 | 프레임·track·자세 좌표·초당 분류의 원본은 Vision이며, track ID를 사람 ID로 승격하지 않는다. |
 | 대화 | 최근 메시지 JSONB, 요약, 최소 AI 메타데이터 저장 | 원본 음성·중간 STT·전체 프롬프트는 저장하지 않는다. 메시지 본문은 7일 후 제거한다. |
 | 개인화 기억 | 자연어 기억, 검증·공개·생명주기, 단일 활성 임베딩 저장 | 기억의 승인·거부·삭제는 어르신과 관계 기반 권한을 가진 보호자가 통제한다. |
-| 건강·복약·일정·알림 | `care_record`의 유형별 업무 행으로 저장 | 계획과 실행 결과를 다른 행으로 만들고 `parent_record_id`로 연결한다. |
+| 건강·복약·일정·휴식·환경 관찰·알림 | `care_record`의 유형별 업무 행으로 저장 | 계획과 실행 결과를 다른 행으로 만들고 `parent_record_id`로 연결한다. 휴식·환경은 의미 있는 구간/임계 사건만 남긴다. |
 | 민감정보 변경 행위 | 본문 없이 변경 필드명과 행위만 저장 | `audit_log`는 변경 전후 민감값을 복제하지 않는다. |
-| LiDAR, 카메라 프레임, 영상 스트림, 원본 음성, 초당 pose, 모터값 | 저장하지 않음 | 로봇/Vision/음성 시스템에서 실시간 처리 후 폐기하거나 각 시스템의 운영 로그 정책을 따른다. |
+| LiDAR, 카메라 프레임, 영상 스트림, 원본 음성, 초당 pose·자세·온습도, 모터값 | 저장하지 않음 | 로봇/Vision/센서/음성 시스템에서 실시간 처리 후 폐기하거나 각 시스템의 운영 로그 정책을 따른다. |
 | 얼굴 특징·얼굴 임베딩·생체정보 | 저장하지 않음 | 중앙 DB와 개인화 임베딩 모두에서 금지한다. |
 
 ### 직접 결정한 가정
 
 1. 내부 PK는 PostgreSQL `uuid`와 `gen_random_uuid()`를 사용한다. MQTT/OpenAPI의 `eventId`, `requestId`, `commandId`는 현재 최대 64자의 불투명 문자열 계약이므로 DB에는 `varchar(64)`로 원문 보존한다. 생산자는 오프라인 생성 가능한 UUIDv4/v7 또는 ULID 계열 중 팀이 확정한 한 형식을 사용한다.
-2. DB 세션과 애플리케이션은 UTC를 기준으로 쓰고, 사용자 시간대 표시는 UI에서 변환한다. 모든 사건 시각은 `timestamptz`다.
+2. DB 세션과 애플리케이션은 UTC를 기준으로 쓰고, 사용자 시간대는 `app_user.time_zone`을 기준으로 해석한다. 한국 전용 MVP 기본값은 `Asia/Seoul`이며 모든 사건 시각은 `timestamptz`다.
 3. 초기에는 PostgreSQL enum type 대신 `varchar + CHECK`를 사용한다. 값 변경이 잦은 MVP에서 migration 부담을 줄이고 Spring enum과 동기화하기 쉽기 때문이다.
 4. 내부·수동 시나리오도 Backend가 외부 계약과 같은 형식의 `external_event_id`를 생성한다. 따라서 모든 `scenario`가 동일한 멱등 처리 경로를 사용한다.
 5. `external_event_id` 충돌 시 `INSERT ... ON CONFLICT`로 기존 `scenario.id`, `status`, 결과를 반환한다. 별도 `is_first_processing` 컬럼은 두지 않는다.
@@ -37,6 +38,27 @@
 8. 임베딩 모델과 차원이 결정되기 전 문서의 벡터 타입은 `vector(<EMBEDDING_DIM>)` 자리표시자다. 실제 migration 작성 전에 반드시 구체값으로 치환한다.
 9. 로봇 로컬 큐는 중앙 ERD 범위가 아니다. 중앙의 재처리는 시나리오 행의 명령 ID와 상태를 기준으로 한다.
 10. 조회 감사는 MVP 필수가 아니다. 생성·수정·확인·거부·삭제와 관계·권한 변경부터 감사한다.
+11. 휴식 판정의 누움 지속시간, 온도·습도 임계값, 질문 재시도 간격은 운영 설정이다. 데이터베이스 CHECK나 문서의 임의 상수로 고정하지 않고 적용한 정책 버전과 실제 관측값을 결과에 남긴다.
+12. 휴식 중에는 일반 능동 대화·비긴급 알림·자율 시나리오를 중지한다. 다만 호출 감지, 호출 시 안전 확인 후 접근, 낙상·화재 등 안전 감지와 긴급 대응은 백그라운드에서 계속 동작한다.
+
+### 초기 설문 적용 판단
+
+초기 설문은 별도 `survey_answer` 테이블의 수명주기를 만들기보다 등록·대화·기억·돌봄 입력 흐름으로 처리한다. 질문 문구와 분기는 제품 대화 정책이며, 중앙 DB에는 장기적으로 필요한 최종 사실과 그 출처·동의만 저장한다.
+
+| 제안 | 판정 | 적용 방식 |
+| --- | :---: | --- |
+| 전용 설문 답변 테이블을 만들지 않음 | 수용 | `app_user`, `memory`, `care_record`에 원자 사실로 분해한다. 원문은 `conversation.messages`의 7일 정책을 따른다. |
+| 실명·생년월일·성별·연락처·주소는 앱 등록에서 수집 | 수용 | `app_user`에 저장하고 로봇이 반복 질문하지 않는다. 보호자와의 실제 로그인 연결만 `care_relationship`로 만든다. |
+| 일반 개인화·건강·일정·보호자 공유 동의를 분리 | 수용 | 네 동의 상태, 정책 버전, 갱신 시각을 `app_user`에 명시한다. 건강 동의가 없으면 건강·복약 질문과 저장을 건너뛴다. |
+| 권장 12개 질문을 스키마에 고정 | 불수용 | 질문은 버전이 있는 온보딩 대화 정책으로 관리한다. DB에는 `onboarding_version`만 남긴다. |
+| 호칭·대화 방식 | 수용 | 호칭은 `preferred_name`, 대화 방식은 `conversation_preferences` schemaVersion 2에 저장하며 중복 키 `preferredName`은 두지 않는다. |
+| 생활·취향·개인 관계를 기억으로 분해 | 수용 | 한 답변에서 원자 사실별 `memory` 행을 만들고 `DAILY_ROUTINE`을 추가한다. 로그인 보호자가 아닌 가족 이름으로 관계 행을 만들지 않는다. |
+| 질환·불편·알레르기를 돌봄 기록으로 저장 | 수용 | `care_record`의 유형별 DTO와 검증 상태를 사용하고 임베딩하지 않는다. 사용자의 확인은 의료기관 검증과 구분한다. |
+| 약 언급을 바로 현재 복약으로 확정 | 불수용 | 우선 `HEALTH_OBSERVATION/UNVERIFIED`로 남기고 읽어주기·사용자 확인 후 `MEDICATION`, `MEDICATION_SCHEDULE`을 새 행으로 만든다. |
+| 일정의 상대 날짜를 즉시 확정 | 불수용 | `time_zone`으로 절대 시각을 계산해 다시 확인하고 확인 전 `DRAFT/UNVERIFIED`, 확인 후 `ACTIVE/USER_CONFIRMED`로 전이한다. |
+| “없음” 답변을 모두 기억으로 저장 | 일부 수용 | 미응답은 저장하지 않는다. 알레르기·현재 복약처럼 부재 자체가 안전상 중요한 항목만 유형별 명시 필드로 저장한다. |
+
+질문·후속 질문·출처 추적·동의 게이트의 상세 흐름은 [`onboarding-rest-environment-design.md`](./onboarding-rest-environment-design.md)를 따른다.
 
 ### 관계 기반 접근 권한
 
@@ -62,6 +84,9 @@ MVP UI는 어르신당 보호자 등록을 2명까지 안내하지만 DB에는 �
 | 고정 문구 또는 로컬 모델 환영 인사 | `execution_location='LOCAL'`, fallback 여부와 최종 업무 결과만 기록 |
 | 미리 동기화한 오늘의 복약 알림, 기본 음성 명령 | 복약 계획 원본은 중앙, 로컬 실행 결과는 external ID로 멱등 반영 |
 | 로컬 낙상 감지와 음성 상태 확인 | FALL_RESPONSE 최종 단계와 보호자 알림 결과만 기록 |
+| 로컬 Vision의 일정 시간 이상 누움 판정과 `REST_GUARD` 전환 | 프레임별 자세는 저장하지 않고 `REST_OBSERVATION` 시작/종료와 최신 로봇 모드만 멱등 반영 |
+| 호출 감지와 안전 확인 후 어르신에게 접근 | 휴식 중에도 허용하며 이동 명령·최종 결과만 기존 명령/결과 계약으로 기록 |
+| 온습도 측정과 임계값 판정 | `robot`에는 최신값만, 임계 초과·사용자 확인 사건은 `ENVIRONMENT_OBSERVATION`으로 저장 |
 | 안전 조건 충족 시 DEFAULT_POSITION 복귀 | 목적·최종 상태·실패/SAFE_STOP 근거만 기록 |
 | 사람·장애물·센서·지도 불확실 시 안전 정지 | 복귀 명령을 생성하지 않고 `return_status='SAFE_STOP'` 기록 |
 | 발생 이벤트를 로컬 큐에 저장하고 재연결 후 전송 | 로컬 큐 자체는 중앙 ERD에 모델링하지 않음 |
@@ -72,17 +97,17 @@ MVP UI는 어르신당 보호자 등록을 2명까지 안내하지만 DB에는 �
 
 ### 중앙 PostgreSQL 저장 금지 상세
 
-LiDAR 원시 데이터, 카메라 프레임·실시간 영상, 원본 음성 장기 보관, 초당 로봇 좌표, 모터 제어값, 장애물 회피 계산 전 과정, Vision 프레임별 결과, STT 중간 청크, TTS 내부 단계, 전체 HTTP 요청·응답, 전체 프롬프트/응답의 중복 로그, 얼굴 특징·얼굴 임베딩·생체정보는 저장하지 않는다. 디버깅 편의를 이유로 `timeline`, `messages`, `details`, `audit_log`에 우회 저장하는 것도 금지한다.
+LiDAR 원시 데이터, 카메라 프레임·실시간 영상, 원본 음성 장기 보관, 초당 로봇 좌표·자세·온습도, 모터 제어값, 장애물 회피 계산 전 과정, Vision 프레임별 결과, STT 중간 청크, TTS 내부 단계, 전체 HTTP 요청·응답, 전체 프롬프트/응답의 중복 로그, 얼굴 특징·얼굴 임베딩·생체정보는 저장하지 않는다. 디버깅 편의를 이유로 `timeline`, `messages`, `details`, `audit_log`에 우회 저장하는 것도 금지한다.
 
 ### 8개로 통합한 이유와 의도적으로 미룬 정규화
 
-- `app_user`: 어르신과 보호자의 공통 개인정보를 한곳에 둔다. 어르신 로그인 컬럼의 NULL을 허용하는 대신 계정·프로필 분리를 미룬다.
+- `app_user`: 어르신과 보호자의 공통 개인정보, 온보딩 진행, 동의와 핵심 대화 선호를 한곳에 둔다. 어르신 로그인 컬럼의 NULL을 허용하는 대신 계정·프로필·동의 이력 테이블 분리를 미룬다.
 - `care_relationship`: N:M 연결과 우선순위·소수 권한을 한 행으로 관리한다. 역할/권한 기준정보 테이블을 만들지 않는다.
-- `robot`: 장치, 현재 배정, 최신 상태, 지도·waypoint 참조를 합친다. 초당 상태와 배정 이력은 저장하지 않는다.
+- `robot`: 장치, 현재 배정, 최신 모드·온습도, 지도·waypoint 참조를 합친다. 초당 상태·센서 원본과 배정 이력은 저장하지 않는다.
 - `scenario`: 출입 트리거, 주행, Vision 최종 판정, 귀가/낙상 업무 결과를 합친다. 프레임·단계·명령별 자식 테이블을 미룬다.
 - `conversation`: 세션, 최근 메시지, 롤링 요약과 대표 AI 실행 정보를 합친다. 메시지별 FK·통계를 포기한다.
 - `memory`: 사람 관계, 취향, 추억, 검증과 단일 임베딩을 합친다. 여러 모델을 동시 운영하지 않는다.
-- `care_record`: 건강, 복약, 일정, 인지 참고 지표와 보호자 알림을 `record_type`으로 구분한다. NULL이 많은 넓은 행을 의도적으로 허용한다.
+- `care_record`: 건강, 복약, 일정, 휴식, 환경 관찰, 인지 참고 지표와 보호자 알림을 `record_type`으로 구분한다. NULL이 많은 넓은 행을 의도적으로 허용한다.
 - `audit_log`: 도메인별 이력 테이블 대신 공통 논리 참조를 사용한다. FK 무결성보다 민감정보 비복제를 우선한다.
 
 허용하는 중복은 각 업무 결과 행에 저장하는 `model_name`, `model_version`, 요청 ID와 시각 메타데이터다. 이는 별도 AI 실행 테이블 없이 결과의 재현 근거를 남기기 위한 제한된 중복이다. `care_record`의 계획 제목과 실행 결과 제목도 대시보드 가독성을 위해 일부 중복될 수 있다. 반대로 PK, 핵심 FK, 주요 상태·시각, 이메일, 외부 이벤트 ID는 JSONB에 숨기지 않는다.
@@ -96,7 +121,7 @@ LiDAR 원시 데이터, 카메라 프레임·실시간 영상, 원본 음성 장
 | 8개 이하 | 예 |
 | 8개 초과 | **아니오** |
 
-현재 제외·통합한 후보는 `device`, `device_event`, `robot_assignment`, `robot_state`, `navigation_mission`, `vision_result`, `scenario_step`, `conversation_message`, `conversation_summary`, `memory_embedding`, `medication`, `schedule`, `notification`, `ai_execution`, 도메인별 감사 테이블이다. 현재 상태 컬럼, 명령·요청 ID, 제한된 JSONB, 자기참조 FK와 유형별 `care_record` 행으로 처리한다.
+현재 제외·통합한 후보는 `survey_answer`, `consent_history`, `device`, `device_event`, `sensor_reading`, `rest_session`, `robot_assignment`, `robot_state`, `navigation_mission`, `vision_result`, `scenario_step`, `conversation_message`, `conversation_summary`, `memory_embedding`, `medication`, `schedule`, `notification`, `ai_execution`, 도메인별 감사 테이블이다. 현재 상태 컬럼, 명령·요청 ID, 제한된 JSONB, 자기참조 FK와 유형별 `care_record` 행으로 처리한다.
 
 완전한 범용 Transactional Outbox는 이 8개에 포함하지 않는다. MVP에서는 `scenario`의 명령 ID와 `*_status=REQUESTED`를 커밋한 뒤 해당 행을 재조회하여 동일 명령 ID로 재발행한다. 여러 채널·다수 메시지·장기 재시도가 필요해 이 방식의 누락 또는 잠금 경합이 측정되면 Outbox를 우선 분리해야 한다.
 
@@ -120,6 +145,9 @@ LiDAR 원시 데이터, 카메라 프레임·실시간 영상, 원본 음성 장
 | AI 모델·실행 정보 | 결과 행에 최소 메타데이터 중복 | 결과와 모델의 근거를 한 번에 읽는다. 횡단 장애 분석이 실제 요구가 되면 `ai_execution`으로 분리한다. |
 | 낙상사고와 대응 타임라인 | `scenario` + `care_record` | 사고의 굵은 단계는 scenario, 보호자별 전달 결과는 care_record다. 대응 행위 독립 조회가 늘면 분리한다. |
 | 보호자 알림과 전달 결과 | `care_record` 통합 | 수신자별 한 행과 `attempt_count`로 시작한다. 채널·재시도별 이력이 필요하면 분리한다. |
+| 초기 설문과 답변 | 기존 세 테이블로 분해 | 온보딩 진행·동의는 app_user, 장기 개인화는 memory, 건강·일정은 care_record다. 설문 버전별 통계·재개가 복잡해질 때만 세션/답변 테이블을 검토한다. |
+| 휴식 상태 구간 | `robot.current_mode` + `care_record` | 로봇은 최신 `REST_GUARD`, 중앙에는 임계시간을 넘긴 시작/종료 사건만 둔다. 프레임별 분석이나 수면 통계가 필요해지면 분리한다. |
+| 온습도 센서 | `robot` 최신값 + `care_record` 임계 사건 | 현재 질문에는 최신 스냅샷이면 충분하다. 시계열 분석·장치 보정·다중 센서가 필요해지면 전용 저장소/테이블을 분리한다. |
 
 ## D. MVP 물리 ERD
 
@@ -130,7 +158,14 @@ erDiagram
         varchar user_type
         varchar name
         varchar email
+        varchar preferred_name
         jsonb conversation_preferences
+        varchar onboarding_status
+        varchar time_zone
+        varchar personalization_consent_status
+        varchar health_data_consent_status
+        varchar schedule_consent_status
+        varchar guardian_sharing_consent_status
         varchar status
         timestamptz created_at
         timestamptz updated_at
@@ -151,6 +186,9 @@ erDiagram
         varchar status
         varchar current_mode
         numeric battery_level
+        numeric ambient_temperature_c
+        numeric ambient_humidity_percent
+        timestamptz ambient_observed_at
         varchar entrance_waypoint
         varchar default_waypoint
         boolean is_active
@@ -193,6 +231,8 @@ erDiagram
         uuid senior_id FK
         uuid parent_record_id FK
         uuid scenario_id FK
+        uuid source_conversation_id FK
+        uuid source_message_id
         uuid recipient_guardian_id FK
         uuid created_by_user_id FK
         varchar record_type
@@ -225,6 +265,7 @@ erDiagram
     APP_USER o|--o{ CARE_RECORD : "receives notification"
     APP_USER o|--o{ CARE_RECORD : "creates"
     SCENARIO o|--o{ CARE_RECORD : "causes"
+    CONVERSATION o|--o{ CARE_RECORD : "sources"
     CARE_RECORD o|--o{ CARE_RECORD : "parent of"
     APP_USER o|--o{ AUDIT_LOG : "acts"
 ```
@@ -263,7 +304,17 @@ erDiagram
 | `email` | `varchar(320)` | Y | — | 활성 보호자 `lower(email)` 부분 UNIQUE | 보호자 로그인 식별자 | Y | 사용자 |
 | `password_hash` | `varchar(255)` | Y | — | GUARDIAN이면 필수 CHECK | 단방향 비밀번호 해시. 평문 금지 | 인증 | 사용자, 삭제 시 즉시 제거 |
 | `preferred_name` | `varchar(100)` | Y | — | — | 로봇이 부를 호칭 | Y | 사용자 |
-| `conversation_preferences` | `jsonb` | N | `{"schemaVersion":1}` | JSON object CHECK | 제한된 대화 선호 | Y | 사용자 |
+| `conversation_preferences` | `jsonb` | N | `{"schemaVersion":2}` | JSON object CHECK | 제한된 대화 선호; `preferred_name` 중복 금지 | Y | 사용자 |
+| `onboarding_status` | `varchar(20)` | N | `NOT_STARTED` | CHECK `NOT_STARTED, IN_PROGRESS, COMPLETED, DECLINED` | 초기 온보딩 진행 상태 | Y | 사용자/감사 정책 |
+| `onboarding_version` | `varchar(50)` | Y | — | COMPLETED이면 필수 | 적용한 질문·분기 정책 버전 | N | 사용자/감사 정책 |
+| `onboarding_completed_at` | `timestamptz` | Y | — | COMPLETED이면 필수 | 온보딩 완료 시각 | Y | 사용자/감사 정책 |
+| `time_zone` | `varchar(64)` | N | `Asia/Seoul` | IANA time zone 서비스 검증 | 상대 날짜·지역 시간 해석 기준 | Y | 사용자 |
+| `personalization_consent_status` | `varchar(20)` | N | `NOT_ASKED` | 동의 상태 CHECK | 일반 개인화 저장 동의 | Y | 사용자/감사 정책 |
+| `health_data_consent_status` | `varchar(20)` | N | `NOT_ASKED` | 동의 상태 CHECK | 건강·복약정보 저장 동의 | Y | 사용자/감사 정책 |
+| `schedule_consent_status` | `varchar(20)` | N | `NOT_ASKED` | 동의 상태 CHECK | 일정·알림 생성 동의 | Y | 사용자/감사 정책 |
+| `guardian_sharing_consent_status` | `varchar(20)` | N | `NOT_ASKED` | 동의 상태 CHECK | 보호자 공유 동의; 관계 권한과 별도 | Y | 사용자/감사 정책 |
+| `consent_policy_version` | `varchar(50)` | Y | — | GRANTED가 하나라도 있으면 필수 | 동의 문구·정책 버전 | N | 감사 정책 |
+| `consent_updated_at` | `timestamptz` | Y | — | 동의 상태 변경 시 필수 | 마지막 동의 변경 시각 | Y | 감사 정책 |
 | `status` | `varchar(20)` | N | `ACTIVE` | CHECK `ACTIVE, SUSPENDED, WITHDRAWN` | 서비스 상태 | N | 사용자/감사 정책 |
 | `created_at` | `timestamptz` | N | `now()` | — | 생성 시각 | N | 행과 동일 |
 | `updated_at` | `timestamptz` | N | `now()` | 서비스가 갱신 | 최종 수정 시각 | N | 행과 동일 |
@@ -271,6 +322,8 @@ erDiagram
 삭제 정책: `WITHDRAWN`은 복구 가능한 비활성 상태다. 개인정보 삭제 요청이 확정되면 연결·법적 보존 여부를 확인한 뒤 개인정보와 인증정보를 물리 삭제/비식별화한다. `password_hash`는 복구용으로 보존하지 않는다. 어르신 삭제가 연관 기억·대화·임베딩 삭제 작업을 시작한다.
 
 DB CHECK 권장식: `user_type='SENIOR' OR status='WITHDRAWN' OR (email IS NOT NULL AND password_hash IS NOT NULL)`. 따라서 서비스 중인 보호자는 인증정보가 필수지만 탈퇴 tombstone은 이메일·해시를 제거할 수 있다. 사용자 유형을 참조하는 FK의 역할 적합성은 교차 행 CHECK로 표현할 수 없으므로 Spring 트랜잭션에서 검증한다.
+
+동의 상태 공통값은 `NOT_ASKED`, `GRANTED`, `DENIED`, `REVOKED`다. 동의 철회는 과거 업무 행을 조용히 덮어쓰지 않고 신규 수집·공유를 즉시 중지한 뒤 보존·삭제 작업을 실행하며, 변경한 필드명과 정책 버전을 `audit_log`에 기록한다. `guardian_sharing_consent_status=GRANTED`만으로 보호자 접근 권한이 생기지 않으며 활성 관계·permissions·memory visibility를 모두 통과해야 한다.
 
 ### `care_relationship`
 
@@ -304,13 +357,17 @@ UNIQUE는 `(senior_id, guardian_id)` 전체 조합에 둬 종료 후 재연결 �
 | `serial_number` | `varchar(100)` | N | — | UNIQUE | 제조/등록 시리얼 | 간접 | 로봇 |
 | `name` | `varchar(100)` | N | — | — | 화면 표시명 | N | 로봇 |
 | `status` | `varchar(20)` | N | `REGISTERED` | CHECK `REGISTERED, ACTIVE, MAINTENANCE, RETIRED` | 장치 수명 상태 | N | 로봇 |
-| `current_mode` | `varchar(40)` | N | `IDLE` | 서비스 허용값 | 최신 업무 모드 | 간접 | 최신값만 |
+| `current_mode` | `varchar(40)` | N | `IDLE` | CHECK `IDLE, SCENARIO_ACTIVE, REST_GUARD, SAFE_STOP` | 최신 업무 모드 | 간접 | 최신값만 |
 | `battery_level` | `numeric(5,2)` | Y | — | CHECK 0~100 | 최신 배터리 백분율 | N | 최신값만 |
 | `last_seen_at` | `timestamptz` | Y | — | — | 마지막 정상 통신 수신 | 간접 | 최신값만 |
 | `map_version` | `varchar(100)` | Y | — | — | 로봇이 사용하는 지도 버전 참조 | 간접 | 배정 기간 |
 | `entrance_waypoint` | `varchar(200)` | Y | — | 활성 배정 시 서비스 검증 | Nav2 현관 waypoint 키 | Y | 배정 기간 |
 | `default_waypoint` | `varchar(200)` | Y | — | 활성 배정 시 서비스 검증 | 안전 확인 후 복귀할 기본 위치 키 | Y | 배정 기간 |
 | `current_waypoint` | `varchar(200)` | Y | — | — | 최신 의미 있는 위치 키; 실시간 pose 아님 | Y | 최신값만 |
+| `ambient_temperature_c` | `numeric(5,2)` | Y | — | CHECK `-40~85` | 최신 실내 온도 스냅샷 | 파생 | 최신값만 |
+| `ambient_humidity_percent` | `numeric(5,2)` | Y | — | CHECK `0~100` | 최신 상대습도 스냅샷 | 파생 | 최신값만 |
+| `ambient_observed_at` | `timestamptz` | Y | — | 온도·습도 중 하나가 있으면 필수 | 최신 온습도 관측 시각 | 간접 | 최신값만 |
+| `ambient_sensor_code` | `varchar(100)` | Y | — | 등록 장치 코드 서비스 검증 | 최신값을 만든 센서 코드; device FK 없음 | 간접 | 최신값만 |
 | `assigned_at` | `timestamptz` | Y | — | 활성 배정 시 필수 | 현재 배정 시작 | Y | 배정 기간 |
 | `unassigned_at` | `timestamptz` | Y | — | 비활성화 시 사용 | 배정 종료 | Y | 배정/감사 정책 |
 | `is_active` | `boolean` | N | `false` | — | 현재 배정 활성 여부 | N | 로봇 |
@@ -319,7 +376,7 @@ UNIQUE는 `(senior_id, guardian_id)` 전체 조합에 둬 종료 후 재연결 �
 
 활성 로봇은 `UNIQUE (senior_id) WHERE is_active AND senior_id IS NOT NULL`로 어르신당 한 대만 허용한다. 한 행의 `senior_id`는 하나뿐이므로 로봇 한 대의 동시 복수 배정도 불가능하다. CHECK는 `NOT is_active OR (senior_id IS NOT NULL AND assigned_at IS NOT NULL AND unassigned_at IS NULL)`를 권장한다.
 
-삭제 정책: 로봇 폐기는 `status=RETIRED`, 배정 해제는 `is_active=false`로 처리한다. 사용자 삭제 시 로봇 행은 유지하되 `senior_id`와 주거공간을 유추할 waypoint를 제거한다. 초당 상태·pose 이력은 생성하지 않는다.
+삭제 정책: 로봇 폐기는 `status=RETIRED`, 배정 해제는 `is_active=false`로 처리한다. 사용자 삭제 시 로봇 행은 유지하되 `senior_id`와 주거공간을 유추할 waypoint를 제거한다. 초당 상태·pose·온습도 이력은 생성하지 않는다.
 
 로봇 교체는 기존 로봇 행의 `is_active=false`, `unassigned_at`을 먼저 기록하고 새 로봇 행을 등록·활성화하는 하나의 트랜잭션으로 처리한다. 기존 행의 serial을 새 장치 값으로 덮어쓰지 않는다. 재배정 이력 조회 요구가 없으므로 동일 물리 로봇의 과거 배정 기간은 1차 모델에서 완전하게 보존하지 않는다.
 
@@ -441,13 +498,13 @@ UNIQUE는 `(senior_id, guardian_id)` 전체 조합에 둬 종료 후 재연결 �
 | `created_at` | `timestamptz` | N | `now()` | — | 생성 시각 | N | 기억 |
 | `updated_at` | `timestamptz` | N | `now()` | 서비스가 갱신 | 최종 변경 | N | 기억 |
 
-`memory_type` 허용값은 `PERSONAL_RELATIONSHIP`, `PREFERENCE`, `HOBBY`, `LIFE_EVENT`, `FAMILY_MEMORY`, `EMOTIONAL_EVENT`, `CONVERSATION_SUMMARY`, `OTHER`다. 검증 상태는 `UNVERIFIED`, `AUTO_ACCEPTED`, `USER_CONFIRMED`, `GUARDIAN_CONFIRMED`, `REJECTED`다.
+`memory_type` 허용값은 `PERSONAL_RELATIONSHIP`, `PREFERENCE`, `HOBBY`, `DAILY_ROUTINE`, `LIFE_EVENT`, `FAMILY_MEMORY`, `EMOTIONAL_EVENT`, `CONVERSATION_SUMMARY`, `OTHER`다. 검증 상태는 `UNVERIFIED`, `AUTO_ACCEPTED`, `USER_CONFIRMED`, `GUARDIAN_CONFIRMED`, `REJECTED`다.
 
 삭제 정책: 거부는 검증 상태, 분쟁·대체·만료·삭제는 생명주기 상태로 별도 기록한다. 삭제 tombstone은 `content`, `embedding`, 사람 이름·관계 설명을 NULL로 만들고 `lifecycle_status=DELETED`, `purged_at`을 기록한다. 주소, 전화번호, 약 복용량, 인증정보, 로봇 좌표는 애초에 임베딩하지 않는다.
 
 ### `care_record`
 
-목적: 건강·복약·일정·인지 참고 지표·보호자 알림을 유형별 독립 행으로 저장하고 부모 행으로 계획과 결과를 연결한다.
+목적: 건강·복약·일정·휴식·환경 관찰·인지 참고 지표·보호자 알림을 유형별 독립 행으로 저장하고 부모 행으로 계획과 결과를 연결한다.
 
 | 컬럼 | PostgreSQL 타입 | NULL | 기본값 | 키/제약 | 설명 | 민감정보 | 보존 |
 | --- | --- | :---: | --- | --- | --- | :---: | --- |
@@ -455,16 +512,18 @@ UNIQUE는 `(senior_id, guardian_id)` 전체 조합에 둬 종료 후 재연결 �
 | `senior_id` | `uuid` | N | — | FK→`app_user.id` | 대상 어르신 | Y | 유형별 정책 |
 | `parent_record_id` | `uuid` | Y | — | self FK, 자기 자신 금지 | 계획→알림→실행/알림 전달 연결 | Y | 부모와 연계 |
 | `scenario_id` | `uuid` | Y | — | FK→`scenario.id` | 낙상 등 원인 시나리오 | 간접 | 유형별 정책 |
+| `source_conversation_id` | `uuid` | Y | — | FK→`conversation.id` | 대화에서 추출한 건강·복약·일정 후보의 출처 세션 | 간접 | 유형별 정책 |
+| `source_message_id` | `uuid` | Y | — | 논리 참조 | `conversation.messages.items[].messageId`; 물리 FK 없음 | 간접 | 유형별 정책 |
 | `recipient_guardian_id` | `uuid` | Y | — | FK→`app_user.id` | 알림 실제 수신 보호자 | Y | 알림/안전 정책 |
-| `external_event_id` | `varchar(64)` | Y | — | 부분 UNIQUE, 형식 allowlist | 오프라인 복약/안전 결과 멱등 키 원문 | 간접 | 행과 동일 |
-| `record_type` | `varchar(40)` | N | — | 허용값 CHECK | 건강·약물·일정·실행·알림 종류 | Y | 유형별 정책 |
+| `external_event_id` | `varchar(64)` | Y | — | 부분 UNIQUE, 형식 allowlist | 오프라인 복약·안전·휴식·환경 결과 멱등 키 원문 | 간접 | 행과 동일 |
+| `record_type` | `varchar(40)` | N | — | 허용값 CHECK | 건강·약물·일정·휴식·환경·실행·알림 종류 | Y | 유형별 정책 |
 | `title` | `varchar(200)` | N | — | — | 대시보드 표시 제목 | Y | 유형별 정책 |
 | `description` | `text` | Y | — | 최소 정보 원칙 | 사용자/보호자 설명 | Y | 유형별 정책/삭제 검토 |
 | `details` | `jsonb` | N | — | JSON object CHECK, 서비스 필수 DTO | record_type별 제한 부가정보 | Y | 유형별 정책 |
 | `status` | `varchar(30)` | N | `ACTIVE` | 유형별 서비스 허용값 | 계획·실행·전달 상태 | Y | 유형별 정책 |
 | `source_type` | `varchar(30)` | N | — | CHECK `USER, GUARDIAN, ROBOT, AI, SYSTEM` | 정보 출처 | Y | 유형별 정책 |
 | `confidence` | `numeric(5,4)` | Y | — | CHECK 0~1 | AI/센서 관찰 신뢰도 | 파생 | 유형별 정책 |
-| `verification_status` | `varchar(30)` | N | `UNVERIFIED` | 서비스 허용값 | 확정 여부 | Y | 유형별 정책/감사 |
+| `verification_status` | `varchar(30)` | N | `UNVERIFIED` | CHECK `UNVERIFIED, USER_CONFIRMED, GUARDIAN_CONFIRMED, DOCUMENT_VERIFIED, REJECTED` | 사용자 진술 확인과 문서 검증을 구분한 확정 여부 | Y | 유형별 정책/감사 |
 | `scheduled_at` | `timestamptz` | Y | — | 일정 유형에서 사용 | 예정 시각 | Y | 종료 후 일반 90일 |
 | `recurrence` | `jsonb` | Y | — | JSON object CHECK | 반복 규칙; 실행 이력 아님 | Y | 계획 존속 |
 | `occurred_at` | `timestamptz` | Y | — | 결과 유형에서 사용 | 실제 사건/복용 발생 시각 | Y | 유형별 정책 |
@@ -485,11 +544,13 @@ UNIQUE는 `(senior_id, guardian_id)` 전체 조합에 둬 종료 후 재연결 �
 | `created_at` | `timestamptz` | N | `now()` | — | 생성 시각 | N | 행과 동일 |
 | `updated_at` | `timestamptz` | N | `now()` | 서비스가 갱신 | 최종 변경 | N | 행과 동일 |
 
-`record_type`은 `HEALTH_CONDITION`, `ALLERGY`, `PHYSICAL_LIMITATION`, `MEDICATION`, `MEDICATION_SCHEDULE`, `MEDICATION_REMINDER`, `MEDICATION_TAKEN`, `APPOINTMENT`, `PERSONAL_SCHEDULE`, `HEALTH_OBSERVATION`, `COGNITIVE_ASSESSMENT`, `GUARDIAN_NOTIFICATION`으로 시작한다.
+`record_type`은 `HEALTH_CONDITION`, `ALLERGY`, `PHYSICAL_LIMITATION`, `MEDICATION`, `MEDICATION_SCHEDULE`, `MEDICATION_REMINDER`, `MEDICATION_TAKEN`, `APPOINTMENT`, `PERSONAL_SCHEDULE`, `HEALTH_OBSERVATION`, `REST_OBSERVATION`, `ENVIRONMENT_OBSERVATION`, `COGNITIVE_ASSESSMENT`, `GUARDIAN_NOTIFICATION`으로 시작한다.
 
-삭제·보존 정책: 해소된 `HEALTH_OBSERVATION`은 30일, 미해소 관찰은 90일 후 재확인한다. 종료된 일반 일정·실행 결과는 기본 90일이다. 확정 질환·알레르기·복약 기준정보는 유효한 동안 유지하고 변경·삭제를 감사한다. 인지 결과에는 의료 진단이 아니라 참고 지표임을 `details`에 구조화한다. 낙상 알림은 안전 정책을 따른다. 사용자 삭제 시 법적 보존 근거가 없는 건강 본문과 JSONB를 물리 제거한다.
+삭제·보존 정책: 해소된 `HEALTH_OBSERVATION`은 30일, 미해소 관찰은 90일 후 재확인한다. `REST_OBSERVATION`과 `ENVIRONMENT_OBSERVATION`은 일반 90일을 기본으로 하되 원시 프레임·센서 시계열은 저장하지 않는다. 종료된 일반 일정·실행 결과는 기본 90일이다. 확정 질환·알레르기·복약 기준정보는 유효한 동안 유지하고 변경·삭제를 감사한다. 인지 결과에는 의료 진단이 아니라 참고 지표임을 `details`에 구조화한다. 낙상 알림은 안전 정책을 따른다. 사용자 삭제 시 법적 보존 근거가 없는 건강 본문과 JSONB를 물리 제거한다.
 
 계획과 실행 무결성: `MEDICATION_SCHEDULE` 행을 수정해 `TAKEN`으로 만들지 않는다. 알림·복용·미응답은 별도 행으로 생성하고 `parent_record_id`로 계획을 가리킨다. `GUARDIAN_NOTIFICATION`은 `(parent_record_id, recipient_guardian_id, record_type)` 부분 UNIQUE로 동일 보호자 중복 알림 행을 막고 재시도는 `attempt_count`를 올린다.
+
+대화 출처 무결성: `source_conversation_id`가 있으면 동일 어르신의 대화여야 하고 원문 보존 중에는 `source_message_id`가 해당 messages에 존재해야 한다. 원문 만료 후에도 출처 세션 ID와 검증 상태는 유지하되 대화 본문을 `details`, `description`, `audit_log`로 복제하지 않는다.
 
 ### `audit_log`
 
@@ -520,7 +581,7 @@ MVP에서는 개인정보 삭제가 무심코 안전·감사 데이터를 연쇄
 | 소유자 `senior_id` in relationship/scenario/conversation/memory/care_record | 기본 `RESTRICT` | 삭제 오케스트레이션이 본문·임베딩·법적 보존을 먼저 판정해야 한다. |
 | `robot.senior_id` | `ON DELETE SET NULL` | 장치 자산은 사용자와 독립적으로 존속할 수 있다. 삭제 오케스트레이션이 먼저 `is_active=false`, `unassigned_at`과 waypoint 제거를 커밋해야 활성 배정 CHECK와 충돌하지 않는다. |
 | `conversation.scenario_id`, `care_record.scenario_id` | `ON DELETE SET NULL` | 대화 요약·돌봄 결과가 시나리오보다 오래 남을 수 있다. |
-| `memory.source_conversation_id` | `ON DELETE SET NULL` | 원문 만료 때는 conversation 행을 유지한다. 세션 자체의 물리 삭제 때만 출처 FK가 사라진다. |
+| `memory.source_conversation_id`, `care_record.source_conversation_id` | `ON DELETE SET NULL` | 원문 만료 때는 conversation 행을 유지한다. 세션 자체의 물리 삭제 때만 출처 FK가 사라진다. |
 | `care_record.recipient_guardian_id`, `created_by_user_id`, `audit_log.actor_user_id` | `ON DELETE SET NULL` | 결과/감사 행은 남기되 삭제 사용자의 직접 식별자를 제거한다. |
 | `parent_record_id`, `superseded_by_id` 자기참조 | 기본 `RESTRICT` | 계획-결과와 기억 대체 계보를 보존한 뒤 명시적으로 정리한다. |
 
@@ -532,24 +593,28 @@ MVP에서는 개인정보 삭제가 무심코 안전·감사 데이터를 연쇄
 
 ### `app_user.conversation_preferences`
 
-필수 키는 `schemaVersion: integer`다. 나머지는 선택 키이며 범위는 애플리케이션에서 검증한다.
+필수 키는 `schemaVersion: integer`다. schemaVersion 2부터 호칭은 `app_user.preferred_name`만 원본으로 사용하고 JSON의 `preferredName`은 허용하지 않는다. 나머지는 선택 키이며 범위는 애플리케이션에서 검증한다.
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "responseLength": "SHORT",
+  "speechRate": "SLOW",
+  "speechVolume": "LOUD",
   "proactiveSpeechLevel": 2,
   "reminiscenceEnabled": true,
   "humorLevel": 1,
   "healthSuggestionSensitivity": "CAUTIOUS",
   "needsRepeatedExplanation": false,
   "preferredConversationWindows": ["09:00-11:00", "18:00-20:00"],
-  "preferredName": "봄이 할머니"
+  "defaultReminderLeadMinutes": 60,
+  "avoidedTopics": []
 }
 ```
 
 - 허용 타입: enum string, 작은 범위 integer, boolean, 짧은 string 배열.
 - 금지: 진단명, 주소·전화번호, 약 복용량, 대화 원문, 얼굴/음성 특징, 인증정보, 고정 인간군상 분류.
+- schemaVersion 1 reader는 기존 데이터를 읽기 위해 유지하되 새 쓰기는 v2만 사용한다. v1의 `preferredName`이 있으면 `app_user.preferred_name`과 충돌 여부를 확인한 뒤 제거한다.
 - 자주 필터링하는 선호가 생기면 일반 컬럼으로 승격한다.
 
 ### `care_relationship.permissions`
@@ -663,6 +728,42 @@ MVP에서는 개인정보 삭제가 무심코 안전·감사 데이터를 연쇄
 }
 ```
 
+휴식 구간은 프레임별 자세가 아니라 임계시간을 넘긴 시작·종료와 적용 정책만 남긴다.
+
+```json
+{
+  "schemaVersion": 1,
+  "recordType": "REST_OBSERVATION",
+  "restState": "RESTING",
+  "detectionMethod": "VISION_POSTURE_DURATION",
+  "posture": "LYING",
+  "detectionDurationSeconds": 600,
+  "policyVersion": "rest-policy-v1",
+  "endedAt": null,
+  "backgroundCapabilities": [
+    "CALL_DETECTION",
+    "SAFE_APPROACH_ON_CALL",
+    "SAFETY_MONITORING",
+    "EMERGENCY_RESPONSE"
+  ]
+}
+```
+
+온습도는 현재값 갱신과 별개로 임계 초과 또는 사용자 확인이 있는 사건만 기록한다.
+
+```json
+{
+  "schemaVersion": 1,
+  "recordType": "ENVIRONMENT_OBSERVATION",
+  "temperatureC": 29.2,
+  "humidityPercent": 72.0,
+  "comfortAssessment": "TOO_HOT",
+  "thresholdReason": "TEMPERATURE_HIGH",
+  "policyVersion": "ambient-policy-v1",
+  "userResponse": "조금 더워"
+}
+```
+
 보호자 알림에는 채널별 비밀값 대신 업무 결과만 둔다.
 
 ```json
@@ -676,8 +777,8 @@ MVP에서는 개인정보 삭제가 무심코 안전·감사 데이터를 연쇄
 }
 ```
 
-- 허용: record type별 소수의 구조화된 부가정보. 약물명·용량은 care_record의 민감 건강정보로 저장할 수 있지만 **임베딩하지 않는다**.
-- 금지: 비밀번호·토큰, 보호자 전화/이메일 복제, 대화 원문, 얼굴·생체정보, 전체 모델 응답·HTTP body, 범용 임의 이벤트 payload.
+- 허용: record type별 소수의 구조화된 부가정보. 약물명·용량은 care_record의 민감 건강정보로 저장할 수 있지만 **임베딩하지 않는다**. 휴식·환경 기록은 적용한 임계 정책 버전과 최종 관측값만 둔다.
+- 금지: 비밀번호·토큰, 보호자 전화/이메일 복제, 대화 원문, 얼굴·생체정보, 카메라 프레임·자세 좌표·초당 온습도 배열, 전체 모델 응답·HTTP body, 범용 임의 이벤트 payload.
 - `recordType`별 DTO와 필수 키가 달라야 하며 한 JSON에 여러 도메인 구조를 섞지 않는다.
 
 ### `care_record.recurrence`
@@ -729,9 +830,10 @@ PostgreSQL은 FK 인덱스를 자동 생성하지 않으므로 아래 인덱스�
 | `ix_care_record_senior_recent` | `(senior_id, occurred_at DESC)` WHERE `occurred_at IS NOT NULL` | 최근 실행·관찰·인지 결과 |
 | `ix_care_record_parent` | `(parent_record_id, created_at)` WHERE NOT NULL | 계획→알림→복용/미응답 타임라인 |
 | `ix_care_record_scenario` | `(scenario_id, created_at)` WHERE NOT NULL | 낙상 시나리오의 보호자 알림 타임라인 |
+| `ix_care_record_source_conversation` | `(source_conversation_id)` WHERE NOT NULL | 대화에서 추출한 건강·복약·일정 후보의 출처 조회·삭제 전파 |
 | `ix_care_record_recipient_pending` | `(recipient_guardian_id, status, created_at DESC)` WHERE `record_type='GUARDIAN_NOTIFICATION'` | 보호자별 전달·응답·확인 및 미확인 알림 |
 | `uq_care_record_notification_recipient` | UNIQUE `(parent_record_id, recipient_guardian_id, record_type)` WHERE `record_type='GUARDIAN_NOTIFICATION'` | 같은 사고/알림의 보호자별 중복 행 방지 |
-| `uq_care_record_external_event` | UNIQUE `(external_event_id)` WHERE NOT NULL | 오프라인 복약·안전 결과 중복 방지 |
+| `uq_care_record_external_event` | UNIQUE `(external_event_id)` WHERE NOT NULL | 오프라인 복약·안전·휴식·환경 결과 중복 방지 |
 | `uq_care_record_ai_request` | UNIQUE `(ai_request_id)` WHERE NOT NULL | 인지/관찰 AI 결과 중복 적용 방지 |
 | `ix_care_record_created_by` | `(created_by_user_id, created_at DESC)` WHERE NOT NULL | 사용자 생성 기록 추적 |
 | `ix_audit_actor_time` | `(actor_user_id, occurred_at DESC)` WHERE NOT NULL | 행위자별 감사 조회 |
@@ -755,6 +857,8 @@ PostgreSQL은 FK 인덱스를 자동 생성하지 않으므로 아래 인덱스�
 | 조회 | 접근 경로 | JSONB 전체 스캔 여부 |
 | --- | --- | :---: |
 | 활성 로봇과 현관·기본 위치 | `uq_robot_active_senior` → robot 한 행 | 없음 |
+| 온보딩·동의 게이트 | app_user PK → onboarding/consent 일반 컬럼 | 없음 |
+| 최신 온습도와 관측 시각 | `uq_robot_active_senior` → robot ambient 일반 컬럼 | 없음 |
 | 출입 이벤트의 전체 귀가 결과 | `uq_scenario_external_event` → scenario 한 행, conversation 선택 조인 | 없음 |
 | 최근 12턴과 현재 요약 | `ix_conversation_senior_recent` → 한 행의 `messages.items` | 제한된 한 행만 파싱 |
 | 현재 주제 관련 활성 기억 top K | `ix_memory_senior_searchable` + exact vector 정렬 + 정책 재점수 | 없음 |
@@ -766,6 +870,7 @@ PostgreSQL은 FK 인덱스를 자동 생성하지 않으므로 아래 인덱스�
 | 기억 출처와 검증 상태 | memory PK → conversation FK; messageId는 원문 보존 중 논리 탐색 | 한 대화 행만 파싱 |
 | 중복 센서 이벤트 기존 결과 | `uq_scenario_external_event` | 없음 |
 | 낙상→보호자별 확인 타임라인 | scenario PK → `ix_care_record_scenario` | timeline 한 행만 파싱 |
+| 현재 휴식 구간과 로봇 제한 모드 | robot.current_mode + `ix_care_record_senior_recent`의 REST_OBSERVATION | 현재 관찰 details 한 행만 파싱 |
 | 관계·복약 변경 감사 | `ix_audit_target_time` | 없음 |
 | AI 모델·버전·요청·실패 조회 | 결과 테이블의 일반 컬럼 | 없음 |
 
@@ -828,6 +933,13 @@ stateDiagram-v2
 - 생성은 `NOT_STARTED → RUNNING → SUCCEEDED`; 실패 시 허용된 fallback을 쓰면 `fallback_used=true`와 최종 성공 상태를 남기고, fallback도 실패하면 `FAILED`다.
 - `raw_messages_expires_at` 도달은 대화 상태 전이가 아니다. 원문 purge 작업이 JSON items를 비우고 `raw_messages_purged_at`만 기록한다.
 
+### 온보딩·동의
+
+- 온보딩: `NOT_STARTED → IN_PROGRESS → COMPLETED`; 질문을 원하지 않으면 `DECLINED`다. 동의가 일부 거부돼도 허용된 질문을 마치면 `COMPLETED`일 수 있다.
+- 각 동의: `NOT_ASKED → GRANTED | DENIED`; 허용 후 철회는 `GRANTED → REVOKED`, 다시 동의하면 최신 정책을 보여준 뒤 `REVOKED | DENIED → GRANTED`로 전이한다.
+- 건강·복약 질문 8~11은 `health_data_consent_status=GRANTED`일 때만 수행·저장한다. 일정 생성은 `schedule_consent_status=GRANTED`, 보호자 공유는 별도로 `guardian_sharing_consent_status=GRANTED`이면서 관계 권한을 통과해야 한다.
+- 한 답변에서 여러 사실이 나오면 여러 `memory`/`care_record` 행으로 분리하며, 대화 출처 ID와 검증 상태를 함께 남긴다.
+
 ### 기억 검증·공개·삭제
 
 - 검증: `UNVERIFIED → AUTO_ACCEPTED | USER_CONFIRMED | GUARDIAN_CONFIRMED | REJECTED`.
@@ -835,6 +947,14 @@ stateDiagram-v2
 - 충돌 기억은 기존 본문을 덮지 않는다. 새 행을 만든 뒤 기존 행의 `superseded_by_id`와 상태를 원자적으로 갱신한다.
 - 공개 범위 `PRIVATE → SHARED_WITH_PRIMARY → SHARED_WITH_GUARDIANS` 변경은 독립적인 검증/생명주기 전이가 아니며 모두 감사한다.
 - 삭제는 본문·임베딩·관계 설명을 제거한 뒤 `DELETED` tombstone만 남긴다.
+
+### 휴식 보호와 온습도 인지
+
+- Vision이 설정된 지속시간 이상 `LYING`을 판정하면 고유 `eventId`의 `REST_STATE_CHANGED/RESTING`을 발행하고 Backend는 `robot.current_mode=REST_GUARD`와 `REST_OBSERVATION/ACTIVE`를 멱등 반영한다.
+- 휴식 중 일반 능동 대화·비긴급 알림·자율 시나리오는 시작하지 않는다. 호출 감지, 안전 감지, 긴급 대응, 호출 시 안전 확인 후 접근은 계속 허용한다.
+- 기상 판정 또는 명시적 해제 시 `REST_STATE_CHANGED/AWAKE`로 같은 휴식 행을 `COMPLETED` 처리하고 `details.endedAt`을 기록한다. 프레임별 자세나 초당 분류 결과는 중앙에 쓰지 않는다.
+- 온습도 이벤트는 `robot.ambient_*` 최신 스냅샷을 갱신한다. 정책 임계값을 넘었거나 사용자가 “덥다/춥다/습하다/건조하다”라고 확인한 경우에만 `ENVIRONMENT_OBSERVATION`을 새로 만든다.
+- 센서 측정만으로 사용자의 건강 상태를 진단하지 않는다. 환경 질문의 사용자 응답은 해당 관찰의 제한된 `details.userResponse`에 두고, 장기 취향으로 확정할 때만 별도 `memory.PREFERENCE`를 만든다.
 
 ### 일정·복약 실행
 
@@ -858,14 +978,14 @@ stateDiagram-v2
 | 순서 | 테이블/기능 | 구현 내용 | 완료 기준 |
 | ---: | --- | --- | --- |
 | 0 | 공통 결정 | 상태값 목록, UTC 변환, UUID 생성 규칙, JSON DTO 버전, `<EMBEDDING_DIM>` 결정 절차 확정 | DB 상태와 MQTT/API 상태 매핑표 승인 |
-| 1 | `app_user`, `care_relationship`, 최소 `audit_log` | 어르신/보호자 등록, 로그인 보호자 이메일 UNIQUE, 활성 관계·PRIMARY 제약, 관계 기반 authorization | 연결되지 않은 보호자의 조회가 403이고 PRIMARY 중복이 DB에서 거부됨 |
-| 2 | `robot` | 로봇 등록, 어르신 현재 배정, 현관·기본 waypoint, last_seen과 배터리 | 어르신별 활성 로봇 한 대 조회 및 이중 배정 거부 |
+| 1 | `app_user`, `care_relationship`, 최소 `audit_log` | 어르신/보호자 등록, 온보딩·동의 게이트, 로그인 보호자 이메일 UNIQUE, 활성 관계·PRIMARY 제약, 관계 기반 authorization | 동의 없는 건강 저장·공유가 거부되고 연결되지 않은 보호자의 조회가 403이며 PRIMARY 중복이 DB에서 거부됨 |
+| 2 | `robot` | 로봇 등록, 어르신 현재 배정, 현관·기본 waypoint, last_seen·배터리·최신 온습도·현재 모드 | 어르신별 활성 로봇 한 대 조회, 이중 배정 거부, 온습도 최신값의 관측시각 일치 |
 | 3 | `scenario` 이벤트 수신 | `external_event_id` UPSERT, occurred/received 시각, 진행/종료 전이, 낙관적 잠금 | 같은 센서 이벤트를 반복 보내도 scenario ID가 하나 |
 | 4 | `scenario` 주행·Vision·복귀 | 명령/request ID 선저장, 현관 이동, 최종 Vision 판정, 안전 조건 후 기본 위치 복귀/SAFE_STOP | Mock E2E에서 실패·timeout·늦은 결과가 종료 상태를 되돌리지 않음 |
 | 5 | `conversation` | 최근 12턴, 롤링 요약, LOCAL/CLOUD fallback, 시나리오당 한 세션 | 맞춤 인사→대화→요약이 연결되고 보호자 API가 원문을 반환하지 않음 |
 | 6 | `memory` | 추출 후보, 검증/공개/생명주기, 정확 벡터 검색과 재점수 | 거부·만료·삭제·비공개 기억이 검색/보호자 조회에서 제외됨 |
 | 7 | 기존 테이블 View/API | 대시보드의 로봇·최근 귀가·공유 요약·공유 기억 | 대시보드 전용 테이블 없이 관계별 결과 조회 |
-| 8 | `care_record` 복약·일정 | 계획/알림/실행 별도 행, 오늘 범위 조회, 대화 건강 관찰의 미확정 저장 | 계획을 덮지 않고 복용/미응답 타임라인 조회 |
+| 8 | `care_record` 복약·일정·휴식·환경 | 계획/알림/실행 별도 행, 대화 출처 추적, 오늘 범위 조회, 미확정 건강 후보, 휴식 구간과 환경 임계 사건 | 계획을 덮지 않고 복용/미응답을 조회하며 원시 자세·온습도 시계열 없이 휴식/환경 결과를 설명 가능 |
 | 9 | 보존·삭제와 전체 `audit_log` | 7일 원문 purge, 30일 AI 단기 메타데이터 제거, 기억 tombstone, 민감 변경 감사 | 대화 삭제 후 미확정 기억·임베딩·요약 잔존 검사 통과 |
 | 10 | `scenario` + `care_record` 낙상 | 오프라인 낙상 멱등 수신, 음성 확인, PRIMARY→SECONDARY 단계 알림 | 보호자별 전달·확인 결과와 SAFE_STOP을 끝까지 설명 가능 |
 
@@ -877,6 +997,9 @@ pgvector는 6단계에서 모델과 차원이 확정된 뒤 활성화한다. 차
 
 | 실제 발생 조건 | 현재 한계 지점 | 분리 후보 | 이전 방법과 새 무결성/보존 정책 |
 | --- | --- | --- | --- |
+| 설문 문항별 이탈률·재개·A/B 버전 통계와 답변 원문 보존이 승인됨 | app_user의 최종 상태와 분해 저장만 존재 | `onboarding_session`, `onboarding_answer` | 새 세션부터 정책 버전·문항 ID·상태를 행으로 저장한다. 건강 답변은 동의·접근·보존을 분리하고 기존 최종 사실을 답변 원문으로 역생성하지 않는다. |
+| 수면/휴식 구간 통계와 여러 구간의 독립 조회가 핵심 기능이 됨 | `REST_OBSERVATION`의 제한된 details | `rest_session` | care_record의 시작·종료 구간을 backfill하고 senior FK, 시작/종료 CHECK, 감지 정책 버전, 프레임·생체정보 금지와 보존기간을 둔다. |
+| 온습도 추세·장치 보정·다중 센서 비교가 운영 요구가 됨 | robot 최신 스냅샷 + 임계 사건만 존재 | 시계열 저장소 또는 `sensor_reading` | 승인된 저주기 데이터만 새 저장소로 수집하고 sensor/robot 식별, 단위, 관측시각, 보존·다운샘플링·파기 정책을 먼저 확정한다. |
 | 메시지별 검색·통계·부분 삭제가 반복됨 | `conversation.messages.items` | `conversation_message` | items를 `message_id` 기준으로 펼치고 conversation FK를 건다. 메시지별 7일 물리 삭제와 세션 요약 보존을 분리한다. |
 | 세션별 요약 버전·검수 이력이 필요함 | `conversation.summary` 단일 값 | `conversation_summary` | 현재 summary를 v1 행으로 이전하고 conversation FK, 생성 모델·검수자·보존 정책을 둔다. |
 | 여러 임베딩 모델을 동시에 서비스함 | `memory.embedding` 단일 벡터/차원 | `memory_embedding` | 현재 벡터를 모델별 행으로 복사하고 memory FK + `(memory_id, model_name, model_version)` UNIQUE를 둔다. 벡터는 기억 삭제에 cascade/purge한다. |
@@ -930,6 +1053,9 @@ pgvector는 6단계에서 모델과 차원이 확정된 뒤 활성화한다. 차
 | 기억 검증/생명주기 분리 | 별도 두 컬럼 | 충족 |
 | 삭제 기억의 본문·임베딩 제거 | purge 서비스 + tombstone CHECK/검증 작업 | 충족 |
 | 대화 약물 언급이 확정 정보를 변경하지 않음 | HEALTH_OBSERVATION/UNVERIFIED 생성 규칙 | 충족 |
+| 건강 동의 없는 건강·복약 질문/저장 금지 | app_user 동의 상태 + 서비스 게이트 + 감사 | 충족 |
+| 설문 답변이 원자 기억·돌봄 사실로 분해됨 | memory/care_record 출처·검증 규칙 | 충족 |
+| 사용자 확인과 문서 검증 구분 | care_record verification_status 코드 | 충족 |
 | 복약 계획과 실행 결과 분리 | care_record 별도 행 + parent FK | 충족 |
 | 연결되지 않은 보호자 조회 차단 | 모든 senior 조회 전 active relationship authorization | 충족 |
 | 기억 공개 범위 반영 | 관계 priority/permission + memory visibility 필터 | 충족 |
@@ -937,6 +1063,8 @@ pgvector는 6단계에서 모델과 차원이 확정된 뒤 활성화한다. 차
 | 원문 제거 후 요약/확인 기억 정책 유지 | 본문 purge와 행/기억 생명주기 분리 | 충족 |
 | AI 단기 메타데이터 제거 뒤 모델명·버전 유지 | 추적 시각/ID만 30일 NULL 처리 | 충족 |
 | 실시간 센서 저장 없이 귀가 결과 설명 | trigger/occurred/received + 주행/Vision/복귀 최종 컬럼 | 충족 |
+| 프레임별 자세 없이 휴식 구간 설명 | robot REST_GUARD + REST_OBSERVATION 시작/종료 | 충족 |
+| 초당 온습도 없이 현재값·임계 사건 설명 | robot ambient 최신값 + ENVIRONMENT_OBSERVATION | 충족 |
 | 민감정보가 감사 로그에 복제되지 않음 | `changed_fields text[]`와 서비스 allowlist | 충족 |
 
 ### Spring 서비스 계층의 교차행 규칙
@@ -949,10 +1077,13 @@ PostgreSQL CHECK는 다른 행이나 다른 테이블의 현재 값을 지속적
 4. scenario 생성 시 `scenario.senior_id`와 `robot.senior_id`가 당시 활성 배정으로 일치해야 한다. 이후 재배정돼도 과거 scenario의 두 FK는 변경하지 않는다.
 5. `conversation.scenario_id`가 있으면 conversation과 scenario의 `senior_id`가 같아야 한다.
 6. `memory.source_conversation_id`가 있으면 memory와 conversation의 `senior_id`가 같아야 하며 `source_message_id`가 원문 보존 중에는 해당 items에 존재해야 한다.
-7. `care_record.parent_record_id`가 있으면 부모와 자식의 `senior_id`가 같고 허용된 record type 연결이어야 한다.
-8. `care_record.scenario_id`가 있으면 두 행의 `senior_id`가 같아야 한다. `recipient_guardian_id`는 `GUARDIAN`이고 생성 시 대상 어르신과 활성 관계여야 한다.
-9. 보호자 조회·수정은 요청마다 활성 관계를 다시 확인한다. 과거 알림의 recipient FK가 현재 접근 권한을 부여하지는 않는다.
-10. 종료 시각은 시작/발생 시각보다 빠를 수 없고, 종료 상태와 필수 결과 컬럼 조합은 scenario/record type별 validator가 확인한다.
+7. `care_record.source_conversation_id`에도 같은 어르신·messageId 규칙을 적용한다. 건강·복약·일정 후보 저장 전 해당 동의 상태를 같은 트랜잭션에서 다시 확인한다.
+8. `care_record.parent_record_id`가 있으면 부모와 자식의 `senior_id`가 같고 허용된 record type 연결이어야 한다.
+9. `care_record.scenario_id`가 있으면 두 행의 `senior_id`가 같아야 한다. `recipient_guardian_id`는 `GUARDIAN`이고 생성 시 대상 어르신과 활성 관계여야 한다.
+10. `robot.ambient_temperature_c`/`ambient_humidity_percent`가 있으면 `ambient_observed_at`과 센서 코드가 있어야 하며 더 오래된 관측이 최신값을 덮어쓰지 못한다.
+11. `REST_OBSERVATION`은 고유 external event ID와 적용한 감지 정책 버전을 가져야 한다. `REST_GUARD`에서 일반 기능은 억제하되 안전·호출 접근은 별도 allowlist로 유지한다.
+12. 보호자 조회·수정은 요청마다 활성 관계를 다시 확인한다. 과거 알림의 recipient FK가 현재 접근 권한을 부여하지는 않는다.
+13. 종료 시각은 시작/발생 시각보다 빠를 수 없고, 종료 상태와 필수 결과 컬럼 조합은 scenario/record type별 validator가 확인한다.
 
 ### 최초 요구사항 추적
 
@@ -965,17 +1096,20 @@ PostgreSQL CHECK는 다른 행이나 다른 테이블의 현재 값을 지속적
 | 5. 귀가 환영→대화→기억→안전 복귀 | A 오프라인 경계, H 상태도, 연계 시나리오 계약 | 충족 |
 | 6. 실시간 데이터 저장/비저장 경계 | A 저장 표와 저장 금지 상세, E/F의 본문 제한 | 충족 |
 | 7. 오프라인 로컬 기능·재전송·멱등성 | A 오프라인 표, scenario/care_record external ID, G UNIQUE | 충족 |
-| 8. 8개 테이블별 출발 구조·정책 | D 관계, E의 173개 요구 후보 컬럼 포함 데이터 사전 | 충족 |
+| 8. 8개 테이블별 출발 구조·정책 | D 관계와 E의 전체 물리 컬럼 데이터 사전 | 충족 |
 | 9. 대화 만료와 명시 삭제의 파생정보 처리 | E conversation/memory 삭제, FK 삭제 원칙, K 삭제 무결성 | 충족 |
 | 10. 보존기간 기본 정책 | E의 보존 표기와 유형별 삭제·본문 제거 정책 | 충족 |
 | 11. 결과 행의 최소 AI 실행 정보 | scenario/conversation/memory/care_record 데이터 사전과 30일 정책 | 충족 |
 | 12. 제한된 JSONB 규칙과 6개 예시 | F의 필수 키·타입·schemaVersion·금지정보 | 충족 |
 | 13. 보호자 대시보드 | G의 기존 테이블/View 조합과 WebSocket 재권한 확인 | 충족 |
 | 14. 핵심 무결성 20개 | K 핵심 무결성 표와 Spring 교차행 규칙 | 충족 |
-| 15. 필수 조회 14개 | G 필수 조회 검증의 14개 접근 경로 | 충족 |
+| 15. 필수 조회 17개 | G 필수 조회 검증의 17개 접근 경로 | 충족 |
 | 16. 실제 문제 기반 향후 정규화 | J의 발생 조건·현재 한계·분리·이전·FK/보존 | 충족 |
 | 17. A~K 출력 순서·내용 | 문서의 A~K 11개 최상위 절 | 충족 |
 | 18. 금지사항과 최종 단순화 | A 저장 금지, B/D 현재 8개, J 미래 후보 격리, K 2차 검토 | 충족 |
+| 19. 초기 설문·동의·대화 출처 | A 적용 판단, E app_user/care_record, H 온보딩 전이 | 충족 |
+| 20. 일정 시간 누움 기반 휴식 보호 | A 저장 경계, E robot/care_record, H REST_GUARD 흐름 | 충족 |
+| 21. 온습도 인지와 제한 저장 | A 최신값/임계 사건 경계, E ambient 컬럼, F 환경 details | 충족 |
 
 ### 구현 전 남은 결정
 
@@ -988,5 +1122,8 @@ PostgreSQL CHECK는 다른 행이나 다른 테이블의 현재 값을 지속적
 - 상태값의 정확한 API/MQTT ↔ DB 매핑과 timeout 설정
 - PRIMARY 미응답 후 SECONDARY 알림까지의 시간과 채널 정책
 - 개인정보 삭제 시 확인된 독립 기억 및 안전 기록의 처리 동의 절차
+- 초기 온보딩 질문 문구·분기 정책의 최초 `onboarding_version`과 동의 문구 `consent_policy_version`
+- 휴식 판정의 누움 지속시간·해제 조건·오탐 보정과 `REST_GUARD` 중 허용할 비긴급 기능
+- 온도·습도 임계값, 센서 샘플링/전송 주기, 질문 재시도·중복 억제 시간과 센서 보정 정책
 
 이 결정들이 남아 있어도 8개 테이블의 경계, PK/FK, 멱등 키, 접근 경로와 삭제 연쇄는 구현을 시작할 만큼 확정돼 있다.
