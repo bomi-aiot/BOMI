@@ -23,7 +23,7 @@ const { SpreadsheetFile, Workbook } = await import("@oai/artifact-tool");
 const erdText = await fs.readFile(erdPath, "utf8");
 const lines = erdText.replace(/\r/g, "").split("\n");
 const today = "2026-07-23";
-const documentVersion = "0.2.0";
+const documentVersion = "0.3.0";
 const jira = "S15P11E102-84";
 let sourceCommit = execFileSync("git", ["log", "-1", "--format=%H", "--", "docs/database/mvp-erd.md"], { cwd: repoRoot, encoding: "utf8" }).trim();
 try {
@@ -81,15 +81,17 @@ function parseNamedMarkdownTable(sectionHeading, headerPrefix) {
   return { header, rows };
 }
 
-const tableOrder = ["app_user", "care_relationship", "robot", "scenario", "conversation", "memory", "care_record", "audit_log"];
+const tableOrder = ["app_user", "care_relationship", "robot", "onboarding_session", "onboarding_answer", "scenario", "conversation", "memory", "care_record", "audit_log"];
 const sourceTables = tableOrder.map(parseSourceTable);
 const sourceColumnCount = sourceTables.reduce((sum, table) => sum + table.rows.length, 0);
-if (sourceColumnCount !== 192) throw new Error(`원본 데이터 사전 행 수가 예상과 다릅니다: ${sourceColumnCount}`);
+if (sourceColumnCount !== 238) throw new Error(`원본 데이터 사전 행 수가 예상과 다릅니다: ${sourceColumnCount}`);
 
 const domainByTable = {
   app_user: "사용자·개인정보",
   care_relationship: "돌봄 관계·권한",
   robot: "로봇·배정",
+  onboarding_session: "온보딩·동의",
+  onboarding_answer: "온보딩·AI 처리",
   scenario: "시나리오·AIoT",
   conversation: "대화·생성 AI",
   memory: "개인화 기억·AI",
@@ -101,6 +103,8 @@ const logicalTableNames = {
   app_user: "사용자",
   care_relationship: "돌봄 관계",
   robot: "로봇",
+  onboarding_session: "온보딩 세션",
+  onboarding_answer: "온보딩 답변",
   scenario: "시나리오",
   conversation: "대화",
   memory: "기억",
@@ -112,6 +116,8 @@ const rowUnit = {
   app_user: "어르신 또는 보호자 한 명",
   care_relationship: "어르신과 보호자 사이의 한 연결",
   robot: "등록된 물리 로봇 한 대의 현재 상태",
+  onboarding_session: "한 어르신이 현재 배정 로봇으로 진행한 한 번의 초기 설문",
+  onboarding_answer: "한 세션·문항의 한 답변 또는 수정 revision",
   scenario: "하나의 외부 트리거로 시작된 업무 흐름",
   conversation: "어르신과 로봇 사이의 한 대화 세션",
   memory: "검증·공개·생명주기를 독립 관리하는 기억 한 건",
@@ -123,6 +129,8 @@ const creatorByTable = {
   app_user: "Spring Backend / 관리자 흐름",
   care_relationship: "Spring Backend / 사용자 요청",
   robot: "Spring Backend / 장치 등록",
+  onboarding_session: "Spring Backend / Robot 온보딩 흐름",
+  onboarding_answer: "Spring Backend / Robot·Voice AI 이벤트",
   scenario: "Spring Backend / IoT·Robot 이벤트",
   conversation: "Spring Backend / Robot·Voice AI",
   memory: "Spring Backend / 사용자·AI 추출",
@@ -134,6 +142,8 @@ const serviceByTable = {
   app_user: "Backend, 대화·개인화 서비스",
   care_relationship: "Backend 권한 검사, 보호자 대시보드",
   robot: "Backend, Robot MQTT Bridge",
+  onboarding_session: "Backend, Robot MQTT Bridge",
+  onboarding_answer: "Backend, Robot, Voice AI, 대화·개인화 서비스",
   scenario: "Backend, Robot, Vision AI, MQTT",
   conversation: "Backend, Voice AI, Robot",
   memory: "Backend, 개인화 검색, 보호자 대시보드",
@@ -145,6 +155,8 @@ const retentionByTable = {
   app_user: "사용자 서비스 이용 기간; 삭제 요청 시 법적 보존 제외 후 삭제·비식별화",
   care_relationship: "연결 기간과 승인된 관계 변경 감사 기간",
   robot: "장치 운용 기간; 사용자 삭제 시 배정·주거 참조 제거",
+  onboarding_session: "세션 상태·정책 버전·완료 시각은 감사·업무 정책 기간",
+  onboarding_answer: "처리·검증·반영 원장은 감사 정책; 원문 7일, 후보·신뢰도 기본 30일",
   scenario: "일반 90일; 안전 기록은 보안·법무 정책 TBD",
   conversation: "원문 7일, 요약 기본 90일; 명시 삭제 시 파생정보 검토",
   memory: "만료 또는 명시 삭제까지; 확인된 안정 기억의 최종 정책 TBD",
@@ -152,11 +164,11 @@ const retentionByTable = {
   audit_log: "보안·법무 보존기간 TBD; 임의 영구 보존 금지",
 };
 
-const sensitiveByTable = { app_user: "Y", care_relationship: "Y", robot: "Y", scenario: "Y", conversation: "Y", memory: "Y", care_record: "Y", audit_log: "간접" };
+const sensitiveByTable = { app_user: "Y", care_relationship: "Y", robot: "Y", onboarding_session: "Y", onboarding_answer: "Y", scenario: "Y", conversation: "Y", memory: "Y", care_record: "Y", audit_log: "간접" };
 
 const logicalOverrides = {
   id: "내부 식별자", senior_id: "대상 어르신 ID", guardian_id: "보호자 ID", robot_id: "수행 로봇 ID",
-  scenario_id: "연계 시나리오 ID", source_conversation_id: "출처 대화 ID", source_message_id: "출처 메시지 ID",
+  session_id: "온보딩 세션 ID", scenario_id: "연계 시나리오 ID", source_conversation_id: "출처 대화 ID", source_message_id: "출처 메시지 ID",
   parent_record_id: "상위 돌봄 기록 ID", recipient_guardian_id: "알림 수신 보호자 ID", created_by_user_id: "사람 생성자 ID",
   actor_user_id: "행위자 사용자 ID", external_event_id: "외부 이벤트 멱등 ID", request_id: "요청 상관관계 ID",
   created_at: "생성 시각", updated_at: "최종 수정 시각", occurred_at: "사건 발생 시각", received_at: "백엔드 수신 시각",
@@ -169,6 +181,9 @@ const codeGroupByColumn = {
   "app_user.personalization_consent_status": "CODE_CONSENT_STATUS", "app_user.health_data_consent_status": "CODE_CONSENT_STATUS",
   "app_user.schedule_consent_status": "CODE_CONSENT_STATUS", "app_user.guardian_sharing_consent_status": "CODE_CONSENT_STATUS",
   "care_relationship.priority": "CODE_RELATIONSHIP_PRIORITY", "care_relationship.status": "CODE_RELATIONSHIP_STATUS",
+  "onboarding_session.status": "CODE_ONBOARDING_SESSION_STATUS",
+  "onboarding_answer.processing_status": "CODE_ONBOARDING_PROCESSING_STATUS",
+  "onboarding_answer.verification_status": "CODE_ONBOARDING_VERIFICATION_STATUS",
   "robot.status": "CODE_ROBOT_STATUS", "robot.current_mode": "CODE_ROBOT_MODE", "scenario.scenario_type": "CODE_SCENARIO_TYPE", "scenario.status": "CODE_SCENARIO_STATUS",
   "scenario.navigation_status": "CODE_NAVIGATION_STATUS", "scenario.vision_status": "CODE_VISION_STATUS", "scenario.return_status": "CODE_RETURN_STATUS",
   "conversation.status": "CODE_CONVERSATION_STATUS", "conversation.execution_location": "CODE_EXECUTION_LOCATION",
@@ -184,6 +199,8 @@ const codeGroupByColumn = {
 const jsonStructureByColumn = {
   "app_user.conversation_preferences": "JSON_APP_USER_PREFERENCES_V2",
   "care_relationship.permissions": "JSON_RELATIONSHIP_PERMISSIONS_V1",
+  "onboarding_answer.extraction_jsonb": "JSON_ONBOARDING_EXTRACTION_V1",
+  "onboarding_answer.target_refs": "JSON_ONBOARDING_TARGET_REFS_V1",
   "scenario.timeline": "JSON_SCENARIO_TIMELINE_V1",
   "conversation.messages": "JSON_CONVERSATION_MESSAGES_V1",
   "care_record.details": "JSON_CARE_RECORD_DETAILS_V1",
@@ -218,6 +235,16 @@ const externalMappingByColumn = {
   "robot.ambient_sensor_code": "MAP-AMBIENT-SOURCE",
   "robot.current_mode": "MAP-REST-ROBOT-MODE",
   "care_record.external_event_id": "MAP-REST-EVENT-ID, MAP-AMBIENT-EVENT-ID",
+  "onboarding_answer.client_event_id": "MAP-ONBOARDING-EVENT-ID",
+  "onboarding_answer.session_id": "MAP-ONBOARDING-SESSION-ID",
+  "onboarding_answer.question_code": "MAP-ONBOARDING-QUESTION-CODE",
+  "onboarding_answer.revision": "MAP-ONBOARDING-REVISION",
+  "onboarding_answer.answered_at": "MAP-ONBOARDING-OCCURRED-AT",
+  "onboarding_answer.transcript_excerpt": "MAP-ONBOARDING-TRANSCRIPT",
+  "onboarding_answer.stt_confidence": "MAP-ONBOARDING-STT-CONFIDENCE",
+  "onboarding_answer.stt_model_name": "MAP-ONBOARDING-STT-MODEL-NAME",
+  "onboarding_answer.stt_model_version": "MAP-ONBOARDING-STT-MODEL-VERSION",
+  "onboarding_answer.processing_policy_version": "MAP-ONBOARDING-POLICY-VERSION",
 };
 
 const businessRuleByColumn = {
@@ -232,6 +259,21 @@ const businessRuleByColumn = {
   "robot.ambient_temperature_c": "RULE_AMBIENT_LATEST_WINS",
   "robot.ambient_humidity_percent": "RULE_AMBIENT_LATEST_WINS",
   "robot.ambient_observed_at": "RULE_AMBIENT_LATEST_WINS",
+  "onboarding_session.senior_id": "RULE_ONBOARDING_SESSION_ACTIVE_ROBOT, RULE_ONBOARDING_PROJECTION",
+  "onboarding_session.robot_id": "RULE_ONBOARDING_SESSION_ACTIVE_ROBOT",
+  "onboarding_session.status": "RULE_ONBOARDING_PROJECTION, RULE_ONBOARDING_SESSION_TERMINAL",
+  "onboarding_session.version": "RULE_ONBOARDING_SESSION_TERMINAL",
+  "onboarding_answer.session_id": "RULE_ONBOARDING_ANSWER_SESSION, RULE_ONBOARDING_REVISION",
+  "onboarding_answer.question_code": "RULE_ONBOARDING_ANSWER_SESSION, RULE_ONBOARDING_REVISION",
+  "onboarding_answer.revision": "RULE_ONBOARDING_REVISION",
+  "onboarding_answer.client_event_id": "RULE_ONBOARDING_EVENT_IDEMPOTENCY",
+  "onboarding_answer.processing_status": "RULE_ONBOARDING_STATUS_COMBINATION",
+  "onboarding_answer.verification_status": "RULE_ONBOARDING_STATUS_COMBINATION",
+  "onboarding_answer.source_conversation_id": "RULE_ONBOARDING_SOURCE_MATCH",
+  "onboarding_answer.source_message_id": "RULE_ONBOARDING_SOURCE_MATCH",
+  "onboarding_answer.materialization_key": "RULE_ONBOARDING_MATERIALIZATION",
+  "onboarding_answer.materialized_at": "RULE_ONBOARDING_MATERIALIZATION",
+  "onboarding_answer.target_refs": "RULE_ONBOARDING_MATERIALIZATION",
   "scenario.senior_id": "RULE_SCENARIO_ROBOT_ASSIGNMENT",
   "scenario.robot_id": "RULE_SCENARIO_ROBOT_ASSIGNMENT",
   "scenario.external_event_id": "RULE_EVENT_IDEMPOTENCY",
@@ -268,6 +310,10 @@ const uniqueConstraintByColumn = {
   "app_user.email": "CONSTRAINT_UQ_APP_USER_ACTIVE_GUARDIAN_EMAIL",
   "robot.senior_id": "CONSTRAINT_UQ_ROBOT_ACTIVE_SENIOR",
   "robot.serial_number": "CONSTRAINT_UQ_ROBOT_SERIAL_NUMBER",
+  "onboarding_session.senior_id": "CONSTRAINT_UQ_ONBOARDING_SESSION_SENIOR_IN_PROGRESS",
+  "onboarding_answer.client_event_id": "CONSTRAINT_UQ_ONBOARDING_ANSWER_CLIENT_EVENT",
+  "onboarding_answer.revision": "CONSTRAINT_UQ_ONBOARDING_ANSWER_REVISION",
+  "onboarding_answer.materialization_key": "CONSTRAINT_UQ_ONBOARDING_ANSWER_MATERIALIZATION",
   "scenario.external_event_id": "CONSTRAINT_UQ_SCENARIO_EXTERNAL_EVENT",
   "scenario.navigation_command_id": "CONSTRAINT_UQ_SCENARIO_NAVIGATION_COMMAND",
   "scenario.return_command_id": "CONSTRAINT_UQ_SCENARIO_RETURN_COMMAND",
@@ -329,12 +375,15 @@ const columnHeaders = [
 const tableHeaders = ["테이블 ID", "도메인", "테이블 논리명", "테이블 물리명", "테이블 목적", "한 행이 의미하는 업무 단위", "주요 책임", "대표 PK", "주요 상위·참조 테이블", "데이터 생성 주체", "주요 사용 서비스", "데이터 소유 주체", "민감정보 포함 여부", "기본 보존 정책", "기본 삭제 정책", "예상 데이터 증가 특성", "담당 영역", "객체 상태", "최초 도입 버전", "폐기 버전", "최종 변경 Jira", "비고"];
 
 const referencedTables = {
-  app_user: "N/A", care_relationship: "app_user", robot: "app_user", scenario: "app_user, robot", conversation: "app_user, scenario",
+  app_user: "N/A", care_relationship: "app_user", robot: "app_user",
+  onboarding_session: "app_user, robot", onboarding_answer: "onboarding_session, conversation",
+  scenario: "app_user, robot", conversation: "app_user, scenario",
   memory: "app_user, conversation, memory", care_record: "app_user, scenario, care_record", audit_log: "app_user(선택 FK), 논리 대상",
 };
 
 const growth = {
-  app_user: "LOW", care_relationship: "LOW", robot: "LOW", scenario: "MEDIUM-HIGH", conversation: "MEDIUM-HIGH",
+  app_user: "LOW", care_relationship: "LOW", robot: "LOW", onboarding_session: "LOW-MEDIUM", onboarding_answer: "MEDIUM",
+  scenario: "MEDIUM-HIGH", conversation: "MEDIUM-HIGH",
   memory: "MEDIUM", care_record: "HIGH", audit_log: "HIGH / append-only",
 };
 
@@ -427,7 +476,7 @@ for (const row of columnRows) {
   if (fk) {
     const onDeleteMap = {
       "robot.senior_id": "SET NULL", "conversation.scenario_id": "SET NULL", "care_record.scenario_id": "SET NULL",
-      "memory.source_conversation_id": "SET NULL", "care_record.source_conversation_id": "SET NULL", "care_record.recipient_guardian_id": "SET NULL", "care_record.created_by_user_id": "SET NULL",
+      "onboarding_answer.source_conversation_id": "SET NULL", "memory.source_conversation_id": "SET NULL", "care_record.source_conversation_id": "SET NULL", "care_record.recipient_guardian_id": "SET NULL", "care_record.created_by_user_id": "SET NULL",
       "audit_log.actor_user_id": "SET NULL",
     };
     const id = `FK_${tableName}_${columnName}`.toUpperCase();
@@ -447,12 +496,21 @@ const serviceRules = [
   ["RULE_PRIMARY_MANAGES_RELATIONSHIPS", "care_relationship", "priority, permissions, status", "manageRelationships=true는 활성 PRIMARY에게만 허용"],
   ["RULE_ROBOT_ACTIVE_ASSIGNMENT", "robot", "senior_id, is_active, assigned_at, unassigned_at", "활성 배정의 필수 컬럼 조합과 사용자 유형을 검증"],
   ["RULE_AMBIENT_LATEST_WINS", "robot", "ambient_temperature_c, ambient_humidity_percent, ambient_observed_at, ambient_sensor_code", "온습도 값은 관측시각·센서 코드와 함께 저장하고 오래된 관측이 최신값을 덮어쓰지 못함"],
+  ["RULE_ONBOARDING_SESSION_ACTIVE_ROBOT", "onboarding_session", "senior_id, robot_id", "세션 시작 시 현재 활성 배정 로봇과 대상 어르신이 일치하고 세션 도중 로봇을 바꾸지 않음"],
+  ["RULE_ONBOARDING_PROJECTION", "onboarding_session", "senior_id, status, question_set_version, completed_at", "세션 원본 전이와 app_user onboarding projection을 한 트랜잭션에서 갱신"],
+  ["RULE_ONBOARDING_SESSION_TERMINAL", "onboarding_session", "status, completed_at, ended_at, version", "종료 상태의 필수 시각을 검증하고 늦은 이벤트가 상태를 되돌리지 못함"],
+  ["RULE_ONBOARDING_ANSWER_SESSION", "onboarding_answer", "session_id, question_code", "진행 중 세션과 해당 question set의 허용 문항만 답변을 캡처"],
+  ["RULE_ONBOARDING_REVISION", "onboarding_answer", "session_id, question_code, revision", "새 수정본은 이전 최신 revision보다 1 증가하고 과거 답변을 덮지 않음"],
+  ["RULE_ONBOARDING_EVENT_IDEMPOTENCY", "onboarding_answer", "client_event_id", "같은 로봇 답변 재전송은 기존 answer를 반환하고 추출을 다시 수행하지 않음"],
+  ["RULE_ONBOARDING_STATUS_COMBINATION", "onboarding_answer", "processing_status, verification_status, confirmed_at", "처리·검증 상태의 허용 조합과 확인 시각을 검증"],
+  ["RULE_ONBOARDING_SOURCE_MATCH", "onboarding_answer", "session_id, source_conversation_id, source_message_id", "답변 세션과 출처 대화의 어르신 및 원문 보존 중 messageId가 일치"],
+  ["RULE_ONBOARDING_MATERIALIZATION", "onboarding_answer", "materialization_key, materialized_at, target_refs, processing_status", "확인된 최종 테이블 반영과 제한 대상 참조를 한 트랜잭션에서 한 번만 기록"],
   ["RULE_SCENARIO_ROBOT_ASSIGNMENT", "scenario", "senior_id, robot_id", "시나리오 생성 시 로봇의 당시 활성 어르신 배정과 일치"],
   ["RULE_CONVERSATION_SENIOR_MATCH", "conversation", "senior_id, scenario_id", "대화와 시나리오의 대상 어르신 일치"],
   ["RULE_MEMORY_SOURCE_MATCH", "memory", "senior_id, source_conversation_id, source_message_id", "기억과 출처 대화의 어르신 및 원문 보존 중 messageId 일치"],
   ["RULE_CARE_SOURCE_MATCH", "care_record", "senior_id, source_conversation_id, source_message_id", "돌봄 후보와 출처 대화의 어르신 및 원문 보존 중 messageId 일치"],
   ["RULE_CONSENT_GATE", "care_record", "senior_id, record_type, source_conversation_id, source_message_id", "건강·일정·공유 저장 전에 app_user 동의와 관계 권한을 재검증"],
-  ["RULE_ONBOARDING_COMPLETION", "app_user", "onboarding_status, onboarding_version, onboarding_completed_at", "COMPLETED 상태는 적용한 질문 정책 버전과 완료 시각을 동반"],
+  ["RULE_ONBOARDING_COMPLETION", "app_user", "onboarding_status, onboarding_version, onboarding_completed_at", "세션 원본의 현재 상태를 projection하고 COMPLETED는 질문 버전과 완료 시각을 동반"],
   ["RULE_MEMORY_NO_SELF_SUPERSEDE", "memory", "id, superseded_by_id", "기억은 자기 자신을 대체 대상으로 참조할 수 없음"],
   ["RULE_CARE_PARENT_MATCH", "care_record", "senior_id, parent_record_id, record_type", "부모·자식 어르신 일치와 허용 record_type 연결"],
   ["RULE_CARE_NO_SELF_PARENT", "care_record", "id, parent_record_id", "돌봄 기록은 자기 자신을 부모로 참조할 수 없음"],
@@ -482,6 +540,21 @@ function addJson(structure, table, column, pathValue, type, required, descriptio
 }
 
 const jsonSpecs = [
+  ["JSON_ONBOARDING_EXTRACTION_V1", "onboarding_answer", "extraction_jsonb", [
+    ["$.schemaVersion", "integer", true, "구조 버전", "1"],
+    ["$.candidates[]", "array<object>", true, "확인 전 원자 사실 후보 목록", "축약 예시 참조", "Y"],
+    ["$.candidates[].candidateId", "opaque string(64)", true, "한 답변 안의 후보 식별자", "candidate-1", "간접"],
+    ["$.candidates[].targetType", "enum string", true, "최종 반영 후보 도메인", "MEMORY", "Y", "CODE_ONBOARDING_TARGET_TYPE"],
+    ["$.candidates[].factType", "enum string", true, "대상 도메인의 원자 사실 유형", "HOBBY", "Y"],
+    ["$.candidates[].value", "scalar or object", true, "사용자 확인 전 최소 후보 값", "화초 가꾸기", "Y"],
+  ]],
+  ["JSON_ONBOARDING_TARGET_REFS_V1", "onboarding_answer", "target_refs", [
+    ["$.schemaVersion", "integer", true, "구조 버전", "1"],
+    ["$.items[]", "array<object>", true, "최종 반영 대상 참조 목록", "축약 예시 참조", "Y"],
+    ["$.items[].targetType", "enum string", true, "반영된 최종 도메인", "MEMORY", "Y", "CODE_ONBOARDING_TARGET_TYPE"],
+    ["$.items[].targetId", "uuid string", true, "반영된 app_user/memory/care_record ID", "00000000-0000-4000-8000-000000000301", "간접"],
+    ["$.items[].fieldNames[]", "array<string>", false, "APP_USER에서 변경한 허용 필드명", "preferred_name", "간접"],
+  ]],
   ["JSON_APP_USER_PREFERENCES_V2", "app_user", "conversation_preferences", [
     ["$.schemaVersion", "integer", true, "구조 버전", "2"], ["$.responseLength", "enum string", false, "응답 길이 선호", "SHORT", "N/A", "CODE_RESPONSE_LENGTH"],
     ["$.speechRate", "enum string", false, "말하기 속도 선호", "SLOW"], ["$.speechVolume", "enum string", false, "말하기 음량 선호", "LOUD"],
@@ -538,8 +611,13 @@ const jsonSpecs = [
 for (const [structure, table, column, specs] of jsonSpecs) {
   for (const [p, type, required, description, example, sensitive = "N", code = "N/A"] of specs) {
     addJson(structure, table, column, p, type, required, description, example, sensitive, code,
-      structure === "JSON_CARE_RECORD_DETAILS_V1" ? "비밀번호·토큰·연락처 복제·대화 원문·생체정보·전체 모델/HTTP body 금지" : "인증정보·생체정보·원시 센서·전체 요청/응답 금지",
-      structure === "JSON_CONVERSATION_MESSAGES_V1" ? "원문 7일" : "컬럼 보존 정책과 동일");
+      structure === "JSON_CARE_RECORD_DETAILS_V1" ? "비밀번호·토큰·연락처 복제·대화 원문·생체정보·전체 모델/HTTP body 금지"
+        : structure.startsWith("JSON_ONBOARDING_") ? "전체 대화·프롬프트·모델 응답·원본 음성·인증정보·생체정보·원시 센서 금지"
+          : "인증정보·생체정보·원시 센서·전체 요청/응답 금지",
+      structure === "JSON_CONVERSATION_MESSAGES_V1" ? "원문 7일"
+        : structure === "JSON_ONBOARDING_EXTRACTION_V1" ? "확인 완료 또는 만료까지 단기"
+          : structure === "JSON_ONBOARDING_TARGET_REFS_V1" ? "온보딩 원장 정책"
+            : "컬럼 보존 정책과 동일");
   }
 }
 
@@ -550,12 +628,16 @@ const codeHeaders = ["코드 그룹 ID", "코드 그룹명", "사용 테이블",
 const codeGroups = [
   ["CODE_USER_TYPE", "사용자 유형", "app_user", "user_type", ["SENIOR", "GUARDIAN"]],
   ["CODE_USER_STATUS", "사용자 상태", "app_user", "status", ["ACTIVE", "SUSPENDED", "WITHDRAWN"]],
-  ["CODE_ONBOARDING_STATUS", "온보딩 상태", "app_user", "onboarding_status", ["NOT_STARTED", "IN_PROGRESS", "COMPLETED", "DECLINED"]],
+  ["CODE_ONBOARDING_STATUS", "온보딩 projection 상태", "app_user", "onboarding_status", ["NOT_STARTED", "IN_PROGRESS", "COMPLETED", "DECLINED", "CANCELLED", "EXPIRED"]],
   ["CODE_CONSENT_STATUS", "동의 상태", "app_user", "personalization_consent_status, health_data_consent_status, schedule_consent_status, guardian_sharing_consent_status", ["NOT_ASKED", "GRANTED", "DENIED", "REVOKED"]],
   ["CODE_RELATIONSHIP_PRIORITY", "보호자 우선순위", "care_relationship", "priority", ["PRIMARY", "SECONDARY"]],
   ["CODE_RELATIONSHIP_STATUS", "돌봄 관계 상태", "care_relationship", "status", ["PENDING", "ACTIVE", "DISCONNECT_REQUESTED", "ENDED", "REVOKED"]],
   ["CODE_ROBOT_STATUS", "로봇 수명 상태", "robot", "status", ["REGISTERED", "ACTIVE", "MAINTENANCE", "RETIRED"]],
   ["CODE_ROBOT_MODE", "로봇 업무 모드", "robot", "current_mode", ["IDLE", "SCENARIO_ACTIVE", "REST_GUARD", "SAFE_STOP"]],
+  ["CODE_ONBOARDING_SESSION_STATUS", "온보딩 세션 상태", "onboarding_session", "status", ["IN_PROGRESS", "COMPLETED", "DECLINED", "CANCELLED", "EXPIRED"]],
+  ["CODE_ONBOARDING_PROCESSING_STATUS", "온보딩 답변 처리 상태", "onboarding_answer", "processing_status", ["CAPTURED", "NEEDS_CLARIFICATION", "NEEDS_CONFIRMATION", "PROCESSED", "SKIPPED", "REJECTED"]],
+  ["CODE_ONBOARDING_VERIFICATION_STATUS", "온보딩 답변 검증 상태", "onboarding_answer", "verification_status", ["UNVERIFIED", "USER_CONFIRMED", "GUARDIAN_CONFIRMED", "DOCUMENT_VERIFIED", "REJECTED"]],
+  ["CODE_ONBOARDING_TARGET_TYPE", "온보딩 반영 대상 유형", "onboarding_answer", "extraction_jsonb, target_refs", ["APP_USER", "MEMORY", "CARE_RECORD"]],
   ["CODE_SCENARIO_TYPE", "시나리오 유형", "scenario", "scenario_type", ["HOMECOMING", "FALL_RESPONSE", "MANUAL_INTERACTION"]],
   ["CODE_SCENARIO_STATUS", "시나리오 굵은 상태", "scenario", "status", ["RECEIVED", "MOVING_TO_ENTRANCE", "CHECKING_INTERACTION", "CONVERSING", "RETURN_DECISION", "RETURNING_TO_DEFAULT", "COMPLETED", "FAILED", "CANCELLED", "TIMED_OUT"]],
   ["CODE_NAVIGATION_STATUS", "현관 이동 상태", "scenario", "navigation_status", ["REQUESTED", "IN_PROGRESS", "SUCCEEDED", "FAILED", "CANCELLED", "TIMED_OUT"]],
@@ -581,7 +663,10 @@ const codeGroups = [
 ];
 
 const transitions = {
-  CODE_ONBOARDING_STATUS: { NOT_STARTED: ["IN_PROGRESS", "DECLINED"], IN_PROGRESS: ["COMPLETED", "DECLINED"], COMPLETED: ["IN_PROGRESS"], DECLINED: ["IN_PROGRESS"] },
+  CODE_ONBOARDING_STATUS: { NOT_STARTED: ["IN_PROGRESS"], IN_PROGRESS: ["COMPLETED", "DECLINED", "CANCELLED", "EXPIRED"], COMPLETED: [], DECLINED: ["IN_PROGRESS"], CANCELLED: ["IN_PROGRESS"], EXPIRED: ["IN_PROGRESS"] },
+  CODE_ONBOARDING_SESSION_STATUS: { IN_PROGRESS: ["COMPLETED", "DECLINED", "CANCELLED", "EXPIRED"], COMPLETED: [], DECLINED: [], CANCELLED: [], EXPIRED: [] },
+  CODE_ONBOARDING_PROCESSING_STATUS: { CAPTURED: ["NEEDS_CLARIFICATION", "NEEDS_CONFIRMATION", "PROCESSED", "SKIPPED", "REJECTED"], NEEDS_CLARIFICATION: ["NEEDS_CONFIRMATION", "PROCESSED", "REJECTED"], NEEDS_CONFIRMATION: ["PROCESSED", "REJECTED"], PROCESSED: [], SKIPPED: [], REJECTED: [] },
+  CODE_ONBOARDING_VERIFICATION_STATUS: { UNVERIFIED: ["USER_CONFIRMED", "GUARDIAN_CONFIRMED", "DOCUMENT_VERIFIED", "REJECTED"], USER_CONFIRMED: [], GUARDIAN_CONFIRMED: [], DOCUMENT_VERIFIED: [], REJECTED: [] },
   CODE_CONSENT_STATUS: { NOT_ASKED: ["GRANTED", "DENIED"], GRANTED: ["REVOKED"], DENIED: ["GRANTED"], REVOKED: ["GRANTED"] },
   CODE_RELATIONSHIP_STATUS: { PENDING: ["ACTIVE"], ACTIVE: ["DISCONNECT_REQUESTED", "REVOKED"], DISCONNECT_REQUESTED: ["ENDED"], ENDED: ["PENDING"], REVOKED: ["PENDING"] },
   CODE_SCENARIO_STATUS: { RECEIVED: ["MOVING_TO_ENTRANCE", "CANCELLED"], MOVING_TO_ENTRANCE: ["CHECKING_INTERACTION", "FAILED", "CANCELLED", "TIMED_OUT"], CHECKING_INTERACTION: ["CONVERSING", "RETURN_DECISION", "CANCELLED", "TIMED_OUT"], CONVERSING: ["RETURN_DECISION", "FAILED", "CANCELLED"], RETURN_DECISION: ["RETURNING_TO_DEFAULT", "COMPLETED"], RETURNING_TO_DEFAULT: ["COMPLETED", "CANCELLED", "TIMED_OUT"], COMPLETED: [], FAILED: [], CANCELLED: [], TIMED_OUT: [] },
@@ -611,6 +696,16 @@ const mappingRows = [
   ["MAP-RETURN-COMMAND-ID", "Robot", "MQTT", "기본 위치 NAVIGATE", "bomi/v1/robot/{robotId}/commands", "OUT", "commandId", "string(<=64)", "Y", "scenario", "return_command_id", "안전 조건 확인 후 DB에 먼저 저장", "불투명 문자열", "N/A", "Y", "간접", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "DEFAULT_POSITION 전용"],
   ["MAP-RETURN-DESTINATION", "Robot", "MQTT", "기본 위치 NAVIGATE", "bomi/v1/robot/{robotId}/commands", "OUT", "payload.waypointId", "enum string", "Y", "scenario", "return_destination", "DEFAULT_POSITION만 허용", "논리 waypoint", "N/A", "N", "Y", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "충전소 복귀 금지"],
   ["MAP-ROBOT-EXTERNAL-ID", "Robot", "MQTT", "Robot 공통 메시지", "bomi/v1/robot/{robotId}/*", "BIDIRECTIONAL", "robotId", "string(<=64)", "Y", "robot", "serial_number", "토픽 robotId와 payload를 일치 검증하고 등록 시리얼로 조회", "외부 등록 코드", "N/A", "N", "간접", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "내부 robot.id UUID와 구분"],
+  ["MAP-ONBOARDING-EVENT-ID", "온보딩", "MQTT", "온보딩 답변 캡처", "bomi/v1/robot/{robotId}/events", "IN", "eventId", "string(<=64)", "Y", "onboarding_answer", "client_event_id", "전역 UNIQUE 원문 저장; 같은 답변 재전송은 같은 ID", "불투명 문자열(UUIDv4/v7 또는 ULID 후보)", "N/A", "Y", "간접", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "답변 저장 멱등 키"],
+  ["MAP-ONBOARDING-SESSION-ID", "온보딩", "MQTT", "온보딩 답변 캡처", "bomi/v1/robot/{robotId}/events", "IN", "payload.sessionId", "uuid string", "Y", "onboarding_answer", "session_id", "UUID 변환 후 세션의 robot/status 검증", "UUID", "N/A", "N", "간접", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "IN_PROGRESS 세션만 허용"],
+  ["MAP-ONBOARDING-QUESTION-CODE", "온보딩", "MQTT", "온보딩 답변 캡처", "bomi/v1/robot/{robotId}/events", "IN", "payload.questionCode", "string(<=50)", "Y", "onboarding_answer", "question_code", "세션 question_set_version의 allowlist 검증", "질문 코드", "N/A", "N", "간접", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "질문 문구는 DB에 저장하지 않음"],
+  ["MAP-ONBOARDING-REVISION", "온보딩", "MQTT", "온보딩 답변 캡처", "bomi/v1/robot/{robotId}/events", "IN", "payload.revision", "integer>=1", "Y", "onboarding_answer", "revision", "smallint 변환; 이전 최신 revision+1 검증", "N/A", "N/A", "N", "N", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "세션·문항·revision UNIQUE"],
+  ["MAP-ONBOARDING-OCCURRED-AT", "온보딩", "MQTT", "온보딩 답변 캡처", "bomi/v1/robot/{robotId}/events", "IN", "occurredAt", "ISO-8601 date-time", "Y", "onboarding_answer", "answered_at", "UTC timestamptz로 변환", "N/A", "ISO-8601→UTC", "N", "간접", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "수신 시각과 구분"],
+  ["MAP-ONBOARDING-TRANSCRIPT", "온보딩", "MQTT", "온보딩 답변 캡처", "bomi/v1/robot/{robotId}/events", "IN", "payload.transcriptExcerpt", "short string", "N", "onboarding_answer", "transcript_excerpt", "길이·민감정보 검증 후 최소 발췌만 저장; 기본 7일 파기", "N/A", "N/A", "N", "Y", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "전체 STT·음성 금지"],
+  ["MAP-ONBOARDING-STT-CONFIDENCE", "온보딩", "MQTT", "온보딩 답변 캡처", "bomi/v1/robot/{robotId}/events", "IN", "payload.sttConfidence", "number[0,1]", "N", "onboarding_answer", "stt_confidence", "numeric(5,4); 모델명·버전 동반", "N/A", "N/A", "N", "민감 파생", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "기본 30일 단기"],
+  ["MAP-ONBOARDING-STT-MODEL-NAME", "온보딩", "MQTT", "온보딩 답변 캡처", "bomi/v1/robot/{robotId}/events", "IN", "payload.sttModelName", "string(<=200)", "조건부", "onboarding_answer", "stt_model_name", "confidence가 있으면 필수", "N/A", "N/A", "N", "N", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "기본 30일 단기"],
+  ["MAP-ONBOARDING-STT-MODEL-VERSION", "온보딩", "MQTT", "온보딩 답변 캡처", "bomi/v1/robot/{robotId}/events", "IN", "payload.sttModelVersion", "string(<=100)", "조건부", "onboarding_answer", "stt_model_version", "confidence가 있으면 필수", "N/A", "N/A", "N", "N", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "기본 30일 단기"],
+  ["MAP-ONBOARDING-POLICY-VERSION", "온보딩", "MQTT", "온보딩 답변 캡처", "bomi/v1/robot/{robotId}/events", "IN", "payload.processingPolicyVersion", "string(<=50)", "Y", "onboarding_answer", "processing_policy_version", "원문 정책 버전 저장", "정책 버전", "N/A", "N", "N", "docs/mqtt/topic-convention.md", "ACTIVE", documentVersion, jira, "신뢰도 해석 기준"],
   ["MAP-VISION-REQUEST-ID", "Vision AI", "REST", "Vision 인식 시작", "POST /api/v1/recognitions", "OUT", "requestId", "string(<=64)", "Y", "scenario", "vision_request_id", "API 호출 전에 requestId와 상태를 저장", "불투명 문자열", "N/A", "Y", "간접", "backend/src/main/resources/static/openapi/vision-ai.openapi.yaml", "ACTIVE", documentVersion, jira, "Callback이 202보다 먼저 올 수 있음"],
   ["MAP-VISION-SCENARIO-ID", "Vision AI", "REST", "Vision 인식 시작/결과", "POST /api/v1/recognitions; callback", "BIDIRECTIONAL", "scenarioId", "uuid string", "Y", "scenario", "id", "내부 UUID의 표준 문자열 직렬화", "UUID", "N/A", "N", "간접", "backend/src/main/resources/static/openapi/vision-ai.openapi.yaml", "ACTIVE", documentVersion, jira, "내부 엔티티 ID는 UUID"],
   ["MAP-VISION-SCENARIO-TYPE", "Vision AI", "REST", "Vision 인식 시작", "POST /api/v1/recognitions", "OUT", "scenarioType", "enum string", "Y", "scenario", "scenario_type", "HOMECOMING_WELCOME ↔ HOMECOMING 변환은 팀 승인 필요", "N/A", "N/A", "N", "간접", "backend/src/main/resources/static/openapi/vision-ai.openapi.yaml", "PLANNED", documentVersion, jira, "VAL-030 계약 enum 불일치 참조"],
@@ -654,9 +749,11 @@ const glossaryRows = [
   ["TERM-015", "데이터 관리", "보존", "retention", "업무·법적 필요 동안 데이터 또는 최소 tombstone을 유지하는 기간과 형태의 정책", "retention policy", "영구 저장", "전체", "각 보존 컬럼", "Backend·보안·법무", "ACTIVE", documentVersion, jira, "미확정 기간은 TBD"],
   ["TERM-016", "데이터 관리", "삭제", "deletion / anonymization", "사용자 요청·만료·정책에 따라 본문·식별자·파생정보를 물리 제거하거나 비식별화하는 통제된 절차", "purge", "행만 숨기기", "전체", "purged_at, lifecycle_status", "Backend·보안", "ACTIVE", documentVersion, jira, "연쇄 삭제 전 보존 판정"],
   ["TERM-017", "데이터 관리", "tombstone", "tombstone", "본문과 민감 파생정보는 제거하되 과거 객체의 존재·삭제 사실·계보를 설명하기 위해 남기는 최소 행", "삭제 표식", "백업 복사본", "memory", "lifecycle_status, purged_at", "Backend·보안", "ACTIVE", documentVersion, jira, "DELETED 상태"],
-  ["TERM-018", "온보딩", "초기 설문", "onboarding flow", "등록·대화에서 동의 후 장기 필요한 원자 사실만 기존 테이블에 분해하는 입력 흐름", "온보딩 대화", "설문 답변 전용 원장", "app_user, memory, care_record", "onboarding_status, onboarding_version", "Backend·기획·AI", "ACTIVE", documentVersion, jira, "질문 문구는 제품 정책이며 DB 스키마가 아님"],
+  ["TERM-018", "온보딩", "초기 설문", "onboarding flow", "세션·문항별 처리 원장에서 진행·검증·멱등 반영을 추적하고 확인된 원자 사실만 최종 도메인에 분해하는 입력 흐름", "온보딩 대화", "프로필 원본", "onboarding_session, onboarding_answer, app_user, memory, care_record", "status, question_code, materialization_key", "Backend·기획·AI·Robot", "ACTIVE", documentVersion, jira, "질문 문구는 제품 정책이며 프로필은 최종 테이블을 조회"],
   ["TERM-019", "휴식", "휴식 보호 모드", "REST_GUARD", "일정 시간 이상 누움이 확정된 동안 일반 능동 기능을 억제하고 호출·안전·긴급 기능만 유지하는 로봇 모드", "휴식 상태", "완전 전원 정지, 수면 진단", "robot, care_record", "current_mode, REST_OBSERVATION", "Robot·Vision·Backend", "ACTIVE", documentVersion, jira, "프레임·자세 좌표를 중앙 저장하지 않음"],
   ["TERM-020", "환경", "환경 관찰", "ENVIRONMENT_OBSERVATION", "최신 온습도와 임계 초과 또는 사용자 확인이 결합된 의미 있는 환경 사건", "온습도 관찰", "초당 센서 로그", "robot, care_record", "ambient_temperature_c, ambient_humidity_percent", "IoT·Robot·Backend", "ACTIVE", documentVersion, jira, "원시 시계열은 별도 요구 전까지 저장하지 않음"],
+  ["TERM-021", "온보딩", "온보딩 세션", "onboarding_session", "한 어르신이 현재 배정 로봇으로 진행하는 질문·동의 정책 버전이 고정된 한 번의 초기 설문 실행", "설문 시도", "NOT_STARTED 행", "onboarding_session", "senior_id, robot_id, status, version", "Backend·Robot", "ACTIVE", documentVersion, jira, "IN_PROGRESS는 어르신당 하나"],
+  ["TERM-022", "온보딩", "답변 반영", "materialization", "확인된 한 답변을 app_user, memory, care_record에 한 번만 원자 반영하고 대상 참조를 남기는 처리", "최종 사실 반영", "프로필의 extraction 직접 조회", "onboarding_answer", "materialization_key, materialized_at, target_refs", "Backend", "ACTIVE", documentVersion, jira, "대상 값은 target_refs에 복제하지 않음"],
 ];
 
 const guideRows = [
@@ -686,7 +783,7 @@ const guideRows = [
   ["CSV 스냅샷", 1, "재생성 명령", "저장소 루트 PowerShell에서: powershell -ExecutionPolicy Bypass -File docs/database/column-definition/scripts/export-column-definition-csv.ps1"],
   ["CSV 스냅샷", 2, "일치 검증 명령", "저장소 루트 PowerShell에서: powershell -ExecutionPolicy Bypass -File docs/database/column-definition/scripts/export-column-definition-csv.ps1 -Check"],
   ["최초 생성", 1, "초기 전용", "generate-column-definition.mjs는 최초 생성용이며 기존 Excel이 있으면 실패한다. 사람이 관리하기 시작한 뒤에는 실행해 Excel을 재생성하지 않는다."],
-  ["유지보수 업데이트", 1, "0.2.0 전용", "update-column-definition-v0.2.0.mjs는 기존 Excel을 불러와 온보딩·휴식·온습도 변경을 반영한 일회성 migration 스크립트다. 적용 후 CSV와 검증 결과를 다시 생성한다."],
+  ["유지보수 업데이트", 1, "0.3.0 전용", "update-column-definition-v0.3.0.mjs는 기존 Excel을 불러와 온보딩 세션·답변 원장과 연계 계약을 반영한 일회성 migration 스크립트다. 적용 후 CSV와 검증 결과를 다시 생성한다."],
   ["내부 이동", 1, "참조 링크", "각 시트 A3와 04_컬럼정의의 관련 객체 이동 셀은 대상 셀을 직접 참조한다. 셀을 선택하고 Excel의 Ctrl+[ 단축키로 참조 원본으로 이동한다."],
   ["수식·목록", 1, "보호와 유지보수", "수식·입력 목록은 매크로 없이 사용한다. 99_입력목록은 비밀번호로 잠그지 않았으며 관리자가 팀 합의 후 수정할 수 있다."],
 ];
@@ -712,7 +809,7 @@ const checklistRows = checklistItems.map((item, i) => [i + 1, "☐", item, "MR�
 
 const documentInfoRows = [
   ["문서명", "BOMI 컬럼정의서"], ["문서 목적", "BOMI 중앙 PostgreSQL 설계·협업·리뷰를 위한 사람이 읽는 기준 문서"], ["적용 프로젝트", "BOMI"],
-  ["적용 범위", "PostgreSQL 17 / pgvector 기반 8개 MVP 테이블"], ["문서 버전", documentVersion], ["문서 상태", "DRAFT"],
+  ["적용 범위", "PostgreSQL 17 / pgvector 기반 10개 MVP 테이블"], ["문서 버전", documentVersion], ["문서 상태", "DRAFT"],
   ["문서 관리자", "TBD"], ["현재 변경 담당자", "TBD"], ["검토자", "TBD"], ["승인자", "TBD"], ["기준 Jira", jira],
   ["기준 Git 브랜치", branch], ["기준 Git 커밋", sourceCommit], ["최초 작성일", today], ["최종 수정일", today], ["승인일", "TBD"],
   ["PostgreSQL 버전", "17"], ["pgvector 사용 여부 및 버전", "Y / 0.8.5 (운영 이미지 기준)"], ["기준 시간대", "UTC"],
@@ -724,15 +821,15 @@ const sheetCatalogRows = [
   ["00_유지보수가이드", "역할, 변경 절차, 동시 수정, 버전, 영향 범위, 리뷰·복구·명령"], ["01_문서정보", "버전·관리·기준 커밋과 시트 카탈로그"],
   ["02_용어집", "업무 용어와 모호한 표현 통제"], ["03_테이블정의", "테이블별 업무 단위·책임·보존·삭제"], ["04_컬럼정의", "컬럼별 업무·물리·데이터·변경 관리"],
   ["05_관계_제약조건", "PK/FK/UNIQUE/CHECK/교차행·상태·멱등 규칙"], ["06_인덱스정의", "명시된 PostgreSQL 인덱스와 조회 근거"],
-  ["07_JSONB정의", "6개 JSONB 구조를 경로 단위로 관리"], ["08_벡터정의", "pgvector 모델·차원·검색·삭제 정책"], ["09_코드정의", "코드값과 상태 전이"],
+  ["07_JSONB정의", "8개 JSONB 구조를 경로 단위로 관리"], ["08_벡터정의", "pgvector 모델·차원·검색·삭제 정책"], ["09_코드정의", "코드값과 상태 전이"],
   ["10_연계매핑", "근거가 명확한 REST/MQTT/내부 필드 매핑"], ["11_변경이력", "버전·Jira·담당·호환성·Flyway 영향"], ["12_검증결과", "구조·값·원본 정합성·TBD·충돌"],
   ["99_입력목록", "Excel 데이터 유효성 검사 표준 목록"],
 ];
 
 const validationHeaders = ["검증 ID", "분류", "검증 항목", "상태", "오류/경고 건수", "대상 시트", "대상 객체 ID", "검증 근거·조치", "검사 기준 버전", "검사 일시"];
 const validationRows = [
-  ["VAL-001", "구조", "기준 테이블 8개 존재", "PASS", 0, "03_테이블정의", "전체", "8개 모두 존재", documentVersion, `${today} 00:00Z`],
-  ["VAL-002", "구조", "중복 테이블 ID 없음", "PASS", 0, "03_테이블정의", "전체", "8개 ID 고유", documentVersion, `${today} 00:00Z`],
+  ["VAL-001", "구조", "기준 테이블 10개 존재", "PASS", 0, "03_테이블정의", "전체", "10개 모두 존재", documentVersion, `${today} 00:00Z`],
+  ["VAL-002", "구조", "중복 테이블 ID 없음", "PASS", 0, "03_테이블정의", "전체", "10개 ID 고유", documentVersion, `${today} 00:00Z`],
   ["VAL-003", "구조", "중복 컬럼 ID 없음", "PASS", 0, "04_컬럼정의", "전체", `${sourceColumnCount}개 ID 고유`, documentVersion, `${today} 00:00Z`],
   ["VAL-004", "구조", "테이블별 컬럼 순번 중복 없음", "PASS", 0, "04_컬럼정의", "전체", "1부터 원본 순서대로 부여", documentVersion, `${today} 00:00Z`],
   ["VAL-005", "구조", "필수 항목 누락 없음", "PASS", 0, "04_컬럼정의", "전체", "필수 15개 필드 N/A/TBD 포함 검사", documentVersion, `${today} 00:00Z`],
@@ -746,12 +843,12 @@ const validationRows = [
   ["VAL-013", "값", "UUID와 외부 불투명 문자열 정책", "PASS", 0, "04,10", "ID 정책", "내부 UUID, 외부 varchar(64) 원문 보존", documentVersion, `${today} 00:00Z`],
   ["VAL-014", "값", "시간 타입과 UTC 원칙", "PASS", 0, "04,10", "*_at", "사건 시각 timestamptz, 반복 규칙은 IANA timeZone", documentVersion, `${today} 00:00Z`],
   ["VAL-015", "값", "민감정보 보존·삭제 정책", "PASS", 0, "03,04,07,08", "전체", "모든 민감 컬럼에 보존·삭제 설명 존재", documentVersion, `${today} 00:00Z`],
-  ["VAL-016", "원본", "원본 ERD 8개 테이블 및 데이터 사전 전수 반영", "PASS", 0, "03,04", "전체", `실제 데이터 사전 ${sourceColumnCount}행 전수 반영`, documentVersion, `${today} 00:00Z`],
+  ["VAL-016", "원본", "원본 ERD 10개 테이블 및 데이터 사전 전수 반영", "PASS", 0, "03,04", "전체", `실제 데이터 사전 ${sourceColumnCount}행 전수 반영`, documentVersion, `${today} 00:00Z`],
   ["VAL-017", "원본", "기존 173개 요구 후보와 신규 확장 요구 추적", "PASS", 0, "12_검증결과", "REQ-CANDIDATES", `173은 초기 후보 요구 수이고 신규 온보딩·휴식·온습도 요구를 별도 반영. 실제 데이터 사전은 ${sourceColumnCount}행이며 숫자 맞춤용 컬럼을 만들지 않음`, documentVersion, `${today} 00:00Z`],
-  ["VAL-018", "원본", "JSONB 6개 구조 반영", "PASS", 0, "07_JSONB정의", "JSON_*", "6개 구조를 경로 단위로 정의", documentVersion, `${today} 00:00Z`],
+  ["VAL-018", "원본", "JSONB 8개 구조 반영", "PASS", 0, "07_JSONB정의", "JSON_*", "8개 구조를 경로 단위로 정의", documentVersion, `${today} 00:00Z`],
   ["VAL-019", "원본", "FK 삭제 정책·핵심 인덱스·상태 흐름", "PASS", 0, "05,06,09", "전체", "mvp-erd.md E/G/H/K 기준", documentVersion, `${today} 00:00Z`],
   ["VAL-020", "원본", "pgvector 미확정 값을 임의 확정하지 않음", "PASS", 0, "08_벡터정의", "VEC_MEMORY_EMBEDDING", "차원·모델·거리·정규화·인덱스 TBD", documentVersion, `${today} 00:00Z`],
-  ["VAL-033", "원본", "온보딩·동의·대화 출처 요구 반영", "PASS", 0, "04,05,07,09", "ONBOARDING-CONSENT", "설문 전용 테이블 없이 app_user/memory/care_record와 출처·검증 상태로 반영", documentVersion, `${today} 00:00Z`],
+  ["VAL-033", "원본", "온보딩 세션·답변·동의·대화 출처 요구 반영", "PASS", 0, "03,04,05,06,07,09,10", "ONBOARDING-CONSENT", "두 처리 원장, 세션/projection 원자 갱신, revision, 수신·반영 멱등성, 단기 파기와 최종 테이블 조회 원칙 반영", documentVersion, `${today} 00:00Z`],
   ["VAL-034", "원본", "휴식 보호 저장 경계와 기능 allowlist", "PASS", 0, "04,05,07,09,10", "REST-GUARD", "프레임별 자세 금지, REST_OBSERVATION과 REST_GUARD, 호출·안전·긴급 기능 유지", documentVersion, `${today} 00:00Z`],
   ["VAL-035", "원본", "온습도 최신값·임계 사건 분리", "PASS", 0, "04,05,07,09,10", "AMBIENT-OBSERVATION", "robot 최신 스냅샷, ENVIRONMENT_OBSERVATION 임계 사건, 원시 시계열 금지", documentVersion, `${today} 00:00Z`],
   ["VAL-021", "충돌", "Vision identifiedPerson.personId와 승인 ERD 식별 금지 원칙", "WARNING", 1, "10_연계매핑", "TBD-VISION-IDENTITY", "OpenAPI는 선택 식별 결과를 허용하지만 승인 ERD에는 저장 필드가 없고 중앙 생체·신원 승격을 금지. 매핑하지 않고 AI Vision/Backend/보안 결정 필요", documentVersion, `${today} 00:00Z`],
@@ -766,7 +863,7 @@ const validationRows = [
   ["VAL-030", "충돌", "OpenAPI scenarioType HOMECOMING_WELCOME와 DB HOMECOMING", "WARNING", 1, "09,10", "MAP-VISION-SCENARIO-TYPE", "Vision·Voice OpenAPI는 HOMECOMING_WELCOME, 승인 ERD scenario_type은 HOMECOMING. 변환 규칙 또는 코드 통일을 Backend·AI가 승인해야 함", documentVersion, `${today} 00:00Z`],
   ["VAL-031", "충돌", "Vision Callback eventId 전달 중복 저장 위치", "WARNING", 1, "05,07,10", "MAP-VISION-CALLBACK-EVENT-ID", "Callback 계약은 eventId 전달 중복과 requestId 최종 작업 중복을 분리하지만 승인 ERD에는 eventId 전용 UNIQUE 컬럼이 없음. timeline 기록/별도 dedupe 저장소/스키마 변경 중 결정 필요", documentVersion, `${today} 00:00Z`],
   ["VAL-032", "충돌", "Voice AI 응답의 모델명·버전 근거", "WARNING", 1, "04,10", "conversation.model_name, conversation.model_version", "승인 ERD는 모델명·버전을 보존하지만 voice-ai.openapi.yaml 응답에는 모델 메타데이터가 없음. Backend 구성값 또는 계약 필드 추가를 Backend·Voice AI가 결정", documentVersion, `${today} 00:00Z`],
-  ["VAL-036", "TBD", "온보딩·동의 정책 버전과 질문 분기", "WARNING", 1, "01,04,09", "ONBOARDING-POLICY", "기획·Backend·AI가 최초 onboardingVersion과 consentPolicyVersion, 건강·일정 질문 게이트를 승인", documentVersion, `${today} 00:00Z`],
+  ["VAL-036", "TBD", "온보딩 질문·동의·보존·반영 정책 세부값", "WARNING", 1, "01,04,07,09,10", "ONBOARDING-POLICY", "기획·Backend·AI·Robot이 최초 questionSetVersion/consentPolicyVersion, 질문 코드, 세션 만료, 단기 보존기간과 materializationKey 생성 규칙을 승인", documentVersion, `${today} 00:00Z`],
   ["VAL-037", "TBD", "휴식 판정 임계시간·해제 조건·비긴급 기능 정책", "WARNING", 1, "04,07,09,10", "REST-POLICY", "Vision·Robot·Backend·기획이 누움 지속시간, 기상 판정, 오탐 보정, 복약 알림 처리와 접근 전 안전 조건을 승인", documentVersion, `${today} 00:00Z`],
   ["VAL-038", "TBD", "온습도 임계값·샘플링·중복 질문 억제·센서 보정", "WARNING", 1, "04,07,09,10", "AMBIENT-POLICY", "IoT·Robot·Backend·기획이 단위, 임계값, 히스테리시스, 전송 주기와 고장 판정을 승인", documentVersion, `${today} 00:00Z`],
 ];
@@ -774,7 +871,8 @@ const validationRows = [
 const changeHeaders = ["문서 버전", "변경일", "Jira 번호", "회의 일자", "변경 유형", "대상 유형", "대상 ID", "변경 전", "변경 후", "변경 사유", "영향 영역", "관련 API·MQTT·ROS 2", "호환성", "데이터 마이그레이션 필요 여부", "Flyway 필요 여부", "변경 담당자", "검토자", "승인자", "승인 상태", "Git 커밋", "비고"];
 const changeRows = [
   ["0.1.0", "2026-07-22", jira, "TBD", "ADD", "DOCUMENT", "BOMI_컬럼정의서", "N/A", "승인 ERD 기반 최초 자동 생성; 176개 실제 컬럼", "팀 공통 데이터 사전과 Git diff 체계 구축", "Backend, AI, Robot, DB", "OpenAPI, MQTT, ROS 2/Nav2 문서", "COMPATIBLE", "N", "N", "TBD", "TBD", "TBD", "DRAFT", "c2e44f8 (source baseline)", "초기 버전"],
-  [documentVersion, today, jira, "TBD", "UPDATE", "SCHEMA", "ONBOARDING_REST_AMBIENT", "0.1.0", `기존 8개 테이블을 유지하면서 ${sourceColumnCount}개 실제 컬럼으로 확장`, "초기 설문·동의, 휴식 보호 모드, 온습도 최신값과 의미 있는 사건을 추적", "Backend, AI, Vision, Robot, IoT, DB", "MQTT topic-convention, 운영 정책", "CONDITIONAL", "Y", "Y", "TBD", "TBD", "TBD", "DRAFT", sourceCommit, "기존 Excel 유지보수 원본을 직접 마이그레이션하고 CSV 재생성"],
+  ["0.2.0", "2026-07-23", jira, "TBD", "UPDATE", "SCHEMA", "ONBOARDING_REST_AMBIENT", "0.1.0", "기존 8개 테이블을 유지하면서 192개 실제 컬럼으로 확장", "초기 설문·동의, 휴식 보호 모드, 온습도 최신값과 의미 있는 사건을 추적", "Backend, AI, Vision, Robot, IoT, DB", "MQTT topic-convention, 운영 정책", "CONDITIONAL", "Y", "Y", "TBD", "TBD", "TBD", "DRAFT", sourceCommit, "별도 설문 원장 없이 최종 사실 분해 저장"],
+  [documentVersion, today, jira, "TBD", "ADD", "SCHEMA", "ONBOARDING_SESSION_ANSWER", "0.2.0", `온보딩 원장 2개를 추가한 10개 테이블·${sourceColumnCount}개 실제 컬럼`, "문항별 재개·revision·검증·QoS 1 재전송·최종 사실 반영·단기 파기 추적 필요", "Backend, AI, Voice, Robot, MQTT, DB", "MQTT ONBOARDING_ANSWER_CAPTURED, 프로필 조회 원칙", "COMPATIBLE", "Y", "Y", "TBD", "TBD", "TBD", "DRAFT", sourceCommit, "기존 Excel을 artifact-tool로 마이그레이션하고 CSV 재생성"],
 ];
 
 const inputLists = {
@@ -911,7 +1009,7 @@ const columnsSheet = addStandardSheet("04_컬럼정의", "04 컬럼정의", `mvp
 });
 const constraintsSheet = addStandardSheet("05_관계_제약조건", "05 관계·제약조건", "PK/FK/UNIQUE/CHECK와 DB 밖 교차행·상태·멱등 규칙을 한 곳에서 관리합니다.", constraintHeaders, constraintRows, "tblConstraints", { "제약 유형": "제약유형", "DB 구현 여부": "여부", "구현 계층": "구현계층", "객체 상태": "객체상태" });
 addStandardSheet("06_인덱스정의", "06 인덱스정의", "원본 ERD G절에 명시된 B-tree/부분 UNIQUE 인덱스만 반영하며 벡터 인덱스는 확정하지 않습니다.", indexHeaders, indexRows, "tblIndexes", { "인덱스 유형": "인덱스유형", "UNIQUE 여부": "여부", "객체 상태": "객체상태" });
-const jsonSheet = addStandardSheet("07_JSONB정의", "07 JSONB정의", "승인된 6개 JSONB 컬럼의 키를 경로 단위로 정의하고 금지 정보·보존·호환성 규칙을 관리합니다.", jsonHeaders, jsonDefinitions, "tblJsonbFields", { "필수 여부": "여부", "NULL 허용 여부": "여부", "배열 여부": "여부", "민감정보 여부": "민감정보분류", "객체 상태": "객체상태" });
+const jsonSheet = addStandardSheet("07_JSONB정의", "07 JSONB정의", "승인된 8개 JSONB 컬럼의 키를 경로 단위로 정의하고 금지 정보·보존·호환성 규칙을 관리합니다.", jsonHeaders, jsonDefinitions, "tblJsonbFields", { "필수 여부": "여부", "NULL 허용 여부": "여부", "배열 여부": "여부", "민감정보 여부": "민감정보분류", "객체 상태": "객체상태" });
 const vectorSheet = addStandardSheet("08_벡터정의", "08 벡터정의", "pgvector 차원·모델·거리 함수는 확정 전까지 TBD이며 초기에는 정확 검색을 사용합니다.", vectorHeaders, vectorRows, "tblVectorFields", { "차원 확정 여부": "여부", "정규화 여부": "여부", "재생성 가능 여부": "여부", "민감정보 여부": "민감정보분류", "객체 상태": "객체상태" });
 const codeSheet = addStandardSheet("09_코드정의", "09 코드정의", "컬럼·JSONB에서 참조하는 코드값과 확인된 상태 전이를 코드 그룹별로 관리합니다.", codeHeaders, codeRows, "tblCodeValues", { "시작 상태 여부": "여부", "종료 상태 여부": "여부", "활성 여부": "여부" });
 addStandardSheet("10_연계매핑", "10 연계매핑", "DB 컬럼 또는 승인 JSON 경로와 명시적으로 연결되는 REST·MQTT 필드만 반영합니다.", mappingHeaders, mappingRows, "tblInterfaceMappings", { "인터페이스 유형": "인터페이스유형", "방향": "매핑방향", "멱등성 키 여부": "여부", "민감정보 여부": "민감정보분류", "객체 상태": "객체상태" });

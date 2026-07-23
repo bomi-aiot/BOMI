@@ -32,8 +32,19 @@ EXPECTED_SHEETS = [
     "00_유지보수가이드", "01_문서정보", "02_용어집", "03_테이블정의", "04_컬럼정의", "05_관계_제약조건",
     "06_인덱스정의", "07_JSONB정의", "08_벡터정의", "09_코드정의", "10_연계매핑", "11_변경이력", "12_검증결과", "99_입력목록",
 ]
-EXPECTED_TABLES = ["app_user", "care_relationship", "robot", "scenario", "conversation", "memory", "care_record", "audit_log"]
-EXPECTED_COLUMN_COUNTS = {"app_user": 24, "care_relationship": 10, "robot": 21, "scenario": 39, "conversation": 27, "memory": 27, "care_record": 35, "audit_log": 9}
+EXPECTED_TABLES = ["app_user", "care_relationship", "robot", "onboarding_session", "onboarding_answer", "scenario", "conversation", "memory", "care_record", "audit_log"]
+EXPECTED_COLUMN_COUNTS = {
+    "app_user": 24,
+    "care_relationship": 10,
+    "robot": 21,
+    "onboarding_session": 14,
+    "onboarding_answer": 32,
+    "scenario": 39,
+    "conversation": 27,
+    "memory": 27,
+    "care_record": 35,
+    "audit_log": 9,
+}
 EXPECTED_COLUMN_TOTAL = sum(EXPECTED_COLUMN_COUNTS.values())
 EXPECTED_WARNING_COUNT = 15
 SNAPSHOT_NAMES = ["tables.csv", "columns.csv", "constraints.csv", "indexes.csv", "jsonb-fields.csv", "vector-fields.csv", "code-values.csv", "interface-mappings.csv", "change-history.csv"]
@@ -132,7 +143,7 @@ def main() -> int:
             fail(f"{table_name} 컬럼 순번/수 불일치", errors)
 
     structures = {row[0] for row in json_rows}
-    if len(structures) != 6:
+    if len(structures) != 8:
         fail(f"JSONB 구조 수 불일치: {len(structures)}", errors)
 
     if len(vector_rows) != 1 or vector_rows[0][vector_headers.index("벡터 차원")] != "TBD":

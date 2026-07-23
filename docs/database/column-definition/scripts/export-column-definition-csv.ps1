@@ -166,7 +166,18 @@ $snapshotMap = [ordered]@{
 
 $sheets = Get-WorkbookRows $Workbook
 $mismatches = [System.Collections.Generic.List[string]]::new()
-$tableOrder = @{'app_user'=0;'care_relationship'=1;'robot'=2;'scenario'=3;'conversation'=4;'memory'=5;'care_record'=6;'audit_log'=7}
+$tableOrder = @{
+    'app_user'=0
+    'care_relationship'=1
+    'robot'=2
+    'onboarding_session'=3
+    'onboarding_answer'=4
+    'scenario'=5
+    'conversation'=6
+    'memory'=7
+    'care_record'=8
+    'audit_log'=9
+}
 
 foreach ($snapshot in $snapshotMap.GetEnumerator()) {
     $sheetName, $firstHeader = $snapshot.Value

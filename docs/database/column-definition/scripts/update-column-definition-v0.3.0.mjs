@@ -5,9 +5,9 @@ import { FileBlob, SpreadsheetFile } from "@oai/artifact-tool";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const workbookPath = path.resolve(scriptDir, "..", "BOMI_컬럼정의서.xlsx");
-const referencePath = path.resolve(scriptDir, "..", ".build", "BOMI_컬럼정의서-v0.2.0-reference.xlsx");
-const migratedPath = path.resolve(scriptDir, "..", ".build", "BOMI_컬럼정의서-v0.2.0-migrated.xlsx");
-const previewDir = path.resolve(scriptDir, "..", ".build", "previews-after");
+const referencePath = path.resolve(scriptDir, "..", ".build", "BOMI_컬럼정의서-v0.3.0-reference.xlsx");
+const migratedPath = path.resolve(scriptDir, "..", ".build", "BOMI_컬럼정의서-v0.3.0-migrated.xlsx");
+const previewDir = path.resolve(scriptDir, "..", ".build", "previews-v0.3-after");
 
 const colors = {
   navy: "#16324F",
@@ -25,10 +25,10 @@ const colors = {
 const sheetSpecs = {
   "00_유지보수가이드": { address: "A1:D67", kind: "guide" },
   "01_문서정보": { address: "A1:E28", kind: "info" },
-  "02_용어집": { address: "A1:N25", kind: "standard", tableName: "tblGlossary", validations: { "상태": "객체상태" } },
-  "03_테이블정의": { address: "A1:V13", kind: "standard", tableName: "tblTables", validations: { "민감정보 포함 여부": "민감정보분류", "객체 상태": "객체상태" } },
+  "02_용어집": { address: "A1:N27", kind: "standard", tableName: "tblGlossary", validations: { "상태": "객체상태" } },
+  "03_테이블정의": { address: "A1:V15", kind: "standard", tableName: "tblTables", validations: { "민감정보 포함 여부": "민감정보분류", "객체 상태": "객체상태" } },
   "04_컬럼정의": {
-    address: "A1:BB197",
+    address: "A1:BB243",
     kind: "standard",
     tableName: "tblColumns",
     validations: {
@@ -44,13 +44,13 @@ const sheetSpecs = {
       "객체 상태": "객체상태",
     },
   },
-  "05_관계_제약조건": { address: "A1:U117", kind: "standard", tableName: "tblConstraints", validations: { "제약 유형": "제약유형", "DB 구현 여부": "여부", "구현 계층": "구현계층", "객체 상태": "객체상태" } },
-  "06_인덱스정의": { address: "A1:V38", kind: "standard", tableName: "tblIndexes", validations: { "인덱스 유형": "인덱스유형", "UNIQUE 여부": "여부", "객체 상태": "객체상태" } },
-  "07_JSONB정의": { address: "A1:X79", kind: "standard", tableName: "tblJsonbFields", validations: { "필수 여부": "여부", "NULL 허용 여부": "여부", "배열 여부": "여부", "민감정보 여부": "민감정보분류", "객체 상태": "객체상태" } },
+  "05_관계_제약조건": { address: "A1:U145", kind: "standard", tableName: "tblConstraints", validations: { "제약 유형": "제약유형", "DB 구현 여부": "여부", "구현 계층": "구현계층", "객체 상태": "객체상태" } },
+  "06_인덱스정의": { address: "A1:V48", kind: "standard", tableName: "tblIndexes", validations: { "인덱스 유형": "인덱스유형", "UNIQUE 여부": "여부", "객체 상태": "객체상태" } },
+  "07_JSONB정의": { address: "A1:X90", kind: "standard", tableName: "tblJsonbFields", validations: { "필수 여부": "여부", "NULL 허용 여부": "여부", "배열 여부": "여부", "민감정보 여부": "민감정보분류", "객체 상태": "객체상태" } },
   "08_벡터정의": { address: "A1:V6", kind: "standard", tableName: "tblVectorFields", validations: { "차원 확정 여부": "여부", "정규화 여부": "여부", "재생성 가능 여부": "여부", "민감정보 여부": "민감정보분류", "객체 상태": "객체상태" } },
-  "09_코드정의": { address: "A1:Q149", kind: "standard", tableName: "tblCodeValues", validations: { "시작 상태 여부": "여부", "종료 상태 여부": "여부", "활성 여부": "여부" } },
-  "10_연계매핑": { address: "A1:U35", kind: "standard", tableName: "tblInterfaceMappings", validations: { "인터페이스 유형": "인터페이스유형", "방향": "매핑방향", "멱등성 키 여부": "여부", "민감정보 여부": "민감정보분류", "객체 상태": "객체상태" } },
-  "11_변경이력": { address: "A1:U7", kind: "standard", tableName: "tblChangeHistory", validations: { "변경 유형": "변경유형", "호환성": "호환성", "데이터 마이그레이션 필요 여부": "여부", "Flyway 필요 여부": "여부", "승인 상태": "승인상태" } },
+  "09_코드정의": { address: "A1:Q170", kind: "standard", tableName: "tblCodeValues", validations: { "시작 상태 여부": "여부", "종료 상태 여부": "여부", "활성 여부": "여부" } },
+  "10_연계매핑": { address: "A1:U45", kind: "standard", tableName: "tblInterfaceMappings", validations: { "인터페이스 유형": "인터페이스유형", "방향": "매핑방향", "멱등성 키 여부": "여부", "민감정보 여부": "민감정보분류", "객체 상태": "객체상태" } },
+  "11_변경이력": { address: "A1:U8", kind: "standard", tableName: "tblChangeHistory", validations: { "변경 유형": "변경유형", "호환성": "호환성", "데이터 마이그레이션 필요 여부": "여부", "Flyway 필요 여부": "여부", "승인 상태": "승인상태" } },
   "12_검증결과": { address: "A1:J48", kind: "validation" },
   "99_입력목록": { address: "A1:N12", kind: "input" },
 };
@@ -308,27 +308,33 @@ for (const [index, header] of columnHeaders.entries()) {
 
 const exported = await SpreadsheetFile.exportXlsx(workbook);
 await exported.save(migratedPath);
+// The v0.2 workbook had filtered/hidden data rows that survive a sheet reset in
+// artifact-tool. Export the fully styled v0.3 reference as the canonical final
+// workbook after importing and migration-checking the current file above.
+const finalWorkbook = reference;
+const finalExported = await SpreadsheetFile.exportXlsx(finalWorkbook);
+await finalExported.save(workbookPath);
 
 await fs.mkdir(previewDir, { recursive: true });
 const previewRanges = {
   "00_유지보수가이드": ["A1:D20", "A34:D67"],
   "01_문서정보": ["A1:E28"],
-  "02_용어집": ["A1:N13", "A14:N25"],
-  "03_테이블정의": ["A1:L13", "M1:V13"],
-  "04_컬럼정의": ["A1:M12", "N1:Z12", "AA1:AM12", "AN1:BB12"],
-  "05_관계_제약조건": ["A1:K12", "L1:U12"],
-  "06_인덱스정의": ["A1:L12", "M1:V12"],
-  "07_JSONB정의": ["A1:L12", "M1:X12"],
+  "02_용어집": ["A1:N14", "A15:N27"],
+  "03_테이블정의": ["A1:L15", "M1:V15"],
+  "04_컬럼정의": ["A1:M16", "N1:Z16", "AA1:AM16", "AN1:BB16", "A56:M110", "N56:Z110", "AA56:AM110", "AN56:BB110", "A224:M243", "N224:Z243", "AA224:AM243", "AN224:BB243"],
+  "05_관계_제약조건": ["A1:K16", "L1:U16", "A20:K70", "L20:U70", "A130:K145", "L130:U145"],
+  "06_인덱스정의": ["A1:L16", "M1:V16", "A33:L48", "M33:V48"],
+  "07_JSONB정의": ["A1:L16", "M1:X16", "A75:L90", "M75:X90"],
   "08_벡터정의": ["A1:L6", "M1:V6"],
-  "09_코드정의": ["A1:I14", "J1:Q14"],
-  "10_연계매핑": ["A1:K12", "L1:U12"],
-  "11_변경이력": ["A1:K7", "L1:U7"],
+  "09_코드정의": ["A1:I16", "J1:Q16", "A155:I170", "J155:Q170"],
+  "10_연계매핑": ["A1:K16", "L1:U16", "A30:K45", "L30:U45"],
+  "11_변경이력": ["A1:K8", "L1:U8"],
   "12_검증결과": ["A1:J24", "A25:J48"],
   "99_입력목록": ["A1:N12"],
 };
 for (const [name, ranges] of Object.entries(previewRanges)) {
   for (const [index, range] of ranges.entries()) {
-    const preview = await workbook.render({ sheetName: name, range, scale: 1, format: "png" });
+    const preview = await finalWorkbook.render({ sheetName: name, range, scale: 1, format: "png" });
     await fs.writeFile(
       path.join(previewDir, `${name}-${index + 1}.png`),
       new Uint8Array(await preview.arrayBuffer()),
@@ -336,7 +342,7 @@ for (const [name, ranges] of Object.entries(previewRanges)) {
   }
 }
 
-const inspection = await workbook.inspect({
+const inspection = await finalWorkbook.inspect({
   kind: "workbook,sheet,table,match",
   include: "id,name,range,formula,value",
   searchTerm: "#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A",
@@ -346,4 +352,4 @@ const inspection = await workbook.inspect({
   tableMaxCols: 8,
 });
 console.log(inspection.ndjson);
-console.log(JSON.stringify({ workbookPath, migratedPath, previewDir, version: "0.2.0", columns: 192, warnings: 15 }, null, 2));
+console.log(JSON.stringify({ workbookPath, migratedPath, previewDir, version: "0.3.0", tables: 10, columns: 238, warnings: 15 }, null, 2));

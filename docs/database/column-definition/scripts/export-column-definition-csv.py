@@ -37,7 +37,23 @@ def _normalized_table(sheet_rows: list[list[str]], first_header: str) -> tuple[l
     clean_rows = [[row[index] for index in keep_indexes] for row in rows]
 
     if first_header == "컬럼 ID":
-        table_order = {name: rank for rank, name in enumerate(("app_user", "care_relationship", "robot", "scenario", "conversation", "memory", "care_record", "audit_log"))}
+        table_order = {
+            name: rank
+            for rank, name in enumerate(
+                (
+                    "app_user",
+                    "care_relationship",
+                    "robot",
+                    "onboarding_session",
+                    "onboarding_answer",
+                    "scenario",
+                    "conversation",
+                    "memory",
+                    "care_record",
+                    "audit_log",
+                )
+            )
+        }
         table_index = clean_headers.index("테이블 물리명")
         sequence_index = clean_headers.index("컬럼 순번")
         clean_rows.sort(key=lambda row: (table_order.get(row[table_index], 999), int(float(row[sequence_index]))))
