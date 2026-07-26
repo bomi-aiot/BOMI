@@ -76,7 +76,7 @@ def test_route_wraps_when_loop_is_true():
 
 
 def test_load_patrol_route_rejects_invalid_number(tmp_path):
-    """NaN waypoint 좌표를 거부하는지 확인한다."""
+    """잘못된 waypoint 좌표를 거부하는지 확인한다."""
     path = write_config(
         tmp_path,
         """
