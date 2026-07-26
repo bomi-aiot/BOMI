@@ -1,3 +1,5 @@
+"""순찰 waypoint 로딩과 경로 순서 로직을 검증한다."""
+
 from pathlib import Path
 
 import pytest

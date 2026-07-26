@@ -22,6 +22,7 @@ class Nav2WaypointPatrol(Node):
     """YAML 지점을 읽고 Nav2 목표 pose를 전송하는 노드."""
 
     def __init__(self) -> None:
+        """설정을 읽고 Nav2 액션 클라이언트를 준비한다."""
         super().__init__("nav2_waypoint_patrol")
 
         self.declare_parameter("waypoint_file", "")

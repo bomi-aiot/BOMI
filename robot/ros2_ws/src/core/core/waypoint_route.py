@@ -26,6 +26,7 @@ class PatrolRoute:
     """현재 목표와 다음 목표를 관리한다."""
 
     def __init__(self, waypoints: list[Waypoint], loop: bool) -> None:
+        """순찰 지점 목록과 반복 여부를 초기화한다."""
         if not waypoints:
             raise WaypointConfigError("waypoints must not be empty")
 
