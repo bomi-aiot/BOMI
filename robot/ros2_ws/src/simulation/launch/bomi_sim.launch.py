@@ -2,25 +2,70 @@ from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import ExecuteProcess
+from launch.actions import ExecuteProcess, TimerAction
+from launch_ros.actions import Node
 
 
 def generate_launch_description() -> LaunchDescription:
-    simulation_share = Path(get_package_share_directory("simulation"))
-    world_path = simulation_share / "worlds" / "bomi_test_world.sdf"
+    simulation_share = Path(
+        get_package_share_directory("simulation")
+    )
+
+    description_share = Path(
+        get_package_share_directory("description")
+    )
+
+    world_path = (
+        simulation_share
+        / "worlds"
+        / "bomi_test_world.sdf"
+    )
+
+    robot_path = (
+        description_share
+        / "models"
+        / "bomi_robot"
+        / "model.sdf"
+    )
+
+    gazebo = ExecuteProcess(
+        cmd=[
+            "ign",
+            "gazebo",
+            "-r",
+            "-v",
+            "4",
+            str(world_path),
+        ],
+        output="screen",
+    )
+
+    spawn_robot = Node(
+        package="ros_gz_sim",
+        executable="create",
+        arguments=[
+            "-file",
+            str(robot_path),
+            "-name",
+            "bomi_robot",
+            "-x",
+            "0",
+            "-y",
+            "0",
+            "-z",
+            "0.2",
+        ],
+        output="screen",
+    )
+
+    delayed_spawn = TimerAction(
+        period=3.0,
+        actions=[spawn_robot],
+    )
 
     return LaunchDescription(
         [
-            ExecuteProcess(
-                cmd=[
-                    "ign",
-                    "gazebo",
-                    "-r",
-                    "-v",
-                    "4",
-                    str(world_path),
-                ],
-                output="screen",
-            )
+            gazebo,
+            delayed_spawn,
         ]
     )

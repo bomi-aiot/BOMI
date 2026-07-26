@@ -14,6 +14,7 @@
 
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>description</exec_depend>
   <export>
     <build_type>ament_python</build_type>
   </export>

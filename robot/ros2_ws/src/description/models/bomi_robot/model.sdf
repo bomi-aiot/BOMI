@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="bomi_robot">
+
+    <pose>0 0 0.15 0 0 0</pose>
+
+    <link name="base_link">
+
+      <inertial>
+        <mass>5.0</mass>
+        <inertia>
+          <ixx>0.08</ixx>
+          <iyy>0.08</iyy>
+          <izz>0.10</izz>
+        </inertia>
+      </inertial>
+
+      <collision name="base_collision">
+        <geometry>
+          <box>
+            <size>0.45 0.35 0.15</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="base_visual">
+        <geometry>
+          <box>
+            <size>0.45 0.35 0.15</size>
+          </box>
+        </geometry>
+
+        <material>
+          <ambient>0.2 0.5 0.8 1</ambient>
+          <diffuse>0.2 0.5 0.8 1</diffuse>
+        </material>
+      </visual>
+
+    </link>
+
+  </model>
+</sdf>
