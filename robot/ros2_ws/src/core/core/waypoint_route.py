@@ -1,0 +1,138 @@
+"""지도 위 순찰 지점 목록을 검증하고 순서를 관리한다."""
+
+from dataclasses import dataclass
+import math
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+
+@dataclass(frozen=True)
+class Waypoint:
+    """Nav2 목표로 전달할 지도 좌표와 방향을 표현한다."""
+
+    name: str
+    x: float
+    y: float
+    yaw: float
+
+
+class WaypointConfigError(ValueError):
+    """순찰 지점 설정이 잘못되었을 때 발생하는 예외."""
+
+
+class PatrolRoute:
+    """현재 목표와 다음 목표를 관리한다."""
+
+    def __init__(self, waypoints: list[Waypoint], loop: bool) -> None:
+        if not waypoints:
+            raise WaypointConfigError("waypoints must not be empty")
+
+        self.waypoints = waypoints
+        self.loop = loop
+        self.current_index = 0
+        self.completed = False
+
+    def current(self) -> Waypoint | None:
+        """현재 이동해야 하는 순찰 지점을 반환한다."""
+        if self.completed:
+            return None
+
+        return self.waypoints[self.current_index]
+
+    def move_to_next(self) -> Waypoint | None:
+        """다음 지점으로 이동하고 새 목표를 반환한다."""
+        if self.completed:
+            return None
+
+        if self.current_index + 1 < len(self.waypoints):
+            self.current_index += 1
+            return self.current()
+
+        if self.loop:
+            self.current_index = 0
+            return self.current()
+
+        self.completed = True
+        return None
+
+
+def load_patrol_route(path: str | Path) -> PatrolRoute:
+    """YAML 파일에서 순찰 경로를 만든다."""
+    config_path = Path(path)
+
+    with config_path.open("r", encoding="utf-8") as file:
+        data = yaml.safe_load(file)
+
+    if not isinstance(data, dict):
+        raise WaypointConfigError("waypoint file must contain a mapping")
+
+    raw_waypoints = data.get("waypoints")
+    if not isinstance(raw_waypoints, list):
+        raise WaypointConfigError("waypoints must be a list")
+
+    waypoints = [
+        _parse_waypoint(raw_waypoint, index)
+        for index, raw_waypoint in enumerate(raw_waypoints)
+    ]
+    loop = data.get("loop", True)
+
+    if not isinstance(loop, bool):
+        raise WaypointConfigError("loop must be true or false")
+
+    return PatrolRoute(waypoints=waypoints, loop=loop)
+
+
+def yaw_to_quaternion(yaw: float) -> tuple[float, float, float, float]:
+    """Z축 yaw 각도를 quaternion의 x, y, z, w 값으로 변환한다."""
+    if not math.isfinite(yaw):
+        raise WaypointConfigError("yaw must be finite")
+
+    half_yaw = yaw / 2.0
+    return 0.0, 0.0, math.sin(half_yaw), math.cos(half_yaw)
+
+
+def _parse_waypoint(raw_waypoint: Any, index: int) -> Waypoint:
+    if not isinstance(raw_waypoint, dict):
+        raise WaypointConfigError(
+            f"waypoint at index {index} must be a mapping"
+        )
+
+    name = raw_waypoint.get("name", f"waypoint_{index}")
+    if not isinstance(name, str) or not name.strip():
+        raise WaypointConfigError(
+            f"waypoint at index {index} has invalid name"
+        )
+
+    x = _parse_finite_float(raw_waypoint, "x", index)
+    y = _parse_finite_float(raw_waypoint, "y", index)
+    yaw = _parse_finite_float(raw_waypoint, "yaw", index)
+
+    return Waypoint(
+        name=name,
+        x=x,
+        y=y,
+        yaw=yaw,
+    )
+
+
+def _parse_finite_float(
+    raw_waypoint: dict[str, Any],
+    key: str,
+    index: int,
+) -> float:
+    value = raw_waypoint.get(key)
+
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise WaypointConfigError(
+            f"waypoint at index {index} has invalid {key}"
+        )
+
+    parsed_value = float(value)
+    if not math.isfinite(parsed_value):
+        raise WaypointConfigError(
+            f"waypoint at index {index} has non-finite {key}"
+        )
+
+    return parsed_value

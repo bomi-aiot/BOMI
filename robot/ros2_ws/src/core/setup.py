@@ -10,6 +10,8 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/config',
+            ['config/living_room_waypoints.yaml']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -27,6 +29,7 @@ setup(
             "status_publisher = core.status_publisher:main",
             "mock_motor_driver = core.mock_motor_driver:main",
             "keyboard_teleop = core.keyboard_teleop:main",
+            "nav2_waypoint_patrol = core.nav2_waypoint_patrol:main",
         ],
     },
 )
