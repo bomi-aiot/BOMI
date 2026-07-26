@@ -36,8 +36,6 @@ springdoc:
     disable-swagger-default-url: true
     supported-submit-methods: []
     urls:
-      - name: BOMI Backend API
-        url: /v3/api-docs/bomi-backend
       - name: AI Vision Recognition API
         url: /openapi/vision-ai.openapi.yaml
       - name: AI Vision Result Callback API
