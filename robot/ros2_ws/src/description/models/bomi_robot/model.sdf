@@ -2,9 +2,8 @@
 <sdf version="1.8">
   <model name="bomi_robot">
 
-    <pose>0 0 0.15 0 0 0</pose>
-
     <link name="base_link">
+      <pose>0 0 0.18 0 0 0</pose>
 
       <inertial>
         <mass>5.0</mass>
@@ -18,7 +17,7 @@
       <collision name="base_collision">
         <geometry>
           <box>
-            <size>0.45 0.35 0.15</size>
+            <size>0.45 0.32 0.12</size>
           </box>
         </geometry>
       </collision>
@@ -26,7 +25,7 @@
       <visual name="base_visual">
         <geometry>
           <box>
-            <size>0.45 0.35 0.15</size>
+            <size>0.45 0.32 0.12</size>
           </box>
         </geometry>
 
@@ -35,8 +34,138 @@
           <diffuse>0.2 0.5 0.8 1</diffuse>
         </material>
       </visual>
-
     </link>
+
+    <link name="left_wheel">
+      <pose>0 0.19 0.10 1.5708 0 0</pose>
+
+      <inertial>
+        <mass>0.5</mass>
+        <inertia>
+          <ixx>0.002</ixx>
+          <iyy>0.002</iyy>
+          <izz>0.002</izz>
+        </inertia>
+      </inertial>
+
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>0.10</radius>
+            <length>0.04</length>
+          </cylinder>
+        </geometry>
+      </collision>
+
+      <visual name="visual">
+        <geometry>
+          <cylinder>
+            <radius>0.10</radius>
+            <length>0.04</length>
+          </cylinder>
+        </geometry>
+      </visual>
+    </link>
+
+    <link name="right_wheel">
+      <pose>0 -0.19 0.10 1.5708 0 0</pose>
+
+      <inertial>
+        <mass>0.5</mass>
+        <inertia>
+          <ixx>0.002</ixx>
+          <iyy>0.002</iyy>
+          <izz>0.002</izz>
+        </inertia>
+      </inertial>
+
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>0.10</radius>
+            <length>0.04</length>
+          </cylinder>
+        </geometry>
+      </collision>
+
+      <visual name="visual">
+        <geometry>
+          <cylinder>
+            <radius>0.10</radius>
+            <length>0.04</length>
+          </cylinder>
+        </geometry>
+      </visual>
+    </link>
+
+    <link name="caster">
+      <pose>-0.18 0 0.05 0 0 0</pose>
+
+      <inertial>
+        <mass>0.2</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <iyy>0.001</iyy>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+
+      <collision name="collision">
+        <geometry>
+          <sphere>
+            <radius>0.05</radius>
+          </sphere>
+        </geometry>
+      </collision>
+
+      <visual name="visual">
+        <geometry>
+          <sphere>
+            <radius>0.05</radius>
+          </sphere>
+        </geometry>
+      </visual>
+    </link>
+
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>left_wheel</child>
+
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>right_wheel</child>
+
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+
+    <joint name="caster_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>caster</child>
+    </joint>
+
+    <plugin
+      filename="ignition-gazebo-diff-drive-system"
+      name="ignition::gazebo::systems::DiffDrive">
+
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+
+      <wheel_separation>0.38</wheel_separation>
+      <wheel_radius>0.10</wheel_radius>
+
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+    </plugin>
 
   </model>
 </sdf>

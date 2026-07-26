@@ -63,9 +63,19 @@ def generate_launch_description() -> LaunchDescription:
         actions=[spawn_robot],
     )
 
+    cmd_vel_bridge = Node(
+    	package="ros_gz_bridge",
+	executable="parameter_bridge",
+	arguments=[
+	    "/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist",
+	],
+	output="screen",
+    )
+
     return LaunchDescription(
         [
             gazebo,
             delayed_spawn,
+	    cmd_vel_bridge,
         ]
     )
