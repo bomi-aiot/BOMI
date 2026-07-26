@@ -11,7 +11,7 @@ setup(
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/config',
-            ['config/living_room_waypoints.yaml']),
+            ['config/room_waypoints.yaml']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,

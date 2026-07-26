@@ -133,7 +133,7 @@ class Nav2WaypointPatrol(Node):
             return Path(str(waypoint_file)).expanduser()
 
         share_dir = Path(get_package_share_directory("core"))
-        return share_dir / "config" / "living_room_waypoints.yaml"
+        return share_dir / "config" / "room_waypoints.yaml"
 
 
 def main(args=None) -> None:
