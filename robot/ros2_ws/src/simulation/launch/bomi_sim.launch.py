@@ -72,10 +72,21 @@ def generate_launch_description() -> LaunchDescription:
 	output="screen",
     )
 
+    sensor_bridge = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        arguments=[
+            "/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan",
+            "/odom@nav_msgs/msg/Odometry[ignition.msgs.Odometry",
+        ],
+        output="screen",
+    )
+
     return LaunchDescription(
         [
             gazebo,
             delayed_spawn,
 	    cmd_vel_bridge,
+	    sensor_bridge,
         ]
     )
