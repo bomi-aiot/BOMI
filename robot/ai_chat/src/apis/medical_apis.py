@@ -13,44 +13,46 @@ class MedicalDataClient:
         self.pharmacy_key = os.getenv("HIRA_PHARMACY_API_KEY")
         self.dur_key = os.getenv("DUR_PRDLST_API_KEY")
 
-
     def _get(self, url, params, key, timeout=15):
         query = {
             **params,
             "serviceKey": key,
-            "pageNo": 1,
-            "numOfRows": 10,
+            "pageNo": params.get("pageNo", 1),
+            "numOfRows": params.get("numOfRows", 10),
             "_type": "json",
         }
         resp = requests.get(url, params=query, timeout=timeout)
         resp.raise_for_status()
 
-        # JSON을 지원 안 하고 XML로 주는 오퍼레이션 대응
         try:
             data = resp.json()
         except requests.exceptions.JSONDecodeError:
             data = xmltodict.parse(resp.text)
-            # xmltodict는 루트 태그가 'response'로 잡힘
             data = {"response": data.get("response", data)}
 
         try:
             body = data["response"]["body"]
             items = body.get("items")
-            if items is None:
+            if not items or isinstance(items, str):
                 return []
             return items.get("item", items)
         except (KeyError, TypeError):
             return data
 
-    def get_hospital_info(self, sido_cd=None, sgg_cd=None, yadm_nm=None):
+    def get_hospital_info(
+        self, sido_cd=None, sgg_cd=None, yadm_nm=None, dgsbjt_cd=None,
+        page_no=1, num_of_rows=500,
+    ):
         url = "https://apis.data.go.kr/B551182/hospInfoServicev2/getHospBasisList"
-        params = {}
+        params = {"pageNo": page_no, "numOfRows": num_of_rows}
         if sido_cd:
             params["sidoCd"] = sido_cd
         if sgg_cd:
             params["sgguCd"] = sgg_cd
         if yadm_nm:
             params["yadmNm"] = yadm_nm
+        if dgsbjt_cd:
+            params["dgsbjtCd"] = dgsbjt_cd
         return self._get(url, params, self.hospital_key)
 
     def get_pharmacy_info(
@@ -62,9 +64,11 @@ class MedicalDataClient:
         x_pos=None,
         y_pos=None,
         radius=None,
+        page_no=1,
+        num_of_rows=500,
     ):
         url = "https://apis.data.go.kr/B551182/pharmacyInfoService/getParmacyBasisList"
-        params = {}
+        params = {"pageNo": page_no, "numOfRows": num_of_rows}
         if sido_cd:
             params["sidoCd"] = sido_cd
         if sgg_cd:
@@ -81,22 +85,10 @@ class MedicalDataClient:
             params["radius"] = radius
         return self._get(url, params, self.pharmacy_key)
 
-    def get_dur_elderly_caution(self, item_name=None, item_seq=None):
-        """노인주의 정보조회"""
-        url = "https://apis.data.go.kr/1471000/DURPrdlstInfoService03/getOdsnAtentInfoList03"
-        params = {}
+    def get_drug_permission_list(self, page_no=1, num_of_rows=500, item_name=None):
+        """의약품 제품허가정보 목록조회 (배치용)"""
+        url = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService07/getDrugPrdtPrmsnInq07"
+        params = {"pageNo": page_no, "numOfRows": num_of_rows}
         if item_name:
-            params["itemName"] = item_name
-        if item_seq:
-            params["itemSeq"] = item_seq
-        return self._get(url, params, self.dur_key)
-
-    def get_dur_combination_taboo(self, item_name=None, item_seq=None):
-        """병용금기 정보조회"""
-        url = "https://apis.data.go.kr/1471000/DURPrdlstInfoService03/getUsjntTabooInfoList03"
-        params = {}
-        if item_name:
-            params["itemName"] = item_name
-        if item_seq:
-            params["itemSeq"] = item_seq
+            params["item_name"] = item_name
         return self._get(url, params, self.dur_key)
