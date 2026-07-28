@@ -38,6 +38,36 @@ class MqttBridge:
         """이 로봇이 구독해야 하는 명령 토픽이다."""
         return contract.robot_commands_topic(self._robot_id)
 
+    def publish_rest_state(self, rest_state: str) -> None:
+        """로봇 휴식 상태 변화를 status 토픽으로 발행한다(REST_STATE_CHANGED).
+
+        ``rest_state`` 는 ``contract.REST_STATE_RESTING`` 또는
+        ``contract.REST_STATE_AWAKE`` 를 사용한다. 상태를 판정하는 센서 로직은
+        이 브릿지 범위 밖이며, 여기서는 판정된 값을 계약대로 발행만 한다.
+        """
+        self._publish_status(
+            contract.STATUS_TYPE_REST_STATE_CHANGED,
+            {contract.REST_STATE_KEY: rest_state},
+        )
+
+    def publish_navigation_status(self, detail: dict) -> None:
+        """주행 진행 상태를 status 토픽으로 발행한다(NAVIGATION_STATUS).
+
+        진행률 등 세부 payload는 아직 계약이 고정되지 않아 호출자가 넘긴
+        ``detail`` 을 그대로 싣는다(백엔드는 현재 이 상태를 로깅만 한다).
+        """
+        self._publish_status(contract.STATUS_TYPE_NAVIGATION, detail)
+
+    def _publish_status(self, status_type: str, payload: dict) -> None:
+        envelope = contract.build_status_envelope(
+            self._robot_id, status_type, payload
+        )
+        self._publish(
+            contract.robot_status_topic(self._robot_id),
+            json.dumps(envelope, ensure_ascii=False),
+        )
+        logger.info("상태 발행: type=%s", status_type)
+
     def on_command(self, raw_payload: str | bytes) -> None:
         """수신한 명령 하나를 처리한다.
 
