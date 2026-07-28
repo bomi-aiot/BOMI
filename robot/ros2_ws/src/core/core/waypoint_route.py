@@ -25,13 +25,21 @@ class WaypointConfigError(ValueError):
 class PatrolRoute:
     """현재 목표와 다음 목표를 관리한다."""
 
-    def __init__(self, waypoints: list[Waypoint], loop: bool) -> None:
-        """순찰 지점 목록과 반복 여부를 초기화한다."""
+    def __init__(
+        self,
+        waypoints: list[Waypoint],
+        loop: bool,
+        waypoint_delay_sec: float = 0.0,
+        loop_delay_sec: float = 0.0,
+    ) -> None:
+        """순찰 지점 목록, 반복 여부, 반복 대기 시간을 초기화한다."""
         if not waypoints:
             raise WaypointConfigError("waypoints must not be empty")
 
         self.waypoints = waypoints
         self.loop = loop
+        self.waypoint_delay_sec = waypoint_delay_sec
+        self.loop_delay_sec = loop_delay_sec
         self.current_index = 0
         self.completed = False
 
@@ -82,8 +90,49 @@ def load_patrol_route(path: str | Path) -> PatrolRoute:
     if not isinstance(loop, bool):
         raise WaypointConfigError("loop must be true or false")
 
-    return PatrolRoute(waypoints=waypoints, loop=loop)
+    raw_waypoint_delay_sec = data.get("waypoint_delay_sec", 0.0)
 
+    if (
+        isinstance(raw_waypoint_delay_sec, bool)
+        or not isinstance(raw_waypoint_delay_sec, (int, float))
+    ):
+        raise WaypointConfigError(
+            "waypoint_delay_sec must be a number"
+        )
+
+    waypoint_delay_sec = float(raw_waypoint_delay_sec)
+
+    if (
+        not math.isfinite(waypoint_delay_sec)
+        or waypoint_delay_sec < 0.0
+    ):
+        raise WaypointConfigError(
+            "waypoint_delay_sec must be zero or greater"
+        )
+
+    raw_loop_delay_sec = data.get("loop_delay_sec", 0.0)
+
+    if (
+        isinstance(raw_loop_delay_sec, bool)
+        or not isinstance(raw_loop_delay_sec, (int, float))
+    ):
+        raise WaypointConfigError(
+            "loop_delay_sec must be a number"
+        )
+
+    loop_delay_sec = float(raw_loop_delay_sec)
+
+    if not math.isfinite(loop_delay_sec) or loop_delay_sec < 0.0:
+        raise WaypointConfigError(
+            "loop_delay_sec must be zero or greater"
+        )
+
+    return PatrolRoute(
+        waypoints=waypoints,
+        loop=loop,
+        waypoint_delay_sec=waypoint_delay_sec,
+        loop_delay_sec=loop_delay_sec,
+    )
 
 def yaw_to_quaternion(yaw: float) -> tuple[float, float, float, float]:
     """Z축 yaw 각도를 quaternion의 x, y, z, w 값으로 변환한다."""

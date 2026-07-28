@@ -45,6 +45,8 @@ class Nav2WaypointPatrol(Node):
         )
         self.active_goal_handle = None
         self.goal_in_progress = False
+        self.loop_delay_timer = None
+        self.waypoint_delay_timer = None
 
         self.start_timer = self.create_timer(0.5, self.start_patrol)
         count = len(self.route.waypoints)
@@ -52,13 +54,16 @@ class Nav2WaypointPatrol(Node):
         self.get_logger().info(f"waypoint_file={waypoint_file}")
 
     def start_patrol(self) -> None:
-        """Nav2 서버 확인 후 첫 목표를 전송한다."""
+        """Nav2 서버가 준비되면 첫 목표를 전송한다."""
         self.start_timer.cancel()
 
         if not self.action_client.wait_for_server(
             timeout_sec=self.server_timeout_sec,
         ):
-            self.get_logger().error("Nav2 서버를 찾지 못함")
+            self.get_logger().warning(
+                "Nav2 서버를 찾지 못함. 다시 시도함"
+            )
+            self.start_timer.reset()
             return
 
         self._send_current_goal()
@@ -88,8 +93,14 @@ class Nav2WaypointPatrol(Node):
         self.active_goal_handle = future.result()
 
         if not self.active_goal_handle.accepted:
+            self.active_goal_handle = None
             self.goal_in_progress = False
-            self.get_logger().error("Nav2 목표가 거부됨")
+
+            self.get_logger().warning(
+                "Nav2가 아직 준비되지 않아 목표가 거부됨. 다시 시도함"
+            )
+
+            self.start_timer.reset()
             return
 
         result_future = self.active_goal_handle.get_result_async()
@@ -109,7 +120,80 @@ class Nav2WaypointPatrol(Node):
         if completed_waypoint is not None:
             self.get_logger().info(f"도착: {completed_waypoint.name}")
 
+        completed_last_waypoint = (
+            self.route.current_index == len(self.route.waypoints) - 1
+        )
+
         self.route.move_to_next()
+
+        waypoint_delay = self.route.waypoint_delay_sec
+
+        if waypoint_delay > 0.0:
+            waypoint_name = (
+                completed_waypoint.name
+                if completed_waypoint is not None
+                else "현재 지점"
+            )
+            self.get_logger().info(
+                f"{waypoint_name}에서 {waypoint_delay:g}초 대기"
+            )
+            self.waypoint_delay_timer = self.create_timer(
+                waypoint_delay,
+                lambda: self._resume_after_waypoint_delay(
+                    completed_last_waypoint
+                ),
+            )
+            return
+
+        self._continue_after_waypoint(completed_last_waypoint)
+
+    def _resume_after_waypoint_delay(
+        self,
+        completed_last_waypoint: bool,
+    ) -> None:
+        """지점 대기가 끝나면 다음 이동을 처리한다."""
+        timer = self.waypoint_delay_timer
+        self.waypoint_delay_timer = None
+
+        if timer is not None:
+            timer.cancel()
+            self.destroy_timer(timer)
+
+        self._continue_after_waypoint(completed_last_waypoint)
+
+    def _continue_after_waypoint(
+        self,
+        completed_last_waypoint: bool,
+    ) -> None:
+        """다음 지점 이동 또는 순찰 반복 대기를 시작한다."""
+        if (
+            completed_last_waypoint
+            and self.route.loop
+            and self.route.loop_delay_sec > 0.0
+        ):
+            delay = self.route.loop_delay_sec
+            self.get_logger().info(
+                f"순찰 한 바퀴 완료, {delay:g}초 대기"
+            )
+            self.loop_delay_timer = self.create_timer(
+                delay,
+                self._resume_patrol_after_delay,
+            )
+            return
+
+        self._send_current_goal()
+
+
+    def _resume_patrol_after_delay(self) -> None:
+        """대기 시간이 끝나면 다음 순찰을 시작한다."""
+        timer = self.loop_delay_timer
+        self.loop_delay_timer = None
+
+        if timer is not None:
+            timer.cancel()
+            self.destroy_timer(timer)
+
+        self.get_logger().info("다음 순찰 시작")
         self._send_current_goal()
 
     def _create_pose(self, waypoint: Waypoint) -> PoseStamped:
