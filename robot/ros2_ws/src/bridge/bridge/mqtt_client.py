@@ -37,6 +37,9 @@ class MqttBridgeRunner:
         username: str | None = None,
         password: str | None = None,
         client_id: str | None = None,
+        use_tls: bool = False,
+        ca_certs: str | None = None,
+        tls_insecure: bool = False,
     ) -> None:
         self._robot_id = robot_id
         self._host = host
@@ -49,6 +52,14 @@ class MqttBridgeRunner:
         )
         if username:
             self._client.username_pw_set(username, password)
+
+        # 젯슨/외부에서 EC2 브로커 8883(TLS)에 붙을 때 사용한다. 서버 인증서만
+        # 검증하면 되며(브로커가 require_certificate false), ca_certs=None이면
+        # 시스템 CA 저장소(Let's Encrypt 포함)를 쓴다. tls_insecure는 개발용.
+        if use_tls:
+            self._client.tls_set(ca_certs=ca_certs)
+            if tls_insecure:
+                self._client.tls_insecure_set(True)
 
         self._bridge = MqttBridge(robot_id, driver or MockRobotDriver(), self._publish)
         self._client.on_connect = self._on_connect
@@ -85,15 +96,24 @@ def main() -> None:
     """환경변수로 설정을 읽어 브릿지 러너를 블로킹 실행한다.
 
     사용 환경변수: ``ROBOT_ID``, ``MQTT_BROKER_HOST``, ``MQTT_BROKER_PORT``,
-    ``MQTT_USERNAME``, ``MQTT_PASSWORD``.
+    ``MQTT_USERNAME``, ``MQTT_PASSWORD``, ``MQTT_TLS``(true/false),
+    ``MQTT_CA_CERTS``(CA 경로, 생략 시 시스템 CA), ``MQTT_TLS_INSECURE``.
+
+    ``MQTT_TLS=true`` 이고 포트를 지정하지 않으면 8883을 기본값으로 쓴다.
     """
     logging.basicConfig(level=logging.INFO)
+    use_tls = os.environ.get("MQTT_TLS", "false").lower() in ("1", "true", "yes")
+    default_port = "8883" if use_tls else "1883"
     runner = MqttBridgeRunner(
         robot_id=os.environ.get("ROBOT_ID", "robot-01"),
         host=os.environ.get("MQTT_BROKER_HOST", "localhost"),
-        port=int(os.environ.get("MQTT_BROKER_PORT", "1883")),
+        port=int(os.environ.get("MQTT_BROKER_PORT", default_port)),
         username=os.environ.get("MQTT_USERNAME") or None,
         password=os.environ.get("MQTT_PASSWORD") or None,
+        use_tls=use_tls,
+        ca_certs=os.environ.get("MQTT_CA_CERTS") or None,
+        tls_insecure=os.environ.get("MQTT_TLS_INSECURE", "false").lower()
+        in ("1", "true", "yes"),
     )
     try:
         runner.start()
