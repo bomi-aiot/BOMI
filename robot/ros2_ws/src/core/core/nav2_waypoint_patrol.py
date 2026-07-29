@@ -47,6 +47,7 @@ class Nav2WaypointPatrol(Node):
         self.goal_in_progress = False
         self.loop_delay_timer = None
         self.waypoint_delay_timer = None
+        self.goal_retry_timer = None
 
         self.start_timer = self.create_timer(0.5, self.start_patrol)
         count = len(self.route.waypoints)
@@ -113,7 +114,28 @@ class Nav2WaypointPatrol(Node):
 
         if result.status != GoalStatus.STATUS_SUCCEEDED:
             status = result.status
-            self.get_logger().warning(f"Nav2 목표 실패: status={status}")
+            retry_number = self.route.record_goal_failure()
+
+            if retry_number is None:
+                max_retries = self.route.max_goal_retries
+                self.get_logger().error(
+                    "Nav2 목표 실패: "
+                    f"status={status}, 재시도 {max_retries}회 소진. "
+                    "안전을 위해 현재 지점에서 순찰을 정지함"
+                )
+                return
+
+            delay = self.route.goal_retry_delay_sec
+            max_retries = self.route.max_goal_retries
+            self.get_logger().warning(
+                "Nav2 목표 실패: "
+                f"status={status}, {delay:g}초 후 같은 지점 재시도 "
+                f"({retry_number}/{max_retries})"
+            )
+            self.goal_retry_timer = self.create_timer(
+                delay,
+                self._retry_current_goal,
+            )
             return
 
         completed_waypoint = self.route.current()
@@ -146,6 +168,17 @@ class Nav2WaypointPatrol(Node):
             return
 
         self._continue_after_waypoint(completed_last_waypoint)
+
+    def _retry_current_goal(self) -> None:
+        """재시도 대기가 끝나면 현재 지점을 다시 전송한다."""
+        timer = self.goal_retry_timer
+        self.goal_retry_timer = None
+
+        if timer is not None:
+            timer.cancel()
+            self.destroy_timer(timer)
+
+        self._send_current_goal()
 
     def _resume_after_waypoint_delay(
         self,

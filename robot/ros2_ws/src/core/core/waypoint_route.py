@@ -31,15 +31,45 @@ class PatrolRoute:
         loop: bool,
         waypoint_delay_sec: float = 0.0,
         loop_delay_sec: float = 0.0,
+        max_goal_retries: int = 3,
+        goal_retry_delay_sec: float = 5.0,
     ) -> None:
-        """순찰 지점 목록, 반복 여부, 반복 대기 시간을 초기화한다."""
+        """순찰 지점, 반복 여부와 목표 재시도 정책을 초기화한다."""
         if not waypoints:
             raise WaypointConfigError("waypoints must not be empty")
+
+        if (
+            isinstance(max_goal_retries, bool)
+            or not isinstance(max_goal_retries, int)
+            or max_goal_retries < 0
+        ):
+            raise WaypointConfigError(
+                "max_goal_retries must be zero or greater"
+            )
+
+        if (
+            isinstance(goal_retry_delay_sec, bool)
+            or not isinstance(goal_retry_delay_sec, (int, float))
+            or not math.isfinite(goal_retry_delay_sec)
+            or goal_retry_delay_sec < 0.0
+        ):
+            raise WaypointConfigError(
+                "goal_retry_delay_sec must be zero or greater"
+            )
+
+        if max_goal_retries > 0 and goal_retry_delay_sec == 0.0:
+            raise WaypointConfigError(
+                "goal_retry_delay_sec must be greater than zero "
+                "when retries are enabled"
+            )
 
         self.waypoints = waypoints
         self.loop = loop
         self.waypoint_delay_sec = waypoint_delay_sec
         self.loop_delay_sec = loop_delay_sec
+        self.max_goal_retries = max_goal_retries
+        self.goal_retry_delay_sec = float(goal_retry_delay_sec)
+        self.goal_failure_count = 0
         self.current_index = 0
         self.completed = False
 
@@ -55,6 +85,8 @@ class PatrolRoute:
         if self.completed:
             return None
 
+        self.goal_failure_count = 0
+
         if self.current_index + 1 < len(self.waypoints):
             self.current_index += 1
             return self.current()
@@ -65,6 +97,14 @@ class PatrolRoute:
 
         self.completed = True
         return None
+
+    def record_goal_failure(self) -> int | None:
+        """실패 횟수를 기록하고 허용된 재시도 번호를 반환한다."""
+        if self.goal_failure_count >= self.max_goal_retries:
+            return None
+
+        self.goal_failure_count += 1
+        return self.goal_failure_count
 
 
 def load_patrol_route(path: str | Path) -> PatrolRoute:
@@ -127,11 +167,16 @@ def load_patrol_route(path: str | Path) -> PatrolRoute:
             "loop_delay_sec must be zero or greater"
         )
 
+    max_goal_retries = data.get("max_goal_retries", 3)
+    goal_retry_delay_sec = data.get("goal_retry_delay_sec", 5.0)
+
     return PatrolRoute(
         waypoints=waypoints,
         loop=loop,
         waypoint_delay_sec=waypoint_delay_sec,
         loop_delay_sec=loop_delay_sec,
+        max_goal_retries=max_goal_retries,
+        goal_retry_delay_sec=goal_retry_delay_sec,
     )
 
 

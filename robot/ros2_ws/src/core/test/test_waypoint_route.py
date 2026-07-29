@@ -31,12 +31,16 @@ waypoints:
     y: 2.0
     yaw: 0.5
 loop: false
+max_goal_retries: 2
+goal_retry_delay_sec: 4.0
 """,
     )
 
     route = load_patrol_route(path)
 
     assert route.loop is False
+    assert route.max_goal_retries == 2
+    assert route.goal_retry_delay_sec == 4.0
     assert route.current() == Waypoint(
         name="sofa",
         x=1.0,
@@ -73,6 +77,39 @@ def test_route_wraps_when_loop_is_true():
 
     assert route.move_to_next().name == "b"
     assert route.move_to_next().name == "a"
+
+
+def test_route_retries_current_goal_with_a_limit():
+    """목표 실패를 제한 횟수만큼 같은 지점에서 재시도한다."""
+    route = PatrolRoute(
+        waypoints=[
+            Waypoint("a", 0.0, 0.0, 0.0),
+            Waypoint("b", 1.0, 0.0, 0.0),
+        ],
+        loop=True,
+        max_goal_retries=2,
+        goal_retry_delay_sec=1.0,
+    )
+
+    assert route.record_goal_failure() == 1
+    assert route.current().name == "a"
+    assert route.record_goal_failure() == 2
+    assert route.current().name == "a"
+    assert route.record_goal_failure() is None
+
+    assert route.move_to_next().name == "b"
+    assert route.record_goal_failure() == 1
+
+
+def test_route_rejects_immediate_retry_loop():
+    """재시도 활성화 시 0초 대기 설정을 거부한다."""
+    with pytest.raises(WaypointConfigError):
+        PatrolRoute(
+            waypoints=[Waypoint("a", 0.0, 0.0, 0.0)],
+            loop=True,
+            max_goal_retries=1,
+            goal_retry_delay_sec=0.0,
+        )
 
 
 def test_load_patrol_route_rejects_invalid_number(tmp_path):
