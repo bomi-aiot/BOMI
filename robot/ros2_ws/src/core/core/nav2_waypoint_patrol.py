@@ -183,7 +183,6 @@ class Nav2WaypointPatrol(Node):
 
         self._send_current_goal()
 
-
     def _resume_patrol_after_delay(self) -> None:
         """대기 시간이 끝나면 다음 순찰을 시작한다."""
         timer = self.loop_delay_timer

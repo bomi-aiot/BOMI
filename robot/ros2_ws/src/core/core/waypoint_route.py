@@ -134,6 +134,7 @@ def load_patrol_route(path: str | Path) -> PatrolRoute:
         loop_delay_sec=loop_delay_sec,
     )
 
+
 def yaw_to_quaternion(yaw: float) -> tuple[float, float, float, float]:
     """Z축 yaw 각도를 quaternion의 x, y, z, w 값으로 변환한다."""
     if not math.isfinite(yaw):
