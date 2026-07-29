@@ -17,7 +17,7 @@ Ubuntu 22.04, ROS 2 Humble, Python 3.10을 기준으로 하는 로봇 워크스�
 
 `nav2_waypoint_patrol`은 SLAM으로 생성한 지도 위의 고정 지점들을 Nav2 목표로 순서대로 보내는 노드입니다. 이 노드는 모터를 직접 제어하지 않고, Nav2의 `navigate_to_pose` 액션 서버에 목표 pose만 전달합니다. 실제 `/cmd_vel` 생성, 경로 계획과 장애물 회피는 Nav2가 담당합니다.
 
-기본 waypoint 예시는 `ros2_ws/src/core/config/living_room_waypoints.yaml`에 있습니다.
+기본 waypoint 예시는 `ros2_ws/src/core/config/room_waypoints.yaml`에 있습니다.
 
 ```yaml
 waypoints:
@@ -26,7 +26,13 @@ waypoints:
     y: 0.0
     yaw: 0.0
 loop: true
+max_goal_retries: 3
+goal_retry_delay_sec: 5.0
 ```
+
+Nav2 목표가 실패하면 같은 waypoint를 5초 간격으로 최대 3회
+재시도하며, 모두 실패하면 안전을 위해 해당 지점에서 순찰을
+정지합니다.
 
 실행 전에는 팀원이 SLAM으로 만든 `map.yaml`, `map.pgm`을 Nav2에 로드하고, 로봇의 위치 추정과 `navigate_to_pose` 액션 서버가 준비되어 있어야 합니다.
 
@@ -38,7 +44,7 @@ ros2 run core nav2_waypoint_patrol
 
 ```bash
 ros2 run core nav2_waypoint_patrol --ros-args \
-  -p waypoint_file:=/path/to/living_room_waypoints.yaml
+  -p waypoint_file:=/path/to/room_waypoints.yaml
 ```
 
 현재 Apple Silicon ARM64 Ubuntu 환경에서는 TurtleBot3 Humble Gazebo Classic 패키지가 설치되지 않을 수 있으므로, 이 기능은 우선 설정 로딩과 순찰 순서 로직을 단위 테스트로 검증합니다. Gazebo 또는 실제 로봇 통합 검증은 Nav2 실행 환경이 준비된 뒤 진행합니다.
