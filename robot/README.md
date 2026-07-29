@@ -47,9 +47,70 @@ ros2 run core nav2_waypoint_patrol --ros-args \
   -p waypoint_file:=/path/to/room_waypoints.yaml
 ```
 
-현재 Apple Silicon ARM64 Ubuntu 환경에서는 TurtleBot3 Humble Gazebo Classic 패키지가 설치되지 않을 수 있으므로, 이 기능은 우선 설정 로딩과 순찰 순서 로직을 단위 테스트로 검증합니다. Gazebo 또는 실제 로봇 통합 검증은 Nav2 실행 환경이 준비된 뒤 진행합니다.
+### TurtleBot3 Nav2 통합 시뮬레이션 실행
 
-시뮬레이션 없이 현재 확인할 수 있는 범위는 waypoint 파일 검증, 순찰 순서 전환, yaw 변환입니다.
+`nav2_patrol_sim.launch.py`는 Gazebo Classic의 TurtleBot3 Waffle,
+저장 지도, AMCL, Nav2, RViz와 waypoint 순찰 노드를 한 번에
+실행합니다. 기본 지도와 월드는 `nav2_bringup`이 제공하는
+TurtleBot3 샘플이며 BOMI 전용 지도나 시뮬레이션은 아닙니다.
+
+처음 실행할 때 의존성을 설치하고 `core`를 빌드합니다.
+
+```bash
+cd /mnt/c/ssafy/kh/S15P11E102/robot/ros2_ws
+source /opt/ros/humble/setup.bash
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --symlink-install --packages-select core
+source install/setup.bash
+```
+
+WSL에서는 Gazebo GUI 부하를 줄이고 RViz만 표시하는 실행을
+권장합니다.
+
+```bash
+ros2 launch core nav2_patrol_sim.launch.py \
+  headless:=True \
+  use_rviz:=True
+```
+
+Gazebo GUI와 RViz를 모두 표시하려면 다음처럼 실행합니다.
+
+```bash
+ros2 launch core nav2_patrol_sim.launch.py \
+  headless:=False \
+  use_rviz:=True
+```
+
+Gazebo가 `/spawn_entity` 서비스를 준비한 뒤 TurtleBot3와 Nav2가
+순서대로 실행되므로 초기 화면이 나타날 때까지 시간이 걸릴 수
+있습니다. 새 터미널에서 실행할 때마다 ROS 2와 워크스페이스
+환경을 다시 적용해야 합니다.
+
+```bash
+source /opt/ros/humble/setup.bash
+source /mnt/c/ssafy/kh/S15P11E102/robot/ros2_ws/install/setup.bash
+```
+
+사용자 지도, Gazebo 월드와 waypoint를 검증하려면 서로 같은
+좌표계를 사용하는 파일의 절대 경로를 전달합니다.
+
+```bash
+ros2 launch core nav2_patrol_sim.launch.py \
+  headless:=True \
+  use_rviz:=True \
+  map:=/absolute/path/to/map.yaml \
+  world:=/absolute/path/to/world.model \
+  waypoint_file:=/absolute/path/to/room_waypoints.yaml
+```
+
+`map.yaml`과 Gazebo 월드가 일치하지 않으면 RViz의 장애물 위치와
+Gazebo의 실제 장애물 위치가 달라져 정상적인 경로 검증이
+불가능합니다.
+
+### 시뮬레이션 없이 테스트
+
+시뮬레이션 없이 waypoint 파일 검증, 순찰 순서, 목표 재시도와
+yaw 변환을 확인할 수 있습니다.
 
 ```bash
 cd /mnt/c/ssafy/kh/S15P11E102/robot/ros2_ws
