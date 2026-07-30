@@ -12,7 +12,7 @@ from launch.actions import (
     SetEnvironmentVariable,
     TimerAction,
 )
-from launch.conditions import UnlessCondition
+from launch.conditions import IfCondition, UnlessCondition
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -63,6 +63,19 @@ def generate_launch_description():
         "nav2_safe_params.yaml",
     )
 
+    robot_sdf = os.path.join(
+        nav2_share,
+        "worlds",
+        "waffle.model",
+    )
+    robot_urdf = os.path.join(
+        nav2_share,
+        "urdf",
+        "turtlebot3_waffle.urdf",
+    )
+    with open(robot_urdf, "r", encoding="utf-8") as urdf_file:
+        robot_description = urdf_file.read()
+
     safe_bt_xml = os.path.join(
         core_share,
         "behavior_trees",
@@ -84,6 +97,9 @@ def generate_launch_description():
     headless = LaunchConfiguration("headless")
     use_rviz = LaunchConfiguration("use_rviz")
     robot_model = LaunchConfiguration("robot_model")
+    force_software_rendering = LaunchConfiguration(
+        "force_software_rendering"
+    )
 
     # 1. Gazebo 서버만 먼저 실행한다.
     gazebo_server = ExecuteProcess(
@@ -119,31 +135,84 @@ def generate_launch_description():
         output="screen",
     )
 
-    # Gazebo는 위에서 실행했으므로 use_simulator=False로 전달한다.
-    # 이 include가 TurtleBot3 생성, robot_state_publisher,
-    # map_server, AMCL, planner, controller, bt_navigator를 실행한다.
-    nav2_and_robot = IncludeLaunchDescription(
+    # 3. 로봇을 먼저 생성해 odom과 TF가 준비될 수 있게 한다.
+    robot_state_publisher = Node(
+        package="robot_state_publisher",
+        executable="robot_state_publisher",
+        name="robot_state_publisher",
+        output="screen",
+        parameters=[
+            {
+                "use_sim_time": use_sim_time,
+                "robot_description": robot_description,
+            }
+        ],
+        remappings=[
+            ("/tf", "tf"),
+            ("/tf_static", "tf_static"),
+        ],
+    )
+
+    spawn_robot = Node(
+        package="gazebo_ros",
+        executable="spawn_entity.py",
+        output="screen",
+        arguments=[
+            "-entity",
+            "turtlebot3_waffle",
+            "-file",
+            robot_sdf,
+            "-x",
+            "-2.0",
+            "-y",
+            "-0.5",
+            "-z",
+            "0.01",
+        ],
+    )
+
+    # 4. 로봇 생성이 완료된 뒤 Nav2를 시작한다.
+    nav2_bringup = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(
                 nav2_share,
                 "launch",
-                "tb3_simulation_launch.py",
+                "bringup_launch.py",
             )
         ),
         launch_arguments={
+            "namespace": "",
+            "use_namespace": "False",
+            "slam": "False",
             "map": map_file,
             "params_file": configured_params,
             "use_sim_time": use_sim_time,
-            "use_simulator": "False",
-            "headless": "True",
-            "use_rviz": use_rviz,
             "use_composition": "False",
             "autostart": "True",
+            "use_respawn": "False",
         }.items(),
     )
 
+    rviz_node = Node(
+        condition=IfCondition(use_rviz),
+        package="rviz2",
+        executable="rviz2",
+        name="rviz",
+        output="screen",
+        arguments=[
+            "-d",
+            os.path.join(
+                nav2_share,
+                "rviz",
+                "nav2_default_view.rviz",
+            ),
+        ],
+        parameters=[{"use_sim_time": use_sim_time}],
+    )
+
     initial_pose_message = (
-        "{header: {frame_id: 'map'}, pose: {pose: {position: "
+        "{header: {stamp: now, frame_id: 'map'}, "
+        "pose: {pose: {position: "
         "{x: -2.0, y: -0.5, z: 0.0}, orientation: "
         "{x: 0.0, y: 0.0, z: 0.0, w: 1.0}}, covariance: ["
         "0.25, 0.0, 0.0, 0.0, 0.0, 0.0, "
@@ -155,13 +224,17 @@ def generate_launch_description():
         "]}}"
     )
 
-    # 3. AMCL에 초기 위치를 자동 전달한다.
+    # 5. AMCL에 초기 위치를 자동 전달한다.
     initial_pose_publisher = ExecuteProcess(
         cmd=[
             "ros2",
             "topic",
             "pub",
-            "--once",
+            "--rate",
+            "1",
+            "--times",
+            "5",
+            "--use-sim-time",
             "/initialpose",
             "geometry_msgs/msg/PoseWithCovarianceStamped",
             initial_pose_message,
@@ -169,7 +242,7 @@ def generate_launch_description():
         output="screen",
     )
 
-    # 4. 기존 waypoint 순찰 노드를 실행한다.
+    # 6. 순찰 노드는 내부에서 bt_navigator 활성 상태를 확인한다.
     patrol_node = Node(
         package="core",
         executable="nav2_waypoint_patrol",
@@ -185,7 +258,7 @@ def generate_launch_description():
         ],
     )
 
-    # 초기 위치 발행이 끝난 뒤 순찰 시작
+    # 초기 위치 발행이 끝난 뒤 순찰 노드의 활성 상태 확인 시작
     start_patrol_after_initial_pose = RegisterEventHandler(
         OnProcessExit(
             target_action=initial_pose_publisher,
@@ -198,18 +271,28 @@ def generate_launch_description():
         )
     )
 
-    # Gazebo 서비스가 준비된 뒤 로봇과 Nav2 실행
+    # 로봇 생성이 성공적으로 끝난 뒤 Nav2와 초기 위치 발행 시작
+    start_nav2_after_robot_spawn = RegisterEventHandler(
+        OnProcessExit(
+            target_action=spawn_robot,
+            on_exit=[
+                nav2_bringup,
+                rviz_node,
+                TimerAction(
+                    period=3.0,
+                    actions=[initial_pose_publisher],
+                ),
+            ],
+        )
+    )
+
+    # Gazebo 서비스가 준비된 뒤 로봇부터 생성
     start_robot_after_gazebo_ready = RegisterEventHandler(
         OnProcessExit(
             target_action=wait_for_spawn_service,
             on_exit=[
-                nav2_and_robot,
-
-                # 로봇과 AMCL이 실행될 시간을 준 뒤 초기 위치 발행
-                TimerAction(
-                    period=10.0,
-                    actions=[initial_pose_publisher],
-                ),
+                robot_state_publisher,
+                spawn_robot,
             ],
         )
     )
@@ -251,6 +334,13 @@ def generate_launch_description():
             "robot_model",
             default_value="waffle",
         ),
+        DeclareLaunchArgument(
+            "force_software_rendering",
+            default_value="False",
+            description=(
+                "Gazebo와 RViz에 llvmpipe 소프트웨어 렌더링을 강제"
+            ),
+        ),
 
         SetEnvironmentVariable(
             name="TURTLEBOT3_MODEL",
@@ -262,16 +352,19 @@ def generate_launch_description():
             value=gazebo_model_path,
         ),
 
-        # WSL Gazebo 그래픽 충돌 방지
+        # 그래픽 드라이버 문제가 있을 때만 소프트웨어 렌더링을 사용한다.
         SetEnvironmentVariable(
+            condition=IfCondition(force_software_rendering),
             name="LIBGL_ALWAYS_SOFTWARE",
             value="1",
         ),
         SetEnvironmentVariable(
+            condition=IfCondition(force_software_rendering),
             name="GALLIUM_DRIVER",
             value="llvmpipe",
         ),
         SetEnvironmentVariable(
+            condition=IfCondition(force_software_rendering),
             name="QT_XCB_GL_INTEGRATION",
             value="none",
         ),
@@ -280,6 +373,7 @@ def generate_launch_description():
         gazebo_client,
 
         start_robot_after_gazebo_ready,
+        start_nav2_after_robot_spawn,
         start_patrol_after_initial_pose,
 
         wait_for_spawn_service,

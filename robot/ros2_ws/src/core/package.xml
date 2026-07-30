@@ -19,6 +19,7 @@
   <depend>ament_index_python</depend>
   <depend>std_msgs</depend>
   <depend>geometry_msgs</depend>
+  <depend>lifecycle_msgs</depend>
   <depend>nav2_msgs</depend>
 
   <!-- 실행할 때 필요한 의존성 -->
@@ -27,6 +28,9 @@
   <exec_depend>nav2_common</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
   <exec_depend>turtlebot3_gazebo</exec_depend>
 
   <!-- 테스트 의존성 -->

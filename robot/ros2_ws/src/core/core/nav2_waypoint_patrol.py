@@ -5,6 +5,8 @@ from pathlib import Path
 from action_msgs.msg import GoalStatus
 from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import PoseStamped
+from lifecycle_msgs.msg import State
+from lifecycle_msgs.srv import GetState
 from nav2_msgs.action import NavigateToPose
 import rclpy
 from rclpy.action import ActionClient
@@ -28,14 +30,17 @@ class Nav2WaypointPatrol(Node):
         self.declare_parameter("waypoint_file", "")
         self.declare_parameter("frame_id", "map")
         self.declare_parameter("action_name", "navigate_to_pose")
-        self.declare_parameter("server_timeout_sec", 10.0)
+        self.declare_parameter(
+            "navigator_state_service",
+            "/bt_navigator/get_state",
+        )
 
         waypoint_file = self._get_waypoint_file()
         self.frame_id = self.get_parameter("frame_id").value
         action_name = self.get_parameter("action_name").value
-        self.server_timeout_sec = float(
-            self.get_parameter("server_timeout_sec").value
-        )
+        navigator_state_service = self.get_parameter(
+            "navigator_state_service"
+        ).value
 
         self.route = load_patrol_route(waypoint_file)
         self.action_client = ActionClient(
@@ -43,30 +48,64 @@ class Nav2WaypointPatrol(Node):
             NavigateToPose,
             action_name,
         )
+        self.navigator_state_client = self.create_client(
+            GetState,
+            str(navigator_state_service),
+        )
         self.active_goal_handle = None
         self.goal_in_progress = False
+        self.nav2_state_request_pending = False
+        self.last_nav2_state_id = None
         self.loop_delay_timer = None
         self.waypoint_delay_timer = None
         self.goal_retry_timer = None
 
-        self.start_timer = self.create_timer(0.5, self.start_patrol)
+        self.start_timer = self.create_timer(1.0, self.start_patrol)
         count = len(self.route.waypoints)
         self.get_logger().info(f"순찰 지점 {count}개 로드")
         self.get_logger().info(f"waypoint_file={waypoint_file}")
+        self.get_logger().info("Nav2 bt_navigator 활성화 대기 중")
 
     def start_patrol(self) -> None:
-        """Nav2 서버가 준비되면 첫 목표를 전송한다."""
-        self.start_timer.cancel()
-
-        if not self.action_client.wait_for_server(
-            timeout_sec=self.server_timeout_sec,
-        ):
-            self.get_logger().warning(
-                "Nav2 서버를 찾지 못함. 다시 시도함"
-            )
-            self.start_timer.reset()
+        """Nav2 활성 상태를 비동기로 조회한다."""
+        if self.nav2_state_request_pending:
             return
 
+        if not self.navigator_state_client.service_is_ready():
+            return
+
+        self.nav2_state_request_pending = True
+        state_future = self.navigator_state_client.call_async(
+            GetState.Request()
+        )
+        state_future.add_done_callback(self._handle_nav2_state)
+
+    def _handle_nav2_state(self, future) -> None:
+        """bt_navigator가 active이고 액션 서버가 준비되면 순찰한다."""
+        self.nav2_state_request_pending = False
+
+        try:
+            response = future.result()
+        except Exception as error:
+            self.get_logger().warning(
+                f"Nav2 상태 조회 실패: {error}"
+            )
+            return
+
+        state = response.current_state
+        if state.id != State.PRIMARY_STATE_ACTIVE:
+            if state.id != self.last_nav2_state_id:
+                self.get_logger().info(
+                    f"Nav2 상태 대기: {state.label}"
+                )
+                self.last_nav2_state_id = state.id
+            return
+
+        if not self.action_client.wait_for_server(timeout_sec=0.0):
+            return
+
+        self.start_timer.cancel()
+        self.get_logger().info("Nav2 bt_navigator 활성화 완료")
         self._send_current_goal()
 
     def destroy_node(self) -> bool:
@@ -93,15 +132,15 @@ class Nav2WaypointPatrol(Node):
     def _handle_goal_response(self, future) -> None:
         self.active_goal_handle = future.result()
 
-        if not self.active_goal_handle.accepted:
+        if (
+            self.active_goal_handle is None
+            or not self.active_goal_handle.accepted
+        ):
             self.active_goal_handle = None
             self.goal_in_progress = False
-
-            self.get_logger().warning(
-                "Nav2가 아직 준비되지 않아 목표가 거부됨. 다시 시도함"
+            self._schedule_current_goal_retry(
+                "Nav2가 목표를 거부함"
             )
-
-            self.start_timer.reset()
             return
 
         result_future = self.active_goal_handle.get_result_async()
@@ -114,27 +153,8 @@ class Nav2WaypointPatrol(Node):
 
         if result.status != GoalStatus.STATUS_SUCCEEDED:
             status = result.status
-            retry_number = self.route.record_goal_failure()
-
-            if retry_number is None:
-                max_retries = self.route.max_goal_retries
-                self.get_logger().error(
-                    "Nav2 목표 실패: "
-                    f"status={status}, 재시도 {max_retries}회 소진. "
-                    "안전을 위해 현재 지점에서 순찰을 정지함"
-                )
-                return
-
-            delay = self.route.goal_retry_delay_sec
-            max_retries = self.route.max_goal_retries
-            self.get_logger().warning(
-                "Nav2 목표 실패: "
-                f"status={status}, {delay:g}초 후 같은 지점 재시도 "
-                f"({retry_number}/{max_retries})"
-            )
-            self.goal_retry_timer = self.create_timer(
-                delay,
-                self._retry_current_goal,
+            self._schedule_current_goal_retry(
+                f"Nav2 목표 실패: status={status}"
             )
             return
 
@@ -168,6 +188,28 @@ class Nav2WaypointPatrol(Node):
             return
 
         self._continue_after_waypoint(completed_last_waypoint)
+
+    def _schedule_current_goal_retry(self, failure_reason: str) -> None:
+        """거부되거나 실패한 현재 목표를 제한된 횟수로 재시도한다."""
+        retry_number = self.route.record_goal_failure()
+        max_retries = self.route.max_goal_retries
+
+        if retry_number is None:
+            self.get_logger().error(
+                f"{failure_reason}, 재시도 {max_retries}회 소진. "
+                "안전을 위해 현재 지점에서 순찰을 정지함"
+            )
+            return
+
+        delay = self.route.goal_retry_delay_sec
+        self.get_logger().warning(
+            f"{failure_reason}, {delay:g}초 후 같은 지점 재시도 "
+            f"({retry_number}/{max_retries})"
+        )
+        self.goal_retry_timer = self.create_timer(
+            delay,
+            self._retry_current_goal,
+        )
 
     def _retry_current_goal(self) -> None:
         """재시도 대기가 끝나면 현재 지점을 다시 전송한다."""
