@@ -20,14 +20,15 @@ topics:
 # 이 Pi 가 담당하는 센서 목록. Zigbee2MQTT 에 등록된 friendly_name 을
 # 계약 sourceId 로 매핑한다. sourceId 는 백엔드 설정과 연결되므로 불변.
 sensors:
-  - friendly_name: door-sensor-01     # Zigbee2MQTT 이름 (zigbee2mqtt/door-sensor-01)
-    source_id: door-sensor-01         # 계약 토픽/봉투의 sourceId (불변)
+  - friendly_name: door_sensor        # Zigbee2MQTT 이름 (zigbee2mqtt/door_sensor)
+    source_id: door_sensor            # 계약 토픽/봉투의 sourceId (불변)
     kind: door                        # door | pir | ambient
     location: ENTRANCE
     # contact=false(문 열림) -> type=DOOR_OPENED, payload.location=ENTRANCE
+    #   ※ 백엔드의 sensorId->senior 매핑도 이 source_id(door_sensor)로 맞춰야 함
 
-  - friendly_name: entrance-pir-01
-    source_id: entrance-sensor-hub-01
+  - friendly_name: pir                # Zigbee2MQTT 이름 (zigbee2mqtt/pir)
+    source_id: pir
     kind: pir
     location: ENTRANCE
     # occupancy=true -> type=PRESENCE_DETECTED
