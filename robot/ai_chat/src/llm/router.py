@@ -38,3 +38,34 @@ def is_medical_query(text: str) -> bool:
     text_emb = _model.encode(text, convert_to_tensor=True)
     max_sim = util.cos_sim(text_emb, _medical_embeddings).max().item()
     return max_sim >= THRESHOLD
+
+
+# ---------------------------------------------------------------------------
+# 날씨 의도 판단
+# ---------------------------------------------------------------------------
+# 사용자가 '날씨'를 물었는지 판단한다. 정확한 단어("날씨")를 찾는 대신,
+# 문장의 '의미'가 아래 예시들과 비슷한지로 판단한다. 이렇게 하면 음성 인식이
+# "날씨"를 "달씨"처럼 조금 틀리게 알아들어도, 문장 전체 의미가 비슷하니까
+# 여전히 날씨 질문으로 잡아낼 수 있다.
+WEATHER_EXAMPLES = [
+    "오늘 날씨 어때", "오늘 날씨 알려줘", "지금 날씨 어때", "내일 날씨 어때",
+    "서울 날씨 알려줘", "부산 날씨 어때", "오늘 부산 날씨 어때",
+    "밖에 날씨 어때", "지금 밖에 어때",
+    "오늘 비 와?", "비 올까?", "우산 챙겨야 해?",
+    "밖에 추워?", "오늘 더워?", "기온 몇 도야", "오늘 하늘 어때",
+]
+
+_weather_embeddings = _model.encode(WEATHER_EXAMPLES, convert_to_tensor=True)
+
+# 이 값보다 유사도가 높으면 '날씨 질문'으로 본다.
+# 너무 낮으면 엉뚱한 말도 날씨로 오인식하고, 너무 높으면 STT 오타를 놓친다.
+# 실측 결과: 진짜 날씨 문장(STT 오타 포함)은 0.75 이상, 무관한 문장은 0.59 이하로
+# 나와서 그 사이 값인 0.7로 둔다. test_weather_intent_manual.py 로 재확인/조정 가능.
+WEATHER_THRESHOLD = 0.7
+
+
+def is_weather_query(text: str) -> bool:
+    """날씨 관련 질문인지 (문장 의미 기준으로) 판단한다."""
+    text_emb = _model.encode(text, convert_to_tensor=True)
+    max_sim = util.cos_sim(text_emb, _weather_embeddings).max().item()
+    return max_sim >= WEATHER_THRESHOLD
