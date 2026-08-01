@@ -9,6 +9,14 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CareRecordRepository extends JpaRepository<CareRecord, UUID> {
 
+    // 가디언 대시보드용 조회 (S15P11E102-221).
+    List<CareRecord> findBySeniorId(UUID seniorId);
+
+    List<CareRecord> findBySeniorIdAndStatus(UUID seniorId, CareRecordStatus status);
+
+    List<CareRecord> findBySeniorIdAndRecordTypeAndStatus(
+            UUID seniorId, String recordType, CareRecordStatus status);
+
     /**
      * Active care records of the given types for one senior.
      *

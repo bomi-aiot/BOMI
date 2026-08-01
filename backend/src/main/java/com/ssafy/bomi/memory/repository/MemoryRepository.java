@@ -1,6 +1,7 @@
 package com.ssafy.bomi.memory.repository;
 
 import com.ssafy.bomi.memory.domain.Memory;
+import com.ssafy.bomi.memory.domain.MemoryLifecycleStatus;
 import com.ssafy.bomi.memory.domain.MemoryVisibility;
 import java.util.Collection;
 import java.util.List;
@@ -10,6 +11,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface MemoryRepository extends JpaRepository<Memory, UUID> {
+
+    /** Recent memories for the guardian dashboard (S15P11E102-221). */
+    List<Memory> findTop5BySeniorIdAndLifecycleStatusOrderByFirstObservedAtDesc(
+            UUID seniorId, MemoryLifecycleStatus lifecycleStatus);
 
     /**
      * Every memory a given requester is allowed to see for one senior.
@@ -30,6 +35,11 @@ public interface MemoryRepository extends JpaRepository<Memory, UUID> {
      * <p>Ranking is deliberately absent. Similarity, importance, and recency are
      * combined by the assembly service, because the similarity half comes from an
      * external store and cannot be expressed in this query.</p>
+     *
+     * <p>Note for anyone adding a guardian-facing query here: the dashboard method
+     * above filters only by lifecycle. That is fine for its own use, but it is
+     * <em>not</em> the retrieval pre-filter — it does not apply visibility, so it must
+     * never be used to build prompt context.</p>
      */
     @Query("""
         SELECT m FROM Memory m
