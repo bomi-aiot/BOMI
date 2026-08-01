@@ -2,6 +2,7 @@ import { Badge, Button, Card, ErrorState, LoadingState, PageHeader } from '../co
 import { useBomi } from '../state/BomiContext'
 import { formatRelativeTime } from '../utils/date'
 import type {
+  MedicationResponse,
   MedicationResponseStatus,
   Schedule,
   StatusLevel,
@@ -52,6 +53,18 @@ const medicationStatusTone: Record<
   DECLINED: 'neutral',
 }
 
+function deriveMedicationStatus(
+  response: MedicationResponse,
+  now: Date,
+): MedicationResponseStatus {
+  if (response.respondedAt) {
+    return response.status === 'DECLINED' ? 'DECLINED' : 'CONFIRMED'
+  }
+  return new Date(response.scheduledAt).getTime() > now.getTime()
+    ? 'UPCOMING'
+    : 'MISSED'
+}
+
 function ScheduleRow({ schedule }: { schedule: Schedule }) {
   return (
     <li className="timeline-row">
@@ -97,10 +110,22 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
     todayIncidentCount,
     todaySchedules,
     medicationResponses,
-    medicationProgress,
     confirmationRequests,
     recentActivities,
   } = dashboard
+
+  const now = new Date(dashboard.generatedAt)
+  const medicationStatuses = medicationResponses.map((response) => ({
+    response,
+    status: deriveMedicationStatus(response, now),
+  }))
+  const medicationProgress = {
+    total: medicationStatuses.length,
+    confirmed: medicationStatuses.filter((m) => m.status === 'CONFIRMED').length,
+    upcoming: medicationStatuses.filter((m) => m.status === 'UPCOMING').length,
+    missed: medicationStatuses.filter((m) => m.status === 'MISSED').length,
+    noResponse: medicationStatuses.filter((m) => m.status === 'NO_RESPONSE').length,
+  }
 
   return (
     <div className="page-stack">
@@ -230,7 +255,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               />
             </div>
             <ul className="compact-list">
-              {medicationResponses.map((response) => (
+              {medicationStatuses.map(({ response, status }) => (
                 <li key={response.id}>
                   <div>
                     <strong>
@@ -238,8 +263,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     </strong>
                     <span>{timeFormatter.format(new Date(response.scheduledAt))}</span>
                   </div>
-                  <Badge tone={medicationStatusTone[response.status]}>
-                    {medicationStatusLabel[response.status]}
+                  <Badge tone={medicationStatusTone[status]}>
+                    {medicationStatusLabel[status]}
                   </Badge>
                 </li>
               ))}
