@@ -342,7 +342,7 @@ class MockBomiService implements BomiService {
         source: "AI",
         sourceConversationId: request.sourceConversationId,
         sourceMessageId: request.sourceMessageId,
-        confidence: request.confidence,
+        confidence: 1,
         verificationStatus: "GUARDIAN_CONFIRMED",
         lifecycleStatus: "ACTIVE",
         visibility: "SHARED_WITH_GUARDIANS",
