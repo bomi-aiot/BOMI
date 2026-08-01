@@ -127,7 +127,12 @@ class SoundDeviceAudioInput(AudioInput):
             callback=_callback,
         ):
             for _ in range(max_chunks):
-                chunk = chunk_queue.get()  # 콜백이 채울 때까지 대기(스트림 유지)
+                # timeout을 둬야 Ctrl+C(KeyboardInterrupt)에 반응할 수 있다.
+                # timeout 없는 blocking get은 Windows에서 Ctrl+C를 못 받아 멈춘다.
+                try:
+                    chunk = chunk_queue.get(timeout=1.0)
+                except queue.Empty:
+                    continue  # 잠깐 안 와도 루프를 돌며 인터럽트를 받을 수 있게 함
                 frames.append(chunk)
 
                 # 2채널 이상이면 왼쪽(채널 0)으로 볼륨 판단.
@@ -145,6 +150,9 @@ class SoundDeviceAudioInput(AudioInput):
                     break
 
         print("[녹음 종료]")
+        if not frames:
+            # 한 청크도 못 받은 경우(장치 문제 등) 빈 무음 WAV 반환.
+            return self._to_wav_bytes(np.zeros(0, dtype=np.int16))
         recording = np.concatenate(frames, axis=0)
         # 왼쪽 채널만 모노로 사용 -> 목표 샘플레이트로 변환.
         mono = recording[:, 0] if recording.ndim > 1 else recording
