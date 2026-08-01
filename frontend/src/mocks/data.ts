@@ -548,18 +548,12 @@ export const mockSchedules: Schedule[] = [
 export const mockRobotStatus: RobotStatus = {
   id: "robot-001",
   elderId: MOCK_ELDER_ID,
-  serialNumber: "BOMI-01",
-  displayName: "보미",
-  registrationStatus: "ACTIVE",
-  connectionStatus: "ONLINE",
+  deviceId: "BOMI-01",
   currentMode: "IDLE",
-  batteryLevel: 78,
-  lastSeenAt: "2026-07-23T10:33:30+09:00",
+  isActive: true,
   ambientTemperatureC: 25.1,
   ambientHumidityPercent: 58,
   ambientObservedAt: "2026-07-23T10:33:20+09:00",
-  ambientSensorCode: "BOMI-ENV-01",
-  sensorConnectionStatus: "CONNECTED",
 };
 
 export const mockActivities: ActivitySummary[] = [
@@ -610,7 +604,6 @@ export const mockDashboardSummary: HomeDashboardSummary = {
     label: "실내 환경이 쾌적해요",
     temperatureC: 25.1,
     humidityPercent: 58,
-    sensorConnectionStatus: "CONNECTED",
     lastObservedAt: "2026-07-23T10:33:20+09:00",
   },
   todaySchedules: mockSchedules.filter((schedule) =>

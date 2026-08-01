@@ -482,18 +482,12 @@ export interface ActivitySummary {
 export interface RobotStatus {
   id: string;
   elderId: string;
-  serialNumber: string;
-  displayName: string;
-  registrationStatus: RobotRegistrationStatus;
-  connectionStatus: RobotConnectionStatus;
+  deviceId?: string;
   currentMode: RobotMode;
-  batteryLevel: number;
-  lastSeenAt: string;
+  isActive: boolean;
   ambientTemperatureC?: number;
   ambientHumidityPercent?: number;
   ambientObservedAt?: string;
-  ambientSensorCode?: string;
-  sensorConnectionStatus: SensorConnectionStatus;
 }
 
 export interface HomeEnvironmentSummary {
@@ -501,7 +495,6 @@ export interface HomeEnvironmentSummary {
   label: string;
   temperatureC?: number;
   humidityPercent?: number;
-  sensorConnectionStatus: SensorConnectionStatus;
   lastObservedAt?: string;
 }
 
