@@ -15,6 +15,13 @@ import {
   mapFactCandidate,
   type FactCandidateDto,
 } from "./mappers/confirmationRequest";
+import { mapSchedule, type ScheduleDto } from "./mappers/schedule";
+import {
+  mapMedication,
+  mapMedicationResponse,
+  type MedicationDto,
+  type MedicationResponseDto,
+} from "./mappers/medication";
 import type {
   ActivitySummary,
   ConfirmationRequest,
@@ -1100,13 +1107,46 @@ class HttpBomiService extends MockBomiService {
     return mapFactCandidate(dto);
   }
 
+  async getSchedules(): Promise<Schedule[]> {
+    const dtos = await httpGet<ScheduleDto[]>(API_ENDPOINTS.schedules);
+    return dtos.map(mapSchedule);
+  }
+
+  async getMedications(): Promise<Medication[]> {
+    const dtos = await httpGet<MedicationDto[]>(API_ENDPOINTS.medications);
+    return dtos.map(mapMedication);
+  }
+
+  async getMedicationResponses(): Promise<MedicationResponse[]> {
+    const dtos = await httpGet<MedicationResponseDto[]>(
+      API_ENDPOINTS.medicationResponses,
+    );
+    return dtos.map(mapMedicationResponse);
+  }
+
   async getInitialData(): Promise<BomiInitialData> {
     const base = await super.getInitialData();
-    const [dashboard, confirmationRequests] = await Promise.all([
+    const [
+      dashboard,
+      confirmationRequests,
+      schedules,
+      medications,
+      medicationResponses,
+    ] = await Promise.all([
       this.getDashboard(),
       this.getConfirmationRequests(),
+      this.getSchedules(),
+      this.getMedications(),
+      this.getMedicationResponses(),
     ]);
-    return { ...base, dashboard, confirmationRequests };
+    return {
+      ...base,
+      dashboard,
+      confirmationRequests,
+      schedules,
+      medications,
+      medicationResponses,
+    };
   }
 }
 
