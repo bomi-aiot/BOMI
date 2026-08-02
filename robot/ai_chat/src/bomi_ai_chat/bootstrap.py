@@ -177,7 +177,17 @@ def _restore_runtime_state(app, senior_id: str) -> None:
 
     stored = runtime_store.load(senior_id)
     try:
-        app.update_state(thread(senior_id), {"senior_id": senior_id, **stored})
+        # as_node 를 종단 노드로 준다.
+        #
+        # ★ 그냥 update_state 를 부르면 LangGraph 가 이것을 '새 입력'으로 보고
+        #   그래프를 한 번 돌린다. 기동하자마자 trigger_type 없는 턴이 실행되고,
+        #   route_ingress 가 KeyError 로 죽는다. 우리가 원하는 것은 실행이 아니라
+        #   상태를 앉히는 것뿐이다.
+        #
+        #   emit 은 END 로만 이어지므로, 그 노드가 낸 결과로 기록하면 뒤따라 도는
+        #   것이 없다.
+        app.update_state(
+            thread(senior_id), {"senior_id": senior_id, **stored}, as_node="emit")
     except Exception:  # noqa: BLE001 - 복원 실패가 기동을 막으면 안 된다
         logger.warning("could not restore runtime state; starting from a clean slate. "
                        "The silence ladder will begin at rung 0.", exc_info=True)
