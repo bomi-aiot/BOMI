@@ -130,6 +130,23 @@ public class ConversationMessage {
     }
 
     /**
+     * Attaches why this utterance happened, after the row was built.
+     *
+     * <p>The {@link #reactive} / {@link #proactive} factories cover the two shapes the
+     * conversation domain creates itself. This exists for the robot ingestion path, where
+     * the trigger arrives as data rather than as a choice of factory — the robot already
+     * decided, and re-deriving it from the text here would put the same judgement in two
+     * places.</p>
+     *
+     * <p>Priority stays null for reactive turns. Answering someone who just spoke never
+     * reaches the gate, so recording a priority would invent a decision nobody made.</p>
+     */
+    public void attachProvenance(MessageTriggerType triggerType, MessagePriority priority) {
+        this.triggerType = requireNonNull(triggerType, "triggerType");
+        this.priority = priority;
+    }
+
+    /**
      * Marks a senior utterance as an orientation question.
      *
      * <p>The robot decides this — it already classified the turn. Re-analysing the text
