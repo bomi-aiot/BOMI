@@ -45,12 +45,6 @@ export const NAVIGATION_GROUPS = [
         path: '/confirmation-requests',
       },
       {
-        label: '건강 기록',
-        shortLabel: '건강',
-        marker: '건',
-        path: '/health',
-      },
-      {
         label: '복약 관리',
         shortLabel: '복약',
         marker: '약',
@@ -86,10 +80,10 @@ const MOBILE_NAV_ITEMS: readonly NavigationItem[] = [
     path: '/confirmation-requests',
   },
   {
-    label: '건강 기록',
-    shortLabel: '건강',
-    marker: '건',
-    path: '/health',
+    label: '복약 관리',
+    shortLabel: '복약',
+    marker: '약',
+    path: '/medications',
   },
   {
     label: '일정 관리',
