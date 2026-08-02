@@ -64,41 +64,6 @@ export const NAVIGATION_GROUPS = [
       },
     ],
   },
-  {
-    label: '운영 관리',
-    items: [
-      {
-        label: '로봇·기기',
-        shortLabel: '로봇',
-        marker: '로',
-        disabled: true,
-      },
-      {
-        label: '이벤트 이력',
-        shortLabel: '이벤트',
-        marker: '이',
-        disabled: true,
-      },
-      {
-        label: '건강 분석',
-        shortLabel: '분석',
-        marker: '분',
-        disabled: true,
-      },
-      {
-        label: '시스템 관리',
-        shortLabel: '시스템',
-        marker: '시',
-        disabled: true,
-      },
-      {
-        label: '설정',
-        shortLabel: '설정',
-        marker: '설',
-        disabled: true,
-      },
-    ],
-  },
 ] as const satisfies readonly NavigationGroup[];
 
 const MOBILE_NAV_ITEMS: readonly NavigationItem[] = [

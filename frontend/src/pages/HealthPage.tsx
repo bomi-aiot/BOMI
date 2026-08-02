@@ -71,7 +71,6 @@ export function HealthPage({ initialTab, onNavigate }: HealthPageProps) {
     refresh,
     addMedication,
     updateMedication,
-    toggleMedicationStatus,
     toggleMedicationReminder,
     deleteMedication,
   } = useBomi()
@@ -446,14 +445,6 @@ export function HealthPage({ initialTab, onNavigate }: HealthPageProps) {
                       onClick={() => void toggleMedicationReminder(medication.id)}
                     >
                       알림 {medication.reminderEnabled ? '끄기' : '켜기'}
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      size="small"
-                      isLoading={pendingActionId === `medication-${medication.id}`}
-                      onClick={() => void toggleMedicationStatus(medication.id)}
-                    >
-                      {medication.status === 'ACTIVE' ? '일시 중지' : '다시 사용'}
                     </Button>
                     <Button
                       variant="ghost"
