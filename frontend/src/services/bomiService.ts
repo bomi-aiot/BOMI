@@ -9,7 +9,7 @@ import {
   mockRobotStatus,
   mockSchedules,
 } from "../mocks/data";
-import { httpGet, httpPost } from "./http";
+import { httpGet, httpPost, httpPut, httpDelete } from "./http";
 import { mapDashboard, type DashboardDto } from "./mappers/dashboard";
 import {
   mapFactCandidate,
@@ -1122,6 +1122,59 @@ class HttpBomiService extends MockBomiService {
       API_ENDPOINTS.medicationResponses,
     );
     return dtos.map(mapMedicationResponse);
+  }
+
+  async createMedication(input: CreateMedicationInput): Promise<Medication> {
+    const dto = await httpPost<MedicationDto>(API_ENDPOINTS.medications, input);
+    return mapMedication(dto);
+  }
+
+  async updateMedication(
+    id: string,
+    input: UpdateMedicationInput,
+  ): Promise<Medication> {
+    const dto = await httpPut<MedicationDto>(
+      `${API_ENDPOINTS.medications}/${id}`,
+      input,
+    );
+    return mapMedication(dto);
+  }
+
+  async toggleMedicationStatus(id: string): Promise<Medication> {
+    const dto = await httpPost<MedicationDto>(
+      `${API_ENDPOINTS.medications}/${id}/toggle-status`,
+    );
+    return mapMedication(dto);
+  }
+
+  async toggleMedicationReminder(id: string): Promise<Medication> {
+    const dto = await httpPost<MedicationDto>(
+      `${API_ENDPOINTS.medications}/${id}/toggle-reminder`,
+    );
+    return mapMedication(dto);
+  }
+
+  async deleteMedication(id: string): Promise<string> {
+    const res = await httpDelete<{ id: string }>(
+      `${API_ENDPOINTS.medications}/${id}`,
+    );
+    return res.id;
+  }
+
+  async createSchedule(input: CreateScheduleInput): Promise<Schedule> {
+    const dto = await httpPost<ScheduleDto>(API_ENDPOINTS.schedules, input);
+    return mapSchedule(dto);
+  }
+
+  async updateSchedule(
+    id: string,
+    input: UpdateScheduleInput,
+  ): Promise<Schedule> {
+    const dto = await httpPut<ScheduleDto>(
+      `${API_ENDPOINTS.schedules}/${id}`,
+      input,
+    );
+    return mapSchedule(dto);
   }
 
   async getInitialData(): Promise<BomiInitialData> {
