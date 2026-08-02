@@ -60,6 +60,7 @@ body {
 }
 
 .brand { font-weight: 700; }
+.brand a { color: inherit; }
 
 .topbar nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 
@@ -160,6 +161,25 @@ pre {
 }
 
 .toc { padding-left: 1.2rem; }
+
+/* 아직 구현되지 않은 계약을 알리는 상자. 눈에 띄어야 하지만 경고는 아니다. */
+.notice {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    background: var(--surface);
+    padding: 0.25rem 1rem;
+    margin: 1rem 0 2rem;
+}
+
+.notice code {
+    font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.05rem 0.3rem;
+}
 
 .loading, .error { color: var(--muted); }
 .error { color: #cf222e; }
