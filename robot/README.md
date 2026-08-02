@@ -57,6 +57,64 @@ ros2 run core nav2_waypoint_patrol --ros-args \
   -p waypoint_file:=/path/to/room_waypoints.yaml
 ```
 
+### BOMI 저장 지도 기반 Nav2 시뮬레이션
+
+`bomi_navigation_sim.launch.py`는 BOMI Gazebo 모델, 저장된 BOMI 지도,
+AMCL, Nav2와 RViz를 함께 실행합니다. SLAM으로 지도를 새로 만들지 않으며,
+기본 지도는 `mapping/maps/bomi_test_map.yaml`입니다. 시작 위치는 Gazebo의
+BOMI 생성 위치와 같은 `x=0.0`, `y=0.0`, `yaw=0.0`으로 AMCL에 전달합니다.
+
+```bash
+cd /mnt/c/ssafy/kh/S15P11E102/robot/ros2_ws
+source /opt/ros/humble/setup.bash
+colcon build --symlink-install --packages-up-to core
+source install/setup.bash
+
+ros2 launch core bomi_navigation_sim.launch.py
+```
+
+기본 실행은 WSL의 그래픽 부하를 줄이기 위해 Gazebo 서버를 화면 없이
+실행하고 RViz만 표시합니다. Gazebo 월드 화면도 함께 확인해야 할 때만
+다음처럼 실행합니다.
+
+```bash
+ros2 launch core bomi_navigation_sim.launch.py headless:=False
+```
+
+WSLg에서는 Gazebo가 기본적으로 NVIDIA 그래픽 어댑터를 선택하도록
+`MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA`가 launch에서 설정됩니다. 다른
+그래픽 어댑터를 사용해야 할 때만 `gpu_adapter:=<이름>`으로 변경합니다.
+이 설정은 Gazebo 프로세스에만 적용되어 RViz의 그래픽 어댑터 선택에는
+영향을 주지 않으며, Gazebo에는 `llvmpipe` 소프트웨어 렌더링을 강제하지
+않습니다. 반대로 RViz는 WSLg의 그래픽 버퍼 충돌을 피하기 위해
+`llvmpipe` 소프트웨어 렌더링을 사용하고 스레드 수를 2개로 제한합니다.
+또한 BOMI 전용 RViz 설정은 화면 갱신률을 5 FPS로 낮추고 지도, AMCL 입자,
+전역 경로와 로봇 footprint만 기본 표시하여 주행 확인 중의 CPU 부하를
+줄입니다. LiDAR 점은 왼쪽 `LaserScan` 항목이 필요할 때만 켭니다.
+
+Gazebo 화면 없이 서버와 LiDAR 물리만 실행하는 기본값을 명시하려면
+다음처럼 사용할 수 있습니다.
+
+```bash
+ros2 launch core bomi_navigation_sim.launch.py headless:=True
+```
+
+RViz가 열리면 `Nav2 Goal`로 저장 지도 안의 목표를 지정합니다. 이 launch는
+단일 목표 이동 확인용이므로 `nav2_waypoint_patrol`을 자동으로 실행하지
+않습니다. RViz를 실행하지 않으려면 `use_rviz:=False`를 지정할 수 있습니다.
+
+다른 지도를 사용할 때는 같은 Gazebo 월드에서 만든 지도 YAML의 절대 경로를
+전달합니다.
+
+```bash
+ros2 launch core bomi_navigation_sim.launch.py \
+  map:=/absolute/path/to/map.yaml
+```
+
+지도와 Gazebo 월드의 장애물 위치가 다르면 AMCL 위치 추정과 Nav2 경로 검증을
+신뢰할 수 없습니다. 이 launch는 BOMI 차동구동 시뮬레이션 검증용이며 실제
+모터 드라이버나 실물 Odometry를 실행하지 않습니다.
+
 ### TurtleBot3 Nav2 통합 시뮬레이션 실행
 
 `nav2_patrol_sim.launch.py`는 Gazebo Classic의 TurtleBot3 Waffle,
