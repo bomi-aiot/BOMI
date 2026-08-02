@@ -191,6 +191,20 @@ class AsyncApiDocumentationTest {
         assertThat(landing).doesNotContain("//unpkg").doesNotContain("//cdn");
     }
 
+    /**
+     * 게시하는 주소는 디렉터리 URL 이다. Spring 은 중첩 디렉터리의 index.html 을
+     * 자동으로 내려주지 않으므로(루트만 해 준다) 명시적으로 이어줘야 한다.
+     */
+    @Test
+    void directoryUrlsServeTheirIndexPage() throws Exception {
+        for (String base : List.of("/docs", "/asyncapi/mqtt", "/asyncapi/websocket")) {
+            mockMvc.perform(get(base))
+                .andExpect(status().isOk());
+            mockMvc.perform(get(base + "/"))
+                .andExpect(status().isOk());
+        }
+    }
+
     /** 세 문서가 서로 오갈 수 있어야 진입점이 하나라고 말할 수 있다. */
     @Test
     void everyDocPageLinksToTheOthers() throws Exception {
