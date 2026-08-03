@@ -1,21 +1,23 @@
-# 비전 기반 사용자 추종 및 LiDAR 안전 정지 실행 방법
+# 비전 기반 사용자 추종 및 실제 LiDAR 안전 정지 실행 방법
 
-비전 AI의 사람 추적 결과와 실제 X4 Pro LiDAR 거리 정보를 이용해
+실제 노트북 카메라의 사람 추적 결과와 실제 X4 Pro LiDAR 거리 정보를 이용해
 Gazebo 로봇의 전진, 좌회전, 우회전, 정지를 확인한다.
 
 ```text
 실제 노트북 카메라
 → AI 비전 모델
 → UDP
+→ core/vision_udp_bridge
 → /vision/follow_result
 → person_follower
-   + 실제 X4 Pro LiDAR /scan
+   + 실제 X4 Pro LiDAR /scan_real
 → /cmd_vel
 → Gazebo 로봇
 ```
 
 > 실제 카메라와 실제 X4 Pro LiDAR를 사용한다.
 > 최종 이동은 실제 모터가 아니라 Gazebo 로봇으로 확인한다.
+> Gazebo의 가상 LiDAR는 `/scan`, 실제 X4 Pro는 `/scan_real`로 분리한다.
 
 ---
 
@@ -29,19 +31,55 @@ Gazebo 로봇의 전진, 좌회전, 우회전, 정지를 확인한다.
 - Git Bash
 - X4 Pro LiDAR
 - 노트북 카메라
+- `usbipd-win`
+- Gazebo 및 `ros_gz` 패키지
 
-별도의 `bomi_ai_udp_live.py` 또는 `vision_udp_bridge.py` 파일을 전달받을 필요는 없다.
+로컬에서 별도로 생성하는 파일은 아래 하나다.
 
-아래 9번의 명령을 실행하면 두 파일이 각 팀원의 Windows 바탕화면에 자동으로 생성된다.
+> 문서의 `Windows사용자이름`은 각 팀원의 실제 Windows 계정명으로 바꾼다.
+> `본인_BUSID`도 `usbipd list`에서 확인한 값으로 바꾼다.
 
 ```text
 C:\Users\Windows사용자이름\Desktop\bomi_local_test\
-├── bomi_ai_udp_live.py
-└── vision_udp_bridge.py
+└── bomi_ai_udp_live.py
 ```
 
-두 파일은 실제 Robot 코드가 아니라
-카메라 AI와 WSL ROS2를 연결하기 위한 로컬 통합 테스트 파일이다.
+`vision_udp_bridge.py`를 로컬에 따로 만들지 않는다.
+
+비전 UDP 브리지는 Robot 패키지에 포함된 실행 파일을 사용한다.
+
+```bash
+ros2 run core vision_udp_bridge
+```
+
+### 사용되는 비전 상태값
+
+```text
+not_detected
+tracking
+temporarily_lost
+multiple_pending
+multiple_persons
+single_recovery
+```
+
+### 사용되는 명령값
+
+```text
+stop
+turn_left
+turn_right
+move_forward
+```
+
+### 비전 JSON 필드
+
+```text
+status   : AI 사람 추적 상태
+command  : 추종 명령
+track_id : 추적 대상 ID. 대상이 명확하지 않으면 null
+reason   : 상태 또는 명령이 결정된 이유
+```
 
 ---
 
@@ -115,17 +153,16 @@ Summary: ... packages finished
 실행 파일 확인:
 
 ```bash
-ros2 pkg executables core | grep person_follower
+ros2 pkg executables core |
+grep -E "person_follower|vision_udp_bridge"
 ```
 
 정상:
 
 ```text
 core person_follower
+core vision_udp_bridge
 ```
-
-> `vision_udp_bridge.py`는 Robot 패키지 실행 파일이 아니라 로컬 테스트 파일이므로
-> `ros2 pkg executables core`에는 나오지 않는 것이 정상이다.
 
 ### `Package 'core' not found`가 나올 때
 
@@ -147,7 +184,9 @@ source install/setup.bash
 
 ## 3. AI 코드 준비
 
-Robot 코드와 AI 코드를 동시에 사용하기 위해 AI worktree를 만든다.
+Robot 코드와 AI 코드를 동시에 사용하기 위해 AI worktree를 사용한다.
+
+### 3-1. AI worktree가 없는 경우
 
 [Git Bash]
 
@@ -161,15 +200,33 @@ git worktree add --detach \
   origin/ai-develop
 ```
 
-AI 폴더로 이동한다.
+### 3-2. AI worktree가 이미 있는 경우
+
+먼저 수정 파일이 없는지 확인한다.
+
+```bash
+git -C ~/Desktop/bomi-ai-run status --short
+```
+
+아무것도 출력되지 않을 때만 최신 `ai-develop`으로 맞춘다.
+
+```bash
+cd ~/Desktop/bomi-robot
+
+git fetch origin ai-develop
+
+git -C ~/Desktop/bomi-ai-run \
+  checkout --detach origin/ai-develop
+```
+
+> `git -C ~/Desktop/bomi-ai-run status --short`에 파일이 출력되면
+> 임의로 checkout하지 말고 변경 내용을 먼저 확인한다.
+
+### 3-3. AI 가상환경 실행
 
 ```bash
 cd ~/Desktop/bomi-ai-run/robot/ai_vision
-```
 
-기존 가상환경 실행:
-
-```bash
 source venv/Scripts/activate
 ```
 
@@ -178,7 +235,8 @@ source venv/Scripts/activate
 ```bash
 python --version
 
-python -c "import cv2; import ultralytics; print('AI 실행 준비 완료')"
+python -c \
+  "import cv2; import ultralytics; print('AI 실행 준비 완료')"
 ```
 
 정상:
@@ -187,24 +245,19 @@ python -c "import cv2; import ultralytics; print('AI 실행 준비 완료')"
 AI 실행 준비 완료
 ```
 
-### `bomi-ai-run already exists`가 나올 때
-
-이미 worktree가 있는지 확인한다.
+현재 AI 코드가 로컬 UDP 실행 파일에서 사용하는 API와 맞는지도 확인한다.
 
 ```bash
-cd ~/Desktop/bomi-robot
-git worktree list
+python -c "from bomi_vision.tracking import UserTrackingService; from bomi_vision.follow import FollowCommandGenerator; print('AI API 호환 확인 완료')"
 ```
 
-목록에 `bomi-ai-run`이 있으면 생성 명령을 다시 실행하지 않고 이동한다.
+정상:
 
-```bash
-cd ~/Desktop/bomi-ai-run/robot/ai_vision
+```text
+AI API 호환 확인 완료
 ```
 
 ### `venv/Scripts/activate: No such file or directory`가 나올 때
-
-[Git Bash]
 
 ```bash
 cd ~/Desktop/bomi-ai-run/robot/ai_vision
@@ -218,12 +271,6 @@ AI 폴더에 `requirements.txt`가 있으면 설치한다.
 
 ```bash
 python -m pip install -r requirements.txt
-```
-
-설치 후 다시 확인한다.
-
-```bash
-python -c "import cv2; import ultralytics; print('AI 실행 준비 완료')"
 ```
 
 > `requirements.txt`가 없다면 임의로 패키지 버전을 설치하지 말고
@@ -242,7 +289,7 @@ ros2 pkg executables ros_gz_sim
 ros2 pkg executables ros_gz_bridge
 ```
 
-### `Package 'ros_gz_sim' not found` 또는 `ros_gz_bridge` 오류가 나올 때
+### 패키지가 없을 때
 
 ```bash
 sudo apt update
@@ -252,7 +299,7 @@ sudo apt install -y \
   ros-humble-ros-gz-bridge
 ```
 
-설치 후 ROS2 작업공간으로 이동하고 환경을 다시 적용한다.
+설치 후 환경을 다시 적용한다.
 
 ```bash
 cd /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws
@@ -267,19 +314,32 @@ source install/setup.bash
 
 LiDAR USB를 노트북에 연결한다.
 
+### 5-1. BUSID 확인
+
+`usbipd`는 Ubuntu 명령이 아니라 Windows 명령이다.
+
 [관리자 PowerShell]
 
 ```powershell
 usbipd list
 ```
 
-다음과 비슷한 장치를 찾는다.
+다음 장치를 찾는다.
 
 ```text
 CP2102 USB to UART Bridge Controller
 ```
 
-처음 연결하거나 `Not shared` 상태일 때:
+예시:
+
+```text
+BUSID 1-3
+STATE Shared
+```
+
+### 5-2. 장치 공유
+
+`Not shared`일 때만 실행한다.
 
 ```powershell
 usbipd bind --busid 본인_BUSID
@@ -291,168 +351,142 @@ usbipd bind --busid 본인_BUSID
 usbipd bind --busid 본인_BUSID --force
 ```
 
-Ubuntu 창을 먼저 켜 둔 뒤:
+이미 `Shared`이면 bind를 다시 하지 않는다.
+
+### 5-3. WSL에 연결
+
+Ubuntu 창을 하나 먼저 열어 둔다.
+
+[관리자 PowerShell]
 
 ```powershell
 usbipd attach --wsl --busid 본인_BUSID
 ```
 
-확인:
-
-```powershell
-usbipd list
-```
-
-정상:
-
-```text
-STATE가 Attached
-```
+> 컴퓨터 재부팅 또는 `wsl --shutdown` 이후에는 attach를 다시 해야 한다.
 
 [Ubuntu]
 
 ```bash
-ls -l /dev/ttyUSB0
+ls -l /dev/ttyUSB*
 ```
 
-정상:
+정상 예시:
 
 ```text
 /dev/ttyUSB0
 ```
 
-### `/dev/ttyUSB0`가 없을 때
-
-- `usbipd list`에서 `Attached` 상태인지 확인
-- USB를 다시 꽂았다면 BUSID 재확인
-- WSL 재실행 후 attach 다시 진행
-
-### `Permission denied` 또는 시리얼 포트 권한 오류가 날 때
-
-현재 그룹 확인:
+### 5-4. 시리얼 포트 권한 확인
 
 ```bash
 groups
 ```
 
-출력에 `dialout`이 없으면:
+출력에 `dialout`이 있으면 정상이다.
+
+없으면:
 
 ```bash
 sudo usermod -aG dialout $USER
 ```
 
-[PowerShell]
+그다음 PowerShell에서 WSL을 종료한다.
 
 ```powershell
 wsl --shutdown
 ```
 
-Ubuntu를 다시 열고 LiDAR를 다시 attach한다.
+Ubuntu를 다시 열고 `usbipd attach`부터 다시 진행한다.
 
 ---
 
-## 6. Gazebo 실행 및 로봇 생성
+## 6. Gazebo 실행
 
-아래의 모든 Ubuntu 창에서는 먼저 실행한다.
+`bomi_sim.launch.py`가 다음 항목을 함께 실행한다.
+
+- Gazebo 월드
+- `bomi_robot` 생성
+- `/cmd_vel` 브리지
+- Gazebo 가상 LiDAR `/scan`
+- `/odom`, `/tf`, `/clock` 브리지
+
+따라서 로봇 생성 명령과 별도의 Gazebo 브리지를 추가로 실행하지 않는다.
+
+[Ubuntu 창 1]
 
 ```bash
 cd /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws
 
 source /opt/ros/humble/setup.bash
 source install/setup.bash
-```
 
-### Ubuntu 창 1: Gazebo 실행
+unset GALLIUM_DRIVER
+unset QT_QUICK_BACKEND
+unset QT_OPENGL
 
-```bash
-ign gazebo \
-  -r \
-  -v 4 \
-  install/simulation/share/simulation/worlds/bomi_test_world.sdf
-```
-
-정상:
-
-- Gazebo 창이 유지됨
-- 월드 바닥이 보임
-
-### Gazebo가 검은 화면으로 종료되거나 그래픽 오류가 날 때
-
-```bash
 export LIBGL_ALWAYS_SOFTWARE=1
-export GALLIUM_DRIVER=llvmpipe
 
-ign gazebo \
-  -r \
-  -v 4 \
-  --render-engine ogre \
-  install/simulation/share/simulation/worlds/bomi_test_world.sdf
-```
-
-### Ubuntu 창 2: 로봇 생성
-
-```bash
-ros2 run ros_gz_sim create \
-  -file install/description/share/description/models/bomi_robot/model.sdf \
-  -name bomi_robot \
-  -x 0 \
-  -y 0 \
-  -z 0.2
+ros2 launch simulation bomi_sim.launch.py
 ```
 
 정상:
 
-```text
-OK creation of entity
-```
+- Gazebo 창이 유지된다.
+- `bomi_robot`이 나타난다.
+- 월드의 바닥과 장애물이 보인다.
+- 화면이 심하게 깜빡이지 않는다.
 
-Gazebo 화면에 로봇이 나타나면 정상이다.
-
-`Entity already exists`가 나오면 로봇이 이미 생성된 상태다.
-
----
-
-## 7. Gazebo ROS 브리지 실행
-
-이번 테스트에서는 실제 LiDAR를 사용하므로 Gazebo의 가상 `/scan`은 연결하지 않는다.
-
-[Ubuntu 창 3]
-
-```bash
-ros2 run ros_gz_bridge parameter_bridge \
-  "/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist" \
-  "/odom@nav_msgs/msg/Odometry[ignition.msgs.Odometry" \
-  "/model/bomi_robot/tf@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V" \
-  "/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock" \
-  --ros-args \
-  -r /model/bomi_robot/tf:=/tf
-```
-
-주의:
-
-```text
-/scan 브리지 명령은 추가하지 않는다.
-```
-
-가상 `/scan`과 실제 LiDAR `/scan`이 동시에 발행되면 안 된다.
+> 이 환경에서는 `LIBGL_ALWAYS_SOFTWARE=1`을 사용해 Gazebo를 실행했다.
+> `ign gazebo`로 월드만 직접 열면 로봇과 브리지가 자동으로 실행되지 않는다.
 
 ---
 
-## 8. 실제 X4 Pro LiDAR 실행
+## 7. 실제 X4 Pro LiDAR를 `/scan_real`로 실행
 
-[Ubuntu 창 4]
+Gazebo 가상 LiDAR가 이미 `/scan`을 사용하므로
+실제 X4 Pro는 `/scan_real`로 remap한다.
 
-```bash
-ros2 launch bomi_lidar x4_pro.launch.py
-```
-
-새 Ubuntu 창에서 확인한다.
+[Ubuntu 창 2]
 
 ```bash
+cd /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws
+
 source /opt/ros/humble/setup.bash
-source /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws/install/setup.bash
+source install/setup.bash
 
-ros2 topic hz /scan
+ros2 run ydlidar_ros2_driver ydlidar_ros2_driver_node \
+  --ros-args \
+  --params-file src/bomi_lidar/config/x4_pro.yaml \
+  -p port:=/dev/ttyUSB0 \
+  -r /scan:=/scan_real
+```
+
+정상 로그 예시:
+
+```text
+Lidar successfully connected [/dev/ttyUSB0:128000]
+Lidar running correctly! The health status good
+Lidar has started!
+```
+
+다음 경고가 반복되더라도 `/scan_real`이 정상 발행되면 테스트를 진행할 수 있다.
+
+```text
+Real points 441 > fixed points 440
+```
+
+### 7-1. 실제 LiDAR 주기 확인
+
+[새 Ubuntu 창]
+
+```bash
+cd /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws
+
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+ros2 topic hz /scan_real
 ```
 
 정상 예시:
@@ -461,34 +495,43 @@ ros2 topic hz /scan
 average rate: 약 10~12 Hz
 ```
 
-실제 LiDAR만 연결됐는지 확인:
+확인 후 `Ctrl+C`로 `hz` 명령만 종료한다.
+
+### 7-2. 실제 LiDAR Publisher 확인
 
 ```bash
-ros2 topic info /scan -v
+ros2 topic info /scan_real -v
 ```
 
 정상:
 
 ```text
 Publisher count: 1
+Node name: ydlidar_ros2_driver_node
 ```
 
-### `/scan`이 안 나올 때
+`person_follower` 실행 전에는 다음도 정상이다.
 
-- `ros2 launch bomi_lidar x4_pro.launch.py`가 실행 중인지 확인
-- `/dev/ttyUSB0` 존재 여부 확인
-- LiDAR 실행 창의 시리얼 포트 오류 확인
-- `source install/setup.bash` 다시 실행
+```text
+Subscription count: 0
+```
 
-### `/scan` Publisher가 2개 이상일 때
+### 토픽 구분
 
-Gazebo ROS 브리지를 종료하고 `/scan` 항목을 제거한 명령으로 다시 실행한다.
+```text
+Gazebo 가상 LiDAR → /scan
+실제 X4 Pro       → /scan_real
+```
+
+`person_follower`는 `/scan_real`만 사용한다.
 
 ---
 
-## 9. 로컬 테스트 파일 2개 생성
+## 8. 로컬 카메라 AI 실행 파일 생성
 
-아래 명령은 최초 한 번만 실행한다.
+아래 명령은 최초 생성할 때 실행한다. README의 생성 코드가 변경됐거나 기존 파일이 구형이면 다시 실행한다.
+
+> `cat >` 명령은 기존 `bomi_ai_udp_live.py`가 있어도 최신 내용으로 덮어쓴다.
 
 [Git Bash]
 
@@ -496,431 +539,276 @@ Gazebo ROS 브리지를 종료하고 `/scan` 항목을 제거한 명령으로 �
 mkdir -p ~/Desktop/bomi_local_test
 ```
 
-### 9-1. `vision_udp_bridge.py` 생성
-
-[Git Bash]
-
-```bash
-cat > ~/Desktop/bomi_local_test/vision_udp_bridge.py <<'PY'
-#!/usr/bin/env python3
-
-import json
-import socket
-
-import rclpy
-from rclpy.node import Node
-from std_msgs.msg import String
-
-
-class VisionUdpBridge(Node):
-    def __init__(self):
-        super().__init__('vision_udp_bridge')
-
-        self.publisher = self.create_publisher(
-            String,
-            '/vision/follow_result',
-            10,
-        )
-
-        self.sock = socket.socket(
-            socket.AF_INET,
-            socket.SOCK_DGRAM,
-        )
-        self.sock.setsockopt(
-            socket.SOL_SOCKET,
-            socket.SO_REUSEADDR,
-            1,
-        )
-        self.sock.bind(('0.0.0.0', 5005))
-        self.sock.setblocking(False)
-
-        self.timer = self.create_timer(
-            0.01,
-            self.receive_udp,
-        )
-
-        self.get_logger().info(
-            '수신=0.0.0.0:5005'
-        )
-        self.get_logger().info(
-            'ROS2 출력=/vision/follow_result'
-        )
-
-    def receive_udp(self):
-        while True:
-            try:
-                data, sender = self.sock.recvfrom(65535)
-            except BlockingIOError:
-                return
-            except OSError as error:
-                self.get_logger().error(
-                    f'UDP 수신 오류: {error}'
-                )
-                return
-
-            try:
-                payload = json.loads(
-                    data.decode('utf-8')
-                )
-
-                if not isinstance(payload, dict):
-                    raise ValueError(
-                        'JSON 객체가 아닙니다.'
-                    )
-
-                message = String()
-                message.data = json.dumps(
-                    payload,
-                    ensure_ascii=False,
-                    separators=(',', ':'),
-                )
-                self.publisher.publish(message)
-
-            except (
-                UnicodeDecodeError,
-                json.JSONDecodeError,
-                ValueError,
-            ) as error:
-                self.get_logger().warning(
-                    '잘못된 UDP 데이터 무시 '
-                    f'({sender[0]}:{sender[1]}): '
-                    f'{error}'
-                )
-
-    def destroy_node(self):
-        self.sock.close()
-        return super().destroy_node()
-
-
-def main():
-    rclpy.init()
-    node = VisionUdpBridge()
-
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        node.destroy_node()
-
-        if rclpy.ok():
-            rclpy.shutdown()
-
-
-if __name__ == '__main__':
-    main()
-PY
-```
-
-### 9-2. `bomi_ai_udp_live.py` 생성
-
-[Git Bash]
+### 8-1. `bomi_ai_udp_live.py` 생성
 
 ```bash
 cat > ~/Desktop/bomi_local_test/bomi_ai_udp_live.py <<'PY'
 #!/usr/bin/env python3
 
-import argparse
 import json
 import os
 import socket
-import time
 
-import cv2
-from ultralytics import YOLO
+from bomi_vision.adapters.opencv import (
+    OpenCVCamera,
+    OpenCVDebugView,
+)
+from bomi_vision.adapters.tracking import (
+    UltralyticsByteTracker,
+)
+from bomi_vision.follow import FollowCommandGenerator
+from bomi_vision.main import build_parser
+from bomi_vision.tracking import UserTrackingService
 
 
-def parse_args():
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        '--model',
-        default='yolo11n.pt',
+UDP_HOST = os.environ.get("BOMI_WSL_IP", "")
+UDP_PORT = int(
+    os.environ.get(
+        "BOMI_VISION_UDP_PORT",
+        "5005",
     )
-    parser.add_argument(
-        '--camera',
-        type=int,
-        default=0,
-    )
-    parser.add_argument(
-        '--confidence',
-        type=float,
-        default=0.5,
-    )
-    parser.add_argument(
-        '--host',
-        default=os.getenv('BOMI_WSL_IP', ''),
-    )
-    parser.add_argument(
-        '--port',
-        type=int,
-        default=5005,
-    )
-    return parser.parse_args()
+)
 
 
-def make_result(boxes, frame_width, frame_height):
-    person_count = len(boxes)
+def main() -> int:
+    args = build_parser().parse_args()
 
-    if person_count == 0:
-        return {
-            'status': 'not_found',
-            'command': 'stop',
-            'track_id': None,
-            'person_count': 0,
-        }
-
-    if person_count > 1:
-        return {
-            'status': 'multiple_people',
-            'command': 'stop',
-            'track_id': None,
-            'person_count': person_count,
-        }
-
-    box = boxes[0]
-    x1, y1, x2, y2 = [
-        float(value)
-        for value in box.xyxy[0].tolist()
-    ]
-
-    center_x_ratio = (
-        (x1 + x2) / 2.0
-    ) / max(frame_width, 1)
-
-    height_ratio = (
-        y2 - y1
-    ) / max(frame_height, 1)
-
-    if box.id is None:
-        track_id = 0
-    else:
-        track_id = int(box.id.item())
-
-    if height_ratio >= 0.65:
-        command = 'stop'
-    elif center_x_ratio < 0.40:
-        command = 'turn_left'
-    elif center_x_ratio > 0.60:
-        command = 'turn_right'
-    else:
-        command = 'move_forward'
-
-    return {
-        'status': 'tracking',
-        'command': command,
-        'track_id': track_id,
-        'person_count': 1,
-    }
-
-
-def main():
-    args = parse_args()
-
-    if not args.host:
+    if not UDP_HOST:
         raise SystemExit(
-            'BOMI_WSL_IP 또는 --host를 지정하세요.'
+            "BOMI_WSL_IP 환경 변수를 설정하세요."
         )
 
-    model = YOLO(args.model)
-    camera = cv2.VideoCapture(args.camera)
+    tracker = UltralyticsByteTracker(
+        args.model,
+        args.confidence,
+        args.tracker,
+    )
 
-    if not camera.isOpened():
-        raise SystemExit(
-            f'카메라 {args.camera}를 열 수 없습니다.'
-        )
+    tracking_service = UserTrackingService(
+        lost_tolerance_frames=(
+            args.lost_tolerance_frames
+        ),
+        multiple_confirm_frames=(
+            args.multiple_confirm_frames
+        ),
+        single_recovery_frames=(
+            args.single_recovery_frames
+        ),
+    )
+
+    follow_command_generator = FollowCommandGenerator(
+        args.horizontal_dead_zone,
+        args.forward_threshold,
+    )
+
+    camera = OpenCVCamera(args.camera)
+    view = OpenCVDebugView()
 
     udp_socket = socket.socket(
         socket.AF_INET,
         socket.SOCK_DGRAM,
     )
-    destination = (args.host, args.port)
+
+    previous_payload = None
 
     print(
-        f'UDP 전송 대상={args.host}:{args.port}'
+        "AI 결과 UDP 송신 시작: "
+        f"{UDP_HOST}:{UDP_PORT}"
     )
-    print('종료: 카메라 창에서 q')
 
     try:
         while True:
-            ok, frame = camera.read()
+            frame = camera.read()
+            tracked_people = tracker.track(frame)
 
-            if not ok:
-                time.sleep(0.1)
-                continue
+            frame_height, frame_width = frame.shape[:2]
 
-            result = model.track(
-                source=frame,
-                persist=True,
-                classes=[0],
-                conf=args.confidence,
-                tracker='bytetrack.yaml',
-                verbose=False,
-            )[0]
-
-            boxes = (
-                list(result.boxes)
-                if result.boxes is not None
-                else []
+            tracking_result = tracking_service.update(
+                tracked_people,
+                frame_width=frame_width,
+                frame_height=frame_height,
             )
 
-            follow_result = make_result(
-                boxes,
-                frame.shape[1],
-                frame.shape[0],
+            follow_result = (
+                follow_command_generator.generate(
+                    tracking_result
+                )
             )
+
+            payload = {
+                "status": (
+                    tracking_result.status.value
+                ),
+                "command": (
+                    follow_result.command.value
+                ),
+                "track_id": follow_result.track_id,
+                "reason": follow_result.reason,
+            }
 
             message = json.dumps(
-                follow_result,
+                payload,
                 ensure_ascii=False,
-                separators=(',', ':'),
-            )
+                separators=(",", ":"),
+            ).encode("utf-8")
 
             udp_socket.sendto(
-                message.encode('utf-8'),
-                destination,
+                message,
+                (UDP_HOST, UDP_PORT),
             )
 
-            print(message)
+            if payload != previous_payload:
+                print(payload)
+                previous_payload = payload
 
-            annotated = result.plot()
-
-            cv2.putText(
-                annotated,
-                follow_result['command'],
-                (20, 35),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
-                (0, 255, 0),
-                2,
-                cv2.LINE_AA,
-            )
-
-            cv2.imshow(
-                'BOMI AI UDP LIVE',
-                annotated,
-            )
-
-            if cv2.waitKey(1) & 0xFF == ord('q'):
+            if not view.show(
+                frame,
+                tracked_people,
+                tracking_result,
+                follow_result,
+            ):
                 break
 
     finally:
-        stop_message = json.dumps(
-            {
-                'status': 'not_found',
-                'command': 'stop',
-                'track_id': None,
-                'person_count': 0,
-            },
-            separators=(',', ':'),
-        )
-
-        try:
-            udp_socket.sendto(
-                stop_message.encode('utf-8'),
-                destination,
-            )
-        except OSError:
-            pass
-
         udp_socket.close()
         camera.release()
-        cv2.destroyAllWindows()
+        view.close()
+
+    return 0
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    raise SystemExit(main())
 PY
 ```
 
-### 9-3. 생성 확인
-
-[Git Bash]
+### 8-2. 생성 및 문법 확인
 
 ```bash
-ls -l ~/Desktop/bomi_local_test
-```
+ls -l ~/Desktop/bomi_local_test/bomi_ai_udp_live.py
 
-정상:
-
-```text
-bomi_ai_udp_live.py
-vision_udp_bridge.py
-```
-
-[Ubuntu]
-
-```bash
-python3 -m py_compile \
-  /mnt/c/Users/Windows사용자이름/Desktop/bomi_local_test/vision_udp_bridge.py
-```
-
-[Git Bash, AI 가상환경 실행 후]
-
-```bash
 cd ~/Desktop/bomi-ai-run/robot/ai_vision
 source venv/Scripts/activate
 
 python -m py_compile \
   ~/Desktop/bomi_local_test/bomi_ai_udp_live.py
+
+python ~/Desktop/bomi_local_test/bomi_ai_udp_live.py --help
 ```
 
-두 명령 모두 아무 오류가 없으면 정상이다.
+두 명령에서 오류가 없고 `--help` 사용법이 출력되면, 문법·import·현재 AI 인자 호환까지 정상이다.
 
 ---
 
-## 10. 로컬 비전 UDP 브리지와 카메라 AI 실행
+## 9. Robot 비전 UDP 브리지 실행
 
-### 10-1. 비전 UDP 브리지 실행
+로컬 `vision_udp_bridge.py` 파일을 만들지 않는다.
 
-[Ubuntu 창 5]
+[Ubuntu 창 3]
 
 ```bash
-source /opt/ros/humble/setup.bash
+cd /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws
 
-python3 \
-  /mnt/c/Users/Windows사용자이름/Desktop/bomi_local_test/vision_udp_bridge.py
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+ros2 run core vision_udp_bridge
 ```
 
 정상 예시:
 
 ```text
+비전 UDP 브리지를 시작했습니다.
 수신=0.0.0.0:5005
 ROS2 출력=/vision/follow_result
 ```
 
 이 창은 종료하지 않는다.
 
-### 10-2. 카메라 AI 실행
+---
 
-[Git Bash]
+## 10. 사람 추종 노드 실행
 
-WSL IP 확인:
+실제 LiDAR 토픽 `/scan_real`을 사용한다.
+
+[Ubuntu 창 4]
 
 ```bash
-wsl hostname -I
+cd /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws
+
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+ros2 run core person_follower \
+  --ros-args \
+  --params-file src/core/config/person_following.yaml \
+  -p use_lidar:=true \
+  -p require_lidar_before_motion:=true \
+  -p scan_topic:=/scan_real \
+  -p output_topic:=/cmd_vel
 ```
 
-출력된 첫 번째 IP를 사용한다.
+정상 예시:
+
+```text
+사람 추종 노드를 시작했습니다.
+비전 입력=/vision/follow_result
+LiDAR 입력=/scan_real
+속도 출력=/cmd_vel
+```
+
+`person_follower` 실행 후 확인:
+
+```bash
+ros2 topic info /scan_real -v
+```
+
+정상:
+
+```text
+Publisher count: 1
+Subscription count: 1
+```
+
+---
+
+## 11. 카메라 AI 실행
+
+[Git Bash]
 
 ```bash
 cd ~/Desktop/bomi-ai-run/robot/ai_vision
 
 source venv/Scripts/activate
+```
 
-BOMI_WSL_IP=본인_WSL_IP \
+WSL IP 설정:
+
+```bash
+export BOMI_WSL_IP=$(
+  wsl.exe hostname -I |
+  tr -d '\r' |
+  awk '{print $1}'
+)
+
+echo "WSL IP = $BOMI_WSL_IP"
+```
+
+실행:
+
+```bash
 python ~/Desktop/bomi_local_test/bomi_ai_udp_live.py \
   --model yolo11n.pt \
   --camera 0 \
   --confidence 0.5
 ```
 
-예시:
+카메라가 열리지 않으면 종료 후 카메라 번호를 바꾼다.
 
 ```bash
-BOMI_WSL_IP=172.29.252.252 \
 python ~/Desktop/bomi_local_test/bomi_ai_udp_live.py \
   --model yolo11n.pt \
-  --camera 0 \
+  --camera 1 \
   --confidence 0.5
 ```
 
@@ -928,24 +816,32 @@ python ~/Desktop/bomi_local_test/bomi_ai_udp_live.py \
 
 - 노트북 카메라 창이 열린다.
 - 사람 감지 박스가 나타난다.
-- 다음 명령 중 하나가 출력된다.
+- 상태와 명령이 JSON 형태로 출력된다.
+
+예시:
 
 ```text
-stop
-turn_left
-turn_right
-move_forward
+{
+  'status': 'tracking',
+  'command': 'stop',
+  'track_id': 24,
+  'reason': 'safe_follow_distance_reached'
+}
 ```
 
-카메라가 열리지 않으면 `--camera 1`로 다시 실행한다.
+---
 
-### 10-3. 비전 토픽 확인
+## 12. 토픽 확인
+
+### 12-1. 비전 결과 확인
 
 [새 Ubuntu 창]
 
 ```bash
+cd /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws
+
 source /opt/ros/humble/setup.bash
-source /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws/install/setup.bash
+source install/setup.bash
 
 ros2 topic echo /vision/follow_result
 ```
@@ -953,64 +849,57 @@ ros2 topic echo /vision/follow_result
 정상 예시:
 
 ```text
-data: '{"status":"tracking","command":"turn_left","track_id":1,"person_count":1}'
+data: '{"status":"tracking","command":"stop","track_id":24,"reason":"safe_follow_distance_reached"}'
 ```
 
-### `/vision/follow_result`가 안 나올 때
-
-- Ubuntu 창 5에서 `vision_udp_bridge.py`가 실행 중인지 확인
-- AI 실행 명령에 입력한 WSL IP 확인
-- UDP 포트 `5005` 확인
-- Windows 방화벽에서 Python 통신 허용
-- AI 실행 창에서 JSON이 출력되는지 확인
-
----
-
-## 11. 사람 추종 노드 실행
-
-[Ubuntu 창 6]
-
-```bash
-ros2 run core person_follower \
-  --ros-args \
-  --params-file "$(ros2 pkg prefix core)/share/core/config/person_following.yaml" \
-  -p use_lidar:=true \
-  -p scan_topic:=/scan \
-  -p output_topic:=/cmd_vel
-```
-
-정상 예시:
-
-```text
-비전 입력=/vision/follow_result
-LiDAR 입력=/scan
-속도 출력=/cmd_vel
-```
-
-최종 속도 확인:
+### 12-2. 최종 속도 확인
 
 [새 Ubuntu 창]
 
 ```bash
+cd /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws
+
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
 ros2 topic echo /cmd_vel
+```
+
+판정 기준:
+
+```text
+turn_left 또는 turn_right
+→ angular.z가 0이 아님
+
+move_forward
+→ linear.x가 0보다 큼
+
+stop
+→ linear.x와 angular.z가 모두 0
 ```
 
 ---
 
-## 12. 최종 동작 확인
+## 13. 최종 동작 확인
 
-### 정지 확인
+### 13-1. 사람 없음
 
-카메라 중앙에서 가까이 선다.
+카메라에서 사람이 보이지 않게 한다.
 
 정상:
 
+- AI 명령이 `stop`
+- `/cmd_vel`의 `linear.x`, `angular.z`가 모두 `0.0`
+- Gazebo 로봇이 정지
+
+상태는 상황에 따라 다음 중 하나일 수 있다.
+
 ```text
-linear.x: 0.0
-angular.z: 0.0
+temporarily_lost
+not_detected
 ```
 
-### 좌우 회전 확인
+### 13-2. 한 명 좌우 회전
 
 카메라 기준 왼쪽과 오른쪽으로 이동한다.
 
@@ -1019,34 +908,81 @@ angular.z: 0.0
 - `turn_left`, `turn_right`가 출력됨
 - Gazebo 로봇이 서로 반대 방향으로 회전함
 
-### 전진 확인
+### 13-3. 한 명 전진
 
 카메라 중앙에서 멀리 선다.
 
 정상 예시:
 
 ```text
+AI:
+status=tracking
+command=move_forward
+
+/cmd_vel:
 linear.x: 0.15
 angular.z: 0.0
 ```
 
-### LiDAR 안전 정지 확인
+Gazebo 로봇이 전진하면 정상이다.
 
-1. AI가 `move_forward`를 출력하도록 카메라 중앙에서 멀리 선다.
-2. LiDAR 정면에 장애물이 없을 때 Gazebo 로봇이 전진하는지 확인한다.
-3. LiDAR 정면에 넓은 장애물을 가까이 둔다.
+### 13-4. 두 명 감지 시 정지
+
+1. 한 명만 보이게 해서 추종 상태를 만든다.
+2. 카메라에 두 명 이상이 보이게 한다.
+
+기대 순서:
+
+```text
+multiple_pending
+→ multiple_persons
+```
+
+`multiple_pending`부터 즉시 정지해야 한다.
+
+```text
+linear.x: 0.0
+angular.z: 0.0
+```
+
+### 13-5. 두 명에서 다시 한 명으로 복구
+
+1. `multiple_persons` 상태를 유지한다.
+2. 다시 한 명만 화면에 남긴다.
+
+기대 순서:
+
+```text
+single_recovery
+→ tracking
+→ 같은 Track ID 확인
+→ 추종 재개
+```
+
+정상 동작:
+
+- `single_recovery` 동안 계속 정지
+- 한 명이 보였다고 즉시 움직이지 않음
+- 같은 Track ID가 복구 시간 동안 유지된 뒤 약 1초 후 이동 재개
+
+### 13-6. 실제 LiDAR 장애물 안전 정지
+
+1. 카메라에서 AI가 `move_forward`를 출력하도록 한다.
+2. 실제 X4 Pro LiDAR 정면에 장애물이 없을 때 Gazebo 로봇이 전진하는지 확인한다.
+3. LiDAR 정면을 넓게 가리거나 가까운 장애물을 둔다.
 
 정상:
 
 ```text
-AI 명령: move_forward
+AI 명령:
+move_forward
 
 최종 /cmd_vel:
 linear.x: 0.0
 angular.z: 0.0
 ```
 
-장애물을 치우고 AI가 계속 `move_forward` 상태이면 다시 전진해야 한다.
+즉, 카메라는 직진 명령을 보내더라도 실제 LiDAR가 가까운 장애물을 감지하면 Gazebo 로봇은 정지해야 한다.
 
 ### `/cmd_vel`은 나오지만 Gazebo 로봇이 움직이지 않을 때
 
@@ -1059,11 +995,11 @@ ros2 topic info /cmd_vel -v
 - Publisher에 `person_follower`
 - Subscriber에 Gazebo 브리지
 
-Subscriber가 없으면 Gazebo ROS 브리지를 다시 실행한다.
+Subscriber가 없으면 Gazebo launch가 정상 실행 중인지 확인한다.
 
 ---
 
-## 13. core 테스트
+## 14. core 테스트
 
 [Ubuntu]
 
@@ -1073,12 +1009,24 @@ cd /mnt/c/Users/Windows사용자이름/Desktop/bomi-robot/robot/ros2_ws
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 
-colcon test --packages-select core
+PYTHONPATH=$PWD/src/core:$PYTHONPATH python3 -m pytest \
+  src/core/test/test_follow_state_machine.py \
+  src/core/test/test_person_following_controller.py \
+  src/core/test/test_person_follower.py \
+  -v
 ```
 
-결과 확인:
+검증 당시 정상 결과:
+
+```text
+42 passed
+```
+
+추가로 ROS2 패키지 테스트를 실행할 수 있다.
 
 ```bash
+colcon test --packages-select core
+
 colcon test-result \
   --verbose \
   --test-result-base build/core
@@ -1095,28 +1043,28 @@ colcon test-result \
 
 ---
 
-## 14. 다음 실행부터의 짧은 순서
+## 15. 다음 실행부터의 짧은 순서
 
 ```text
-1. Ubuntu 실행
-2. LiDAR usbipd attach
-3. Gazebo 실행
-4. Gazebo 로봇 생성
-5. Gazebo ROS 브리지 실행
-6. X4 Pro LiDAR 실행
-7. /scan 확인
-8. 로컬 vision_udp_bridge.py 실행
-9. WSL IP 확인
-10. 로컬 bomi_ai_udp_live.py 실행
-11. person_follower 실행
-12. /cmd_vel 확인
+1. 관리자 PowerShell에서 X4 Pro BUSID 확인
+2. usbipd attach --wsl 실행
+3. Ubuntu에서 /dev/ttyUSB0 확인
+4. LIBGL_ALWAYS_SOFTWARE=1 설정 후 bomi_sim.launch.py 실행
+5. 실제 X4 Pro를 /scan_real로 실행
+6. /scan_real 주기와 Publisher 확인
+7. ros2 run core vision_udp_bridge 실행
+8. person_follower를 scan_topic=/scan_real로 실행
+9. Git Bash에서 WSL IP 설정
+10. bomi_ai_udp_live.py 실행
+11. /vision/follow_result와 /cmd_vel 확인
+12. 한 명, 두 명, 복구, LiDAR 장애물 정지 확인
 ```
 
 작업 종료 시 각 실행 창에서 `Ctrl+C`를 누른다.
 
-LiDAR 분리:
+LiDAR를 WSL에서 분리할 때:
 
-[PowerShell]
+[관리자 PowerShell]
 
 ```powershell
 usbipd detach --busid 본인_BUSID
@@ -1130,39 +1078,71 @@ Attached → Shared
 
 ---
 
-## 15. 최종 성공 체크리스트
+## 16. 최종 성공 체크리스트
 
 ```text
 [ ] Robot 브랜치 확인
 [ ] Robot 코드 빌드 성공
+[ ] core person_follower 실행 파일 확인
+[ ] core vision_udp_bridge 실행 파일 확인
+[ ] AI worktree 최신 상태 확인
 [ ] AI 가상환경 실행
-[ ] 바탕화면 bomi_local_test/bomi_ai_udp_live.py 존재
-[ ] 바탕화면 bomi_local_test/vision_udp_bridge.py 존재
-[ ] X4 Pro가 WSL에 Attached
+[ ] bomi_local_test/bomi_ai_udp_live.py 생성
+[ ] X4 Pro가 WSL에 연결됨
 [ ] /dev/ttyUSB0 존재
-[ ] 실제 /scan이 약 10~12 Hz로 출력
-[ ] /scan Publisher가 1개
-[ ] 실제 카메라에서 사람 감지
-[ ] /vision/follow_result 출력
-[ ] person_follower 실행
+[ ] Gazebo와 bomi_robot 정상 실행
+[ ] Gazebo 가상 LiDAR가 /scan으로 존재
+[ ] 실제 X4 Pro가 /scan_real로 약 10~12 Hz 출력
+[ ] /scan_real Publisher가 ydlidar_ros2_driver_node 하나
+[ ] vision_udp_bridge 실행
+[ ] /vision/follow_result에 status, command, track_id, reason 출력
+[ ] person_follower가 /scan_real 구독
 [ ] 왼쪽·오른쪽 회전 확인
-[ ] 전진 확인
-[ ] 안전거리 정지 확인
-[ ] 실제 LiDAR 장애물 안전 정지 확인
-[ ] core 테스트 0 errors
-[ ] core 테스트 0 failures
+[ ] 한 명 전진 확인
+[ ] 사람 없음 즉시 정지 확인
+[ ] 두 명 감지 시 multiple_pending부터 즉시 정지 확인
+[ ] multiple_persons 정지 유지 확인
+[ ] single_recovery 동안 정지 확인
+[ ] 같은 Track ID 확인 후 약 1초 뒤 추종 재개
+[ ] AI가 move_forward여도 실제 LiDAR 장애물에서 정지
+[ ] core pytest 42개 통과
+[ ] 필요 시 colcon test 추가 확인
 ```
 
-위 항목이 모두 확인되면 다음 연결이 정상이다.
+위 항목이 확인되면 다음 연결이 정상이다.
 
 ```text
 실제 카메라 AI
-→ 로컬 비전 UDP 브리지
-→ 사람 추종 로직
-→ 실제 LiDAR 안전 정지
+→ UDP
+→ core vision_udp_bridge
+→ 사람 추종 상태 머신
+→ 실제 X4 Pro LiDAR 안전 제어
+→ /cmd_vel
 → Gazebo 로봇 이동
 ```
 
+---
+
+## 17. 이번 검증 범위
+
+이번에 직접 확인한 항목:
+
+- 카메라에서 한 명 인식 및 추종
+- 왼쪽·오른쪽 회전
+- 중앙의 먼 사람을 향한 전진
+- 사람 없음 시 정지
+- 두 명 감지 시 즉시 정지
+- 두 명에서 한 명으로 돌아온 뒤 즉시 움직이지 않고 약 1초 후 재개
+- 실제 X4 Pro `/scan_real` 약 11 Hz 발행
+- 실제 LiDAR 장애물 감지 시 AI 직진 명령보다 안전 정지 우선
+- Gazebo 로봇 이동
+- 관련 pytest 42개 통과
+
+이번 검증에 포함하지 않은 항목:
+
+- 실제 모터 구동
+- 카메라 AI 프로세스 강제 종료 시 타임아웃 정지
+- LiDAR 노드 강제 종료 시 타임아웃 정지
 
 # ROS2 Ubuntu 설치 및 조이스틱 연결 설치방법
 

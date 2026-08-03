@@ -58,7 +58,7 @@ def test_multiple_people_stop_robot_immediately() -> None:
     acquire_target(machine)
 
     result = machine.update(
-        VisionTrackingStatus.MULTIPLE_PEOPLE,
+        VisionTrackingStatus.MULTIPLE_PERSONS,
         None,
         1.0,
     )
@@ -69,23 +69,47 @@ def test_multiple_people_stop_robot_immediately() -> None:
     assert result.reason == "multiple_people_observing"
 
 
-def test_single_person_after_multiple_resumes_immediately() -> None:
-    """다중 인물 이후 한 명이 되면 즉시 추종을 재개한다."""
-    machine = FollowStateMachine()
+def test_single_person_after_multiple_waits_for_recovery_time() -> None:
+    """다중 인물 이후 같은 Track ID가 유지돼야 추종을 재개한다."""
+    machine = FollowStateMachine(
+        single_recovery_sec=1.0,
+    )
     acquire_target(machine)
 
     stopped = machine.update(
-        "multiple_people",
+        "multiple_persons",
         None,
         1.0,
     )
     assert stopped.state is FollowState.MULTIPLE_OBSERVING
     assert stopped.movement_allowed is False
 
-    resumed = machine.update(
+    confirming = machine.update(
         "tracking",
         7,
         1.1,
+    )
+    assert confirming.state is FollowState.MULTIPLE_OBSERVING
+    assert confirming.movement_allowed is False
+    assert confirming.target_track_id is None
+    assert (
+        confirming.reason
+        == "single_target_recovery_confirming"
+    )
+
+    still_confirming = machine.update(
+        "tracking",
+        7,
+        2.0,
+    )
+    assert still_confirming.state is FollowState.MULTIPLE_OBSERVING
+    assert still_confirming.movement_allowed is False
+    assert still_confirming.target_track_id is None
+
+    resumed = machine.update(
+        "tracking",
+        7,
+        2.2,
     )
     assert resumed.state is FollowState.FOLLOWING
     assert resumed.movement_allowed is True
@@ -93,27 +117,56 @@ def test_single_person_after_multiple_resumes_immediately() -> None:
     assert resumed.reason == "single_target_recovered"
 
 
-def test_different_single_person_after_multiple_is_followed() -> None:
-    """다중 인물 이후 한 명만 남으면 새로운 Track ID도 추종한다."""
-    machine = FollowStateMachine()
+def test_track_id_change_restarts_recovery_timer() -> None:
+    """복구 중 Track ID가 바뀌면 안정화 시간을 다시 계산한다."""
+    machine = FollowStateMachine(
+        single_recovery_sec=1.0,
+    )
     acquire_target(machine)
 
     machine.update(
-        "multiple_people",
+        "multiple_persons",
         None,
         1.0,
     )
 
-    result = machine.update(
+    first_candidate = machine.update(
         "tracking",
-        9,
+        7,
         1.1,
     )
+    assert first_candidate.movement_allowed is False
+    assert first_candidate.target_track_id is None
 
-    assert result.state is FollowState.FOLLOWING
-    assert result.movement_allowed is True
-    assert result.target_track_id == 9
-    assert result.reason == "single_target_recovered"
+    changed_candidate = machine.update(
+        "tracking",
+        9,
+        1.6,
+    )
+    assert changed_candidate.movement_allowed is False
+    assert changed_candidate.target_track_id is None
+    assert (
+        changed_candidate.reason
+        == "single_target_recovery_confirming"
+    )
+
+    still_confirming = machine.update(
+        "tracking",
+        9,
+        2.5,
+    )
+    assert still_confirming.movement_allowed is False
+    assert still_confirming.target_track_id is None
+
+    resumed = machine.update(
+        "tracking",
+        9,
+        2.7,
+    )
+    assert resumed.state is FollowState.FOLLOWING
+    assert resumed.movement_allowed is True
+    assert resumed.target_track_id == 9
+    assert resumed.reason == "single_target_recovered"
 
 
 def test_persistent_multiple_people_keep_robot_stopped() -> None:
@@ -124,13 +177,13 @@ def test_persistent_multiple_people_keep_robot_stopped() -> None:
     acquire_target(machine)
 
     machine.update(
-        "multiple_people",
+        "multiple_persons",
         None,
         1.0,
     )
 
     result = machine.update(
-        "multiple_people",
+        "multiple_persons",
         None,
         10.0,
     )
@@ -141,51 +194,60 @@ def test_persistent_multiple_people_keep_robot_stopped() -> None:
     assert result.reason == "multiple_people_observing"
 
 
-def test_single_person_after_long_multiple_resumes_immediately() -> None:
-    """다중 인물이 오래 보여도 한 명이 되면 즉시 추종한다."""
+def test_long_multiple_still_requires_recovery_time() -> None:
+    """다중 인물이 오래 지속돼도 복구 시간을 별도로 확인한다."""
     machine = FollowStateMachine(
         multiple_observation_sec=3.0,
+        single_recovery_sec=1.0,
     )
     acquire_target(machine)
 
     machine.update(
-        "multiple_people",
+        "multiple_persons",
         None,
         1.0,
     )
 
     still_stopped = machine.update(
-        "multiple_people",
+        "multiple_persons",
         None,
         10.0,
     )
     assert still_stopped.state is FollowState.MULTIPLE_OBSERVING
     assert still_stopped.movement_allowed is False
 
-    resumed = machine.update(
+    confirming = machine.update(
         "tracking",
         9,
         10.1,
     )
+    assert confirming.state is FollowState.MULTIPLE_OBSERVING
+    assert confirming.movement_allowed is False
+    assert confirming.target_track_id is None
 
+    resumed = machine.update(
+        "tracking",
+        9,
+        11.2,
+    )
     assert resumed.state is FollowState.FOLLOWING
     assert resumed.movement_allowed is True
     assert resumed.target_track_id == 9
 
 
-def test_not_found_after_multiple_keeps_robot_stopped() -> None:
-    """다중 인물 이후 아무도 없으면 정지 상태를 유지한다."""
+def test_not_detected_after_multiple_keeps_robot_stopped() -> None:
+    """다중 인물 이후 아무도 감지되지 않으면 정지 상태를 유지한다."""
     machine = FollowStateMachine()
     acquire_target(machine)
 
     machine.update(
-        "multiple_people",
+        "multiple_persons",
         None,
         1.0,
     )
 
     result = machine.update(
-        "not_found",
+        "not_detected",
         None,
         2.0,
     )
@@ -193,6 +255,38 @@ def test_not_found_after_multiple_keeps_robot_stopped() -> None:
     assert result.state is FollowState.MULTIPLE_OBSERVING
     assert result.movement_allowed is False
     assert result.target_track_id is None
+
+
+def test_multiple_pending_keeps_robot_stopped() -> None:
+    """다중 인물 여부를 확인하는 동안 로봇을 정지시킨다."""
+    machine = FollowStateMachine()
+    acquire_target(machine)
+
+    result = machine.update(
+        "multiple_pending",
+        None,
+        1.0,
+    )
+
+    assert result.movement_allowed is False
+    assert result.reason == "multiple_people_pending"
+
+
+def test_single_recovery_keeps_robot_stopped() -> None:
+    """AI가 한 명 복구를 안정화하는 동안 로봇을 정지시킨다."""
+    machine = FollowStateMachine()
+    acquire_target(machine)
+
+    result = machine.update(
+        "single_recovery",
+        None,
+        1.0,
+    )
+
+    assert result.state is FollowState.MULTIPLE_OBSERVING
+    assert result.movement_allowed is False
+    assert result.target_track_id is None
+    assert result.reason == "single_recovery_stabilizing"
 
 
 def test_reset_lock_does_not_reset_normal_following() -> None:
@@ -252,7 +346,7 @@ def test_vision_timeout_during_multiple_returns_to_waiting() -> None:
     acquire_target(machine)
 
     machine.update(
-        "multiple_people",
+        "multiple_persons",
         None,
         1.0,
     )
@@ -274,7 +368,7 @@ def test_clock_rollback_during_multiple_returns_to_waiting() -> None:
     acquire_target(machine)
 
     machine.update(
-        "multiple_people",
+        "multiple_persons",
         None,
         2.0,
     )
@@ -288,6 +382,7 @@ def test_clock_rollback_during_multiple_returns_to_waiting() -> None:
     assert result.state is FollowState.WAITING_TARGET
     assert result.movement_allowed is False
     assert result.target_track_id is None
+    assert result.reason == "clock_moved_backward"
 
 
 def test_clock_rollback_does_not_enable_disabled_following() -> None:
@@ -306,3 +401,4 @@ def test_clock_rollback_does_not_enable_disabled_following() -> None:
     assert result.state is FollowState.DISABLED
     assert result.movement_allowed is False
     assert result.target_track_id is None
+    assert result.reason == "following_disabled"

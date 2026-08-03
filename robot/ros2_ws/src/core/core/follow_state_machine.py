@@ -3,7 +3,7 @@
 
 비전 AI 결과를 바탕으로 추종 허용 여부를 결정한다.
 여러 사람이 감지되면 즉시 정지하고, 다시 한 명만 감지되면
-해당 대상을 즉시 추종한다.
+같은 Track ID가 설정 시간 동안 유지된 뒤 추종을 재개한다.
 """
 
 import math
@@ -14,10 +14,12 @@ from enum import Enum
 class VisionTrackingStatus(str, Enum):
     """비전 AI가 제공하는 사람 추적 상태."""
 
+    NOT_DETECTED = "not_detected"
     TRACKING = "tracking"
     TEMPORARILY_LOST = "temporarily_lost"
-    MULTIPLE_PEOPLE = "multiple_people"
-    NOT_FOUND = "not_found"
+    MULTIPLE_PENDING = "multiple_pending"
+    MULTIPLE_PERSONS = "multiple_persons"
+    SINGLE_RECOVERY = "single_recovery"
     INVALID = "invalid"
 
 
@@ -138,8 +140,32 @@ class FollowStateMachine:
         if self.state is FollowState.MULTIPLE_LOCKED:
             return self._decision(False, "multiple_people_locked")
 
-        if tracking_status is VisionTrackingStatus.MULTIPLE_PEOPLE:
+        if tracking_status is VisionTrackingStatus.MULTIPLE_PENDING:
+            self._clear_candidate()
+            self._single_recovery_started_at = None
+
+            return self._decision(
+                False,
+                "multiple_people_pending",
+            )
+
+        if tracking_status is VisionTrackingStatus.MULTIPLE_PERSONS:
             return self._handle_multiple_people(now_sec)
+
+        if tracking_status is VisionTrackingStatus.SINGLE_RECOVERY:
+            self._clear_target()
+            self._single_recovery_started_at = None
+
+            if self.state is not FollowState.MULTIPLE_OBSERVING:
+                self._transition(
+                    FollowState.MULTIPLE_OBSERVING,
+                    now_sec,
+                )
+
+            return self._decision(
+                False,
+                "single_recovery_stabilizing",
+            )
 
         if self.state is FollowState.MULTIPLE_OBSERVING:
             return self._handle_multiple_observing(
@@ -328,7 +354,7 @@ class FollowStateMachine:
         self._clear_target()
         self._transition(FollowState.WAITING_TARGET, now_sec)
 
-        if status is VisionTrackingStatus.NOT_FOUND:
+        if status is VisionTrackingStatus.NOT_DETECTED:
             return self._decision(False, "target_not_found")
 
         return self._decision(
@@ -406,24 +432,52 @@ class FollowStateMachine:
         track_id: int | None,
         now_sec: float,
     ) -> FollowDecision:
-        """다중 인물 이후 한 명이 확인되면 즉시 추종을 재개한다."""
+        """같은 Track ID가 안정적으로 유지될 때만 추종을 재개한다."""
         if (
-            status is VisionTrackingStatus.TRACKING
-            and track_id is not None
+            status is not VisionTrackingStatus.TRACKING
+            or track_id is None
         ):
-            self.target_track_id = track_id
             self._clear_candidate()
-            self._clear_multiple_observation()
-            self._transition(FollowState.FOLLOWING, now_sec)
+            self._single_recovery_started_at = None
 
             return self._decision(
-                True,
-                "single_target_recovered",
+                False,
+                "multiple_people_observing",
             )
 
+        if self._candidate_track_id != track_id:
+            self._candidate_track_id = track_id
+            self._single_recovery_started_at = now_sec
+
+            return self._decision(
+                False,
+                "single_target_recovery_confirming",
+            )
+
+        if self._single_recovery_started_at is None:
+            self._single_recovery_started_at = now_sec
+
+            return self._decision(
+                False,
+                "single_target_recovery_confirming",
+            )
+
+        elapsed_sec = now_sec - self._single_recovery_started_at
+
+        if elapsed_sec < self.single_recovery_sec:
+            return self._decision(
+                False,
+                "single_target_recovery_confirming",
+            )
+
+        self.target_track_id = track_id
+        self._clear_candidate()
+        self._clear_multiple_observation()
+        self._transition(FollowState.FOLLOWING, now_sec)
+
         return self._decision(
-            False,
-            "multiple_people_observing",
+            True,
+            "single_target_recovered",
         )
 
     def _lock_multiple_people(self, now_sec: float) -> None:
