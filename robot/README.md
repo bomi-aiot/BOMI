@@ -8,7 +8,7 @@ Ubuntu 22.04, ROS 2 Humble, Python 3.10을 기준으로 하는 로봇 워크스�
 
 | 패키지 | 역할 |
 | --- | --- |
-| `core` | 이동 명령, 상태 발행, Mock 모터 드라이버, waypoint 순찰, Nav2 설정과 launch |
+| `core` | 이동 명령, 상태 발행, Mock 모터 드라이버, waypoint 순찰, 사용자 추종, Nav2 설정과 launch |
 | `description` | Gazebo용 BOMI 차동구동 로봇과 LiDAR 모델 |
 | `simulation` | 테스트 월드, 로봇 배치, Gazebo·ROS 2 토픽 브리지 |
 | `mapping` | SLAM Toolbox 설정, 통합 launch, RViz 설정과 지도 파일 |
@@ -29,6 +29,8 @@ Git으로 추적하지 않습니다. 준비 방법은
 | `ros2 run core mock_motor_driver` | `/cmd_vel`을 구독해 값을 로그로 출력 |
 | `ros2 run core joy_cmd_filter` | 조이스틱 입력을 `/cmd_vel` 명령으로 변환 |
 | `ros2 run core nav2_waypoint_patrol` | YAML 순찰 지점을 Nav2 목표로 순서대로 전송 |
+| `ros2 run core vision_udp_bridge` | AI 비전의 UDP 추적 결과를 `/vision/follow_result`로 발행 |
+| `ros2 run core person_follower` | 추적 결과와 `/scan_real`로 `/cmd_vel` 생성, 근접 시 정지 |
 
 ## 하드웨어
 
@@ -129,6 +131,20 @@ Odometry를 실행하지 않습니다.
 주행이 중단되거나 화면이 정상적으로 표시되지 않으면
 [`docs/nav2-troubleshooting.md`](docs/nav2-troubleshooting.md)를 확인하세요.
 
+## 비전 기반 사용자 추종
+
+`person_following.launch.py`는 노트북 카메라의 사람 추적 결과와 실물 X4-PRO
+LiDAR 거리로 Gazebo 로봇을 움직입니다. Gazebo의 가상 LiDAR는 `/scan`, 실물
+LiDAR는 `/scan_real`로 분리합니다.
+
+```text
+카메라 → AI 비전 → UDP → vision_udp_bridge → /vision/follow_result
+→ person_follower (+ /scan_real) → /cmd_vel → Gazebo 로봇
+```
+
+카메라와 LiDAR 준비, USB 연결과 실행 순서는
+[`ros2_ws/src/core/README.md`](ros2_ws/src/core/README.md)에 있습니다.
+
 ## 지도 만들기
 
 | 방법 | 문서 | 필요한 것 |
@@ -160,4 +176,6 @@ colcon test-result --verbose
 | [`docs/waypoint-patrol.md`](docs/waypoint-patrol.md) | SLAM 지도 기반 waypoint 순찰 |
 | [`docs/turtlebot3-nav2-sim.md`](docs/turtlebot3-nav2-sim.md) | TurtleBot3 Nav2 통합 시뮬레이션 |
 | [`docs/turtlesim-teleop.md`](docs/turtlesim-teleop.md) | turtlesim으로 키보드 제어 확인 |
+| [`ros2_ws/src/core/README.md`](ros2_ws/src/core/README.md) | 비전 기반 사용자 추종 실행 방법 |
+| [`ros2_ws/src/bridge/README.md`](ros2_ws/src/bridge/README.md) | 백엔드 MQTT 브리지 |
 | [`ai_vision/README.md`](ai_vision/README.md) | AI 비전 모듈 |

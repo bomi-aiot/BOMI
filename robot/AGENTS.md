@@ -17,8 +17,14 @@
 | `status_publisher` | `/bomi/status`에 `bomi is ready`를 1초마다 발행 |
 | `keyboard_teleop` | 키보드 입력을 `/cmd_vel`의 `geometry_msgs/Twist`로 발행 |
 | `mock_motor_driver` | `/cmd_vel`을 구독해 값을 로그로 출력 |
+| `joy_cmd_filter` | 조이스틱 입력을 `/cmd_vel` 명령으로 변환 |
+| `nav2_waypoint_patrol` | YAML 순찰 지점을 Nav2 `NavigateToPose` 목표로 순서대로 전송 |
+| `vision_udp_bridge` | AI 비전의 UDP 추적 결과를 `/vision/follow_result`로 발행 |
+| `person_follower` | 추적 결과와 `/scan_real`로 `/cmd_vel` 생성, 근접 시 정지 |
 
-현재 코드는 Mock 단계다. 실제 모터 드라이버, Pico 통신, 하드웨어 YAML 설정, 명령 타임아웃과 비상 정지는 아직 구현되지 않았다. `mock_motor_driver`도 메시지를 기록할 뿐 GPIO나 PWM을 제어하지 않는다.
+실제 하드웨어 제어는 아직 Mock 단계다. 실제 모터 드라이버, Pico 통신, 하드웨어 YAML 설정, 명령 타임아웃과 비상 정지는 구현되지 않았다. `mock_motor_driver`도 메시지를 기록할 뿐 GPIO나 PWM을 제어하지 않는다.
+
+`nav2_waypoint_patrol`과 `person_follower`는 `/cmd_vel`을 실제로 발행하지만 최종 이동은 Gazebo 로봇에서 확인한다. `person_follower`의 `/scan_real`은 실물 X4-PRO LiDAR이며 Gazebo의 가상 LiDAR `/scan`과 분리한다.
 
 차량 하드웨어는 조립과 모터 구동 확인까지 완료했고 엔코더 값 확인과 IMU 설정이 진행 중이다. Odometry 보정과 실제 드라이버는 아직 남아 있다. 단계별 상태는 `robot/docs/hardware-control.md`를 따른다.
 
