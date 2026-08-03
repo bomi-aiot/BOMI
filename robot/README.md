@@ -133,16 +133,25 @@ Odometry를 실행하지 않습니다.
 
 ## 비전 기반 사용자 추종
 
-`person_following.launch.py`는 노트북 카메라의 사람 추적 결과와 실물 X4-PRO
-LiDAR 거리로 Gazebo 로봇을 움직입니다. Gazebo의 가상 LiDAR는 `/scan`, 실물
-LiDAR는 `/scan_real`로 분리합니다.
+`person_following.launch.py`는 카메라의 사람 추적 결과와 LiDAR 거리로 속도
+명령을 만듭니다. 사람이 너무 가까우면 정지합니다.
 
 ```text
 카메라 → AI 비전 → UDP → vision_udp_bridge → /vision/follow_result
-→ person_follower (+ /scan_real) → /cmd_vel → Gazebo 로봇
+→ person_follower (+ LiDAR /scan) → /cmd_vel_follow
 ```
 
-카메라와 LiDAR 준비, USB 연결과 실행 순서는
+출력 토픽 기본값이 `/cmd_vel_follow`이므로 이대로는 로봇이 움직이지 않습니다.
+실제로 움직이려면 출력을 `/cmd_vel`로 지정합니다.
+
+```bash
+ros2 launch core person_following.launch.py output_topic:=/cmd_vel
+```
+
+이때 Nav2 자율주행을 함께 실행하면 두 기능이 모두 `/cmd_vel`에 발행해 명령이
+충돌합니다. 하나만 실행합니다.
+
+카메라와 LiDAR 준비, 토픽 설정과 실행 순서는
 [`ros2_ws/src/core/README.md`](ros2_ws/src/core/README.md)에 있습니다.
 
 ## 지도 만들기
