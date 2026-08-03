@@ -10,10 +10,6 @@ initialize_deploy
 verify_release_commit "$BOMI_RELEASE_BRANCH"
 deploy_log "Deploying Backend commit $GIT_SHA from $BOMI_RELEASE_BRANCH"
 set_env_value BACKEND_IMAGE_TAG "$GIT_SHA"
-# compose config 보다 먼저 본다. 여기서 잡으면 변수 이름이 들어간 메시지가 나오고,
-# compose 에 맡기면 "undefined volume https" 같은 원인 불명 오류가 나온다.
-require_absolute_path POSTGRES_DATA_DIR
-require_absolute_path QDRANT_DATA_DIR
 compose config --quiet
 compose up -d --wait --wait-timeout 60 postgres
 compose build backend
