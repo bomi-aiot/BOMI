@@ -92,6 +92,17 @@ class HomecomingOrchestratorTest {
     }
 
     @Test
+    void missingRobotIsDroppedWithoutThrowing() {
+        // 예외가 새어 나가면 브로커가 무한 재전송한다. 로봇 미배정은 경고 후 폐기.
+        when(robotRepository.findBySeniorId(seniorId)).thenReturn(java.util.Optional.empty());
+
+        orchestrator.startHomecoming(sensorId); // must not throw
+
+        verify(scenarioRepository, never()).save(any());
+        verifyNoInteractions(commandPublisher);
+    }
+
+    @Test
     void activeScenarioSuppressesNewHomecoming() {
         // 로봇은 한 대뿐이다. 진행 중 시나리오가 있으면 새 귀가 인사를 시작하지 않는다.
         when(scenarioRepository.existsBySeniorIdAndFinalStatusIn(eq(seniorId), anyCollection()))

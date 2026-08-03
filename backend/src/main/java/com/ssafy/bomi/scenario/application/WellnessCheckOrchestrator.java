@@ -102,8 +102,13 @@ public class WellnessCheckOrchestrator {
             return;
         }
 
-        Robot robot = robotRepository.findBySeniorId(seniorId)
-            .orElseThrow(() -> new IllegalStateException("No robot assigned to senior: " + seniorId));
+        Robot robot = robotRepository.findBySeniorId(seniorId).orElse(null);
+        if (robot == null) {
+            // 예외를 던지면 ack 가 생략되어 브로커가 무한 재전송한다(A-3과 같은 원리).
+            // 로봇 미배정은 재전송으로 해결되는 문제가 아니므로 경고 후 폐기한다.
+            log.warn("No robot assigned to senior; dropping wellness check: seniorId={}", seniorId);
+            return;
+        }
 
         Scenario scenario = Scenario.create(seniorId, robot.getId(), ScenarioType.WELLNESS_CHECK, sensorId);
         scenario.beginMovingToEntrance(); // "시나리오 목적지로 이동 중"의 범용 의미 (ScenarioType 참고)

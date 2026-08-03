@@ -140,6 +140,18 @@ class WellnessCheckOrchestratorTest {
     }
 
     @Test
+    void missingRobotIsDroppedWithoutThrowing() {
+        // 예외가 새어 나가면 브로커가 무한 재전송한다. 시드 미투입 등으로 로봇이
+        // 없으면 경고 후 폐기해야 한다.
+        when(robotRepository.findBySeniorId(seniorId)).thenReturn(Optional.empty());
+
+        orchestrator.onAmbientObserved(sensorId, ambient(31.0, 50.0)); // must not throw
+
+        verify(scenarioRepository, never()).save(any());
+        verifyNoInteractions(commandPublisher);
+    }
+
+    @Test
     void unmappedSensorIsDroppedWithoutThrowing() {
         orchestrator.onAmbientObserved("ghost-sensor", ambient(31.0, 50.0));
 
