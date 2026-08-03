@@ -25,6 +25,7 @@ import com.ssafy.bomi.robot.domain.RobotMode;
 import com.ssafy.bomi.robot.repository.RobotRepository;
 import com.ssafy.bomi.scenario.application.ConversationGateway;
 import com.ssafy.bomi.scenario.application.HomecomingOrchestrator;
+import com.ssafy.bomi.scenario.application.ScenarioStartGuard;
 import com.ssafy.bomi.scenario.config.HomecomingProperties;
 import com.ssafy.bomi.scenario.domain.Scenario;
 import com.ssafy.bomi.scenario.domain.ScenarioStatus;
@@ -94,7 +95,8 @@ class HomecomingE2eTest {
         gateway = new RecordingGateway();
 
         orchestrator = new HomecomingOrchestrator(
-            scenarioRepository, robotRepository, publisher, gateway, homecomingProperties);
+            scenarioRepository, robotRepository, publisher, gateway, homecomingProperties,
+            new ScenarioStartGuard(scenarioRepository));
         RobotObservationService observationService = new RobotObservationService(
             robotRepository, careRecordRepository, observationProperties);
 
@@ -162,6 +164,19 @@ class HomecomingE2eTest {
 
         assertThat(scenarioRepository.findAll()).hasSize(1);
         assertThat(publisher.commands).hasSize(2);  // 두 번째 문 열림은 무시된다
+    }
+
+    @Test
+    void secondDoorOpenedDuringActiveScenarioIsSuppressedByGuard() {
+        // eventId 중복 제거와는 다른 층의 방어다. 문이 실제로 두 번 열리면(새 eventId)
+        // 멱등성 저장소는 통과하지만, 첫 시나리오가 아직 진행 중이므로
+        // ScenarioStartGuard 가 두 번째 시나리오 생성을 막아야 한다.
+        dispatcher.dispatch(doorOpened("door-1"));
+        dispatcher.dispatch(doorOpened("door-2")); // 다른 eventId, 같은 어르신
+        sync();
+
+        assertThat(scenarioRepository.findAll()).hasSize(1);
+        assertThat(publisher.commands).hasSize(2); // NAVIGATE + SPEAK 한 세트뿐
     }
 
     @Test
