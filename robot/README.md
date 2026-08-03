@@ -81,13 +81,10 @@ ros2 launch core bomi_navigation_sim.launch.py
 ros2 launch core bomi_navigation_sim.launch.py headless:=False
 ```
 
-WSLg에서는 Gazebo가 기본적으로 NVIDIA 그래픽 어댑터를 선택하도록
-`MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA`가 launch에서 설정됩니다. 다른
-그래픽 어댑터를 사용해야 할 때만 `gpu_adapter:=<이름>`으로 변경합니다.
-이 설정은 Gazebo 프로세스에만 적용되어 RViz의 그래픽 어댑터 선택에는
-영향을 주지 않으며, Gazebo에는 `llvmpipe` 소프트웨어 렌더링을 강제하지
-않습니다. 반대로 RViz는 WSLg의 그래픽 버퍼 충돌을 피하기 위해
-`llvmpipe` 소프트웨어 렌더링을 사용하고 스레드 수를 2개로 제한합니다.
+현재 WSLg와 Gazebo Fortress 조합에서는 NVIDIA D3D12 렌더링을 사용할 때
+GPU LiDAR가 모든 거리를 최솟값으로 반환할 수 있습니다. 정확한 스캔과
+안정적인 실행을 위해 Gazebo와 RViz 모두 `llvmpipe` 소프트웨어 렌더링을
+사용하고 스레드 수를 2개로 제한합니다.
 또한 BOMI 전용 RViz 설정은 화면 갱신률을 5 FPS로 낮추고 지도, AMCL 입자,
 전역 경로와 로봇 footprint만 기본 표시하여 주행 확인 중의 CPU 부하를
 줄입니다. LiDAR 점은 왼쪽 `LaserScan` 항목이 필요할 때만 켭니다.
@@ -114,6 +111,34 @@ ros2 launch core bomi_navigation_sim.launch.py \
 지도와 Gazebo 월드의 장애물 위치가 다르면 AMCL 위치 추정과 Nav2 경로 검증을
 신뢰할 수 없습니다. 이 launch는 BOMI 차동구동 시뮬레이션 검증용이며 실제
 모터 드라이버나 실물 Odometry를 실행하지 않습니다.
+
+#### 주행 중 차체 수평 유지 조건
+
+BOMI 시뮬레이션 모델에는 주행 안정성을 위한 두 가지 전제가 있습니다.
+
+- 구동륜 조인트 축을 `expressed_in="__model__"`로 모델 좌표계에 명시합니다.
+  바퀴 링크는 X축으로 90도 돌아가 있어 표현 좌표계를 생략하면 축이 모델
+  좌표계의 `-Y`로 해석되고, DiffDrive가 전진 명령에 후진합니다.
+- 구동륜 축의 앞뒤 양쪽에 캐스터를 두어 지지 다각형이 무게중심을 감싸게
+  합니다. 뒤쪽 캐스터만 있으면 지지 다각형의 앞 경계가 구동륜 축과 같아져
+  전진 가감속만으로도 차체가 앞으로 넘어집니다.
+
+차체가 기울면 Gazebo의 LiDAR가 함께 기울어 바닥을 스캔하지만 오도메트리
+TF는 평면 변환만 발행합니다. 그래서 바닥 반사가 로봇 주변의 가짜 근거리
+장애물로 코스트맵에 누적되고, Nav2는 `GridBased: failed to create plan`과
+`No valid trajectories`를 남기며 목표를 중단합니다. 주행이 중단될 때는
+Nav2 파라미터보다 먼저 Gazebo 실제 자세의 roll/pitch를 확인합니다.
+
+`simulation` 패키지의 `test_robot_model_stability.py`가 위 조건과 접지 높이,
+캐스터 마찰, 전복 임계 가속도를 모델 파일에서 검증합니다.
+
+#### 목표 반경 설정의 정합성
+
+`nav2_safe_params.yaml`에서 DWB `FollowPath`의 `xy_goal_tolerance`는
+`general_goal_checker`의 `xy_goal_tolerance`보다 크지 않아야 합니다. DWB의
+`RotateToGoal` critic이 자신의 목표 반경 안에서 전진을 막기 때문에, 이 값이
+목표 판정 반경보다 크면 두 반경 사이 구간에 갇혀 제자리 회전만 하다가
+`controller_server: Failed to make progress`로 목표가 중단됩니다.
 
 ### TurtleBot3 Nav2 통합 시뮬레이션 실행
 

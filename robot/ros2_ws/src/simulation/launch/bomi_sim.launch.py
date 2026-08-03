@@ -15,7 +15,7 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description() -> LaunchDescription:
-    """NVIDIA GPU를 우선 사용하는 BOMI Gazebo 실행 구성을 반환한다."""
+    """WSLg에서 안정적으로 동작하는 BOMI Gazebo 실행 구성을 반환한다."""
     simulation_share = Path(
         get_package_share_directory("simulation")
     )
@@ -37,7 +37,6 @@ def generate_launch_description() -> LaunchDescription:
         / "model.sdf"
     )
 
-    gpu_adapter = LaunchConfiguration("gpu_adapter")
     headless = LaunchConfiguration("headless")
 
     gazebo_with_gui = ExecuteProcess(
@@ -49,11 +48,13 @@ def generate_launch_description() -> LaunchDescription:
             "-v",
             "4",
             "--render-engine",
-            "ogre",
+            "ogre2",
             str(world_path),
         ],
         additional_env={
-            "MESA_D3D12_DEFAULT_ADAPTER_NAME": gpu_adapter,
+            "GALLIUM_DRIVER": "llvmpipe",
+            "LIBGL_ALWAYS_SOFTWARE": "1",
+            "LP_NUM_THREADS": "2",
         },
         output="screen",
     )
@@ -68,11 +69,13 @@ def generate_launch_description() -> LaunchDescription:
             "-v",
             "4",
             "--render-engine",
-            "ogre",
+            "ogre2",
             str(world_path),
         ],
         additional_env={
-            "MESA_D3D12_DEFAULT_ADAPTER_NAME": gpu_adapter,
+            "GALLIUM_DRIVER": "llvmpipe",
+            "LIBGL_ALWAYS_SOFTWARE": "1",
+            "LP_NUM_THREADS": "2",
         },
         output="screen",
     )
@@ -90,7 +93,7 @@ def generate_launch_description() -> LaunchDescription:
             "-y",
             "0",
             "-z",
-            "0.2",
+            "0.01",
         ],
         output="screen",
     )
@@ -151,13 +154,6 @@ def generate_launch_description() -> LaunchDescription:
 
     return LaunchDescription(
         [
-            DeclareLaunchArgument(
-                "gpu_adapter",
-                default_value="NVIDIA",
-                description=(
-                    "WSLg Mesa D3D12에서 우선 사용할 그래픽 어댑터 이름"
-                ),
-            ),
             DeclareLaunchArgument(
                 "headless",
                 default_value="False",

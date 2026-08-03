@@ -1,4 +1,4 @@
-"""BOMI Gazebo의 WSLg GPU 선택 설정을 검증한다."""
+"""BOMI Gazebo의 WSLg 렌더링 설정을 검증한다."""
 
 import ast
 from pathlib import Path
@@ -14,16 +14,16 @@ def test_simulation_launch_has_valid_python_syntax():
     ast.parse(SIMULATION_LAUNCH.read_text(encoding="utf-8"))
 
 
-def test_simulation_prefers_nvidia_wslg_adapter():
-    """Gazebo 프로세스에서만 NVIDIA WSLg 어댑터를 선택하는지 확인한다."""
+def test_simulation_uses_stable_wslg_software_rendering():
+    """Gazebo 프로세스에서만 WSL용 소프트웨어 렌더링을 적용하는지 확인한다."""
     launch_source = SIMULATION_LAUNCH.read_text(encoding="utf-8")
 
-    assert 'LaunchConfiguration("gpu_adapter")' in launch_source
-    assert 'default_value="NVIDIA"' in launch_source
-    assert launch_source.count('"MESA_D3D12_DEFAULT_ADAPTER_NAME"') == 2
+    assert 'LaunchConfiguration("gpu_adapter")' not in launch_source
+    assert 'default_value="NVIDIA"' not in launch_source
     assert launch_source.count("additional_env=") == 2
     assert "SetEnvironmentVariable" not in launch_source
-    assert "LIBGL_ALWAYS_SOFTWARE" not in launch_source
+    assert launch_source.count('"LIBGL_ALWAYS_SOFTWARE": "1"') == 2
+    assert launch_source.count('"GALLIUM_DRIVER": "llvmpipe"') == 2
 
 
 def test_simulation_supports_headless_gpu_sensor_execution():
@@ -36,12 +36,20 @@ def test_simulation_supports_headless_gpu_sensor_execution():
     assert '"-s"' in launch_source
 
 
-def test_simulation_uses_wslg_compatible_ogre_renderer():
-    """WSL의 D3D12와 호환되는 Ogre 렌더러를 일관되게 사용하는지 확인한다."""
+def test_simulation_uses_ogre2_for_gpu_lidar():
+    """GPU LiDAR에 필요한 Ogre2 렌더러를 일관되게 사용하는지 확인한다."""
     launch_source = SIMULATION_LAUNCH.read_text(encoding="utf-8")
     world_source = SIMULATION_WORLD.read_text(encoding="utf-8")
 
     assert launch_source.count('"--render-engine"') == 2
-    assert launch_source.count('"ogre"') == 2
-    assert "<render_engine>ogre</render_engine>" in world_source
-    assert "<render_engine>ogre2</render_engine>" not in world_source
+    assert launch_source.count('"ogre2"') == 2
+    assert "<render_engine>ogre2</render_engine>" in world_source
+    assert "<render_engine>ogre</render_engine>" not in world_source
+
+
+def test_navigation_world_has_localization_boundaries():
+    """저장 지도 기반 위치 추정에 필요한 네 방향 경계 벽을 확인한다."""
+    world_source = SIMULATION_WORLD.read_text(encoding="utf-8")
+
+    for wall_name in ("north_wall", "south_wall", "east_wall", "west_wall"):
+        assert f'<model name="{wall_name}">' in world_source

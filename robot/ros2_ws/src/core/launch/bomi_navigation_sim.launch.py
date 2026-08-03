@@ -37,7 +37,6 @@ def generate_launch_description() -> LaunchDescription:
     rviz_config = core_share / "rviz" / "bomi_navigation.rviz"
 
     map_file = LaunchConfiguration("map")
-    gpu_adapter = LaunchConfiguration("gpu_adapter")
     headless = LaunchConfiguration("headless")
     params_file = LaunchConfiguration("params_file")
     use_rviz = LaunchConfiguration("use_rviz")
@@ -56,7 +55,6 @@ def generate_launch_description() -> LaunchDescription:
     simulation = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(str(simulation_launch)),
         launch_arguments={
-            "gpu_adapter": gpu_adapter,
             "headless": headless,
         }.items(),
     )
@@ -161,11 +159,6 @@ def generate_launch_description() -> LaunchDescription:
                 "map",
                 default_value=str(default_map),
                 description="Nav2에서 사용할 BOMI map.yaml 경로",
-            ),
-            DeclareLaunchArgument(
-                "gpu_adapter",
-                default_value="NVIDIA",
-                description="WSLg에서 우선 사용할 그래픽 어댑터 이름",
             ),
             DeclareLaunchArgument(
                 "headless",
