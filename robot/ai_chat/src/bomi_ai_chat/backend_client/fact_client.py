@@ -46,6 +46,7 @@ from bomi_ai_chat.config import Settings, get_settings
 from bomi_ai_chat.http import (
     ExternalServiceError,
     is_auth_failure,
+    is_permanent_rejection,
     request_with_retry,
 )
 
@@ -58,7 +59,16 @@ class FactSubmissionError(RuntimeError):
     누가 잡는가
         jobs.ticks.extraction_flush. 잡으면 그 큐 행을 extracted=1 로 표시하지
         '않고' 다음 flush 로 넘긴다 — 재시도가 이 예외의 존재 이유다.
+
+    permanent
+        다시 보내도 같은 답이 오는 거부인가(4xx). 참이면 호출부는 재시도를 포기하고
+        그 행을 닫아야 한다 — 남겨 두면 영원히 실패하며 큐를 막는다. 근거는
+        http.is_permanent_rejection 의 설명 참고.
     """
+
+    def __init__(self, message: str, *, permanent: bool = False) -> None:
+        super().__init__(message)
+        self.permanent = permanent
 
 
 class BackendFactClient:
@@ -140,7 +150,8 @@ class BackendFactClient:
                         error.status_code,
                     )
                 raise FactSubmissionError(
-                    f"fact candidate submission failed: {error}"
+                    f"fact candidate submission failed: {error}",
+                    permanent=is_permanent_rejection(error),
                 ) from error
 
     def cancel_conversation(self, senior_id: str, conversation_id: str) -> None:

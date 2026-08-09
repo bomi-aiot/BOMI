@@ -1078,10 +1078,15 @@ def extraction_flush(
         압축 시계 경로의 run_all_ticks_once, 그리고 테스트.
 
     반환값
-        {"processed": n, "submitted": n, "failed": n} — processed 는 이번
-        flush 에서 extracted=1 로 표시한 행 수(뽑을 것이 없었던 행 포함),
-        submitted 는 실제로 백엔드에 올라간 사실 개수, failed 는 이번에
-        처리하지 못해 다음 flush 로 넘긴 행 수.
+        {"processed": n, "submitted": n, "failed": n, "rejected": n} —
+        processed 는 이번 flush 에서 extracted=1 로 표시한 행 수(뽑을 것이 없었던
+        행 포함), submitted 는 실제로 백엔드에 올라간 사실 개수, failed 는 이번에
+        처리하지 못해 다음 flush 로 넘긴 행 수, rejected 는 서버가 영구 거부해서
+        재시도를 포기하고 닫은 행 수다.
+
+        failed 와 rejected 를 나눠 세는 이유 — 둘 다 "제출 못 함"이지만 대응이
+        반대다. failed 는 기다리면 되고, rejected 는 기다려도 안 된다. 한 숫자로
+        합치면 "큐가 막혔다"와 "잠깐 안 된다"를 구분할 수 없다.
 
     주의사항
         - 킬스위치(policy.EXTRACTION_ENABLED / config 의 환경변수) 중 하나라도
@@ -1102,7 +1107,7 @@ def extraction_flush(
     _flush_cancel_requests(senior_id, fact_client)
 
     if not policy.EXTRACTION_ENABLED:
-        return {"processed": 0, "submitted": 0, "failed": 0}
+        return {"processed": 0, "submitted": 0, "failed": 0, "rejected": 0}
 
     from bomi_ai_chat.config import get_settings
 
@@ -1111,7 +1116,7 @@ def extraction_flush(
             logger.info(
                 "fact extraction is disabled by the EXTRACTION_ENABLED env kill switch"
             )
-            return {"processed": 0, "submitted": 0, "failed": 0}
+            return {"processed": 0, "submitted": 0, "failed": 0, "rejected": 0}
     except Exception:  # noqa: BLE001 - 설정 문제로 틱이 죽으면 안 된다
         logger.warning(
             "could not read the extraction kill switch; assuming enabled",
@@ -1122,10 +1127,10 @@ def extraction_flush(
         rows = extraction.pending(limit=policy.EXTRACTION_FLUSH_BATCH_SIZE)
     except Exception:  # noqa: BLE001 - 틱이 죽으면 큐가 영원히 멈춘다
         logger.exception("extraction flush tick failed to read the queue")
-        return {"processed": 0, "submitted": 0, "failed": 0}
+        return {"processed": 0, "submitted": 0, "failed": 0, "rejected": 0}
 
     if not rows:
-        return {"processed": 0, "submitted": 0, "failed": 0}
+        return {"processed": 0, "submitted": 0, "failed": 0, "rejected": 0}
 
     resolved_llm = llm if llm is not None else _default_extraction_llm()
     resolved_fact_client = fact_client if fact_client is not None else _default_fact_client()
@@ -1142,7 +1147,7 @@ def extraction_flush(
     # 시각(created_at)이지 이 틱이 도는 시각이 아니다(_utterance_local_time 참고).
     zone_by_senior: dict[str, object] = {}
 
-    result = {"processed": 0, "submitted": 0, "failed": 0}
+    result = {"processed": 0, "submitted": 0, "failed": 0, "rejected": 0}
     for row in rows:
         row_senior = row["senior_id"]
         if row_senior not in zone_by_senior:
@@ -1171,10 +1176,32 @@ def extraction_flush(
                     # 과거라고 판정"하는 모순이 생긴다.
                     now_local=spoken_at,
                 )
-            except Exception:  # noqa: BLE001 - fact_client 는 FactSubmissionError 를
-                # 올리지만, 예상 못 한 예외까지도 이 행을 조용히 잃는 방향(잘못
-                # extracted=1 표시)으로 새면 안 된다. 좁게 못 잡을 이유가 없어도
-                # 넓게 잡아 안전한 쪽(재시도)으로 떨어뜨린다.
+            except Exception as error:  # noqa: BLE001 - fact_client 는
+                # FactSubmissionError 를 올리지만, 예상 못 한 예외까지도 이 행을
+                # 조용히 잃는 방향(잘못 extracted=1 표시)으로 새면 안 된다. 좁게 못
+                # 잡을 이유가 없어도 넓게 잡아 안전한 쪽(재시도)으로 떨어뜨린다.
+                #
+                # ★ 딱 하나 예외 — 서버가 '영구 거부'한 경우 (2026-08-10)
+                #
+                #   재시도의 전제는 "다음엔 될 수도 있다"이다. 4xx 는 그 전제가
+                #   깨진 경우다. 실제로 밟았다: 뷰어의 삭제 버튼이 서버의
+                #   conversation 을 지우자, 그 대화를 참조하는 큐 행이 매번
+                #   400 "unknown conversationId" 를 받았다. 그 대화는 돌아오지
+                #   않으므로 이 행은 영원히 실패하면서 큐를 막고, LLM 호출과
+                #   네트워크만 계속 쓴다.
+                #
+                #   로컬 큐와 서버 DB 는 함께 지워지지 않는 별도 저장소다. 그
+                #   어긋남을 없앨 수는 없으니, 못 고칠 실패를 재시도 대상에서
+                #   빼는 쪽을 택한다. 조용히 버리지 않고 WARNING 으로 남긴다 —
+                #   이 줄이 자주 보이면 큐와 서버가 어긋나고 있다는 신호다.
+                if getattr(error, "permanent", False):
+                    logger.warning(
+                        "fact candidate permanently rejected for job %s; closing the row "
+                        "instead of retrying forever (%s)", row["id"], error,
+                    )
+                    extraction.mark_extracted(row["id"])
+                    result["rejected"] += 1
+                    continue
                 logger.warning(
                     "fact candidate submission failed for job %s; will retry next flush",
                     row["id"], exc_info=True,
@@ -1186,11 +1213,11 @@ def extraction_flush(
         extraction.mark_extracted(row["id"])
         result["processed"] += 1
 
-    if result["submitted"] or result["failed"]:
+    if result["submitted"] or result["failed"] or result["rejected"]:
         logger.info(
-            "extraction flush: processed=%d submitted=%d failed=%d pending=%d",
+            "extraction flush: processed=%d submitted=%d failed=%d rejected=%d pending=%d",
             result["processed"], result["submitted"], result["failed"],
-            extraction.pending_count(senior_id),
+            result["rejected"], extraction.pending_count(senior_id),
         )
     return result
 
