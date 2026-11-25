@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T12:13:02.999+09:00",
+  "description": "## 📌 작업 내용\n\n- 위치·기관명·의약품명이 불충분한 의료 요청은 DB 조회 전에 차단하고, DB 조회 결과만으로 안내 문장을 결정적으로 생성하도록 개선했습니다.\n- 의료 DB 조회 실패와 검색 결과 없음 상태를 분리하고, 병원·약국·의약품 조회 정렬을 안정화했습니다.\n\n## 🔍 주요 변경 사항\n\n- Gemini functionCall 이름·인자·길이·허용값을 검증하고, 위치 없는 근처 요청과 일반명 의약품 요청의 무조건 조회를 차단했습니다.\n- 시설 정확·부분·지역 일치와 의약품 정확·보정·중복 상태를 분리하여, 확인 전 주소·전화·성분 등 상세 정보가 TTS로 전달되지 않게 했습니다.\n- 두 번째 Gemini 답변 생성을 제거하고 검증된 DB 필드만으로 사용자 안내를 생성했습니다.\n- PostgreSQL ILIKE 와일드카드 escape, 조회 limit 상한, 결정적 tie-break 정렬, DB 오류 래핑을 적용했습니다.\n- 저장소·의료 흐름·실제 파이프라인/TTS 경계 회귀 테스트를 추가했습니다.\n\n## 🧪 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [x] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인\n- `python -m pytest`: 78 passed\n- `python -m ruff check .`: passed\n- AST parse: 56 files passed\n- `pip install -e . --no-deps --no-build-isolation` 및 editable import: passed\n- 필수 설정 누락 진입점 fail-fast: passed\n\n## 📷 스크린샷\n\n- UI 변경 없음\n\n## ✅ 리뷰 요청 사항\n\n- 위치나 이름이 미확정인 경로에서 DB 조회와 상세 정보 TTS 전달이 차단되는지 확인 부탁드립니다.\n- 병원·약국·의약품 조회의 정렬 및 현행 DB 컬럼 계약이 운영 데이터와 일치하는지 확인 부탁드립니다.\n\n## 📝 참고 사항\n\n- 변경 범위는 `robot/ai_chat` 내부이며 backend, DB schema, ROS, MQTT는 변경하지 않았습니다.\n- 실제 Gemini, Typecast, RTZR, EC2 PostgreSQL, 오디오 장치는 실행하지 않았습니다.\n- DB 컬럼 계약은 현재 저장소 코드 기준으로 검증했으며 운영 DB에는 직접 접속하지 않았습니다.\n- 전체 파이프라인 단계별 예외 처리와 오디오 자원 수명주기는 후속 S15P11E102-184 범위입니다.\n\nCloses S15P11E102-183",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 913824,
+  "iid": 92,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "167ff5f431141b892dafc44a0ce2e873ebf41051",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T12:19:23.766+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-30T12:13:04.146+09:00",
+  "project_id": 1373900,
+  "reference": "!92",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!92",
+    "relative": "!92",
+    "short": "!92"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "c9a9e0bef65a2e1c30fa46ea80989b27a04e3978",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-183-ai-chat-의료-조회-안전성과-결정성-강화",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "ce249b569fd2aa792fd7deebd129d0451257b058",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](AI Chat) S15P11E102-183 의료 조회 안전성과 결정성 강화",
+  "updated_at": "2026-07-30T12:19:24.148+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/92",
+  "work_in_progress": false
+}

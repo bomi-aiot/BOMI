@@ -1,0 +1,142 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "5",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-23T14:49:54.910+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n로봇 개발 규칙, 하드웨어 제어 기준 및 ROS 2 실행 방법을 문서화했습니다.\n\n## :mag: 주요 변경 사항\n\n* `AGENTS.md`: ROS 2 개발, 안전, 검증 규칙 추가\n* `CLAUDE.md`: 로봇 작업 지침 연결 문서 추가\n* `hardware-control.md`: 현재/목표 하드웨어 구성과 안전 기준 정리\n* `README.md`: turtlesim 키보드 제어 실행 방법 추가\n* `.gitattributes`: `robot/` 이하 파일의 줄바꿈을 LF로 통일\n\n## :test_tube: 테스트 내용\n\n* [x] Markdown 및 Git 줄바꿈 규칙 확인\n* [x] 문서와 현재 `core` 코드 및 실행 명령 일치 여부 확인\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 현재 차량과 목표 하드웨어 구성이 명확히 구분되는지\n- turtlesim 실행 순서가 이해하기 쉬운지\n\n## :pencil: 참고 사항\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\nCloses S15P11E102-77",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1",
+    "head_sha": "fd33fba253ab208bf47febbd8714e1668ae1a323",
+    "start_sha": "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 907792,
+  "iid": 43,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::docs"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "76407398da5db5a1b47a9a9fcd7746d0e6b01797",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-24T14:19:25.977+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-23T14:49:55.974+09:00",
+  "project_id": 1373900,
+  "reference": "!43",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!43",
+    "relative": "!43",
+    "short": "!43"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+      "id": 30876,
+      "locked": false,
+      "name": "조은채",
+      "public_email": null,
+      "state": "active",
+      "username": "gcodms56",
+      "web_url": "https://lab.ssafy.com/gcodms56"
+    }
+  ],
+  "sha": "fd33fba253ab208bf47febbd8714e1668ae1a323",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/docs/S15P11E102-77-add-robot-agents-guidelines",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "478e87595adf0e1fcc38f31ddd1d30b21c088a5d",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 2,
+    "count": 2
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT](docs) S15P11E102-77 로봇 개발 및 하드웨어 제어 가이드 정리",
+  "updated_at": "2026-07-24T14:19:26.242+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/43",
+  "work_in_progress": false
+}

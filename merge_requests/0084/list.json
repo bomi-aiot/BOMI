@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-28T23:04:55.961+09:00",
+  "description": "## 📌 작업 내용\n- 배포 백엔드(bomi-backend)를 운영 Mosquitto 브로커에 연결하기 위한 인프라 설정을 추가했습니다.\n- 백엔드가 `bomi-backend` 계정으로 브로커에 인증·접속하고, Robot/IoT 토픽을 구독·발행할 수 있게 됩니다.\n\n## 🔍 주요 변경 사항\n- `infra/compose.prod.yml`\n  - backend 서비스에 MQTT 환경변수 주입 (`MQTT_ENABLED`, `MQTT_BROKER_URL=tcp://mosquitto:1883`, `MQTT_CLIENT_ID_PREFIX`, `MQTT_USERNAME`/`MQTT_PASSWORD`(secret)).\n  - backend를 외부 네트워크 `bomi-mqtt-net`에 연결 (Mosquitto와 동일 네트워크).\n- `infra/docker/mosquitto/production/acl`\n  - `bomi-backend`에 `bomi/v1/robot/+/events` 읽기 권한 추가.\n  - `bomi-jetson`에 `bomi/v1/robot/+/events` 쓰기 권한 추가.\n\n## 🧪 테스트 내용\n- [x] compose YAML 문법 검증\n- [ ] 배포 후 백엔드 브로커 연결/구독 로그 확인\n- [ ] mosquitto에 bomi-backend 클라이언트 접속 확인\n\n## 📷 스크린샷\n- 배포 후 `docker logs bomi-backend | grep -i mqtt` 결과 첨부 예정.\n\n## ✅ 리뷰 요청 사항\n- `MQTT_BROKER_URL` 별칭(`mosquitto`)과 `bomi-mqtt-net` external 참조가 운영 네트워크와 맞는지.\n- ACL 권한 범위가 적절한지 (backend read events / jetson write events).\n\n## 📝 참고 사항\n- `production.env`에 `MQTT_USERNAME`/`MQTT_PASSWORD` 주입 필요 (secret, Git 미포함).\n- `MQTT_ENABLED=true` 활성화 시 백엔드 핸들러·영속화는 연결돼 있으나, 대화 종료 트리거 부재로 귀가 시나리오는 CONVERSING까지 진행됩니다(완주는 후속).\n- 브로커 연결 실패의 Health 감지는 미포함(별도 티켓 권장).\n\nCloses S15P11E102-131",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 911173,
+  "iid": 84,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "bd6dcba1e1d8410851e0b6eb11a86dad7ffe113d",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-28T23:10:36.952+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-28T23:05:01.004+09:00",
+  "project_id": 1373900,
+  "reference": "!84",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!84",
+    "relative": "!84",
+    "short": "!84"
+  },
+  "reviewers": [],
+  "sha": "4bfb93ef79229fec68b33036dde066f3dfb93ff7",
+  "should_remove_source_branch": true,
+  "source_branch": "infra/feat/S15P11E102-131-enable-backend-mqtt",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "39ee464737940b176bd635a95ea6a969bfb8a082",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 1,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[INFRA](MQTT) S15P11E102-131 백엔드 MQTT 브로커 연결 활성화",
+  "updated_at": "2026-07-28T23:10:37.211+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/84",
+  "work_in_progress": false
+}

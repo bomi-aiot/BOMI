@@ -1,0 +1,60 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-07T23:42:07.000+09:00",
+    "committed_date": "2026-08-07T23:42:07.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-07T23:42:07.000+09:00",
+    "extended_trailers": {},
+    "id": "71404a18b1d5ff7f1ebbaacb454df1b395692994",
+    "message": "Merge origin/hotfix/scenario-integration\n",
+    "parent_ids": [
+      "68f2810af217a01202aad0fc63d03d0e5bbd67b1",
+      "ee16ca76d5ebd2706ba1580e121358d858372d8b"
+    ],
+    "short_id": "71404a18",
+    "title": "Merge origin/hotfix/scenario-integration",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/71404a18b1d5ff7f1ebbaacb454df1b395692994"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-07T15:13:24.000+09:00",
+    "committed_date": "2026-08-07T15:13:24.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-07T15:13:24.000+09:00",
+    "extended_trailers": {},
+    "id": "68f2810af217a01202aad0fc63d03d0e5bbd67b1",
+    "message": "feat(core): 웨이포인트 기반 사람 탐색 순찰 구현\n",
+    "parent_ids": [
+      "bf67d565a24be6b7549a61293e9f693f326133fc"
+    ],
+    "short_id": "68f2810a",
+    "title": "feat(core): 웨이포인트 기반 사람 탐색 순찰 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/68f2810af217a01202aad0fc63d03d0e5bbd67b1"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-07T14:04:29.000+09:00",
+    "committed_date": "2026-08-07T14:04:29.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-07T14:04:29.000+09:00",
+    "extended_trailers": {},
+    "id": "bf67d565a24be6b7549a61293e9f693f326133fc",
+    "message": "feat(robot): Streamlit 웨이포인트 편집 도구 추가\n",
+    "parent_ids": [
+      "f296d59e809fa894d2d5f53ea224dc7caf12a9bd"
+    ],
+    "short_id": "bf67d565",
+    "title": "feat(robot): Streamlit 웨이포인트 편집 도구 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bf67d565a24be6b7549a61293e9f693f326133fc"
+  }
+]

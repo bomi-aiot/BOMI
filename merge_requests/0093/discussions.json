@@ -1,0 +1,107 @@
+[
+  {
+    "id": "e87c6999c2d9893b1a543d043f158fb8150c7113",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "requested review from @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T12:41:35.403+09:00",
+        "id": 2696379,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 913873,
+        "noteable_iid": 93,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T12:41:35.407+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "1ec6c207d25228976179dd3874ac3577ac0487e5",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T12:41:41.219+09:00",
+        "id": 2696380,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 913873,
+        "noteable_iid": 93,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T12:41:41.226+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f8fd05e1b4f87dd6731871da5523233385bce816",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit f6db34f44c97505f982d6f31bac72799a0d141b3",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T12:41:43.465+09:00",
+        "id": 2696381,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 913873,
+        "noteable_iid": 93,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T12:41:43.468+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

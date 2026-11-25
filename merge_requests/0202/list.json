@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T09:04:42.607+09:00",
+  "description": "## 📌 작업 내용\n\n대화에서 나온 말이 로봇의 '기억'으로 남는 첫 번째 통로를 만들었습니다. 지금까지는 어르신이 \"요즘 손자가 자주 놀러 와요\"라고 말해도 그 말을 저장하는 코드가 어디에도 없어서, 다음 주에 다시 물어봐도 로봇이 처음 듣는 이야기처럼 반응했습니다. 이번 작업은 이 티켓의 **로봇 절반**입니다. 자유 대화에서 사실을 추출해 큐에 넣고, 별도 백그라운드 작업(틱)에서 백엔드로 제출합니다.\n\n## 🔍 주요 변경 사항\n\n- **`localstore/extraction.py` + `extraction_job` 표 (신설)**: 반응형 턴이 끝날 때마다 대기 행 하나를 남기는 큐입니다. `graph/build.py.memory_write` 가 다음 일곱 가지 조건을 모두 통과한 턴만 큐잉합니다.\n  1. 킬스위치(`policy.EXTRACTION_ENABLED` / `EXTRACTION_ENABLED` 환경변수)\n  2. 능동/명령 턴이 아닌가 (어르신이 실제로 한 말이 있는가)\n  3. 응급(T1) 턴이 아닌가\n  4. 온보딩·재질의 진행 중이 아닌가\n  5. 발화가 6자 이상인가\n  6. 이 대화가 봉인(\"우리끼리 얘기\")되지 않았는가\n  7. **(티켓에 없던 7번째 조건)** 서버가 이 발화의 메시지 id 를 돌려줬는가 — 아래 「참고 사항」에서 설명합니다.\n- **`jobs/ticks.extraction_flush` (신설, 스케줄러 양쪽 경로에 등록)**: 턴 밖에서 주기적으로(10분) 큐를 읽어, 행마다 생성 LLM 호출을 한 번 해서 사실을 뽑고(`prompts/templates/memory_extract.md`, 신설), 있으면 백엔드에 제출합니다. 제출까지 성공한 행만 큐에서 지워집니다 — 실패하면 다음 flush 가 재시도합니다.\n- **`backend_client/fact_client.py` (신설)**: `POST /api/v1/robot/fact-candidates` 제출 클라이언트입니다. `conversation_client` 와 반대로 **실패하면 예외를 올립니다** — 삼키면 큐 행이 성공한 것처럼 지워져 그 사실이 영영 제출되지 않기 때문입니다.\n- **`graph/build.py` 엣지 재배선**: `response_shaper → memory_write → emit` 이던 순서를 `response_shaper → emit → memory_write` 로 뒤집었습니다. `memory_write` 는 대화 적재를 블로킹 HTTP 로 부르는데, 이게 `emit`(비블로킹 TTS 시작) 앞에 있으면 **응급 확인 응답조차 재생을 시작하기 전에 그 호출을 기다렸습니다.**\n- **킬스위치 두 겹**: `policy.EXTRACTION_ENABLED`(코드 상수, 제품 판단) + `config.py` 의 `EXTRACTION_ENABLED` 환경변수(운영 비상구). `T3_CONSENT_ENABLED` 와 같은 구도입니다. `.env.example` 에도 추가했습니다.\n\n## 🧪 테스트 내용\n\n```\n620 passed in 18.68s\nAll checks passed! (ruff)\n```\n\n신규 테스트 파일 5개, 기존 파일 4개 확장:\n\n- `test_extraction_queue.py` — 큐 저장소 자체(적재/조회/처리 표시/재시작 생존)\n- `test_fact_client.py` — 성공/실패/빈 목록/401 인증 실패 경고\n- `test_memory_extraction_enqueue.py` — `memory_write` 의 일곱 스킵 조건 전부\n- `test_extraction_flush.py` — 정상 제출/실패 재시도/배치 상한/사실 개수 상한/킬스위치/스케줄러 등록\n- `test_graph_build.py` — 엣지 재배선 구조 검증(`test_emit_runs_before_memory_write`)\n- `test_turn_end_to_end.py` — \"요즘 손자가 자주 놀러 와요\" 뒤 큐 1건 + 생성 호출 1회(완료 조건), 재생 시작이 블로킹 호출보다 먼저 일어나는 것을 그래프 전체로 검증\n\n## 📷 스크린샷\n\n해당 없음 (백엔드 API·백그라운드 틱 변경, UI 없음)\n\n## ✅ 리뷰 요청 사항\n\n- **`fact_client.py` 의 페이로드가 백엔드 계약과 맞는지 확인이 필요합니다.** 이 시점에 255-be 구현이 확정돼 있지 않아, CLAUDE.md §12 의 계약 형태(`seniorId`/`conversationId`/`sourceMessageId`)를 따라 다음과 같이 추정했습니다.\n  ```json\n  {\"seniorId\": \"...\", \"conversationId\": \"...\", \"sourceMessageId\": \"...\",\n   \"facts\": [{\"factType\": \"FAMILY\", \"content\": \"손자가 자주 놀러 온다.\"}]}\n  ```\n  `factType` 값 목록(`FAMILY`/`HOBBY`/`DAILY_LIFE`/`HEALTH`/`OTHER`)도 백엔드의 `factType→targetDomain` 화이트리스트와 이름이 맞는지 확인이 필요합니다.\n- 티켓 본문의 \"배포 순서는 백엔드 → 로봇\" 경고대로, **255-be 가 먼저 배포돼야** 이 로봇 절반이 안전하게 동작합니다(엔드포인트 없이 먼저 올리면 큐 행이 계속 실패만 반복합니다 — 다만 재시도 횟수 컬럼이 없어 `GAVE_UP` 도 없이 조용히 쌓이기만 하니, 배포 순서를 꼭 지켜 주세요).\n- 253 의 `is_conversation_sealed` 스텁(`False` 고정)을 그대로 소비했습니다. 하드 블로커는 아니지만, 253 이 실제 판정을 붙이기 전까지 \"봉인된 대화에서 큐 미적재\" 조건은 실질적으로 검증되지 않습니다.\n\n## 📝 참고 사항\n\n- **7번째 스킵 조건을 티켓 본문에 없던 것을 추가했습니다.** 티켓은 여섯 가지 스킵 조건만 요구했지만, 티켓 본문 각주(\"백엔드의 `FactCandidate.fromConversationMessage` 는 `sourceMessageId` 를 `requireNonNull` 로 강제한다\")를 따라 \"서버가 메시지 id 를 못 돌려준 턴은 큐잉하지 않는다\"를 추가했습니다. `extraction_job` 표에는 시도 횟수 컬럼이 없어 `outbox` 처럼 `GAVE_UP` 으로 포기하는 수단이 없고, id 없이 큐잉하면 매 flush 마다 조용히 같은 실패를 반복하기 때문입니다.\n- `docs/carebot/PROGRESS.md` §6 에 255 절을 추가했습니다. 완료 조건 중 백엔드 책임(위험도 분류, 동의 확인, `memory` 행 생성, `DELETE` API 등)은 이 로봇 절반의 범위 밖으로 명시했습니다.\n- `.env.example` 에 `EXTRACTION_ENABLED` 를 추가하지 않았다면 `test_project_contract.py::test_env_example_covers_every_runtime_setting` 가 실패합니다(문서-코드 정합 자동 검사, 실제로 이번 작업 중 걸렸습니다).",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "id": 922274,
+  "iid": 202,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "157a71126bc8c5dbac1940d38d182ffc227531dc",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T09:09:01.114+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-05T09:04:52.256+09:00",
+  "project_id": 1373900,
+  "reference": "!202",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!202",
+    "relative": "!202",
+    "short": "!202"
+  },
+  "reviewers": [],
+  "sha": "1d77fe1eef13f603461614296dfc3525ca42b51b",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-255-ai-사실추출큐",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](memory) S15P11E102-255 자유 대화에서 기억을 뽑아 큐에 담는다 — 사실 추출 큐와 백엔드 제출",
+  "updated_at": "2026-08-06T04:07:25.968+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/202",
+  "work_in_progress": false
+}

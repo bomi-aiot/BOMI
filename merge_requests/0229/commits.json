@@ -1,0 +1,212 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T04:40:18.000+09:00",
+    "committed_date": "2026-08-06T04:40:18.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T04:40:18.000+09:00",
+    "extended_trailers": {},
+    "id": "6269f10eca51a7ecde4f4c9b8442ce8e0e8537fe",
+    "message": "Merge origin/ai-develop into ai/natural-conversation-wip — MR 229 충돌 해결\n\n- 문서 5개(CLAUDE.md·natural-conversation 3종·PROGRESS)는 이 브랜치의 정정본 유지\n- bootstrap.py 는 ai-develop 쪽(349 웨이크워드 발행 포함) 채택\n- PROGRESS §7 에 349 행 복원 (양쪽 변경 병합)\n\n검증: 720 passed + ruff clean. robot/ 트리는 ai-develop 과 diff 0.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "4d86b71bb1f630e26ddbfac15310217cedc50845",
+      "d3c38e912575a892c0f24abce51f46af947d749f"
+    ],
+    "short_id": "6269f10e",
+    "title": "Merge origin/ai-develop into ai/natural-conversation-wip — MR 229 충돌 해결",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6269f10eca51a7ecde4f4c9b8442ce8e0e8537fe"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T04:11:59.000+09:00",
+    "committed_date": "2026-08-06T04:21:40.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T04:21:40.000+09:00",
+    "extended_trailers": {},
+    "id": "4d86b71bb1f630e26ddbfac15310217cedc50845",
+    "message": "[AI](docs) S15P11E102-346 자연스러운 대화 문서-구현 정합 — CLAUDE.md 재구성 완료와 적대 검증 반영\n\n- CLAUDE.md §1: 자연스러운 연속 대화를 기둥과 동급의 제품 기준으로 승격\n- §8: 정정·삭제 정책 신설 (구현된 1단계 + 서버 취소 부재의 정직한 한계)\n- §13: B1·B2 해소를 반영해 배포 상태 문단 재작성 (수정 전 서술 제거)\n- §17: 11~15번 항목 추가 (세션·문맥 이어짐·정정·화제 전환·프라이버시 — 번호 1~10 불변)\n- §20: 임베딩 라우터 서술 2곳을 d7ce99a(키워드 규칙 교체) 기준으로 정정\n- §23: 안티패턴 3건 추가 / §24: fact_candidate 취소·웨이크워드 MQTT 발행(BE 335 대기) 등재\n- §30: 경계 리셋의 귀속을 ingress 로 정정\n- 감사 §0: d7ce99a·666ae0d 행 추가, B6·B8 표기 정정, BE 335/337 통합 지점 기록\n- implementation-plan P1-B4 계약 고정 반영, target-architecture retrieval 주석 정정\n- PROGRESS 푸시·머지 상태 정정 / READING-ORDER·TRACE-MAP·FIELD-TEST-233 라우터 서술 갱신\n- WIP-RESUME.md 삭제 (재개 완료)\n\n검증: 워크플로 4차원 적대 검증(WRONG 16건 전부 수정) + 712 passed + ruff clean.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "1a1938f3fb66ca03dc4e6cb9dbb9e69bb2288077"
+    ],
+    "short_id": "4d86b71b",
+    "title": "[AI](docs) S15P11E102-346 자연스러운 대화 문서-구현 정합 — CLAUDE.md 재구성 완료와 적대 검증 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4d86b71bb1f630e26ddbfac15310217cedc50845"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T03:11:31.000+09:00",
+    "committed_date": "2026-08-06T03:11:31.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T03:11:31.000+09:00",
+    "extended_trailers": {},
+    "id": "1a1938f3fb66ca03dc4e6cb9dbb9e69bb2288077",
+    "message": "[AI](test) 백엔드 RAG 교차 E2E 드라이버 추가\n",
+    "parent_ids": [
+      "666ae0d1a4ad62023883a62171e83981930d7608"
+    ],
+    "short_id": "1a1938f3",
+    "title": "[AI](test) 백엔드 RAG 교차 E2E 드라이버 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1a1938f3fb66ca03dc4e6cb9dbb9e69bb2288077"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T02:39:35.000+09:00",
+    "committed_date": "2026-08-06T02:39:35.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T02:39:35.000+09:00",
+    "extended_trailers": {},
+    "id": "666ae0d1a4ad62023883a62171e83981930d7608",
+    "message": "[AI](rag) 문서 검색 실행 계약을 실제 HTTP 흐름에 고정\n",
+    "parent_ids": [
+      "d7ce99a89a54dabcce6a3221c7efe69de30991f4"
+    ],
+    "short_id": "666ae0d1",
+    "title": "[AI](rag) 문서 검색 실행 계약을 실제 HTTP 흐름에 고정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/666ae0d1a4ad62023883a62171e83981930d7608"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T02:21:55.000+09:00",
+    "committed_date": "2026-08-06T02:21:55.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T02:21:55.000+09:00",
+    "extended_trailers": {},
+    "id": "d7ce99a89a54dabcce6a3221c7efe69de30991f4",
+    "message": "[AI](perf) 실측으로 무거운 의도 라우터를 제거\n",
+    "parent_ids": [
+      "1d6d2ebb538a63b2cfaf31736c845e1bafac5592"
+    ],
+    "short_id": "d7ce99a8",
+    "title": "[AI](perf) 실측으로 무거운 의도 라우터를 제거",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d7ce99a89a54dabcce6a3221c7efe69de30991f4"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T02:21:29.000+09:00",
+    "committed_date": "2026-08-06T02:21:29.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T02:21:29.000+09:00",
+    "extended_trailers": {},
+    "id": "1d6d2ebb538a63b2cfaf31736c845e1bafac5592",
+    "message": "[AI](obs) 대화 턴 단계별 지연을 연결\n",
+    "parent_ids": [
+      "1e04d043fd2d04fc6a880f87efacc634bf59b24d"
+    ],
+    "short_id": "1d6d2ebb",
+    "title": "[AI](obs) 대화 턴 단계별 지연을 연결",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1d6d2ebb538a63b2cfaf31736c845e1bafac5592"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T01:11:26.000+09:00",
+    "committed_date": "2026-08-06T01:11:26.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T01:11:26.000+09:00",
+    "extended_trailers": {},
+    "id": "1e04d043fd2d04fc6a880f87efacc634bf59b24d",
+    "message": "[AI](docs) 검색 실행 계약과 문맥 순서 정합화\n",
+    "parent_ids": [
+      "26e963551ac8b36a3fe3fa6f512e56cf38641138"
+    ],
+    "short_id": "1e04d043",
+    "title": "[AI](docs) 검색 실행 계약과 문맥 순서 정합화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1e04d043fd2d04fc6a880f87efacc634bf59b24d"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T01:07:09.000+09:00",
+    "committed_date": "2026-08-06T01:07:09.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T01:07:09.000+09:00",
+    "extended_trailers": {},
+    "id": "26e963551ac8b36a3fe3fa6f512e56cf38641138",
+    "message": "[AI](rag) 검색 의도·가용성 계약 — 문서 근거를 프롬프트까지 연결\n",
+    "parent_ids": [
+      "2d6aeaa9f83de607b3f07b422fedb96937023204"
+    ],
+    "short_id": "26e96355",
+    "title": "[AI](rag) 검색 의도·가용성 계약 — 문서 근거를 프롬프트까지 연결",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/26e963551ac8b36a3fe3fa6f512e56cf38641138"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T00:51:10.000+09:00",
+    "committed_date": "2026-08-06T00:51:10.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T00:51:10.000+09:00",
+    "extended_trailers": {},
+    "id": "2d6aeaa9f83de607b3f07b422fedb96937023204",
+    "message": "[AI](chat) 자연스러운 대화 3·5단계 — 프로필 필드 활용·주소 폴백·기억 봉인/삭제 (일시정지 지점)\n\n- builder: conversationPreferences·chronicPainArea 프롬프트 반영 (감사 C1)\n- context.py: 프로필 address 폴백 — BE 계약에 필드가 오는 순간 시나리오 C 동작\n- ingress._honor_privacy_requests: T4 봉인을 전 반응형 턴으로 확장(§9),\n  '기억하지 마' → 봉인 + 이 대화의 추출 대기 행 삭제 (시나리오 K 로컬 절반)\n- extraction.forget_conversation 신설 — extracted=1 은 지우지 않는다(정직한 한계)\n- policy: MEMORY_FORGET_MARKERS\n- tests/test_memory_privacy.py 신설(9건)\n- WIP-RESUME.md: 사용량 한도 일시정지 지점과 재개 절차\n\n698 passed, ruff clean. 다음 재개: CLAUDE.md 재구성(§30 신설이 최우선 — 코드가 이미 인용).\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "cfa3eb91437b92fa1bcb3296bc1f8d2b570e9f53"
+    ],
+    "short_id": "2d6aeaa9",
+    "title": "[AI](chat) 자연스러운 대화 3·5단계 — 프로필 필드 활용·주소 폴백·기억 봉인/삭제 (일시정지 지점)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2d6aeaa9f83de607b3f07b422fedb96937023204"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T00:45:53.000+09:00",
+    "committed_date": "2026-08-06T00:45:53.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T00:45:53.000+09:00",
+    "extended_trailers": {},
+    "id": "cfa3eb91437b92fa1bcb3296bc1f8d2b570e9f53",
+    "message": "[AI](chat) 자연스러운 대화 2단계 — 지역 문맥 슬롯: '거기'가 실제 조회에 닿는다\n\n- graph/context_slots.py 신설: ContextCandidate 수명(만료·감쇠·정정·참조 재사용) 순수 함수\n- state.py: ContextCandidate 스키마 + context_candidates 채널 (근거를 값과 함께 저장)\n- ingress: 매 반응형 턴 문맥 갱신, 30분 대화 경계에서 SESSION 문맥 리셋\n- context.py: 날씨 조회 지역을 발화→활성 문맥 순으로 해석(CONTEXT_RESOLVED 로그),\n  이어지는 질문 표지(비는/덥/춥/우산) 보강\n- policy.py: 문맥 다이얼 7종 (TTL·감쇠·임계·표지)\n- tests/test_context_slots.py 신설(16건): 시나리오 B·D·E·H\n\n689 passed, ruff clean. 프로필 기본 주소(시나리오 C)는 BE 계약 확장 대기.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "c7f87882593ddb418eccb67ca35291cc98cf84d9"
+    ],
+    "short_id": "cfa3eb91",
+    "title": "[AI](chat) 자연스러운 대화 2단계 — 지역 문맥 슬롯: '거기'가 실제 조회에 닿는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/cfa3eb91437b92fa1bcb3296bc1f8d2b570e9f53"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T00:38:27.000+09:00",
+    "committed_date": "2026-08-06T00:38:27.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T00:38:27.000+09:00",
+    "extended_trailers": {},
+    "id": "c7f87882593ddb418eccb67ca35291cc98cf84d9",
+    "message": "[AI](chat) 자연스러운 대화 1단계 — 세션 상태 명시화·바지인 상태 수명·나머지 재큐 배선\n\n- docs/natural-conversation/ 3종 신설 (감사·구현 계획·목표 설계)\n- conversation_control: SessionState 5상태 + 순수 전이 함수\n- ingress: 정상 종료된 재생을 barge-in 으로 오분류하던 결함(B1) 수정\n- gate: interrupted_remainder 를 제안 경쟁에 합류(B2), 재큐 docstring 정합\n- policy: 작별 큐에 '이제됐어' 추가, 웨이크워드 임계 스테일 주석 정정\n- bootstrap: 세션 전이 구동 + SESSION_STARTED/ENDED 로그, 스테일 주석 정정\n- tests: test_conversation_session.py 신설(18건, 시나리오 A·B·L·무응답·B1·B2)\n- CLAUDE.md/PROGRESS/VERIFICATION/READING-ORDER 실측 기준 최신화\n\n673 passed, ruff clean. 실기(젯슨) 재검증은 미실시.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "eadc3bff81a153119ec4ec07a63bd8e954c5bb8c"
+    ],
+    "short_id": "c7f87882",
+    "title": "[AI](chat) 자연스러운 대화 1단계 — 세션 상태 명시화·바지인 상태 수명·나머지 재큐 배선",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c7f87882593ddb418eccb67ca35291cc98cf84d9"
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-06T09:10:36.000+09:00",
+    "committed_date": "2026-08-06T09:10:36.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-06T09:10:36.000+09:00",
+    "extended_trailers": {},
+    "id": "f49d5571cecf35f347dce0e3af741af3d4630477",
+    "message": "Merge origin/be-develop into be/feat/S15P11E102-340-robot-safety-recovery\n",
+    "parent_ids": [
+      "d5eadda2693a24cd0ef535b08c670ae091bb447b"
+    ],
+    "short_id": "f49d5571",
+    "title": "Merge origin/be-develop into be/feat/S15P11E102-340-robot-safety-recovery",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f49d5571cecf35f347dce0e3af741af3d4630477"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-06T08:57:10.000+09:00",
+    "committed_date": "2026-08-06T08:57:10.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-06T08:57:10.000+09:00",
+    "extended_trailers": {},
+    "id": "d5eadda2693a24cd0ef535b08c670ae091bb447b",
+    "message": "Merge remote-tracking branch 'origin/be-develop' into be/feat/S15P11E102-340-robot-safety-recovery\n\n# Conflicts:\n#\tbackend/src/test/java/com/ssafy/bomi/migration/FlywayMigrationValidationTest.java\n",
+    "parent_ids": [
+      "c79a9b5458c3c25868019f803d86706f25e5d5d3",
+      "39fd56d5dcdde5c655b49d54b02a767ed200890b"
+    ],
+    "short_id": "d5eadda2",
+    "title": "Merge remote-tracking branch 'origin/be-develop' into be/feat/S15P11E102-340-robot-safety-recovery",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d5eadda2693a24cd0ef535b08c670ae091bb447b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-06T08:47:52.000+09:00",
+    "committed_date": "2026-08-06T08:47:52.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-06T08:47:52.000+09:00",
+    "extended_trailers": {},
+    "id": "c79a9b5458c3c25868019f803d86706f25e5d5d3",
+    "message": "feat: S15P11E102-337 로봇 안전 복구와 시나리오 시작 정책 추가\n",
+    "parent_ids": [
+      "4d548730fd2953a2d94b7bdf89b9a5838491d175"
+    ],
+    "short_id": "c79a9b54",
+    "title": "feat: S15P11E102-337 로봇 안전 복구와 시나리오 시작 정책 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c79a9b5458c3c25868019f803d86706f25e5d5d3"
+  }
+]

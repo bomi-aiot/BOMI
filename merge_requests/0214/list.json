@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T14:03:58.217+09:00",
+  "description": "## 📌 작업 내용\n\nS15P11E102-253 의 **마지막 남은 완료 조건**을 닫습니다.\n\n253 본작업은 이 항목을 이렇게 남겨 뒀습니다 — *\"상위 동의가 없는 어르신에게는 동의 질문 자체가 만들어지지 않습니다 — 백엔드가 상위 동의 여부를 대화 문맥에 실어줘야 로봇이 판단할 수 있습니다.\"* 그 필드가 `S15P11E102-253-be-상위동의` 로 생겼으므로, 로봇이 실제로 그것을 읽고 게이트로 쓰게 합니다.\n\n`consent_tick` 의 확인 순서에 두 번째 게이트가 들어갑니다.\n\n1. 킬스위치\n2. **어르신이 애초에 가족 공유에 동의했는가** ← 이번에 추가\n3. 이미 대기 중인 질문이 없는가\n4. 대화가 봉인되지 않았는가\n5. 누적 신호가 문턱을 넘었는가\n6. 자연스러운 창인가(사다리·안전 확인·occupancy)\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 |\n| --- | --- |\n| `jobs/ticks.py` | `_guardian_sharing_consented(senior_id)` 신설, `consent_tick` 이 두 번째 게이트로 호출. docstring 의 확인 순서 목록도 갱신 |\n| `tests/test_t3_consent.py` | `guardian_sharing_granted` autouse 픽스처 + 신규 4건(DENIED / 필드 없음 / 캐시 없음 / GRANTED 정상) |\n| `tests/test_emotional_handler.py` | 같은 autouse 픽스처(이 파일도 동의 질문을 큐잉하는 테스트가 4건 있음) |\n| `docs/carebot/PROGRESS.md` | §7 갱신 이력에 행 추가 |\n\n### 왜 백엔드를 직접 부르지 않고 문맥 캐시를 읽는가\n\n`consent_tick` 은 배경 작업입니다. 여기서 백엔드를 직접 부르면 네트워크가 끊긴 동안 **틱이 통째로 멈춥니다**. 이 값의 권위는 백엔드지만, 마지막으로 성공한 문맥의 로컬 사본(`localstore/context_cache`)을 읽는 것으로 충분합니다 — 동의 상태는 초 단위로 바뀌는 값이 아닙니다.\n\n### 왜 \"모르면 아니오\"인가\n\n세 경우를 전부 \"묻지 않음\"으로 처리합니다.\n\n- 캐시가 없다(한 번도 문맥을 못 받음)\n- `profile` 에 필드가 없다(백엔드가 아직 이 필드를 안 실어주는 구버전)\n- 값이 `False` 다\n\n동의 여부를 **모르는 채로** \"가족분께 전해도 될까요\"를 던지는 것이, 물어볼 기회를 한 번 놓치는 것보다 훨씬 나쁜 실패입니다. 서버 쪽 `isGranted`(\"명시적 GRANTED 만 통과\")와 같은 방향입니다.\n\n### autouse 픽스처를 넣은 이유 (중요)\n\n새 게이트가 생기면 기존 T3 테스트들이 **\"동의가 없어서 0건\"으로 통과**해 버립니다. 그러면 정작 그 테스트들이 검증하려던 것(문턱, 봉인, 자연스러운 창, 킬스위치)이 무력화된 것을 아무도 모릅니다 — 초록불이 공백을 가리는 상황입니다. 그래서 두 파일 모두 기본값을 '동의함'으로 두고, 동의 없는 경우는 §9 에서 명시적으로 덮어써 따로 검증합니다.\n\n## 🧪 테스트 내용\n\n```\ncd robot/ai_chat\nvenv/Scripts/ruff.exe check src tests\n  → All checks passed!\n\npython -m pytest -q -m \"not integration and not manual\"\n  → 633 passed in 19.94s\n```\n\n기존 629건 + 신규 4건입니다.\n\n중간 과정 기록: 게이트를 넣은 직후 `test_emotional_handler.py` 4건이 실패했습니다(`IndexError: list index out of range` — 질문이 안 올라와서). 게이트가 의도대로 동작한다는 증거였고, 그 파일에도 같은 픽스처를 넣어 해소했습니다.\n\n## 📷 스크린샷\n\n해당 없음 (로봇 내부 판정 로직).\n\n## ✅ 리뷰 요청 사항\n\n- \"캐시가 아예 없으면 묻지 않는다\"는 판단을 봐주세요. 로봇이 부팅 직후 아직 문맥을 한 번도 못 받은 상태라면 T3 질문이 안 나갑니다 — 안전한 방향이지만, 문맥 조립이 계속 실패하는 환경에서는 이 기능이 조용히 꺼진 것처럼 보일 수 있습니다.\n- `_guardian_sharing_consented` 를 `ticks.py` 안에 둔 것이 맞는지 — `graph/` 쪽에서도 같은 판정이 필요해지면 공용 위치로 옮겨야 합니다. 지금은 소비처가 한 곳이라 두지 않았습니다.\n\n## 📝 참고 사항\n\n- **선행: `S15P11E102-253-be-상위동의`(BE 라인) 이 먼저 배포돼야 합니다.** 그 전까지는 `profile` 에 필드가 없어 이 게이트가 항상 \"동의 아님\"으로 판정하고, T3 질문이 나가지 않습니다. 배포 순서는 백엔드 → 로봇입니다.\n- 실기(Jetson) 미검증 — 로직은 압축 시계·대역 LLM 으로만 확인했습니다.\n- 이로써 253 의 완료 조건 12개가 모두 충족됩니다(이전까지 11/12).",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "id": 922992,
+  "iid": 214,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "bfbe47ff9591da9cf43b46e1a8126c3e26be9e90",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T14:21:24.000+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-05T14:03:59.738+09:00",
+  "project_id": 1373900,
+  "reference": "!214",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!214",
+    "relative": "!214",
+    "short": "!214"
+  },
+  "reviewers": [],
+  "sha": "8969b1204ef5b60b5fea2460e61524a116634c83",
+  "should_remove_source_branch": false,
+  "source_branch": "S15P11E102-253-ai-상위동의확인",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](dialogue) S15P11E102-253 상위 동의가 없으면 동의 질문 자체를 만들지 않는다 — 253 의 마지막 완료 조건",
+  "updated_at": "2026-08-06T04:04:29.587+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/214",
+  "work_in_progress": false
+}

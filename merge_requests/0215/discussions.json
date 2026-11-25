@@ -1,0 +1,107 @@
+[
+  {
+    "id": "458400a3e299873b9ac20c912a3e7154028169b9",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "changed target branch from `main` to `be-develop`",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T14:22:40.350+09:00",
+        "id": 2726734,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 923054,
+        "noteable_iid": 215,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T14:22:40.354+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "7d38f68589a4fa2ff20a5bb16cab71a7c9f05e21",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "added 7 commits\n\n<ul><li>be44e2b7...856e3cf9 - 6 commits from branch <code>be-develop</code></li><li>273b0388 - Merge branch &#39;be-develop&#39; into &#39;be/feat/S15P11E102-332-ai-conversation-scenarios&#39;</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/215/diffs?diff_id=2132914&start_sha=be44e2b7f650dc76c92d7fb43b0bebf5d79dd2ae)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T14:23:24.135+09:00",
+        "id": 2726742,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 923054,
+        "noteable_iid": 215,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T14:23:24.138+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "df36ae6c091f508f0c48da10525fc4f66e4daccd",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit 2b4d7170492030adcec48511e3303071fd7ee0af",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T14:23:50.001+09:00",
+        "id": 2726751,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 923054,
+        "noteable_iid": 215,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T14:23:50.008+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

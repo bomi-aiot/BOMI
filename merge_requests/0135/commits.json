@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T16:04:42.000+09:00",
+    "committed_date": "2026-08-02T16:04:42.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T16:04:42.000+09:00",
+    "extended_trailers": {},
+    "id": "48f40c16c9ab5b9cc99b534e3391b1e24f2bad4f",
+    "message": "[BE](api) S15P11E102-211 T2 일일 요약 집계·발송과 보호자 알림 수신\n\n211 의 백엔드 몫이다. 로봇 몫(notify/ 어댑터, 대화 이벤트 전송)은 별도 브랜치로 낸다.\n\n## 발화량 지표에 데이터 출처가 없었다\n\n203 이 만든 것은 읽기 전용 문맥 조립뿐이라, 로봇이 conversation_message 행을 남기는\n경로가 아예 없었다. senior_utterance_count 와 robot_utterance_count 가 그 행에서\n나오므로 두 칸이 영원히 NULL 이었고, 보호자 요약에 \"오늘 누가 말을 했나\"라는 가장\n기본적인 신호가 빠져 있었다.\n\n  POST /api/v1/robot/conversation-events\n\n순번은 서버가 정한다. 로봇이 추적하려면 재부팅을 넘어야 하고 같은 대화에 쓰는 앱과\n보조를 맞춰야 하는데, 그것이 틀리면 아무도 눈치채지 못하는 채로 기록 순서가 뒤집힌다.\n\n## 로봇 outbox 의 목적지\n\n  POST /api/v1/robot/guardian-alerts\n\n로봇이 푸시 서버에 직접 보내지 않는다. 자격증명을 로봇에 놓으면 푸시 토큰이 기기마다\n내려가고, 로봇 한 대가 털리면 그 토큰도 함께 털린다.\n\nT1 은 동의와 무관하게 접수하고 T2·T3 는 guardian_sharing_consent_status 를 본다.\n비대칭은 의도된 제품 결정이며 동의 안내 문구에 명시해야 한다 (CLAUDE.md §9).\n\n미동의는 오류가 아니라 응답으로 알린다. 로봇이 \"서버가 거절했다\"와 \"네트워크가\n끊겼다\"를 구분하지 못하면 영원히 재시도하고, 매 재시도가 배터리를 깎는 라디오\n깨우기다.\n\n## 모르는 것과 0 은 다르다\n\n집계하지 못한 지표는 NULL 로 남고, payload 에서도 아예 빠진다. 수면을 측정하지\n못했는데 0 을 보내면 보호자는 \"어제 한숨도 못 잤다\"로 읽는다. 그런 오탐이 쌓이면\n알림을 훑어 읽게 되고, 훑어 읽는 것이 T1 을 놓치는 방식이다.\n\n대화 행이 하나도 없는 날도 0 을 쓰지 않는다. \"아무도 말하지 않았다\"와 \"로봇이\n오프라인이라 보고하지 못했다\"를 구분할 수 없기 때문이다.\n\n## 하루 1회만\n\n집계는 UNIQUE 제약으로 멱등하지만 '발송'은 별개의 부수효과라 표시가 따로 필요하다\n(summary_sent_at). 미동의로 못 보낸 날은 표시하지 않는다 — 내일 동의를 받으면\n어제 요약이 나갈 수 있어야 한다.\n\n## 대시보드에서 T1 과 T2 가 구분된다\n\n활동 피드에 statusLevel 로 섞는다. T1 은 URGENT, T2 는 INFO. 알림만 따로 두면\n\"오늘 무슨 일이 있었나\"를 두 곳에서 읽고 시간 순서를 사람이 맞춰야 한다.\n\n## 발견한 것\n\ncare_record 에 시각 컬럼이 아예 없다. 복용 시각은 details.scheduledAt 에 ISO 문자열로\n들어 있고, 224 가 세운 규약이다. 여기서도 그것을 따른다 — 두 번째 규약을 만들면\n대시보드와 요약이 같은 날에 다른 숫자를 말한다.\n\n복약 '예정' 횟수는 NULL 로 둔다. 반복 규칙 전개는 224 에 이미 있고, 여기서 다시\n만들면 이행률이 두 곳에서 갈라진다. V4 가 분자와 분모를 따로 저장하는 이유가 이것이다.\n\n## 검증\n\n- 155 tests, 0 failures (기존 141 + 신규 14)\n- 실제 PostgreSQL. details 가 JSONB 이고 날짜 경계가 timestamptz 의미에 달려 있다\n- V6 추가에 따라 FlywayMigrationValidationTest 기대 목록을 \"6\" 까지 늘렸다.\n  그 테스트가 실패한 것은 의도된 동작이다 — V파일만 만들고 검증을 잊는 것을 막는다\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "f4f1f56f9f3c8d44a99613d0927ecdce8a42a32d"
+    ],
+    "short_id": "48f40c16",
+    "title": "[BE](api) S15P11E102-211 T2 일일 요약 집계·발송과 보호자 알림 수신",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/48f40c16c9ab5b9cc99b534e3391b1e24f2bad4f"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T15:44:06.000+09:00",
+    "committed_date": "2026-08-02T15:49:24.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T15:49:24.000+09:00",
+    "extended_trailers": {},
+    "id": "f4f1f56f9f3c8d44a99613d0927ecdce8a42a32d",
+    "message": "WIP(211) V6 마이그레이션과 엔티티 필드\n",
+    "parent_ids": [
+      "12205d58c993d27140dcafea5b34cf55d8efe9cd"
+    ],
+    "short_id": "f4f1f56f",
+    "title": "WIP(211) V6 마이그레이션과 엔티티 필드",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f4f1f56f9f3c8d44a99613d0927ecdce8a42a32d"
+  }
+]

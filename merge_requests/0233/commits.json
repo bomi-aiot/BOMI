@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-06T08:41:17.000+09:00",
+    "committed_date": "2026-08-06T08:41:17.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-06T08:41:17.000+09:00",
+    "extended_trailers": {},
+    "id": "ebb70cd09d171a2cef60f92f620e7d7b1b37b819",
+    "message": "feat: 보호자 웹 IA와 안전한 대시보드 전면 개편\n",
+    "parent_ids": [
+      "99157dda61e28f2c253de832425e831313caf1c1"
+    ],
+    "short_id": "ebb70cd0",
+    "title": "feat: 보호자 웹 IA와 안전한 대시보드 전면 개편",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ebb70cd09d171a2cef60f92f620e7d7b1b37b819"
+  }
+]

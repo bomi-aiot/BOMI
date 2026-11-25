@@ -1,0 +1,112 @@
+{
+  "base_commit_sha": "543d7b9ec6bd40fb10761d152f7dcb639b20b37d",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-30T15:28:35.000+09:00",
+      "committed_date": "2026-07-30T15:28:35.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-30T15:28:35.000+09:00",
+      "extended_trailers": {},
+      "id": "0dd8fa2da22c85ed3d1ed3fc4c3936e3a86b5eb1",
+      "message": "fix(be): NAVIGATION_RESULT status 기반 실패 처리 + 문서 status 통일 (S15P11E102-192)\n",
+      "parent_ids": [
+        "543d7b9ec6bd40fb10761d152f7dcb639b20b37d"
+      ],
+      "short_id": "0dd8fa2d",
+      "title": "fix(be): NAVIGATION_RESULT status 기반 실패 처리 + 문서 status 통일 (S15P11E102-192)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0dd8fa2da22c85ed3d1ed3fc4c3936e3a86b5eb1"
+    }
+  ],
+  "created_at": "2026-07-30T15:29:55.414+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -29,10 +29,33 @@ public final class HomecomingContract {\n     public static final String PAYLOAD_KEY = \"payload\";\n     /** Result payload key echoing the scenario id we sent on the command. */\n     public static final String RESULT_SCENARIO_ID_KEY = \"scenarioId\";\n+    /** Result payload key holding the robot's outcome for the command. */\n+    public static final String RESULT_STATUS_KEY = \"status\";\n+    /** Result status value: the robot reached its target. */\n+    public static final String RESULT_STATUS_ARRIVED = \"ARRIVED\";\n+    /** Result status value: the robot failed to reach its target. */\n+    public static final String RESULT_STATUS_FAILED = \"FAILED\";\n \n     private HomecomingContract() {\n     }\n \n+    /**\n+     * Extracts the result status from an inbound result body\n+     * ({@code body.payload.status}), or {@code null} when it is absent or blank.\n+     *\n+     * <p>Unlike {@link #readScenarioId}, a missing status is not an error: the\n+     * caller decides how to treat an unknown status (the navigation handler\n+     * neither advances nor fails the scenario on it).</p>\n+     */\n+    public static String readResultStatus(JsonNode body) {\n+        JsonNode payload = body == null ? null : body.get(PAYLOAD_KEY);\n+        JsonNode statusNode = payload == null ? null : payload.get(RESULT_STATUS_KEY);\n+        if (statusNode == null || !statusNode.isTextual() || statusNode.textValue().isBlank()) {\n+            return null;\n+        }\n+        return statusNode.textValue();\n+    }\n+\n     /**\n      * Extracts the echoed scenario id from an inbound result body\n      * ({@code body.payload.scenarioId}).\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/HomecomingContract.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/HomecomingContract.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -108,6 +108,32 @@ public class HomecomingOrchestrator {\n         }\n     }\n \n+    /**\n+     * Robot reported a navigation failure (e.g. PATH_BLOCKED): stop the scenario.\n+     *\n+     * <p>Fails the scenario and forces the robot to {@code SAFE_STOP}. Unknown or\n+     * already-terminated scenarios are ignored so a duplicate or late failure\n+     * stays idempotent.</p>\n+     */\n+    @Transactional\n+    public void onNavigationFailed(UUID scenarioId) {\n+        Scenario scenario = scenarioRepository.findById(scenarioId).orElse(null);\n+        if (scenario == null) {\n+            log.warn(\"Navigation failure for unknown scenario; ignoring: scenarioId={}\", scenarioId);\n+            return;\n+        }\n+        if (scenario.isTerminated()) {\n+            log.warn(\"Navigation failure ignored for already-terminated scenario {}: scenarioId={}\",\n+                scenario.getFinalStatus(), scenario.getId());\n+            return;\n+        }\n+        Robot robot = requireRobot(scenario.getRobotId());\n+        scenario.fail();\n+        scenarioRepository.save(scenario);\n+        syncRobotMode(robot, scenario);\n+        log.warn(\"Navigation failed; scenario marked FAILED: scenarioId={}\", scenario.getId());\n+    }\n+\n     /** Conversation finished (called by the voice side): send the robot back home. */\n     @Transactional\n     public void onConversationEnded(UUID scenarioId) {\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/HomecomingOrchestrator.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/HomecomingOrchestrator.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -6,20 +6,26 @@ import com.ssafy.bomi.mqtt.topic.MqttInboundCategory;\n import com.ssafy.bomi.scenario.application.HomecomingContract;\n import com.ssafy.bomi.scenario.application.HomecomingOrchestrator;\n import java.util.UUID;\n+import org.slf4j.Logger;\n+import org.slf4j.LoggerFactory;\n import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;\n import org.springframework.stereotype.Component;\n \n /**\n- * Inbound adapter for a robot navigation result: advances the scenario the\n- * result refers to.\n+ * Inbound adapter for a robot navigation result: advances or fails the scenario\n+ * the result refers to, based on the robot's reported {@code status}.\n  *\n  * <p>The scenario is identified by the {@code scenarioId} the robot echoes back\n- * in the result payload (see {@link HomecomingContract#readScenarioId}).</p>\n+ * (see {@link HomecomingContract#readScenarioId}). Only an explicit\n+ * {@code ARRIVED} advances the scenario; {@code FAILED} stops it; any absent or\n+ * unknown status is logged and ignored (so a malformed result never counts as\n+ * an arrival).</p>\n  */\n @Component\n @ConditionalOnProperty(prefix = \"bomi.mqtt\", name = \"enabled\", havingValue = \"true\")\n public class NavigationResultHandler implements MqttMessageHandler {\n \n+    private static final Logger log = LoggerFactory.getLogger(NavigationResultHandler.class);\n     private static final String TYPE_NAVIGATION_RESULT = \"NAVIGATION_RESULT\";\n \n     private final HomecomingOrchestrator orchestrator;\n@@ -37,6 +43,16 @@ public class NavigationResultHandler implements MqttMessageHandler {\n     @Override\n     public void handle(MqttInboundMessage message) {\n         UUID scenarioId = HomecomingContract.readScenarioId(message.body());\n-        orchestrator.onRobotArrived(scenarioId);\n+        String status = HomecomingContract.readResultStatus(message.body());\n+\n+        if (HomecomingContract.RESULT_STATUS_ARRIVED.equals(status)) {\n+            orchestrator.onRobotArrived(scenarioId);\n+        } else if (HomecomingContract.RESULT_STATUS_FAILED.equals(status)) {\n+            orchestrator.onNavigationFailed(scenarioId);\n+        } else {\n+            log.warn(\n+                \"NAVIGATION_RESULT with absent/unknown status; ignoring: scenarioId={}, status={}\",\n+                scenarioId, status);\n+        }\n     }\n }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/inbound/NavigationResultHandler.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/inbound/NavigationResultHandler.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -195,6 +195,54 @@ class HomecomingE2eTest {\n         assertThat(publisher.commands).hasSize(3);\n     }\n \n+    @Test\n+    void navigationFailureStopsScenarioAndSafeStops() {\n+        dispatcher.dispatch(doorOpened(\"door-1\"));\n+        sync();\n+        UUID scenarioId = publisher.commands.get(0).scenarioId();\n+\n+        // Robot fails to reach the entrance → scenario FAILED, robot SAFE_STOP, no SPEAK.\n+        dispatcher.dispatch(navigationResult(\"nav-1\", scenarioId, \"FAILED\"));\n+        sync();\n+\n+        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.FAILED);\n+        assertThat(mode()).isEqualTo(RobotMode.SAFE_STOP);\n+        assertThat(publisher.commands).hasSize(1); // only NAVIGATE(ENTRANCE), no SPEAK\n+    }\n+\n+    @Test\n+    void navigationResultWithoutStatusIsIgnoredNotTreatedAsArrival() {\n+        dispatcher.dispatch(doorOpened(\"door-1\"));\n+        sync();\n+        UUID scenarioId = publisher.commands.get(0).scenarioId();\n+\n+        // A result missing 'status' must NOT be treated as arrival: state unchanged.\n+        ObjectNode body = objectMapper.createObjectNode();\n+        body.putObject(\"payload\").put(\"scenarioId\", scenarioId.toString());\n+        dispatcher.dispatch(message(\n+            MqttInboundCategory.ROBOT_RESULT, \"NAVIGATION_RESULT\", DEVICE_ID, \"nav-nostatus\", body));\n+        sync();\n+\n+        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.MOVING_TO_ENTRANCE);\n+        assertThat(publisher.commands).hasSize(1);\n+    }\n+\n+    @Test\n+    void lateNavigationFailureIgnoredAfterTerminal() {\n+        dispatcher.dispatch(doorOpened(\"door-1\"));\n+        sync();\n+        UUID scenarioId = publisher.commands.get(0).scenarioId();\n+        dispatcher.dispatch(navigationResult(\"nav-1\", scenarioId, \"FAILED\"));\n+        sync();\n+        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.FAILED);\n+\n+        // A late failure with a new eventId must be ignored (already terminal).\n+        dispatcher.dispatch(navigationResult(\"nav-2\", scenarioId, \"FAILED\"));\n+        sync();\n+        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.FAILED);\n+        assertThat(publisher.commands).hasSize(1);\n+    }\n+\n     @Test\n     void restStateChangeRecordsObservationAndEntersRestGuard() {\n         dispatcher.dispatch(restState(\"rest-1\", \"RESTING\"));\n@@ -233,8 +281,14 @@ class HomecomingE2eTest {\n     }\n \n     private MqttInboundMessage navigationResult(String eventId, UUID scenarioId) {\n+        return navigationResult(eventId, scenarioId, \"ARRIVED\");\n+    }\n+\n+    private MqttInboundMessage navigationResult(String eventId, UUID scenarioId, String status) {\n         ObjectNode body = objectMapper.createObjectNode();\n-        body.putObject(\"payload\").put(\"scenarioId\", scenarioId.toString());\n+        ObjectNode payload = body.putObject(\"payload\");\n+        payload.put(\"scenarioId\", scenarioId.toString());\n+        payload.put(\"status\", status);\n         return message(MqttInboundCategory.ROBOT_RESULT, \"NAVIGATION_RESULT\", DEVICE_ID, eventId, body);\n     }\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/e2e/HomecomingE2eTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/e2e/HomecomingE2eTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -47,7 +47,9 @@ class ScenarioMqttHandlersTest {\n         UUID scenarioId = UUID.randomUUID();\n \n         ObjectNode body = objectMapper.createObjectNode();\n-        body.putObject(\"payload\").put(\"scenarioId\", scenarioId.toString());\n+        ObjectNode payload = body.putObject(\"payload\");\n+        payload.put(\"scenarioId\", scenarioId.toString());\n+        payload.put(\"status\", \"ARRIVED\");\n         MqttInboundMessage result =\n             message(MqttInboundCategory.ROBOT_RESULT, \"NAVIGATION_RESULT\", body, \"robot-01\");\n \n@@ -58,4 +60,19 @@ class ScenarioMqttHandlersTest {\n         handler.handle(result);\n         verify(orchestrator).onRobotArrived(scenarioId);\n     }\n+\n+    @Test\n+    void navigationResultHandlerFailsScenarioOnFailedStatus() {\n+        NavigationResultHandler handler = new NavigationResultHandler(orchestrator);\n+        UUID scenarioId = UUID.randomUUID();\n+\n+        ObjectNode body = objectMapper.createObjectNode();\n+        ObjectNode payload = body.putObject(\"payload\");\n+        payload.put(\"scenarioId\", scenarioId.toString());\n+        payload.put(\"status\", \"FAILED\");\n+\n+        handler.handle(\n+            message(MqttInboundCategory.ROBOT_RESULT, \"NAVIGATION_RESULT\", body, \"robot-01\"));\n+        verify(orchestrator).onNavigationFailed(scenarioId);\n+    }\n }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/scenario/inbound/ScenarioMqttHandlersTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/scenario/inbound/ScenarioMqttHandlersTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -433,7 +433,7 @@ Backend는 `scenarioId`로 시나리오를 찾아 `CONVERSING` 상태일 때만\n   \"type\": \"NAVIGATION_RESULT\",\n   \"occurredAt\": \"2026-07-21T10:30:15+09:00\",\n   \"payload\": {\n-    \"outcome\": \"ARRIVED\",\n+    \"status\": \"ARRIVED\",\n     \"location\": \"ENTRANCE\"\n   }\n }\n@@ -450,13 +450,15 @@ Backend는 `scenarioId`로 시나리오를 찾아 `CONVERSING` 상태일 때만\n   \"type\": \"NAVIGATION_RESULT\",\n   \"occurredAt\": \"2026-07-21T10:30:15+09:00\",\n   \"payload\": {\n-    \"outcome\": \"FAILED\",\n+    \"status\": \"FAILED\",\n     \"reasonCode\": \"PATH_BLOCKED\",\n     \"message\": \"목적지까지 안전한 경로를 찾지 못했습니다.\"\n   }\n }\n ```\n \n+결과 판정 키는 `payload.status`를 사용합니다(로봇 결과의 공통 필드). Backend는 `status`가 `ARRIVED`일 때만 시나리오를 진행하고, `FAILED`이면 시나리오를 `FAILED`로 종료하며 로봇을 `SAFE_STOP`으로 전환합니다. `status`가 없거나 알 수 없는 값이면 도착으로 처리하지 않고 무시합니다. `reasonCode`와 `message`는 선택 진단 정보이며 현재 Backend는 사용하지 않습니다.\n+\n ### `SPEAK_RESULT`\n \n ```json\n@@ -468,12 +470,12 @@ Backend는 `scenarioId`로 시나리오를 찾아 `CONVERSING` 상태일 때만\n   \"type\": \"SPEAK_RESULT\",\n   \"occurredAt\": \"2026-07-21T10:30:25+09:00\",\n   \"payload\": {\n-    \"outcome\": \"COMPLETED\"\n+    \"status\": \"DONE\"\n   }\n }\n ```\n \n-실패 시 `payload.outcome=FAILED`와 `reasonCode`, `message`를 포함합니다.\n+실패 시 `payload.status=FAILED`와 `reasonCode`, `message`를 포함합니다.\n \n ### `CANCEL_RESULT`\n \n@@ -486,13 +488,13 @@ Backend는 `scenarioId`로 시나리오를 찾아 `CONVERSING` 상태일 때만\n   \"type\": \"CANCEL_RESULT\",\n   \"occurredAt\": \"2026-07-21T10:31:02+09:00\",\n   \"payload\": {\n-    \"outcome\": \"CANCELLED\",\n+    \"status\": \"CANCELLED\",\n     \"targetCommandId\": \"01K0M4Y8B7F5M2N1Q9R6S3T8VX\"\n   }\n }\n ```\n \n-`payload.outcome`은 다음 중 하나입니다.\n+`payload.status`는 다음 중 하나입니다.\n \n | 값 | 의미 |\n | --- | --- |\n@@ -518,7 +520,7 @@ Backend는 `CANCEL_RESULT`를 별도 명령 결과로 기록하고 시나리오\n ## 10. 유효성 및 보안\n \n - 토픽의 `{deviceId}` 또는 `{robotId}`와 payload의 식별자가 다르면 메시지를 거부합니다.\n-- 알 수 없는 `type`, `status`, `outcome`은 임의로 성공 처리하지 않습니다.\n+- 알 수 없는 `type`이나 `status`는 임의로 성공 처리하지 않습니다.\n - `occurredAt`이 파싱되지 않거나 필수 필드가 없으면 오류 로그를 남기고 폐기합니다.\n - 생산자는 같은 논리 사건을 재전송할 때 같은 `eventId`를 유지합니다.\n - Backend는 시나리오 시작 이벤트의 `eventId`를 `scenario.external_event_id`에 저장합니다. 다른 통신 이벤트는 현재 12테이블 ERD에 수신 원장으로 보존하지 않습니다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/mqtt/topic-convention.md",
+      "old_path": "docs/mqtt/topic-convention.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "0dd8fa2da22c85ed3d1ed3fc4c3936e3a86b5eb1",
+  "id": 2107361,
+  "merge_request_id": 914484,
+  "patch_id_sha": "d1117e496d57e6260514722cbef3cbaa3aa083d5",
+  "real_size": "6",
+  "start_commit_sha": "543d7b9ec6bd40fb10761d152f7dcb639b20b37d",
+  "state": "collected"
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T23:15:07.000+09:00",
+    "committed_date": "2026-08-02T23:15:07.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T23:15:07.000+09:00",
+    "extended_trailers": {},
+    "id": "99157dda61e28f2c253de832425e831313caf1c1",
+    "message": "Merge branch 'fe/feat/S15P11E102-229-ui-cleanup' into 'fe-develop'\n\nrefactor: 미구현·목업 기능 UI 숨김 (사이드바·대화정보 읽기전용·복약 토글)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!144",
+    "parent_ids": [
+      "85ae0c85489fdf5dcf68a0b9f0e65c9e712c08c0",
+      "450b05df1d9db145d8cc67d436b2d17c1de62d09"
+    ],
+    "short_id": "99157dda",
+    "title": "Merge branch 'fe/feat/S15P11E102-229-ui-cleanup' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/99157dda61e28f2c253de832425e831313caf1c1"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T23:15:07.000+09:00",
+    "committed_date": "2026-08-02T23:15:07.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T23:15:07.000+09:00",
+    "extended_trailers": {},
+    "id": "450b05df1d9db145d8cc67d436b2d17c1de62d09",
+    "message": "refactor: 미구현·목업 기능 UI 숨김 (사이드바·대화정보 읽기전용·복약 토글)\n",
+    "parent_ids": [
+      "85ae0c85489fdf5dcf68a0b9f0e65c9e712c08c0"
+    ],
+    "short_id": "450b05df",
+    "title": "refactor: 미구현·목업 기능 UI 숨김 (사이드바·대화정보 읽기전용·복약 토글)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/450b05df1d9db145d8cc67d436b2d17c1de62d09"
+  }
+]

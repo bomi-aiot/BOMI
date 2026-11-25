@@ -1,0 +1,158 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-06T09:11:10.000+09:00",
+    "committed_date": "2026-08-06T09:11:10.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-06T09:11:10.000+09:00",
+    "extended_trailers": {},
+    "id": "2ad474b69c621f4a17e94b1d4d4698159751256c",
+    "message": "Merge branch 'be/feat/S15P11E102-340-robot-safety-recovery' into 'be-develop'\n\nfeat: S15P11E102-340 로봇 안전 복구와 시나리오 시작 정책 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!234",
+    "parent_ids": [
+      "39fd56d5dcdde5c655b49d54b02a767ed200890b",
+      "eb4fd9287eab22da8dbc0920384df512eea9c1cb"
+    ],
+    "short_id": "2ad474b6",
+    "title": "Merge branch 'be/feat/S15P11E102-340-robot-safety-recovery' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2ad474b69c621f4a17e94b1d4d4698159751256c"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-06T09:11:10.000+09:00",
+    "committed_date": "2026-08-06T09:11:10.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-06T09:11:10.000+09:00",
+    "extended_trailers": {},
+    "id": "eb4fd9287eab22da8dbc0920384df512eea9c1cb",
+    "message": "feat: S15P11E102-340 로봇 안전 복구와 시나리오 시작 정책 추가\n",
+    "parent_ids": [
+      "39fd56d5dcdde5c655b49d54b02a767ed200890b"
+    ],
+    "short_id": "eb4fd928",
+    "title": "feat: S15P11E102-340 로봇 안전 복구와 시나리오 시작 정책 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/eb4fd9287eab22da8dbc0920384df512eea9c1cb"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-06T07:23:06.000+09:00",
+    "committed_date": "2026-08-06T07:23:06.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-06T07:23:06.000+09:00",
+    "extended_trailers": {},
+    "id": "39fd56d5dcdde5c655b49d54b02a767ed200890b",
+    "message": "Merge branch 'S15P11E102-348-be-후보취소' into 'be-develop'\n\n[BE](api) S15P11E102-348 fact_candidate 취소 엔드포인트 — '기억하지 마'의 서버 절반\n\nSee merge request s15-webmobile3-sub1/S15P11E102!232",
+    "parent_ids": [
+      "5cb4c922413c6b4283d15437594b573f4401422e",
+      "d9e0b822c6c65b8ee9b424ca15b457de77885b21"
+    ],
+    "short_id": "39fd56d5",
+    "title": "Merge branch 'S15P11E102-348-be-후보취소' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/39fd56d5dcdde5c655b49d54b02a767ed200890b"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-06T07:23:06.000+09:00",
+    "committed_date": "2026-08-06T07:23:06.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-06T07:23:06.000+09:00",
+    "extended_trailers": {},
+    "id": "d9e0b822c6c65b8ee9b424ca15b457de77885b21",
+    "message": "[BE](api) S15P11E102-348 fact_candidate 취소 엔드포인트 — '기억하지 마'의 서버 절반\n",
+    "parent_ids": [
+      "5cb4c922413c6b4283d15437594b573f4401422e"
+    ],
+    "short_id": "d9e0b822",
+    "title": "[BE](api) S15P11E102-348 fact_candidate 취소 엔드포인트 — '기억하지 마'의 서버 절반",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d9e0b822c6c65b8ee9b424ca15b457de77885b21"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-06T07:11:03.000+09:00",
+    "committed_date": "2026-08-06T07:11:03.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-06T07:11:03.000+09:00",
+    "extended_trailers": {},
+    "id": "5cb4c922413c6b4283d15437594b573f4401422e",
+    "message": "Merge branch 'S15P11E102-347-be-프로필주소' into 'be-develop'\n\n[BE](schema) S15P11E102-347 프로필에 집 주소를 싣는다 — '오늘 날씨 어때?'의 기본 지역\n\nSee merge request s15-webmobile3-sub1/S15P11E102!231",
+    "parent_ids": [
+      "e21315c8da882510deb28297f67f6addb50c2702",
+      "c3ce0c029c50072ffbe99c6e3f1a4d01acc0f18a"
+    ],
+    "short_id": "5cb4c922",
+    "title": "Merge branch 'S15P11E102-347-be-프로필주소' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5cb4c922413c6b4283d15437594b573f4401422e"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-06T07:11:03.000+09:00",
+    "committed_date": "2026-08-06T07:11:03.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-06T07:11:03.000+09:00",
+    "extended_trailers": {},
+    "id": "c3ce0c029c50072ffbe99c6e3f1a4d01acc0f18a",
+    "message": "[BE](schema) S15P11E102-347 프로필에 집 주소를 싣는다 — '오늘 날씨 어때?'의 기본 지역\n",
+    "parent_ids": [
+      "e21315c8da882510deb28297f67f6addb50c2702"
+    ],
+    "short_id": "c3ce0c02",
+    "title": "[BE](schema) S15P11E102-347 프로필에 집 주소를 싣는다 — '오늘 날씨 어때?'의 기본 지역",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c3ce0c029c50072ffbe99c6e3f1a4d01acc0f18a"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-06T04:01:56.000+09:00",
+    "committed_date": "2026-08-06T04:01:56.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-06T04:01:56.000+09:00",
+    "extended_trailers": {},
+    "id": "e21315c8da882510deb28297f67f6addb50c2702",
+    "message": "Merge branch 'work-be-rag-hardening' into 'be-develop'\n\n[BE](RAG) 검색 실행 계약·Qdrant 정합성·관측성·교차 E2E 강화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!228",
+    "parent_ids": [
+      "4d548730fd2953a2d94b7bdf89b9a5838491d175",
+      "0436b719527dc4cbc5ac700cd643e60ef4f8769e"
+    ],
+    "short_id": "e21315c8",
+    "title": "Merge branch 'work-be-rag-hardening' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e21315c8da882510deb28297f67f6addb50c2702"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-06T04:01:56.000+09:00",
+    "committed_date": "2026-08-06T04:01:56.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-06T04:01:56.000+09:00",
+    "extended_trailers": {},
+    "id": "0436b719527dc4cbc5ac700cd643e60ef4f8769e",
+    "message": "[BE](RAG) 검색 실행 계약·Qdrant 정합성·관측성·교차 E2E 강화\n",
+    "parent_ids": [
+      "4d548730fd2953a2d94b7bdf89b9a5838491d175"
+    ],
+    "short_id": "0436b719",
+    "title": "[BE](RAG) 검색 실행 계약·Qdrant 정합성·관측성·교차 E2E 강화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0436b719527dc4cbc5ac700cd643e60ef4f8769e"
+  }
+]

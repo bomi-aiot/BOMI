@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T15:34:23.000+09:00",
+    "committed_date": "2026-07-20T15:34:23.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T15:34:23.000+09:00",
+    "extended_trailers": {},
+    "id": "d9b004090f97be111d172bbdff08638134126084",
+    "message": "feat: [S15P11E102-59] 운영 배포 검증 자동화\n",
+    "parent_ids": [
+      "dc7cd1e3fbc11fb50c163ebf235e4ded9f96b8c8"
+    ],
+    "short_id": "d9b00409",
+    "title": "feat: [S15P11E102-59] 운영 배포 검증 자동화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d9b004090f97be111d172bbdff08638134126084"
+  }
+]

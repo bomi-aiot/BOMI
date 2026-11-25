@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T01:32:18.000+09:00",
+    "committed_date": "2026-08-08T01:32:18.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T01:32:18.000+09:00",
+    "extended_trailers": {},
+    "id": "993a507c6acf0e316feb5e380ae70f347630a71f",
+    "message": "[INFRA] 운영자 로봇 제어 콘솔 자동 배포 구성\n",
+    "parent_ids": [
+      "52c872279780b35880d12ea048fdf11098fdb7f7"
+    ],
+    "short_id": "993a507c",
+    "title": "[INFRA] 운영자 로봇 제어 콘솔 자동 배포 구성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/993a507c6acf0e316feb5e380ae70f347630a71f"
+  }
+]

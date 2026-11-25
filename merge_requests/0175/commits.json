@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-04T15:02:24.000+09:00",
+    "committed_date": "2026-08-04T15:02:24.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-04T15:02:24.000+09:00",
+    "extended_trailers": {},
+    "id": "b0ce9177af63bb31c4ca8db5f197219a4a9ec3d6",
+    "message": "[IoT](Raspberry-Pi) refactor: 온습도 센서 source ID에서 일련번호 제거\n",
+    "parent_ids": [
+      "4060abd27a690893ae7d993928e75c8d6e5a4cd5"
+    ],
+    "short_id": "b0ce9177",
+    "title": "[IoT](Raspberry-Pi) refactor: 온습도 센서 source ID에서 일련번호 제거",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b0ce9177af63bb31c4ca8db5f197219a4a9ec3d6"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-04T12:28:13.000+09:00",
+    "committed_date": "2026-08-04T12:28:13.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-04T12:28:13.000+09:00",
+    "extended_trailers": {},
+    "id": "4060abd27a690893ae7d993928e75c8d6e5a4cd5",
+    "message": "[IoT](Raspberry Pi) feat: DHT11 온습도 MQTT 이벤트 발행기 추가\n",
+    "parent_ids": [
+      "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5"
+    ],
+    "short_id": "4060abd2",
+    "title": "[IoT](Raspberry Pi) feat: DHT11 온습도 MQTT 이벤트 발행기 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4060abd27a690893ae7d993928e75c8d6e5a4cd5"
+  }
+]

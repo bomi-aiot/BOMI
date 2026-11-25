@@ -1,0 +1,457 @@
+[
+  {
+    "id": "288de15991057991db57f9fe9b5ecc649cd6319c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "requested review from @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T12:15:12.553+09:00",
+        "id": 2674605,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T12:15:12.559+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "3062e3c9f1433d943d46d675b775c464b40df9db",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "assigned to @gcodms56",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T12:15:12.588+09:00",
+        "id": 2674606,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T12:15:12.600+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "bda76f1e903c7e53b5eef5c459241a75619a0e4e",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "<p>changed title from <code class=\"idiff\"><span class=\"idiff left deletion\">feat : [</span>S15P11E102-42<span class=\"idiff right deletion\">]</span> 키보드 기반 로봇 원격 주행 제어 구현</code> to <code class=\"idiff\"><span class=\"idiff left right addition\">[ROBOT] </span>S15P11E102-42 키보드 기반 로봇 원격 주행 제어 구현</code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T12:16:53.529+09:00",
+        "id": 2674610,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T12:16:53.534+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "a5d9cf305c394e9a8c38d1d1a81b11249d28c9b7",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T12:17:57.449+09:00",
+        "id": 2674612,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T12:17:57.453+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "841c2c50d0646c35cc469c66e1d21d7daeb1d291",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "<p>changed title from <code class=\"idiff\">[ROBOT] S15P11E102-42 <span class=\"idiff left right deletion\">키보드 기반 로봇 원격 주행 제어 구현</span></code> to <code class=\"idiff\">[ROBOT] S15P11E102-42 <span class=\"idiff left right addition\">(ROS 2) 키보드 기반 주행 명령 발행 및 Mock 드라이버 검증</span></code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T14:20:54.840+09:00",
+        "id": 2674998,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T14:20:54.844+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "cc0e6482662f19afe2d864401cddc9cb5d9535ed",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T14:20:54.877+09:00",
+        "id": 2674999,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T14:20:54.881+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e239be7bcf51298d810ae51f01e3f19c4a95b336",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "<p>changed title from <code class=\"idiff\">[ROBOT] S15P11E102-42 <span class=\"idiff left right deletion\">(ROS 2) </span>키보드 기반 주행 명령 발행 및 Mock 드라이버 검증</code> to <code class=\"idiff\">[ROBOT] <span class=\"idiff left right addition\">(ROS 2) </span>S15P11E102-42 키보드 기반 주행 명령 발행 및 Mock 드라이버 검증</code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T14:26:25.973+09:00",
+        "id": 2675018,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T14:26:25.977+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "6bed3568b7aa005ed6882dbd3b3a40a4192ad4dd",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T14:26:26.008+09:00",
+        "id": 2675019,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T14:26:26.013+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "19523245f8acba01dff5cee0d74e55036c25fef1",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T14:28:14.280+09:00",
+        "id": 2675028,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T14:28:14.285+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "fd65f74cc9ed55079ec01b2198e429c3f92d6c88",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T14:38:00.890+09:00",
+        "id": 2675044,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T14:38:00.894+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "da58ba35513d5abdaea089f3effaac468d9b3e74",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "확인했습니다!!",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T14:44:35.020+09:00",
+        "id": 2675068,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-22T14:44:35.020+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d4fd3f851ed4f37fc07cef54abfe7a6e1e258375",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T14:44:35.170+09:00",
+        "id": 2675069,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T14:44:35.181+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "0864b531c003ecd710334926ce5044ec4f8c1490",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "mentioned in commit e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T15:01:22.414+09:00",
+        "id": 2675134,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906953,
+        "noteable_iid": 23,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T15:01:22.480+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

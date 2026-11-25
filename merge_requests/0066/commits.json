@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T12:14:26.000+09:00",
+    "committed_date": "2026-07-27T12:20:06.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T12:20:06.000+09:00",
+    "extended_trailers": {},
+    "id": "438ab8782a600f6f9cc233d245e280b9c8629949",
+    "message": "[BE](test) S15P11E102-127 OpenAPI 문서 테스트를 백엔드 API 그룹 설정에 맞게 갱신\n",
+    "parent_ids": [
+      "e92998e7eecf1f78e2a22e761f694a8d0a402118"
+    ],
+    "short_id": "438ab878",
+    "title": "[BE](test) S15P11E102-127 OpenAPI 문서 테스트를 백엔드 API 그룹 설정에 맞게 갱신",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/438ab8782a600f6f9cc233d245e280b9c8629949"
+  }
+]

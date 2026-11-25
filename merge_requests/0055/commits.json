@@ -1,0 +1,119 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-26T21:32:07.000+09:00",
+    "committed_date": "2026-07-26T21:32:07.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-26T21:32:07.000+09:00",
+    "extended_trailers": {},
+    "id": "a927076ae1be8dfd3434927d3af03e4c2915e97b",
+    "message": "Merge branch 'be/feat/S15P11E102-125-core-entities' into 'be-develop'\n\n[BE] S15P11E102-125 Conversation 제외 코어 도메인 JPA 엔티티 최초 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!53",
+    "parent_ids": [
+      "286bd958a7119ffec14d444148045faef44d9077",
+      "9bce57b7167106c3038f35e62677a4450f818739"
+    ],
+    "short_id": "a927076a",
+    "title": "Merge branch 'be/feat/S15P11E102-125-core-entities' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a927076ae1be8dfd3434927d3af03e4c2915e97b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-26T21:32:06.000+09:00",
+    "committed_date": "2026-07-26T21:32:06.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-26T21:32:06.000+09:00",
+    "extended_trailers": {},
+    "id": "9bce57b7167106c3038f35e62677a4450f818739",
+    "message": "[BE] S15P11E102-125 Conversation 제외 코어 도메인 JPA 엔티티 최초 구현\n",
+    "parent_ids": [
+      "286bd958a7119ffec14d444148045faef44d9077"
+    ],
+    "short_id": "9bce57b7",
+    "title": "[BE] S15P11E102-125 Conversation 제외 코어 도메인 JPA 엔티티 최초 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9bce57b7167106c3038f35e62677a4450f818739"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-07-23T20:49:03.000+09:00",
+    "committed_date": "2026-07-23T20:49:03.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-07-23T20:49:03.000+09:00",
+    "extended_trailers": {},
+    "id": "286bd958a7119ffec14d444148045faef44d9077",
+    "message": "Merge branch 'S15P11E102-84-db-erd-구조-결정-및-작성' into 'be-develop'\n\n[DB](문서): [S15P11E102-84] 온보딩·휴식·온습도 데이터 설계 반영 및 컬럼정의서\n\nSee merge request s15-webmobile3-sub1/S15P11E102!42",
+    "parent_ids": [
+      "d45dc447b0c6bc43edeadd3120e9df7348846f45",
+      "8ce0f0343e969e704fcaa704157fe6eaecc91274"
+    ],
+    "short_id": "286bd958",
+    "title": "Merge branch 'S15P11E102-84-db-erd-구조-결정-및-작성' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/286bd958a7119ffec14d444148045faef44d9077"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-07-23T20:49:03.000+09:00",
+    "committed_date": "2026-07-23T20:49:03.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-07-23T20:49:03.000+09:00",
+    "extended_trailers": {},
+    "id": "8ce0f0343e969e704fcaa704157fe6eaecc91274",
+    "message": "[DB](문서): [S15P11E102-84] 온보딩·휴식·온습도 데이터 설계 반영 및 컬럼정의서\n",
+    "parent_ids": [
+      "d45dc447b0c6bc43edeadd3120e9df7348846f45"
+    ],
+    "short_id": "8ce0f034",
+    "title": "[DB](문서): [S15P11E102-84] 온보딩·휴식·온습도 데이터 설계 반영 및 컬럼정의서",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8ce0f0343e969e704fcaa704157fe6eaecc91274"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-23T12:43:26.000+09:00",
+    "committed_date": "2026-07-23T12:43:26.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-23T12:43:26.000+09:00",
+    "extended_trailers": {},
+    "id": "d45dc447b0c6bc43edeadd3120e9df7348846f45",
+    "message": "Merge branch 'S15P11E102-84-db-erd-구조-결정-및-작성' into 'be-develop'\n\n[DB](erd) S15P11E102-84 1차 ERD 및 연계 계약 정비\n\nSee merge request s15-webmobile3-sub1/S15P11E102!40",
+    "parent_ids": [
+      "59bdea5e9f3d01592924a309c72eaa3bbb5c4e06",
+      "a09957edae1dfd90ff9abfed07c004e7a0ae41b4"
+    ],
+    "short_id": "d45dc447",
+    "title": "Merge branch 'S15P11E102-84-db-erd-구조-결정-및-작성' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d45dc447b0c6bc43edeadd3120e9df7348846f45"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-07-23T12:43:26.000+09:00",
+    "committed_date": "2026-07-23T12:43:26.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-23T12:43:26.000+09:00",
+    "extended_trailers": {},
+    "id": "a09957edae1dfd90ff9abfed07c004e7a0ae41b4",
+    "message": "[DB](erd) S15P11E102-84 1차 ERD 및 연계 계약 정비\n",
+    "parent_ids": [
+      "59bdea5e9f3d01592924a309c72eaa3bbb5c4e06"
+    ],
+    "short_id": "a09957ed",
+    "title": "[DB](erd) S15P11E102-84 1차 ERD 및 연계 계약 정비",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a09957edae1dfd90ff9abfed07c004e7a0ae41b4"
+  }
+]

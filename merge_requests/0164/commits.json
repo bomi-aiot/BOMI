@@ -1,0 +1,59 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-03T23:16:06.000+09:00",
+    "committed_date": "2026-08-03T23:16:06.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-03T23:16:06.000+09:00",
+    "extended_trailers": {},
+    "id": "11b488563ceb4a7071bd2455aa72ea043cd8b9f0",
+    "message": "feat: wellness check scenario with start guard and e2e tooling\n",
+    "parent_ids": [
+      "2ad0e5509877845d6c599fb2acf069271bcece7f"
+    ],
+    "short_id": "11b48856",
+    "title": "feat: wellness check scenario with start guard and e2e tooling",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/11b488563ceb4a7071bd2455aa72ea043cd8b9f0"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-03T22:11:22.000+09:00",
+    "committed_date": "2026-08-03T22:11:22.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-03T22:11:22.000+09:00",
+    "extended_trailers": {},
+    "id": "2ad0e5509877845d6c599fb2acf069271bcece7f",
+    "message": "feat: start wellness check scenario when ambient exceeds thresholds\n",
+    "parent_ids": [
+      "34bb4746c7fd6b5c5c756040f35a725b87f6fe14"
+    ],
+    "short_id": "2ad0e550",
+    "title": "feat: start wellness check scenario when ambient exceeds thresholds",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2ad0e5509877845d6c599fb2acf069271bcece7f"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-03T22:01:25.000+09:00",
+    "committed_date": "2026-08-03T22:01:25.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-03T22:01:25.000+09:00",
+    "extended_trailers": {},
+    "id": "34bb4746c7fd6b5c5c756040f35a725b87f6fe14",
+    "message": "feat: add scenario start guard with active check and cooldown\n",
+    "parent_ids": [
+      "16bf23dc8bc1623bc3a8a85a8eb03a710942abe2"
+    ],
+    "short_id": "34bb4746",
+    "title": "feat: add scenario start guard with active check and cooldown",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/34bb4746c7fd6b5c5c756040f35a725b87f6fe14"
+  }
+]

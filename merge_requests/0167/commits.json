@@ -1,0 +1,60 @@
+[
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-08-04T10:40:56.000+09:00",
+    "committed_date": "2026-08-04T10:40:56.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-08-04T10:40:56.000+09:00",
+    "extended_trailers": {},
+    "id": "c06e286b350de373a75d2b5f9fafdfbe0606f168",
+    "message": "feat(ai) : 웨이크워드 + 종료조건 설정\n",
+    "parent_ids": [
+      "3fac3fa62105b36af1edb20b07cdd9f4a29e23fb"
+    ],
+    "short_id": "c06e286b",
+    "title": "feat(ai) : 웨이크워드 + 종료조건 설정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c06e286b350de373a75d2b5f9fafdfbe0606f168"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-08-03T18:00:26.000+09:00",
+    "committed_date": "2026-08-03T18:00:26.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-08-03T18:00:26.000+09:00",
+    "extended_trailers": {},
+    "id": "3fac3fa62105b36af1edb20b07cdd9f4a29e23fb",
+    "message": "Merge remote-tracking branch 'origin/ai-develop' into ai/feat/S15P11E102-222-wakeword-stopping-condition\n",
+    "parent_ids": [
+      "0869bd5fdda996bef3695eaa73b0cf6f4c74577b",
+      "99e76ef5fd41ae95e13ac43e8e5ea694c41d9fce"
+    ],
+    "short_id": "3fac3fa6",
+    "title": "Merge remote-tracking branch 'origin/ai-develop' into ai/feat/S15P11E102-222-wakeword-stopping-condition",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3fac3fa62105b36af1edb20b07cdd9f4a29e23fb"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-08-03T17:56:32.000+09:00",
+    "committed_date": "2026-08-03T17:56:32.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-08-03T17:56:32.000+09:00",
+    "extended_trailers": {},
+    "id": "0869bd5fdda996bef3695eaa73b0cf6f4c74577b",
+    "message": "feat(ai): 웨이크워드('보미야') 감지를 대화 루프에 통합 [S15P11E102-222]\n",
+    "parent_ids": [
+      "9d6116f5bc85e52757a3c075504ec5c5eb9cca32"
+    ],
+    "short_id": "0869bd5f",
+    "title": "feat(ai): 웨이크워드('보미야') 감지를 대화 루프에 통합 [S15P11E102-222]",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0869bd5fdda996bef3695eaa73b0cf6f4c74577b"
+  }
+]

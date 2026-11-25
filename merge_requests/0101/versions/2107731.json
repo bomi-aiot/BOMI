@@ -1,0 +1,125 @@
+{
+  "base_commit_sha": "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65",
+  "commits": [
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-07-30T15:58:30.000+09:00",
+      "committed_date": "2026-07-30T15:58:30.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-07-30T15:58:30.000+09:00",
+      "extended_trailers": {},
+      "id": "ffa28317405fc11e810de43138c496579644beeb",
+      "message": "feat(robot): [S15P11E102-194] Nav2 전역 경로 계획에 A* 적용\n",
+      "parent_ids": [
+        "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+      ],
+      "short_id": "ffa28317",
+      "title": "feat(robot): [S15P11E102-194] Nav2 전역 경로 계획에 A* 적용",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ffa28317405fc11e810de43138c496579644beeb"
+    }
+  ],
+  "created_at": "2026-07-30T16:04:33.264+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -282,7 +282,7 @@ planner_server:\n     GridBased:\n       plugin: \"nav2_navfn_planner/NavfnPlanner\"\n       tolerance: 0.5\n-      use_astar: false\n+      use_astar: true\n       allow_unknown: true\n \n smoother_server:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/config/nav2_safe_params.yaml",
+      "old_path": "robot/ros2_ws/src/core/config/nav2_safe_params.yaml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -70,4 +70,4 @@ def main(args=None):\n \n \n if __name__ == '__main__':\n-    main()\n\\ No newline at end of file\n+    main()\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/core/joy_cmd_filter.py",
+      "old_path": "robot/ros2_ws/src/core/core/joy_cmd_filter.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -45,4 +45,4 @@ def generate_launch_description():\n             ],\n             output='screen',\n         ),\n-    ])\n\\ No newline at end of file\n+    ])\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/launch/joystick_teleop.launch.py",
+      "old_path": "robot/ros2_ws/src/core/launch/joystick_teleop.launch.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -59,4 +59,4 @@ def generate_launch_description():\n             ],\n             output='screen',\n         ),\n-    ])\n\\ No newline at end of file\n+    ])\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/launch/manual_control.launch.py",
+      "old_path": "robot/ros2_ws/src/core/launch/manual_control.launch.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,22 @@\n+\"\"\"Nav2 전역 경로 계획기 설정을 검증한다.\"\"\"\n+\n+from pathlib import Path\n+\n+import yaml\n+\n+\n+def test_navfn_planner_uses_astar():\n+    \"\"\"전역 NavFn 경로 계획기가 A* 탐색을 사용하도록 설정됐는지 확인한다.\"\"\"\n+    config_path = (\n+        Path(__file__).resolve().parents[1]\n+        / \"config\"\n+        / \"nav2_safe_params.yaml\"\n+    )\n+\n+    with config_path.open(\"r\", encoding=\"utf-8\") as config_file:\n+        config = yaml.safe_load(config_file)\n+\n+    grid_based = config[\"planner_server\"][\"ros__parameters\"][\"GridBased\"]\n+\n+    assert grid_based[\"plugin\"] == \"nav2_navfn_planner/NavfnPlanner\"\n+    assert grid_based[\"use_astar\"] is True\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ros2_ws/src/core/test/test_nav2_planner_config.py",
+      "old_path": "robot/ros2_ws/src/core/test/test_nav2_planner_config.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -53,4 +53,4 @@ setup(\n             'nav2_waypoint_patrol = core.nav2_waypoint_patrol:main',\n         ],\n     },\n-)\n\\ No newline at end of file\n+)\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/setup.py",
+      "old_path": "robot/ros2_ws/src/core/setup.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -25,7 +25,7 @@ Ubuntu 22.04, ROS 2 Humble, Python 3.10을 기준으로 하는 로봇 워크스\n \n ## SLAM 지도 기반 waypoint 순찰\n \n-`nav2_waypoint_patrol`은 SLAM으로 생성한 지도 위의 고정 지점들을 Nav2 목표로 순서대로 보내는 노드입니다. 이 노드는 모터를 직접 제어하지 않고, Nav2의 `navigate_to_pose` 액션 서버에 목표 pose만 전달합니다. 실제 `/cmd_vel` 생성, 경로 계획과 장애물 회피는 Nav2가 담당합니다.\n+`nav2_waypoint_patrol`은 SLAM으로 생성한 지도 위의 고정 지점들을 Nav2 목표로 순서대로 보내는 노드입니다. 이 노드는 모터를 직접 제어하지 않고, Nav2의 `navigate_to_pose` 액션 서버에 목표 pose만 전달합니다. 전역 경로는 NavFn Planner의 A* 탐색으로 계산하며, 실제 `/cmd_vel` 생성과 장애물 회피는 Nav2가 담당합니다.\n \n 기본 waypoint 예시는 `ros2_ws/src/core/config/room_waypoints.yaml`에 있습니다.\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/README.md",
+      "old_path": "robot/README.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "ffa28317405fc11e810de43138c496579644beeb",
+  "id": 2107731,
+  "merge_request_id": 914617,
+  "patch_id_sha": "9d951a5b5a131db7a12a455b19d6899db9fa44d9",
+  "real_size": "7",
+  "start_commit_sha": "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65",
+  "state": "collected"
+}

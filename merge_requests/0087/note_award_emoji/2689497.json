@@ -1,0 +1,21 @@
+[
+  {
+    "awardable_id": 2689497,
+    "awardable_type": "Note",
+    "created_at": "2026-07-29T11:09:22.412+09:00",
+    "id": 65310,
+    "name": "ok_hand",
+    "updated_at": "2026-07-29T11:09:22.412+09:00",
+    "url": null,
+    "user": {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  }
+]

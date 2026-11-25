@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T17:36:30.000+09:00",
+    "committed_date": "2026-08-02T17:36:30.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T17:36:30.000+09:00",
+    "extended_trailers": {},
+    "id": "aa2de60e1a9224f02391e1cc840a57cc93fcab5b",
+    "message": "[AI](infra) S15P11E102-232 런타임 배선 — 만든 것을 실제로 돌게 한다\n\n## 무엇을 발견했나\n\n200~211 에서 만든 것이 **실행 경로에 하나도 연결되어 있지 않았다.**\n\nmain.py 가 띄우는 것은 ConversationPipeline — 200번 이전부터 있던 옛 입력 루프이고\nSTT → LLM → TTS 를 직접 부른다. build_graph, build_scheduler, build_door_subscriber,\nBackendGuardianNotifier 를 아무도 호출하지 않았다.\n\n즉 로봇을 켜면 게이트도, 침묵 사다리도, 현관도, 트리아지도, 온보딩도, 보호자 알림도\n전혀 동작하지 않았다. 테스트 434건은 전부 모듈을 직접 불러 검증한 것이다.\n\n각 티켓 MR 에 \"부트스트랩이 아직 호출하지 않습니다\"라고 조각조각 적혀 있었지만,\n그것들을 합치면 런타임 전체가 미연결이라는 뜻이었다. 그 한 문장을 지금까지 말하지\n않았다.\n\n## 무엇을 했나\n\nbootstrap.py 신설. 새 기능은 없고 전부 잇기만 한다.\n\n- 그래프 컴파일 + checkpointer\n- 재생기 주입 (TTS + 오디오 출력 + 에코 가드)\n- 대화 적재 클라이언트 주입\n- 스케줄러 시작 (침묵 사다리·현관 감시·일정·계약·outbox)\n- 현관 MQTT 구독 시작\n- runtime_state 에서 재부팅 전 상태 복원\n- 입력 루프: 캡처 → STT → 그래프\n\nmain.py 가 기본으로 그래프 경로를 띄운다. --legacy 또는 USE_GRAPH_RUNTIME=false 로\n옛 경로로 되돌릴 수 있다 — 실기에서 문제가 나면 즉시 되돌려야 하는데, 그 되돌리기가\n코드 수정이면 현장에서 못 한다.\n\n## 판단이 필요했던 것들\n\n**SENIOR_ID 가 없으면 기동하지 않는다.** thread_id 가 곧 어르신 id 이고, 임의의\n기본값으로 시작하면 그 값으로 상태가 쌓인다. 나중에 진짜 id 로 바꾸는 순간 그동안의\n사다리와 재실 기록이 통째로 사라진다.\n\n**보호자 채널 기본값을 바꿨다.** outbox_flush 가 LoggingGuardianNotifier 를 쓰고\n있어서 T1 이 로그로만 나가고 아무에게도 도달하지 않았다. 큐는 정상으로 보이고\n보호자는 아무것도 못 받는 — 조용한 실패의 교과서적인 모양이다.\n\n**--once 는 배경 작업을 띄우지 않는다.** 한 턴만 보려는 실행에 스케줄러가 뜨면\n정리되기 전에 틱이 돌아 제안이 큐에 남고, 다음 실행이 그것을 물려받는다.\n\n**배경 작업이 죽어도 대화는 뜬다.** 스케줄러가 없으면 능동 발화가 사라질 뿐이고,\n브로커가 없으면 현관 신호가 없을 뿐이다. 둘 다 반응형 대화를 막지 않는다.\n\n## 구현 중 걸린 것\n\napp.update_state 가 상태만 쓰는 게 아니라 그래프를 한 번 돌린다. 기동하자마자\ntrigger_type 없는 턴이 실행돼 route_ingress 가 KeyError 로 죽었다.\nas_node=\"emit\"(END 로만 이어지는 종단 노드)로 지정해 실행 없이 상태만 앉힌다.\n\n## 검증\n\n- pytest 434 passed (신규 18건), ruff All checks passed\n- 기존 main 테스트 4건은 옛 경로 검증이므로 --legacy 를 붙였다. 되돌리기 경로가\n  살아 있다는 것 자체가 검증할 가치가 있다\n\n## 남은 것\n\n실기 미검증. 이 티켓은 233(실기 통합 점검)의 전제조건이고, 대역으로만 맞물려 있던\n것들이 진짜로 맞물리는지는 마이크 앞에서 처음 드러난다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "3b0b71eb221772689fe68005f225415da048c51d"
+    ],
+    "short_id": "aa2de60e",
+    "title": "[AI](infra) S15P11E102-232 런타임 배선 — 만든 것을 실제로 돌게 한다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aa2de60e1a9224f02391e1cc840a57cc93fcab5b"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T17:29:24.000+09:00",
+    "committed_date": "2026-08-02T17:29:24.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T17:29:24.000+09:00",
+    "extended_trailers": {},
+    "id": "3b0b71eb221772689fe68005f225415da048c51d",
+    "message": "WIP(232) 런타임 배선 모듈 — 입력 루프·스케줄러·재생기·복원\n\n우선순위 조정으로 212/218/230 을 먼저 진행한다. 이 커밋은 작업 보존용이며\nmain.py 연결과 테스트가 남아 있다.\n",
+    "parent_ids": [
+      "5935459ade7beacbeb733c3168826a09a8657d7a"
+    ],
+    "short_id": "3b0b71eb",
+    "title": "WIP(232) 런타임 배선 모듈 — 입력 루프·스케줄러·재생기·복원",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3b0b71eb221772689fe68005f225415da048c51d"
+  }
+]

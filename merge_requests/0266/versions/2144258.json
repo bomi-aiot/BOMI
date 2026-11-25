@@ -1,0 +1,47 @@
+{
+  "base_commit_sha": "993a507c6acf0e316feb5e380ae70f347630a71f",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-08T01:47:17.000+09:00",
+      "committed_date": "2026-08-08T01:47:17.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-08T01:47:17.000+09:00",
+      "extended_trailers": {},
+      "id": "ab4330d58dea59e9c44bb52c75b3458ec9cf8a5a",
+      "message": "[INFRA] 운영 콘솔 로컬 포트 게시 네트워크 수정\n",
+      "parent_ids": [
+        "993a507c6acf0e316feb5e380ae70f347630a71f"
+      ],
+      "short_id": "ab4330d5",
+      "title": "[INFRA] 운영 콘솔 로컬 포트 게시 네트워크 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ab4330d58dea59e9c44bb52c75b3458ec9cf8a5a"
+    }
+  ],
+  "created_at": "2026-08-08T01:48:32.377+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -249,6 +249,9 @@ services:\n       - no-new-privileges:true\n     networks:\n       - backend-net\n+      # backend-net is internal-only. A non-internal network is also required for\n+      # Docker to activate the loopback-only published port above.\n+      - proxy-net\n \n   frontend:\n     build:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "ab4330d58dea59e9c44bb52c75b3458ec9cf8a5a",
+  "id": 2144258,
+  "merge_request_id": 927126,
+  "patch_id_sha": "764954ac0b1d269f866b7358ca07388d9c8dc352",
+  "real_size": "1",
+  "start_commit_sha": "eaa2208e71c2fb633cdaa24442d38ac177bb75d2",
+  "state": "collected"
+}

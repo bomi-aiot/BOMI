@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "15",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-01T16:53:28.481+09:00",
+  "description": "## 개요\n가디언 웹 P0 두 화면(대시보드·확인요청)의 백엔드 API를 구현합니다.\nFE가 정의한 응답 계약(FactCandidateDto)에 맞춰 엔드포인트를 추가했습니다.\n신규 DB 마이그레이션 0건 — 기존 스키마(fact_candidate/care_record/robot/conversation_summary/memory) 위에 구현.\n\n## 추가된 API\n- `GET /api/v1/guardian/dashboard` — 로봇/일정/복약/확인요청/최근기억 집계\n- `GET /api/v1/confirmation-requests` — 대기 상태 확인요청 목록\n- `POST /api/v1/confirmation-requests/{id}/resolve` — CONFIRM/EDIT/REJECT/REASK + materialize(memory/care_record 생성)\n- `POST /api/v1/confirmation-requests/{id}/undo` — 처리 되돌리기(인메모리 스냅샷)\n\n## 주요 구현\n- `guardian/` — 대시보드 컨트롤러·서비스·DTO\n- `fact/web/` — 확인요청 컨트롤러·서비스 + 공유 계층(FactCandidateDto, 문구 생성기, 매퍼)\n- 리포지토리 조회 메서드 추가(AppUser/CareRecord/FactCandidate/Memory/ConversationSummary)\n- 단일 어르신 전제(P0): user_type='SENIOR' 로 해석, 경로에 elderId 없음\n\n## 검토 포인트 / 한계\n- 확인요청 title/summary/question/evidence는 DB 컬럼이 아니라 서버 생성 문구(템플릿)\n- undo는 P0 단순화: 상태를 NEEDS_CONFIRMATION으로 복원, 스냅샷은 세션성(인메모리)\n- PROFILE/CARE_RELATIONSHIP 대상은 P0에서 materialize 생략(CONFIRMED까지만)\n\n## 테스트\n- 로컬 `./gradlew compileJava` 통과\n- 데이터 검증은 시드(seed-kim-sunja.sql) 기준\n\nJira: S15P11E102-221",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "5d59e70155a2d35dcbe5097a3754cf3443629791",
+    "head_sha": "c2e58511a4dd41d16fddfe31d3472133601f8105",
+    "start_sha": "5d59e70155a2d35dcbe5097a3754cf3443629791"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 917265,
+  "iid": 113,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "7aaaade00c8745514d36d51c0018058cdf99e2bc",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-01T16:53:49.354+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-01T16:53:29.596+09:00",
+  "project_id": 1373900,
+  "reference": "!113",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!113",
+    "relative": "!113",
+    "short": "!113"
+  },
+  "reviewers": [],
+  "sha": "c2e58511a4dd41d16fddfe31d3472133601f8105",
+  "should_remove_source_branch": true,
+  "source_branch": "be/feat/S15P11E102-221-p0-guardian-api",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "81e227caf22b3ce59718767069887408b9992e35",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE] S15P11E102-221 P0 가디언 API 구현 (대시보드·확인요청)",
+  "updated_at": "2026-08-01T16:53:49.569+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/113",
+  "work_in_progress": false
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-21T12:16:01.000+09:00",
+    "committed_date": "2026-07-21T12:44:25.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-21T12:44:25.000+09:00",
+    "extended_trailers": {},
+    "id": "a38fc806d7455af630c68f895c010d952a8ae766",
+    "message": "docs(be): [S15P11E102-63] 귀가 환영 시나리오 통신 계약 정의\n",
+    "parent_ids": [
+      "c90a04cbc0655290fabb7290e235ef687e8323ce"
+    ],
+    "short_id": "a38fc806",
+    "title": "docs(be): [S15P11E102-63] 귀가 환영 시나리오 통신 계약 정의",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a38fc806d7455af630c68f895c010d952a8ae766"
+  }
+]

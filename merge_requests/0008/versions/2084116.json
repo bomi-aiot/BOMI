@@ -1,0 +1,227 @@
+{
+  "base_commit_sha": "d3c5d41006191fe3465cd022c389c97e7c872adb",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T16:24:36.000+09:00",
+      "committed_date": "2026-07-20T16:24:36.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T16:24:36.000+09:00",
+      "extended_trailers": {},
+      "id": "1f9601343ee3b63f8afe942651d497a5517df13c",
+      "message": "fix: [S15P11E102-60] Jenkins secrets 디렉터리 마운트\n",
+      "parent_ids": [
+        "7cfd330e6ed74ba66a038a74c4faa826594a2696"
+      ],
+      "short_id": "1f960134",
+      "title": "fix: [S15P11E102-60] Jenkins secrets 디렉터리 마운트",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1f9601343ee3b63f8afe942651d497a5517df13c"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T16:20:23.000+09:00",
+      "committed_date": "2026-07-20T16:20:23.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T16:20:23.000+09:00",
+      "extended_trailers": {},
+      "id": "7cfd330e6ed74ba66a038a74c4faa826594a2696",
+      "message": "fix: [S15P11E102-60] Jenkins 실행 노드 명시\n",
+      "parent_ids": [
+        "10c340ddde77f19589bbcac4d7004453bf6a4e9c"
+      ],
+      "short_id": "7cfd330e",
+      "title": "fix: [S15P11E102-60] Jenkins 실행 노드 명시",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7cfd330e6ed74ba66a038a74c4faa826594a2696"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T15:57:32.000+09:00",
+      "committed_date": "2026-07-20T15:57:32.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T15:57:32.000+09:00",
+      "extended_trailers": {},
+      "id": "10c340ddde77f19589bbcac4d7004453bf6a4e9c",
+      "message": "feat: [S15P11E102-60] Jenkins 배포 Pipeline 추가\n",
+      "parent_ids": [
+        "ef2407cb12c6cf9fb0d84382c7d1ab6d935d4d94"
+      ],
+      "short_id": "10c340dd",
+      "title": "feat: [S15P11E102-60] Jenkins 배포 Pipeline 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/10c340ddde77f19589bbcac4d7004453bf6a4e9c"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T15:50:24.000+09:00",
+      "committed_date": "2026-07-20T15:50:24.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T15:50:24.000+09:00",
+      "extended_trailers": {},
+      "id": "ef2407cb12c6cf9fb0d84382c7d1ab6d935d4d94",
+      "message": "fix: [S15P11E102-60] Jenkins 작업 공간 제한 제거\n",
+      "parent_ids": [
+        "a82b3acfdb9b1ec7d310f02f3b807ac938044787"
+      ],
+      "short_id": "ef2407cb",
+      "title": "fix: [S15P11E102-60] Jenkins 작업 공간 제한 제거",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ef2407cb12c6cf9fb0d84382c7d1ab6d935d4d94"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T15:44:21.000+09:00",
+      "committed_date": "2026-07-20T15:44:21.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T15:44:21.000+09:00",
+      "extended_trailers": {},
+      "id": "a82b3acfdb9b1ec7d310f02f3b807ac938044787",
+      "message": "feat: [S15P11E102-60] Jenkins 운영 컨테이너 구성\n",
+      "parent_ids": [
+        "d3c5d41006191fe3465cd022c389c97e7c872adb"
+      ],
+      "short_id": "a82b3acf",
+      "title": "feat: [S15P11E102-60] Jenkins 운영 컨테이너 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a82b3acfdb9b1ec7d310f02f3b807ac938044787"
+    }
+  ],
+  "created_at": "2026-07-20T16:33:18.778+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,2 @@\n+README.md\n+*.log\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "infra/jenkins/.dockerignore",
+      "old_path": "infra/jenkins/.dockerignore",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "0",
+      "collapsed": false,
+      "deleted_file": true,
+      "diff": "@@ -1 +0,0 @@\n-\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/jenkins/.gitkeep",
+      "old_path": "infra/jenkins/.gitkeep",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,20 @@\n+FROM jenkins/jenkins:2.555.3-jdk21\n+\n+USER root\n+\n+RUN apt-get update \\\n+    && apt-get install --yes --no-install-recommends ca-certificates curl gpg \\\n+    && install -m 0755 -d /etc/apt/keyrings \\\n+    && curl -fsSL https://download.docker.com/linux/debian/gpg \\\n+       -o /etc/apt/keyrings/docker.asc \\\n+    && chmod a+r /etc/apt/keyrings/docker.asc \\\n+    && echo \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian $(. /etc/os-release && echo \"$VERSION_CODENAME\") stable\" \\\n+       > /etc/apt/sources.list.d/docker.list \\\n+    && apt-get update \\\n+    && apt-get install --yes --no-install-recommends docker-ce-cli docker-compose-plugin \\\n+    && rm -rf /var/lib/apt/lists/*\n+\n+USER jenkins\n+\n+COPY --chown=jenkins:jenkins plugins.txt /usr/share/jenkins/ref/plugins.txt\n+RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "infra/jenkins/Dockerfile",
+      "old_path": "infra/jenkins/Dockerfile",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,87 @@\n+# Jenkins 운영 구성\n+\n+Jenkins는 호스트 포트를 직접 공개하지 않고 공용 Nginx의 `/jenkins/` 경로를 통해서만\n+접근합니다. Jenkins 홈은 `/home/ubuntu/bomi/data/jenkins`에 영속화합니다.\n+\n+## 보안 주의사항\n+\n+Jenkins는 Docker socket을 통해 호스트 Docker를 제어합니다. 이 권한은 사실상 EC2의\n+관리자 권한과 동일하므로 Jenkins 관리자와 Pipeline 수정 권한을 최소 인원에게만\n+부여해야 합니다. GitLab Deploy Token, Webhook Secret, 관리자 비밀번호는 Jenkins\n+Credentials 또는 EC2 secrets에만 보관하고 Git에 커밋하지 않습니다.\n+운영 배포 스크립트가 이미지 태그를 원자적으로 갱신할 수 있도록 EC2의 `secrets`\n+디렉터리를 Jenkins에 마운트하므로 Pipeline 열람·수정 권한도 관리자에게만 부여합니다.\n+\n+## EC2 사전 준비\n+\n+```bash\n+sudo install -d -o 1000 -g 1000 -m 700 /home/ubuntu/bomi/data/jenkins\n+\n+stat -c '%g' /var/run/docker.sock\n+```\n+\n+두 번째 명령의 숫자를 `/home/ubuntu/bomi/secrets/production.env`에 설정합니다.\n+\n+```dotenv\n+JENKINS_HOME_DIR=/home/ubuntu/bomi/data/jenkins\n+DOCKER_GID=<docker.sock group ID>\n+```\n+\n+## 이미지 빌드 및 시작\n+\n+```bash\n+cd /home/ubuntu/bomi/deploy/source\n+\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  config --quiet\n+\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  build jenkins\n+\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  up -d --wait --wait-timeout 180 jenkins\n+\n+docker exec bomi-nginx nginx -t\n+docker exec bomi-nginx nginx -s reload\n+```\n+\n+브라우저에서 `https://i15e102.p.ssafy.io/jenkins/`에 접속합니다. 최초 잠금 해제용\n+비밀번호는 다음 명령으로만 확인하고 채팅이나 저장소에 복사하지 않습니다.\n+\n+```bash\n+docker exec bomi-jenkins \\\n+  cat /var/jenkins_home/secrets/initialAdminPassword\n+```\n+\n+설정 마법사에서는 권장 플러그인을 설치하고 별도의 관리자 계정을 생성합니다.\n+Jenkins URL은 `https://i15e102.p.ssafy.io/jenkins/`로 설정합니다.\n+최초 잠금 해제 비밀번호가 터미널 로그나 채팅에 노출되었다면 설정을 마친 직후 새로\n+생성한 관리자 계정만 사용하고 안전한 비밀번호로 관리합니다.\n+\n+## Pipeline 작업공간\n+\n+`Jenkinsfile`은 `/home/ubuntu/bomi/data/jenkins/workspace/bomi-production`을 고정\n+작업공간으로 사용합니다. 이 경로를 컨테이너 안팎에서 동일하게 마운트하여 Docker\n+Compose의 bind mount 경로가 EC2 호스트에서도 정확히 해석되도록 합니다. Pipeline은\n+동시 실행을 금지하고 Compose 검증, 이미지 빌드, 기존 운영 배포 스크립트를 차례로\n+실행합니다.\n+\n+## 상태 및 영속성 확인\n+\n+```bash\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  ps jenkins\n+\n+curl -I https://i15e102.p.ssafy.io/jenkins/login\n+docker port bomi-jenkins\n+sudo ss -lntp | grep -E ':(8080|50000) ' \\\n+  || echo 'OK: Jenkins ports are not published on the host'\n+```\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "infra/jenkins/README.md",
+      "old_path": "infra/jenkins/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,5 @@\n+credentials-binding\n+git\n+gitlab-plugin:1.9.16\n+pipeline-stage-view\n+workflow-aggregator\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "infra/jenkins/plugins.txt",
+      "old_path": "infra/jenkins/plugins.txt",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -89,6 +89,34 @@ server {\n         proxy_read_timeout 60s;\n     }\n \n+    location = /jenkins {\n+        return 301 /jenkins/;\n+    }\n+\n+    location /jenkins/ {\n+        resolver 127.0.0.11 valid=30s ipv6=off;\n+        set $jenkins_upstream http://jenkins:8080;\n+\n+        proxy_pass $jenkins_upstream;\n+        proxy_http_version 1.1;\n+        proxy_set_header Host $http_host;\n+        proxy_set_header X-Real-IP $remote_addr;\n+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n+        proxy_set_header X-Forwarded-Proto $scheme;\n+        proxy_set_header X-Forwarded-Host $http_host;\n+        proxy_set_header X-Forwarded-Port 443;\n+        proxy_set_header Upgrade $http_upgrade;\n+        proxy_set_header Connection $connection_upgrade;\n+        proxy_connect_timeout 10s;\n+        proxy_send_timeout 300s;\n+        proxy_read_timeout 300s;\n+\n+        add_header Strict-Transport-Security \"max-age=31536000\" always;\n+        add_header X-Content-Type-Options \"nosniff\" always;\n+        add_header X-Frame-Options \"SAMEORIGIN\" always;\n+        add_header Referrer-Policy \"same-origin\" always;\n+    }\n+\n     location / {\n         proxy_pass http://bomi_frontend;\n         proxy_http_version 1.1;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/nginx/conf.d/bomi.conf",
+      "old_path": "infra/nginx/conf.d/bomi.conf",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -84,6 +84,40 @@ services:\n     networks:\n       - proxy-net\n \n+  jenkins:\n+    build:\n+      context: ./jenkins\n+      dockerfile: Dockerfile\n+    image: bomi-jenkins:2.555.3\n+    container_name: bomi-jenkins\n+    restart: unless-stopped\n+    environment:\n+      JENKINS_OPTS: --prefix=/jenkins\n+      JAVA_OPTS: >-\n+        -Xms256m\n+        -Xmx1536m\n+        -Djava.awt.headless=true\n+    group_add:\n+      - ${DOCKER_GID:?DOCKER_GID is required}\n+    volumes:\n+      - ${JENKINS_HOME_DIR:?JENKINS_HOME_DIR is required}:/var/jenkins_home\n+      - ${JENKINS_HOME_DIR:?JENKINS_HOME_DIR is required}:${JENKINS_HOME_DIR:?JENKINS_HOME_DIR is required}\n+      - /var/run/docker.sock:/var/run/docker.sock\n+      - ${BOMI_SOURCE_DIR:-/home/ubuntu/bomi/deploy/source}:${BOMI_SOURCE_DIR:-/home/ubuntu/bomi/deploy/source}\n+      - ${BOMI_SECRETS_DIR:-/home/ubuntu/bomi/secrets}:${BOMI_SECRETS_DIR:-/home/ubuntu/bomi/secrets}\n+    healthcheck:\n+      test: [\"CMD\", \"curl\", \"--fail\", \"--silent\", \"http://localhost:8080/jenkins/login\"]\n+      interval: 15s\n+      timeout: 5s\n+      retries: 20\n+      start_period: 60s\n+    mem_limit: 2g\n+    cpus: 1.5\n+    security_opt:\n+      - no-new-privileges:true\n+    networks:\n+      - proxy-net\n+\n   nginx:\n     image: nginx:1.30.4-alpine\n     container_name: bomi-nginx\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -13,3 +13,7 @@ BOMI_DOMAIN=i15e102.p.ssafy.io\n LETSENCRYPT_EMAIL=replace-with-team-email@example.com\n CERTBOT_CONF_DIR=/home/ubuntu/bomi/data/certbot/conf\n CERTBOT_WEBROOT_DIR=/home/ubuntu/bomi/data/certbot/www\n+\n+JENKINS_HOME_DIR=/home/ubuntu/bomi/data/jenkins\n+# Run `stat -c '%g' /var/run/docker.sock` on the EC2 server.\n+DOCKER_GID=replace-with-docker-socket-group-id\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,73 @@\n+pipeline {\n+    agent {\n+        node {\n+            label 'built-in'\n+            customWorkspace '/home/ubuntu/bomi/data/jenkins/workspace/bomi-production'\n+        }\n+    }\n+\n+    options {\n+        disableConcurrentBuilds()\n+        skipDefaultCheckout(true)\n+        timestamps()\n+        timeout(time: 20, unit: 'MINUTES')\n+    }\n+\n+    environment {\n+        BOMI_ENV_FILE = '/home/ubuntu/bomi/secrets/production.env'\n+        BOMI_COMPOSE_FILE = 'infra/compose.prod.yml'\n+    }\n+\n+    stages {\n+        stage('Checkout') {\n+            steps {\n+                checkout scm\n+            }\n+        }\n+\n+        stage('Validate') {\n+            steps {\n+                sh '''\n+                    set -eu\n+                    bash -n scripts/deploy/deploy-production.sh\n+                    docker compose \\\n+                      --env-file \"$BOMI_ENV_FILE\" \\\n+                      -f \"$BOMI_COMPOSE_FILE\" \\\n+                      config --quiet\n+                '''\n+            }\n+        }\n+\n+        stage('Build') {\n+            steps {\n+                sh '''\n+                    set -eu\n+                    docker compose \\\n+                      --env-file \"$BOMI_ENV_FILE\" \\\n+                      -f \"$BOMI_COMPOSE_FILE\" \\\n+                      build backend frontend\n+                '''\n+            }\n+        }\n+\n+        stage('Deploy') {\n+            steps {\n+                sh '''\n+                    set -eu\n+                    BOMI_SOURCE_DIR=\"$WORKSPACE\" \\\n+                    BOMI_ENV_FILE=\"$BOMI_ENV_FILE\" \\\n+                      scripts/deploy/deploy-production.sh\n+                '''\n+            }\n+        }\n+    }\n+\n+    post {\n+        success {\n+            echo \"BOMI deployment succeeded: ${env.GIT_COMMIT}\"\n+        }\n+        failure {\n+            echo \"BOMI deployment failed: ${env.BUILD_URL}\"\n+        }\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "Jenkinsfile",
+      "old_path": "Jenkinsfile",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "1f9601343ee3b63f8afe942651d497a5517df13c",
+  "id": 2084116,
+  "merge_request_id": 906448,
+  "patch_id_sha": "03e80bba68136e517927f7d7abd999a1dbf50157",
+  "real_size": "9",
+  "start_commit_sha": "d3c5d41006191fe3465cd022c389c97e7c872adb",
+  "state": "collected"
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-30T12:29:43.000+09:00",
+    "committed_date": "2026-07-30T12:29:43.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-30T12:29:43.000+09:00",
+    "extended_trailers": {},
+    "id": "a083a0476b53897ea2e250e7958a4aa03b69f8cc",
+    "message": "feat(ai-chat): add resilient conversation loop and audio lifecycle\n",
+    "parent_ids": [
+      "167ff5f431141b892dafc44a0ce2e873ebf41051"
+    ],
+    "short_id": "a083a047",
+    "title": "feat(ai-chat): add resilient conversation loop and audio lifecycle",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a083a0476b53897ea2e250e7958a4aa03b69f8cc"
+  }
+]

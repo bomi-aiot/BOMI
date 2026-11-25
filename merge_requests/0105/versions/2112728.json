@@ -1,0 +1,52 @@
+{
+  "base_commit_sha": "00c52ea8cc85c3626f9f002c1d05488dc71f954e",
+  "commits": [
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-31T14:32:07.000+09:00",
+      "committed_date": "2026-07-31T14:32:07.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-31T14:32:07.000+09:00",
+      "extended_trailers": {},
+      "id": "9ad5d2f18ce19cff3cb34c3b3a15daaf2b0cf87e",
+      "message": "feat(ai): 4mic beamforming + weather intent + medical examples (ported to bomi_ai_chat)\n",
+      "parent_ids": [
+        "304bb87c1b658d801548455c8fabc9985f3e9f48"
+      ],
+      "short_id": "9ad5d2f1",
+      "title": "feat(ai): 4mic beamforming + weather intent + medical examples (ported to bomi_ai_chat)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9ad5d2f18ce19cff3cb34c3b3a15daaf2b0cf87e"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-30T15:39:39.000+09:00",
+      "committed_date": "2026-07-30T15:39:39.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-30T15:39:39.000+09:00",
+      "extended_trailers": {},
+      "id": "304bb87c1b658d801548455c8fabc9985f3e9f48",
+      "message": "feat(ai) : 4mic array 연결. 4mic array 수음 -> 로컬 스피커 출력\n",
+      "parent_ids": [
+        "00c52ea8cc85c3626f9f002c1d05488dc71f954e"
+      ],
+      "short_id": "304bb87c",
+      "title": "feat(ai) : 4mic array 연결. 4mic array 수음 -> 로컬 스피커 출력",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/304bb87c1b658d801548455c8fabc9985f3e9f48"
+    }
+  ],
+  "created_at": "2026-07-31T14:32:21.880+09:00",
+  "diffs": [],
+  "head_commit_sha": "9ad5d2f18ce19cff3cb34c3b3a15daaf2b0cf87e",
+  "id": 2112728,
+  "merge_request_id": 916326,
+  "patch_id_sha": "890901f17c0e1b23582bea5053fc9d262195fff4",
+  "real_size": "10",
+  "start_commit_sha": "e96a701522fb39c34d833cb36637c0ad2ee49e41",
+  "state": "without_files"
+}

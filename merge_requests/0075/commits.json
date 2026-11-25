@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-28T00:08:11.000+09:00",
+    "committed_date": "2026-07-28T00:08:11.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-28T00:08:11.000+09:00",
+    "extended_trailers": {},
+    "id": "ef0acff4552ced501c61b175ccb670b58b02b871",
+    "message": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 적재 스크립트 추가\n",
+    "parent_ids": [
+      "a9c86b1cbee2a6601e30eadfc30549af81e34199"
+    ],
+    "short_id": "ef0acff4",
+    "title": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 적재 스크립트 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ef0acff4552ced501c61b175ccb670b58b02b871"
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T11:53:48.496+09:00",
+  "description": "## **📌 작업 내용**\n\nS15P11E102-222(웨이크워드·종료조건) 머지 이후 `ai-develop` 의 테스트가 **완주하지 못하는 상태**였습니다. 13건이 실패하고 한 건은 영원히 멈췄습니다. 297 작업 중에 발견되어 299로 등록된 건입니다.\n\n문제는 실패 자체보다 **실패의 모양**이었습니다. `.claude/hooks/pre-push-gate.sh` 는 `robot/ai_chat` 의 파이썬을 건드린 push 앞에서 `pytest` 를 돌리므로, `ai-develop` 기반으로 파이썬을 고친 사람은 **push 할 때마다 훅이 300초 타임아웃까지 매달렸습니다.** 화면에 뜨는 것이 실패 메시지가 아니라 \"그냥 안 끝남\"이라, 원인을 자기 코드나 게이트 설정에서 찾게 됩니다.\n\n무한 대기의 정체를 짚는 것이 이 MR 의 핵심입니다. `pipeline._run_once_inner` 는 capture 실패를 `except Exception` 으로 삼키고 루프를 계속 돕니다. 이것은 옳은 설계입니다 — 단계 하나가 실패했다고 로봇이 멈추면 안 됩니다. 그런데 테스트 대역의 `capture()` 시그니처가 어긋나자 **매 호출이 인자 검사 단계에서 `TypeError` 로 죽었고, 준비된 녹음 결과를 하나도 소비하지 못한 채 루프가 영원히 돌았습니다.** 관용적인 예외 처리와 시그니처 불일치가 만나면 무한 반복이 된다는 것이 이번에 드러난 함정입니다.\n\n원인을 따라가 보니 222 의 낙진은 한 갈래가 아니라 네 갈래였고, 전부 대역과 문서 쪽이었습니다. 런타임 코드(`src/`)는 고치지 않았습니다.\n\n## **🔍 주요 변경 사항**\n\n| **파일** | **변경** | **이유** |\n|--------|--------|--------|\n| `tests/test_pipeline.py` | `SequenceAudioInput.capture()` 에 `onset_timeout_seconds` 추가 | 실제 어댑터(`audio_io/base.py:14`)와 시그니처를 맞춥니다. 13건 실패와 무한 대기의 직접 원인입니다 |\n| `tests/test_pipeline.py` | `AudioSequenceExhausted(BaseException)` 신설 | 녹음 결과가 동나면 즉시 던집니다. `Exception` 이 아닌 것이 핵심입니다 |\n| `tests/test_pipeline.py` | `onset_timeouts` 기록 | 대화 세션이 무응답 타임아웃을 실제로 넘기는지 테스트가 확인할 수 있게 합니다 |\n| `tests/test_medical_pipeline_safety.py` | `StubAudioInput.capture()` 시그니처 정합 | 같은 원인으로 의료 안전 검증이 capture 단계에서 죽고 있었습니다 |\n| `tests/test_main.py` | `install_runtime_stubs` 에 웨이크워드 대역 추가 | `WAKEWORD_ENABLED` 기본값이 `True` 라 단위 테스트가 `openwakeword` 를 import 하고 모델을 내려받으려 했습니다 |\n| `.env.example` | `WAKEWORD_ENABLED`·`WAKEWORD_MODEL_PATH` 문서화 | `test_project_contract.py` 가 `config.py` 와 `.env.example` 의 정합을 검사합니다 |\n| `docs/carebot/PROGRESS.md` | §2.0 을 \"해소됨\"으로 갱신, 자동 검증 표 갱신, 299 행 추가 | CLAUDE.md §22a. 낡은 경고를 지우는 것도 갱신입니다 |\n\n`AudioSequenceExhausted` 를 `BaseException` 으로 둔 이유를 따로 적어 둡니다. 파이프라인이 `except Exception` 으로 관용을 베푸는 이상, 대역이 평범한 예외를 던지면 그 관용이 다시 무한 반복으로 바뀝니다. `Exception` 밖으로 나가야 pytest 가 잡고, 그래야 같은 사고가 다음에는 300초가 아니라 즉시 드러납니다.\n\n## **🧪 테스트 내용**\n\n수정 전 (`ai-develop`, `S15P11E102-222` 머지 후):\n\n`tests/test_pipeline.py  ->  13 failed, 6 passed, 1 deselected in 2.73stests/test_pipeline.py::test_loop_stops_cleanly_on_keyboard_interrupt  ->  응답 없음(무한 대기)전체                     ->  8 failed, 446 passed in 20.27s (무한 대기 건 제외 시)`\n\n수정 후 (`S15P11E102-299-ai-테스트게이트-복구`, `acda53d`):\n\n`venv/Scripts/pytest.exe -q -m \"not integration and not manual\"  -> 454 passed in 10.26svenv/Scripts/ruff.exe check src tests  -> All checks passed!`\n\n무한 대기 건(`test_loop_stops_cleanly_on_keyboard_interrupt`)은 deselect 없이 454건에 포함되어 통과합니다.\n\n## **📷 스크린샷**\n\n테스트 대역과 환경 변수 문서 변경으로 **화면 변경이 없습니다.**\n\n## **✅ 리뷰 요청 사항**\n\n* **`AudioSequenceExhausted` 를 `BaseException` 으로 둔 판단**을 봐 주시면 좋겠습니다. 일반적으로 권장되지 않는 선택이라는 것을 알고 있습니다. 다만 파이프라인이 의도적으로 `except Exception` 으로 넓게 잡는 구조라, `Exception` 계열로 두면 재발 시 다시 무한 대기가 됩니다. 대역 한정 사용이므로 런타임에는 영향이 없습니다.\n* **`test_main.py` 의 웨이크워드 대역이 `calls` 목록에 기록하지 않는 것**을 확인해 주십시오. 기존 다섯 건이 `calls` 를 파이프라인 호출 순서로 단언하고 있어, 여기에 한 줄을 끼우면 웨이크워드와 무관한 테스트가 함께 깨집니다. 웨이크워드 호출 순서를 검증하고 싶다면 별도 목록을 두는 편이 안전합니다.\n* **`.env.example` 의 `WAKEWORD_ENABLED=1` 기본값**이 팀 합의와 맞는지 확인 부탁드립니다. `config.py` 의 기본값(`True`)을 그대로 반영했습니다.\n\n## **📝 참고 사항**\n\n* **런타임 코드(`src/`)는 한 줄도 고치지 않았습니다.** 변경은 테스트 대역 3개 파일, `.env.example`, `PROGRESS.md` 뿐입니다.\n* **실기(젯슨) 검증은 하지 않았습니다.** 웨이크워드가 실제 마이크에서 \"보미야\"를 잡는지는 이 MR 의 범위 밖이며, 233 의 B\\~G 점검 항목으로 남아 있습니다.\n* **`openwakeword` 는 `pyproject.toml` 의 정식 의존성(`>=0.6`)이지만 현재 개발 venv 에 설치되어 있지 않습니다.** 이 MR 은 단위 테스트가 그 패키지를 요구하지 않도록 대역화했을 뿐이고, 설치 문제 자체를 해결하지는 않았습니다. 실기 배포 전에 aarch64 에서 설치가 되는지 확인이 필요합니다(CLAUDE.md §18).\n* **`ai-develop` 과 233 브랜치의 테스트 건수가 다릅니다.** 이 MR 이후 `ai-develop` 은 454건, `S15P11E102-233-ai-실기-점검` 은 504건입니다. 233 이 212 의 자연스러움 회귀 세트를 얹고 있기 때문이며, 두 갈래를 합치는 것은 별도 작업입니다.\n* **212·233 은 여전히 미머지입니다.** 이 MR 은 그 상태를 바꾸지 않습니다.\n\n---\n\n**머지 대상**: `ai-develop` **브랜치**: `S15P11E102-299-ai-테스트게이트-복구` (원격 확인 완료: `acda53d`)",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 920650,
+  "iid": 172,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "d369cb25b4e42698ea6204d9458e95bc36f4ece7",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T11:53:57.725+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-04T11:53:49.559+09:00",
+  "project_id": 1373900,
+  "reference": "!172",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!172",
+    "relative": "!172",
+    "short": "!172"
+  },
+  "reviewers": [],
+  "sha": "acda53d46f3398fb97a14a874b3706cb4929289b",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-299-ai-테스트게이트-복구",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "abc57541b7cf2fb27335312455e089f0803efe5d",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](test) S15P11E102-299 테스트 게이트를 복구하였습니다(무한 루프 해결)",
+  "updated_at": "2026-08-04T11:53:57.936+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/172",
+  "work_in_progress": false
+}

@@ -1,0 +1,20 @@
+{
+  "approved": true,
+  "approved_by": [
+    {
+      "approved_at": "2026-07-28T14:49:46.818+09:00",
+      "user": {
+        "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+        "id": 30876,
+        "locked": false,
+        "name": "조은채",
+        "public_email": null,
+        "state": "active",
+        "username": "gcodms56",
+        "web_url": "https://lab.ssafy.com/gcodms56"
+      }
+    }
+  ],
+  "user_can_approve": true,
+  "user_has_approved": false
+}

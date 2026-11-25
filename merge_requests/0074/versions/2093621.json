@@ -1,0 +1,79 @@
+{
+  "base_commit_sha": "a9c86b1cbee2a6601e30eadfc30549af81e34199",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-27T16:52:22.000+09:00",
+      "committed_date": "2026-07-27T16:52:22.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-27T16:52:22.000+09:00",
+      "extended_trailers": {},
+      "id": "3ec2032de7e0691a510e11fd5b57540702488c45",
+      "message": "[BE](docs) S15P11E102-146 MQTT 로봇-백엔드 메시지 계약서 작성\n",
+      "parent_ids": [
+        "70184034c4a3e34b7a37b17ae3f69e6762ecb2e5"
+      ],
+      "short_id": "3ec2032d",
+      "title": "[BE](docs) S15P11E102-146 MQTT 로봇-백엔드 메시지 계약서 작성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3ec2032de7e0691a510e11fd5b57540702488c45"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-27T16:52:12.000+09:00",
+      "committed_date": "2026-07-27T16:52:12.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-27T16:52:12.000+09:00",
+      "extended_trailers": {},
+      "id": "70184034c4a3e34b7a37b17ae3f69e6762ecb2e5",
+      "message": "[BE](docs) S15P11E102-146 MQTT 계약 친절 설명판 추가\n",
+      "parent_ids": [
+        "a9c86b1cbee2a6601e30eadfc30549af81e34199"
+      ],
+      "short_id": "70184034",
+      "title": "[BE](docs) S15P11E102-146 MQTT 계약 친절 설명판 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/70184034c4a3e34b7a37b17ae3f69e6762ecb2e5"
+    }
+  ],
+  "created_at": "2026-07-27T16:53:10.888+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,120 @@\n+# MQTT 로봇 ↔ 백엔드 계약, 쉽게 이해하기\n+\n+> 이 문서는 [`backend-robot-contract.md`](./backend-robot-contract.md)(정밀 계약서)를 **처음 보는 사람도 이해하도록** 풀어 쓴 설명판입니다.\n+> 정확한 값·검토용 표는 정밀 계약서를 보세요. 여기서는 \"왜 이렇게 하는가\"를 우편/택배 비유로 설명합니다.\n+\n+## 한 줄 그림\n+\n+로봇·센서와 백엔드는 **MQTT라는 우체국**을 통해 편지(메시지)를 주고받습니다. 이 문서는 \"편지를 어느 주소로, 어떤 봉투에, 무슨 내용으로 보낼지\"를 미리 맞춰두는 약속입니다. 약속을 안 맞추면 서로 다른 규격으로 편지를 보내 아무도 못 알아듣습니다.\n+\n+---\n+\n+## 1. 토픽 = 편지 주소\n+\n+MQTT는 \"주소\"로 편지를 주고받습니다. 주소 형식은:\n+\n+```\n+bomi/v1/{누구}/{어느 기기}/{무슨 용도}\n+예) bomi/v1/robot/robot-01/commands  →  \"robot-01 로봇에게 보내는 명령함\"\n+```\n+\n+누가 어느 함에 넣는지만 정해두면 됩니다.\n+\n+- 문/환경 센서 → `bomi/v1/iot/{센서id}/events` (백엔드가 받음)\n+- 로봇 상태·결과 → `bomi/v1/robot/{로봇id}/status`, `.../results` (백엔드가 받음)\n+- 백엔드 명령 → `bomi/v1/robot/{로봇id}/commands` (로봇이 받음)\n+\n+> 핵심: **어떤 편지는 어느 주소함에 넣는다**는 목록.\n+\n+## 2. 봉투 = 모든 편지에 공통으로 붙는 라벨\n+\n+내용물이 뭐든, 편지 봉투 겉면엔 항상 같은 5개 라벨을 붙입니다.\n+\n+| 라벨 | 쉬운 뜻 |\n+| --- | --- |\n+| `eventId` | 편지 고유번호(송장번호). 같은 편지가 두 번 와도 이 번호로 \"아까 그거\"임을 알아 중복 처리 안 함 |\n+| `type` | 편지 종류 (예: \"도착 알림\") |\n+| `occurredAt` | 언제 일어난 일인지 — **시간대까지 붙은** 시각 (`2026-07-27T15:30:00+09:00`) |\n+| `sourceId`/`robotId` | 보낸 기기 이름. 주소에 적힌 기기와 **같아야** 함(위조 방지) |\n+| `payload` | 실제 내용물(3~5장에서 종류별로 다름) |\n+\n+배송 규칙 3가지:\n+\n+- **QoS 1**: \"최소 한 번은 반드시 도착\". 대신 가끔 **같은 편지가 두 번** 올 수 있음 → 그래서 `eventId`로 중복을 걸러냄.\n+- **retain=false**: 브로커(우체국)에 편지를 쌓아두지 않음. 항상 그때그때 새 편지.\n+- 형식이 틀린 편지는 **조용히 버림**. 잘못된 편지가 무한 재전송되는 사고를 막기 위함.\n+\n+> 핵심: **봉투 겉면 규격을 통일**한다.\n+\n+## 3. 백엔드 → 로봇 : \"이거 해라\" (명령)\n+\n+백엔드가 로봇에게 시키는 편지입니다. 딱 3종류:\n+\n+| 명령 | 내용물 | 뜻 |\n+| --- | --- | --- |\n+| `NAVIGATE` | `target`: `ENTRANCE`(현관) / `DEFAULT`(제자리) | 거기로 이동해 |\n+| `SPEAK` | `text`: 말할 내용 | 이 말을 해 |\n+| `CANCEL` | 없음 | 하던 거 멈춰 |\n+\n+여기서 제일 중요한 건 **`scenarioId`(작업번호)** 입니다. \"이 명령은 **몇 번 귀가 작업**의 일부야\"를 같이 적어 보냅니다. 택배 송장번호라고 생각하세요. `expiresAt`은 \"이 명령 2분 지나면 무효\"라는 유효기간입니다.\n+\n+> 핵심: 명령마다 **작업번호(scenarioId)** 를 달아 보낸다.\n+\n+## 4. 로봇 → 백엔드 : \"다 했어요\" (결과·상태)\n+\n+로봇이 백엔드로 보내는 답장입니다.\n+\n+| 편지 | 내용물 | 뜻 |\n+| --- | --- | --- |\n+| `NAVIGATION_RESULT` | **`scenarioId`(받은 값 그대로)** | 이동 끝났어요 |\n+| `SPEAK_RESULT` / `CANCEL_RESULT` | `scenarioId` | 말/취소 끝났어요 |\n+| `NAVIGATION_STATUS` | (진행 상황, 자유) | 가는 중이에요 (지금은 참고만) |\n+| `REST_STATE_CHANGED` | `restState`: `RESTING`/`AWAKE` | 시니어가 쉬는 중/깼어요 |\n+\n+**가장 중요한 약속**: 로봇은 결과 답장에 백엔드가 보냈던 **작업번호(`scenarioId`)를 그대로 되돌려줘야** 합니다. 그래야 백엔드가 \"아, 아까 그 3번 귀가 작업의 도착 알림이구나\" 하고 다음 단계(인사하기)로 넘어갑니다. 번호가 없으면 어느 작업 결과인지 알 수 없어요.\n+\n+> 핵심: **답장에 작업번호를 그대로 echo(반사)** 한다.\n+\n+## 5. IoT 센서 → 백엔드 : \"무슨 일 생겼어요\" (이벤트)\n+\n+| 편지 | 내용물 | 뜻 |\n+| --- | --- | --- |\n+| `DOOR_OPENED` | 없음 (보낸 센서 id가 곧 단서) | 현관문 열림 → 귀가 시나리오 시작 |\n+| `AMBIENT_ENVIRONMENT_OBSERVED` | `temperatureC`, `humidityPercent`, `comfortAssessment?`, `observedAt?` | 방 온·습도 관찰 |\n+\n+> 핵심: 센서는 **무슨 일이 났는지**만 알려주면, 그다음 판단은 백엔드가 함.\n+\n+## 6. 기기 이름 규약 = \"이름표\"\n+\n+- **로봇**: 자기 이름표(`robot-01` 같은 `deviceId`)를 **절대 안 바뀌게** 정해 쓰기. 백엔드가 이 이름으로 로봇을 찾음. (재부팅·재설치해도 같은 이름)\n+- **센서**: `door-sensor-01`, `ambient-sensor-01`처럼 **일관된 이름**만 주면 됨. \"이 센서가 누구 집이냐\"는 백엔드가 설정표에서 연결하니, 로봇/IoT 팀은 이름만 고정하면 끝.\n+\n+> 왜 이름표랑 별도 번호(UUID)를 같이 쓰냐면 — 이름표(`robot-01`)는 사람이 부르기 쉬운 별명, 백엔드 내부 UUID는 절대 안 바뀌는 주민번호. 이름표는 바꿔도 그 로봇(레코드)은 그대로예요.\n+\n+## 7. 귀가 이야기 전체 흐름 (한눈에)\n+\n+```\n+문센서: 문 열렸어요(DOOR_OPENED) ──▶ 백엔드: 귀가 작업 3번 생성\n+백엔드: 3번, 현관으로 가(NAVIGATE ENTRANCE) ──▶ 로봇\n+로봇: 3번 도착했어요(NAVIGATION_RESULT, scenarioId=3) ──▶ 백엔드\n+백엔드: 3번, \"어서오세요\" 말해(SPEAK) ──▶ 로봇\n+        ...시니어와 대화 (음성 담당 파트)...\n+백엔드: 3번, 제자리로 돌아가(NAVIGATE DEFAULT) ──▶ 로봇\n+로봇: 3번 도착했어요(NAVIGATION_RESULT, scenarioId=3) ──▶ 백엔드: 완료!\n+```\n+\n+작업번호 3번이 편지마다 계속 따라다니는 게 보이죠? 이게 4장에서 강조한 echo의 이유입니다.\n+\n+## 8. 로봇/IoT 팀에게 물어볼 것 (핵심만)\n+\n+정밀 계약서 8장에 전체 체크리스트가 있고, 그중 **꼭 확정해야 할 3개**만 추리면:\n+\n+1. 결과 답장에 **`scenarioId`를 그대로 돌려줄 수 있나요?** (제일 중요)\n+2. 편지 종류(`type`) 이름이 우리 목록과 **똑같나요?** (다르면 실제 이름 알려주기)\n+3. **QoS 1 / retain=false / 시간대 붙은 시각** 규칙 지킬 수 있나요?\n+\n+나머지(payload 키 이름들)는 다르면 알려만 주면 우리 쪽 한 파일만 고치면 됩니다.\n+\n+## 9. 이 약속이 바뀌면?\n+\n+payload 키·이름은 우리 가정값이라 로봇 팀 답변에 따라 달라질 수 있습니다. 바뀌어도 **구조(흐름)는 그대로**고, 백엔드는 계약을 모아둔 파일(`HomecomingContract`, `ObservationContract`) **한 곳의 글자만** 고치면 됩니다. 그래서 이 문서를 정본으로 두고, 값이 바뀌면 여기부터 갱신합니다.\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "docs/mqtt/backend-robot-contract-explained.md",
+      "old_path": "docs/mqtt/backend-robot-contract-explained.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,169 @@\n+# MQTT 로봇 ↔ 백엔드 메시지 계약서\n+\n+> 상태: **DRAFT (백엔드 가정값)** — 로봇/IoT 팀 검토·확정 대기\n+> 정본 코드 출처: `MqttTopics`, `MqttInboundMessageParser`, `HomecomingContract`, `ObservationContract`, `RobotCommand`\n+> 관련 문서: [`topic-convention.md`](./topic-convention.md)\n+\n+이 문서는 백엔드가 **현재 구현 기준으로 가정한** MQTT 계약입니다. payload 필드 이름·타입 문자열은 아직 로봇/IoT 팀과 공식 합의되지 않았습니다. 각 항목을 검토해 O/X·수정안을 남겨 주세요. 차이가 확정되면 백엔드는 계약소 파일(`HomecomingContract`, `ObservationContract`) 한 곳만 고치면 됩니다.\n+\n+---\n+\n+## 1. 토픽 규칙\n+\n+형식: `bomi/v1/{domain}/{deviceId}/{channel}`\n+\n+| 용도 | 토픽 | 방향 |\n+| --- | --- | --- |\n+| 현관/환경 이벤트 | `bomi/v1/iot/{sensorId}/events` | IoT → Backend |\n+| 로봇 상태 | `bomi/v1/robot/{robotId}/status` | Robot → Backend |\n+| 로봇 결과 | `bomi/v1/robot/{robotId}/results` | Robot → Backend |\n+| 로봇 이벤트 | `bomi/v1/robot/{robotId}/events` | Robot → Backend |\n+| 로봇 명령 | `bomi/v1/robot/{robotId}/commands` | Backend → Robot |\n+\n+- 백엔드 구독: `bomi/v1/iot/+/events`, `bomi/v1/robot/+/events`, `bomi/v1/robot/+/status`, `bomi/v1/robot/+/results`\n+- `{deviceId}`(= 토픽의 `sourceId`)는 `[A-Za-z0-9._-]` 1~64자만 허용.\n+\n+## 2. 공통 봉투 (envelope)\n+\n+모든 메시지는 UTF-8 JSON이며 아래 최상위 필드를 포함합니다.\n+\n+| 필드 | 필수 | 규칙 |\n+| --- | --- | --- |\n+| `eventId` | ✅ | 문자열 ≤64자. **멱등 키**(중복 전송 시 동일 값 유지). |\n+| `type` | ✅ | 문자열 ≤64자. 아래 3·4절의 허용 값. |\n+| `occurredAt` | ✅ | ISO-8601 **오프셋 포함** (예: `2026-07-27T15:30:00+09:00`). |\n+| `sourceId` (IoT) / `robotId` (Robot) | ✅ | **토픽의 deviceId와 일치**해야 함. IoT 메시지는 `sourceId`, 로봇 메시지는 `robotId` 키 사용. |\n+| `payload` | ✅ | JSON **객체**(빈 객체 가능). |\n+\n+전송 규약:\n+- **QoS 1** (at-least-once) — 백엔드 인바운드는 QoS 1만 허용.\n+- **retain = false** — retained 메시지는 계약 위반으로 폐기.\n+- 위반 메시지(형식 오류·타입 불일치·sourceId 불일치 등)는 **조용히 폐기 후 ack**(재전송 폭주 방지).\n+\n+예시 봉투:\n+\n+```json\n+{\n+  \"eventId\": \"01J8Z...\",\n+  \"type\": \"NAVIGATION_RESULT\",\n+  \"occurredAt\": \"2026-07-27T15:30:00+09:00\",\n+  \"robotId\": \"robot-01\",\n+  \"payload\": { }\n+}\n+```\n+\n+## 3. Backend → Robot : 명령 (`.../commands`)\n+\n+명령 메시지 구조(`RobotCommand`): `commandId`, `scenarioId`, `robotId`, `type`, `occurredAt`, `expiresAt`, `payload`.\n+\n+| type | payload (가정) | 의미 |\n+| --- | --- | --- |\n+| `NAVIGATE` | `{ \"target\": \"ENTRANCE\" \\| \"DEFAULT\" }` | 목표 위치로 이동 |\n+| `SPEAK` | `{ \"text\": \"...\" }` | 발화(인사 등) |\n+| `CANCEL` | `{ }` | 진행 동작 취소 |\n+\n+- `scenarioId`는 이 명령이 속한 시나리오(UUID). **로봇은 결과 메시지에서 이 값을 그대로 되돌려줘야 함**(4절).\n+- `commandId`는 명령별 고유 id(≤64자).\n+- `expiresAt`은 명령 유효 만료 시각(ISO-8601). 기본 2분. 지난 명령은 무시 권장.\n+\n+예시:\n+\n+```json\n+{\n+  \"commandId\": \"cmd-8f3a...\",\n+  \"scenarioId\": \"3b1e6d2c-....\",\n+  \"robotId\": \"robot-01\",\n+  \"type\": \"NAVIGATE\",\n+  \"occurredAt\": \"2026-07-27T15:30:00+09:00\",\n+  \"expiresAt\": \"2026-07-27T15:32:00+09:00\",\n+  \"payload\": { \"target\": \"ENTRANCE\" }\n+}\n+```\n+\n+## 4. Robot → Backend : 상태·결과·이벤트\n+\n+허용 `type` (파서 기준, 그대로 사용해야 함):\n+\n+| 채널 | type | payload (가정) | 비고 |\n+| --- | --- | --- | --- |\n+| `results` | `NAVIGATION_RESULT` | `{ \"scenarioId\": \"<받은 값 그대로>\" }` | **scenarioId echo 필수** |\n+| `results` | `SPEAK_RESULT` | `{ \"scenarioId\": \"...\" }` | echo 권장 |\n+| `results` | `CANCEL_RESULT` | `{ \"scenarioId\": \"...\" }` | echo 권장 |\n+| `status` | `NAVIGATION_STATUS` | (진행 텔레메트리, 자유) | 현재 로깅만 |\n+| `status` | `REST_STATE_CHANGED` | `{ \"restState\": \"RESTING\" \\| \"AWAKE\" }` | 휴식 관찰·모드 |\n+| `events` | `ONBOARDING_ANSWER_CAPTURED` | (온보딩, 별도 계약) | 이번 범위 밖 |\n+\n+`NAVIGATION_RESULT` 예시 — **scenarioId echo가 핵심**:\n+\n+```json\n+{\n+  \"eventId\": \"01J8Z...\",\n+  \"type\": \"NAVIGATION_RESULT\",\n+  \"occurredAt\": \"2026-07-27T15:30:20+09:00\",\n+  \"robotId\": \"robot-01\",\n+  \"payload\": { \"scenarioId\": \"3b1e6d2c-....\" }\n+}\n+```\n+\n+## 5. IoT → Backend : 센서 이벤트 (`.../events`)\n+\n+| type | payload (가정) | 의미 |\n+| --- | --- | --- |\n+| `DOOR_OPENED` | `{ }` (sourceId = 문 센서 id) | 현관 열림 → 귀가 시나리오 시작 |\n+| `AMBIENT_ENVIRONMENT_OBSERVED` | `{ \"temperatureC\": 24.5, \"humidityPercent\": 50.0, \"comfortAssessment\": \"COMFORTABLE\", \"observedAt\": \"...\" }` | 온·습도 관찰 |\n+| `PRESENCE_DETECTED` | (예약) | 이번 범위 밖 |\n+\n+`AMBIENT_ENVIRONMENT_OBSERVED` 예시:\n+\n+```json\n+{\n+  \"eventId\": \"01J8Z...\",\n+  \"type\": \"AMBIENT_ENVIRONMENT_OBSERVED\",\n+  \"occurredAt\": \"2026-07-27T15:31:00+09:00\",\n+  \"sourceId\": \"ambient-sensor-01\",\n+  \"payload\": {\n+    \"temperatureC\": 24.5,\n+    \"humidityPercent\": 50.0,\n+    \"comfortAssessment\": \"COMFORTABLE\",\n+    \"observedAt\": \"2026-07-27T15:31:00+09:00\"\n+  }\n+}\n+```\n+\n+## 6. 기기 ID 규약\n+\n+- **로봇**: 안정적인 `deviceId`(예: `robot-01`)로 자기 식별. 토픽·`robotId` 필드에 동일 값 사용. 백엔드는 이 값으로 로봇 레코드를 조회하므로 **재부팅·재배포에도 불변**이어야 함.\n+- **센서**(문/환경): `sensorId`(예: `door-sensor-01`, `ambient-sensor-01`)를 **일관되게** 사용. \"어느 집(시니어)인지\"는 **백엔드 설정에서 매핑**하므로 로봇/IoT 팀은 id만 고정해 주면 됨.\n+\n+## 7. 귀가 시나리오 메시지 흐름 (참고)\n+\n+```\n+IoT  DOOR_OPENED ─────────────▶ BE  (시나리오 생성)\n+BE   NAVIGATE(ENTRANCE) ──────▶ Robot\n+Robot NAVIGATION_RESULT ──────▶ BE  (scenarioId echo)   → 도착\n+BE   SPEAK(인사) ─────────────▶ Robot\n+        ...대화(음성 도메인)...\n+BE   NAVIGATE(DEFAULT) ───────▶ Robot   (대화 종료 후)\n+Robot NAVIGATION_RESULT ──────▶ BE  (scenarioId echo)   → 완료\n+```\n+\n+## 8. ✅ 로봇/IoT 팀 확인 요청 체크리스트\n+\n+각 항목에 O/X와 (다르면) 실제 값을 적어 주세요.\n+\n+- [ ] 토픽 형식 `bomi/v1/{domain}/{deviceId}/{channel}` 그대로 사용 가능?\n+- [ ] 공통 봉투 5개 필드(eventId/type/occurredAt/sourceId|robotId/payload) 제공 가능?\n+- [ ] `occurredAt`을 **오프셋 포함 ISO-8601**로 보낼 수 있는가?\n+- [ ] **QoS 1 / retain=false** 준수 가능?\n+- [ ] `type` 문자열이 3·4·5절 목록과 동일한가? (다르면 실제 문자열 기입)\n+- [ ] **결과 메시지에 `scenarioId`를 받은 값 그대로 echo** 가능한가? (위치도: `payload.scenarioId`)\n+- [ ] NAVIGATE payload 키 `target`(`ENTRANCE`/`DEFAULT`), SPEAK 키 `text` 동의?\n+- [ ] REST payload 키 `restState`(`RESTING`/`AWAKE`) 동의?\n+- [ ] AMBIENT payload 키(`temperatureC`/`humidityPercent`/`comfortAssessment`/`observedAt`) 동의?\n+- [ ] 로봇 `deviceId`·센서 `sensorId`를 불변·일관 값으로 고정 가능?\n+- [ ] `expiresAt` 지난 명령 무시 정책 동의?\n+\n+## 9. 변경 관리\n+\n+- 이 문서가 계약 **정본**입니다. 값이 바뀌면 이 문서를 먼저 갱신하고 버전/일자를 남깁니다.\n+- 백엔드 반영 지점: payload 키는 `HomecomingContract`/`ObservationContract`, 타입 문자열은 각 핸들러·`MqttInboundMessageParser`, 토픽은 `MqttTopics`.\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "docs/mqtt/backend-robot-contract.md",
+      "old_path": "docs/mqtt/backend-robot-contract.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "3ec2032de7e0691a510e11fd5b57540702488c45",
+  "id": 2093621,
+  "merge_request_id": 909653,
+  "patch_id_sha": "dce0e7bc2dc77b5c152a7870c14be0fb3420f167",
+  "real_size": "2",
+  "start_commit_sha": "a9c86b1cbee2a6601e30eadfc30549af81e34199",
+  "state": "collected"
+}

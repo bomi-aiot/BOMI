@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T16:26:27.621+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n- Jetson:left_right_arrow:Pico 시리얼 프로토콜(S15P11E102-293)에 맞춰 펌웨어를 수정하고, /cmd_vel을 Pico H로 전달하는 ROS 2 드라이버(pico_driver)를 추가했습니다.\n\n## :mag: 주요 변경 사항\n\n* robot/pico/closed_loop_speed.py: 프로토콜 스펙 반영, 엔코더 좌측 방향 반전 버그 수정\n* core/pico_protocol.py, core/pico_driver.py: 시리얼 통신, /odom·/imu 발행, 안전 정지\n* launch/pico_driver.launch.py, config/pico_driver.yaml\n\n## :test_tube: 테스트 내용\n\n- colcon test 92개 통과, lint 통과\n- 실기 검증: 핸드셰이크·텔레메트리·/odom·/imu 정상, 키보드 조종으로 전진·후진·좌우회전·제자리회전 확인\n\nJetson 접속 방법\n\n```\nssh ssafy@192.168.30.30\n```\n\nJetson에서 빌드 및 실행:\n\n```\n# 터미널 1\ncd ~/S15P11E102 && git pull\ncd robot/ros2_ws\nrm -rf build/core install/core\ncolcon build --symlink-install --packages-select core\nsource install/setup.bash\nros2 launch core pico_driver.launch.py\n\n# 터미널 2 (키보드로 직접 조종 확인)\nsource /opt/ros/humble/setup.bash\nsource ~/S15P11E102/robot/ros2_ws/install/setup.bash\nros2 run core keyboard_teleop\n```\n\n회전 정밀 확인용 명령 (times 값은 실측 기반 보정치, robot/docs/hardware-control.md `## 8` 참고):\n\n```\n# 터미널 1\nros2 launch core pico_driver.launch.py   \n\n# 터미널 2\nros2 topic pub --rate 20 --times 40 /cmd_vel geometry_msgs/msg/Twist \"{linear: {x: 0.15}}\"    # 전진 2초\nros2 topic pub --rate 20 --times 23 /cmd_vel geometry_msgs/msg/Twist \"{angular: {z: 0.8}}\"    # 좌회전 90도\nros2 topic pub --rate 20 --times 23 /cmd_vel geometry_msgs/msg/Twist \"{angular: {z: -0.8}}\"   # 우회전 90도\nros2 topic pub --rate 20 --times 143 /cmd_vel geometry_msgs/msg/Twist \"{angular: {z: 0.8}}\"   # 제자리회전 360도\nros2 topic pub --rate 20 --times 40 /cmd_vel geometry_msgs/msg/Twist \"{linear: {x: -0.15}}\"   # 후진 2초\n```\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n- pico_driver.py의 시작 절차(S→P→Z→T 1)와 cmd_vel 타임아웃 처리\n\n## :pencil: 참고 사항\n\n* 유효 트레드 정밀 보정, 워치독 장시간 안정성은 별도 후속 작업으로 남겨둠\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\nCloses S15P11E102-301",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 921458,
+  "iid": 179,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "587cc4307de04773e7bb2e3062b787242a029cbb",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T16:31:41.997+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-04T16:26:29.188+09:00",
+  "project_id": 1373900,
+  "reference": "!179",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!179",
+    "relative": "!179",
+    "short": "!179"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+      "id": 30782,
+      "locked": false,
+      "name": "구윤지",
+      "public_email": null,
+      "state": "active",
+      "username": "koo9609",
+      "web_url": "https://lab.ssafy.com/koo9609"
+    }
+  ],
+  "sha": "c6ff40e6eacd834f5d1fcab52510ab8b2880218d",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-301-pico-serial-driver",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "89d9b6b1c2073fd50bcaf74e14bf6bac286d73c5",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT] (Pico) S15P11E102-301 Pico 펌웨어·ROS 2 시리얼 드라이버 구현",
+  "updated_at": "2026-08-04T16:31:42.261+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/179",
+  "work_in_progress": false
+}

@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "2",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T08:43:35.232+09:00",
+  "description": "## 📌 작업 내용\n\n컬럼정의서 CSV 스냅샷(`tables.csv`, `columns.csv`)을 실제 스키마(V1~V8)와 맞춥니다. 이 티켓은 259·260·261의 문지기이며, 이번 MR은 원 티켓 범위 중 xlsx 원본을 제외한 \"CSV 정정\" 단계만 다룹니다.\n\n## 🔍 주요 변경 사항\n\n- `docs/database/column-definition/snapshots/tables.csv`: `occupancy_event`(V3), `daily_activity_metric`(V4) 2개 테이블 행을 추가해 12개 → 14개로 맞췄습니다.\n- `docs/database/column-definition/snapshots/columns.csv`: `app_user`에 V2에서 추가된 `quiet_hours_start`, `quiet_hours_end`, `home_latitude`, `home_longitude` 4개 컬럼 행을 추가했습니다(151개 → 155개).\n- **`BOMI_컬럼정의서.xlsx`는 이번 MR에서 건드리지 않았습니다.** 전용 편집 도구 없이 xlsx 바이너리를 직접 고치면 깨질 위험이 커서, xlsx 갱신은 사람이 Excel/LibreOffice로 별도로 처리하기로 하고 이 MR 범위 밖으로 명시적으로 뺐습니다.\n- `export-column-definition-csv.py`는 xlsx→CSV 단방향 스크립트라서, xlsx를 먼저 고치지 않은 채 실행하면 방금 수정한 CSV가 옛 xlsx 내용으로 되돌아갑니다. 그래서 이번 MR에서는 실행하지 않았습니다(`--check` 모드로 현재 불일치만 확인).\n- `validate-column-definition.py` 안는 (`EXPECTED_COLUMNS`, 컬럼 총 개수 151 등)를 이첈에 MR에서 고치짐 않았습니다. 원 티켓 3번 항목이지리, xlsx가 아직 옛 스키마 상태만 먼저 바꾸면 검증기가 오히려 거짓으로 통과하게 됩니다. xlsx 갱신과 같은 커밋에서 처리하는 것이 맞다고 판단해 259 이전에 사람이 xlsx를 편집할 때 함께 갱신하도록 남겨두었습니다.\n\n## 🧪 테스트 내용\n\n`docs/database/column-definition/scripts`에서 `PYTHONIOENCODING=utf-8 python validate-column-definition.py` 실행 결과:\n\n- **작업 전(베이스라인, `be-develop`)**: 2건 실패\n  1. `mvp-erd.md`의 Mermaid 컬럼이 Excel 기준(`EXPECTED_COLUMNS`)과 다름 — **이 MR과 무관한 기기 실패**입니다. `mvp-erd.md`는 이미 V5 임베딩 부기 컬럼(`embedding_status`/`embedding_synced_at`/`embedding_model`)을 반영하고 있는데, 검증기에 박힌 `EXPECTED_COLUMNS`는 여전히 예전 `embedding` 컬럼을 기대합니다.\n  2. `vector-fields.csv` 가 Excel과 다름 — S15P11E102-218 작업 때 CSV만 손으로 고쳤던 것이 원인으로, 이 MR 이전부터 있던 상태입니다.\n- **작업 후(이 브랜치)**: 4건 실패 (위 2건 + 아래 2건 추가)\n  3. `tables.csv`가 Excel과 다름 — 이번에 14개 테이블로 정정했기 때문입니다(예상된 결과).\n  4. `columns.csv`가 Excel과 다름 — 이번에 `app_user` 4개 컬럼을 추가했기 때문입니다(예상된 결과).\n\n`export-column-definition-csv.py --check` 실행 결과: `Excel과 일치하지 않는 CSV: tables.csv, columns.csv, vector-fields.csv` (exit=1) — 위와 일치합니다.\n\n**검증기가 완전히 통과(초록)하려면 사람이 xlsx를 직접 갱신해야 합니다.** 이번 MR은 xlsx 갱신 전에도 CSV가 실제 스키마를 정확히 반영하도록 만드는 중간 단계이며, \"CSV가 실제 스키마와 일치\"라는 완료 조건 중 아래 2개는 충족합니다:\n\n- `columns.csv`의 `app_user` 행이 19개이며 수면 시간대·집 좌표 컬럼 4개를 포함합니다. ✅\n- `tables.csv`에 14개 테이블(`occupancy_event`, `daily_activity_metric` 포함)이 있습니다. ✅\n\n원 티켓의 나머지 완료 조건(xlsx-CSV 바이트 일치, 검증기 전체 통과, `code-values.csv`의 `record_type`/`memory_type` 값 갱신, `mvp-erd.md`/`README.md`/검증기 상수 갱신, CI 편입 여부 결정)은 **xlsx 수작업이 편집이 먼저 필요**하므로 이번 MR 범위 밖입니다.\n\n## 📷 스크린샷\n\n해당 없음(문서/CSV 변경).\n\n## ✅ 리뷰 요청 사항\n\n- xlsx 갱신을 이 MR과 분리해도 되는지, 아니면 별도 후속 티켓(예: 257-2)으로 명시적으로 쪼개야 하는지 확인 부탁드립니다.\n- `code-values.csv`의 `record_type`(`GUARDIAN_NOTIFICATION` → `GUARDIAN_ALERT`) 정정은 xlsx `07_코드정의` 시트 편집이 필요해 이번 MR에 포함하지 않았습니다 — 사람이 xlsx를 편집할 때 함께 처리해야 할 항목으로 남겨둡니다.\n\n## 📝 참고 사항\n\n- 참고: `CLAUDE.md` §19 / `docs/database/README.md` / `validate-column-definition.py` / V1~V8 마이그레이션 / 선행 230·283(완료) / 후행 259·260·261\n- UNVERIFIED: xlsx 자체는 이번 세션에서 열어쳴거나 수정하지 않았습니다. 실측(V1~V8 마이그레이션 파싱)은 코드 근거로 확인했지만, xlsx 워크북의 실제 시트 내용은 직접 대조하지 않았습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "69548bf63176e117b60fc31b7c85b1164491c168",
+    "head_sha": "eab018e55b6b9451d7e08db3eb10136caf8ecbe9",
+    "start_sha": "69548bf63176e117b60fc31b7c85b1164491c168"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 922249,
+  "iid": 192,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "c1505478c7b9515cbb3e9a0aacfb45938eb5cdbc",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T09:06:51.447+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T08:43:36.120+09:00",
+  "project_id": 1373900,
+  "reference": "!192",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!192",
+    "relative": "!192",
+    "short": "!192"
+  },
+  "reviewers": [],
+  "sha": "eab018e55b6b9451d7e08db3eb10136caf8ecbe9",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-257-be-컬럼정의서정합",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](schema) S15P11E102-257 컬럼 정의서와 실제 스키마를 맞춘다 — CSV 스냅샷을 실측대로 고친다",
+  "updated_at": "2026-08-06T04:08:53.328+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/192",
+  "work_in_progress": false
+}

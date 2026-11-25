@@ -1,0 +1,235 @@
+{
+  "base_commit_sha": "9a72c57d793c9037174ec8b93758d8cf0e730837",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-09T01:55:23.000+09:00",
+      "committed_date": "2026-08-09T01:55:23.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-09T01:55:23.000+09:00",
+      "extended_trailers": {},
+      "id": "d19186f812e4fae9bb2fa3ca38f2ff495ef798d2",
+      "message": "merge: hotfix/scenario-integration 병합 — 안전 알림 카드 문구와 위급 토스트 감지를 유지한다\n\n충돌 세 군데 모두 HEAD 를 취했습니다. 상대편은 이 브랜치가 고치기 전의 문구(확인 실패 / 다시 조회해 주세요, 기록이 없다는 것이 ...)이고, 세 번째는 상대편에 해당 블록이 아예 없었습니다.\n",
+      "parent_ids": [
+        "c538dd041cdd23cb919ebb951c962a38a1f4c67d",
+        "9a72c57d793c9037174ec8b93758d8cf0e730837"
+      ],
+      "short_id": "d19186f8",
+      "title": "merge: hotfix/scenario-integration 병합 — 안전 알림 카드 문구와 위급 토스트 감지를 유지한다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d19186f812e4fae9bb2fa3ca38f2ff495ef798d2"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-09T01:49:23.000+09:00",
+      "committed_date": "2026-08-09T01:49:23.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-09T01:49:23.000+09:00",
+      "extended_trailers": {},
+      "id": "c538dd041cdd23cb919ebb951c962a38a1f4c67d",
+      "message": "feat: 위급 알림을 사유별로 표시하고 도착 즉시 토스트로 띄운다\n\n안전 알림 카드가 사유와 무관하게 고정 문구 한 줄만 그렸다. 백엔드는 사유별 문구를 만들어 보내고 있었는데 프론트 매퍼가 그 값을 버렸고, 정작 실기에서 가장 많이 나오는 reason=emergency 는 백엔드 switch 에도 없어 기본 문구로 떨어졌다. 양쪽을 잇고, emergency 는 confirmed_by 로 senior_reply 와 no_reply_to_safety_check 를 갈라 쓴다 - 보호자가 해야 할 일이 다르기 때문이다.\n\n새로 도착한 T1 은 화면 상단 중앙에 위급 토스트로 띄운다. 1초 폴링이라 존재 여부로 판정하면 매 초 다시 뜨므로, 이미 본 id 집합을 두고 신규만 알린다. 첫 응답은 기준선으로만 써서 화면을 여는 순간 지난 알림이 위급으로 튀어나오지 않게 한다.\n\nsafetyAlerts 의 null 판정을 recentActivities 가 배열로 왔는지로 바꾼다. 이전 판정은 T1 이 없는 평상시에도 화면에 조회 실패를 띄워 정상 상태를 오류처럼 보이게 했다. 안전 알림 카드의 두 안내 문구도 고친다 - 화면이 1초마다 스스로 하는 재조회를 사람에게 시키고 있었다.\n\nreset-demo.sql 에 지난 GUARDIAN_ALERT 를 COMPLETED 로 닫는 단계를 추가한다. status='ACTIVE' 가 카드의 유일한 필터라 어제 알림이 시연 첫 화면에 위급으로 떠 있었다.\n",
+      "parent_ids": [
+        "88ae353e9c38e5790540f91e15d03b6399b19d4a"
+      ],
+      "short_id": "c538dd04",
+      "title": "feat: 위급 알림을 사유별로 표시하고 도착 즉시 토스트로 띄운다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c538dd041cdd23cb919ebb951c962a38a1f4c67d"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T22:32:36.000+09:00",
+      "committed_date": "2026-08-08T22:32:36.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T22:32:36.000+09:00",
+      "extended_trailers": {},
+      "id": "88ae353e9c38e5790540f91e15d03b6399b19d4a",
+      "message": "Merge origin/hotfix/scenario-integration into S15P11E102-379\n\n379 작업이 통합 브랜치에 별도 커밋(1d9f5cd, f22610b)으로 먼저 들어가 있어 같은 파일을 양쪽에서 고친 형태가 됐다. 해결은 전부 이 브랜치(HEAD) 기준이다 — 여기에 378(네비 압축)과 380(안전 알림·폴링 확장)이 얹혀 있어 더 최신이다.\n\n자동 병합이 BomiHomePage 의 산책 버튼 파생값 블록(isWalking/walkAction/walkBusy/walkDisabled)을 두 번 이어붙였다. const 재선언이라 빌드가 죽으므로 하나를 지웠다 — 충돌 마커 밖이라 마커만 지우면 놓치는 자리다.\n\nAppLayout 의 DEMO_NAV_PATHS 는 /schedules 를 포함하는 쪽을 남긴다. 병원 일정 등록 결과를 웹에서 보여주기로 했다.\n",
+      "parent_ids": [
+        "ab32f5d87b65c10d870ed46d75709c06cbe2c8e8",
+        "d802907202ced3c6b22032257bc2e942b7184972"
+      ],
+      "short_id": "88ae353e",
+      "title": "Merge origin/hotfix/scenario-integration into S15P11E102-379",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/88ae353e9c38e5790540f91e15d03b6399b19d4a"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T22:21:26.000+09:00",
+      "committed_date": "2026-08-08T22:21:26.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T22:21:26.000+09:00",
+      "extended_trailers": {},
+      "id": "ab32f5d87b65c10d870ed46d75709c06cbe2c8e8",
+      "message": "[FE] S15P11E102-380 안전 알림을 보미와 집으로 옮기고 시연 동선 정리\n\n긴급 안전 알림 카드를 보미와 집의 실내 환경 옆에 신설한다. 보미가 통증·자해 신호를 감지해 올린 보호자 알림(care_record GUARDIAN_ALERT)이 여기 뜨며, 1초 폴링으로 몇 초 안에 카드가 붉게 바뀐다. 기존 대시보드의 긴급 배너는 화면 자체를 시연에서 쓰지 않기로 해 옮겨온 것이고, 전화 걸기 버튼은 뺐다.\n\nsafetyAlerts 는 null(조회 실패)과 빈 배열(성공했고 알림 없음)을 구분해 세 상태로 그린다 — 조회 실패를 알림 없음으로 보여주면 보호자가 안심해 버린다.\n\n폴링이 복약 응답과 확인 요청 목록도 갱신하도록 넓힌다. 대시보드 응답 하나가 이미 두 값을 담고 있어 요청 수는 그대로 탭당 1r/s 다. 이게 없으면 어르신이 약을 먹었다고 답해도 화면이 그대로라 조작자가 새로고침을 눌러야 했다.\n\n랜딩과 404 의 진입 경로를 /dashboard 에서 /bomi-home 으로 바꾼다 — 대시보드는 네비에서 뺀 화면이라 착지하면 사이드바에 없는 곳에 놓인다. 병원 일정 등록 결과를 보여줄 /schedules 는 다시 노출한다.\n",
+      "parent_ids": [
+        "b724083a3923331b218be8ad5ecc24cbc0fe51ed"
+      ],
+      "short_id": "ab32f5d8",
+      "title": "[FE] S15P11E102-380 안전 알림을 보미와 집으로 옮기고 시연 동선 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ab32f5d87b65c10d870ed46d75709c06cbe2c8e8"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T20:58:50.000+09:00",
+      "committed_date": "2026-08-08T20:58:50.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T20:58:50.000+09:00",
+      "extended_trailers": {},
+      "id": "b724083a3923331b218be8ad5ecc24cbc0fe51ed",
+      "message": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리\n\n네비게이션을 DEMO_NAV_PATHS 로 걸러 복약 관리·보미와 집·확인할 일 3개만 노출한다. 화면이 9개라 리허설 때 어디를 눌러야 하는지 매번 헤맸고, 시연 중 미완성 화면이 실수로 열릴 여지도 있었다. 라우트는 살려두어 주소창 접근은 유지된다(개발 중 확인용).\n\n복약 카드의 출처/수정 줄을 뺀다 — 값이 비어 의미가 없었다. 삭제로 미사용이 된 formatDate import 와 medicationSourceLabel 상수를 함께 지운다(noUnusedLocals 가 켜져 있어 남기면 tsc --noEmit 에서 빌드가 죽는다).\n",
+      "parent_ids": [
+        "f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+      ],
+      "short_id": "b724083a",
+      "title": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b724083a3923331b218be8ad5ecc24cbc0fe51ed"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T20:36:42.000+09:00",
+      "committed_date": "2026-08-08T20:36:42.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T20:36:42.000+09:00",
+      "extended_trailers": {},
+      "id": "f0aa0f8582524e9d24e571fcdfe0a250599a2987",
+      "message": "...\n",
+      "parent_ids": [
+        "aad8331409ab2ee27e54e0f7cb100e0a27295f99"
+      ],
+      "short_id": "f0aa0f85",
+      "title": "...",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+    }
+  ],
+  "created_at": "2026-08-09T01:55:25.987+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -499,12 +499,38 @@ public class DashboardService {\n                 case \"not_returned\" -> \"나가신 뒤 오래 돌아오지 않으셨어요.\";\n                 case \"self_harm_override\" -> \"마음이 많이 힘드신 것 같아요.\";\n                 case \"explicit_request\" -> \"직접 연락을 요청하셨어요.\";\n+                case \"emergency\" -> emergencySummary(alert);\n                 default -> \"확인이 필요한 일이 있었어요.\";\n             };\n         }\n         return \"오늘 하루 요약이 도착했어요.\";\n     }\n \n+    /**\n+     * reason = \"emergency\" 인 T1 의 문구.\n+     *\n+     * <p>이 사유가 여기 없었던 동안, 로봇이 증상을 듣고 확인까지 거쳐 올린 알림이\n+     * 보호자 화면에 \"확인이 필요한 일이 있었어요.\"로 떴다. 사유를 안다는 사실을\n+     * 알면서 모른다고 말하는 문구였다.</p>\n+     *\n+     * <p>왜 {@code confirmed_by} 로 두 갈래를 나누는가 — 이 둘은 보호자가 해야 할\n+     * 일이 다르다. 어르신이 \"그렇다\"고 답한 것은 상황을 아는 상태이고, 답이 없는\n+     * 것은 아무도 지금 상태를 모르는 상태다. 후자가 더 급하다. 같은 문장으로\n+     * 뭉개면 그 차이가 화면에서 사라진다.</p>\n+     *\n+     * <p>증상 자체는 쓰지 않는다(\"가슴이 아프다고 하셨어요\"). 로봇이 원문도\n+     * 부위도 보내지 않기 때문이다 — 없는 것을 지어내면 그 순간부터 이 화면은\n+     * 근거가 아니라 추측이 된다 (CLAUDE.md §9).</p>\n+     */\n+    private static String emergencySummary(CareRecord alert) {\n+        String confirmedBy = str(alert.getDetails(), \"confirmed_by\");\n+        return switch (confirmedBy == null ? \"\" : confirmedBy) {\n+            case \"senior_reply\" -> \"몸이 불편하다고 하셨고, 확인 요청에 그렇다고 답하셨어요.\";\n+            case \"no_reply_to_safety_check\" -> \"몸이 불편하다고 하신 뒤 확인 질문에 답이 없으셨어요.\";\n+            default -> \"몸이 불편하다고 하셨어요.\";\n+        };\n+    }\n+\n     private static String iso(OffsetDateTime value) {\n         return value == null ? null : value.toString();\n     }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/guardian/DashboardService.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/guardian/DashboardService.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -10,6 +10,12 @@ export interface ToastProps {\n   onDismiss: () => void;\n   actionLabel?: string;\n   onAction?: () => void;\n+  /**\n+   * 'critical' 은 위급 알림 전용이다. tone 과 따로 두는 이유 — tone 은 색이고\n+   * emphasis 는 \"화면 어디에 얼마나 크게 뜨는가\"라서, danger 토스트를 전부\n+   * 화면 한가운데로 끌어올리면 저장 실패 같은 사소한 실패까지 위급처럼 보인다.\n+   */\n+  emphasis?: 'normal' | 'critical';\n }\n \n export function Toast({\n@@ -21,6 +27,7 @@ export function Toast({\n   onDismiss,\n   actionLabel,\n   onAction,\n+  emphasis = 'normal',\n }: ToastProps) {\n   useEffect(() => {\n     if (!open || durationMs <= 0) {\n@@ -35,11 +42,12 @@ export function Toast({\n     return null;\n   }\n \n-  const isAlert = tone === 'danger';\n+  const isCritical = emphasis === 'critical';\n+  const isAlert = tone === 'danger' || isCritical;\n \n   return (\n     <div\n-      className={`toast toast--${tone}`}\n+      className={`toast toast--${tone}${isCritical ? ' toast--critical' : ''}`}\n       role={isAlert ? 'alert' : 'status'}\n       aria-live={isAlert ? 'assertive' : 'polite'}\n     >\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/components/Toast.tsx",
+      "old_path": "frontend/src/components/Toast.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -134,10 +134,17 @@ export function BomiHomePage() {\n           description=\"보미가 보호자에게 바로 알려야 한다고 판단한 것만 올라와요.\"\n         >\n           {safetyAlerts === null ? (\n+            /*\n+              \"확인 실패 / 다시 조회해 주세요\" 였다. 두 가지가 틀렸다.\n+                1. 화면은 1초마다 스스로 다시 조회한다 — 사람에게 시킬 일이 아니다.\n+                2. '실패'는 조치를 요구하는 말인데, 보호자가 할 수 있는 조치가 없다.\n+              모르는 상태라는 사실은 그대로 남기고(초록으로 안심시키지 않는다),\n+              문장만 '지금 무슨 일이 일어나고 있는지'로 바꾼다.\n+            */\n             <div className=\"unknown-state-panel\">\n-              <Badge tone=\"neutral\">확인 실패</Badge>\n-              <strong>긴급 알림을 확인하지 못했어요.</strong>\n-              <p>알림이 없다고 판단하지 않고 다시 조회해 주세요.</p>\n+              <Badge tone=\"warning\">확인 중</Badge>\n+              <strong>알림 상태를 확인하지 못했어요.</strong>\n+              <p>연결이 회복되면 자동으로 다시 확인해요.</p>\n             </div>\n           ) : hasUrgentAlert ? (\n             <div className=\"safety-alert-card__body\" role=\"alert\">\n@@ -155,10 +162,16 @@ export function BomiHomePage() {\n               </ul>\n             </div>\n           ) : (\n+            /*\n+              앞 문장은 \"기록이 없다는 것이 아무 일도 없었다는 뜻은 아니에요\" 였다.\n+              틀린 말은 아니지만, 정상 상태에서 읽는 사람에게 남는 인상이\n+              \"그럼 이 화면을 믿지 말라는 건가\"다. 같은 정직함을 유지하되\n+              — 보미는 지켜보는 중이고, 생기면 먼저 알린다 — 로 방향을 바꾼다.\n+            */\n             <div className=\"safety-alert-card__body\">\n               <Badge tone=\"success\">이상 없음</Badge>\n-              <strong>현재 도착한 긴급 알림은 없어요.</strong>\n-              <p>기록이 없다는 것이 아무 일도 없었다는 뜻은 아니에요.</p>\n+              <strong>지금 확인이 필요한 일은 없어요.</strong>\n+              <p>보미가 계속 지켜보고 있어요. 새 알림이 오면 바로 알려드릴게요.</p>\n             </div>\n           )}\n         </Card>\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/BomiHomePage.tsx",
+      "old_path": "frontend/src/pages/BomiHomePage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -222,9 +222,22 @@ function mapKnownT1Alert(dto: DashboardActivityDto): SafetyAlert | null {\n   ) {\n     return null\n   }\n+  // 문구를 왜 여기서 만들지 않는가\n+  //   백엔드는 이미 사유별 문구를 만들어 보낸다(DashboardService.alertSummary:\n+  //   no_response / not_returned / self_harm_override / explicit_request).\n+  //   지금까지 그 값을 버리고 고정 문구 한 줄을 썼고, 그래서 사유가 다른 알림\n+  //   세 건이 화면에서 한 글자도 다르지 않게 보였다 — 보호자는 무슨 일이\n+  //   있었는지 화면만 봐서는 끝내 알 수 없었다.\n+  //\n+  //   고정 문구는 폴백으로만 남긴다. summary 가 비어 오는 경우(구버전 백엔드,\n+  //   details.reason 누락)에도 카드가 빈 줄을 그리면 안 되기 때문이다.\n+  const summary = dto.summary?.trim()\n   return {\n     id: dto.id,\n-    message: '보미의 안전 확인 요청이 보호자에게 도착했어요.',\n+    message:\n+      summary && summary.length > 0\n+        ? summary\n+        : '보미의 안전 확인 요청이 보호자에게 도착했어요.',\n     occurredAt: isValidDateTime(dto.occurredAt) ? dto.occurredAt : undefined,\n     status: 'OPEN',\n   }\n@@ -296,9 +309,18 @@ export function mapDashboard(dto: DashboardDto): HomeDashboardSummary {\n       ]),\n     },\n     robot,\n-    // 현재 DTO는 T1을 최근 활동 5건에 섞어 주므로, 관측된 T1은 표시하되\n-    // 없을 때는 전체 알림 조회 성공으로 간주하지 않는다.\n-    safetyAlerts: knownT1Alerts.length > 0 ? knownT1Alerts : null,\n+    // null 과 [] 를 무엇으로 가르는가\n+    //   null = \"알림이 있는지 확인하지 못했다\", [] = \"확인했고 없다\". 화면이 이 둘을\n+    //   다르게 그리므로 판정이 곧 문구가 된다.\n+    //\n+    // 판정 기준은 recentActivities 가 배열로 왔는지다. 배열이면 서버가 활동 피드를\n+    // 정상으로 돌려준 것이므로 그 안에 T1 이 없다는 것은 \"없음\"으로 읽어도 된다.\n+    // 이전 판정(T1 이 하나도 없으면 무조건 null)은 평상시에도 화면에 \"확인하지\n+    // 못했어요\"를 띄워, 정상 상태를 오류처럼 보이게 만들었다.\n+    //\n+    // 남아 있는 한계 — 백엔드가 활동을 5건으로 잘라 주므로, 더 최근 활동 5건에\n+    // 밀려난 오래된 T1 은 보이지 않는다. 방금 도착한 알림을 놓치지는 않는다.\n+    safetyAlerts: Array.isArray(dto.recentActivities) ? knownT1Alerts : null,\n     homeEnvironment: {\n       temperatureC: undef(dto.homeEnvironment.temperatureC),\n       humidityPercent: undef(dto.homeEnvironment.humidityPercent),\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/services/mappers/dashboard.ts",
+      "old_path": "frontend/src/services/mappers/dashboard.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -36,7 +36,10 @@ import type {\n \n export interface BomiToast {\n   id: number;\n-  tone: \"SUCCESS\" | \"INFO\" | \"ERROR\";\n+  // EMERGENCY 는 ERROR 와 다르다. ERROR 는 \"내가 누른 것이 실패했다\"이고,\n+  // EMERGENCY 는 \"어르신 쪽에서 지금 무슨 일이 일어났다\"이다. 같은 톤으로\n+  // 그리면 저장 실패 토스트와 위급 알림이 구분되지 않는다.\n+  tone: \"SUCCESS\" | \"INFO\" | \"ERROR\" | \"EMERGENCY\";\n   message: string;\n   actionLabel?: string;\n   actionRequestId?: string;\n@@ -187,6 +190,18 @@ export function BomiProvider({ children }: BomiProviderProps) {\n   // 겹쳐 쌓이고, 그대로 두면 스스로 rate limit 을 때린다.\n   const dashboardInFlight = useRef(false);\n \n+  // 이미 본 위급 알림(T1) id.\n+  //\n+  // 왜 \"지금 알림이 있다\"를 조건으로 쓰지 않는가\n+  //   폴링이 1초다. 존재 여부로 판정하면 알림이 남아 있는 동안 매 초 토스트가\n+  //   다시 뜬다. 화면에 계속 떠 있는 경고는 곧 아무도 안 보는 경고가 된다.\n+  //\n+  // 왜 첫 응답은 기준선으로만 쓰는가 (null → Set)\n+  //   화면을 여는 순간 어제 알림이 위급 토스트로 튀어나오면, 정작 진짜 위급이\n+  //   왔을 때 아무도 그 토스트를 믿지 않는다. 첫 응답에 들어 있던 것은\n+  //   \"이미 있던 것\"으로 간주하고, 그 이후에 새로 생긴 id 만 알린다.\n+  const seenAlertIds = useRef<Set<string> | null>(null);\n+\n   const refreshDashboard = useCallback(async () => {\n     if (dashboardInFlight.current) return;\n     dashboardInFlight.current = true;\n@@ -199,6 +214,29 @@ export function BomiProvider({ children }: BomiProviderProps) {\n       // (복약 \"목록\" 자체는 사람이 등록할 때만 바뀌므로 여기서 건드리지 않는다.)\n       setMedicationResponses(nextDashboard.medicationResponses);\n       setConfirmationRequests(nextDashboard.confirmationRequests);\n+\n+      // safetyAlerts 가 null 이면 \"확인하지 못했다\"는 뜻이다. 그 응답으로\n+      // 기준선을 세우거나 알림을 지우면 안 된다 — 다음 성공 응답까지 기다린다.\n+      const alerts = nextDashboard.safetyAlerts;\n+      if (alerts !== null) {\n+        const seen = seenAlertIds.current;\n+        if (seen === null) {\n+          seenAlertIds.current = new Set(alerts.map((alert) => alert.id));\n+        } else {\n+          const fresh = alerts.filter((alert) => !seen.has(alert.id));\n+          fresh.forEach((alert) => seen.add(alert.id));\n+          if (fresh.length > 0) {\n+            // 여러 건이 한 틱에 같이 오면 가장 위의 한 건만 문장으로 보여주고\n+            // 나머지는 건수로 접는다. 토스트를 여러 개 쌓으면 서로를 가린다.\n+            showToast(\n+              fresh.length === 1\n+                ? fresh[0].message\n+                : `${fresh[0].message} (외 ${fresh.length - 1}건)`,\n+              \"EMERGENCY\",\n+            );\n+          }\n+        }\n+      }\n     } catch {\n       // 주 변경은 이미 성공했으므로 파생 요약 갱신 실패를 액션 실패로 되돌리지 않는다.\n       // 폴링에서도 같은 이유로 삼킨다 — 일시적 실패에 1초마다 에러를 띄우면\n@@ -206,7 +244,7 @@ export function BomiProvider({ children }: BomiProviderProps) {\n     } finally {\n       dashboardInFlight.current = false;\n     }\n-  }, []);\n+  }, [showToast]);\n \n   const refreshPersonalizationState = useCallback(async () => {\n     try {\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/state/BomiContext.tsx",
+      "old_path": "frontend/src/state/BomiContext.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -56,6 +56,8 @@ function GuardianExperience({ pathname, navigate }: GuardianExperienceProps) {\n     clearToast,\n   } = useBomi()\n \n+  const isEmergencyToast = toast?.tone === 'EMERGENCY'\n+\n   const renderPage = () => {\n     switch (pathname) {\n       case '/dashboard':\n@@ -125,23 +127,43 @@ function GuardianExperience({ pathname, navigate }: GuardianExperienceProps) {\n       }\n     >\n       {renderPage()}\n-      {toast && !LOCAL_TOAST_ROUTES.has(pathname) ? (\n+      {/*\n+        LOCAL_TOAST_ROUTES 는 그 화면이 자기 토스트를 따로 그리므로 전역 토스트를\n+        접어 두는 목록이다. 위급 알림만은 그 규칙에서 빼야 한다 — 어르신 설정\n+        화면을 열어 둔 채로 위급이 도착했는데 아무것도 안 뜨는 것이 최악이다.\n+      */}\n+      {toast && (isEmergencyToast || !LOCAL_TOAST_ROUTES.has(pathname)) ? (\n         <Toast\n           open\n+          emphasis={isEmergencyToast ? 'critical' : 'normal'}\n           title={\n-            toast.tone === 'ERROR'\n-              ? '처리하지 못했습니다'\n-              : toast.tone === 'INFO'\n-                ? '안내'\n-                : '완료'\n+            isEmergencyToast\n+              ? '위급 상황'\n+              : toast.tone === 'ERROR'\n+                ? '처리하지 못했습니다'\n+                : toast.tone === 'INFO'\n+                  ? '안내'\n+                  : '완료'\n           }\n           message={toast.message}\n-          tone={toast.tone === 'ERROR' ? 'danger' : toast.tone === 'INFO' ? 'info' : 'success'}\n-          actionLabel={toast.actionLabel}\n+          tone={\n+            isEmergencyToast || toast.tone === 'ERROR'\n+              ? 'danger'\n+              : toast.tone === 'INFO'\n+                ? 'info'\n+                : 'success'\n+          }\n+          // 위급은 5초로 사라지면 안 된다. 자리를 비운 사이 지나가 버리면\n+          // 알린 적이 없는 것과 같다. 20초 두고, 그동안 안전 알림 카드가\n+          // 같은 내용을 계속 들고 있다.\n+          durationMs={isEmergencyToast ? 20000 : undefined}\n+          actionLabel={isEmergencyToast ? '지금 확인하기' : toast.actionLabel}\n           onAction={\n-            toast.actionRequestId\n-              ? () => void undoConfirmationRequest(toast.actionRequestId as string)\n-              : undefined\n+            isEmergencyToast\n+              ? () => navigate('/bomi-home')\n+              : toast.actionRequestId\n+                ? () => void undoConfirmationRequest(toast.actionRequestId as string)\n+                : undefined\n           }\n           onDismiss={clearToast}\n         />\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/App.tsx",
+      "old_path": "frontend/src/App.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -3835,3 +3835,100 @@ body {\n   }\n \n }\n+\n+\n+/* --- 위급 알림 토스트 -----------------------------------------------------\n+   왜 평상시 토스트와 다른 자리인가\n+     기본 토스트는 오른쪽 아래에 조용히 뜬다. 저장 완료·되돌리기처럼 놓쳐도\n+     되는 것들의 자리다. 위급은 놓치면 안 되는 것이므로 시선이 먼저 가는\n+     위쪽 가운데로 올리고, 크기와 색으로 나머지 화면을 이긴다.\n+\n+   왜 파일 끝에 두는가\n+     아래쪽 모바일 미디어쿼리가 .toast 의 right/bottom/width 를 다시 잡는다.\n+     같은 특정도라면 뒤에 오는 규칙이 이긴다 — 그 뒤에 둬야 모바일에서도\n+     가운데 위로 뜬다. */\n+\n+.toast--critical {\n+  top: 18px;\n+  right: auto;\n+  bottom: auto;\n+  left: 50%;\n+  width: min(560px, calc(100% - 32px));\n+  padding: 17px 19px;\n+  color: #fff;\n+  background: linear-gradient(135deg, #b0332f, #8c2323);\n+  border-color: #8c2323;\n+  border-radius: 14px;\n+  box-shadow: 0 18px 60px rgb(120 20 20 / 42%);\n+  transform: translateX(-50%);\n+  animation:\n+    toast-critical-in 300ms ease-out,\n+    toast-critical-pulse 1.5s ease-in-out 300ms 3;\n+}\n+\n+.toast--critical .toast__indicator {\n+  height: 44px;\n+  background: rgb(255 255 255 / 88%);\n+}\n+\n+.toast--critical .toast__title {\n+  margin-bottom: 4px;\n+  color: #fff;\n+  font-size: 0.95rem;\n+  font-weight: 900;\n+  letter-spacing: 0.04em;\n+}\n+\n+.toast--critical .toast__message {\n+  color: #fff;\n+  font-size: 0.9rem;\n+  font-weight: 700;\n+  line-height: 1.45;\n+}\n+\n+.toast--critical .toast__action {\n+  padding: 7px 12px;\n+  color: #8c2323;\n+  font-size: 0.78rem;\n+  white-space: nowrap;\n+  background: #fff;\n+  border-radius: 999px;\n+}\n+\n+.toast--critical .toast__close {\n+  color: rgb(255 255 255 / 78%);\n+  font-size: 1.2rem;\n+}\n+\n+@keyframes toast-critical-in {\n+  from {\n+    opacity: 0;\n+    transform: translate(-50%, -18px) scale(0.96);\n+  }\n+\n+  to {\n+    opacity: 1;\n+    transform: translate(-50%, 0) scale(1);\n+  }\n+}\n+\n+@keyframes toast-critical-pulse {\n+  0%,\n+  100% {\n+    box-shadow: 0 18px 60px rgb(120 20 20 / 42%);\n+  }\n+\n+  50% {\n+    box-shadow:\n+      0 18px 60px rgb(120 20 20 / 42%),\n+      0 0 0 12px rgb(190 50 50 / 20%);\n+  }\n+}\n+\n+/* 애니메이션을 끈 사용자에게 흔들리는 경고를 강요하지 않는다. 위치와 색만으로도\n+   충분히 구분된다. */\n+@media (prefers-reduced-motion: reduce) {\n+  .toast--critical {\n+    animation: none;\n+  }\n+}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/styles.css",
+      "old_path": "frontend/src/styles.css",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -55,6 +55,31 @@ UPDATE scenario\n    AND external_event_id LIKE 'med-%'\n    AND external_event_id NOT LIKE '%-reset';\n \n+-- 4) 지난 위급 알림(T1) 닫기 — 이게 없으면 시연 첫 화면에 어제 알림이 떠 있다\n+--\n+--   DashboardService.buildActivities 는 care_record 에서\n+--   record_type='GUARDIAN_ALERT' AND status='ACTIVE' 인 행을 전부 읽어 활동 피드에\n+--   섞고, notification_tier='T1' 인 것만 statusLevel='URGENT' 로 올린다. 프론트의\n+--   안전 알림 카드는 그 URGENT 만 골라 \"즉시 확인 필요\"로 그린다. 즉 행이\n+--   ACTIVE 로 남아 있는 한, 그것이 사흘 전 리허설의 잔재여도 화면은 지금 위급인\n+--   것처럼 보인다.\n+--\n+--   왜 DELETE 가 아니라 status 변경인가\n+--     T1 은 어르신 안전에 관한 관찰 기록이다. 지우면 \"언제 무엇을 감지했는지\"를\n+--     되짚을 근거가 사라지고, 시연 후 심사위원 질문(\"그건 실제로 남나요?\")에\n+--     답할 것이 없어진다. 카드의 필터는 status='ACTIVE' 하나이므로 상태만\n+--     바꾸면 화면에서는 사라지고 행은 남는다.\n+--\n+--   COMPLETED 를 쓰는 이유: 이 알림은 취소된 것이 아니라 \"확인되어 닫힌\" 것이다\n+--   (CareRecordStatus 자바독 — SUPERSEDED 는 값이 바뀔 때 쓴다).\n+--\n+--   T2/T3 까지 같이 닫는다. 활동 피드가 5건으로 잘리기 때문에, 남은 일일 요약\n+--   행들이 시연 중 새로 도착한 T1 을 목록 밖으로 밀어낼 수 있다.\n+UPDATE care_record\n+   SET status = 'COMPLETED'\n+ WHERE record_type = 'GUARDIAN_ALERT'\n+   AND status = 'ACTIVE';\n+\n COMMIT;\n \n -- (선택) 같은 웨이크워드 eventId 를 재사용해 재시험하려면 영수증도 지운다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/dev/reset-demo.sql",
+      "old_path": "scripts/dev/reset-demo.sql",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "d19186f812e4fae9bb2fa3ca38f2ff495ef798d2",
+  "id": 2145621,
+  "merge_request_id": 927628,
+  "patch_id_sha": "4fc3f0f3edbf65105f8396d18879f961c4a54c86",
+  "real_size": "8",
+  "start_commit_sha": "9a72c57d793c9037174ec8b93758d8cf0e730837",
+  "state": "collected"
+}

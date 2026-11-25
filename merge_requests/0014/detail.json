@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "43",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-20T23:33:54.020+09:00",
+  "description": "Backend 운영 자동 배포 확인을 위해 be-main에 merge 합니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+    "head_sha": "c90a04cbc0655290fabb7290e235ef687e8323ce",
+    "start_sha": "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 906525,
+  "iid": 14,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "4e307e50dd3cf7906d1730f8d5be9562e0d25e22",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-20T23:34:18.382+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-20T23:33:56.341+09:00",
+  "project_id": 1373900,
+  "reference": "!14",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!14",
+    "relative": "!14",
+    "short": "!14"
+  },
+  "reviewers": [],
+  "sha": "c90a04cbc0655290fabb7290e235ef687e8323ce",
+  "should_remove_source_branch": true,
+  "source_branch": "be-develop",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "2dd1ec3f18ad1dcd582c79bf27d8695cf6d35dd1",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "be-main",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[S15P11E102-61] Backend 운영 자동 배포 Pipeline 적용",
+  "updated_at": "2026-07-20T23:34:18.759+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/14",
+  "work_in_progress": false
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "74e2cf2ed944d32cc27c61eda32bd1efab57454a",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "assigned to @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:10:09.106+09:00",
+        "id": 2675402,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907235,
+        "noteable_iid": 30,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:10:09.137+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "a8f1ca615e6c669bdd55f7027c31d75699386f84",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "<p>changed title from <code class=\"idiff\"><span class=\"idiff left deletion\">Resolve</span> S15P11E102-72 <span class=\"idiff right deletion\">&quot;Infra/feat/ mqtt broker&quot;</span></code> to <code class=\"idiff\"><span class=\"idiff left addition\">[INFRA](MQTT)</span> S15P11E102-72 <span class=\"idiff right addition\">Mosquitto Broker 운영 배포 및 독립 CI/CD 구성</span></code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:10:31.918+09:00",
+        "id": 2675405,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907235,
+        "noteable_iid": 30,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:10:31.923+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d19f946dfc4d52ebb967696675d5e67c627f6e7f",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:24:39.612+09:00",
+        "id": 2675460,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907235,
+        "noteable_iid": 30,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:24:39.624+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "4b59dbffb300aa1893f75a728a38de22a796ac16",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit e7359dd7a0e11748749c235b79ce5ce51434fffb",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:28:53.042+09:00",
+        "id": 2675470,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907235,
+        "noteable_iid": 30,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:28:53.050+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

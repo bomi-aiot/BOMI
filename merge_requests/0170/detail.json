@@ -1,0 +1,142 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "2",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T11:29:22.497+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n- Jetson의 ROS 2 노드와 Pico 펌웨어가 USB 시리얼로 주고받을 형식을 문서로 확정했습니다. \n- 코드 변경은 없고 문서 2개다. 펌웨어 수정과 ROS 2 노드 구현은 별도 이슈로 진행하겠습니다.\n\n## :mag: 주요 변경 사항\n\n- 변경 사항 1\n- **`robot/docs/pico-serial-protocol.md` 신규**\n  - 줄 종류 구분 — `T`(텔레메트리) / `ACK` / `ERR` / `WARN` / `#`(사람용)\n  - 명령 — 노드는 `V`, `S`, `T 0|1` 세 개만 사용. 목표는 rev/s, 부호가 방향\n  - 텔레메트리 — 16낱말 고정, 20ms(50Hz), **정지 중에도 발행**\n  - 워치독 — 1500ms → **300ms** (0.154 m/s에서 4.6cm)\n  - 배치 — `main.py`로 올려 전원 투입 시 자동 실행으로 구현 예정\n  - 노드가 하는 변환 — `/cmd_vel` → 좌우 rev/s, yaw 부호 반전\n- **`robot/docs/hardware-control.md` 갱신**\n  - 진행 표를 실제 상태로 (엔코더·IMU·폐루프 속도 제어 완료)\n  - §7 확정한 값 신설 — 바퀴 치수, CPR, 방향 부호, 엔코더·모터·IMU 핀맵\n  - 실측 반영 — 좌우 25.7cm, 앞뒤 9cm, 지름 6.7cm, 1회전 거리 0.1929m\n\n## :test_tube: 테스트 내용\n\n- [x] 피코 인식 확인 — `/dev/ttyACM0`, `2e8a:0005`\n- [x] 엔코더 부호 실측 → `ENCODER_DIRECTION = [-1, -1, 1, 1]` 확정\n- [x] 바퀴 치수 줄자 실측\n- [x] 문서의 모든 값을 `closed_loop_speed.py`와 대조 (제어 주기, 최대 목표, 자이로 설정)\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n1. **텔레메트리 16필드 구성** — 6단계에서 `/odom`·`/imu`를 만들 때 빠진 값이 없는지\n2. **뒷바퀴 엔코더를 쓰지 않는 결정** — 앞바퀴만으로 Odometry를 가는 것에 이견 없는지\n\n## :pencil: 참고 사항\n\n- **잠정값 3개 미검증** — 텔레메트리 50Hz 실현 가능성, 워치독 300ms, 유효 트레드. 모두 ROS 2 연결할때 확인 예정\n- **뒷바퀴 엔코더가 앞바퀴의 절반만 세고 있습니다.** 원인 미확인, 앞바퀴만 쓰는 우회 상태\n- **펌웨어는 아직 git에 올리지 않았습니다.** 나중에 추가할 예정\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\nCloses S15P11E102-293",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "62f9cf305b0ae77e642ad92fa919089b6f592ba9",
+    "head_sha": "9256a3a5f7816a4417419ff6794348ba03be8ed0",
+    "start_sha": "62f9cf305b0ae77e642ad92fa919089b6f592ba9"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 920618,
+  "iid": 170,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::docs"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "0b206d21b30129d53467d6782ff1780744cdce9e",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T11:35:20.448+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-04T11:29:23.840+09:00",
+  "project_id": 1373900,
+  "reference": "!170",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!170",
+    "relative": "!170",
+    "short": "!170"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "sha": "9256a3a5f7816a4417419ff6794348ba03be8ed0",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/docs/S15P11E102-293-pico-serial-protocol",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "a87826dc55ce4b6ca2c8ec06ee8150204f6b377c",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 4,
+    "count": 4
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT] (Pico) S15P11E102-293 Jetson↔Pico 시리얼 프로토콜 확정",
+  "updated_at": "2026-08-04T11:35:20.897+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/170",
+  "work_in_progress": false
+}

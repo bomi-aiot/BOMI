@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "22",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-01T17:27:34.742+09:00",
+  "description": "## **작업 내용**\n\n어르신이 말하면 로봇이 대답하는 최소 경로를 그래프로 살렸습니다. 이후 모든 능동 기능이 이 위에 얹힙니다.\n\n| **모듈** | **역할** |\n|--------|--------|\n| `prompts/` | 템플릿을 **파일**로. `build_prompt` 는 **순수 함수** |\n| `backend_client/` | 203 의 문맥 조립 API 호출 + 캐시 폴백 |\n| `localstore/context_cache` | 마지막으로 성공한 문맥의 로컬 사본 |\n| `graph/context` | `context_read`, `classify_intent`(로컬 규칙) |\n| `graph/handlers` | `handle_info`, `handle_companion` + 공용 `_generate` |\n| `graph/output` | 한국어 문장 분할, `response_shaper`, **비블로킹** `emit` |\n| `graph/turn` | STT 텍스트 → 그래프 → 재생 시작 |\n| `turn_timer` | 단계별 지연 실측 |\n\n---\n\n## **리뷰에서 봐주실 것**\n\n### **1. 회피 목록은 '금지문'입니다**\n\n사실로 주면 모델이 화제로 활용합니다. 돌아가신 배우자를 살아있는 것처럼 꺼내는 것은 이 시스템 최악의 실패 중 하나라, 섹션 제목도 `## 말하지 않을 주제`로 두어 훑어만 봐도 금지임을 알게 했습니다.\n\n회피 목록이 **있을 때만** 맨 끝에 한 번 더 못박습니다 — 없는데 상기시키면 모델이 존재하지 않는 섹션을 찾습니다(실제로 테스트가 이걸 잡았습니다).\n\n### **2. 턴당 생성 호출 1회**\n\n`_generate` 를 핸들러들이 공유합니다. 핸들러마다 호출 코드를 복사하면 언젠가 두 번 부르는 핸들러가 생기고, 그 순간 2초 예산이 무너집니다. 한 곳에 두면 규칙을 눈으로 확인할 수 있습니다. 테스트로도 고정했습니다.\n\n### **3. 인텐트 분류에서 정서가 정보보다 먼저입니다**\n\n> `\"외로운데 오늘 며칠이야\"` → `emotional`\n\n날짜를 알려주는 턴이 아니라 **들어야 하는 턴**입니다. 정보로 처리하면 사람이 아니라 검색창처럼 반응합니다.\n\n스텁 주석의 가정 하나를 정정했습니다: `llm/router.py` 는 **로컬** SentenceTransformer 추론이라 외부 API 왕복이 아닙니다. 다만 CPU 를 쓰므로 값싼 문자열 검사로 갈리는 것은 굳이 넘기지 않습니다.\n\n### **4. 오프라인은 중단이 아니라 저하입니다**\n\n문맥 조회 실패 → 캐시 → (캐시도 없으면) 빈 문맥. 어느 경우에도 예외를 올리지 않습니다. 캐시를 쓴 턴은 `ctx_is_cached` 로 표시되고 그것이 프롬프트의 **단정 금지** 문구가 됩니다. 낡은 복약 정보를 단정적으로 말하는 것은 품질 문제가 아니라 안전 문제입니다.\n\n### **5. 지연은 `clock` 이 아니라 `time.monotonic` 으로 잽니다**\n\n§15 는 **'시각'** 을 읽을 때의 규칙이고 여기서 재는 것은 **'경과 시간'** 입니다. `SimClock(speed=8640)` 을 끼우면 clock 기준 경과가 실제의 8640배라 측정이 무의미해집니다. `http.py`·`stt/client.py`·`pipeline.py` 가 같은 이유로 이미 monotonic 을 쓰고 있어 관례도 일치합니다.\n\n### **6. ⚠️ 트리아지 스텁을 예외에서 `False` 로 바꿨습니다 — 판단 필요**\n\n`_is_self_harm` / `_is_emergency` 가 `NotImplementedError` 를 던지고 있어서 **반응형 대화가 원리적으로 성립하지 않았습니다.** 트리아지는 모든 턴의 임계 경로에 있어서, 여기서 죽으면 로봇이 한 마디도 못 합니다. 205·206 도 전부 막힙니다.\n\n**표현 목록은 만들지 않았습니다.** 자해 판별 어휘는 사람이 검토해야 하고(HANDOFF §7 \"자해 판별 표현 목록은 LLM이 생성하게 두지 않는다\"), 즉흥적으로 만든 목록은 미탐과 오탐을 동시에 만듭니다.\n\n대신 `False` 를 돌려주되 **프로세스당 한 번 WARNING** 을 남깁니다:\n\n`safety triage detector 'self_harm' is NOT IMPLEMENTED (S15P11E102-210);this device cannot detect that condition. Do not deploy to a real senior.`\n\n**210 이 끝나기 전에는 실기 배포 불가입니다.** 이 판단이 과했다면 리뷰에서 되돌리고 204 의 완료 조건을 미충족으로 남기는 편이 맞습니다.\n\n---\n\n## **도중에 고친 것 (모두 제 실수입니다)**\n\n* **`state.py` 에 `Optional[str]` 을 썼다가 그래프 컴파일이 깨졌습니다.** 이 파일은 이미 `X | None` 문법으로 정리돼 있어 `Optional` import 가 없습니다. LangGraph 가 `get_type_hints` 로 평가할 때 터졌고, `test_graph_build.py` 까지 함께 깨졌습니다. 주변 코드에 맞췄습니다\n* **`backend_client` 의 `except` 를 좁혔습니다.** 처음에는 `Exception` 을 통째로 잡았는데, 그러자 **호출 인자를 틀린 프로그래밍 오류까지 \"네트워크 실패\"로 둔갑해 캐시로 조용히 내려갔습니다.** 버그가 오프라인 동작처럼 보이면 아무도 못 찾습니다. 실제로 그 상태에서 시그니처 오류 두 개(`request_with_retry`, `decode_json_object`)가 숨어 있었고, 좁히자 바로 드러났습니다\n* **`turn_timer` 의 `self._started_at or ...`** 는 시작 시각 `0.0` 에서 틀립니다. `0.0` 은 falsy 지만 완벽히 정상인 값입니다. `is None` 으로 바꿨습니다\n\n## **변경 범위**\n\n* 미완료Frontend\n* 미완료Backend\n* 완료Robot\n* 미완료IoT\n* 미완료Infra / Docs\n\n## **테스트 내용**\n\n* 완료로컬 실행\n* 완료자동 테스트\n* 미완료수동 시나리오\n\n`cd robot/ai_chatpython -m pytest -m \"not integration and not manual\"python -m ruff check src tests`\n\n### **완료 조건 대조**\n\n| **완료 조건** | **결과** |\n|-----------|--------|\n| STT → 그래프 → TTS 왕복 성공 | ⚠️ **부분** — 아래 참고 |\n| 턴 왕복 시간 실측 로그 | ✅ `turn_timer`, 예산 초과 시 WARNING |\n| 백엔드 차단 상태에서도 캐시로 응답 (단정적 표현 회피) | ✅ |\n| `build_prompt()` 단독 테스트 통과 | ✅ 14건 |\n\n**왕복이 '부분'인 이유**: 그래프를 실제로 컴파일해 한 턴이 **문맥 조회 → 인텐트 분류 → 생성 → 정제 → 재생 시작**까지 도는 것을 확인했습니다(`test_turn_end_to_end.py` 7건). 다만 **STT·LLM·TTS 외부 API 와 실제 오디오 장치는 대역**입니다. 그 셋은 이미 검증된 기존 클라이언트이고, 이 티켓이 새로 만든 것은 그 사이를 잇는 판단 경로입니다.\n\n실기 왕복(마이크·스피커·실제 API 키)은 확인하지 못했습니다. 하드웨어가 필요하고, **205번(에코 억제)에서 하드웨어와 함께 하는 것이 맞습니다** — 에코를 안 잡은 상태의 실기 테스트는 어차피 오염됩니다(CLAUDE.md §13.1).\n\n**결과: pytest 208 passed(신규 49건), ruff All checks passed.**\n\n## **관련 이슈**\n\nS15P11E102-204 (선행: 202·203) / 후속: 205(에코·barge-in), 206(능동 게이트)\n\n## **후속 작업 / 아직 구현하지 않은 부분**\n\n* **실기 왕복 미검증.** 위 사유. 205 에서 하드웨어와 함께\n* **`emit` 에 실제 재생기가 없습니다.** `set_player()` 로 주입받는 자리만 만들었고, 비블로킹 합성·재생은 오디오 계층의 책임입니다(205). 재생기가 없으면 무엇을 말하려 했는지 로그로만 남깁니다\n* **`pipeline.py` 를 아직 그래프에 연결하지 않았습니다.** `graph/turn.run_user_turn` 을 호출하면 되지만, pipeline 이 재생 완료를 기다리는 구조인지 확인하고 바꾸는 것이 205 의 핵심 작업이라 그때 함께 하는 편이 안전합니다\n* **나머지 5개 핸들러**(`schedule`·`emotional`·`greeting`·`onboarding`·`clarification`)는 여전히 `NotImplementedError` 입니다. 각각 별도 티켓입니다. 다만 `classify_intent` 는 이미 `schedule`·`emotional` 로 분류하므로, **그 인텐트로 분류되는 발화는 지금 턴이 실패합니다.** 205 이전에 임시 폴백이 필요하면 말씀 주세요\n* **트리아지 미구현**(위 §6). 210\n* 문장 분할은 종결어미(`다`/`요`) + 종결 부호 규칙입니다. 형태소 분석기는 쓰지 않았습니다\n\n## **체크리스트**\n\n* 완료민감정보가 포함되지 않았습니다.\n* 완료관련 문서를 갱신했습니다. (`.env.example` 에 `BACKEND_BASE_URL`·`BACKEND_TIMEOUT_SECONDS`)\n* 완료영향 범위를 확인했습니다. (기존 159 테스트 회귀 없음)\n* 완료아직 구현되지 않은 부분을 명시했습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "539c116c02ca57b3e7072e69e9bac2951fd10021",
+    "head_sha": "ad90c52f8486f4740bfa399f7cb5c6d6356ed42b",
+    "start_sha": "9d6116f5bc85e52757a3c075504ec5c5eb9cca32"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 917290,
+  "iid": 117,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "9dad1586ebd4b1dc080517ff8fbfbb437bbd4af9",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-01T17:29:57.508+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-01T17:27:36.999+09:00",
+  "project_id": 1373900,
+  "reference": "!117",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!117",
+    "relative": "!117",
+    "short": "!117"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "ad90c52f8486f4740bfa399f7cb5c6d6356ed42b",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-204-ai-반응형-1왕복",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "5ac2359ff7bad940162866fe8c752cd06c73aa29",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chat) S15P11E102-204 반응형 대화 1왕복 연결 및 프롬프트 조립 분리",
+  "updated_at": "2026-08-01T17:30:00.504+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/117",
+  "work_in_progress": false
+}

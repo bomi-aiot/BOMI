@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-20T15:15:16.119+09:00",
+  "description": "## 작업 내용\n\n- Nginx Docker 컨테이너 구성\n- Nginx와 Backend proxy 네트워크 연결\n- `/api` Backend reverse proxy 적용\n- `/actuator` 외부 접근 차단\n- HTTP → HTTPS 리다이렉트\n- Let’s Encrypt 인증서 발급 및 영속화\n- Certbot webroot 갱신 구성\n- 인증서 자동 갱신 스크립트 및 Cron 절차 추가\n- HSTS 및 보안 응답 헤더 적용\n- API 요청 제한과 proxy timeout 설정\n- Nginx 버전 정보 노출 최소화\n- 운영·검증 절차 문서화\n\n## EC2 검증 결과\n\n- [x] Nginx 컨테이너 healthy\n- [x] PostgreSQL 및 Backend healthy\n- [x] 외부 80/443 접근 확인\n- [x] HTTP → HTTPS 301 전환 확인\n- [x] HTTPS `/api/health` 정상 응답\n- [x] `/actuator/health` 외부 404 확인\n- [x] Backend 8080 외부 비공개 유지\n- [x] TLS 인증서 발급 성공\n- [x] Certbot 갱신 dry-run 성공\n- [x] 인증서 자동 갱신 Cron 등록",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 906414,
+  "iid": 5,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "d5314ec49d4c37dcb31dff5355b1a5e5a933884d",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-20T15:15:57.603+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-20T15:15:17.314+09:00",
+  "project_id": 1373900,
+  "reference": "!5",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!5",
+    "relative": "!5",
+    "short": "!5"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "e7e53cbc264246c40752b9118d29430da718107c",
+  "should_remove_source_branch": true,
+  "source_branch": "be/feat/S15P11E102-57-nginx-https",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "cb0e3ab3c6385bfd98ef6742843f487882a847ba",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 10,
+    "count": 10
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[S15P11E102-57] Nginx Reverse Proxy 및 HTTPS 구성",
+  "updated_at": "2026-07-20T15:15:57.822+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/5",
+  "work_in_progress": false
+}

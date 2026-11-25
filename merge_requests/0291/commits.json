@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-09T14:39:20.000+09:00",
+    "committed_date": "2026-08-09T14:39:20.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-09T14:39:20.000+09:00",
+    "extended_trailers": {},
+    "id": "050fe6993a3bd7d394c3b998c480a521fa48e721",
+    "message": "[FE] 랜딩 페이지 개편: 제품 실체 반영·섹션 스냅·모션 레이어\n\n- 콘텐츠: 추상 문구를 실제 제품으로 교체 — \"부르면, 찾아옵니다\" 히어로,\n  보미야 호출 3단계, 실제 4개 시나리오(호출·귀가·복약·환경), 센서 절,\n  설계 원칙(침묵도 기능/모르면 모른다고/판단은 사람에게)\n- 스크롤: 전 섹션 100svh 스냅(데스크톱만, 모바일 해제), 역방향 패럴랙스\n  제거, 스크롤 핸들러 rAF 코얼레싱, 리빌 타이밍 단축\n- 타이포: word-break keep-all 전역 적용, 제목 전부 의미 단위 2줄\n- 모션 레이어(신규 LandingMotion/LandingDust): 커서 링, 마그네틱 CTA,\n  미니 보미 동행+말풍선, \"보미야\" 호출 데모, 카드 틸트, 라인 리빌,\n  히어로 시차 등장, 어두운 절 입자 — pointer:fine + 모션 허용에서만,\n  언마운트 시 전부 정리(대시보드 무접촉)\n- 접근성/안전: prefers-reduced-motion 전부 해제, 실기기 모바일은 모션\n  전체 비활성, main 포커스 아웃라인 잔상 제거\n\n대시보드 관련 파일 무접촉. 프로덕션 빌드 콘솔 에러 0건 확인.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "9a72c57d793c9037174ec8b93758d8cf0e730837"
+    ],
+    "short_id": "050fe699",
+    "title": "[FE] 랜딩 페이지 개편: 제품 실체 반영·섹션 스냅·모션 레이어",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/050fe6993a3bd7d394c3b998c480a521fa48e721"
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T23:34:54.008+09:00",
+  "description": "## :pushpin: 작업 내용\n\n2026-08-05 젯슨 실기 로그 4건을 분석해, 젯슨 없이 고칠 수 있는 것을 모두 고쳤습니다.\n\n핵심 발견은 **T1 상태 고착**입니다. 실기에서 같은 사유의 T1 이 6분간 14회 연속 나가고, 재시작 후 첫 발화(무해한 오인식 문장)까지 즉시 T1 이 됐습니다. 원인은 `safety_level`/ `escalation` 이 checkpoint 로 다음 턴에 넘어오는데 아무도 지우지 않아, `safety_triage` 의 \"미리 세팅된 T1 통과\" 분기가 지난 턴의 결과를 사전 세팅으로 오인한 것입니다. 침묵 사다리의 T1 은 그래프를 거치지 않고 outbox 에 직접 쓰므로 매 반응형 턴에 리셋해도 잃는 경로가 없음을 확인하고 리셋을 넣었습니다.\n\n그 외에 확인 질문 시효, 반복 T1 응답 분리, \"아드님\" 하드코딩 제거, maxOutputTokens 잘림, 시스템 프롬프트 예시가 없는 날씨 수치를 지어내게 유도하던 문제를 고쳤고, S15P11E102-333 의 1·2번(날씨 코드값 변환 통일, 빔 배선)을 동봉했습니다. 333 의 3번(워밍업)은 311 이 이미 해결했음을 확인했습니다.\n\n## :mag: 주요 변경 사항\n\n| 파일 | 변경 |\n|----|----|\n| `graph/ingress.py` | `note_interaction` 이 매 반응형 턴에 `safety_level`/`escalation` 을 리셋합니다 |\n| `graph/triage.py` | 확인 질문 시효(`_pending_check_is_stale`), 반복 T1 응답 분리(`_RESPONSES_ALREADY_SENT`), \"아드님\"→\"가족분\" |\n| `llm/client.py` | `maxOutputTokens` 60→256, 예시의 데이터 줄 제거, 반복 회피 지시, `format_weather` 가 공유 변환 사용 |\n| `weather/client.py` | `describe_forecast` 신설 — 코드값→서술형, 레거시·그래프 공용 |\n| `graph/context.py` | 날씨 참고 자료가 `describe_forecast` 를 사용합니다 |\n| `llm/router.py` | 임베딩 모델을 로컬 캐시 우선으로 로드합니다 |\n| `main.py` | 그래프 경로에 빔 컨트롤러를 배선합니다(기동 시 고정, 종료 시 해제) |\n| `prompts/templates/output_constraints.md` | 직전 발화와 토씨까지 같은 문장 금지 |\n| `tests/` | 회귀 10건 추가(test_safety_triage 7, test_pure_helpers 3) |\n| `docs/carebot/PROGRESS.md` | §1 표·§2.9(신규)·§7 이력 갱신 |\n\n## :test_tube: 테스트 내용\n\n- `venv/Scripts/ruff.exe check src tests` → `All checks passed!`\n- `venv/Scripts/pytest.exe -q -m \"not integration and not manual\"` → `655 passed in 19.58s`\n\n## :camera: 스크린샷\n\n음성 런타임 변경으로 화면 변경이 없습니다.\n\n## :white_check_mark: 리뷰 요청 사항\n\n- `note_interaction` 의 안전 상태 리셋이 다른 T1 경로를 해치지 않는지 봐 주세요. 판단 근거는 `jobs/ticks.py` 의 `_escalate_no_response` 가 그래프를 거치지 않는다는 점입니다.\n- 시효 지난 확인 질문을 \"답\"이 아니라 \"새 턴\"으로 재판정하는 방향이 맞는지 봐 주세요. 무응답 에스컬레이션은 `silence_tick` 이 마감 시점에 이미 처리합니다.\n- 반복 T1 응답 문구(\"조금 전에 가족분께 연락드렸어요…\")의 어감을 봐 주세요.\n\n## :pencil: 참고 사항\n\n- 실기(젯슨) 재검증은 전부 미검증(UNVERIFIED)입니다. 로직만 검증했습니다.\n- 백엔드 컨테이너가 `bomi.llm.enabled=false`·`bomi.embedding.enabled=false` 라서 대화 요약·의미 검색이 꺼져 있습니다. 내일 그 축을 보려면 서버 설정을 켜야 합니다(BE 라인).",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 923927,
+  "iid": 224,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "eadc3bff81a153119ec4ec07a63bd8e954c5bb8c",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T23:35:12.714+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-05T23:34:59.611+09:00",
+  "project_id": 1373900,
+  "reference": "!224",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!224",
+    "relative": "!224",
+    "short": "!224"
+  },
+  "reviewers": [],
+  "sha": "f80156b21f855395daae3edda383bd3480132447",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-341-ai-실기후속",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "1c6579f9bc8547ae281b1a418835fcc77efbf20f",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chat) S15P11E102-311 자연스러운 대화 개선의 일환 - 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+  "updated_at": "2026-08-05T23:35:12.973+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/224",
+  "work_in_progress": false
+}

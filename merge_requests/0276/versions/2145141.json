@@ -1,0 +1,183 @@
+{
+  "base_commit_sha": "aad8331409ab2ee27e54e0f7cb100e0a27295f99",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T20:58:50.000+09:00",
+      "committed_date": "2026-08-08T20:58:50.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T20:58:50.000+09:00",
+      "extended_trailers": {},
+      "id": "b724083a3923331b218be8ad5ecc24cbc0fe51ed",
+      "message": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리\n\n네비게이션을 DEMO_NAV_PATHS 로 걸러 복약 관리·보미와 집·확인할 일 3개만 노출한다. 화면이 9개라 리허설 때 어디를 눌러야 하는지 매번 헤맸고, 시연 중 미완성 화면이 실수로 열릴 여지도 있었다. 라우트는 살려두어 주소창 접근은 유지된다(개발 중 확인용).\n\n복약 카드의 출처/수정 줄을 뺀다 — 값이 비어 의미가 없었다. 삭제로 미사용이 된 formatDate import 와 medicationSourceLabel 상수를 함께 지운다(noUnusedLocals 가 켜져 있어 남기면 tsc --noEmit 에서 빌드가 죽는다).\n",
+      "parent_ids": [
+        "f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+      ],
+      "short_id": "b724083a",
+      "title": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b724083a3923331b218be8ad5ecc24cbc0fe51ed"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T20:36:42.000+09:00",
+      "committed_date": "2026-08-08T20:36:42.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T20:36:42.000+09:00",
+      "extended_trailers": {},
+      "id": "f0aa0f8582524e9d24e571fcdfe0a250599a2987",
+      "message": "...\n",
+      "parent_ids": [
+        "aad8331409ab2ee27e54e0f7cb100e0a27295f99"
+      ],
+      "short_id": "f0aa0f85",
+      "title": "...",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+    }
+  ],
+  "created_at": "2026-08-08T20:59:42.148+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -32,6 +32,14 @@ public record DashboardResponse(\n             String lastCheckedAt) {\n     }\n \n+    /**\n+     * 로봇 현황.\n+     *\n+     * <p>{@code currentMode} 는 RobotMode(IDLE/SCENARIO_ACTIVE/REST_GUARD/SAFE_STOP)\n+     * 4값뿐이라 현관 인사·\"보미야\" 호출·복약 알림·산책이 모두 SCENARIO_ACTIVE 하나로\n+     * 뭉개진다. {@code activeScenarioType} 은 그 넷을 화면에서 구분하기 위한 값이며\n+     * scenario 테이블에서 온다. 진행 중인 시나리오가 없으면 두 값 모두 null 이다.</p>\n+     */\n     public record RobotDto(\n             String id,\n             String elderId,\n@@ -40,7 +48,9 @@ public record DashboardResponse(\n             boolean isActive,\n             BigDecimal ambientTemperatureC,\n             BigDecimal ambientHumidityPercent,\n-            String ambientObservedAt) {\n+            String ambientObservedAt,\n+            String activeScenarioType,\n+            String activeScenarioStartedAt) {\n     }\n \n     public record HomeEnvironmentDto(\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/guardian/dto/DashboardResponse.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/guardian/dto/DashboardResponse.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -23,6 +23,9 @@ import com.ssafy.bomi.memory.domain.MemoryVisibility;\n import com.ssafy.bomi.memory.repository.MemoryRepository;\n import com.ssafy.bomi.robot.domain.Robot;\n import com.ssafy.bomi.robot.repository.RobotRepository;\n+import com.ssafy.bomi.scenario.domain.Scenario;\n+import com.ssafy.bomi.scenario.domain.ScenarioStatus;\n+import com.ssafy.bomi.scenario.repository.ScenarioRepository;\n import com.ssafy.bomi.user.domain.AppUser;\n import com.ssafy.bomi.user.domain.ConsentStatus;\n import com.ssafy.bomi.user.repository.AppUserRepository;\n@@ -76,11 +79,26 @@ public class DashboardService {\n             FactCandidateStatus.NEEDS_CLARIFICATION,\n             FactCandidateStatus.COORDINATION_REQUIRED);\n \n+    /**\n+     * \"아직 끝나지 않은\" 시나리오 상태. 종료 4값의 여집합으로 잡는다.\n+     *\n+     * <p>여집합으로 쓰는 이유 — ScenarioStatus 에 진행 상태가 새로 늘어날 때\n+     * (산책의 STARTING_FOLLOW/FOLLOWING 이 그렇게 늘었다) 이 목록을 고치는 것을\n+     * 잊으면 그 시나리오만 화면에서 조용히 사라진다. 종료 상태는 거의 늘지 않는다.</p>\n+     */\n+    private static final Set<ScenarioStatus> ACTIVE_SCENARIO_STATUSES =\n+            EnumSet.complementOf(EnumSet.of(\n+                    ScenarioStatus.COMPLETED,\n+                    ScenarioStatus.FAILED,\n+                    ScenarioStatus.CANCELLED,\n+                    ScenarioStatus.TIMED_OUT));\n+\n     private final AppUserRepository appUserRepository;\n     private final RobotRepository robotRepository;\n     private final CareRecordRepository careRecordRepository;\n     private final FactCandidateRepository factCandidateRepository;\n     private final MemoryRepository memoryRepository;\n+    private final ScenarioRepository scenarioRepository;\n     private final FactCandidateMapper factCandidateMapper;\n \n     public DashboardService(\n@@ -89,12 +107,14 @@ public class DashboardService {\n             CareRecordRepository careRecordRepository,\n             FactCandidateRepository factCandidateRepository,\n             MemoryRepository memoryRepository,\n+            ScenarioRepository scenarioRepository,\n             FactCandidateMapper factCandidateMapper) {\n         this.appUserRepository = appUserRepository;\n         this.robotRepository = robotRepository;\n         this.careRecordRepository = careRecordRepository;\n         this.factCandidateRepository = factCandidateRepository;\n         this.memoryRepository = memoryRepository;\n+        this.scenarioRepository = scenarioRepository;\n         this.factCandidateMapper = factCandidateMapper;\n     }\n \n@@ -356,8 +376,10 @@ public class DashboardService {\n \n     private RobotDto toRobotDto(Robot robot, UUID seniorId) {\n         if (robot == null) {\n-            return new RobotDto(null, seniorId.toString(), null, null, false, null, null, null);\n+            return new RobotDto(\n+                    null, seniorId.toString(), null, null, false, null, null, null, null, null);\n         }\n+        Scenario active = activeScenarioOrNull(robot.getId());\n         return new RobotDto(\n                 robot.getId().toString(),\n                 seniorId.toString(),\n@@ -366,7 +388,26 @@ public class DashboardService {\n                 robot.isActive(),\n                 robot.getAmbientTemperatureC(),\n                 robot.getAmbientHumidityPercent(),\n-                iso(robot.getAmbientObservedAt()));\n+                iso(robot.getAmbientObservedAt()),\n+                active == null || active.getScenarioType() == null\n+                        ? null : active.getScenarioType().name(),\n+                active == null ? null : iso(active.getCreatedAt()));\n+    }\n+\n+    /**\n+     * 이 로봇에서 지금 진행 중인 시나리오 하나. 없으면 null.\n+     *\n+     * <p>정상 상태에서는 로봇 하나에 활성 시나리오가 하나다(ACTIVE_SCENARIO_EXISTS 가\n+     * 두 번째 시작을 막는다). 그래도 리스트로 받는 조회를 쓰는 이유는, 리셋이 덜 된\n+     * 잔여물이 남아 있을 수 있어서다 — 그럴 땐 가장 최근에 갱신된 것을 보여준다.</p>\n+     *\n+     * <p>읽기 전용 집계이므로 잠금(ForUpdate) 계열 조회를 쓰지 않는다.</p>\n+     */\n+    private Scenario activeScenarioOrNull(UUID robotId) {\n+        List<Scenario> active = scenarioRepository\n+                .findByRobotIdAndFinalStatusInOrderByUpdatedAtDesc(\n+                        robotId, ACTIVE_SCENARIO_STATUSES);\n+        return active.isEmpty() ? null : active.get(0);\n     }\n \n     private HomeEnvironmentDto toEnvironmentDto(Robot robot) {\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/guardian/DashboardService.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/guardian/DashboardService.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -16,7 +16,7 @@ export interface NavigationGroup {\n   items: readonly NavigationItem[];\n }\n \n-export const NAVIGATION_GROUPS = [\n+const ALL_NAVIGATION_GROUPS = [\n   {\n     label: '돌봄 보기',\n     items: [\n@@ -68,7 +68,7 @@ export const NAVIGATION_GROUPS = [\n   },\n ] as const satisfies readonly NavigationGroup[];\n \n-const MOBILE_NAV_ITEMS: readonly NavigationItem[] = [\n+const ALL_MOBILE_NAV_ITEMS: readonly NavigationItem[] = [\n   {\n     label: '오늘',\n     shortLabel: '오늘',\n@@ -95,6 +95,36 @@ const MOBILE_NAV_ITEMS: readonly NavigationItem[] = [\n   },\n ];\n \n+/**\n+ * 시연 대본에 등장하는 화면만 네비게이션에 남긴다 (S15P11E102-378).\n+ *\n+ * 왜 — 화면이 9개라 리허설 때 어디를 눌러야 하는지 매번 헤맸다. 남기지 않은 화면은\n+ * 대본 밖이거나(생활 기록·돌봄 계획·일정 관리) 쓰기가 아직 백엔드에 없다\n+ * (어르신 설정·공유된 생활 정보 — docs/backend-api-todo.md 2·3번).\n+ *\n+ * 라우트는 그대로 살려둔다. 주소창으로는 여전히 들어갈 수 있어서 개발 중 확인에\n+ * 걸리는 게 없고, 시연 중 실수로 눌릴 일만 사라진다.\n+ *\n+ * 되돌리기 — 이 집합에 경로를 더하면 그 화면이 다시 보인다. 전부 되살리려면\n+ * 아래 두 파생 선언을 지우고 ALL_ 접두사를 떼면 원래대로다.\n+ *   '/dashboard'  오늘 — 종합 화면. 시간이 남으면 3막 마무리 컷으로 되살릴 후보.\n+ */\n+const DEMO_NAV_PATHS: ReadonlySet<string> = new Set([\n+  '/medications', // 1막 — 보호자가 복약 시각을 등록한다\n+  '/bomi-home', // 2막 — 로봇 모드·실내 온습도를 1초 폴링으로 관제한다\n+  '/confirmation-requests', // 3막 — 대화에서 AI 가 건진 사실을 보호자가 확정한다\n+]);\n+\n+const isDemoVisible = (item: NavigationItem): boolean =>\n+  item.path !== undefined && DEMO_NAV_PATHS.has(item.path);\n+\n+export const NAVIGATION_GROUPS: readonly NavigationGroup[] = ALL_NAVIGATION_GROUPS\n+  .map((group) => ({ ...group, items: group.items.filter(isDemoVisible) }))\n+  .filter((group) => group.items.length > 0);\n+\n+const MOBILE_NAV_ITEMS: readonly NavigationItem[] =\n+  ALL_MOBILE_NAV_ITEMS.filter(isDemoVisible);\n+\n export interface AppLayoutProps {\n   children: ReactNode;\n   pathname: string;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/layouts/AppLayout.tsx",
+      "old_path": "frontend/src/layouts/AppLayout.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,14 +1,32 @@\n import { Badge, Button, Card, ErrorState, LoadingState, PageHeader } from '../components'\n import { useBomi } from '../state/BomiContext'\n-import type { RobotMode } from '../types/domain'\n-import { formatDateTime } from '../utils/date'\n+import type { RobotMode, ScenarioType } from '../types/domain'\n+import { formatDateTime, formatRelativeTime } from '../utils/date'\n \n const MODE_COPY: Record<RobotMode, string> = {\n   IDLE: '돌봄 대기 중',\n   SCENARIO_ACTIVE: '돌봄 수행 중',\n   REST_GUARD: '휴식 지킴 중',\n   SAFE_STOP: '안전 정지 · 확인 필요',\n+}\n+\n+/**\n+ * 시나리오 종류별 배너 문구.\n+ *\n+ * 모드만 쓰면 현관 인사·\"보미야\" 호출·복약 알림·산책이 전부 '돌봄 수행 중' 하나로\n+ * 뭉개진다. 보호자에게 \"지금 무엇을 하고 있는지\"는 \"무언가 하고 있다\"와 전혀 다른\n+ * 정보라 종류를 우선해 보여준다.\n+ *\n+ * FALL_RESPONSE·MANUAL_INTERACTION 은 백엔드에 값만 예약돼 있고 흐름이 없어서\n+ * 일부러 비워 둔다 — 없는 기능에 이름을 붙이면 있는 것처럼 보인다. 빠진 값은\n+ * 아래 modeLabel 이 모드 라벨로 폴백한다.\n+ */\n+const SCENARIO_COPY: Partial<Record<ScenarioType, string>> = {\n   HOMECOMING: '귀가 맞이 중',\n+  WAKE_WORD_CALL: '부르심에 가는 중',\n+  MEDICATION_REMINDER: '복약 알림 중',\n+  WELLNESS_CHECK: '안부 확인 중',\n+  WALK: '산책 동행 중',\n }\n \n const isStale = (value: string | undefined, hours = 6): boolean => {\n@@ -18,15 +36,44 @@ const isStale = (value: string | undefined, hours = 6): boolean => {\n }\n \n export function BomiHomePage() {\n-  const { dashboard, isLoading, error, dataErrors, refresh } = useBomi()\n+  const { dashboard, isLoading, error, dataErrors, refresh, requestWalk, pendingActionId } = useBomi()\n   const dashboardError = dataErrors.dashboard ?? error\n   if (isLoading && !dashboard) return <LoadingState label=\"보미와 집 정보를 확인하고 있어요\" rows={5} />\n   if (!dashboard) return <ErrorState description={dashboardError ?? undefined} onRetry={() => void refresh()} />\n \n   const { robot, homeEnvironment } = dashboard\n-  const modeLabel = robot.currentMode ? MODE_COPY[robot.currentMode] : '현재 모드를 확인할 수 없어요.'\n+\n+  // 우선순위가 곧 의미다.\n+  //   1. SAFE_STOP 은 무엇을 하던 중이었든 이긴다 — 안전 상태가 시나리오 이름에\n+  //      가려지면 보호자가 조치가 필요한 상황을 놓친다.\n+  //   2. 진행 중인 시나리오가 있으면 그 종류를 보여준다.\n+  //   3. 없으면(또는 백엔드가 아직 이 필드를 안 주면) 기존 모드 라벨로 폴백한다.\n+  const scenarioLabel = robot.activeScenarioType\n+    ? SCENARIO_COPY[robot.activeScenarioType]\n+    : undefined\n+  const modeLabel =\n+    robot.currentMode === 'SAFE_STOP'\n+      ? MODE_COPY.SAFE_STOP\n+      : (scenarioLabel ??\n+        (robot.currentMode ? MODE_COPY[robot.currentMode] : '현재 모드를 확인할 수 없어요.'))\n+  const scenarioElapsed =\n+    robot.currentMode !== 'SAFE_STOP' && scenarioLabel && robot.activeScenarioStartedAt\n+      ? formatRelativeTime(robot.activeScenarioStartedAt)\n+      : undefined\n   const environmentIsStale = isStale(homeEnvironment.lastObservedAt)\n \n+  // 산책 버튼은 지금 상태에서 의미 있는 동작 하나만 보여준다.\n+  //   산책 중이면 종료만, 대기 중이면 시작만. 둘 다 띄우면 발표자가 잘못 누른다.\n+  // SAFE_STOP·다른 시나리오 진행 중에는 어차피 백엔드가 거절하므로(IDLE_ONLY)\n+  // 버튼을 비활성화해 헛클릭을 막는다.\n+  const isWalking = robot.activeScenarioType === 'WALK'\n+  const walkAction = isWalking ? 'STOP' : 'START'\n+  const walkBusy = pendingActionId === `walk-${walkAction.toLowerCase()}`\n+  const walkDisabled =\n+    walkBusy ||\n+    !robot.deviceId ||\n+    (!isWalking && (robot.currentMode === 'SAFE_STOP' || Boolean(robot.activeScenarioType)))\n+\n   return (\n     <div className=\"page-stack bomi-home-page\">\n       <PageHeader\n@@ -41,11 +88,23 @@ export function BomiHomePage() {\n         <div>\n           <p>현재 모드</p>\n           <h2>{modeLabel}</h2>\n-          <span>{robot.id && robot.registrationActive ? '보미가 어르신 댁에 등록되어 있어요.' : '보미의 등록 상태를 확인 중이에요.'}</span>\n+          <span>\n+            {scenarioElapsed ? `${scenarioElapsed} 시작 · ` : ''}\n+            {robot.id && robot.registrationActive ? '보미가 어르신 댁에 등록되어 있어요.' : '보미의 등록 상태를 확인 중이에요.'}\n+          </span>\n+        </div>\n+        <div className=\"bomi-status-hero__actions\">\n+          <Button\n+            variant={isWalking ? 'secondary' : 'primary'}\n+            disabled={walkDisabled}\n+            onClick={() => void requestWalk(walkAction)}\n+          >\n+            {walkBusy ? '요청 중…' : isWalking ? '산책 종료' : '산책 시작'}\n+          </Button>\n+          <Badge tone={robot.currentMode === 'SAFE_STOP' ? 'danger' : robot.currentMode ? 'info' : 'neutral'}>\n+            {robot.currentMode === 'SAFE_STOP' ? '직접 확인 필요' : '모드 정보'}\n+          </Badge>\n         </div>\n-        <Badge tone={robot.currentMode === 'SAFE_STOP' ? 'danger' : robot.currentMode ? 'info' : 'neutral'}>\n-          {robot.currentMode === 'SAFE_STOP' ? '직접 확인 필요' : '모드 정보'}\n-        </Badge>\n       </section>\n \n       <section className=\"bomi-detail-grid\">\n@@ -61,29 +120,6 @@ export function BomiHomePage() {\n           </p>\n         </Card>\n \n-        <Card heading=\"집 상태\" description=\"현관 사건 하나만으로 외출·귀가를 판단하지 않아요.\">\n-          <div className=\"unknown-state-panel\">\n-            <Badge tone=\"neutral\">확인 중</Badge>\n-            <strong>현재 집 상태를 확인 중이에요.</strong>\n-            <p>확정된 재실 상태와 관찰 시각을 제공하는 Guardian DTO가 아직 연결되지 않았어요.</p>\n-          </div>\n-        </Card>\n-\n-        <Card heading=\"최근 돌봄 수행\" description=\"시나리오 내부 명령이나 원문은 표시하지 않아요.\">\n-          <div className=\"unknown-state-panel\">\n-            <Badge tone=\"neutral\">아직 연결되지 않음</Badge>\n-            <strong>최근 수행 결과를 현재 확인할 수 없어요.</strong>\n-            <p>안전한 시나리오 상태·결과 API가 준비되면 이곳에 표시됩니다.</p>\n-          </div>\n-        </Card>\n-\n-        <Card heading=\"제공하지 않는 정보\" description=\"수집하거나 계약되지 않은 값을 만들어 보여주지 않아요.\">\n-          <ul className=\"not-collected-list\">\n-            <li>배터리·충전 상태</li>\n-            <li>실시간 위치·이동 경로</li>\n-            <li>영상·심박·낙상 확정</li>\n-          </ul>\n-        </Card>\n       </section>\n     </div>\n   )\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/BomiHomePage.tsx",
+      "old_path": "frontend/src/pages/BomiHomePage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -16,7 +16,6 @@ const ROBOT_MODE_COPY: Record<RobotMode, string> = {\n   SCENARIO_ACTIVE: '돌봄 수행 중',\n   REST_GUARD: '휴식 지킴 중',\n   SAFE_STOP: '안전 정지 · 확인 필요',\n-  HOMECOMING: '귀가 맞이 중',\n }\n \n const MEDICATION_RESPONSE_COPY: Record<MedicationResponseStatus, string> = {\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/DashboardPage.tsx",
+      "old_path": "frontend/src/pages/DashboardPage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -12,7 +12,7 @@ import {\n } from '../components'\n import { useBomi } from '../state/BomiContext'\n import type { Medication, MedicationResponseStatus } from '../types/domain'\n-import { formatDate, formatTime } from '../utils/date'\n+import { formatTime } from '../utils/date'\n \n interface HealthPageProps {\n   onNavigate: (path: string) => void\n@@ -59,14 +59,6 @@ const responseTone: Record<\n   UNKNOWN: 'neutral',\n }\n \n-const medicationSourceLabel: Record<Medication['sourceType'], string> = {\n-  USER: '어르신 입력',\n-  GUARDIAN: '보호자 입력',\n-  ROBOT: '로봇 기록',\n-  AI: 'AI 제안',\n-  SYSTEM: '출처 확인 중',\n-}\n-\n export function HealthPage({ onNavigate }: HealthPageProps) {\n   const {\n     elderProfile,\n@@ -314,10 +306,6 @@ export function HealthPage({ onNavigate }: HealthPageProps) {\n                       : '알림 꺼짐'}\n                 </span>\n               </div>\n-              <div className=\"medication-card__meta\">\n-                <span>출처: {medicationSourceLabel[medication.sourceType]}</span>\n-                <span>수정: {formatDate(medication.updatedAt)}</span>\n-              </div>\n               <div className=\"medication-card__actions\">\n                 <Button\n                   variant=\"quiet\"\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/HealthPage.tsx",
+      "old_path": "frontend/src/pages/HealthPage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -8,6 +8,7 @@ import type {\n   RobotMode,\n   RobotStatus,\n   SafetyAlert,\n+  ScenarioType,\n   Schedule,\n   ScheduleStatus,\n   ScheduleType,\n@@ -31,6 +32,8 @@ interface DashboardRobotDto {\n   ambientTemperatureC?: number | null\n   ambientHumidityPercent?: number | null\n   ambientObservedAt?: string | null\n+  activeScenarioType?: string | null\n+  activeScenarioStartedAt?: string | null\n }\n \n interface DashboardEnvDto {\n@@ -98,19 +101,38 @@ const ROBOT_MODES = new Set<RobotMode>([\n   'SCENARIO_ACTIVE',\n   'REST_GUARD',\n   'SAFE_STOP',\n+])\n+\n+const SCENARIO_TYPES = new Set<ScenarioType>([\n   'HOMECOMING',\n+  'WELLNESS_CHECK',\n+  'MEDICATION_REMINDER',\n+  'WAKE_WORD_CALL',\n+  'WALK',\n+  'FALL_RESPONSE',\n+  'MANUAL_INTERACTION',\n ])\n \n function mapRobotMode(value: string | null | undefined): RobotMode | undefined {\n   return ROBOT_MODES.has(value as RobotMode) ? (value as RobotMode) : undefined\n }\n \n+// 모르는 값은 버린다 — 백엔드에 시나리오 종류가 늘어도 화면이 깨지지 않고,\n+// 배너는 모드 라벨로 조용히 폴백한다.\n+function mapScenarioType(value: string | null | undefined): ScenarioType | undefined {\n+  return SCENARIO_TYPES.has(value as ScenarioType) ? (value as ScenarioType) : undefined\n+}\n+\n function mapRobot(dto: DashboardRobotDto): RobotStatus {\n   return {\n     id: dto.id ?? '',\n     elderId: dto.elderId,\n     deviceId: undef(dto.deviceId),\n     currentMode: mapRobotMode(dto.currentMode),\n+    activeScenarioType: mapScenarioType(dto.activeScenarioType),\n+    activeScenarioStartedAt: isValidDateTime(dto.activeScenarioStartedAt)\n+      ? dto.activeScenarioStartedAt\n+      : undefined,\n     registrationActive: dto.isActive,\n     ambientTemperatureC: undef(dto.ambientTemperatureC),\n     ambientHumidityPercent: undef(dto.ambientHumidityPercent),\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/services/mappers/dashboard.ts",
+      "old_path": "frontend/src/services/mappers/dashboard.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -50,6 +50,8 @@ import type {\n   UpdateConversationPreferenceInput,\n   UpdateMedicationInput,\n   UpdateScheduleInput,\n+  WalkAction,\n+  WalkRequestResult,\n } from \"../types/domain\";\n import { toDateInputValue } from \"../utils/date\";\n \n@@ -72,6 +74,7 @@ export const API_ENDPOINTS = {\n   medications: `${API_BASE_URL}/v1/care-records/medications`,\n   medicationResponses: `${API_BASE_URL}/v1/care-records/medication-responses`,\n   schedules: `${API_BASE_URL}/v1/care-records/schedules`,\n+  walkRequests: `${API_BASE_URL}/v1/guardian/walk-requests`,\n } as const;\n \n const MOCK_LATENCY_MS = 180;\n@@ -242,6 +245,7 @@ export interface BomiService {\n   getSchedules(): Promise<Schedule[]>;\n   createSchedule(input: CreateScheduleInput): Promise<Schedule>;\n   updateSchedule(id: string, input: UpdateScheduleInput): Promise<Schedule>;\n+  requestWalk(action: WalkAction, robotDeviceId: string): Promise<WalkRequestResult>;\n   resetMockData(): Promise<BomiInitialData>;\n }\n \n@@ -1125,6 +1129,18 @@ class MockBomiService implements BomiService {\n     });\n   }\n \n+  requestWalk(\n+    action: WalkAction,\n+    _robotDeviceId: string,\n+  ): Promise<WalkRequestResult> {\n+    return withLatency(() => ({\n+      requestId: `mock-walk-${action.toLowerCase()}`,\n+      action,\n+      accepted: true,\n+      duplicate: false,\n+    }));\n+  }\n+\n   resetMockData(): Promise<BomiInitialData> {\n     return withLatency(() => {\n       this.elderProfile = clone(mockElderProfile);\n@@ -1402,6 +1418,30 @@ class HttpBomiService implements BomiService {\n     };\n   }\n \n+  /**\n+   * POST /v1/guardian/walk-requests — 보호자가 산책을 시작·종료한다.\n+   *\n+   * robotDeviceId 는 deviceId 공간(\"bomi-AA001\")이다. REST 온보딩의 UUID 를 넣으면\n+   * 백엔드가 UNKNOWN_ROBOT 으로 404 를 돌려준다 — 두 식별자를 섞지 않는다.\n+   *\n+   * requestId 는 멱등 키다. 같은 값으로 다시 부르면 백엔드가 duplicate=true 로\n+   * 이전 결과를 그대로 돌려주므로, 호출마다 새 UUID 를 만든다.\n+   *\n+   * 성공 코드가 둘이다 — 202(수락)와 200(\"종료할 활성 산책 없음\"). 후자는\n+   * accepted=false 이므로 호출자는 상태 코드가 아니라 accepted 를 봐야 한다.\n+   */\n+  async requestWalk(\n+    action: WalkAction,\n+    robotDeviceId: string,\n+  ): Promise<WalkRequestResult> {\n+    assertGuardianApiReady();\n+    return httpPost<WalkRequestResult>(API_ENDPOINTS.walkRequests, {\n+      requestId: crypto.randomUUID(),\n+      robotId: robotDeviceId,\n+      action,\n+    });\n+  }\n+\n   async resetMockData(): Promise<BomiInitialData> {\n     return unsupportedRealMutation(\"예시 데이터 초기화\");\n   }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/services/bomiService.ts",
+      "old_path": "frontend/src/services/bomiService.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -30,6 +30,8 @@ import type {\n   UpdateConversationPreferenceInput,\n   UpdateMedicationInput,\n   UpdateScheduleInput,\n+  WalkAction,\n+  WalkRequestResult,\n } from \"../types/domain\";\n \n export interface BomiToast {\n@@ -87,6 +89,7 @@ export interface BomiContextValue {\n   deleteMedication: (id: string) => Promise<void>;\n   toggleMedicationReminder: (id: string) => Promise<Medication>;\n   addSchedule: (input: CreateScheduleInput) => Promise<Schedule>;\n+  requestWalk: (action: WalkAction) => Promise<WalkRequestResult>;\n   updateSchedule: (\n     id: string,\n     input: UpdateScheduleInput,\n@@ -117,6 +120,24 @@ interface BomiProviderProps {\n  */\n const DASHBOARD_POLL_INTERVAL_MS = 1000;\n \n+/**\n+ * 산책 요청이 거절된 이유를 보호자의 말로 옮긴다.\n+ * 백엔드 WalkRequestDisposition 의 reasonCode 와 1:1.\n+ */\n+const WALK_REJECT_COPY: Record<string, string> = {\n+  NO_ACTIVE_WALK: \"지금 진행 중인 산책이 없습니다.\",\n+  ALREADY_STOPPING: \"산책을 종료하는 중입니다.\",\n+  UNKNOWN_ROBOT: \"등록된 보미를 찾을 수 없습니다.\",\n+  INACTIVE_ROBOT: \"보미가 지금 사용 중이 아닙니다.\",\n+  UNASSIGNED_ROBOT: \"보미가 어르신께 연결되어 있지 않습니다.\",\n+  SAFE_STOP: \"보미가 안전 정지 상태예요. 확인 후 다시 시도해 주세요.\",\n+  REST_GUARD: \"지금은 어르신 휴식 시간이라 산책을 시작하지 않습니다.\",\n+  ACTIVE_SCENARIO: \"보미가 다른 돌봄을 수행 중이에요. 끝난 뒤 다시 시도해 주세요.\",\n+  BUSY_MODE: \"보미가 지금 다른 일을 하고 있어요.\",\n+  REQUEST_ID_REUSED: \"이미 처리된 요청입니다.\",\n+  MQTT_UNAVAILABLE: \"보미와 연결이 끊겨 요청을 전달하지 못했습니다.\",\n+};\n+\n const messageFromError = (error: unknown): string =>\n   error instanceof Error\n     ? error.message\n@@ -510,6 +531,41 @@ export function BomiProvider({ children }: BomiProviderProps) {\n     [refreshDashboard, runAction],\n   );\n \n+  /**\n+   * 산책 시작·종료 요청.\n+   *\n+   * 성공 응답이어도 accepted 가 false 일 수 있어(예: 종료할 산책이 없음, 로봇이\n+   * SAFE_STOP) reasonCode 를 사람 말로 바꿔 알린다. 백엔드가 거절한 것을 화면이\n+   * 성공처럼 보여주면 발표자가 로봇을 계속 기다리게 된다.\n+   *\n+   * 요청 뒤 대시보드를 한 번 당겨온다 — 1초 폴링이 곧 따라잡지만, 버튼을 누른\n+   * 사람에게는 즉시 반응이 보여야 한다.\n+   */\n+  const requestWalk = useCallback(\n+    async (action: WalkAction): Promise<WalkRequestResult> => {\n+      const deviceId = dashboard?.robot.deviceId;\n+      if (!deviceId) {\n+        const message = \"보미의 기기 정보를 확인할 수 없어 산책을 요청하지 못했습니다.\";\n+        showToast(message, \"ERROR\");\n+        throw new Error(message);\n+      }\n+      const result = await runAction(\n+        `walk-${action.toLowerCase()}`,\n+        () => bomiService.requestWalk(action, deviceId),\n+      );\n+      if (result.accepted) {\n+        showToast(\n+          action === \"START\" ? \"산책을 시작했습니다.\" : \"산책을 종료했습니다.\",\n+        );\n+      } else {\n+        showToast(WALK_REJECT_COPY[result.reasonCode ?? \"\"] ?? \"산책 요청이 처리되지 않았습니다.\", \"INFO\");\n+      }\n+      void refreshDashboard();\n+      return result;\n+    },\n+    [dashboard?.robot.deviceId, refreshDashboard, runAction, showToast],\n+  );\n+\n   const addSchedule = useCallback(\n     async (input: CreateScheduleInput): Promise<Schedule> => {\n       const created = await runAction(\n@@ -605,6 +661,7 @@ export function BomiProvider({ children }: BomiProviderProps) {\n       deleteMedication,\n       toggleMedicationReminder,\n       addSchedule,\n+      requestWalk,\n       updateSchedule,\n       resetDemoData,\n       clearError,\n@@ -638,6 +695,7 @@ export function BomiProvider({ children }: BomiProviderProps) {\n       deleteMedication,\n       toggleMedicationReminder,\n       addSchedule,\n+      requestWalk,\n       updateSchedule,\n       resetDemoData,\n       clearError,\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/state/BomiContext.tsx",
+      "old_path": "frontend/src/state/BomiContext.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -120,15 +120,58 @@ export const ROBOT_REGISTRATION_STATUSES = [\n export type RobotRegistrationStatus =\n   (typeof ROBOT_REGISTRATION_STATUSES)[number];\n \n+/**\n+ * 로봇의 운영 모드. 백엔드 RobotMode enum 과 1:1이며 이 넷이 전부다.\n+ *\n+ * <p>\"HOMECOMING\" 은 여기 있었지만 백엔드 enum 에 없는 값이라 한 번도 렌더된 적이\n+ * 없다 — 시나리오 종류를 모드로 착각한 흔적이다. 그 구분은 아래 ScenarioType 이 맡는다.</p>\n+ */\n export const ROBOT_MODES = [\n   \"IDLE\",\n   \"SCENARIO_ACTIVE\",\n   \"REST_GUARD\",\n   \"SAFE_STOP\",\n-  \"HOMECOMING\",\n ] as const;\n export type RobotMode = (typeof ROBOT_MODES)[number];\n \n+/**\n+ * 지금 로봇이 수행 중인 시나리오의 종류. 백엔드 ScenarioType enum 과 1:1.\n+ *\n+ * <p>모드만으로는 현관 인사·\"보미야\" 호출·복약 알림·산책이 전부 SCENARIO_ACTIVE\n+ * 하나로 뭉개진다. 화면에서 그 넷을 구분하려고 백엔드가 따로 내려주는 값이다.\n+ * FALL_RESPONSE·MANUAL_INTERACTION 은 백엔드에 값만 예약돼 있고 흐름은 아직 없다.</p>\n+ */\n+/** 보호자가 요청할 수 있는 산책 동작. 백엔드 WalkAction enum 과 1:1. */\n+export type WalkAction = \"START\" | \"STOP\";\n+\n+/**\n+ * 산책 요청 결과.\n+ *\n+ * <p>주의 — HTTP 가 성공(200)이어도 {@code accepted} 가 false 일 수 있다.\n+ * \"종료할 활성 산책이 없음\"이 그 경우다. 화면은 상태 코드가 아니라 이 값을 봐야 한다.</p>\n+ */\n+export interface WalkRequestResult {\n+  requestId: string;\n+  action: WalkAction;\n+  accepted: boolean;\n+  scenarioId?: string;\n+  status?: string;\n+  /** 거절 사유. NO_ACTIVE_WALK · SAFE_STOP · ACTIVE_SCENARIO · BUSY_MODE 등. */\n+  reasonCode?: string;\n+  duplicate: boolean;\n+}\n+\n+export const SCENARIO_TYPES = [\n+  \"HOMECOMING\",\n+  \"WELLNESS_CHECK\",\n+  \"MEDICATION_REMINDER\",\n+  \"WAKE_WORD_CALL\",\n+  \"WALK\",\n+  \"FALL_RESPONSE\",\n+  \"MANUAL_INTERACTION\",\n+] as const;\n+export type ScenarioType = (typeof SCENARIO_TYPES)[number];\n+\n export type RobotConnectionStatus = \"ONLINE\" | \"OFFLINE\";\n export type SensorConnectionStatus = \"CONNECTED\" | \"DISCONNECTED\";\n \n@@ -525,6 +568,10 @@ export interface RobotStatus {\n   elderId: string;\n   deviceId?: string;\n   currentMode?: RobotMode;\n+  /** 진행 중인 시나리오 종류. 아무것도 안 하고 있으면 undefined. */\n+  activeScenarioType?: ScenarioType;\n+  /** 그 시나리오가 시작된 시각(ISO 8601). */\n+  activeScenarioStartedAt?: string;\n   registrationActive: boolean;\n   ambientTemperatureC?: number;\n   ambientHumidityPercent?: number;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/types/domain.ts",
+      "old_path": "frontend/src/types/domain.ts",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "b724083a3923331b218be8ad5ecc24cbc0fe51ed",
+  "id": 2145141,
+  "merge_request_id": 927456,
+  "patch_id_sha": "b95fad70ed43e6239c3316ab52d3b2346684e685",
+  "real_size": "10",
+  "start_commit_sha": "58109142a2fc69eedd30e50534f66ae064b5845c",
+  "state": "collected"
+}

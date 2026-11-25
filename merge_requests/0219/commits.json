@@ -1,0 +1,60 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T15:27:52.000+09:00",
+    "committed_date": "2026-08-05T15:27:52.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T15:27:52.000+09:00",
+    "extended_trailers": {},
+    "id": "0493c05b058593af1dd59fdb333a2d7cfdb3cb31",
+    "message": "Merge remote-tracking branch 'origin/ai-develop' into S15P11E102-233-ai-문서정합\n\n# Conflicts:\n#\tdocs/carebot/FIELD-TEST-233.md\n",
+    "parent_ids": [
+      "f596cd7294c1e25e43bd5b80002e36d612018e94",
+      "a2b020bac19f1f70ad50dcd924492d75c63b90a2"
+    ],
+    "short_id": "0493c05b",
+    "title": "Merge remote-tracking branch 'origin/ai-develop' into S15P11E102-233-ai-문서정합",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0493c05b058593af1dd59fdb333a2d7cfdb3cb31"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T14:51:27.000+09:00",
+    "committed_date": "2026-08-05T14:51:27.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T14:51:27.000+09:00",
+    "extended_trailers": {},
+    "id": "f596cd7294c1e25e43bd5b80002e36d612018e94",
+    "message": "[AI](docs) S15P11E102-233 0-4 의 INSERT 문을 실제로 돌려서 검증한 버전으로 교체한다\n\n실기 점검 중 문서의 뼈대 INSERT 를 그대로 썼다가 즉시 실패했다.\n\n    ERROR: null value in column \"conversation_preferences\" of relation\n    \"app_user\" violates not-null constraint\n\nssh bomi 로 \\d app_user 를 다시 떠서 실제 컬럼을 전부 확인했다. 동의 4종 말고도\nconversation_preferences(jsonb)·onboarding_status·time_zone·status·created_at·\nupdated_at 여섯 칼럼이 기본값 없는 NOT NULL 이었다 — 이전 판은 이 여섯 개를\n\"확인한 필수 칼럼들\" 이라는 주석 자리로만 남겨 두고 실제 값을 채우지 않았다.\n\n완전한 INSERT 문을 실제로 실행해 성공을 확인한 뒤(`INSERT 0 1`, 되읽어서 확정)\n문서에 그 문장을 그대로 옮겼다. onboarding_status/status 의 유효값 목록\n(OnboardingStatus/UserStatus enum)도 함께 적었다.\n\n검증: ssh bomi 로 직접 실행, 되읽기로 확인\n    id=99999999-..., onboarding_status=NOT_STARTED,\n    guardian_sharing_consent_status=GRANTED, status=ACTIVE\n\n게이트: 633 passed / All checks passed\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "bacab1792f25e7c6fe4dcaa863b63e6fa2efd5b5"
+    ],
+    "short_id": "f596cd72",
+    "title": "[AI](docs) S15P11E102-233 0-4 의 INSERT 문을 실제로 돌려서 검증한 버전으로 교체한다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f596cd7294c1e25e43bd5b80002e36d612018e94"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T14:41:56.000+09:00",
+    "committed_date": "2026-08-05T14:41:56.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T14:41:56.000+09:00",
+    "extended_trailers": {},
+    "id": "bacab1792f25e7c6fe4dcaa863b63e6fa2efd5b5",
+    "message": "[AI](docs) S15P11E102-233 실기 점검 문서 4종을 253·312 머지 이후 상태로 최신화한다 — 정서 동의 흐름이 조용히 틀려 있었다\n\n머지가 여러 번 쌓이면서(312 날씨/의료 배선, 253 상위 동의 확인) 실기 점검 문서\n전체를 처음부터 다시 읽고 코드와 대조했다. 두 종류의 낡음을 발견했다.\n\n## 실제 동작이 바뀌어 문서가 틀린 곳 (진짜 문제)\n\n**5-4(\"외로워\") 스텝 전체가 253 이후 사실이 아니었다.** 253 이 handle_emotional 의\n즉시-큐잉을 걷어내고 누적 문턱 방식으로 바꿨다:\n\n  - 예전(263): \"외로워\" 한 번 -> 45분 뒤 동의 질문이 곧바로 제안 큐(speech_proposal)에\n  - 지금(253): 매 정서 발화는 emotional_signal 에 신호만 남긴다. 배경 틱\n    (jobs.ticks.consent_tick)이 상위 동의(guardianSharingConsentGranted)·봉인\n    여부·누적 3회 문턱·자연스러운 창을 전부 확인해야 비로소 큐에 넣는다.\n\n기존 문서로 점검했다면 \"외로워\"를 한 번 말하고 아무 반응이 없는 것을 결함으로\n오인했을 것이다 — 실제로는 설계대로다. 세 번 이상 말하고 상위 동의가 있어야\n한다. 0-4(테스트 전용 어르신 생성)에도 guardian_sharing_consent_status='GRANTED'\n를 심으라는 지시가 아예 빠져 있었다 — 이것 없이는 5-4 가 항상 조용히 막힌다.\n\nVERIFICATION.md 의 같은 절도 같은 이유로 틀려 있어 함께 고쳤다.\n\n## 브랜치가 머지·삭제되며 죽은 지시\n\n- 0-1 \"브랜치가 맞는가\"가 이미 삭제된 특정 기능 브랜치 이름을 요구하고 있었다.\n  로그 복구와 이 문서 자체가 이제 둘 다 ai-develop 에 있으므로, \"최신 ai-develop\"\n  확인으로 바꿨다.\n- 결과지 헤더의 고정 브랜치 이름도 동일하게 정정.\n- TRACE-MAP.md 의 \"줄 번호는 브랜치 X 기준\" 문구도 ai-develop 기준으로.\n- PROGRESS.md 의 \"233 을 머지하기 전에 확인하십시오\" 경고 — 이미 머지됐으므로 삭제.\n\n## 줄 번호 전수 재확인 (253 이 policy.py 위쪽에 상수를 대거 추가하며 전부 밀림)\n\nFIELD-TEST-233.md 16곳, TRACE-MAP.md 24곳의 policy.py/triage.py/build.py 줄 번호를\n실제 소스와 대조해 정정했다(예: ECHO_GUARD_SEC 132->219, HIGH_RISK_BODY_PARTS\n338->480, SAFETY_CONFIRMATION_TIMEOUT_SEC 428->571). TRACE-MAP.md §5 에 253 이\n추가한 T3_CONSENT_* 다섯 상수도 새로 등재했다 — 이게 없으면 실기 중 이 값들을\n찾을 방법이 대조표에 없었다.\n\n## 확인했지만 그대로 둔 것\n\n- 2-3(빔 컨트롤러)·4-4(모델 워밍업) — S15P11E102-333 이 아직 안 고쳤음을 재확인.\n  실제로 여전히 그래프 경로 미배선이라 스텝 내용은 정확하다.\n- 5-3c(남경의원, 312 회귀 확인) — 312 의 공백 정규화가 그대로 살아있어 정확하다.\n\n게이트: 633 passed / All checks passed\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "bfbe47ff9591da9cf43b46e1a8126c3e26be9e90"
+    ],
+    "short_id": "bacab179",
+    "title": "[AI](docs) S15P11E102-233 실기 점검 문서 4종을 253·312 머지 이후 상태로 최신화한다 — 정서 동의 흐름이 조용히 틀려 있었다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bacab1792f25e7c6fe4dcaa863b63e6fa2efd5b5"
+  }
+]

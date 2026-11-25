@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "5",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T14:46:06.647+09:00",
+  "description": "## 📌 작업 내용\n\n머지가 여러 번 쌓이면서(311/312 날씨·의료 배선, 253 상위 동의 확인) 실기 점검 문서\n4종을 처음부터 다시 읽고 코드와 대조했습니다. **두 종류의 낡음**을 찾았습니다 — 실제\n동작이 바뀌어 문서가 틀린 것 하나, 브랜치가 머지·삭제되며 죽은 지시 여러 개.\n\n이 MR 은 문서만 바꿉니다. 코드 변경은 없습니다.\n\n## 🔍 주요 변경 사항\n\n**1. 5-4(\"외로워\") 스텝 전체가 253 이후 사실이 아니었습니다 — 가장 중요한 발견**\n\n253 이 `handle_emotional` 의 즉시-큐잉을 걷어내고 누적 문턱 방식으로 바꿨습니다.\n\n| | 예전(263) 문서가 말하던 것 | 지금(253) 실제 동작 |\n|---|---|---|\n| 트리거 | \"외로워\" **한 번** | **세 번 이상** (`T3_CONSENT_SIGNAL_THRESHOLD=3`) |\n| 무엇이 즉시 쌓이는가 | `speech_proposal` 에 45분 뒤 질문이 바로 | `emotional_signal` 에 신호만(발화 원문 없음) |\n| 누가 큐에 넣는가 | `handle_emotional` 자신 | 배경 틱 `consent_tick` (문턱+상위동의+봉인+자연스러운 창 전부 확인 후) |\n| 상위 동의 게이트 | 없음 | **필수** — 없으면 몇 번을 말해도 절대 안 물음 |\n\n기존 문서로 점검했다면 \"외로워\"를 한 번 말하고 반응이 없는 것을 결함으로 오인했을\n겁니다 — 실제로는 설계대로입니다. **0-4(테스트 전용 어르신 생성)에도\n`guardian_sharing_consent_status='GRANTED'` 를 심으라는 지시가 아예 빠져 있었습니다**\n— 이것 없이는 5-4 가 항상 조용히 막힙니다. `VERIFICATION.md` 의 같은 절도 같은 이유로\n틀려 있어 함께 고쳤습니다.\n\n**2. 브랜치가 머지·삭제되며 죽은 지시**\n\n- 0-1 \"브랜치가 맞는가\"가 이미 삭제된 특정 기능 브랜치 이름을 요구하고 있었습니다.\n  로그 복구와 이 문서 자체가 이제 둘 다 `ai-develop` 에 있으므로, \"최신 `ai-develop`\"\n  확인으로 바꿨습니다.\n- 결과지 헤더의 고정 브랜치 이름, `TRACE-MAP.md` 의 \"줄 번호는 브랜치 X 기준\" 문구도\n  동일하게 정정했습니다.\n- `PROGRESS.md` 의 \"233 을 머지하기 전에 확인하십시오\" 경고 — 이미 머지됐으므로\n  삭제했습니다.\n\n**3. 줄 번호 전수 재확인**\n\n253 이 `policy.py` 위쪽에 상수를 대거 추가하며 아래 상수들의 줄 번호가 전부\n밀렸습니다. `FIELD-TEST-233.md` 16곳, `TRACE-MAP.md` 24곳을 실제 소스와 대조해\n정정했습니다(예: `ECHO_GUARD_SEC` 132→219, `HIGH_RISK_BODY_PARTS` 338→480,\n`SAFETY_CONFIRMATION_TIMEOUT_SEC` 428→571). `TRACE-MAP.md` §5 에 253 이 추가한\n`T3_CONSENT_*` 다섯 상수도 새로 등재했습니다.\n\n**4. 확인했지만 그대로 둔 것**\n\n- 2-3(빔 컨트롤러)·4-4(모델 워밍업) — S15P11E102-333 이 아직 안 고쳤음을 재확인. 실제로\n  여전히 그래프 경로 미배선이라 스텝 내용은 정확합니다.\n- 5-3c(남경의원, 312 회귀 확인) — 312 의 공백 정규화가 그대로 살아있어 정확합니다.\n\n## 🧪 테스트 내용\n\n```\nvenv/Scripts/ruff.exe check src tests                          -> All checks passed!\nvenv/Scripts/pytest.exe -q -m \"not integration and not manual\" -> 633 passed in 18.10s\n```\n\n- [x] lint·테스트 통과\n- [x] 5-4 재작성 내용을 실제 코드(`jobs/ticks.consent_tick`, `localstore/emotion.py`,\n      `test_t3_consent.py`)와 대조\n- [x] 모든 정정된 줄 번호를 `grep -n` 으로 재확인\n- [x] `probe.py` 가 여전히 정상 동작하는지 확인 (문서만 바뀌었지만 회귀 확인 차원)\n\n## 📷 스크린샷\n\n해당 없음 (문서 변경)\n\n## ✅ 리뷰 요청 사항\n\n- 5-4 의 새 실측 절차(3회 발화 → `consent_tick` 수동 실행 → `speech_proposal` 확인)가\n  실기에서 그대로 되는지 — 아직 실기로 돌려보지 못했습니다\n- 0-4 의 `guardian_sharing_consent_status` 컬럼명·값(`GRANTED`)이 최신 스키마와\n  맞는지 (be-develop V1 마이그레이션 기준으로 확인했습니다)\n- 줄 번호 정정에서 놓친 곳이 있는지 — `grep -noE '\\([0-9]+줄\\)'` 로 전수 검사했지만\n  다른 표기 방식이 있었다면 놓쳤을 수 있습니다\n\n## 📝 참고 사항\n\n**\"Closes S15P11E102-233\" 을 일부러 뺐습니다.** 233 은 실기 본검사(0~11절)가 아직\n한 번도 안 돌았고, 이 MR 은 그 점검 문서를 고친 것이지 점검 자체를 끝낸 것이\n아닙니다.\n\n`VERIFICATION.md`·`PROGRESS.md` 도 같은 이유로 함께 손댔습니다 — 별도 문서지만\n`FIELD-TEST-233.md` 가 참조하고 있어서 같은 종류의 낡음을 갖고 있었습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "bfbe47ff9591da9cf43b46e1a8126c3e26be9e90",
+    "head_sha": "bacab1792f25e7c6fe4dcaa863b63e6fa2efd5b5",
+    "start_sha": "bfbe47ff9591da9cf43b46e1a8126c3e26be9e90"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 923121,
+  "iid": 216,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "a2b020bac19f1f70ad50dcd924492d75c63b90a2",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T14:46:27.845+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T14:46:12.117+09:00",
+  "project_id": 1373900,
+  "reference": "!216",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!216",
+    "relative": "!216",
+    "short": "!216"
+  },
+  "reviewers": [],
+  "sha": "bacab1792f25e7c6fe4dcaa863b63e6fa2efd5b5",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-233-ai-문서정합",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "ca57183ac2633f87bf641357ae8370d377053772",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 4,
+    "count": 4
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](docs) S15P11E102-233 실기 점검 문서 4종을 253·312 이후 상태로 최신화합니다",
+  "updated_at": "2026-08-06T04:04:18.503+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/216",
+  "work_in_progress": false
+}

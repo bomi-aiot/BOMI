@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-28T10:37:17.000+09:00",
+    "committed_date": "2026-07-28T10:37:17.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-28T10:37:17.000+09:00",
+    "extended_trailers": {},
+    "id": "ea0222d9da8baa2b0f67e256a1f62a96b48b66ae",
+    "message": "refactor(ai) : 로컬/API 하이브리드 라우팅 제거, 단일 API LLM 체제로 전환\n",
+    "parent_ids": [
+      "3b95838d83c45db129b3cd3235f9ab9359ff313d"
+    ],
+    "short_id": "ea0222d9",
+    "title": "refactor(ai) : 로컬/API 하이브리드 라우팅 제거, 단일 API LLM 체제로 전환",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ea0222d9da8baa2b0f67e256a1f62a96b48b66ae"
+  }
+]

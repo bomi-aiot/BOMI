@@ -1,0 +1,73 @@
+{
+  "base_commit_sha": "12205d58c993d27140dcafea5b34cf55d8efe9cd",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-02T14:50:40.000+09:00",
+      "committed_date": "2026-08-02T15:44:16.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-02T15:44:16.000+09:00",
+      "extended_trailers": {},
+      "id": "a937aea0d8fe05e430ad26020495c3fb1dcb6fa1",
+      "message": "[BE](api) S15P11E102-227 온보딩 답변을 덮어쓰지 않고 누적한다\n\n209 의 압축 워크스루가 잡은 결함이다.\n\n계약이 한 필드씩 되묻는 이상, 재답변은 본질적으로 '부분'이다. 어르신이 \"혈압약\"\n이라고 답하면 서버는 dose 와 doseUnit 을 다시 묻고, 다음 턴에 로봇이 보내는 것은\n{\"dose\": 1, \"doseUnit\": \"정\"} 뿐이다.\n\n덮어쓰면 방금 들은 약 이름이 사라지고 서버가 그것을 다시 묻는다. 워크스루에서\n실제로 끝나지 않는 순환이 보였다.\n\n  로봇  : 현재 드시는 약의 이름과 한 번에 드시는 양, 단위를 알려 주세요.\n  어르신: 혈압약 먹어요\n  로봇  : 한 번에 몇 알 드세요?\n  어르신: 한 알이요\n  로봇  : (약 이름이 사라져 다시 묻는다)\n\n재질의 경로(RobotClarificationService)는 이미 병합하고 있었다. 온보딩 경로만\n덮어쓰는 비대칭이었고, 같은 계약에 답하는 로봇이 어느 엔드포인트를 거쳤느냐에\n따라 다르게 동작해서는 안 된다.\n\n- OnboardingAnswer.mergeAnswerValue 추가. 빈 값은 덮어쓰지 않는다 — 못 알아들은\n  한 턴이 데이터 손실이 되면 안 된다\n- submitAnswer 가 병합된 값으로 누락 필드를 판정한다. 후보의 제안값도 같은 값을\n  본다(반쪽짜리 값을 복창하지 않기 위해)\n\n검증: 141 tests, 0 failures (기존 138 + 신규 3)\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "12205d58c993d27140dcafea5b34cf55d8efe9cd"
+      ],
+      "short_id": "a937aea0",
+      "title": "[BE](api) S15P11E102-227 온보딩 답변을 덮어쓰지 않고 누적한다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a937aea0d8fe05e430ad26020495c3fb1dcb6fa1"
+    }
+  ],
+  "created_at": "2026-08-02T15:46:50.566+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -305,9 +305,11 @@ public class RobotOnboardingService {\n                 questionCode + \" is not answerable on the ROBOT channel\");\n         }\n \n-        Map<String, Object> value = answerValue == null ? Map.of() : answerValue;\n-        OnboardingAnswer answer = upsertAnswer(session, question, value, conversationId,\n+        Map<String, Object> supplied = answerValue == null ? Map.of() : answerValue;\n+        OnboardingAnswer answer = upsertAnswer(session, question, supplied, conversationId,\n             sourceMessageId);\n+        // 병합된 값을 이후 판정에 쓴다. 무엇이 빠졌는지도 여기서 결정된다.\n+        Map<String, Object> value = Map.copyOf(answer.getAnswerValue());\n         FactCandidate candidate = upsertCandidate(session, question, answer, value);\n \n         List<String> missing = missingFields(question, value);\n@@ -360,9 +362,9 @@ public class RobotOnboardingService {\n         OnboardingAnswer answer = answerRepository\n             .findBySessionIdAndQuestionCode(session.getId(), question.code())\n             .orElseGet(() -> answerRepository.save(OnboardingAnswer.create(\n-                session.getId(), question.code(), CHANNEL, session.getSeniorId(), value)));\n+                session.getId(), question.code(), CHANNEL, session.getSeniorId(), Map.of())));\n \n-        answer.updateAnswerValue(value);\n+        answer.mergeAnswerValue(value);\n         // 로봇 답변은 근거 대화·메시지를 연결한다. 앱 답변에는 없을 수 있다(설계 노트 §1).\n         answer.linkEvidence(conversationId, sourceMessageId);\n         return answer;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/onboarding/application/RobotOnboardingService.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/onboarding/application/RobotOnboardingService.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -113,6 +113,39 @@ public class OnboardingAnswer {\n         this.updatedAt = OffsetDateTime.now();\n     }\n \n+    /**\n+     * Folds newly heard fields into the answer, keeping what was already known.\n+     *\n+     * <p><b>Why merging rather than replacing.</b> The contract re-asks one field at a\n+     * time, so a re-answer is partial by construction. If it replaced the value, a senior\n+     * who says \"혈압약\" and then \"한 알\" would end up with only the dose — the medicine\n+     * name they gave a moment earlier would be gone, and the flow would ask for it again\n+     * in an endless circle.</p>\n+     *\n+     * <p>This mirrors what {@code RobotClarificationService} already does with a\n+     * candidate's proposed value. The two paths must accumulate the same way; a robot\n+     * answering the same contract should not get different behaviour depending on which\n+     * endpoint it went through.</p>\n+     *\n+     * <p>Blank values do not overwrite. An empty string is what arrives when the senior\n+     * said nothing usable, and letting it erase a known value would turn a misheard turn\n+     * into data loss.</p>\n+     */\n+    public void mergeAnswerValue(Map<String, Object> newFields) {\n+        if (newFields == null || newFields.isEmpty()) {\n+            this.updatedAt = OffsetDateTime.now();\n+            return;\n+        }\n+        Map<String, Object> merged = new HashMap<>(this.answerValue);\n+        newFields.forEach((field, value) -> {\n+            if (value != null && !value.toString().isBlank()) {\n+                merged.put(field, value);\n+            }\n+        });\n+        this.answerValue = merged;\n+        this.updatedAt = OffsetDateTime.now();\n+    }\n+\n     public void confirm(AnswerVerificationStatus verificationStatus, UUID confirmedByUserId) {\n         this.verificationStatus = requireNonNull(verificationStatus, \"verificationStatus\");\n         this.confirmedByUserId = confirmedByUserId;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/onboarding/domain/OnboardingAnswer.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/onboarding/domain/OnboardingAnswer.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -351,6 +351,77 @@ class RobotOnboardingServiceTest {\n             .hasMessageContaining(\"unknown question code\");\n     }\n \n+    // ── 209 에서 발견한 결함: 재답변이 이전 필드를 지웠다 ─────────────────────\n+\n+    @Test\n+    void answeringOneFieldAtATimeAccumulatesInsteadOfOverwriting() {\n+        /*\n+         * ★★ 계약이 한 필드씩 되묻는 이상, 재답변은 본질적으로 '부분'이다.\n+         *\n+         * 어르신이 \"혈압약\" 이라고 답하면 dose 와 doseUnit 을 다시 묻는다. 그 다음\n+         * 턴에 로봇이 보내는 것은 {\"dose\": 1, \"doseUnit\": \"정\"} 뿐이다. 덮어쓰면\n+         * 방금 들은 약 이름이 사라지고, 서버는 그것을 다시 묻는다 — 끝나지 않는다.\n+         *\n+         * 209 의 압축 워크스루가 이 순환을 실제로 보여줬다.\n+         */\n+        OnboardingSession session = onboardingService.startOrResume(senior.getId(), robotId);\n+        grantAllConsents(session);\n+\n+        onboardingService.submitAnswer(session.getId(), \"MEDICATION\",\n+            Map.of(\"medicationName\", \"혈압약\"), true, null, null);\n+        AnswerResult second = onboardingService.submitAnswer(session.getId(), \"MEDICATION\",\n+            Map.of(\"dose\", 1, \"doseUnit\", \"정\"), true, null, null);\n+\n+        assertThat(second.outcome()).isEqualTo(Outcome.ACCEPTED);\n+\n+        OnboardingAnswer answer = answerRepository\n+            .findBySessionIdAndQuestionCode(session.getId(), \"MEDICATION\").orElseThrow();\n+        assertThat(answer.getAnswerValue())\n+            .containsEntry(\"medicationName\", \"혈압약\")\n+            .containsEntry(\"dose\", 1)\n+            .containsEntry(\"doseUnit\", \"정\");\n+    }\n+\n+    @Test\n+    void aBlankReAnswerDoesNotEraseWhatWasAlreadyKnown() {\n+        /*\n+         * 빈 값은 어르신이 알아들을 만한 말을 하지 않았을 때 도착한다. 그것이 이미\n+         * 아는 값을 지우면, 못 알아들은 한 턴이 데이터 손실이 된다.\n+         */\n+        OnboardingSession session = onboardingService.startOrResume(senior.getId(), robotId);\n+        grantAllConsents(session);\n+\n+        onboardingService.submitAnswer(session.getId(), \"MEDICATION\",\n+            Map.of(\"medicationName\", \"혈압약\"), true, null, null);\n+        onboardingService.submitAnswer(session.getId(), \"MEDICATION\",\n+            Map.of(\"medicationName\", \"   \"), true, null, null);\n+\n+        OnboardingAnswer answer = answerRepository\n+            .findBySessionIdAndQuestionCode(session.getId(), \"MEDICATION\").orElseThrow();\n+        assertThat(answer.getAnswerValue()).containsEntry(\"medicationName\", \"혈압약\");\n+    }\n+\n+    @Test\n+    void theCandidateSeesTheAccumulatedValueToo() {\n+        /*\n+         * 후보의 제안값이 누적되지 않으면, 최종 확인 단계에서 어르신에게 반쪽짜리\n+         * 값을 복창하게 된다.\n+         */\n+        OnboardingSession session = onboardingService.startOrResume(senior.getId(), robotId);\n+        grantAllConsents(session);\n+\n+        onboardingService.submitAnswer(session.getId(), \"MEDICATION\",\n+            Map.of(\"medicationName\", \"혈압약\"), false, null, null);\n+        AnswerResult second = onboardingService.submitAnswer(session.getId(), \"MEDICATION\",\n+            Map.of(\"dose\", 1, \"doseUnit\", \"정\"), false, null, null);\n+\n+        assertThat(second.outcome()).isEqualTo(Outcome.NEEDS_CONFIRMATION);\n+        assertThat(second.valueToConfirm()).containsEntry(\"medicationName\", \"혈압약\");\n+        FactCandidate candidate = candidateRepository.findById(second.factCandidateId())\n+            .orElseThrow();\n+        assertThat(candidate.getProposedValue()).containsEntry(\"medicationName\", \"혈압약\");\n+    }\n+\n     // ── 헬퍼 ────────────────────────────────────────────────────────────────\n \n     private QuestionDefinition next(OnboardingSession session) {\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/onboarding/RobotOnboardingServiceTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/onboarding/RobotOnboardingServiceTest.java",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "a937aea0d8fe05e430ad26020495c3fb1dcb6fa1",
+  "id": 2116986,
+  "merge_request_id": 917771,
+  "patch_id_sha": "219c9480b0303671a9295673ed36d640d3b955f6",
+  "real_size": "3",
+  "start_commit_sha": "12205d58c993d27140dcafea5b34cf55d8efe9cd",
+  "state": "collected"
+}

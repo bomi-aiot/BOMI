@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T11:42:55.000+09:00",
+    "committed_date": "2026-07-20T12:38:20.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-07-20T12:38:20.000+09:00",
+    "extended_trailers": {},
+    "id": "bae799d0daf5ca31c7ccad0687fbcdd5c1d39504",
+    "message": "infra: add production PostgreSQL compose\n",
+    "parent_ids": [
+      "0e9a772981dc5b30c80b88e5e866872e726e13db"
+    ],
+    "short_id": "bae799d0",
+    "title": "infra: add production PostgreSQL compose",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bae799d0daf5ca31c7ccad0687fbcdd5c1d39504"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T11:36:28.000+09:00",
+    "committed_date": "2026-07-20T12:38:19.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-07-20T12:38:19.000+09:00",
+    "extended_trailers": {},
+    "id": "0e9a772981dc5b30c80b88e5e866872e726e13db",
+    "message": "infra: 데이터베이스 설정을 PostgreSQL로 변경 및 문서 수정\n",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+    ],
+    "short_id": "0e9a7729",
+    "title": "infra: 데이터베이스 설정을 PostgreSQL로 변경 및 문서 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0e9a772981dc5b30c80b88e5e866872e726e13db"
+  }
+]

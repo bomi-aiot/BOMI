@@ -1,0 +1,86 @@
+{
+  "base_commit_sha": "09df52e9aed3fc52814730b9d573572362e45157",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T14:01:29.000+09:00",
+      "committed_date": "2026-08-05T14:01:29.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T14:01:29.000+09:00",
+      "extended_trailers": {},
+      "id": "8969b1204ef5b60b5fea2460e61524a116634c83",
+      "message": "[AI](dialogue) S15P11E102-253 상위 동의가 없으면 동의 질문 자체를 만들지 않는다 — 253 의 마지막 완료 조건\n\n253 본작업은 이 항목을 \"백엔드가 guardianSharingConsentGranted 를 실어줘야 판단할 수\n있다\"며 BE 별도 티켓으로 남겨 뒀다. 그 필드가 생겼으므로 consent_tick 에 두 번째\n게이트를 붙인다.\n\n값은 문맥 캐시에서 읽는다. 이 틱은 배경 작업이라 백엔드를 직접 부르면 네트워크가\n끊긴 동안 틱이 통째로 멈춘다. 캐시가 없거나, 필드가 없거나(구버전 응답), False 면\n전부 묻지 않는다 — 동의 여부를 모르는 채로 \"가족분께 전해도 될까요\"를 던지는 것이,\n물어볼 기회를 한 번 놓치는 것보다 훨씬 나쁜 실패다.\n\n기존 T3 테스트 두 파일에 상위 동의를 심는 autouse 픽스처를 넣었다. 없으면 그\n테스트들이 \"동의가 없어서 0건\"으로 통과해, 정작 검증하려던 문턱·봉인·자연스러운\n창 판정이 무력화된 것을 아무도 모르게 된다.\n",
+      "parent_ids": [
+        "09df52e9aed3fc52814730b9d573572362e45157"
+      ],
+      "short_id": "8969b120",
+      "title": "[AI](dialogue) S15P11E102-253 상위 동의가 없으면 동의 질문 자체를 만들지 않는다 — 253 의 마지막 완료 조건",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8969b1204ef5b60b5fea2460e61524a116634c83"
+    }
+  ],
+  "created_at": "2026-08-05T14:03:58.556+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -991,6 +991,7 @@ LastValue 채널) 그 `None` 이 체크포인터에 저장돼 있던 값을 매\n | 309 푸시 후 | **검증 문서 4종 + CLAUDE.md §20 정합.** `VERIFICATION.md` §3 에서 이미 머지된 263·226·218·227·232 를 참조하던 항목을 걷어냈다(263/232/226/227 은 표에서 삭제, 218 은 \"완료됐지만 기본값이 꺼짐\"으로 정정). §0 에 백엔드 명령이 `be-develop` 전용이라는 전제를 추가하고 각 백엔드 절에 표시를 붙였다. 존재하지 않던 테스트 이름(`test_sim_clock_compresses_a_day_into_ten_seconds`)을 실제 이름으로 고쳤다. `V1~V5` 하드코딩을 `FlywayMigrationValidationTest` 자기참조로 바꿨다. `READING-ORDER.md` 에 `mvp-erd.md` 가 `be-develop` 전용이라는 것, `bootstrap.py` 와 232 이후 신규 모듈들을 추가했다. `CLAUDE.md` §20 의 \"아직 없음\" 구분선을 지우고 실제 트리로 승격했다. 저장소 루트의 일회성 인계 문서를 지우고 6곳의 참조를 `docs/carebot/PROGRESS.md §2.2` 로 옮겼다(스프린트 경위·선행조건 순서·자해 목록 검토 요구사항의 유래는 §8 로 보존). |\n | 255 푸시 후 | **사실 추출 큐 (로봇 절반).** `localstore/extraction.py` + `extraction_job` 표를 신설해 `memory_write` 가 반응형 턴마다(스킵 조건 7가지를 통과하면) LLM 없이 큐잉만 하고, `jobs/ticks.extraction_flush`(신규 틱, 양쪽 스케줄러 경로에 등록)가 턴 밖에서 생성 호출로 사실을 뽑아 `backend_client/fact_client.py`(신규, 실패 시 예외를 올려 conversation_client 와 반대 방향)로 제출한다. 티켓의 여섯 스킵 조건에 \"서버가 메시지 id 를 못 돌려준 턴은 큐잉하지 않는다\"를 추가로 넣었다(재시도 횟수 컬럼이 없어 영구 실패 행이 조용히 쌓이는 것을 막기 위해). `response_shaper → memory_write → emit` 이던 엣지를 `response_shaper → emit → memory_write` 로 재배선해, 블로킹 대화 적재 호출이 TTS 시작을 더 이상 막지 않게 했다. 백엔드 `POST /api/v1/robot/fact-candidates` 의 정확한 페이로드는 255-be 미확정 상태에서 추정했다 — 교차 확인 필요. |\n | 255 계약 정합 푸시 후 | **추정했던 페이로드가 실제 서버 계약과 달랐던 것을 바로잡음.** 255-be(위험도 분류)가 확정되면서 두 가지 어긋남이 드러났다. (1) 서버는 요청 하나당 후보 **한 건**을 만드는데 로봇은 `facts` 배열을 묶어 보내고 있었다 — 첫 건 외에는 서버에 도달조차 못 하는 구조였다. (2) 서버가 요구하는 필수 필드 여덟 개 중 `targetDomain`·`operation`·`proposedValue`·`riskLevel` 네 개가 아예 빠져 있어 bean validation 이 전부 400 으로 거절할 상태였다. `backend_client/fact_contract.py`(신규)에 추출 프롬프트 어휘(FAMILY/HOBBY/DAILY_LIFE/HEALTH/OTHER) → 서버 계약 변환표를 두고, `fact_client` 가 사실마다 한 번씩 POST 하도록 고쳤다. **HEALTH 만 CARE_RECORD 로 보낸다** — MEMORY 로 새면 서버의 `FactRiskPolicy` 가 \"안전한 사실\"로 보고 확인 없이 저장하기 때문이다. 목록 밖 factType 은 버리지 않고 OTHER 기억으로 떨어뜨린다(분류를 놓치는 것보다 내용을 잃는 것이 더 큰 손해). |\n+| 253 상위 동의 푸시 후 | **253 의 마지막 남은 완료 조건을 닫았다.** 253 본작업은 \"상위 동의 확인은 BE 별도 티켓\"으로 남겨 뒀었다 — 백엔드가 `guardianSharingConsentGranted` 를 문맥에 실어주지 않아 로봇이 판단할 근거 자체가 없었기 때문이다. BE(`S15P11E102-253-be-상위동의`)가 그 필드를 `SeniorProfile` 에 추가했고, 로봇은 `consent_tick` 이 두 번째 게이트로 이 값을 확인하게 했다(`_guardian_sharing_consented`). 값의 출처는 `localstore/context_cache` 다 — 배경 틱이 백엔드를 직접 부르면 네트워크가 끊긴 동안 틱이 통째로 멈추기 때문이다. **캐시가 없거나·필드가 없거나·False 면 전부 묻지 않는다**(서버 `isGranted` 와 같은 \"명시적 GRANTED 만 통과\" 방향). 기존 T3 테스트 두 파일에 `guardian_sharing_granted` autouse 픽스처를 넣어, 새 게이트가 기존 검증을 \"동의 없어서 0건\"으로 무력화하지 않게 했다. |\n | 233 문서 개정 (2026-08-05) | 실기 점검 문서를 **본문(읽기 전용) / 결과지 / 대조표** 셋으로 나누고 상태 도구 `probe.py` 를 추가. 스텝마다 함수 호출 순서·DB 접근 지점(로컬/서버, 표·칼럼 단위)·API 방향을 표로 명시. 판정을 **일치 / 불일치 / 확인 못함** 3택으로 바꿔, 못 본 것을 \"일치\"로 적는 사고를 막았다. `ai-develop` 머지 과정에서 5-3(날씨) 스텝의 \"미배선\" 전제가 **311 로 이미 해소된 것을 확인해 정정**했다. **실기 본검사 0~11 은 여전히 미실시** |\n \n ---\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/carebot/PROGRESS.md",
+      "old_path": "docs/carebot/PROGRESS.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -920,10 +920,11 @@ def consent_tick(senior_id: str) -> int:\n         바뀐 부분). 대신 이 틱이 주기적으로 다음을 전부 확인하고, 모두 통과해야만\n         질문 하나를 큐에 넣는다.\n           1. 기능 자체가 켜져 있는가 (policy.T3_CONSENT_ENABLED, config 킬스위치)\n-          2. 이미 대기 중인 동의 질문이 없는가 (policy.T3_CONSENT_ONE_PENDING_ONLY)\n-          3. 지금 열려 있는 대화가 봉인되지 않았는가 (emotion.is_conversation_sealed)\n-          4. 누적 신호가 문턱을 넘었는가 (policy.T3_CONSENT_SIGNAL_THRESHOLD)\n-          5. 지금이 '자연스러운 창'인가 — 침묵 사다리가 0, 대기 중인 안전 확인이\n+          2. 어르신이 애초에 가족 공유에 동의했는가 (상위 동의, S15P11E102-253)\n+          3. 이미 대기 중인 동의 질문이 없는가 (policy.T3_CONSENT_ONE_PENDING_ONLY)\n+          4. 지금 열려 있는 대화가 봉인되지 않았는가 (emotion.is_conversation_sealed)\n+          5. 누적 신호가 문턱을 넘었는가 (policy.T3_CONSENT_SIGNAL_THRESHOLD)\n+          6. 지금이 '자연스러운 창'인가 — 침묵 사다리가 0, 대기 중인 안전 확인이\n              없고, occupancy 가 AWAY 가 아니다.\n \n     왜 즉시 큐잉이 아니라 누적 문턱인가\n@@ -962,6 +963,9 @@ def consent_tick(senior_id: str) -> int:\n         logger.warning(\"could not read the T3 consent kill switch; assuming enabled\",\n                        exc_info=True)\n \n+    if not _guardian_sharing_consented(senior_id):\n+        return 0\n+\n     if policy.T3_CONSENT_ONE_PENDING_ONLY and _has_pending_consent_proposal(senior_id):\n         return 0\n \n@@ -1014,6 +1018,36 @@ def _has_pending_consent_proposal(senior_id: str) -> bool:\n     )\n \n \n+def _guardian_sharing_consented(senior_id: str) -> bool:\n+    \"\"\"어르신이 '가족과 나누는 것' 자체에 동의했는가 (S15P11E102-253).\n+\n+    왜 이 확인이 필요한가\n+        T3 동의는 두 겹이다. 위(상위 동의)는 \"느낌을 가족과 나눠도 되는 범주인가\"\n+        이고, 아래(개별 동의)는 \"이번 이야기를 전해도 되는가\"이다. 상위 동의가\n+        없는데 개별 질문을 던지면, 어르신이 이미 \"그런 건 묻지 말라\"고 설정해 둔\n+        것을 로봇이 무시하고 계속 묻는 셈이 된다 — 설정이 있으나 마나가 된다\n+        (CLAUDE.md §9 의 두 겹 동의).\n+\n+    왜 문맥 캐시를 읽는가\n+        이 값의 권위는 백엔드 `app_user.guardian_sharing_consent_status` 이고,\n+        문맥 조립 응답의 profile 에 실려 온다. 이 틱은 배경 작업이라 백엔드를\n+        직접 부르지 않는다(부르면 네트워크가 끊긴 동안 틱이 통째로 멈춘다).\n+        마지막으로 성공한 문맥의 로컬 사본을 읽는 것으로 충분하다.\n+\n+    왜 모르면 '아니오'인가\n+        캐시가 없거나(한 번도 문맥을 못 받음), 필드가 없거나(백엔드가 아직 이\n+        필드를 안 실어주는 구버전), 값이 False 면 전부 묻지 않는다. 동의 여부를\n+        모르는 채로 \"가족분께 전해도 될까요\"를 던지는 것이, 물어볼 기회를 한 번\n+        놓치는 것보다 훨씬 나쁜 실패다 — 서버 쪽 isGranted 와 같은 방향\n+        (\"명시적 GRANTED 만 통과\")이다.\n+    \"\"\"\n+    ctx = context_cache.load(senior_id)\n+    if not ctx:\n+        return False\n+    profile = ctx.get(\"profile\") or {}\n+    return profile.get(\"guardianSharingConsentGranted\") is True\n+\n+\n # ─────────────────────────────────────────────────────────────────────────────\n # 사실 추출 큐 비우기  (S15P11E102-255, CLAUDE.md §8, §16)\n # ─────────────────────────────────────────────────────────────────────────────\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/jobs/ticks.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/jobs/ticks.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -28,7 +28,7 @@ from bomi_ai_chat import policy\n from bomi_ai_chat.graph import context as context_node\n from bomi_ai_chat.graph import gate, handlers, output, triage\n from bomi_ai_chat.jobs import ticks\n-from bomi_ai_chat.localstore import db\n+from bomi_ai_chat.localstore import context_cache, db\n from bomi_ai_chat.localstore import proposals as proposal_store\n from bomi_ai_chat.prompts import build_prompt\n \n@@ -45,6 +45,17 @@ def isolated_localstore(monkeypatch, tmp_path):\n     output.set_player(None)\n \n \n+@pytest.fixture(autouse=True)\n+def guardian_sharing_granted(isolated_localstore):\n+    \"\"\"상위 동의가 있는 어르신을 기본값으로 둔다 (S15P11E102-253).\n+\n+    consent_tick 이 상위 동의를 확인하게 되면서, 이 파일의 동의 질문 관련\n+    테스트들도 그 전제를 명시해야 한다. 없으면 \"동의가 없어서 0건\"으로 통과해\n+    정작 검증하려던 문턱·게이트 동작이 무력화된다.\n+    \"\"\"\n+    context_cache.save(SENIOR, {\"profile\": {\"guardianSharingConsentGranted\": True}})\n+\n+\n class RecordingLLM:\n     \"\"\"호출 횟수와 마지막 프롬프트를 남긴다. 네트워크를 쓰지 않는다.\"\"\"\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/tests/test_emotional_handler.py",
+      "old_path": "robot/ai_chat/tests/test_emotional_handler.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -10,6 +10,7 @@\n     6. 새 틱이 스케줄러 양쪽(add_job, run_all_ticks_once)에 등록돼 있다.\n     7. 재시작을 넘어 누적 신호와 미뤄 둔 질문이 이어진다.\n     8. 킬스위치(정책 상수 + 환경변수) 둘 중 하나만 꺼져도 질문이 올라가지 않는다.\n+    9. 상위 동의(guardianSharingConsentGranted)가 없으면 질문 자체를 안 만든다.\n \n 참고\n     CLAUDE.md §8(확인은 규칙으로), §9(T1~T4), §16(생성 호출 예산)\n@@ -23,7 +24,7 @@ from bomi_ai_chat.graph import handlers\n from bomi_ai_chat.jobs import scheduler as scheduler_module\n from bomi_ai_chat.jobs import ticks\n from bomi_ai_chat.localstore import consent as consent_store\n-from bomi_ai_chat.localstore import db, emotion, outbox\n+from bomi_ai_chat.localstore import context_cache, db, emotion, outbox\n from bomi_ai_chat.localstore import proposals as proposal_store\n from bomi_ai_chat.localstore import runtime as runtime_store\n \n@@ -40,6 +41,21 @@ def isolated_localstore(monkeypatch, tmp_path):\n     handlers.set_llm(None)\n \n \n+@pytest.fixture(autouse=True)\n+def guardian_sharing_granted(isolated_localstore):\n+    \"\"\"상위 동의가 있는 어르신을 기본값으로 둔다 (S15P11E102-253).\n+\n+    왜 autouse 인가\n+        이 파일의 기존 테스트는 전부 \"그 밖의 조건\"(문턱, 봉인, 자연스러운 창,\n+        킬스위치)을 검증한다. 상위 동의 게이트가 새로 생기면서 그 테스트들이\n+        전부 \"동의가 없어서 0\"으로 통과해 버리면, 정작 검증하려던 조건이\n+        무력화된 것을 아무도 모른다 — 초록불이 공백을 가리는 상황이다.\n+        그래서 기본값을 '동의함'으로 두고, 동의 없는 경우는 아래 §9 에서\n+        명시적으로 덮어써서 따로 검증한다.\n+    \"\"\"\n+    context_cache.save(SENIOR, {\"profile\": {\"guardianSharingConsentGranted\": True}})\n+\n+\n class RecordingLLM:\n     \"\"\"호출 횟수를 남긴다. 이 파일의 테스트는 대부분 0회를 기대한다.\"\"\"\n \n@@ -352,3 +368,58 @@ def test_the_env_kill_switch_blocks_the_tick(frozen_clock, monkeypatch):\n         assert proposal_store.pending(SENIOR) == []\n     finally:\n         clear_settings_cache()\n+\n+\n+# ── 9. 상위 동의 (S15P11E102-253 완료 조건의 마지막 항목) ──────────────────────\n+\n+\n+def _cross_the_threshold() -> None:\n+    \"\"\"다른 조건은 전부 통과시킨 채 상위 동의만 남긴다.\"\"\"\n+    handlers.set_llm(RecordingLLM())\n+    for _ in range(policy.T3_CONSENT_SIGNAL_THRESHOLD):\n+        handlers.handle_emotional(emotional_state(\"외로워\"))\n+\n+\n+def test_no_question_when_guardian_sharing_consent_is_denied(frozen_clock):\n+    \"\"\"DENIED 인 어르신에게는 질문 자체가 만들어지지 않는다.\"\"\"\n+    frozen_clock(start=1_700_000_000.0)\n+    context_cache.save(SENIOR, {\"profile\": {\"guardianSharingConsentGranted\": False}})\n+    _cross_the_threshold()\n+\n+    assert ticks.consent_tick(SENIOR) == 0\n+    assert proposal_store.pending(SENIOR) == []\n+\n+\n+def test_no_question_when_the_profile_never_carried_the_field(frozen_clock):\n+    \"\"\"필드가 아예 없는 구버전 응답도 '동의 아님'으로 본다 — 모르면 묻지 않는다.\"\"\"\n+    frozen_clock(start=1_700_000_000.0)\n+    context_cache.save(SENIOR, {\"profile\": {\"name\": \"김순자\"}})\n+    _cross_the_threshold()\n+\n+    assert ticks.consent_tick(SENIOR) == 0\n+    assert proposal_store.pending(SENIOR) == []\n+\n+\n+def test_no_question_when_there_is_no_cached_context_at_all(frozen_clock):\n+    \"\"\"한 번도 문맥을 못 받은 상태(캐시 없음)에서도 묻지 않는다.\"\"\"\n+    frozen_clock(start=1_700_000_000.0)\n+    db.close_all()  # autouse 픽스처가 심어 둔 캐시를 비운다\n+\n+    import shutil\n+\n+    from bomi_ai_chat.config import get_settings\n+\n+    shutil.rmtree(get_settings().localstore_dir, ignore_errors=True)\n+    _cross_the_threshold()\n+\n+    assert ticks.consent_tick(SENIOR) == 0\n+    assert proposal_store.pending(SENIOR) == []\n+\n+\n+def test_the_question_is_queued_once_consent_is_granted(frozen_clock):\n+    \"\"\"상위 동의가 있으면(그리고 나머지 조건도 통과하면) 정확히 한 건 올라간다.\"\"\"\n+    frozen_clock(start=1_700_000_000.0)\n+    _cross_the_threshold()\n+\n+    assert ticks.consent_tick(SENIOR) == 1\n+    assert len(proposal_store.pending(SENIOR)) == 1\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/tests/test_t3_consent.py",
+      "old_path": "robot/ai_chat/tests/test_t3_consent.py",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "8969b1204ef5b60b5fea2460e61524a116634c83",
+  "id": 2132697,
+  "merge_request_id": 922992,
+  "patch_id_sha": "af593b07e96a800388764674d2ba0514b7cbb90e",
+  "real_size": "4",
+  "start_commit_sha": "09df52e9aed3fc52814730b9d573572362e45157",
+  "state": "collected"
+}

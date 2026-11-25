@@ -1,0 +1,59 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-01T19:51:18.000+09:00",
+    "committed_date": "2026-08-01T19:51:18.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-01T19:51:18.000+09:00",
+    "extended_trailers": {},
+    "id": "1d43506055abf9f2706fc6ff9f47ffc7f2e2cd1d",
+    "message": "[docs] PROGRESS 갱신 — 206 반영\n\n- 206 행 추가. 완료조건 3건과 함정 두 개(자정 넘는 창, 로컬 시각) 처리 기록\n- §2.3 갱신: handle_schedule 구현으로 \"약 먹었어\"는 이제 정상 처리된다.\n  \"외로워\"(emotional)만 여전히 턴 실패\n- 새 공백 기록: schedule_tick 이 식사·수분만 다룬다. 복약 시각을 백엔드에서\n  읽어오는 경로가 없어서, 지금 로봇은 복약 알림을 스스로 하지 않는다\n- 자동 검증 수치 228 -> 257\n\nCLAUDE.md §22a 의 \"티켓 푸시마다 갱신\" 규칙에 따른 것이다.\n",
+    "parent_ids": [
+      "8b65217b5fbf8eccbfd7e1af3e13932bfd7a4de3"
+    ],
+    "short_id": "1d435060",
+    "title": "[docs] PROGRESS 갱신 — 206 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1d43506055abf9f2706fc6ff9f47ffc7f2e2cd1d"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-01T19:50:02.000+09:00",
+    "committed_date": "2026-08-01T19:50:02.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-01T19:50:02.000+09:00",
+    "extended_trailers": {},
+    "id": "8b65217b5fbf8eccbfd7e1af3e13932bfd7a4de3",
+    "message": "[AI](chat) S15P11E102-206 능동 발화 게이트 및 스케줄러 연동\n\n로봇이 스스로 말을 걸 수 있게 하되, 말하지 않기로 정하는 것도 기능이 되도록.\n\n## is_quiet_hours — 의도된 함정 두 개\n\nCLAUDE.md 가 미리 경고해둔 자리다. 둘 다 처리했다.\n\n1. 창이 자정을 넘는다(22:00~07:00). start > end 인 경우를 따로 다룬다.\n   단순한 start <= now <= end 는 이 창에서 '항상 False' 가 되고, 하필 밤새도록\n   틀린다. 가장 중요한 시간대에서만 틀리는 버그다.\n2. 창은 로컬 시각인데 clock.now() 는 UTC 다. app_user.time_zone 으로 변환한다.\n   안 하면 한국 사용자에게 9시간 어긋난다.\n\n값이 없거나 깨졌으면 '막지 않는' 쪽을 고른다. 막으면 프로필이 안 온 어르신에게\n능동 발화가 영원히 안 나가고, 복약 알림이 조용히 사라지는 것이 새벽에 한 번\n울리는 것보다 나쁘다. 다만 경고 로그는 남긴다.\n\n## 완료 무효화\n\n8시 55분에 \"약 먹었어\" -> 9시 알림 폐기. handle_schedule 이 슬롯을 완료로\n표시하고 게이트 1 이 그것을 본다.\n\n완료 판정에서 '부정'을 먼저 본다. \"안 먹었어\"에도 \"먹었\"이 들어 있어서,\n완료 표현만 찾으면 정반대로 판정한다. 그건 어르신이 약을 거른 채 알림이\n사라지는 조용한 안전 실패다.\n\n슬롯 키가 없는 제안은 무효화 대상이 아니다. 무엇이 충족을 뜻하는지 정의되지\n않았고, 정의 없이 지우면 조용히 사라지는 발화가 생긴다.\n\n## 큐 정리\n\n- 이긴 제안은 저장소에서 지운다. 안 지우면 다음 틱에 같은 말을 또 한다\n- 만료·충족된 제안도 실제로 지운다. 안 지우면 매 틱 다시 평가되고 큐가 자란다\n- 진 생존자는 남긴다. 네 게이트를 통과한 것들이라 다음 틱에 다시 경쟁한다.\n  버리면 복약에 밀린 수분 권유가 영구히 사라진다\n\n## 스케줄러\n\njobs/scheduler.py 신규. 등록된 어떤 작업도 발화를 만들지 않고 제안만 넣는다.\n직접 말하기 시작하면 quiet hours 도 쿨다운도 우회되고, 그 우회는 코드 어디에도\n적히지 않는다.\n\n수동 틱 경로(run_all_ticks_once)를 함께 뒀다. APScheduler 는 실제 시간에만\n발동해서 SimClock 을 빨리 돌려도 소용이 없다. 두 경로를 처음부터 함께 설계해야\n한다(§15).\n\n틱은 예외로 죽지 않게 감쌌다. 죽은 것이 침묵 사다리면 안전 감시가 꺼진 채로\n계속 돌아간다.\n\nschedule_tick 은 식사·수분만 다룬다. 복약 시각은 백엔드 care_record 에 있고\n그것을 읽어오는 경로가 아직 없어서, 임의로 정하면 실제 처방과 어긋난다.\n없는 채로 두고 PROGRESS 에 남겼다.\n\n## 완료 조건 실측\n\n- quiet hours 에 medium 연기 / critical 통과: 통과\n- 쿨다운 중 ambient 차단 (high 는 통과): 통과\n- 전원 탈락 시 emit 미도달, route_gate 가 END: 통과\n\n우선순위 7종의 quiet hours 동작을 policy 표와 대조하는 테스트를 뒀다.\n이게 깨지면 누군가 게이트 루프에 예외를 넣은 것이다.\n\n압축 시계로 서울 09시~23시를 흘려 제안 7건이 시각 순서대로 투입되고\n재실행해도 중복되지 않는 것을 확인했다.\n\n검증\n- pytest 257 passed (신규 29건), ruff All checks passed\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "543379ec1ff4f0abb8d4a54fb5b81be9a2166735"
+    ],
+    "short_id": "8b65217b",
+    "title": "[AI](chat) S15P11E102-206 능동 발화 게이트 및 스케줄러 연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8b65217b5fbf8eccbfd7e1af3e13932bfd7a4de3"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-01T18:49:01.000+09:00",
+    "committed_date": "2026-08-01T18:49:01.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-01T18:49:01.000+09:00",
+    "extended_trailers": {},
+    "id": "543379ec1ff4f0abb8d4a54fb5b81be9a2166735",
+    "message": "[docs] 위임 작업 상태를 코드 없이 판단할 수 있는 문서 4종\n\n200~212 를 위임해 진행하는 동안, 코드를 전부 읽지 않고도 상태를 직접 판단할 수\n있어야 한다는 요구에 따라 만든다.\n\ndocs/carebot/\n  PROGRESS.md       실패·미검증·목표 이탈·잘 되는 것. 티켓 푸시마다 갱신\n  VERIFICATION.md   무엇을 실행하고 무엇을 성공/실패로 볼지\n  READING-ORDER.md  어떤 코드를 어떤 순서로, 무엇을 보며 읽을지\n  CONCEPTS.md       용어와 \"왜 이렇게 만들었나\" 모음\n\n## PROGRESS.md 가 지금 말하는 것\n\n200~205 는 전부 머지됐고 자동 검증은 통과한다(로봇 228, 백엔드 106).\n그러나 숨기지 말아야 할 것이 다섯 개 있다.\n\n1. 실기에서 한 번도 돌려본 적이 없다. Jetson, 마이크, 스피커, 실제 API 전부\n2. 안전 판정(트리아지)이 꺼져 있다. 210 전에는 실제 어르신에게 배포 불가\n3. \"약 먹었어\" / \"외로워\" 는 지금 턴이 실패한다. 핸들러 2개가 미구현이라\n4. 의미 검색이 없어서 \"어제 얘기 이어가기\"가 거의 작동하지 않는다\n5. 백엔드 문맥 API 에 인증이 없다\n\n목표에서 벗어난 결정 4건도 사유와 함께 기록했다. pgvector -> Qdrant(218 신설),\n트리아지 스텁 예외 -> False, docs 프로파일 H2 전환, embedded-postgres 도입.\n\n## CLAUDE.md §22a 추가\n\n이 문서들을 언제 갱신하는지를 규칙으로 못박았다. 갱신을 잊으면 문서가 거짓말을\n하게 되고, 거짓말하는 진행 보고는 없느니만 못하다.\n\n핵심 규칙 한 줄: 구현했을 뿐인데 완료라고 쓰지 않는다. \"로직 검증됨, 실기 미검증\"이\n이 작업 대부분의 정직한 모양이고, 그렇게 써야 끝난 부분을 남이 믿을 수 있다.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "82ae9a2ee3b8bab6a46b45f83fe76d3c1b15c6fa"
+    ],
+    "short_id": "543379ec",
+    "title": "[docs] 위임 작업 상태를 코드 없이 판단할 수 있는 문서 4종",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/543379ec1ff4f0abb8d4a54fb5b81be9a2166735"
+  }
+]

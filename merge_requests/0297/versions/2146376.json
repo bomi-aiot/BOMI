@@ -1,0 +1,276 @@
+{
+  "base_commit_sha": "5db444cb3d0cb13fdb1ec3b8a866047b3dbefdff",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T17:15:26.000+09:00",
+      "committed_date": "2026-08-09T17:15:26.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T17:15:26.000+09:00",
+      "extended_trailers": {},
+      "id": "f05af51aa81c66134ceff8de11fd6b7e6cf9bba5",
+      "message": "feat(AI+BE): 시연 시 독립 온습도 시나리오를 차단하고 귀가 후속 대화로 연계\n",
+      "parent_ids": [
+        "4d10fac6a7541e0e93d904c6cf44b70acb08bd1c"
+      ],
+      "short_id": "f05af51a",
+      "title": "feat(AI+BE): 시연 시 독립 온습도 시나리오를 차단하고 귀가 후속 대화로 연계",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f05af51aa81c66134ceff8de11fd6b7e6cf9bba5"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T17:08:52.000+09:00",
+      "committed_date": "2026-08-09T17:08:52.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T17:08:52.000+09:00",
+      "extended_trailers": {},
+      "id": "4d10fac6a7541e0e93d904c6cf44b70acb08bd1c",
+      "message": "demo: 귀가 시나리오 시연 통합 실행 스크립트 추가\n",
+      "parent_ids": [
+        "829f7346e34a32647e5710d09f4ecbdfb4fc74f4"
+      ],
+      "short_id": "4d10fac6",
+      "title": "demo: 귀가 시나리오 시연 통합 실행 스크립트 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4d10fac6a7541e0e93d904c6cf44b70acb08bd1c"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T16:42:29.000+09:00",
+      "committed_date": "2026-08-09T16:42:29.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T16:42:29.000+09:00",
+      "extended_trailers": {},
+      "id": "829f7346e34a32647e5710d09f4ecbdfb4fc74f4",
+      "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+      "parent_ids": [
+        "70f523d85040d847cba050f3a40851e17cc7e997",
+        "5db444cb3d0cb13fdb1ec3b8a866047b3dbefdff"
+      ],
+      "short_id": "829f7346",
+      "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/829f7346e34a32647e5710d09f4ecbdfb4fc74f4"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T16:12:33.000+09:00",
+      "committed_date": "2026-08-09T16:12:33.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T16:12:33.000+09:00",
+      "extended_trailers": {},
+      "id": "70f523d85040d847cba050f3a40851e17cc7e997",
+      "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+      "parent_ids": [
+        "40eac85f9706c3748c4605df1c8804822e337baa",
+        "c303226ef96204f76c5ff027b94c77029ba54026"
+      ],
+      "short_id": "70f523d8",
+      "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/70f523d85040d847cba050f3a40851e17cc7e997"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T15:51:13.000+09:00",
+      "committed_date": "2026-08-09T15:51:13.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T15:51:13.000+09:00",
+      "extended_trailers": {},
+      "id": "40eac85f9706c3748c4605df1c8804822e337baa",
+      "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+      "parent_ids": [
+        "fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680",
+        "beee1616326f142f1c902f08536a11906b363ba5"
+      ],
+      "short_id": "40eac85f",
+      "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/40eac85f9706c3748c4605df1c8804822e337baa"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T15:06:37.000+09:00",
+      "committed_date": "2026-08-09T15:06:37.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T15:06:37.000+09:00",
+      "extended_trailers": {},
+      "id": "fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680",
+      "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+      "parent_ids": [
+        "a350b7365d20685b2d50d323684addd20b26adf3",
+        "96d356369c1e6a3538997d741b38084c5241d490"
+      ],
+      "short_id": "fc3c5685",
+      "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T14:52:10.000+09:00",
+      "committed_date": "2026-08-09T14:52:10.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T14:52:10.000+09:00",
+      "extended_trailers": {},
+      "id": "a350b7365d20685b2d50d323684addd20b26adf3",
+      "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+      "parent_ids": [
+        "48126ed9084a7becdde58421672da7cdf44449e0",
+        "68c110c92725ee95618fb76d0648429a02357eb7"
+      ],
+      "short_id": "a350b736",
+      "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a350b7365d20685b2d50d323684addd20b26adf3"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T07:49:04.000+09:00",
+      "committed_date": "2026-08-09T07:49:04.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T07:49:04.000+09:00",
+      "extended_trailers": {},
+      "id": "48126ed9084a7becdde58421672da7cdf44449e0",
+      "message": "fix(robot): lifecycle 점검 프로세스 고아 오인 방지\n",
+      "parent_ids": [
+        "9111171364ca20549ee4f74d333f1af942fe6252"
+      ],
+      "short_id": "48126ed9",
+      "title": "fix(robot): lifecycle 점검 프로세스 고아 오인 방지",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/48126ed9084a7becdde58421672da7cdf44449e0"
+    }
+  ],
+  "created_at": "2026-08-09T17:15:33.131+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -15,6 +15,9 @@ import org.springframework.stereotype.Component;\n @ConfigurationProperties(prefix = \"bomi.wellness\")\n public class WellnessProperties {\n \n+    /** 온습도 임계값 초과 시 독립 WELLNESS_CHECK 시나리오를 시작할지 여부. */\n+    private boolean scenarioEnabled = true;\n+\n     /** 이 온도(°C) 이상이면 이상으로 판정. */\n     private BigDecimal temperatureThresholdC = new BigDecimal(\"30.0\");\n \n@@ -24,6 +27,14 @@ public class WellnessProperties {\n     /** 같은 어르신에게 WELLNESS_CHECK 완료 후 재시작 금지 시간(분). */\n     private long cooldownMinutes = 30;\n \n+    public boolean isScenarioEnabled() {\n+        return scenarioEnabled;\n+    }\n+\n+    public void setScenarioEnabled(boolean scenarioEnabled) {\n+        this.scenarioEnabled = scenarioEnabled;\n+    }\n+\n     public BigDecimal getTemperatureThresholdC() {\n         return temperatureThresholdC;\n     }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/observation/config/WellnessProperties.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/observation/config/WellnessProperties.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -80,6 +80,15 @@ public class WellnessCheckOrchestrator {\n      */\n     @Transactional\n     public void onAmbientObserved(String sensorId, JsonNode body) {\n+        // 시연에서는 귀가 인사를 먼저 보여주고, 같은 관측값을 추종 후 대화에\n+        // 사용한다. 관측 기록은 AmbientObservedHandler가 이 호출 전에 끝냈으므로\n+        // 여기서 막아도 센서 데이터 자체는 유실되지 않는다.\n+        if (!wellnessProperties.isScenarioEnabled()) {\n+            log.debug(\"Standalone wellness scenario disabled; observation retained: sensorId={}\",\n+                sensorId);\n+            return;\n+        }\n+\n         JsonNode payload = ObservationContract.payload(body);\n         BigDecimal temperature =\n             ObservationContract.optionalDecimal(payload, ObservationContract.TEMPERATURE_KEY);\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/WellnessCheckOrchestrator.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/WellnessCheckOrchestrator.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -144,6 +144,9 @@ bomi:\n     # 앞쪽(미리 알림)은 기록별 reminderLeadMinutes 가 담당한다.\n     grace-minutes: ${MEDICATION_GRACE_MINUTES:15}\n   wellness:\n+    # false이면 관측은 저장하되 독립 WELLNESS_CHECK 이동·대화는 시작하지 않는다.\n+    # 귀가 시연에서는 AI Chat이 같은 MQTT 관측값을 추종 후 대화 문맥으로 사용한다.\n+    scenario-enabled: ${WELLNESS_SCENARIO_ENABLED:true}\n     # 온습도 안부 확인(WELLNESS_CHECK) 임계값. 이 값 이상이면 로봇이 이동해\n     # 안부를 묻는다. 시연 연출(드라이기 등)로 유발 가능한 수준이 기본값.\n     temperature-threshold-c: ${WELLNESS_TEMP_THRESHOLD:30.0}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/resources/application.yml",
+      "old_path": "backend/src/main/resources/application.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -115,6 +115,16 @@ class WellnessCheckOrchestratorTest {\n             .isEqualTo(navigate.commandId());\n     }\n \n+    @Test\n+    void disabledStandaloneScenarioDoesNotInspectOrStartWellnessFlow() {\n+        wellnessProperties.setScenarioEnabled(false);\n+\n+        orchestrator.onAmbientObserved(sensorId, ambient(31.0, 50.0));\n+\n+        verifyNoInteractions(appUserRepository, scenarioRepository, robotRepository,\n+            commandPublisher);\n+    }\n+\n     @Test\n     void highHumidityAloneAlsoTriggers() {\n         orchestrator.onAmbientObserved(sensorId, ambient(24.0, 85.0));\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/scenario/application/WellnessCheckOrchestratorTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/scenario/application/WellnessCheckOrchestratorTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -116,8 +116,10 @@ services:\n       MQTT_CLIENT_ID_PREFIX: bomi-backend-prod\n       MQTT_USERNAME: ${MQTT_USERNAME:?MQTT_USERNAME is required}\n       MQTT_PASSWORD: ${MQTT_PASSWORD:?MQTT_PASSWORD is required}\n-      # 온습도 안부 확인(WELLNESS_CHECK) 임계값·쿨다운. 시연장에서 드라이기 연출에\n-      # 맞춰 재배포 없이 조정할 수 있어야 한다 (env 만 바꾸고 컨테이너 재시작).\n+      # 온습도 안부 확인(WELLNESS_CHECK) 실행 여부·임계값·쿨다운. 귀가 연속 시연에서는\n+      # 독립 이동을 막기 위해 SCENARIO_ENABLED=false로 두고, AI가 최신 관측값을\n+      # 추종 후 대화에 사용한다 (env 변경 후 컨테이너 재시작).\n+      WELLNESS_SCENARIO_ENABLED: ${WELLNESS_SCENARIO_ENABLED:-true}\n       WELLNESS_TEMP_THRESHOLD: ${WELLNESS_TEMP_THRESHOLD:-30.0}\n       WELLNESS_HUMIDITY_THRESHOLD: ${WELLNESS_HUMIDITY_THRESHOLD:-80.0}\n       WELLNESS_COOLDOWN_MINUTES: ${WELLNESS_COOLDOWN_MINUTES:-30}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -78,6 +78,13 @@ EMBEDDING_SYNC_ENABLED=false\n # 한 실행에 과금되는 호출 수의 상한. 튜닝 값이 아니라 지출 상한입니다.\n EMBEDDING_SYNC_BATCH_SIZE=30\n \n+# 온습도 안부 시나리오. 귀가 연속 시연에서는 scenario를 false로 두면 센서 관측은\n+# 유지하면서 독립 온습도 이동만 막고, 최신 값은 귀가 추종 후 대화에서 사용한다.\n+WELLNESS_SCENARIO_ENABLED=true\n+WELLNESS_TEMP_THRESHOLD=30.0\n+WELLNESS_HUMIDITY_THRESHOLD=80.0\n+WELLNESS_COOLDOWN_MINUTES=30\n+\n # AI 대화 MQTT 생명주기 제한. 시작 확인은 10초, 전체 대화는 5분이 기본값이다.\n AI_CONVERSATION_START_TIMEOUT=10s\n AI_CONVERSATION_MAX_DURATION=5m\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -9,6 +9,14 @@\n \n ## 1. 실행 전 (매번)\n \n+EC2의 `production.env`에는 아래 값을 넣고 백엔드 컨테이너를 재시작한다. 센서\n+관측은 계속 저장되지만 독립 온습도 시나리오가 먼저 로봇을 가져가지 않으며,\n+최신 값은 귀가 추종 후 대화에서 사용한다.\n+\n+```bash\n+WELLNESS_SCENARIO_ENABLED=false\n+```\n+\n ```bash\n cd ~/S15P11E102\n export MQTT_PASSWORD=$(grep -m1 '^MQTT_PASSWORD=' robot/ai_chat/.env | cut -d= -f2-)\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/docs/demo-runbook.md",
+      "old_path": "robot/docs/demo-runbook.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,114 @@\n+#!/usr/bin/env bash\n+# 귀가 시나리오 실기 준비를 한 번에 수행한다.\n+#\n+# 왜 필요한가: 2026-08-09 실기에서 준비 단계를 손으로 하다가 세 번 헛돌았다.\n+#   - 스택 기동 전에 문을 열어 시나리오가 고착 -> 이후 모든 트리거 차단\n+#   - 로봇을 옮긴 뒤 초기 위치를 다시 안 잡아 엉뚱한 곳으로 주행\n+#   - 스크립트가 \"준비 완료\"라고 했지만 Nav2 가 실제로는 죽어 있었음\n+# 그래서 이 스크립트는 매 단계를 '보고' 가 아니라 '실제 상태' 로 확인한다.\n+#\n+# 사용: ssh ssafy@<젯슨IP> 'bash ~/bomi_demo_run.sh'\n+set -uo pipefail\n+\n+REPO=\"$HOME/S15P11E102\"\n+WATCH_SECONDS=${WATCH_SECONDS:-900}\n+START_X=${START_X:--0.062}\n+START_Y=${START_Y:-0.103}\n+START_YAW=${START_YAW:-3.2244}\n+\n+die() { echo \"❌ $*\" >&2; exit 1; }\n+step() { echo; echo \"── $* ──\"; }\n+\n+psql_run() { ssh bomi \"docker exec -i bomi-postgres psql -U bomi -d bomi -t\" ; }\n+\n+active_scenarios() {\n+    echo \"SELECT count(*) FROM scenario WHERE final_status NOT IN \\\n+        ('COMPLETED','FAILED','CANCELLED','TIMED_OUT');\" | psql_run | tr -d ' \\n'\n+}\n+\n+robot_mode() {\n+    echo \"SELECT current_mode FROM robot WHERE device_id='bomi-AA001';\" \\\n+        | psql_run | tr -d ' \\n'\n+}\n+\n+step \"1/7 시나리오·로봇 상태 확인\"\n+n=$(active_scenarios)\n+mode=$(robot_mode)\n+echo \"  활성 시나리오 ${n}건 / 로봇 ${mode}\"\n+# SAFE_STOP 하나만으로도 모든 이동 시나리오가 차단된다. 활성 시나리오가\n+# 없어도 리셋해야 한다(2026-08-09: 이 조건을 빠뜨려 문을 열어도 무반응이었다).\n+if [ \"$n\" != \"0\" ] || [ \"$mode\" != \"IDLE\" ]; then\n+    echo \"  -> 리셋 실행\"\n+    ssh bomi \"docker exec -i bomi-postgres psql -U bomi -d bomi\" \\\n+        < \"$REPO/scripts/dev/reset-demo.sql\" > /dev/null || die \"리셋 실패\"\n+    n=$(active_scenarios); mode=$(robot_mode)\n+    echo \"  리셋 후: 활성 ${n}건 / 로봇 ${mode}\"\n+fi\n+[ \"$n\" = \"0\" ] || die \"활성 시나리오가 남아 있음(${n}건) — 진행 중인 시나리오가 있는지 확인\"\n+[ \"$mode\" = \"IDLE\" ] || die \"로봇이 IDLE 이 아님(${mode}) — 이 상태로는 문을 열어도 차단된다\"\n+\n+step \"2/7 스택 정리\"\n+bash \"$HOME/stop_stack.sh\" > /dev/null 2>&1\n+\n+step \"3/7 스택 기동\"\n+bash \"$HOME/launch_homecoming.sh\" || die \"기동 실패\"\n+\n+step \"4/7 준비 대기 (최대 4분)\"\n+for _ in $(seq 1 80); do\n+    grep -qE '추종\\] ai_vision 시작' /tmp/homecoming_run.log 2>/dev/null && break\n+    grep -qE '활성화되지|180초 안에|시작 직후 종료' /tmp/homecoming_run.log 2>/dev/null \\\n+        && die \"기동 실패 — /tmp/homecoming_run.log 확인\"\n+    pgrep -f run-homecoming-follow > /dev/null || die \"기동 프로세스가 사라짐\"\n+    sleep 3\n+done\n+sleep 10\n+\n+set +u\n+source /opt/ros/humble/setup.bash\n+source \"$REPO/robot/ros2_ws/install/setup.bash\"\n+set -u\n+\n+step \"5/7 Nav2 실제 상태 확인\"\n+# 스크립트의 '준비 완료' 는 믿지 않는다. 노드마다 직접 물어본다.\n+for node in map_server amcl bt_navigator planner_server controller_server behavior_server; do\n+    state=\"\"\n+    for _ in $(seq 1 10); do\n+        state=$(timeout 15 ros2 lifecycle get \"/$node\" 2>&1 | head -1)\n+        case \"$state\" in \"active \"*) break ;; esac\n+        sleep 2\n+    done\n+    case \"$state\" in\n+        \"active \"*) printf \"  %-18s %s\\n\" \"$node\" \"$state\" ;;\n+        *) die \"$node 가 active 가 아님: [$state]\" ;;\n+    esac\n+done\n+\n+step \"6/7 초기 위치 설정 (로봇이 출발점에 있어야 함)\"\n+timeout 60 python3 \"$REPO/robot/scripts/lib/set_initpose.py\" \\\n+    \"$START_X\" \"$START_Y\" \"$START_YAW\" | tail -1\n+sleep 3\n+pose=$(timeout 20 ros2 run tf2_ros tf2_echo map base_link 2>&1 \\\n+    | grep -m1 \"Translation\")\n+[ -n \"$pose\" ] || die \"map -> base_link TF 가 없음\"\n+echo \"  $pose\"\n+\n+echo \"  현관까지 경로 계획 시험:\"\n+plan=$(timeout 40 ros2 action send_goal /compute_path_to_pose \\\n+    nav2_msgs/action/ComputePathToPose \\\n+    \"{goal: {header: {frame_id: map}, pose: {position: {x: 0.49, y: 0.047, z: 0.0}, \\\n+      orientation: {x: 0.0, y: 0.0, z: -0.5624, w: 0.8268}}}, use_start: false}\" 2>&1 \\\n+    | grep -E \"Goal finished\")\n+echo \"    $plan\"\n+case \"$plan\" in *SUCCEEDED*) ;; *) die \"현관까지 경로가 안 나옴 — 로봇 위치 확인\" ;; esac\n+\n+step \"7/7 MQTT 감시 시작\"\n+bash \"$HOME/watch_mqtt.sh\" \"$WATCH_SECONDS\"\n+\n+MY_IP=$(hostname -I | awk '{print $1}')\n+echo\n+echo \"✅ 준비 완료 — 이제 문을 열어도 됩니다.\"\n+echo\n+echo \"   개발 PC 에서 그대로 붙여 쓰세요:\"\n+echo \"     ssh ssafy@${MY_IP} 'tail -f /tmp/mqtt_watch.log'      # MQTT 이벤트\"\n+echo \"     ssh ssafy@${MY_IP} 'tail -f /tmp/bomi_ai_chat.log'    # AI 대화 로그\"\n+echo \"     ssh ssafy@${MY_IP} 'bash ~/stop_stack.sh'             # 전부 내리기\"\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/scripts/run-homecoming-demo.sh",
+      "old_path": "robot/scripts/run-homecoming-demo.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "f05af51aa81c66134ceff8de11fd6b7e6cf9bba5",
+  "id": 2146376,
+  "merge_request_id": 927921,
+  "patch_id_sha": "44e08ef99daa6c71d4e82e3704c174f6a20a8ab9",
+  "real_size": "8",
+  "start_commit_sha": "5db444cb3d0cb13fdb1ec3b8a866047b3dbefdff",
+  "state": "collected"
+}

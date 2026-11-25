@@ -1,0 +1,71 @@
+{
+  "base_commit_sha": "3d5532a34284f8cd95dce4977182f9224bdbbb41",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T16:39:09.000+09:00",
+      "committed_date": "2026-08-04T21:31:49.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T21:31:49.000+09:00",
+      "extended_trailers": {},
+      "id": "b31f559a01da2d5868bd2d4c5e8be85be089d2d9",
+      "message": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번\n\nclassify_intent는 \"근처 병원 어디야\", \"오늘 서울 날씨 어때\"를 이미 info로\n정확히 분류하지만, handle_info는 조회 능력이 없어 근거 없는 생성 한 번으로\n끝났다. medical_flow.handle_medical_query를 handle_info 안에서 그대로 부르면\n핸들러가 직접 I/O를 하게 되어 §23을 깨고, 생성 호출 예산(§16)도 흔들린다.\n\n조회를 context_read로 올리고 결과를 ctx[\"documents\"]에 담아, 이미 info\n인텐트에서 \"참고 자료\"로 렌더하는 prompts/builder.py 슬롯을 그대로 쓴다.\nhandle_info는 여전히 _generate() 한 번만 부르는 얇은 핸들러로 남는다.\n\n반응형 턴은 context_read 시점에 아직 intent가 없어(classify_intent가 다음\n노드), 정서·일정 표지만 먼저 거르고 의료 힌트 표지(병원·약국·진료과·상비약\n브랜드명)가 있을 때만 라우터를 부르는 사전 판정을 별도로 둔다. 이 판정 결과는\nstate[\"is_medical_query\"]에 남겨 classify_intent가 재사용하게 하고,\ncontext_read 자신은 그 값을 '읽지' 않는다 — 매 턴 가장 먼저 도는 노드라 그\n시점의 값은 지난 턴이 남긴 낡은 값이기 때문이다.\n\n도시 추출은 pipeline.py(legacy)에서 weather/client.py로 옮겨 두 경로가\n같은 구현을 공유한다. 조회 실패(API 에러 등)는 지어내지 말고 확인이 어렵다고\n답하거나 되물으라는 지시를 \"참고 자료\"로 남긴다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "852eb0d757ddabc1619e34149b433e8e32e9375f"
+      ],
+      "short_id": "b31f559a",
+      "title": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b31f559a01da2d5868bd2d4c5e8be85be089d2d9"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T16:49:45.000+09:00",
+      "committed_date": "2026-08-04T21:27:53.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T21:27:53.000+09:00",
+      "extended_trailers": {},
+      "id": "852eb0d757ddabc1619e34149b433e8e32e9375f",
+      "message": "[AI](infra) S15P11E102-307 로봇 채널 인증 헤더 배선 — 네 클라이언트가 세션 한 곳에서 공유 시크릿을 얹는다\n\n배경\n    백엔드(be-develop, 별도 워크트리)에 /api/v1/robot/** 와 /api/v1/seniors/**\n    를 지키는 서블릿 필터가 생긴다. 지금까지 로봇의 네 클라이언트(문맥 조회,\n    온보딩/재질의, 대화 이벤트, 현관 이벤트)는 인증 헤더를 전혀 보내지 않았다.\n\n무엇을 했는가\n    - config.py 에 backend_shared_secret(BACKEND_SHARED_SECRET) 선택 필드 추가.\n      미설정을 허용한다 — 백엔드도 시크릿 미설정이면 헤더 검사를 건너뛰므로\n      로컬 개발이 계속 동작한다.\n    - backend_client/session.py 신설. build_backend_session() 한 곳에서만\n      X-Robot-Shared-Secret 헤더를 requests.Session 에 얹는다. 네 클라이언트가\n      각자 헤더를 흩뿌리지 않도록, __init__ 의 기본 세션(session or requests)을\n      session or build_backend_session(settings) 로 교체했다.\n    - http.py 에 is_auth_failure() 추가. 401/403 을 다른 실패(네트워크 끊김 등)와\n      구분한다.\n    - 네 클라이언트 모두 401/403 을 \"AUTH FAILURE\" 로 시작하는 별도 경고로\n      남기도록 수정. context_client 의 조용한 캐시 폴백, contract_client 의\n      BackendUnavailable(호출부는 info 레벨로만 잡음), conversation_client·\n      door_client 의 통계/이벤트 유실이 모두 겉보기엔 \"그냥 오프라인\"과\n      똑같아서, 원인이 시크릿 설정 오류일 때 이를 구분해 남긴다.\n    - robot/ai_chat/.env.example 에 BACKEND_SHARED_SECRET 추가(실제 배포 정의\n      반영은 티켓 범위 밖, 여기서는 .env.example 갱신으로 갈음).\n    - tests/test_backend_auth.py 신설(13건): 헤더 부착, 명시적 세션 미교체,\n      네 클라이언트 401 시 AUTH FAILURE 경고, 네트워크 실패는 새 경고를\n      유발하지 않음을 검증.\n    - docs/carebot/PROGRESS.md §6 에 307(로봇 쪽) 절 추가. 백엔드 통합은\n      이 워크트리에 be-develop 쪽이 없어 UNVERIFIED 로 표시.\n\n테스트\n    ruff check src tests            -> All checks passed!\n    pytest -q -m \"not integration and not manual\"  -> 466 passed in 9.19s\n",
+      "parent_ids": [
+        "b8a12dd6901d2b04e5461fbcd09d44dff17ce0fd"
+      ],
+      "short_id": "852eb0d7",
+      "title": "[AI](infra) S15P11E102-307 로봇 채널 인증 헤더 배선 — 네 클라이언트가 세션 한 곳에서 공유 시크릿을 얹는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/852eb0d757ddabc1619e34149b433e8e32e9375f"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T16:29:22.000+09:00",
+      "committed_date": "2026-08-04T21:26:55.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T21:26:55.000+09:00",
+      "extended_trailers": {},
+      "id": "b8a12dd6901d2b04e5461fbcd09d44dff17ce0fd",
+      "message": "[AI](test) S15P11E102-319 298 낙진을 고친다 — test_bootstrap.py 가 끝나지 않던 것\n\n299 가 고쳤던 것과 같은 유형의 버그. bootstrap.py:452 가\ncapture(onset_timeout_seconds=...) 로 부르는데, tests/test_bootstrap.py 의\nScriptedAudioIn·FlakyAudio 두 대역이 그 인자를 받지 않아 매 호출이\nTypeError 로 죽고, 그 예외를 삼키며 도는 루프가 chunks 를 하나도 소비하지\n못한 채 영원히 돌았다.\n\n두 대역 모두 onset_timeout_seconds=None 을 받아 무시하도록 시그니처만\n맞췄다. 299 의 AudioSequenceExhausted(BaseException) 재발 방지 장치는\npipeline.py 전용 설계라 여기엔 옮기지 않았다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "3d5532a34284f8cd95dce4977182f9224bdbbb41"
+      ],
+      "short_id": "b8a12dd6",
+      "title": "[AI](test) S15P11E102-319 298 낙진을 고친다 — test_bootstrap.py 가 끝나지 않던 것",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b8a12dd6901d2b04e5461fbcd09d44dff17ce0fd"
+    }
+  ],
+  "created_at": "2026-08-04T21:32:44.410+09:00",
+  "diffs": [],
+  "head_commit_sha": "b31f559a01da2d5868bd2d4c5e8be85be089d2d9",
+  "id": 2129434,
+  "merge_request_id": 921883,
+  "patch_id_sha": "14ef557ac1c95a773faffe185e17232c9a35cca2",
+  "real_size": "19",
+  "start_commit_sha": "3d5532a34284f8cd95dce4977182f9224bdbbb41",
+  "state": "without_files"
+}

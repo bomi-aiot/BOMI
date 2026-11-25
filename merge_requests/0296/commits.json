@@ -1,0 +1,120 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T16:22:46.000+09:00",
+    "committed_date": "2026-08-09T16:22:46.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T16:22:46.000+09:00",
+    "extended_trailers": {},
+    "id": "b4791c73a75d97b29158f211ea57841adb7cca7f",
+    "message": "feat(fe): 랜딩 페이지에 설치 기사 지도 설정 버튼 추가\n",
+    "parent_ids": [
+      "70f523d85040d847cba050f3a40851e17cc7e997"
+    ],
+    "short_id": "b4791c73",
+    "title": "feat(fe): 랜딩 페이지에 설치 기사 지도 설정 버튼 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b4791c73a75d97b29158f211ea57841adb7cca7f"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T16:12:33.000+09:00",
+    "committed_date": "2026-08-09T16:12:33.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T16:12:33.000+09:00",
+    "extended_trailers": {},
+    "id": "70f523d85040d847cba050f3a40851e17cc7e997",
+    "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+    "parent_ids": [
+      "40eac85f9706c3748c4605df1c8804822e337baa",
+      "c303226ef96204f76c5ff027b94c77029ba54026"
+    ],
+    "short_id": "70f523d8",
+    "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/70f523d85040d847cba050f3a40851e17cc7e997"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T15:51:13.000+09:00",
+    "committed_date": "2026-08-09T15:51:13.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T15:51:13.000+09:00",
+    "extended_trailers": {},
+    "id": "40eac85f9706c3748c4605df1c8804822e337baa",
+    "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+    "parent_ids": [
+      "fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680",
+      "beee1616326f142f1c902f08536a11906b363ba5"
+    ],
+    "short_id": "40eac85f",
+    "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/40eac85f9706c3748c4605df1c8804822e337baa"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T15:06:37.000+09:00",
+    "committed_date": "2026-08-09T15:06:37.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T15:06:37.000+09:00",
+    "extended_trailers": {},
+    "id": "fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680",
+    "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+    "parent_ids": [
+      "a350b7365d20685b2d50d323684addd20b26adf3",
+      "96d356369c1e6a3538997d741b38084c5241d490"
+    ],
+    "short_id": "fc3c5685",
+    "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T14:52:10.000+09:00",
+    "committed_date": "2026-08-09T14:52:10.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T14:52:10.000+09:00",
+    "extended_trailers": {},
+    "id": "a350b7365d20685b2d50d323684addd20b26adf3",
+    "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+    "parent_ids": [
+      "48126ed9084a7becdde58421672da7cdf44449e0",
+      "68c110c92725ee95618fb76d0648429a02357eb7"
+    ],
+    "short_id": "a350b736",
+    "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a350b7365d20685b2d50d323684addd20b26adf3"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T07:49:04.000+09:00",
+    "committed_date": "2026-08-09T07:49:04.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T07:49:04.000+09:00",
+    "extended_trailers": {},
+    "id": "48126ed9084a7becdde58421672da7cdf44449e0",
+    "message": "fix(robot): lifecycle 점검 프로세스 고아 오인 방지\n",
+    "parent_ids": [
+      "9111171364ca20549ee4f74d333f1af942fe6252"
+    ],
+    "short_id": "48126ed9",
+    "title": "fix(robot): lifecycle 점검 프로세스 고아 오인 방지",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/48126ed9084a7becdde58421672da7cdf44449e0"
+  }
+]

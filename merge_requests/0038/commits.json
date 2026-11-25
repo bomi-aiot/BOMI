@@ -1,0 +1,178 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-22T17:40:26.000+09:00",
+    "committed_date": "2026-07-22T17:40:26.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-22T17:40:26.000+09:00",
+    "extended_trailers": {},
+    "id": "59bdea5e9f3d01592924a309c72eaa3bbb5c4e06",
+    "message": "Merge branch 'infra/fix/S15P11E102-72-jenkins-condition-sync' into 'be-develop'\n\n[INFRA](Jenkins) S15P11E102-72 배포 조건 수정 및 브랜치 이력 동기화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!37",
+    "parent_ids": [
+      "85b371ae203bccef9649bd4901f1262f41277b54",
+      "e6e035ff0f0e80226042cea81fba02d5dfc923b7"
+    ],
+    "short_id": "59bdea5e",
+    "title": "Merge branch 'infra/fix/S15P11E102-72-jenkins-condition-sync' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/59bdea5e9f3d01592924a309c72eaa3bbb5c4e06"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-22T17:32:11.000+09:00",
+    "committed_date": "2026-07-22T17:37:18.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-22T17:37:18.000+09:00",
+    "extended_trailers": {},
+    "id": "e6e035ff0f0e80226042cea81fba02d5dfc923b7",
+    "message": "fix(infra): [S15P11E102-72] Jenkins 배포 조건 반영\n",
+    "parent_ids": [
+      "d58261aacc3139060c176a90d5fb2d32b00039b4"
+    ],
+    "short_id": "e6e035ff",
+    "title": "fix(infra): [S15P11E102-72] Jenkins 배포 조건 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e6e035ff0f0e80226042cea81fba02d5dfc923b7"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-22T17:37:18.000+09:00",
+    "committed_date": "2026-07-22T17:37:18.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-22T17:37:18.000+09:00",
+    "extended_trailers": {},
+    "id": "d58261aacc3139060c176a90d5fb2d32b00039b4",
+    "message": "chore(infra): [S15P11E102-72] be-main 이력 동기화\n",
+    "parent_ids": [
+      "85b371ae203bccef9649bd4901f1262f41277b54",
+      "caeba4b22a6d59693e594cd138b2e7563485258b"
+    ],
+    "short_id": "d58261aa",
+    "title": "chore(infra): [S15P11E102-72] be-main 이력 동기화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d58261aacc3139060c176a90d5fb2d32b00039b4"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-22T17:17:21.000+09:00",
+    "committed_date": "2026-07-22T17:17:21.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-22T17:17:21.000+09:00",
+    "extended_trailers": {},
+    "id": "85b371ae203bccef9649bd4901f1262f41277b54",
+    "message": "Merge branch 'infra/fix/S15P11E102-72-jenkins-change-detection' into 'be-develop'\n\nfix(infra): [S15P11E102-72] Jenkins 변경 감지 커밋 전달\n\nSee merge request s15-webmobile3-sub1/S15P11E102!32",
+    "parent_ids": [
+      "e7359dd7a0e11748749c235b79ce5ce51434fffb",
+      "228fe8dcc21c2a7d446c3d5fd74f4b654de42939"
+    ],
+    "short_id": "85b371ae",
+    "title": "Merge branch 'infra/fix/S15P11E102-72-jenkins-change-detection' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/85b371ae203bccef9649bd4901f1262f41277b54"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-22T17:15:08.000+09:00",
+    "committed_date": "2026-07-22T17:15:08.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-22T17:15:08.000+09:00",
+    "extended_trailers": {},
+    "id": "228fe8dcc21c2a7d446c3d5fd74f4b654de42939",
+    "message": "fix(infra): [S15P11E102-72] Jenkins 변경 감지 커밋 전달\n",
+    "parent_ids": [
+      "e7359dd7a0e11748749c235b79ce5ce51434fffb"
+    ],
+    "short_id": "228fe8dc",
+    "title": "fix(infra): [S15P11E102-72] Jenkins 변경 감지 커밋 전달",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/228fe8dcc21c2a7d446c3d5fd74f4b654de42939"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-22T16:28:52.000+09:00",
+    "committed_date": "2026-07-22T16:28:52.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-22T16:28:52.000+09:00",
+    "extended_trailers": {},
+    "id": "e7359dd7a0e11748749c235b79ce5ce51434fffb",
+    "message": "Merge branch 'infra/feat/S15P11E102-72-mqtt-broker' into 'be-develop'\n\n[INFRA](MQTT) S15P11E102-72 Mosquitto Broker 운영 배포 및 독립 CI/CD 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!30",
+    "parent_ids": [
+      "4c6230d08aa5c790e679733d7b5b045799bf1a26",
+      "e611cc2843a4334d48f465d51118ec8f97d24915"
+    ],
+    "short_id": "e7359dd7",
+    "title": "Merge branch 'infra/feat/S15P11E102-72-mqtt-broker' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e7359dd7a0e11748749c235b79ce5ce51434fffb"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-22T16:28:52.000+09:00",
+    "committed_date": "2026-07-22T16:28:52.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-22T16:28:52.000+09:00",
+    "extended_trailers": {},
+    "id": "e611cc2843a4334d48f465d51118ec8f97d24915",
+    "message": "[INFRA](MQTT) S15P11E102-72 Mosquitto Broker 운영 배포 및 독립 CI/CD 구성\n",
+    "parent_ids": [
+      "4c6230d08aa5c790e679733d7b5b045799bf1a26"
+    ],
+    "short_id": "e611cc28",
+    "title": "[INFRA](MQTT) S15P11E102-72 Mosquitto Broker 운영 배포 및 독립 CI/CD 구성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e611cc2843a4334d48f465d51118ec8f97d24915"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-22T14:58:39.000+09:00",
+    "committed_date": "2026-07-22T14:58:39.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-22T14:58:39.000+09:00",
+    "extended_trailers": {},
+    "id": "4c6230d08aa5c790e679733d7b5b045799bf1a26",
+    "message": "Merge branch 'S15P11E102-67-be-api-응답-json-키-의미-명확화' into 'be-develop'\n\n[BE] S15P11E102-67 통신 규약 id별 의미 및 재사용 단위, 멱등성 규칙 재정의\n\nSee merge request s15-webmobile3-sub1/S15P11E102!25",
+    "parent_ids": [
+      "2d302ca9d9a5a9d11a9a647a15c87a2ee13b22f4",
+      "544f471d93c66890194835eb79d0f65fdc964124"
+    ],
+    "short_id": "4c6230d0",
+    "title": "Merge branch 'S15P11E102-67-be-api-응답-json-키-의미-명확화' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4c6230d08aa5c790e679733d7b5b045799bf1a26"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-07-22T14:58:39.000+09:00",
+    "committed_date": "2026-07-22T14:58:39.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-22T14:58:39.000+09:00",
+    "extended_trailers": {},
+    "id": "544f471d93c66890194835eb79d0f65fdc964124",
+    "message": "[BE] S15P11E102-67 통신 규약 id별 의미 및 재사용 단위, 멱등성 규칙 재정의\n",
+    "parent_ids": [
+      "2d302ca9d9a5a9d11a9a647a15c87a2ee13b22f4"
+    ],
+    "short_id": "544f471d",
+    "title": "[BE] S15P11E102-67 통신 규약 id별 의미 및 재사용 단위, 멱등성 규칙 재정의",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/544f471d93c66890194835eb79d0f65fdc964124"
+  }
+]

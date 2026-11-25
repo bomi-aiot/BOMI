@@ -1,0 +1,661 @@
+[
+  {
+    "id": "9dbbc54801d5381cc87345679cdc8dadc741537e",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "assigned to @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T20:45:10.906+09:00",
+        "id": 2680370,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T20:45:10.912+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "9214aa72fe0e0122e9411eba3957323dc7c39b41",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "requested review from @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T20:45:56.708+09:00",
+        "id": 2680371,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T20:45:56.711+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d31ff208c1c8ef64d315075b8c62ba4d8cc1d9cf",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "added 1 commit\n\n<ul><li>88db2fbd - feat(be): JPA ddl-auto update로 변경해 엔티티 스키마 자동 반영</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/53/diffs?diff_id=2090767&start_sha=87d2a8f01c66e14ee67748da9b1caa863bf458ec)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T21:31:10.529+09:00",
+        "id": 2680422,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T21:31:10.533+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "74d3281d6f2f3fd7c803bd719af14770a517308e",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit a927076ae1be8dfd3434927d3af03e4c2915e97b",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T21:32:07.892+09:00",
+        "id": 2680426,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T21:32:07.955+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "5660a93e7753bdcfdf0a6246e62ac35665e4a1c4",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "테스트용 H2를 사용할 것인가요?",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-26T21:36:54.726+09:00",
+        "id": 2680429,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "286bd958a7119ffec14d444148045faef44d9077",
+          "head_sha": "88db2fbdd7de1b569b5b62075dbb61bd10513d04",
+          "line_range": {
+            "end": {
+              "line_code": "52923d304ba2ac43c59e7c79fcbd769fc9357a05_0_1",
+              "new_line": 1,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "52923d304ba2ac43c59e7c79fcbd769fc9357a05_0_1",
+              "new_line": 1,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 1,
+          "new_path": "backend/src/test/resources/application-datajpa.yml",
+          "old_line": null,
+          "old_path": "backend/src/test/resources/application-datajpa.yml",
+          "position_type": "text",
+          "start_sha": "286bd958a7119ffec14d444148045faef44d9077"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-26T21:39:56.176+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-26T21:39:56.176+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "네, H2는 로컬 환경에서 테스트를 위한 테스트 DB로만 사용합니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-26T21:39:53.330+09:00",
+        "id": 2680439,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "286bd958a7119ffec14d444148045faef44d9077",
+          "head_sha": "88db2fbdd7de1b569b5b62075dbb61bd10513d04",
+          "line_range": {
+            "end": {
+              "line_code": "52923d304ba2ac43c59e7c79fcbd769fc9357a05_0_1",
+              "new_line": 1,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "52923d304ba2ac43c59e7c79fcbd769fc9357a05_0_1",
+              "new_line": 1,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 1,
+          "new_path": "backend/src/test/resources/application-datajpa.yml",
+          "old_line": null,
+          "old_path": "backend/src/test/resources/application-datajpa.yml",
+          "position_type": "text",
+          "start_sha": "286bd958a7119ffec14d444148045faef44d9077"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-26T21:39:56.176+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-26T21:39:56.176+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "aee3b5af3bb7e40184fe47893ab314e60313cfb4",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "기본이 ACTIVE면 승인 절차 받기전에도 ACTIVE이므로 변경되어야 합니다",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-26T21:36:54.901+09:00",
+        "id": 2680430,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "286bd958a7119ffec14d444148045faef44d9077",
+          "head_sha": "88db2fbdd7de1b569b5b62075dbb61bd10513d04",
+          "line_range": {
+            "end": {
+              "line_code": "6ed9949f5e64a99bfaa2d21dc5c4357fc549be02_0_47",
+              "new_line": 47,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6ed9949f5e64a99bfaa2d21dc5c4357fc549be02_0_47",
+              "new_line": 47,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 47,
+          "new_path": "backend/src/main/java/com/ssafy/bomi/relationship/domain/CareRelationship.java",
+          "old_line": null,
+          "old_path": "backend/src/main/java/com/ssafy/bomi/relationship/domain/CareRelationship.java",
+          "position_type": "text",
+          "start_sha": "286bd958a7119ffec14d444148045faef44d9077"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": false,
+        "resolved_at": null,
+        "resolved_by": null,
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-26T21:36:54.901+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": false
+  },
+  {
+    "id": "a3b292bba89beb27e4694b85cb945c19ca6209f5",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "이부분도 배정안된 로봇이 true 이면 seniorId와 assignedAt이 필수라는 무결성 규칙을 위반합니다",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-26T21:36:55.052+09:00",
+        "id": 2680431,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "286bd958a7119ffec14d444148045faef44d9077",
+          "head_sha": "88db2fbdd7de1b569b5b62075dbb61bd10513d04",
+          "line_range": {
+            "end": {
+              "line_code": "387b3406f321da91a3a73450aba5b0e73590e904_0_53",
+              "new_line": 53,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "387b3406f321da91a3a73450aba5b0e73590e904_0_53",
+              "new_line": 53,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 53,
+          "new_path": "backend/src/main/java/com/ssafy/bomi/robot/domain/Robot.java",
+          "old_line": null,
+          "old_path": "backend/src/main/java/com/ssafy/bomi/robot/domain/Robot.java",
+          "position_type": "text",
+          "start_sha": "286bd958a7119ffec14d444148045faef44d9077"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": false,
+        "resolved_at": null,
+        "resolved_by": null,
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-26T21:36:55.052+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": false
+  },
+  {
+    "id": "037f4faa32a1e20e1325fd3419fc14aa4a6c8caa",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "저도 이해가 필요한 부분이므로 논의가 필요합니다. 아래 붙여넣기 식으로 코멘트 드립니다\n\n---\n\n현재 생성자는 questionSetVersion, consentPolicyVersion, expiresAt을 받지 않으며 엔티티에도 status와 @Version이 없습니다.\n\n이 구조에서는 로봇의 답변 재전송이나 동시 요청이 현재 문항을 되돌릴 수 있고, 종료된 세션도 다시 수정할 수 있습니다.\n\n생성 시 정책 버전과 만료 시각을 고정하고 status=IN_PROGRESS 및 @Version 필드를 추가해주세요. complete/cancel/decline/expire 전이에서는 status와 endedAt을 함께 변경하고 종료 상태 재진입을 차단해야 합니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-26T21:36:55.201+09:00",
+        "id": 2680432,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "286bd958a7119ffec14d444148045faef44d9077",
+          "head_sha": "88db2fbdd7de1b569b5b62075dbb61bd10513d04",
+          "line_range": {
+            "end": {
+              "line_code": "89d221c69a92339fcc9cc5a7b47a12ad1c4c7c1b_0_53",
+              "new_line": 53,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "89d221c69a92339fcc9cc5a7b47a12ad1c4c7c1b_0_53",
+              "new_line": 53,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 53,
+          "new_path": "backend/src/main/java/com/ssafy/bomi/onboarding/domain/OnboardingSession.java",
+          "old_line": null,
+          "old_path": "backend/src/main/java/com/ssafy/bomi/onboarding/domain/OnboardingSession.java",
+          "position_type": "text",
+          "start_sha": "286bd958a7119ffec14d444148045faef44d9077"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-26T21:41:32.181+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-26T21:41:32.181+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "c2de0c02ff69f4e1fac1ff55c8bc825535bee7e0",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "붙여넣기식으로 리뷰 남깁니다. 동의하기때문에 그대로 드립니다. 중요하지만서도 이런부분을 모두 다루면 속도가 늦어진다는 트레이드 오프가 있습니다.\n\n---\n\nexternalEventId는 오프라인/QoS 1 재전송을 식별하는 필수 멱등 키이므로 nullable이거나 Scenario 생성 후 변경 가능하면 안 됩니다. 현재 길이 255도 계약의 최대 64자와 다릅니다.\n\n생성 팩토리에서 최대 64자의 externalEventId를 필수로 받고 이후 변경하지 못하게 해주세요. PostgreSQL UNIQUE 충돌 시 기존 scenario.id와 처리 결과를 반환하는 UPSERT 경로도 필요합니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-26T21:36:55.327+09:00",
+        "id": 2680433,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "286bd958a7119ffec14d444148045faef44d9077",
+          "head_sha": "88db2fbdd7de1b569b5b62075dbb61bd10513d04",
+          "line_range": {
+            "end": {
+              "line_code": "fab3d5cb4a0f293cef8a308d8a39f036a86a7e57_0_40",
+              "new_line": 40,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "fab3d5cb4a0f293cef8a308d8a39f036a86a7e57_0_40",
+              "new_line": 40,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 40,
+          "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/Scenario.java",
+          "old_line": null,
+          "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/Scenario.java",
+          "position_type": "text",
+          "start_sha": "286bd958a7119ffec14d444148045faef44d9077"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-26T21:41:02.171+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-26T21:41:02.171+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "이상의 리뷰를 다 검토해보았습니다. 추후 최종 Entity 코드를 작성할 때 앞선 내용 반영하도록 하겠습니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-26T21:41:00.057+09:00",
+        "id": 2680440,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "286bd958a7119ffec14d444148045faef44d9077",
+          "head_sha": "88db2fbdd7de1b569b5b62075dbb61bd10513d04",
+          "line_range": {
+            "end": {
+              "line_code": "fab3d5cb4a0f293cef8a308d8a39f036a86a7e57_0_40",
+              "new_line": 40,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "fab3d5cb4a0f293cef8a308d8a39f036a86a7e57_0_40",
+              "new_line": 40,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 40,
+          "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/Scenario.java",
+          "old_line": null,
+          "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/Scenario.java",
+          "position_type": "text",
+          "start_sha": "286bd958a7119ffec14d444148045faef44d9077"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-26T21:41:02.171+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-26T21:41:02.171+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "2d954bc04c93f5815fa4aeac69c4827272daa0d0",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "left review comments",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T21:36:55.600+09:00",
+        "id": 2680434,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908755,
+        "noteable_iid": 53,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T21:36:55.602+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

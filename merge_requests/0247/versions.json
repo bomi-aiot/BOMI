@@ -1,0 +1,57 @@
+[
+  {
+    "base_commit_sha": "e313aee786d4c0510db3628681a39ea6d969e7a0",
+    "created_at": "2026-08-06T11:47:42.232+09:00",
+    "head_commit_sha": "6064973cd60b9e4f84142ec3fca394b191f5229b",
+    "id": 2136786,
+    "merge_request_id": 924415,
+    "patch_id_sha": "a02a7a379f7e44466087a1e31ca7a254544823d6",
+    "real_size": "180",
+    "start_commit_sha": "836d561d4a85dba559a9dffa2d4c1bea8488b05a",
+    "state": "collected"
+  },
+  {
+    "base_commit_sha": "a8623ab3b807268a74789cb0d54d56e65be7721e",
+    "created_at": "2026-08-06T11:47:37.868+09:00",
+    "head_commit_sha": "6064973cd60b9e4f84142ec3fca394b191f5229b",
+    "id": 2136784,
+    "merge_request_id": 924415,
+    "patch_id_sha": "c8a993c11eddde087e7a0ddfdb0150903a3f38e6",
+    "real_size": "270+",
+    "start_commit_sha": "c2d00de425bb67659cb814b4db263b026fd1c0d5",
+    "state": "without_files"
+  },
+  {
+    "base_commit_sha": "3e34bc82645b0f4244bc230d7d25e20762d924d1",
+    "created_at": "2026-08-06T11:47:26.636+09:00",
+    "head_commit_sha": "6064973cd60b9e4f84142ec3fca394b191f5229b",
+    "id": 2136780,
+    "merge_request_id": 924415,
+    "patch_id_sha": "b6e6d4f1e78cbb4977161e65fed40fcc0f1c5689",
+    "real_size": "262+",
+    "start_commit_sha": "107264fe3f3c0562dfafd3edc44707637395b685",
+    "state": "without_files"
+  },
+  {
+    "base_commit_sha": "bf595b966b0e84293b9ea4e0467d780c3d6fddc0",
+    "created_at": "2026-08-06T11:33:31.462+09:00",
+    "head_commit_sha": "6064973cd60b9e4f84142ec3fca394b191f5229b",
+    "id": 2136743,
+    "merge_request_id": 924415,
+    "patch_id_sha": "c3889229e403e3707ca2011321227a922f1cfce3",
+    "real_size": "408+",
+    "start_commit_sha": "bf595b966b0e84293b9ea4e0467d780c3d6fddc0",
+    "state": "without_files"
+  },
+  {
+    "base_commit_sha": "bf595b966b0e84293b9ea4e0467d780c3d6fddc0",
+    "created_at": "2026-08-06T11:33:25.894+09:00",
+    "head_commit_sha": "6064973cd60b9e4f84142ec3fca394b191f5229b",
+    "id": 2136739,
+    "merge_request_id": 924415,
+    "patch_id_sha": "c3889229e403e3707ca2011321227a922f1cfce3",
+    "real_size": "408+",
+    "start_commit_sha": "bf595b966b0e84293b9ea4e0467d780c3d6fddc0",
+    "state": "without_files"
+  }
+]

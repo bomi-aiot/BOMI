@@ -1,0 +1,138 @@
+{
+  "base_commit_sha": "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T13:42:47.000+09:00",
+      "committed_date": "2026-08-04T13:42:47.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T13:42:47.000+09:00",
+      "extended_trailers": {},
+      "id": "408b9e69e0e730e5d73beacec07010d65e303c7f",
+      "message": "[BE](infra) S15P11E102-307 로봇 채널 인증 필터 — 시크릿 없으면 통과하는 서블릿 필터\n\n지금 /api/v1/robot/**, /api/v1/seniors/** 에는 인증이 전혀 없어 익명 호출자가\n어르신 이름·복약 스케줄·회피 주제(CLAUDE.md §8)를 읽거나 가짜 T1 보호자\n알림(CLAUDE.md §9)을 만들 수 있었다. Spring Security 없이 OncePerRequestFilter\n하나로 X-Robot-Shared-Secret 헤더를 검사하고, bomi.robot-channel.shared-secret\n이 비어 있으면(기본값) 필터가 전부 통과시켜 로컬 개발과 기존 테스트를 지킨다.\n",
+      "parent_ids": [
+        "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427"
+      ],
+      "short_id": "408b9e69",
+      "title": "[BE](infra) S15P11E102-307 로봇 채널 인증 필터 — 시크릿 없으면 통과하는 서블릿 필터",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/408b9e69e0e730e5d73beacec07010d65e303c7f"
+    }
+  ],
+  "created_at": "2026-08-04T21:05:20.180+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,108 @@\n+package com.ssafy.bomi.config;\n+\n+import jakarta.servlet.FilterChain;\n+import jakarta.servlet.ServletException;\n+import jakarta.servlet.http.HttpServletRequest;\n+import jakarta.servlet.http.HttpServletResponse;\n+import java.io.IOException;\n+import java.nio.charset.StandardCharsets;\n+import java.security.MessageDigest;\n+import org.springframework.http.MediaType;\n+import org.springframework.web.filter.OncePerRequestFilter;\n+\n+/**\n+ * 로봇 채널 인증 필터 — 로봇(ai_chat)만 {@code /api/v1/robot/**}, {@code /api/v1/seniors/**}\n+ * 를 호출할 수 있게 막는다 (S15P11E102-307).\n+ *\n+ * <p><b>왜 Spring Security 가 아니라 서블릿 필터인가.</b> 스타터를 넣으면 기본\n+ * 필터체인이 켜져 actuator·swagger·정적 문서 경로까지 규칙을 다시 써야 하고,\n+ * 기존 MockMvc 테스트가 한꺼번에 401로 돈다. 지금 필요한 것은 \"이 두 경로에\n+ * 헤더 하나가 맞는지\"뿐이라 {@link OncePerRequestFilter} 하나로 충분하다. 이\n+ * 클래스는 서블릿 필터가 무엇인지 처음 보는 사람을 위한 것이다 — 매 요청마다\n+ * 컨트롤러보다 먼저 실행되어 통과시키거나(doFilter 호출) 여기서 응답을 끝낸다.</p>\n+ *\n+ * <p><b>경로는 이 클래스가 정하지 않는다.</b> 어떤 경로에 이 필터가 걸리는지는\n+ * {@link RobotChannelAuthFilterConfig} 가 {@code FilterRegistrationBean} 으로\n+ * 등록할 때 정한다 — springdoc 그룹 설정(application.yml 의\n+ * {@code springdoc.group-configs})이 이미 \"로봇·AI 채널\"의 경계로 선언해 둔\n+ * {@code /api/v1/robot/**}, {@code /api/v1/seniors/**} 와 같은 접두사다. 새 경로\n+ * 규칙을 여기서 발명하지 않는다.</p>\n+ *\n+ * <p><b>왜 이 클래스에 {@code @Component} 를 붙이지 않는가.</b> 붙이면\n+ * {@code @WebMvcTest} 슬라이스 테스트(예: HealthControllerTest)가 컨트롤러\n+ * 레이어만 좁게 띄우면서도 {@code jakarta.servlet.Filter} 구현체는 자동으로\n+ * 함께 스캔해 포함시킨다. 그러면 이 필터의 생성자가 요구하는\n+ * {@link RobotChannelAuthProperties} 빈이 그 좁은 컨텍스트에는 없어\n+ * {@code NoSuchBeanDefinitionException} 으로 기존 테스트가 깨진다. 등록을\n+ * {@link RobotChannelAuthFilterConfig} 의 평범한 {@code @Bean} 메서드로 옮기면\n+ * 슬라이스 테스트의 타입 필터가 그 설정 클래스 자체를 제외하므로 문제가\n+ * 사라진다 (실제로 이 문제를 겪고 나서 이 구조로 고쳤다).</p>\n+ *\n+ * <p><b>시크릿이 비어 있으면 무조건 통과.</b> {@link RobotChannelAuthProperties#isUsable()}\n+ * 이 false 면 이 필터는 아무 요청도 막지 않는다 — 로컬 개발과 기존 테스트가\n+ * 시크릿 설정 없이도 그대로 통과해야 하는 것이 이 티켓의 가장 중요한 완료\n+ * 조건이다.</p>\n+ */\n+public class RobotChannelAuthFilter extends OncePerRequestFilter {\n+\n+    /**\n+     * 로봇이 보내는 헤더 이름. 로봇(ai_chat) 쪽 구현과 정확히 맞아야 하므로\n+     * 임의로 바꾸지 않는다 (S15P11E102-307 티켓 명세).\n+     */\n+    public static final String HEADER_NAME = \"X-Robot-Shared-Secret\";\n+\n+    private final RobotChannelAuthProperties properties;\n+\n+    public RobotChannelAuthFilter(RobotChannelAuthProperties properties) {\n+        this.properties = properties;\n+    }\n+\n+    /**\n+     * 시크릿이 비어 있으면(게이트 꺼짐) 이 필터 자체를 건너뛴다.\n+     *\n+     * <p>경로는 이미 {@link RobotChannelAuthFilterConfig} 의 url pattern 등록이\n+     * 걸러 주므로, 여기서는 켜져 있는지만 본다.</p>\n+     */\n+    @Override\n+    protected boolean shouldNotFilter(HttpServletRequest request) {\n+        return !properties.isUsable();\n+    }\n+\n+    /**\n+     * 헤더를 시크릿과 비교하고, 틀리면 401 을 본문과 함께 돌려준다.\n+     *\n+     * <p>완료 조건이 \"상태 코드만이 아니라 응답 본문으로 확인\"이라고 명시하므로\n+     * 빈 401 이 아니라 최소한의 JSON 본문을 써 준다.</p>\n+     */\n+    @Override\n+    protected void doFilterInternal(\n+        HttpServletRequest request, HttpServletResponse response, FilterChain filterChain\n+    ) throws ServletException, IOException {\n+        String provided = request.getHeader(HEADER_NAME);\n+\n+        if (provided == null || !secretMatches(provided)) {\n+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);\n+            response.setContentType(MediaType.APPLICATION_JSON_VALUE);\n+            response.setCharacterEncoding(StandardCharsets.UTF_8.name());\n+            response.getWriter().write(\n+                \"{\\\"error\\\":\\\"UNAUTHORIZED\\\",\\\"message\\\":\\\"missing or invalid \"\n+                    + HEADER_NAME + \" header\\\"}\");\n+            return;\n+        }\n+\n+        filterChain.doFilter(request, response);\n+    }\n+\n+    /**\n+     * 타이밍 공격을 피하려고 바이트 단위 상수 시간 비교를 쓴다.\n+     *\n+     * <p>{@code String.equals} 는 첫 불일치 문자에서 바로 반환하므로, 응답 시간\n+     * 차이로 시크릿을 한 글자씩 추측당할 수 있다 — 굳이 여기서 그 위험을 남겨 둘\n+     * 이유가 없다.</p>\n+     */\n+    private boolean secretMatches(String provided) {\n+        byte[] expected = properties.getSharedSecret().getBytes(StandardCharsets.UTF_8);\n+        byte[] actual = provided.getBytes(StandardCharsets.UTF_8);\n+        return MessageDigest.isEqual(expected, actual);\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/config/RobotChannelAuthFilter.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/config/RobotChannelAuthFilter.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,46 @@\n+package com.ssafy.bomi.config;\n+\n+import org.springframework.boot.web.servlet.FilterRegistrationBean;\n+import org.springframework.context.annotation.Bean;\n+import org.springframework.context.annotation.Configuration;\n+import org.springframework.core.Ordered;\n+\n+/**\n+ * {@link RobotChannelAuthFilter} 를 서블릿 컨테이너에 등록한다 (S15P11E102-307).\n+ *\n+ * <p><b>무엇을 하는가.</b> {@code FilterRegistrationBean} 은 스프링이 순수\n+ * {@code jakarta.servlet.Filter} 를 서블릿 컨테이너에 \"이 URL 패턴에서만 돌아라\"\n+ * 라고 알려주는 방법이다. 필터 클래스 자체에는 URL 조건을 걸 수 없어서(서블릿\n+ * 스펙이 그렇다), 등록하는 쪽에서 지정한다.</p>\n+ *\n+ * <p><b>왜 별도 설정 클래스인가.</b> {@link RobotChannelAuthFilter} 를\n+ * {@code @Component} 로 직접 스캔하게 두면 이 프로젝트의 {@code @WebMvcTest}\n+ * 슬라이스 테스트가 컨트롤러 레이어만 좁게 띄우면서도 {@code Filter} 구현체는\n+ * 함께 끌어들여, 그 필터가 요구하는 {@link RobotChannelAuthProperties} 빈이\n+ * 없어 컨텍스트 로딩에 실패한다(실제로 HealthControllerTest 가 이렇게\n+ * 깨졌다). 평범한 {@code @Configuration} 안에서 수동으로 만들면 슬라이스\n+ * 테스트의 타입 필터가 이 클래스 자체를 스캔 대상에서 제외하므로 문제가\n+ * 사라진다.</p>\n+ *\n+ * <p><b>URL 패턴은 서블릿 스펙 문법이다.</b> springdoc 그룹 설정이 쓰는\n+ * {@code /api/v1/robot/**} (Ant 스타일)과 달리, 서블릿 컨테이너의 접두사\n+ * 매핑은 {@code /api/v1/robot/*} (별표 하나)로 쓴다. 의미는 같다 — 그 아래\n+ * 모든 하위 경로에 걸린다.</p>\n+ */\n+@Configuration\n+public class RobotChannelAuthFilterConfig {\n+\n+    @Bean\n+    public FilterRegistrationBean<RobotChannelAuthFilter> robotChannelAuthFilter(\n+        RobotChannelAuthProperties properties\n+    ) {\n+        FilterRegistrationBean<RobotChannelAuthFilter> registration = new FilterRegistrationBean<>();\n+        registration.setFilter(new RobotChannelAuthFilter(properties));\n+        registration.setName(\"robotChannelAuthFilter\");\n+        // springdoc bomi-robot 그룹(application.yml)과 같은 두 접두사.\n+        registration.addUrlPatterns(\"/api/v1/robot/*\", \"/api/v1/seniors/*\");\n+        // 다른 필터보다 먼저 돌아야 한다 — 인증 전에 어떤 로직도 실행되면 안 된다.\n+        registration.setOrder(Ordered.HIGHEST_PRECEDENCE);\n+        return registration;\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/config/RobotChannelAuthFilterConfig.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/config/RobotChannelAuthFilterConfig.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,41 @@\n+package com.ssafy.bomi.config;\n+\n+import org.springframework.boot.context.properties.ConfigurationProperties;\n+import org.springframework.stereotype.Component;\n+\n+/**\n+ * 로봇 채널 공유 비밀키 설정 (S15P11E102-307).\n+ *\n+ * <p><b>왜 존재하는가.</b> 지금 백엔드에는 인증 계층이 전혀 없다.\n+ * {@code /api/v1/robot/**}, {@code /api/v1/seniors/**} 아래 API는 익명 호출자에게도\n+ * 그대로 열려 있어서, 이름·복약 스케줄·회피 주제(CLAUDE.md §8) 같은 민감 정보를\n+ * 아무나 읽을 수 있고 가짜 T1 보호자 알림(CLAUDE.md §9)도 만들 수 있었다. 이\n+ * 설정은 그 구멍을 막는 서블릿 필터({@link RobotChannelAuthFilter})가 무엇과\n+ * 비교할지를 담는다.</p>\n+ *\n+ * <p><b>비어 있으면 통과시킨다.</b> {@code embedding/config/EmbeddingProperties}의\n+ * {@code enabled && !isBlank()} 패턴을 그대로 따른다 — 로컬 개발과 기존 MockMvc\n+ * 테스트가 시크릿 없이도 그대로 통과해야 하는 것이 이 티켓의 핵심 요구사항이고,\n+ * Spring Security 스타터를 새로 넣지 않기로 한 이유이기도 하다(넣으면 기본\n+ * 필터체인이 켜져 actuator·swagger·기존 테스트가 한꺼번에 401로 돈다).</p>\n+ */\n+@Component\n+@ConfigurationProperties(prefix = \"bomi.robot-channel\")\n+public class RobotChannelAuthProperties {\n+\n+    /** 비어 있으면(기본값) 인증 필터가 아무 요청도 막지 않는다. */\n+    private String sharedSecret = \"\";\n+\n+    public String getSharedSecret() {\n+        return sharedSecret;\n+    }\n+\n+    public void setSharedSecret(String sharedSecret) {\n+        this.sharedSecret = sharedSecret == null ? \"\" : sharedSecret.trim();\n+    }\n+\n+    /** 필터가 실제로 검사를 수행해야 하는지. 시크릿이 비어 있으면 게이트 자체가 꺼진 것으로 본다. */\n+    public boolean isUsable() {\n+        return !sharedSecret.isBlank();\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/config/RobotChannelAuthProperties.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/config/RobotChannelAuthProperties.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -148,3 +148,16 @@ bomi:\n     qos: 1\n     connection-timeout: 10s\n     completion-timeout: 5s\n+\n+  # 로봇 채널 인증 (S15P11E102-307).\n+  #\n+  # 지금 이 API 들에는 인증이 전혀 없어서 익명 호출자가 어르신의 이름·복약\n+  # 스케줄·회피 주제(CLAUDE.md §8)를 읽거나 가짜 T1 보호자 알림(CLAUDE.md §9)을\n+  # 만들 수 있다. RobotChannelAuthFilter 가 /api/v1/robot/**, /api/v1/seniors/**\n+  # 를 이 값과 비교한다.\n+  #\n+  # ★ 기본값은 빈 문자열이고, 비어 있으면 필터가 아무것도 막지 않는다 —\n+  #   embedding 과 같은 이유다: 로컬 개발과 기존 테스트가 이 값 없이도 그대로\n+  #   통과해야 한다. 배포에서 실제 값을 채우는 것은 별도 결정이다.\n+  robot-channel:\n+    shared-secret: ${ROBOT_SHARED_SECRET:}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/resources/application.yml",
+      "old_path": "backend/src/main/resources/application.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,157 @@\n+package com.ssafy.bomi.config;\n+\n+import static org.assertj.core.api.Assertions.assertThat;\n+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;\n+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;\n+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;\n+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;\n+\n+import com.ssafy.bomi.user.domain.AppUser;\n+import com.ssafy.bomi.user.repository.AppUserRepository;\n+import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;\n+import java.io.IOException;\n+import org.junit.jupiter.api.AfterAll;\n+import org.junit.jupiter.api.BeforeAll;\n+import org.junit.jupiter.api.BeforeEach;\n+import org.junit.jupiter.api.Test;\n+import org.springframework.beans.factory.annotation.Autowired;\n+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;\n+import org.springframework.boot.test.context.SpringBootTest;\n+import org.springframework.http.MediaType;\n+import org.springframework.test.context.DynamicPropertyRegistry;\n+import org.springframework.test.context.DynamicPropertySource;\n+import org.springframework.test.web.servlet.MockMvc;\n+import org.springframework.transaction.annotation.Transactional;\n+\n+/**\n+ * S15P11E102-307 완료 조건을 검증한다 — 로봇 채널 인증 필터가 실제로 로봇 API 를 막는가.\n+ *\n+ * <p><b>왜 {@code /api/v1/seniors/{id}/conversation-context} 로 검증하는가.</b> 이\n+ * 엔드포인트가 CLAUDE.md §5·§8 이 말하는 가장 민감한 응답(이름, 복약 스케줄, 회피\n+ * 주제, 장기 기억)을 돌려준다. 이 경로 하나가 막히면 나머지 로봇 API 도 같은\n+ * {@link RobotChannelAuthFilter} 를 거치므로 함께 막힌다 — 경로 패턴이 같기 때문이다\n+ * (application.yml 의 springdoc {@code bomi-robot} 그룹과 동일한 두 접두사).</p>\n+ *\n+ * <p>real PostgreSQL 위에서 돈다. {@code ConversationContextService} 가 Flyway 로 만든\n+ * 스키마를 그대로 읽으므로, H2 로는 배열·JSONB 차이를 재현하지 못한다\n+ * (ConversationContextServiceTest 와 같은 이유).</p>\n+ */\n+@SpringBootTest(\n+    webEnvironment = SpringBootTest.WebEnvironment.MOCK,\n+    properties = {\n+        \"spring.flyway.enabled=true\",\n+        \"spring.jpa.hibernate.ddl-auto=validate\",\n+        \"spring.jpa.open-in-view=false\",\n+        \"bomi.mqtt.enabled=false\",\n+        // 이 값이 있어야 필터가 켜진다. 비어 있으면(기본값) 필터는 아무것도 막지\n+        // 않는다 — 그 경로는 이 테스트가 아니라 나머지 전체 테스트 스위트가\n+        // 시크릿 없이 그대로 통과하는 것으로 증명된다.\n+        \"bomi.robot-channel.shared-secret=test-shared-secret-307\"\n+    })\n+@AutoConfigureMockMvc\n+@Transactional\n+class RobotChannelAuthFilterTest {\n+\n+    private static final String ENDPOINT_TEMPLATE = \"/api/v1/seniors/%s/conversation-context\";\n+    private static final String EMPTY_CONTEXT_REQUEST_BODY = \"\"\"\n+        {\"query\":\"\",\"conversationId\":null,\"memoryTopK\":null,\n+         \"recentMessageLimit\":null,\"includeDocuments\":false,\"requesterGuardianId\":null}\"\"\";\n+\n+    private static EmbeddedPostgres postgres;\n+\n+    @Autowired private MockMvc mockMvc;\n+    @Autowired private AppUserRepository appUserRepository;\n+\n+    private AppUser senior;\n+\n+    @BeforeAll\n+    static void startPostgres() throws IOException {\n+        postgres = EmbeddedPostgres.start();\n+    }\n+\n+    @AfterAll\n+    static void stopPostgres() throws IOException {\n+        if (postgres != null) {\n+            postgres.close();\n+        }\n+    }\n+\n+    @DynamicPropertySource\n+    static void datasourceProperties(DynamicPropertyRegistry registry) {\n+        registry.add(\"spring.datasource.url\", () -> postgres.getJdbcUrl(\"postgres\", \"postgres\"));\n+        registry.add(\"spring.datasource.username\", () -> \"postgres\");\n+        registry.add(\"spring.datasource.password\", () -> \"\");\n+        registry.add(\"spring.datasource.driver-class-name\", () -> \"org.postgresql.Driver\");\n+    }\n+\n+    @BeforeEach\n+    void setUpSenior() {\n+        senior = AppUser.create(\"SENIOR\", \"김순자\", null, \"순자님\");\n+        appUserRepository.save(senior);\n+    }\n+\n+    // ── 완료 조건 1: 헤더 없이 부르면 401, 상태 코드뿐 아니라 본문으로도 확인 ──────\n+\n+    @Test\n+    void missingHeaderIsRejectedWithFourOhOneAndABody() throws Exception {\n+        mockMvc.perform(\n+                post(ENDPOINT_TEMPLATE.formatted(senior.getId()))\n+                    .contentType(MediaType.APPLICATION_JSON)\n+                    .content(EMPTY_CONTEXT_REQUEST_BODY))\n+            .andExpect(status().isUnauthorized())\n+            .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))\n+            .andExpect(jsonPath(\"$.error\").value(\"UNAUTHORIZED\"))\n+            .andExpect(jsonPath(\"$.message\")\n+                .value(org.hamcrest.Matchers.containsString(RobotChannelAuthFilter.HEADER_NAME)));\n+    }\n+\n+    @Test\n+    void wrongHeaderValueIsRejectedWithFourOhOne() throws Exception {\n+        mockMvc.perform(\n+                post(ENDPOINT_TEMPLATE.formatted(senior.getId()))\n+                    .header(RobotChannelAuthFilter.HEADER_NAME, \"not-the-real-secret\")\n+                    .contentType(MediaType.APPLICATION_JSON)\n+                    .content(EMPTY_CONTEXT_REQUEST_BODY))\n+            .andExpect(status().isUnauthorized())\n+            .andExpect(jsonPath(\"$.error\").value(\"UNAUTHORIZED\"));\n+    }\n+\n+    // ── 완료 조건 2: 올바른 헤더면 200, 기존 응답과 동일 ─────────────────────────\n+\n+    @Test\n+    void correctHeaderPassesThroughToTheOrdinaryTwoHundredResponse() throws Exception {\n+        mockMvc.perform(\n+                post(ENDPOINT_TEMPLATE.formatted(senior.getId()))\n+                    .header(RobotChannelAuthFilter.HEADER_NAME, \"test-shared-secret-307\")\n+                    .contentType(MediaType.APPLICATION_JSON)\n+                    .content(EMPTY_CONTEXT_REQUEST_BODY))\n+            .andExpect(status().isOk())\n+            // 필터를 거쳐도 컨트롤러의 평소 응답(프로필 등)이 그대로 나와야 한다.\n+            .andExpect(jsonPath(\"$.profile.preferredName\").value(\"순자님\"));\n+    }\n+\n+    /**\n+     * 두 검증을 나란히 확인한다 — 같은 시크릿을 쓸 때만 컨트롤러 응답이 완전히\n+     * 같음을 보장한다. 401 응답 본문을 200 응답과 혼동하는 회귀를 막는다.\n+     */\n+    @Test\n+    void unauthorizedAndAuthorizedResponsesDifferOnlyByAuth() throws Exception {\n+        String unauthorizedBody = mockMvc.perform(\n+                post(ENDPOINT_TEMPLATE.formatted(senior.getId()))\n+                    .contentType(MediaType.APPLICATION_JSON)\n+                    .content(EMPTY_CONTEXT_REQUEST_BODY))\n+            .andExpect(status().isUnauthorized())\n+            .andReturn().getResponse().getContentAsString();\n+\n+        String authorizedBody = mockMvc.perform(\n+                post(ENDPOINT_TEMPLATE.formatted(senior.getId()))\n+                    .header(RobotChannelAuthFilter.HEADER_NAME, \"test-shared-secret-307\")\n+                    .contentType(MediaType.APPLICATION_JSON)\n+                    .content(EMPTY_CONTEXT_REQUEST_BODY))\n+            .andExpect(status().isOk())\n+            .andReturn().getResponse().getContentAsString();\n+\n+        assertThat(unauthorizedBody).doesNotContain(\"순자님\");\n+        assertThat(authorizedBody).contains(\"순자님\");\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/config/RobotChannelAuthFilterTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/config/RobotChannelAuthFilterTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,55 @@\n+package com.ssafy.bomi.config;\n+\n+import static org.assertj.core.api.Assertions.assertThat;\n+\n+import org.junit.jupiter.api.Test;\n+\n+/**\n+ * {@link RobotChannelAuthProperties#isUsable()} 의 blank 판정만 따로 고정한다.\n+ *\n+ * <p>Spring 컨텍스트가 필요 없는 순수 단위 테스트다. 이 판정 하나가 이 티켓의\n+ * 가장 중요한 완료 조건(\"시크릿이 비어 있으면 필터가 통과한다\")의 기반이므로,\n+ * 무거운 통합 테스트와 별도로 값 자체를 값싸게 고정해 둔다.</p>\n+ */\n+class RobotChannelAuthPropertiesTest {\n+\n+    @Test\n+    void blankSecretByDefaultIsNotUsable() {\n+        RobotChannelAuthProperties properties = new RobotChannelAuthProperties();\n+\n+        assertThat(properties.isUsable()).isFalse();\n+    }\n+\n+    @Test\n+    void whitespaceOnlySecretIsNotUsable() {\n+        RobotChannelAuthProperties properties = new RobotChannelAuthProperties();\n+        properties.setSharedSecret(\"   \");\n+\n+        assertThat(properties.isUsable()).isFalse();\n+    }\n+\n+    @Test\n+    void nullSecretIsTreatedAsBlank() {\n+        RobotChannelAuthProperties properties = new RobotChannelAuthProperties();\n+        properties.setSharedSecret(null);\n+\n+        assertThat(properties.isUsable()).isFalse();\n+        assertThat(properties.getSharedSecret()).isEqualTo(\"\");\n+    }\n+\n+    @Test\n+    void nonBlankSecretIsUsable() {\n+        RobotChannelAuthProperties properties = new RobotChannelAuthProperties();\n+        properties.setSharedSecret(\"real-secret\");\n+\n+        assertThat(properties.isUsable()).isTrue();\n+    }\n+\n+    @Test\n+    void secretIsTrimmed() {\n+        RobotChannelAuthProperties properties = new RobotChannelAuthProperties();\n+        properties.setSharedSecret(\"  real-secret  \");\n+\n+        assertThat(properties.getSharedSecret()).isEqualTo(\"real-secret\");\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/config/RobotChannelAuthPropertiesTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/config/RobotChannelAuthPropertiesTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -147,6 +147,11 @@ services:\n       EMBEDDING_SYNC_ENABLED: ${EMBEDDING_SYNC_ENABLED:-false}\n       # 한 실행에 과금되는 호출 수의 상한. 잔액이 작으므로 재배포 없이 줄일 수 있어야 한다.\n       EMBEDDING_SYNC_BATCH_SIZE: ${EMBEDDING_SYNC_BATCH_SIZE:-30}\n+      # 로봇 채널 인증 공유 비밀키 (S15P11E102-307). 비어 있으면 필터가 전부\n+      # 통과시킨다 — 실제 값을 정하는 것은 별도 배포 결정이고 이 티켓의 범위 밖이다.\n+      # 여기 넘기지 않으면 production.env 에 값을 적어도 컨테이너에 도달하지\n+      # 않는다(EMBEDDING_ENABLED 가 겪은 것과 같은 실패 모양, S15P11E102-218).\n+      ROBOT_SHARED_SECRET: ${ROBOT_SHARED_SECRET:-}\n     healthcheck:\n       test: [\"CMD\", \"curl\", \"--fail\", \"--silent\", \"--show-error\", \"http://localhost:8080/actuator/health\"]\n       interval: 10s\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -53,6 +53,14 @@ EMBEDDING_SYNC_ENABLED=false\n # 한 실행에 과금되는 호출 수의 상한. 튜닝 값이 아니라 지출 상한입니다.\n EMBEDDING_SYNC_BATCH_SIZE=30\n \n+# 로봇 채널 공유 비밀키 (S15P11E102-307).\n+#\n+# 로봇(ai_chat)이 /api/v1/robot/**, /api/v1/seniors/** 를 호출할 때\n+# X-Robot-Shared-Secret 헤더로 이 값을 보내야 한다. 비어 있으면 인증 필터가\n+# 아무것도 막지 않는다 — 값을 실제로 채우는 것은 이 티켓의 범위 밖이며, 로봇\n+# 쪽 구현(별도 브랜치 S15P11E102-307-ai-로봇채널인증)과 같은 값을 써야 한다.\n+ROBOT_SHARED_SECRET=\n+\n # Use a Git commit SHA or release identifier in deployed environments.\n BACKEND_IMAGE_TAG=local\n FRONTEND_IMAGE_TAG=local\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "408b9e69e0e730e5d73beacec07010d65e303c7f",
+  "id": 2129341,
+  "merge_request_id": 921884,
+  "patch_id_sha": "5da6a4ae228089b7bc29238ebbd2ba726eed9827",
+  "real_size": "8",
+  "start_commit_sha": "3807f68dc13363cc1e4943ac6e477926ea72da5b",
+  "state": "collected"
+}

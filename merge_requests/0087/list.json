@@ -1,0 +1,126 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "blocking_discussions_resolved": false,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-29T10:04:38.259+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n- 병원/약국/의약품 DB 조회 로직 작성\n- STT 오인식 및 부정확한 발화에 대응하는 안전한 조회 흐름 구현\n\n## :mag: 주요 변경 사항\n\n- 의약품명 오타 보정 로직 추가: pg_trgm(1단계, 후보 넓게 추리기) → 자모 분해 유사도(2단계, 정밀 재정렬) → 절대 점수 기준 확신도 체크(3단계) 3단계 구조로 구현 \n- 병원/약국/의약품명 비교 시 공백 차이(STT 인식 오차)를 무시하도록 정규화 \n- 병원·약국·의약품 검색 결과를 \"정확히 일치\"와 \"부분/보정 일치\"로 구분해, 부분 일치인 경우 상세 정보(주소, 성분 등) 없이 확인 질문만 하도록 코드 레벨에서 강제 (LLM이 결과 없음/불확실함을 근거로 잘못된 정보를 확신 있게 지어내는 문제를 프롬프트가 아닌 코드로 원천 차단) \n\n## :test_tube: 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [x] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 병원/약국/의약품 검색 결과가 애매할 때(정확히 일치하지 않을 때) 상세 정보 없이 확인 질문만 하도록 만든 흐름이 실제 응답 품질/사용자 경험 측면에서 적절한지 \n- 의약품 오타 보정 로직의 \\`high_confidence\\` 임계값(0.7)이 실사용 데이터 기준으로 적절한지\n\n## :pencil: 참고 사항\n\n* STT 오인식으로 인해 라우팅 단계(\\`router.py\\`의 \\`is_medical_query\\`)에서 의료 질문으로 인식되지 않는 케이스가 남아있어, 추후 별도 확인이 필요합니다.\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\nCloses S15P11E102-147",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 911360,
+  "iid": 87,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "type::feature",
+    "type::refactor"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "00c52ea8cc85c3626f9f002c1d05488dc71f954e",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-29T11:11:43.397+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-29T10:04:39.599+09:00",
+  "project_id": 1373900,
+  "reference": "!87",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!87",
+    "relative": "!87",
+    "short": "!87"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+  "should_remove_source_branch": true,
+  "source_branch": "ai/feat/S15P11E102-147-ai-병원-약국-의약품-데이터-db-조회-코드-수정",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "614a7efca0131623fc263f5f73befb5c77ea8a42",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chat)S15P11E102-147-ai-병원-약국-의약품-데이터-db-조회-코드-수정",
+  "updated_at": "2026-07-29T11:18:11.736+09:00",
+  "upvotes": 0,
+  "user_notes_count": 16,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/87",
+  "work_in_progress": false
+}

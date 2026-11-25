@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-30T12:10:57.000+09:00",
+    "committed_date": "2026-07-30T12:10:57.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-30T12:10:57.000+09:00",
+    "extended_trailers": {},
+    "id": "c9a9e0bef65a2e1c30fa46ea80989b27a04e3978",
+    "message": "fix(ai-chat): enforce safe deterministic medical lookup\n",
+    "parent_ids": [
+      "1f2a41c63c9784fbc7c7b0d06b076e2e10e62be7"
+    ],
+    "short_id": "c9a9e0be",
+    "title": "fix(ai-chat): enforce safe deterministic medical lookup",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c9a9e0bef65a2e1c30fa46ea80989b27a04e3978"
+  }
+]

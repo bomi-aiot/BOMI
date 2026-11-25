@@ -1,0 +1,63 @@
+{
+  "all_ok": true,
+  "endpoints": {
+    "approvals": {
+      "http": 200,
+      "ok": true
+    },
+    "award_emoji": {
+      "count": 0,
+      "http": 200,
+      "ok": true,
+      "pages": 1
+    },
+    "commits": {
+      "count": 1,
+      "http": 200,
+      "ok": true,
+      "pages": 1
+    },
+    "detail": {
+      "http": 200,
+      "ok": true
+    },
+    "discussions": {
+      "count": 2,
+      "http": 200,
+      "ok": true,
+      "pages": 1
+    },
+    "version:2130455": {
+      "http": 200,
+      "ok": true
+    },
+    "version:2130484": {
+      "http": 200,
+      "ok": true
+    },
+    "version:2130492": {
+      "http": 200,
+      "ok": true
+    },
+    "version:2130497": {
+      "http": 200,
+      "ok": true
+    },
+    "version:2130502": {
+      "http": 200,
+      "ok": true
+    },
+    "version:2130506": {
+      "http": 200,
+      "ok": true
+    },
+    "versions": {
+      "count": 6,
+      "http": 200,
+      "ok": true,
+      "pages": 1
+    }
+  },
+  "iid": 197,
+  "updated_at": "2026-08-06T04:08:08.808+09:00"
+}

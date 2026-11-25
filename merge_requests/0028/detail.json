@@ -1,0 +1,133 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+    "id": 30782,
+    "locked": false,
+    "name": "구윤지",
+    "public_email": null,
+    "state": "active",
+    "username": "koo9609",
+    "web_url": "https://lab.ssafy.com/koo9609"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+      "id": 30782,
+      "locked": false,
+      "name": "구윤지",
+      "public_email": null,
+      "state": "active",
+      "username": "koo9609",
+      "web_url": "https://lab.ssafy.com/koo9609"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+    "id": 30782,
+    "locked": false,
+    "name": "구윤지",
+    "public_email": null,
+    "state": "active",
+    "username": "koo9609",
+    "web_url": "https://lab.ssafy.com/koo9609"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "16",
+  "closed_at": "2026-07-22T16:17:00.812+09:00",
+  "closed_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+    "id": 30782,
+    "locked": false,
+    "name": "구윤지",
+    "public_email": null,
+    "state": "active",
+    "username": "koo9609",
+    "web_url": "https://lab.ssafy.com/koo9609"
+  },
+  "created_at": "2026-07-22T15:52:54.886+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n- turtlesim 조이스틱 수동제어 확인\n- 이후 하드웨어와 조이스틱 연동 시 활용 가능\n- Xbox 360 조이스틱 축 및 속도 설정 추가 가능\n\n## :mag: 주요 변경 사항\n\n- Xbox 360 조이스틱을 이용한 `turtlesim` 수동 제어 기능 추가\n- 조이스틱 입력 축, 이동·회전 속도, deadzone 설정을 `xbox360_sim.yaml`에 구성\n- `joy_node`와 `teleop_node`를 함께 실행하고 `/turtle1/cmd_vel`로 연결하는 launch 파일 추가\n- launch 및 config 파일이 ROS2 빌드 후 설치 경로에 포함되도록 `setup.py` 수정\n- 공용 조이스틱 설정 파일이 Git에 포함되도록 `.gitignore` 예외 규칙 추가\n\n## :test_tube: 테스트 내용\n\n- [ ] 조이스틱 입력확인\n- [ ] turtlesim 조이스틱 수동 제어 확인\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n![image.png](/uploads/24b42db005eab22380b73024b0cf3e68/image.png){width=570 height=600}\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 올리면 안되는 부분이 있는지 올라왔는지 확인해주시면 감사하겠습니다.\n\n## :pencil: 참고 사항\n\n* 하드웨어와 직접 연결은 확인하지 못했습니다.\n* 조이스틱 입력 축, 이동·회전 속도, deadzone 설정 변화 후 테스트는 진행하지 않았습니다.\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\nCloses S15P11E102-55",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "bb93765787057805a92cd8942afb13851c577257",
+    "head_sha": "f7a55c4bdc15dc9b3701647aa59e6b2431d5f537",
+    "start_sha": "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": true,
+  "head_pipeline": null,
+  "id": 907206,
+  "iid": 28,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": null,
+  "merge_error": null,
+  "merge_status": "cannot_be_merged",
+  "merge_user": null,
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": null,
+  "merged_by": null,
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-22T15:52:56.761+09:00",
+  "project_id": 1373900,
+  "reference": "!28",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!28",
+    "relative": "!28",
+    "short": "!28"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "f7a55c4bdc15dc9b3701647aa59e6b2431d5f537",
+  "should_remove_source_branch": null,
+  "source_branch": "robot/feat/S15P11E102-55-manual-control",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": null,
+  "squash_on_merge": true,
+  "state": "closed",
+  "subscribed": false,
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 2
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT](ROS2) S15P11E102-55 turtlesim 조이스틱 수동 제어 추가",
+  "updated_at": "2026-07-22T16:17:00.794+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/28",
+  "work_in_progress": false
+}

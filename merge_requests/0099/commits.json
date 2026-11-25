@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-30T15:50:29.000+09:00",
+    "committed_date": "2026-07-30T15:50:29.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-30T15:50:29.000+09:00",
+    "extended_trailers": {},
+    "id": "74cfac5f79351c5eecb8774252eeb9ca48dbcf3e",
+    "message": "chore(be): 귀가 시나리오 센서-어르신 매핑 추가 (door_sensor→김순자, S15P11E102-196)\n",
+    "parent_ids": [
+      "543d7b9ec6bd40fb10761d152f7dcb639b20b37d"
+    ],
+    "short_id": "74cfac5f",
+    "title": "chore(be): 귀가 시나리오 센서-어르신 매핑 추가 (door_sensor→김순자, S15P11E102-196)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/74cfac5f79351c5eecb8774252eeb9ca48dbcf3e"
+  }
+]

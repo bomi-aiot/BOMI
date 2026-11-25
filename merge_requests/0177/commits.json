@@ -1,0 +1,78 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-04T15:12:00.000+09:00",
+    "committed_date": "2026-08-04T15:12:00.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-04T15:12:00.000+09:00",
+    "extended_trailers": {},
+    "id": "9223e72121e568a07620ac9fc670751a39c2940f",
+    "message": "[BE](test) S15P11E102-142 귀가 시나리오 Mock E2E 통합 테스트\n",
+    "parent_ids": [
+      "3c1f1691fc8cc39a56f081a8107c05ac23a64b3d"
+    ],
+    "short_id": "9223e721",
+    "title": "[BE](test) S15P11E102-142 귀가 시나리오 Mock E2E 통합 테스트",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9223e72121e568a07620ac9fc670751a39c2940f"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-04T12:34:38.000+09:00",
+    "committed_date": "2026-08-04T12:34:38.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-04T12:34:38.000+09:00",
+    "extended_trailers": {},
+    "id": "3c1f1691fc8cc39a56f081a8107c05ac23a64b3d",
+    "message": "[BE](dev) publish_event.py에 TLS 연결 지원 추가 (EC2 8883)\n",
+    "parent_ids": [
+      "ffca079fa4cac337c7e834a41b1cd6d08226962a"
+    ],
+    "short_id": "3c1f1691",
+    "title": "[BE](dev) publish_event.py에 TLS 연결 지원 추가 (EC2 8883)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3c1f1691fc8cc39a56f081a8107c05ac23a64b3d"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-04T12:26:20.000+09:00",
+    "committed_date": "2026-08-04T12:26:20.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-04T12:26:20.000+09:00",
+    "extended_trailers": {},
+    "id": "ffca079fa4cac337c7e834a41b1cd6d08226962a",
+    "message": "[BE] IoT 미허용 이벤트(MOTION_DETECTED·DOOR_CLOSED) 수신 허용 + 시나리오 타임아웃 워치독\n",
+    "parent_ids": [
+      "76fc5dc96efe227f96f97d6e745b9af2fce13b80"
+    ],
+    "short_id": "ffca079f",
+    "title": "[BE] IoT 미허용 이벤트(MOTION_DETECTED·DOOR_CLOSED) 수신 허용 + 시나리오 타임아웃 워치독",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ffca079fa4cac337c7e834a41b1cd6d08226962a"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-04T10:17:16.000+09:00",
+    "committed_date": "2026-08-04T10:17:16.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-04T10:17:16.000+09:00",
+    "extended_trailers": {},
+    "id": "76fc5dc96efe227f96f97d6e745b9af2fce13b80",
+    "message": "feat: medication reminder scheduler with slot-key idempotency\n",
+    "parent_ids": [
+      "b57303a10c4edf857ee372b480a38395fa3b3afa"
+    ],
+    "short_id": "76fc5dc9",
+    "title": "feat: medication reminder scheduler with slot-key idempotency",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/76fc5dc96efe227f96f97d6e745b9af2fce13b80"
+  }
+]

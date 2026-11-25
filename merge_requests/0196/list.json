@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T09:04:40.180+09:00",
+  "description": "## 📌 작업 내용\n\n온보딩과 재질의(음성 재확인) 확정 답변이 memory·care_record 테이블에는 저장되지 않고\n\"확인됐습니다\"라는 표시만 남긴 채 조용히 증발하는 결함을 고쳤습니다.\n\n기존 구조를 조사해 보니 가디언웹 경로(`ConfirmationRequestService.confirmAndMaterialize`)\n에만 memory/care_record 쓰기 로직이 있었고, 온보딩(`OnboardingMaterializer`)은\n`app_user` 대상만 쓰고 나머지는 조기에 `return false`, 재질의\n(`RobotClarificationService`)는 애초에 `FactCandidateRepository` 하나만 의존하고\n있어 memory/care_record 에 접근할 통로 자체가 없었습니다.\n\n이 쓰기 로직을 `fact/application/FactMaterializer` 공용 컴포넌트로 추출하고,\n세 경로(가디언웹·온보딩·재질의)가 모두 이 컴포넌트를 호출해\n`candidate.materialize(savedRowId)` 까지 연결되도록 통일했습니다. 참조 구현을\n대조하는 과정에서 `ConfirmationRequestService` 의 care_record 분기가\n`attachSources(...)` 호출을 빠뜨려 `source_candidate_id` 가 채워지지 않던 결함도\n함께 발견해 고쳤습니다 — 이 값이 비면 Postgres 의 UNIQUE 제약이 NULL 을 걸러내지\n못해 같은 candidate 가 두 번 실체화될 수 있습니다.\n\n`care_relationship`(PRIMARY 보호자 돌봄관리 권한 동의)은 PRIMARY 조율 흐름이 얽혀\n있어 이번 범위에서 제외했습니다.\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 |\n| --- | --- |\n| `fact/application/FactMaterializer.java` (신규) | memory/care_record 실체화 공용 로직. `candidate.getFactType()` 을 쓰는 오버로드(가디언웹·재질의용)와 계약의 `recordType` 을 강제하는 오버로드(온보딩용) 두 가지를 제공합니다. care_record 분기에서 `attachSources` 를 항상 호출합니다. |\n| `fact/web/ConfirmationRequestService.java` | `confirmAndMaterialize` 내부 구현을 `FactMaterializer` 호출로 교체. 동작(가디언웹 확정 흐름)은 그대로이되 care_record 의 `source_candidate_id` 누락 결함이 사라집니다. |\n| `fact/application/RobotClarificationService.java` | `FactMaterializer` 의존성을 추가하고, `answer(...)` 의 CONFIRMED 분기에서 확정 직후 실체화를 호출합니다. |\n| `onboarding/application/OnboardingMaterializer.java` | `FactCandidate` 를 인자로 받도록 시그니처를 변경. `app_user` 대상은 기존대로 직접 쓰고, `memory`/`care_record` 대상은 계약의 `materialization.recordType` 을 그대로 넘겨 `FactMaterializer` 에 위임합니다. `care_relationship` 등 아직 쓰기 경로가 없는 대상은 여전히 false 를 반환합니다. |\n| `onboarding/application/RobotOnboardingService.java` | `materializer.materialize(...)` 호출에 `candidate` 를 전달하도록 변경하고, 중복으로 `candidate.materialize(...)` 를 부르던 코드를 제거했습니다(두 번 부르면 `IllegalStateException` 이 납니다). |\n| `fact/RobotClarificationServiceTest.java` | care_record/memory 실체화 신규 테스트 3건 추가, 기존 `anExplicitYesConfirmsTheCandidate` 의 상태 단언을 CONFIRMED → MATERIALIZED 로 수정. |\n| `onboarding/RobotOnboardingServiceTest.java` | `confirmingASensitiveValueSettlesIt` 을 CONFIRMED/false → MATERIALIZED/true 로 뒤집고 care_record 행 검증 추가, DAILY_ROUTINE → memory 실체화 신규 테스트 추가. |\n\n## 🧪 테스트 내용\n\n실제 PostgreSQL(EmbeddedPostgres) 기반 통합 테스트로 확인했습니다(H2 는 JSONB/UNIQUE\n제약 차이를 잡지 못하기 때문입니다).\n\n```\n$ ./gradlew.bat test\nBUILD SUCCESSFUL\n```\n\n집계 결과 (test-results XML 합산): `317 tests, 0 failures, 0 errors`\n\n관련 테스트 클래스만 별도 확인:\n- `RobotOnboardingServiceTest`: 27 tests, 0 failures, 0 errors\n- `RobotClarificationServiceTest`: 17 tests, 0 failures, 0 errors (신규 3건 포함)\n- `FactCandidateRepositoryTest`: 2 tests, 0 failures, 0 errors\n\n## 📷 스크린샷\n\n백엔드 로직 변경으로 화면 변경이 없습니다.\n\n## ✅ 리뷰 요청 사항\n\n- `FactMaterializer` 에 두 개의 `materialize` 오버로드(recordType 인자 유무)를 둔\n  설계가 적절한지 봐주세요 — 온보딩은 계약의 `materialization.recordType` 을\n  강제해야 하고, 가디언웹·재질의는 계약이 없어 `candidate.getFactType()` 을 그대로\n  쓰는데, 하나로 합치는 대신 오버로드로 분리했습니다.\n- `OnboardingMaterializer.materialize` 시그니처에 `FactCandidate` 를 추가한 변경이\n  `RobotOnboardingService` 호출부의 중복 `candidate.materialize()` 제거와 맞물려\n  있는데, 이 부분이 자연스러운지 확인 부탁드립니다.\n- `RobotClarificationServiceTest.reMaterializingTheSameCandidateIsRejectedByTheUniqueConstraint`\n  가 재확정 시나리오에서 UNIQUE 제약이 실제로 막아주는지를 검증하는데, 이 테스트가\n  다루는 시나리오(재질의 채널에서 이미 MATERIALIZED 인 candidate 를 다시 confirm)가\n  실제로 도달 가능한 경로인지도 함께 봐주시면 좋겠습니다.\n\n## 📝 참고 사항\n\n- 완료 조건 중 \"온보딩·재질의를 마친 어르신에게 문맥 조립 API 를 호출하면\n  careRecords 가 비어 있지 않습니다\"는 별도의 API 통합 테스트로 직접 확인하지\n  않았습니다. `care_record` 조회 경로 자체는 이번 변경으로 건드리지 않았고, 새로\n  생성되는 care_record 행이 기존 조회 쿼리 조건(status=ACTIVE 등)을 그대로\n  만족하므로 논리적으로는 충족되지만, 실제 API 호출로는 미검증입니다.\n- `care_relationship` 실체화는 이번 범위에서 제외했습니다(PRIMARY 조율 흐름과\n  얽혀 있어 별도 티켓 권장).",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "id": 922268,
+  "iid": 196,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "6729d6bb7cca30eb805664be72899507733ec746",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T09:07:34.874+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-05T09:04:46.725+09:00",
+  "project_id": 1373900,
+  "reference": "!196",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!196",
+    "relative": "!196",
+    "short": "!196"
+  },
+  "reviewers": [],
+  "sha": "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-258-be-온보딩반영",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](fact) S15P11E102-258 온보딩·재질의 확정 답변을 실제로 저장한다 — 세 경로를 FactMaterializer로 통일한다",
+  "updated_at": "2026-08-06T04:08:17.826+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/196",
+  "work_in_progress": false
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-05T19:52:27.000+09:00",
+    "committed_date": "2026-08-05T19:52:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-05T19:52:27.000+09:00",
+    "extended_trailers": {},
+    "id": "4f8e1faf0bf9fe57bc557801d30097065f9c96f8",
+    "message": "feat: S15P11E102-337 산책 시나리오 백엔드 구현\n",
+    "parent_ids": [
+      "c1af86a2f83b43e895366c46bc18b7cb9cdb87f5"
+    ],
+    "short_id": "4f8e1faf",
+    "title": "feat: S15P11E102-337 산책 시나리오 백엔드 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4f8e1faf0bf9fe57bc557801d30097065f9c96f8"
+  }
+]

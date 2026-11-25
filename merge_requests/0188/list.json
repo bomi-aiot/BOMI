@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T21:05:19.859+09:00",
+  "description": "## 📌 작업 내용\n\n지금 백엔드에는 인증 계층이 전혀 없어서, `/api/v1/robot/**` 와 `/api/v1/seniors/**` 아래의 모든 API가 익명 호출자에게 열려 있었습니다. 특히 `POST /api/v1/seniors/{id}/conversation-context` 는 어르신의 이름, 기상·취침 시각, 회피 주제(예: 사망한 배우자 — CLAUDE.md §8이 결정론적으로 지켜야 한다고 명시한 값), 복약명·스케줄, 알레르기, 지병, 장기 기억, 최근 대화를 그대로 돌려주고 있었고, `/api/v1/robot/guardian-alerts` 는 익명 호출자가 가짜 T1 응급 알림을 만들어 보호자가 실제 알림을 무시하게 만드는(CLAUDE.md §9) 통로였습니다.\n\n이 MR은 로봇(ai_chat) 전용 공유 비밀키를 검사하는 서블릿 필터를 추가해 이 구멍을 막습니다. Spring Security 스타터는 넣지 않았습니다 — 넣으면 기본 필터체인이 켜져 actuator·swagger·문서 정적 경로까지 규칙을 다시 써야 하고, 기존 MockMvc 테스트가 한꺼번에 401로 돌기 때문입니다.\n\n## 🔍 주요 변경 사항\n\n- **`RobotChannelAuthProperties`** (신규) — `bomi.robot-channel.shared-secret` 설정을 담습니다. 기존 `EmbeddingProperties` 의 `enabled && !isBlank()` 패턴을 그대로 따라 `isUsable()` 을 두었고, **시크릿이 비어 있으면(기본값) 필터가 아무 요청도 막지 않습니다.** 로컬 개발과 기존 테스트가 이 값 없이도 그대로 통과해야 한다는 것이 이 티켓의 가장 중요한 요구사항입니다.\n- **`RobotChannelAuthFilter`** (신규) — `OncePerRequestFilter` 하나입니다. `X-Robot-Shared-Secret` 헤더를 상수 시간 비교(`MessageDigest.isEqual`)로 검사하고, 불일치하면 401 과 함께 JSON 본문을 씁니다.\n- **`RobotChannelAuthFilterConfig`** (신규) — `FilterRegistrationBean` 으로 필터를 등록하며, 막는 경로는 springdoc `group-configs` 가 이미 \"로봇·AI 채널\" 경계로 선언해 둔 두 접두사를 그대로 재사용합니다: `/api/v1/robot/*`, `/api/v1/seniors/*`.\n  - **왜 필터 클래스에 `@Component` 를 붙이지 않았는가**: 처음에는 붙였는데, `@WebMvcTest` 슬라이스 테스트(`HealthControllerTest`)가 컨트롤러 레이어만 좁게 띄우면서도 `Filter` 구현체는 자동으로 함께 스캔해, 필터 생성자가 요구하는 `RobotChannelAuthProperties` 빈이 없어 `NoSuchBeanDefinitionException` 으로 기존 테스트가 깨졌습니다. `FilterRegistrationBean` 을 평범한 `@Configuration` 안에서 수동으로 만드는 방식으로 바꾸자 슬라이스 테스트의 타입 필터가 그 설정 클래스 자체를 제외해 문제가 사라졌습니다.\n- `application.yml` — `bomi.robot-channel.shared-secret: ${ROBOT_SHARED_SECRET:}` 추가 (빈 문자열 기본값).\n- `infra/compose.prod.yml` — backend 서비스 `environment` 에 `ROBOT_SHARED_SECRET` 추가. 넘기지 않으면 `production.env` 에 값을 적어도 컨테이너에 도달하지 않는, `EMBEDDING_ENABLED` 가 S15P11E102-218에서 실제로 겪은 것과 같은 실패 모양이라 함께 넣었습니다.\n- `infra/production.env.example` — `ROBOT_SHARED_SECRET=` 항목과 설명 주석 추가.\n\n## 🧪 테스트 내용\n\n```\ncd backend\n./gradlew.bat test\n```\n\n**결과: `BUILD SUCCESSFUL`, 278 tests, 0 failures, 0 errors, 0 skipped.**\n\n새로 추가한 테스트:\n\n- `RobotChannelAuthFilterTest` (4개, `@SpringBootTest` + `@AutoConfigureMockMvc` + embedded PostgreSQL):\n  - 헤더 없이 호출 시 **401**, 응답 본문이 `{\"error\":\"UNAUTHORIZED\", ...}` 형태인지까지 확인 (상태 코드만이 아니라 본문 확인).\n  - 틀린 값의 헤더도 401.\n  - 올바른 헤더면 **200**, 컨트롤러의 평소 응답이 그대로 나오는지 확인.\n  - 401 본문과 200 본문을 나란히 비교해 401 응답에 개인정보가 섞여 나가지 않는지 확인.\n- `RobotChannelAuthPropertiesTest` (5개): 빈 문자열/공백/`null`/실제 값/트림 처리를 각각 고정.\n\n**회귀 방지 확인**: 시크릿을 설정하지 않은 기본 상태로 나머지 **269개 기존 테스트**가 전부 그대로 통과했습니다 — `HealthControllerTest`, `OpenApiDocumentationTest`, `ConversationContextServiceTest`, `ComposeEnvironmentPassthroughTest` 포함.\n\n## 📷 스크린샷\n\n해당 없음 (백엔드 API/필터 변경, UI 변경 없음).\n\n## ✅ 리뷰 요청 사항\n\n- **`/api/v1/robot/guardian-alerts` 와 `/api/v1/robot/clarifications` 가 실제로 필터에 걸리는지 다시 한번 확인 부탁드립니다.** 이 MR은 `conversation-context` 로만 401/200 을 직접 테스트했습니다 — 나머지 로봇 API는 같은 필터와 같은 URL 패턴을 공유하므로 원리상 함께 막혀야 하지만, 가짜 T1 알림을 만들 수 있는 `guardian-alerts` 와 `fact_candidate` 를 다루는 `clarifications` 는 CLAUDE.md §9 기준으로 특히 민감합니다.\n- 상수 시간 비교(`MessageDigest.isEqual`)를 썼는데 과한 방어인지, 이 프로젝트 규모에서는 적절한 선택인지 의견 부탁드립니다.\n- `FilterRegistrationBean` + 별도 `@Configuration` 클래스로 등록하는 방식이 이 저장소에 낯설 수 있어(첫 서블릿 필터입니다), 등록 방식 자체도 봐주시면 좋겠습니다.\n\n## 📝 참고 사항\n\n- 로봇(ai_chat) 쪽 구현은 별도 브랜치 `S15P11E102-307-ai-로봇채널인증`(`ai-develop` 라인)에 있습니다. **두 브랜치가 함께 머지되어야 인증이 실제로 동작합니다** — 이 MR만 머지되면 로봇이 아직 헤더를 보내지 않으므로(시크릿을 설정하기 전까지는 무해합니다), 로봇 쪽 구현이 합쳐진 뒤에 `ROBOT_SHARED_SECRET` 을 채우는 순서를 권장합니다.\n- **`ROBOT_SHARED_SECRET` 값 자체는 아직 어디에도 설정되어 있지 않습니다.** 실제 운영 값을 정하고 배포 환경에 채우는 것은 별도의 배포 결정이며 이 티켓의 범위 밖입니다.\n- `docs/carebot/PROGRESS.md` §6 갱신은 이 MR에 포함하지 않았습니다. 그 문서는 `ai-develop` 라인에만 존재하고 `be-develop` 체크아웃에는 파일 자체가 없어서, CLAUDE.md §25(\"target path가 체크아웃한 라인 소속이 아니면 건드리지 않는다\")에 따라 건드리지 않았습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 921884,
+  "iid": 188,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "5ec9b64ee7f396bfccefd284709d52d968b4987b",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T21:13:29.594+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-04T21:05:21.032+09:00",
+  "project_id": 1373900,
+  "reference": "!188",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!188",
+    "relative": "!188",
+    "short": "!188"
+  },
+  "reviewers": [],
+  "sha": "408b9e69e0e730e5d73beacec07010d65e303c7f",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-307-be-로봇채널인증",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "60e7102960bbfff127dbca5ea4b7f9d647d48526",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](infra) S15P11E102-307 로봇 채널에 인증을 건다 — 공개 도메인에서 어르신 정보가 무인증으로 나간다",
+  "updated_at": "2026-08-06T04:09:06.852+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/188",
+  "work_in_progress": false
+}

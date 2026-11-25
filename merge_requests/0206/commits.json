@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T10:28:29.000+09:00",
+    "committed_date": "2026-08-05T10:28:29.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T10:28:29.000+09:00",
+    "extended_trailers": {},
+    "id": "bc6ae828abdc3f7a3ae8961d2a2d77761c154b49",
+    "message": "[AI](memory) S15P11E102-255 사실 제출 페이로드를 실제 서버 계약에 맞춘다 — 추정했던 형태가 전부 400 이었다\n\n255-be 확정으로 두 가지 어긋남이 드러났다. 서버는 요청 하나당 후보 한 건을 만드는데\n로봇은 facts 배열을 묶어 보냈고, 필수 필드 여덟 개 중 targetDomain/operation/\nproposedValue/riskLevel 네 개가 빠져 있었다. fact_contract.py 에 추출 어휘 → 서버\n계약 변환표를 두고 사실마다 한 번씩 POST 한다. HEALTH 는 CARE_RECORD 로 보내\n서버가 확인 대기로 남기게 한다.\n",
+    "parent_ids": [
+      "c379155f80b031e56764eb975139627110f20e7c"
+    ],
+    "short_id": "bc6ae828",
+    "title": "[AI](memory) S15P11E102-255 사실 제출 페이로드를 실제 서버 계약에 맞춘다 — 추정했던 형태가 전부 400 이었다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bc6ae828abdc3f7a3ae8961d2a2d77761c154b49"
+  }
+]

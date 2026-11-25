@@ -1,0 +1,116 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-01T16:46:44.000+09:00",
+    "committed_date": "2026-08-01T16:46:44.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-01T16:46:44.000+09:00",
+    "extended_trailers": {},
+    "id": "8cef0a9386f33dcadd51be16e077ab47d0c0537b",
+    "message": "feat: P0 화면 실서버 연동 + 배포 빌드 실API 기본값\n\n- HttpBomiService(대시보드·확인요청 실호출) + 매퍼/‌fetch 래퍼\n- vite /api 프록시(로컬), Dockerfile 빌드 시 VITE_USE_MOCK_API=false 주입\n- USE_MOCK_API 스위치\n\nS15P11E102-219\n",
+    "parent_ids": [
+      "8060000ee7b16b581ad8b642f6d5935078c9a6a3"
+    ],
+    "short_id": "8cef0a93",
+    "title": "feat: P0 화면 실서버 연동 + 배포 빌드 실API 기본값",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8cef0a9386f33dcadd51be16e077ab47d0c0537b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-01T16:38:03.000+09:00",
+    "committed_date": "2026-08-01T16:38:03.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-01T16:38:03.000+09:00",
+    "extended_trailers": {},
+    "id": "8060000ee7b16b581ad8b642f6d5935078c9a6a3",
+    "message": "feat: P0 화면 실제 API 연동 (HttpBomiService + 프록시)\n\n- HttpBomiService: 대시보드·확인요청은 실서버 호출, 나머지는 목업 상속\n- 대시보드 응답 매퍼(dashboard.ts), fetch 래퍼(http.ts) 추가\n- USE_MOCK_API로 목업/실서버 스위치, vite /api 프록시 추가\n\nS15P11E102-219\n",
+    "parent_ids": [
+      "1bfbe71e58a924a125624118cb08e8d20c394cb7"
+    ],
+    "short_id": "8060000e",
+    "title": "feat: P0 화면 실제 API 연동 (HttpBomiService + 프록시)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8060000ee7b16b581ad8b642f6d5935078c9a6a3"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-01T15:16:17.000+09:00",
+    "committed_date": "2026-08-01T15:16:17.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-01T15:16:17.000+09:00",
+    "extended_trailers": {},
+    "id": "1bfbe71e58a924a125624118cb08e8d20c394cb7",
+    "message": "feat: fact_candidate 응답 → ConfirmationRequest 매핑 계층 추가\n\n- 서버 원본 enum → FE 표시 상태 매핑(A-3), target_domain+fact_type 분류 파생(A-4)\n- FactCandidateDto로 BE 응답 계약 정의(계약퍼스트, 매핑은 FE에 배치)\n- 14개 케이스 검증 완료\n\nS15P11E102-219\n",
+    "parent_ids": [
+      "09e459a0a2269f56fd9dc159b63dcaf237d2f91c"
+    ],
+    "short_id": "1bfbe71e",
+    "title": "feat: fact_candidate 응답 → ConfirmationRequest 매핑 계층 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1bfbe71e58a924a125624118cb08e8d20c394cb7"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-01T15:02:27.000+09:00",
+    "committed_date": "2026-08-01T15:02:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-01T15:02:27.000+09:00",
+    "extended_trailers": {},
+    "id": "09e459a0a2269f56fd9dc159b63dcaf237d2f91c",
+    "message": "feat: 확인요청 카드를 fact_candidate 실제 필드에 맞춤\n\n- ConfirmationRequest에서 스키마에 없는 confidence 제거\n- riskLevel(정상/민감/높음), coordinationStatus 추가 및 배지 렌더\n- 신뢰도 미터 삭제\n- 목업 데이터를 실제 필드 모양으로 정렬\n\nS15P11E102-219\n",
+    "parent_ids": [
+      "8f0394d1a30afc6d013e9381e1032ae37e3af53e"
+    ],
+    "short_id": "09e459a0",
+    "title": "feat: 확인요청 카드를 fact_candidate 실제 필드에 맞춤",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/09e459a0a2269f56fd9dc159b63dcaf237d2f91c"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-01T14:42:53.000+09:00",
+    "committed_date": "2026-08-01T14:42:53.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-01T14:42:53.000+09:00",
+    "extended_trailers": {},
+    "id": "8f0394d1a30afc6d013e9381e1032ae37e3af53e",
+    "message": "feat: 오늘 복약 상태를 스케줄·응답 시각 기반으로 파생 계산\n\n- deriveMedicationStatus로 UPCOMING/MISSED/CONFIRMED/DECLINED 파생\n- 진행률도 파생 상태에서 집계, 서버 medicationProgress 의존 제거\n- 기준시각은 dashboard.generatedAt 사용\n\nS15P11E102-219\n",
+    "parent_ids": [
+      "07cacf20840fed52d5a75a14bda1609ea5cde7a8"
+    ],
+    "short_id": "8f0394d1",
+    "title": "feat: 오늘 복약 상태를 스케줄·응답 시각 기반으로 파생 계산",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8f0394d1a30afc6d013e9381e1032ae37e3af53e"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-01T14:36:00.000+09:00",
+    "committed_date": "2026-08-01T14:36:00.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-01T14:36:00.000+09:00",
+    "extended_trailers": {},
+    "id": "07cacf20840fed52d5a75a14bda1609ea5cde7a8",
+    "message": "feat: 대시보드 로봇·환경 카드를 robot 테이블 실제 컬럼에 맞춤\n",
+    "parent_ids": [
+      "6f46ea90a0083d733636d66ef639fb9e29e9ce4c"
+    ],
+    "short_id": "07cacf20",
+    "title": "feat: 대시보드 로봇·환경 카드를 robot 테이블 실제 컬럼에 맞춤",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/07cacf20840fed52d5a75a14bda1609ea5cde7a8"
+  }
+]

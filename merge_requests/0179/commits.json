@@ -1,0 +1,78 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-04T15:55:18.000+09:00",
+    "committed_date": "2026-08-04T15:55:18.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-04T15:55:18.000+09:00",
+    "extended_trailers": {},
+    "id": "c6ff40e6eacd834f5d1fcab52510ab8b2880218d",
+    "message": "feat(robot): [S15P11E102-301] Pico 시리얼 ROS 2 드라이버 노드 추가\n",
+    "parent_ids": [
+      "7cf0cb3095681f6b0f041897abee09478c7aebc6"
+    ],
+    "short_id": "c6ff40e6",
+    "title": "feat(robot): [S15P11E102-301] Pico 시리얼 ROS 2 드라이버 노드 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c6ff40e6eacd834f5d1fcab52510ab8b2880218d"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-04T15:54:37.000+09:00",
+    "committed_date": "2026-08-04T15:54:37.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-04T15:54:37.000+09:00",
+    "extended_trailers": {},
+    "id": "7cf0cb3095681f6b0f041897abee09478c7aebc6",
+    "message": "fix(robot): [S15P11E102-301] Pico 엔코더 좌측 방향 반전 누락 수정\n",
+    "parent_ids": [
+      "1e8d5efca20eaa0cfaeea55196e6ddcab4c551c9"
+    ],
+    "short_id": "7cf0cb30",
+    "title": "fix(robot): [S15P11E102-301] Pico 엔코더 좌측 방향 반전 누락 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7cf0cb3095681f6b0f041897abee09478c7aebc6"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-04T14:13:22.000+09:00",
+    "committed_date": "2026-08-04T14:13:22.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-04T14:13:22.000+09:00",
+    "extended_trailers": {},
+    "id": "1e8d5efca20eaa0cfaeea55196e6ddcab4c551c9",
+    "message": "feat(robot): [S15P11E102-301] Pico 펌웨어 시리얼 프로토콜 스펙 반영\n",
+    "parent_ids": [
+      "68f88a55a53d14ed4a60b421f8da32eb1370f110"
+    ],
+    "short_id": "1e8d5efc",
+    "title": "feat(robot): [S15P11E102-301] Pico 펌웨어 시리얼 프로토콜 스펙 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1e8d5efca20eaa0cfaeea55196e6ddcab4c551c9"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-04T12:32:02.000+09:00",
+    "committed_date": "2026-08-04T12:32:02.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-04T12:32:02.000+09:00",
+    "extended_trailers": {},
+    "id": "68f88a55a53d14ed4a60b421f8da32eb1370f110",
+    "message": "feat(robot): [S15P11E102-301] Pico 펌웨어 저장소 반입\n",
+    "parent_ids": [
+      "403fd9b975150de19b5c509dd56834e061a444b8"
+    ],
+    "short_id": "68f88a55",
+    "title": "feat(robot): [S15P11E102-301] Pico 펌웨어 저장소 반입",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/68f88a55a53d14ed4a60b421f8da32eb1370f110"
+  }
+]

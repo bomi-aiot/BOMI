@@ -1,0 +1,565 @@
+{
+  "base_commit_sha": "67cc7b21f1a21f9b79e22aafbff807e87f18945e",
+  "commits": [
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T11:12:06.000+09:00",
+      "committed_date": "2026-08-09T11:12:06.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T11:12:06.000+09:00",
+      "extended_trailers": {},
+      "id": "f4b2a8a1f8f3e832a2666680fc6641e088daaaeb",
+      "message": "docs(robot): [S15P11E102-376] 시연 실행 순서와 실기에서 겪은 함정 정리\n",
+      "parent_ids": [
+        "3c20871d0ed443b582010ada63b9529c34bb41f2"
+      ],
+      "short_id": "f4b2a8a1",
+      "title": "docs(robot): [S15P11E102-376] 시연 실행 순서와 실기에서 겪은 함정 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f4b2a8a1f8f3e832a2666680fc6641e088daaaeb"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T10:36:39.000+09:00",
+      "committed_date": "2026-08-09T10:36:39.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T10:36:39.000+09:00",
+      "extended_trailers": {},
+      "id": "3c20871d0ed443b582010ada63b9529c34bb41f2",
+      "message": "Merge remote-tracking branch 'origin/hotfix/scenario-integration' into robot/test/S15P11E102-376-wake-search-follow-verify\n\n# Conflicts:\n#\trobot/ros2_ws/src/core/config/person_following.yaml\n#\trobot/ros2_ws/src/core/config/wake_search.yaml\n#\trobot/ros2_ws/src/core/core/person_follower.py\n#\trobot/ros2_ws/src/core/core/wake_search.py\n#\trobot/ros2_ws/src/core/launch/bomi_wake_search.launch.py\n#\trobot/ros2_ws/src/core/test/test_person_follower.py\n#\trobot/ros2_ws/src/core/test/test_search_policy.py\n#\trobot/ros2_ws/src/core/test/test_wake_search.py\n#\trobot/scripts/lib/cleanup.sh\n#\trobot/scripts/run-wake-search.sh\n",
+      "parent_ids": [
+        "1f39a85a41bae8d7bdea8fd9e0eb68d19c2cb10d",
+        "67cc7b21f1a21f9b79e22aafbff807e87f18945e"
+      ],
+      "short_id": "3c20871d",
+      "title": "Merge remote-tracking branch 'origin/hotfix/scenario-integration' into robot/test/S15P11E102-376-wake-search-follow-verify",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3c20871d0ed443b582010ada63b9529c34bb41f2"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T10:20:28.000+09:00",
+      "committed_date": "2026-08-09T10:20:28.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T10:20:28.000+09:00",
+      "extended_trailers": {},
+      "id": "1f39a85a41bae8d7bdea8fd9e0eb68d19c2cb10d",
+      "message": "fix(robot): [S15P11E102-376] 백엔드 FOLLOW_START 가 UDP 방향 힌트를 지우던 문제 — 중복 시작 무시\n",
+      "parent_ids": [
+        "2a6aa9beb683b75aa3e3f69cbb721ef18d792b5d"
+      ],
+      "short_id": "1f39a85a",
+      "title": "fix(robot): [S15P11E102-376] 백엔드 FOLLOW_START 가 UDP 방향 힌트를 지우던 문제 — 중복 시작 무시",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1f39a85a41bae8d7bdea8fd9e0eb68d19c2cb10d"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T03:47:34.000+09:00",
+      "committed_date": "2026-08-09T03:47:34.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T03:47:34.000+09:00",
+      "extended_trailers": {},
+      "id": "2a6aa9beb683b75aa3e3f69cbb721ef18d792b5d",
+      "message": "Merge remote-tracking branch 'origin/hotfix/scenario-integration' into robot/test/S15P11E102-376-wake-search-follow-verify\n",
+      "parent_ids": [
+        "519ea682a834d3f06b17c786855f641a7ab0dde5",
+        "d1edae075c2ca6ce03c256fe46c2fc40f70c5fe9"
+      ],
+      "short_id": "2a6aa9be",
+      "title": "Merge remote-tracking branch 'origin/hotfix/scenario-integration' into robot/test/S15P11E102-376-wake-search-follow-verify",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2a6aa9beb683b75aa3e3f69cbb721ef18d792b5d"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T03:46:40.000+09:00",
+      "committed_date": "2026-08-09T03:46:40.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T03:46:40.000+09:00",
+      "extended_trailers": {},
+      "id": "519ea682a834d3f06b17c786855f641a7ab0dde5",
+      "message": "feat(robot): [S15P11E102-376] 보미야 호출 → 방향 탐색 → 접근 → 앞에서 정지 완성\n",
+      "parent_ids": [
+        "c02e94987c5a7cee91d6557ab58d20fc1025206e"
+      ],
+      "short_id": "519ea682",
+      "title": "feat(robot): [S15P11E102-376] 보미야 호출 → 방향 탐색 → 접근 → 앞에서 정지 완성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/519ea682a834d3f06b17c786855f641a7ab0dde5"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T03:46:30.000+09:00",
+      "committed_date": "2026-08-09T03:46:30.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T03:46:30.000+09:00",
+      "extended_trailers": {},
+      "id": "c02e94987c5a7cee91d6557ab58d20fc1025206e",
+      "message": "fix(ai): [S15P11E102-376] 소리 방향을 화자 DoA로 교정 — 레지스터·파싱·고정빔 배치 수정\n",
+      "parent_ids": [
+        "35eae8d37faa73e4cc182f5e43ab77023f7522d0"
+      ],
+      "short_id": "c02e9498",
+      "title": "fix(ai): [S15P11E102-376] 소리 방향을 화자 DoA로 교정 — 레지스터·파싱·고정빔 배치 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c02e94987c5a7cee91d6557ab58d20fc1025206e"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T02:38:07.000+09:00",
+      "committed_date": "2026-08-09T02:38:07.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T02:38:07.000+09:00",
+      "extended_trailers": {},
+      "id": "35eae8d37faa73e4cc182f5e43ab77023f7522d0",
+      "message": "feat(robot): [S15P11E102-376] 보미야 호출 → 사용자 탐색 → 접근 → 앞에서 정지 완성 (GPU 전환, LiDAR 기반 접근, 부드러운 가속)\n",
+      "parent_ids": [
+        "023432223a3077cf10cb8667dda287dab39d0e3f"
+      ],
+      "short_id": "35eae8d3",
+      "title": "feat(robot): [S15P11E102-376] 보미야 호출 → 사용자 탐색 → 접근 → 앞에서 정지 완성 (GPU 전환, LiDAR 기반 접근, 부드러운 가속)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/35eae8d37faa73e4cc182f5e43ab77023f7522d0"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T01:03:43.000+09:00",
+      "committed_date": "2026-08-09T01:03:43.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T01:03:43.000+09:00",
+      "extended_trailers": {},
+      "id": "023432223a3077cf10cb8667dda287dab39d0e3f",
+      "message": "fix(robot): [S15P11E102-376] 카메라 점유 강제 해제·기동 확인 정정, 추종 판단 근거를 INFO로 노출\n",
+      "parent_ids": [
+        "e17d0de994a752f8c54c8d0105d80407dfec4bbd"
+      ],
+      "short_id": "02343222",
+      "title": "fix(robot): [S15P11E102-376] 카메라 점유 강제 해제·기동 확인 정정, 추종 판단 근거를 INFO로 노출",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/023432223a3077cf10cb8667dda287dab39d0e3f"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T00:57:27.000+09:00",
+      "committed_date": "2026-08-09T00:57:27.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T00:57:27.000+09:00",
+      "extended_trailers": {},
+      "id": "e17d0de994a752f8c54c8d0105d80407dfec4bbd",
+      "message": "fix(robot): [S15P11E102-376] 고아 ai_vision 프로세스가 카메라 붙잡던 문제 자동 정리 + 카메라 기동 확인 추가\n",
+      "parent_ids": [
+        "25d5b16713ed9a2c41a2d3b6bee97a3ca0495456"
+      ],
+      "short_id": "e17d0de9",
+      "title": "fix(robot): [S15P11E102-376] 고아 ai_vision 프로세스가 카메라 붙잡던 문제 자동 정리 + 카메라 기동 확인 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e17d0de994a752f8c54c8d0105d80407dfec4bbd"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T00:51:01.000+09:00",
+      "committed_date": "2026-08-09T00:51:01.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T00:51:01.000+09:00",
+      "extended_trailers": {},
+      "id": "25d5b16713ed9a2c41a2d3b6bee97a3ca0495456",
+      "message": "feat(robot): [S15P11E102-376] wake_search 원클릭 실행 스크립트 — 시작 전 자동 정리 + pico 연결 확인 + 로그 고정 경로\n",
+      "parent_ids": [
+        "99cc157ef44247be81eaeab556dd256017b86d9a"
+      ],
+      "short_id": "25d5b167",
+      "title": "feat(robot): [S15P11E102-376] wake_search 원클릭 실행 스크립트 — 시작 전 자동 정리 + pico 연결 확인 + 로그 고정 경로",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/25d5b16713ed9a2c41a2d3b6bee97a3ca0495456"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T00:37:31.000+09:00",
+      "committed_date": "2026-08-09T00:37:31.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T00:37:31.000+09:00",
+      "extended_trailers": {},
+      "id": "99cc157ef44247be81eaeab556dd256017b86d9a",
+      "message": "fix(robot): [S15P11E102-376] person_follower 좌우 보정 속도 0.5->0.15, 느린 프레임 간격에서 사람 지나쳐 놓치던 문제 완화\n",
+      "parent_ids": [
+        "e76609c4716992511e2f4a26bbb5126fe5c01f5f"
+      ],
+      "short_id": "99cc157e",
+      "title": "fix(robot): [S15P11E102-376] person_follower 좌우 보정 속도 0.5->0.15, 느린 프레임 간격에서 사람 지나쳐 놓치던 문제 완화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/99cc157ef44247be81eaeab556dd256017b86d9a"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T23:47:32.000+09:00",
+      "committed_date": "2026-08-08T23:47:32.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T23:47:32.000+09:00",
+      "extended_trailers": {},
+      "id": "e76609c4716992511e2f4a26bbb5126fe5c01f5f",
+      "message": "[ROBOT](core) 탐색 시작 전 남은 낡은 비전 결과를 사람 발견으로 오인하던 버그 수정\n",
+      "parent_ids": [
+        "e2447ad3c1776a18e3df3533cd2479961fe39fe1"
+      ],
+      "short_id": "e76609c4",
+      "title": "[ROBOT](core) 탐색 시작 전 남은 낡은 비전 결과를 사람 발견으로 오인하던 버그 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e76609c4716992511e2f4a26bbb5126fe5c01f5f"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T23:24:18.000+09:00",
+      "committed_date": "2026-08-08T23:24:18.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T23:24:18.000+09:00",
+      "extended_trailers": {},
+      "id": "e2447ad3c1776a18e3df3533cd2479961fe39fe1",
+      "message": "[ROBOT](core) 좌우 지그재그 1차가 힌트 반대 방향부터 시작하던 버그 수정\n",
+      "parent_ids": [
+        "20049a737c2138d1f721870d0fafa654246039cb"
+      ],
+      "short_id": "e2447ad3",
+      "title": "[ROBOT](core) 좌우 지그재그 1차가 힌트 반대 방향부터 시작하던 버그 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e2447ad3c1776a18e3df3533cd2479961fe39fe1"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T23:18:41.000+09:00",
+      "committed_date": "2026-08-08T23:18:41.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T23:18:41.000+09:00",
+      "extended_trailers": {},
+      "id": "20049a737c2138d1f721870d0fafa654246039cb",
+      "message": "[ROBOT](core) person_follower 타임아웃 1.0->3.0초, YOLO CPU 추론 지연으로 매 프레임마다 확인 후보가 리셋되던 문제 수정\n",
+      "parent_ids": [
+        "e69f68ddef202615503f376447539dd6407b7539"
+      ],
+      "short_id": "20049a73",
+      "title": "[ROBOT](core) person_follower 타임아웃 1.0->3.0초, YOLO CPU 추론 지연으로 매 프레임마다 확인 후보가 리셋되던 문제 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/20049a737c2138d1f721870d0fafa654246039cb"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T23:11:49.000+09:00",
+      "committed_date": "2026-08-08T23:11:49.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T23:11:49.000+09:00",
+      "extended_trailers": {},
+      "id": "e69f68ddef202615503f376447539dd6407b7539",
+      "message": "[ROBOT](core) YOLO CPU 추론 지연(0.75초 실측) 반영해 관찰시간/비전유효시간/탐색상한 상향\n",
+      "parent_ids": [
+        "1505da6ab0a8e25603b456e0cef55ddc225faab4"
+      ],
+      "short_id": "e69f68dd",
+      "title": "[ROBOT](core) YOLO CPU 추론 지연(0.75초 실측) 반영해 관찰시간/비전유효시간/탐색상한 상향",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e69f68ddef202615503f376447539dd6407b7539"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T23:05:17.000+09:00",
+      "committed_date": "2026-08-08T23:05:17.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T23:05:17.000+09:00",
+      "extended_trailers": {},
+      "id": "1505da6ab0a8e25603b456e0cef55ddc225faab4",
+      "message": "[ROBOT](core) 좌우 탐지 1차/2차 스텝 수 기반으로 명확화 + 스텝 회전 감속 분리로 속도 개선\n",
+      "parent_ids": [
+        "db19df71a89f30f39844a26499b662586941a28f"
+      ],
+      "short_id": "1505da6a",
+      "title": "[ROBOT](core) 좌우 탐지 1차/2차 스텝 수 기반으로 명확화 + 스텝 회전 감속 분리로 속도 개선",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1505da6ab0a8e25603b456e0cef55ddc225faab4"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T22:47:06.000+09:00",
+      "committed_date": "2026-08-08T22:47:06.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T22:47:06.000+09:00",
+      "extended_trailers": {},
+      "id": "db19df71a89f30f39844a26499b662586941a28f",
+      "message": "[ROBOT](core) wake_search launch — YOLO 탐지 신뢰도 0.8->0.5, 실기에서 사람 자체를 못 잡던 문제 완화\n",
+      "parent_ids": [
+        "32f02a7a8fa9d98bf22f52091a2354d111a1b4fe"
+      ],
+      "short_id": "db19df71",
+      "title": "[ROBOT](core) wake_search launch — YOLO 탐지 신뢰도 0.8->0.5, 실기에서 사람 자체를 못 잡던 문제 완화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/db19df71a89f30f39844a26499b662586941a28f"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T22:41:32.000+09:00",
+      "committed_date": "2026-08-08T22:41:32.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T22:41:32.000+09:00",
+      "extended_trailers": {},
+      "id": "32f02a7a8fa9d98bf22f52091a2354d111a1b4fe",
+      "message": "[ROBOT](core) 힌트 좌우 지그재그 탐색 추가 — 힌트 방향 무시하고 전체 회전만 하던 문제 수정\n",
+      "parent_ids": [
+        "8b540dee9cc8d520a868bd4aaabd2bac6cc43554"
+      ],
+      "short_id": "32f02a7a",
+      "title": "[ROBOT](core) 힌트 좌우 지그재그 탐색 추가 — 힌트 방향 무시하고 전체 회전만 하던 문제 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/32f02a7a8fa9d98bf22f52091a2354d111a1b4fe"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T22:32:12.000+09:00",
+      "committed_date": "2026-08-08T22:32:12.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T22:32:12.000+09:00",
+      "extended_trailers": {},
+      "id": "8b540dee9cc8d520a868bd4aaabd2bac6cc43554",
+      "message": "[ROBOT](core) wake_search launch — ai_vision/ai_chat stdout 언버퍼드로 로그 순서 보장\n",
+      "parent_ids": [
+        "5cd3a783608f6e59d6339b28b2d07eb97366ea82"
+      ],
+      "short_id": "8b540dee",
+      "title": "[ROBOT](core) wake_search launch — ai_vision/ai_chat stdout 언버퍼드로 로그 순서 보장",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8b540dee9cc8d520a868bd4aaabd2bac6cc43554"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T22:27:10.000+09:00",
+      "committed_date": "2026-08-08T22:27:10.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T22:27:10.000+09:00",
+      "extended_trailers": {},
+      "id": "5cd3a783608f6e59d6339b28b2d07eb97366ea82",
+      "message": "[ROBOT](core) wake_search launch — ai_vision 헤드리스 실행 시 Qt 크래시 방지(--no-window)\n",
+      "parent_ids": [
+        "72ba2e46f65365138e000c7f4ca4538b54b0bbf8"
+      ],
+      "short_id": "5cd3a783",
+      "title": "[ROBOT](core) wake_search launch — ai_vision 헤드리스 실행 시 Qt 크래시 방지(--no-window)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5cd3a783608f6e59d6339b28b2d07eb97366ea82"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T22:22:11.000+09:00",
+      "committed_date": "2026-08-08T22:22:11.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T22:22:11.000+09:00",
+      "extended_trailers": {},
+      "id": "72ba2e46f65365138e000c7f4ca4538b54b0bbf8",
+      "message": "[ROBOT](core) 엉뚱한 사람 락온 후 영구 정지 수정 — 화면중앙 우선선택 + 추종포기 재개\n",
+      "parent_ids": [
+        "8580cc44ca66dd28ffa0e13ad9f0afbf00006eb4"
+      ],
+      "short_id": "72ba2e46",
+      "title": "[ROBOT](core) 엉뚱한 사람 락온 후 영구 정지 수정 — 화면중앙 우선선택 + 추종포기 재개",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/72ba2e46f65365138e000c7f4ca4538b54b0bbf8"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T21:18:06.000+09:00",
+      "committed_date": "2026-08-08T21:18:06.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T21:18:06.000+09:00",
+      "extended_trailers": {},
+      "id": "8580cc44ca66dd28ffa0e13ad9f0afbf00006eb4",
+      "message": "[ROBOT](core) wake_search 목표 지점 관성 오버슈트 완화 — 감속 구간 확대\n",
+      "parent_ids": [
+        "7971aa1193ce5a7c8c2e901de9ca95ce2dfddc0d"
+      ],
+      "short_id": "8580cc44",
+      "title": "[ROBOT](core) wake_search 목표 지점 관성 오버슈트 완화 — 감속 구간 확대",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8580cc44ca66dd28ffa0e13ad9f0afbf00006eb4"
+    }
+  ],
+  "created_at": "2026-08-09T11:12:09.100+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,169 @@\n+# 시연 실행 순서\n+\n+젯슨에서 시연 3개 시나리오를 돌리는 방법과, 실기에서 실제로 겪은 함정들.\n+\n+`.env`·가상환경·PulseAudio 설정은 저장소에 들어가지 않는다. 젯슨을 새로\n+설치했거나 다른 체크아웃에서 돌린다면 **§3 을 먼저** 실행해야 한다.\n+\n+---\n+\n+## 1. 실행 전 (매번)\n+\n+```bash\n+cd ~/S15P11E102\n+export MQTT_PASSWORD=$(grep -m1 '^MQTT_PASSWORD=' robot/ai_chat/.env | cut -d= -f2-)\n+export PYTHONPATH=/home/ssafy/S15P11E102/robot/ai_vision/src\n+export AI_VISION_PYTHON=/home/ssafy/S15P11E102/robot/ai_vision/venv/bin/python\n+export AI_CHAT_PYTHON=/home/ssafy/S15P11E102/robot/ai_chat/.venv/bin/python\n+export LD_LIBRARY_PATH=/home/ssafy/S15P11E102/robot/ai_vision/venv/lib/python3.10/site-packages/nvidia/cu12/lib:/usr/local/cuda/lib64:/usr/lib/aarch64-linux-gnu\n+```\n+\n+세 줄이 왜 필요한가\n+\n+| 변수 | 없으면 |\n+|---|---|\n+| `AI_CHAT_PYTHON` | ai_chat 가상환경이 `venv` 가 아니라 `.venv` 라 \"가상환경이 없습니다\"로 종료 |\n+| `LD_LIBRARY_PATH` | GPU 용 torch 가 `libcudss.so.0` 를 못 찾아 ai_vision 이 즉시 죽고, 전체 스택이 함께 내려감 |\n+| `AI_VISION_PYTHON` | 다른 체크아웃의 CPU 전용 venv 를 잡으면 추론이 0.04초 → 0.75초로 느려져 추종이 끊긴다 |\n+\n+---\n+\n+## 2. 시나리오별 실행\n+\n+### 현관 출입 → 추종 → 온습도 → 복귀\n+\n+```bash\n+HOMECOMING_FOLLOW_SECONDS=10 bash robot/scripts/run-homecoming-follow.sh\n+```\n+\n+`[4/4] Nav2 준비 완료` 가 뜬 뒤 문을 연다. 인사에 **실제로 대답**해야 다음\n+단계로 넘어간다(무응답 15초면 대화가 끝난다).\n+\n+### \"보미야\" 호출 → 방향 탐색 → 접근\n+\n+```bash\n+source /opt/ros/humble/setup.bash && source robot/ros2_ws/install/setup.bash\n+ros2 launch core bomi_wake_search.launch.py \\\n+    ai_chat_python:=\"$AI_CHAT_PYTHON\" \\\n+    use_mqtt_bridge:=true robot_id:=bomi-AA001 \\\n+    broker_host:=i15e102.p.ssafy.io broker_port:=8883 use_tls:=true \\\n+    mqtt_username:=bomi-jetson mqtt_password:=\"$MQTT_PASSWORD\"\n+```\n+\n+⚠️ `use_mqtt_bridge:=true` 를 빼면 안 된다. `MQTT_ENABLED=true` 상태에서\n+\"보미야\"는 백엔드 시나리오를 시작하는데, 브릿지가 없으면 아무도 응답하지\n+않아 시나리오가 타임아웃되고 **로봇이 SAFE_STOP 으로 잠긴다**(§4 참고).\n+\n+백엔드 없이 로봇만 볼 때는 `robot/scripts/run-wake-search.sh` 를 쓴다.\n+\n+---\n+\n+## 3. 젯슨 최초 설정 (한 번만)\n+\n+### 스피커\n+\n+PulseAudio 가 기본 출력을 젯슨 내장 HDMI 로 잡는다. TTS 는 정상인데\n+스피커에서 아무 소리도 안 난다.\n+\n+```bash\n+mkdir -p ~/.config/pulse\n+cat > ~/.config/pulse/default.pa <<'EOF'\n+.include /etc/pulse/default.pa\n+set-default-sink alsa_output.usb-Jieli_Technology_USB_Composite_Device_433135383532342E-00.analog-stereo\n+EOF\n+pulseaudio -k   # 다시 시작\n+```\n+\n+확인: `pactl info | grep \"Default Sink\"` 가 `usb-Jieli...` 여야 한다.\n+\n+### GPU (YOLO 추론 0.75초 → 0.04초)\n+\n+pip 기본 저장소의 torch 는 Jetson 에서 GPU 를 못 잡는다. JetPack 6.2 용\n+wheel 을 ai_vision venv 안에만 설치한다.\n+\n+```bash\n+V=~/S15P11E102/robot/ai_vision/venv\n+$V/bin/pip install --no-cache-dir --ignore-installed \\\n+  --index-url https://pypi.jetson-ai-lab.io/jp6/cu126 \\\n+  torch==2.11.0 torchvision==0.26.0\n+$V/bin/pip install --no-cache-dir \\\n+  --index-url https://pypi.jetson-ai-lab.io/jp6/cu126 \\\n+  nvidia-cudss-cu12 nvidia-cudnn-cu12\n+$V/bin/pip uninstall -y nvidia-cublas-cu12   # ★ Tegra 는 JetPack cuBLAS 를 써야 한다\n+$V/bin/pip install --no-cache-dir \"numpy<2\"  # numpy 2 는 시스템 matplotlib 을 깬다\n+```\n+\n+확인:\n+\n+```bash\n+PYTHONPATH= LD_LIBRARY_PATH=$V/lib/python3.10/site-packages/nvidia/cu12/lib:/usr/local/cuda/lib64:/usr/lib/aarch64-linux-gnu \\\n+  $V/bin/python -c \"import torch; print(torch.cuda.is_available())\"   # True\n+```\n+\n+주의: 인덱스 도메인은 `.io` 다(`.dev` 는 없는 주소). 설치 후 pip 캐시가 수\n+GB 쌓이니 `rm -rf ~/.cache/pip` 로 비운다 — 실제로 디스크가 99% 까지 찼다.\n+\n+### 지도\n+\n+`~/.bomi_demo_state` 의 `MAP` 이 가리키는 지도 파일이 체크아웃에 있어야 한다.\n+없으면 \"지도 파일이 없습니다\"로 즉시 종료한다.\n+\n+```bash\n+cat ~/.bomi_demo_state          # MAP=bomi_real_19\n+ls robot/ros2_ws/src/mapping/maps/bomi_real_19.yaml\n+```\n+\n+### `.env` 오디오 값\n+\n+`robot/ai_chat/.env.example` 기준으로 맞춘다. 특히:\n+\n+| 키 | 값 | 틀리면 |\n+|---|---|---|\n+| `AUDIO_SILENCE_THRESHOLD` | `150` | 300 이면 목소리를 무음으로 처리해 \"말 안 함\"으로 끝난다 |\n+| `AUDIO_SILENCE_LIMIT_SECONDS` | `1.5` | 응답 판정이 느려진다 |\n+| `AUDIO_INPUT_DEVICE` | `reSpeaker` | 마이크가 안 잡힌다 |\n+| `AUDIO_OUTPUT_DEVICE` | `pulse` | 장치 번호는 재부팅마다 바뀐다 |\n+\n+---\n+\n+## 4. 안 될 때\n+\n+| 증상 | 원인 | 조치 |\n+|---|---|---|\n+| 문을 열어도 로봇이 안 움직인다 | 이전 시나리오가 안 끝났거나 `SAFE_STOP` | 운영자 대시보드에서 강제 종료·해제 (`backend/tools/operator_console/README.md`) |\n+| 말은 하는데 안 들린다 | 기본 출력이 HDMI | §3 스피커 |\n+| 대답해도 \"no speech within 15s\" | `AUDIO_SILENCE_THRESHOLD` 가 높다 | §3 `.env` |\n+| ai_vision 이 뜨자마자 죽는다 | `LD_LIBRARY_PATH` 없음, 또는 이전 실행이 카메라 점유 | §1 export / `fuser -k /dev/video0` |\n+| `pico_driver` 구독자 0 | ROS 2 디스커버리가 늦다 | 10초 뒤 재실행하면 대개 붙는다 |\n+| 추종이 자꾸 끊긴다 | CPU 추론으로 돌고 있다 | 로그에 `CUDA initialization` 경고가 있는지 확인 → §3 GPU |\n+\n+### 운영자 대시보드\n+\n+EC2 의 `127.0.0.1:8501` 에만 열려 있다. **운영자 PC 에서** 터널을 연다\n+(EC2 안에서 실행하면 안 된다).\n+\n+```bash\n+ssh -N -L 8501:127.0.0.1:8501 <EC2 별칭>\n+# 브라우저: http://localhost:8501\n+```\n+\n+---\n+\n+## 5. 로그\n+\n+```bash\n+tail -f /tmp/bomi_ai_chat.log                        # 대화·웨이크워드·방향\n+tail -f /tmp/bomi_homecoming_follow/*.log            # 추종·탐색·비전\n+tail -f /tmp/bomi_wake_search.log                    # run-wake-search.sh 쪽\n+grep -E 'error|abort|failed' /tmp/bomi_navigation.log | tail -50\n+```\n+\n+로봇이 안 움직일 때 먼저 볼 줄:\n+\n+```\n+추종 속도 판단: reason=...\n+```\n+\n+`person_distance_unavailable`(LiDAR 가 사람을 못 봄) ·\n+`lidar_not_ready` · `waiting_for_person_resume_distance`(이미 가까움) ·\n+`movement_not_allowed`(대상 미확정) 이 각각 다른 곳을 가리킨다.\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/docs/demo-runbook.md",
+      "old_path": "robot/docs/demo-runbook.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -5,24 +5,29 @@ person_follower:\n     scan_topic: /scan\n \n     linear_speed: 0.15\n+    # 가속 제한. 정지 상태에서 곧바로 목표 속도로 튀어나가면 바로 앞에 선\n+    # 사람에게 위협적으로 느껴진다(2026-08-09 실기 피드백 \"좀 무서워\").\n+    # 0.15 m/s 까지 0.5초에 걸쳐 붙는다. 감속·정지는 제한하지 않는다.\n+    linear_accel_limit: 0.3\n+    angular_accel_limit: 0.6\n     # 0.5 -> 0.15. 좌우 보정은 비례제어가 아니라 on/off라, 프레임 간격(~1초,\n     # CPU 추론)만큼 이 속도로 계속 돈다. 0.5면 한 번의 판정으로 최대 ~30도\n     # 돌아 사람을 지나쳐버린다.\n     angular_speed: 0.15\n+\n     # 좌우 보정 중에도 직진 속도의 55%로 이동해 자연스러운 곡선 추종을 만든다.\n     turn_linear_ratio: 0.55\n \n-    # command_timeout_sec/lost_timeout_sec: 1.0 -> 3.0 (2026-08-08 실기).\n-    # 젯슨은 GPU 드라이버가 낡아 YOLO가 CPU로 폴백되는데, 실측 추론 시간이\n-    # 프레임당 평균 0.75초다. 카메라 읽기·트래커·UDP 전송 오버헤드까지\n-    # 더하면 프레임 간격이 1.0초를 넘기기 쉬워서, 매 프레임 사이마다\n-    # \"비전이 끊겼다\"고 오판해 target_confirm_sec 을 채우기 전에 후보가\n-    # 계속 리셋됐다(person_follower.py _check_vision_timeout ->\n-    # handle_vision_timeout -> _reset_internal 이 후보 확인 타이머를\n-    # 지운다) — 사람을 찾고도 영원히 waiting_target 에 머무는 원인이었다.\n-    command_timeout_sec: 3.0\n+    # YOLO 가 CPU 로 돌던 시절(프레임 간격 ~1초) 매 프레임 사이마다 \"비전이\n+    # 끊겼다\"고 오판하는 것을 막으려 3.0 까지 늘렸던 값이다. 2026-08-09 에\n+    # GPU 가 살아나 추론이 0.04초로 빨라졌으므로 되돌린다 — 비전이 실제로\n+    # 죽었을 때 그만큼 빨리 멈춘다.\n+    #\n+    # ⚠️ 이 값들은 GPU 추론을 전제로 한다. ai_vision 을 CPU venv 로 띄우면\n+    # 프레임 간격이 다시 ~1초가 되어 추종이 매 프레임 끊긴다.\n+    command_timeout_sec: 1.0\n     target_confirm_sec: 0.5\n-    lost_timeout_sec: 3.0\n+    lost_timeout_sec: 1.5\n \n     multiple_observation_sec: 3.0\n     single_recovery_sec: 1.0\n@@ -30,8 +35,23 @@ person_follower:\n     use_lidar: true\n     require_lidar_before_motion: true\n \n-    person_stop_distance_m: 0.4\n-    person_resume_distance_m: 0.6\n+    # 이 로봇은 카메라가 종아리 높이라 사람 상자가 늘 화면에 잘려\n+    # height_ratio 가 0.98~1.00 으로 고정된다(2026-08-09 실측) — 비전으로는\n+    # 거리를 전혀 구분하지 못하므로 접근 거리는 LiDAR 에만 맡긴다.\n+    approach_uses_lidar_only: true\n+\n+    # 비전이 프레임의 20% 를 놓친다(2026-08-09 실측, 9.4FPS). 한 프레임\n+    # 누락마다 정지를 내보내면 다가가는 내내 가다 서다를 반복한다.\n+    hold_motion_on_brief_loss: true\n+\n+    # \"보미야\" 호출에 응답해 어르신 앞까지 오는 거리. 카메라가 종아리\n+    # 높이라 박스 크기로는 거리를 못 재므로 접근 정지는 전적으로 LiDAR 가\n+    # 정한다. 0.2 로 내렸다가 실기에서 몸에 닿을 만큼 붙어 0.4 로 되돌렸다\n+    # (2026-08-09). 다시 1.5배로 넓혔다 — LiDAR 기준 거리라 로봇 앞면과\n+    # 사람 사이 실제 간격은 이보다 짧다.\n+    person_stop_distance_m: 0.6\n+    person_resume_distance_m: 0.9\n+    # person_stop_distance_m 이하여야 한다(컨트롤러 검증).\n     emergency_stop_distance_m: 0.3\n \n     obstacle_check_half_angle_deg: 20.0\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/config/person_following.yaml",
+      "old_path": "robot/ros2_ws/src/core/config/person_following.yaml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -13,6 +13,7 @@ wake_search:\n     # 사람을 잠깐 락온했다가 놓쳐도 여기로 신호가 오면 남은 방향 탐색을\n     # 이어간다(2026-08-08 실기, 오인식 후 영구 정지 수정).\n     follow_status_topic: /person_following/status\n+    # 회전 탐색으로도 못 찾으면 순찰로 넘긴다(팀원 383 연동).\n     patrol_enable_topic: /person_search/enable\n     enable_patrol_on_not_found: true\n     odom_topic: /odom\n@@ -49,14 +50,10 @@ wake_search:\n     # 이 오차 안이면 \"도착\"으로 본다. step_angle_deg 보다 작아야 한다.\n     goal_tolerance_deg: 3.0\n \n-    # 한 스텝마다 멈춰서 보는 시간. 0.8 -> 1.5 (2026-08-08 실기). 젯슨은 GPU\n-    # 드라이버가 낡아 YOLO가 CPU로 폴백되는데, 실측 추론 시간이 프레임당\n-    # 평균 0.75초였다 — 0.8초 관찰 창 안에 추론이 한 번 끝날까 말까 한\n-    # 수준이라, 카메라가 사람을 비춰도 결과가 안 나온 채 다음 스텝으로\n-    # 넘어가 버렸다. 카메라 읽기·트래커·UDP 전송 오버헤드까지 더한 여유를\n-    # 두고 1.5초로 늘렸다. GPU 드라이버를 맞춰 CUDA 가 정상 동작하게\n-    # 되면 다시 줄일 수 있다.\n-    observe_duration_sec: 1.5\n+    # 한 스텝마다 멈춰서 보는 시간. CPU 추론(프레임당 0.75초) 시절 1.5까지\n+    # 늘렸다가, 2026-08-09 GPU 전환(0.04초)으로 0.8 로 되돌렸다. 관찰 한 번에\n+    # 20프레임 가까이 보므로 이 시간이면 충분하다.\n+    observe_duration_sec: 0.8\n \n     # 40도 x 8스텝 = 320도. 관찰 지점이 9곳(0·40·…·320도)이 되어 360도를 모두\n     # 덮는다. 360으로 두면 마지막 스텝이 첫 관찰 지점과 겹쳐 시간만 버린다.\n@@ -88,11 +85,9 @@ wake_search:\n     max_angular_speed: 1.0\n     # /odom 이 이 시간 이상 끊기면 즉시 정지한다. 각도를 모르는 채 돌 수 없다.\n     odom_timeout_sec: 0.5\n-    # 비전 결과가 이 시간 이상 없으면 \"사람 없음\"으로 본다. 1.0 -> 2.0\n-    # (2026-08-08 실기). YOLO 추론이 프레임당 ~0.75초라 새 결과 자체가\n-    # 그만한 간격으로 온다 — 1.0초는 정상 지연과 진짜 끊김을 구분하기에\n-    # 너무 빠듯해서 사람이 보이는데도 \"없음\"으로 깜빡일 여지가 있었다.\n-    vision_timeout_sec: 2.0\n+    # 비전 결과가 이 시간 이상 없으면 \"사람 없음\"으로 본다. CPU 추론 시절\n+    # 2.0 으로 늘렸다가 GPU 전환으로 되돌렸다(2026-08-09).\n+    vision_timeout_sec: 1.0\n     # Pico 의 cmd_vel_timeout_sec 는 0.5초다. 최소 2Hz 는 넘겨야 하며 20Hz 는\n     # 10배 여유다.\n     publish_rate_hz: 20.0\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/config/wake_search.yaml",
+      "old_path": "robot/ros2_ws/src/core/config/wake_search.yaml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -31,6 +31,7 @@ from core.follow_state_machine import (\n from core.person_following_controller import (\n     PersonFollowingController,\n     VelocityCommand,\n+    ramp_toward,\n )\n \n \n@@ -81,6 +82,20 @@ class PersonFollower(Node):\n                 \"require_lidar_before_motion\"\n             ).value\n         )\n+        self._approach_uses_lidar_only = bool(\n+            self.get_parameter(\n+                \"approach_uses_lidar_only\"\n+            ).value\n+        )\n+        self._hold_motion_on_brief_loss = bool(\n+            self.get_parameter(\"hold_motion_on_brief_loss\").value\n+        )\n+        self._linear_accel_limit = float(\n+            self.get_parameter(\"linear_accel_limit\").value\n+        )\n+        self._angular_accel_limit = float(\n+            self.get_parameter(\"angular_accel_limit\").value\n+        )\n \n         obstacle_half_angle_deg = float(\n             self.get_parameter(\n@@ -166,6 +181,8 @@ class PersonFollower(Node):\n         )\n         self._last_logged_state: FollowState | None = None\n         self._last_logged_velocity_reason: str | None = None\n+        self._last_publish_sec: float | None = None\n+        self._arrival_sent = False\n \n         self._vision_timeout_handled = True\n         self._lidar_timeout_stop_sent = True\n@@ -321,6 +338,28 @@ class PersonFollower(Node):\n             \"require_lidar_before_motion\",\n             True,\n         )\n+        # 기본값 False — 카메라가 사람 전신을 담을 수 있게 달린 기존 구성의\n+        # 동작을 바꾸지 않는다. 이 로봇처럼 카메라가 낮은 경우에만 켠다.\n+        self.declare_parameter(\n+            \"approach_uses_lidar_only\",\n+            False,\n+        )\n+        # 정지 상태에서 목표 속도로 튀어나가면 바로 앞의 사람에게 위협적으로\n+        # 느껴진다(2026-08-09 실기 피드백). 0 이면 제한하지 않는다.\n+        # 짧은 미검출에 정지를 내보내지 않는다. 기본 False 로 두어 기존\n+        # 사용처(순찰 등)의 동작을 바꾸지 않는다.\n+        self.declare_parameter(\n+            \"hold_motion_on_brief_loss\",\n+            False,\n+        )\n+        self.declare_parameter(\n+            \"linear_accel_limit\",\n+            0.0,\n+        )\n+        self.declare_parameter(\n+            \"angular_accel_limit\",\n+            0.0,\n+        )\n         self.declare_parameter(\n             \"person_stop_distance_m\",\n             0.5,\n@@ -418,7 +457,27 @@ class PersonFollower(Node):\n             now_sec=now_sec,\n         )\n \n+        # 한 프레임만 놓쳐도 비전은 temporarily_lost 를 낸다(실측: 9.4FPS 중\n+        # 20%). 그때마다 정지를 발행하면 다가가는 내내 가다 서다를 반복해\n+        # 앞에서 깔짝거리는 것처럼 보인다(2026-08-09 실기). 짧은 누락에는\n+        # 아무것도 발행하지 않고 직전 명령이 흐르게 둔다 — 진짜로 끊기면\n+        # Pico 워치독(0.5초)이 알아서 세우므로 정지가 늦어지지 않는다.\n+        if (\n+            self._hold_motion_on_brief_loss\n+            and decision.state is FollowState.TEMPORARILY_LOST\n+        ):\n+            self._log_state_change(\n+                decision.state,\n+                decision.reason,\n+                decision.target_track_id,\n+            )\n+            return\n+\n         movement_allowed = decision.movement_allowed\n+        command = self._effective_command(\n+            payload[\"command\"],\n+            movement_allowed,\n+        )\n         person_distance_m: float | None = None\n         emergency_obstacle_distance_m: float | None = None\n         node_stop_reason: str | None = None\n@@ -436,7 +495,7 @@ class PersonFollower(Node):\n                 person_distance_m = self._front_person_distance_m\n \n         velocity = self._controller.calculate_velocity(\n-            command=payload[\"command\"],\n+            command=command,\n             movement_allowed=movement_allowed,\n             person_distance_m=person_distance_m,\n             emergency_obstacle_distance_m=(\n@@ -471,6 +530,34 @@ class PersonFollower(Node):\n             f\"reason={velocity.reason}\"\n         )\n \n+    def _effective_command(\n+        self,\n+        command: str,\n+        movement_allowed: bool,\n+    ) -> str:\n+        \"\"\"비전의 \"충분히 가깝다\" 판정을 LiDAR 에 넘길지 결정한다.\n+\n+        비전은 사람 상자가 화면 높이의 얼마를 차지하는지로 거리를 가늠한다.\n+        카메라가 종아리 높이에 달린 이 로봇에서는 그 비율이 거리와 무관하게\n+        늘 0.98~1.00(상자가 화면에 잘림)이라, 몇 m 밖에서도 \"다 왔다\"(stop)만\n+        나와 로봇이 전진을 시작조차 못 한다(2026-08-09 실측).\n+\n+        approach_uses_lidar_only 가 켜져 있으면 그 판정을 무시하고 전진으로\n+        바꾼다. 실제 정지는 LiDAR 가 person_stop_distance_m 에서 시킨다.\n+        좌우 정렬(turn_left/turn_right)은 화면 좌우 위치로 판단하므로 카메라\n+        높이와 무관하다 — 그대로 둔다.\n+\n+        movement_allowed 가 False 면 대상이 확정되지 않은 상태(다중 인물·\n+        추적 상실 등)이므로 어떤 것도 전진으로 바꾸지 않는다.\n+        \"\"\"\n+        if not self._approach_uses_lidar_only:\n+            return command\n+        if not movement_allowed:\n+            return command\n+        if command != \"stop\":\n+            return command\n+        return \"move_forward\"\n+\n     def _scan_callback(self, message: LaserScan) -> None:\n         \"\"\"LiDAR에서 사람 접근 거리와 긴급 장애물 거리를 계산한다.\"\"\"\n         if not self._use_lidar:\n@@ -866,6 +953,7 @@ class PersonFollower(Node):\n             decision = self._state_machine.enable(now_sec)\n             self._vision_timeout_handled = True\n             self._lidar_timeout_stop_sent = True\n+            self._arrival_sent = False\n             self.get_logger().info(\"사람 추종을 켭니다 (접근 단계 시작)\")\n         else:\n             # 순서 중요: 정지 발행이 먼저, 스위치 내리기가 나중.\n@@ -896,6 +984,33 @@ class PersonFollower(Node):\n         if not self._enabled:\n             return\n \n+        now_sec = self._time_to_sec(self.get_clock().now())\n+        elapsed_sec = (\n+            0.0\n+            if self._last_publish_sec is None\n+            else now_sec - self._last_publish_sec\n+        )\n+        self._last_publish_sec = now_sec\n+\n+        previous = self._last_velocity\n+        linear_x = ramp_toward(\n+            velocity.linear_x,\n+            0.0 if previous is None else previous.linear_x,\n+            self._linear_accel_limit,\n+            elapsed_sec,\n+        )\n+        angular_z = ramp_toward(\n+            velocity.angular_z,\n+            0.0 if previous is None else previous.angular_z,\n+            self._angular_accel_limit,\n+            elapsed_sec,\n+        )\n+        velocity = VelocityCommand(\n+            linear_x=linear_x,\n+            angular_z=angular_z,\n+            reason=velocity.reason,\n+        )\n+\n         twist = Twist()\n         twist.linear.x = velocity.linear_x\n         twist.angular.z = velocity.angular_z\n@@ -914,6 +1029,19 @@ class PersonFollower(Node):\n                 f\"angular.z={velocity.angular_z:.2f}\"\n             )\n \n+        # 사람 앞에 다 왔다는 사실은 상태(FollowState)가 아니라 속도 판단\n+        # 근거로만 나타난다. 도착 뒤에도 추종을 켜 둔 채로 두면 대화 중\n+        # 어르신이 조금만 움직여도 계속 재정렬·재접근해서 앞에서 좌우로\n+        # 깔짝거린다(2026-08-09 실기) — wake_search 가 추종을 끌 수 있도록\n+        # 한 번만 알린다.\n+        if velocity.reason == \"person_too_close\" and not self._arrival_sent:\n+            self._arrival_sent = True\n+            self._publish_status(\n+                state=\"arrived\",\n+                reason=velocity.reason,\n+                target_track_id=self._state_machine.target_track_id,\n+            )\n+\n         self._last_velocity = velocity\n \n     def _publish_stop(self, reason: str) -> None:\n@@ -945,10 +1073,24 @@ class PersonFollower(Node):\n             f\"reason={reason}\"\n         )\n \n+        self._publish_status(\n+            state=state.value,\n+            reason=reason,\n+            target_track_id=target_track_id,\n+        )\n+\n+    def _publish_status(\n+        self,\n+        *,\n+        state: str,\n+        reason: str,\n+        target_track_id: int | None,\n+    ) -> None:\n+        \"\"\"wake_search 가 구독하는 상태 토픽에 한 줄 알린다.\"\"\"\n         status_msg = String()\n         status_msg.data = json.dumps(\n             {\n-                \"state\": state.value,\n+                \"state\": state,\n                 \"target_track_id\": target_track_id,\n                 \"reason\": reason,\n             }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/core/person_follower.py",
+      "old_path": "robot/ros2_ws/src/core/core/person_follower.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -129,6 +129,8 @@ class WakeSearchNode(Node):\n         self._hint_bind_port = int(self.get_parameter(\"hint_bind_port\").value)\n         self._use_sound_hint = bool(self.get_parameter(\"use_sound_hint\").value)\n \n+        self._start_debounce_sec = self._positive_param(\n+            \"start_debounce_sec\")\n         self._start_trigger = self._string_param(\"start_trigger\").lower()\n         if self._start_trigger not in (\"topic\", \"udp\", \"both\"):\n             raise ValueError(\n@@ -154,6 +156,7 @@ class WakeSearchNode(Node):\n         self._pending_stop_reason: str | None = None\n         self._pending_start = False\n         self._pending_resume = False\n+        self._pending_arrived = False\n         self._was_active = False\n         self._last_state = SearchState.IDLE\n \n@@ -234,6 +237,7 @@ class WakeSearchNode(Node):\n         self.declare_parameter(\"hint_bind_port\", 5006)\n         self.declare_parameter(\"use_sound_hint\", True)\n         self.declare_parameter(\"start_trigger\", \"both\")\n+        self.declare_parameter(\"start_debounce_sec\", 3.0)\n \n     def _build_config(self) -> SearchConfig:\n         \"\"\"파라미터에서 순수 로직용 설정을 만든다(값 검증은 SearchConfig 가 한다).\"\"\"\n@@ -321,6 +325,8 @@ class WakeSearchNode(Node):\n                 self._pending_resume = True\n             else:\n                 self._pending_start = True\n+        elif payload.get(\"state\") == \"arrived\":\n+            self._pending_arrived = True\n \n     def _on_start(self, message: Bool) -> None:\n         \"\"\"bridge 가 보내는 시작/정지 신호. 실제 처리는 제어 주기에서 한다.\n@@ -413,6 +419,7 @@ class WakeSearchNode(Node):\n             self._pending_stop_reason = None\n             self._pending_start = False\n             self._pending_resume = False\n+            self._pending_arrived = False\n             if self._policy.is_active:\n                 self._apply(self._policy.stop(reason))\n             else:\n@@ -427,9 +434,21 @@ class WakeSearchNode(Node):\n         if self._pending_start:\n             self._pending_start = False\n             self._pending_resume = False\n+            self._pending_arrived = False\n             self._begin_search(now)\n             return\n \n+        # 사람 앞에 도착했으면 추종을 끄고 그 자리에 머문다. 켜 둔 채로 두면\n+        # 대화 중 어르신이 조금만 움직여도 계속 재정렬·재접근한다.\n+        if self._pending_arrived:\n+            self._pending_arrived = False\n+            self._pending_resume = False\n+            if self._policy.is_active:\n+                self.get_logger().info(\n+                    \"사람 앞에 도착해 추종을 끕니다.\")\n+                self._apply(self._policy.stop(\"arrived\"))\n+            return\n+\n         if self._pending_resume:\n             self._pending_resume = False\n             if self._policy.is_active:\n@@ -468,6 +487,20 @@ class WakeSearchNode(Node):\n \n     def _begin_search(self, now: float) -> None:\n         \"\"\"시작 신호를 실제 탐색 시작으로 옮긴다.\"\"\"\n+        # 같은 호출에 대해 신호가 두 번 올 수 있다: ai_chat 의 UDP(방향 포함)와\n+        # 백엔드 경유 FOLLOW_START(방향 없음). 뒤에 온 신호로 다시 시작하면\n+        # 이미 써서 비운 힌트가 없으므로 방향을 잃고 전체 탐색이 된다\n+        # (2026-08-09 실기: UDP 로 돌기 시작한 0.44초 뒤 FOLLOW_START 가\n+        # 도착해 힌트가 날아갔다). 방금 시작했으면 중복으로 보고 무시한다.\n+        if (\n+            self._policy.is_active\n+            and now - self._search_started_at_sec\n+            < self._start_debounce_sec\n+        ):\n+            self.get_logger().info(\n+                \"이미 탐색 중입니다 — 중복 시작 신호를 무시합니다.\")\n+            return\n+\n         if not self._odom_is_fresh(now):\n             self.get_logger().error(\n                 \"odom 이 없어 탐색을 시작하지 않습니다. Pico 드라이버를 확인하세요.\")\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/core/wake_search.py",
+      "old_path": "robot/ros2_ws/src/core/core/wake_search.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -52,7 +52,11 @@ from launch.actions import (\n )\n from launch.conditions import IfCondition\n from launch.launch_description_sources import PythonLaunchDescriptionSource\n-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution\n+from launch.substitutions import (\n+    LaunchConfiguration,\n+    PathJoinSubstitution,\n+    TextSubstitution,\n+)\n from launch_ros.actions import Node\n from launch_ros.parameter_descriptions import ParameterValue\n \n@@ -88,6 +92,12 @@ def generate_launch_description() -> LaunchDescription:\n     ai_chat_dir = LaunchConfiguration(\"ai_chat_dir\")\n     robot_udp_host = LaunchConfiguration(\"robot_udp_host\")\n     vision_confidence = LaunchConfiguration(\"vision_confidence\")\n+    vision_forward_threshold = LaunchConfiguration(\n+        \"vision_forward_threshold\")\n+    vision_horizontal_dead_zone = LaunchConfiguration(\n+        \"vision_horizontal_dead_zone\")\n+    vision_lost_tolerance_frames = LaunchConfiguration(\n+        \"vision_lost_tolerance_frames\")\n     primary_min_confidence = LaunchConfiguration(\"primary_min_confidence\")\n     primary_min_height_ratio = LaunchConfiguration(\n         \"primary_min_height_ratio\")\n@@ -176,6 +186,9 @@ def generate_launch_description() -> LaunchDescription:\n             \"--port\", vision_udp_port,\n             \"--no-window\",\n             \"--confidence\", vision_confidence,\n+            \"--forward-threshold\", vision_forward_threshold,\n+            \"--horizontal-dead-zone\", vision_horizontal_dead_zone,\n+            \"--lost-tolerance-frames\", vision_lost_tolerance_frames,\n             \"--select-primary-person\",\n             \"--primary-min-confidence\", primary_min_confidence,\n             \"--primary-min-height-ratio\", primary_min_height_ratio,\n@@ -186,6 +199,24 @@ def generate_launch_description() -> LaunchDescription:\n         additional_env={\n             # PYTHONPATH 가 ROS 2 것으로 오염되면 가상환경 패키지가 가려진다.\n             \"PYTHONPATH\": \"\",\n+            # YOLO 를 GPU 로 돌리기 위한 라이브러리 탐색 순서\n+            # (2026-08-09, CPU 0.75초 -> GPU 0.041초).\n+            #   venv/nvidia/cu12/lib  JetPack 에 없는 최신 cuDNN(9.24)과\n+            #                         libcudss. torch 2.11 이 이 둘을 요구한다.\n+            #   /usr/local/cuda/lib64 cuBLAS 등 나머지. Tegra 내장 GPU 는\n+            #                         JetPack 것을 써야 한다 — pip 으로 받은\n+            #                         일반 GPU용 cuBLAS 를 쓰면\n+            #                         CUBLAS_STATUS_ALLOC_FAILED 로 죽는다.\n+            #                         (그래서 venv 에서 nvidia-cublas-cu12 를\n+            #                         일부러 제거해 둔 상태다.)\n+            \"LD_LIBRARY_PATH\": [\n+                PathJoinSubstitution([\n+                    ai_vision_dir, \"venv\", \"lib\", \"python3.10\",\n+                    \"site-packages\", \"nvidia\", \"cu12\", \"lib\",\n+                ]),\n+                TextSubstitution(\n+                    text=\":/usr/local/cuda/lib64:/usr/lib/aarch64-linux-gnu\"),\n+            ],\n             # 파이프로 나가는 stdout 은 기본이 블록 버퍼링이라, ros2 launch\n             # 화면에 실시간이 아니라 프로세스가 죽거나 버퍼가 찰 때 몰아서\n             # 찍힌다(2026-08-08 실기, 시작 로그가 크래시 트레이스백 '뒤'에\n@@ -253,6 +284,26 @@ def generate_launch_description() -> LaunchDescription:\n             \"vision_confidence\", default_value=\"0.5\",\n             description=\"YOLO 검출 자체의 최소 신뢰도(main.py 기본 0.8은 \"\n                         \"웹캠 MVP 용 — 실기 카메라·조명에는 너무 높다)\"),\n+        DeclareLaunchArgument(\n+            \"vision_forward_threshold\", default_value=\"1.0\",\n+            description=\"사람 박스가 화면 높이의 이 비율을 넘으면 전진을 멈춘다. \"\n+                        \"카메라가 낮게 달려 있어 박스 높이는 거리의 척도가 \"\n+                        \"되지 못한다(main.py 기본 0.45는 몇 m 밖에서도 넘겨 \"\n+                        \"로봇이 출발조차 안 했다). 1.0 = 화면을 꽉 채울 때만 \"\n+                        \"정지 — 실질적인 정지 거리는 LiDAR 의 \"\n+                        \"person_stop_distance_m(0.4m)가 정한다\"),\n+        DeclareLaunchArgument(\n+            \"vision_horizontal_dead_zone\", default_value=\"0.3\",\n+            description=\"사람이 화면 중앙에서 이 비율 안에 있으면 '정면'으로 \"\n+                        \"보고 좌우 보정을 하지 않는다. 좌우 보정은 비례제어가 \"\n+                        \"아니라 고정 속도 on/off 라 좁으면 중앙을 지나칠 \"\n+                        \"때마다 반대로 꺾어 지그재그가 된다. 0.15 -> 0.3\"),\n+        DeclareLaunchArgument(\n+            \"vision_lost_tolerance_frames\", default_value=\"12\",\n+            description=\"이 프레임 수만큼 연속으로 놓쳐야 '잃어버림'으로 본다. \"\n+                        \"기본 3은 30FPS 기준 0.1초를 의도한 값이라, GPU 로 \"\n+                        \"24FPS 나오는 지금은 순간 미검출마다 추적 상태가 \"\n+                        \"뒤집혀 정지 명령이 섞인다. 12 = 약 0.5초\"),\n         DeclareLaunchArgument(\n             \"primary_min_confidence\", default_value=\"0.5\",\n             description=\"화면 중앙 사람 선택 후보의 최소 검출 신뢰도\"),\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/launch/bomi_wake_search.launch.py",
+      "old_path": "robot/ros2_ws/src/core/launch/bomi_wake_search.launch.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -287,6 +287,11 @@ def _make_follower(*, enabled: bool, clock_sec: float = 100.0) -> PersonFollower\n     follower._last_velocity = None\n     follower._last_logged_state = None\n     follower._last_logged_velocity_reason = None\n+    follower._approach_uses_lidar_only = False\n+    follower._hold_motion_on_brief_loss = False\n+    follower._linear_accel_limit = 0.0\n+    follower._angular_accel_limit = 0.0\n+    follower._last_publish_sec = None\n     follower._vision_timeout_handled = True\n     follower._lidar_timeout_stop_sent = True\n     follower.get_clock = lambda: _FakeClock(clock_sec)  # type: ignore[method-assign]\n@@ -323,6 +328,51 @@ def test_publish_velocity_publishes_when_enabled() -> None:\n     assert follower._velocity_publisher.published == [(0.2, 0.1)]\n \n \n+# ── LiDAR 전용 접근 (카메라가 종아리 높이라 비전 거리 판단 불가) ────────────\n+\n+\n+def _command_follower(*, lidar_only: bool) -> PersonFollower:\n+    follower = object.__new__(PersonFollower)\n+    follower._approach_uses_lidar_only = lidar_only\n+    return follower\n+\n+\n+def test_lidar_only_turns_vision_stop_into_forward() -> None:\n+    \"\"\"★ 비전의 \"다 왔다\"를 무시해야 로봇이 출발한다.\n+\n+    카메라가 낮아 height_ratio 가 항상 1.0 이라 비전은 몇 m 밖에서도 stop 만\n+    낸다. 이걸 그대로 따르면 전진을 영원히 시작하지 못한다.\n+    \"\"\"\n+    follower = _command_follower(lidar_only=True)\n+\n+    assert follower._effective_command(\"stop\", True) == \"move_forward\"\n+\n+\n+def test_lidar_only_keeps_turn_commands_untouched() -> None:\n+    # 좌우 정렬은 화면 좌우 위치 기준이라 카메라 높이와 무관하다.\n+    follower = _command_follower(lidar_only=True)\n+\n+    assert follower._effective_command(\"turn_left\", True) == \"turn_left\"\n+    assert follower._effective_command(\"turn_right\", True) == \"turn_right\"\n+    assert (\n+        follower._effective_command(\"move_forward\", True) == \"move_forward\"\n+    )\n+\n+\n+def test_lidar_only_does_not_move_when_target_is_not_confirmed() -> None:\n+    # 다중 인물·추적 상실 등으로 이동이 금지된 상태를 전진으로 뒤집지 않는다.\n+    follower = _command_follower(lidar_only=True)\n+\n+    assert follower._effective_command(\"stop\", False) == \"stop\"\n+\n+\n+def test_vision_stop_is_respected_when_lidar_only_is_off() -> None:\n+    # 기본값(꺼짐)에서는 기존 동작 그대로다.\n+    follower = _command_follower(lidar_only=False)\n+\n+    assert follower._effective_command(\"stop\", True) == \"stop\"\n+\n+\n def test_enable_callback_turns_on_and_state_machine_leaves_disabled() -> None:\n     follower = _make_follower(enabled=False)\n     assert follower._state_machine.state.value == \"disabled\"\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/test/test_person_follower.py",
+      "old_path": "robot/ros2_ws/src/core/test/test_person_follower.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -300,8 +300,9 @@ def test_local_search_is_skipped_entirely_without_a_hint() -> None:\n def test_resume_after_lost_never_repeats_the_local_search() -> None:\n     policy = WakeSearchPolicy(_config())\n     policy.start(0.0, 0.0, hint_deg=90.0)\n-    # 힌트 도착 직후 바로 찾았다 — 지그재그를 한 번도 안 썼다.\n-    policy.update(0.1, math.radians(90.0), person_visible=True)\n+    # 힌트 회전을 마친 뒤(OBSERVE) 바로 찾았다 — 지그재그를 한 번도 안 썼다.\n+    policy.update(0.1, math.radians(90.0), person_visible=False)\n+    policy.update(0.2, math.radians(90.0), person_visible=True)\n \n     decision = policy.resume_after_lost(0.2, math.radians(90.0))\n \n@@ -312,8 +313,9 @@ def test_resume_after_lost_never_repeats_the_local_search() -> None:\n \n \n def test_person_found_stops_rotation_and_enables_follow() -> None:\n+    # 힌트 회전 중에는 사람을 인정하지 않으므로, 힌트 없이 시작해 확인한다.\n     policy = WakeSearchPolicy(_config())\n-    policy.start(0.0, 0.0, hint_deg=90.0)\n+    policy.start(0.0, 0.0)\n \n     decision = policy.update(0.1, math.radians(30.0), person_visible=True)\n \n@@ -501,3 +503,25 @@ def test_update_rejects_non_finite_yaw() -> None:\n     policy.start(0.0, 0.0)\n     with pytest.raises(ValueError):\n         policy.update(0.1, float(\"nan\"), person_visible=False)\n+\n+\n+def test_person_in_view_is_ignored_while_turning_to_the_hint() -> None:\n+    \"\"\"★ 부른 사람은 힌트 방향에 있다 — 정면의 다른 사람에게 가면 안 된다.\"\"\"\n+    policy = WakeSearchPolicy(_config())\n+    policy.start(0.0, 0.0, hint_deg=90.0)\n+\n+    turning = policy.update(0.1, math.radians(10.0), person_visible=True)\n+\n+    assert turning.state is SearchState.TURN_TO_HINT\n+    assert turning.angular_z != 0.0\n+\n+\n+def test_person_is_accepted_once_the_hint_turn_is_done() -> None:\n+    policy = WakeSearchPolicy(_config())\n+    policy.start(0.0, 0.0, hint_deg=90.0)\n+    policy.update(0.1, math.radians(89.0), person_visible=False)  # -> OBSERVE\n+\n+    found = policy.update(0.2, math.radians(89.0), person_visible=True)\n+\n+    assert found.state is SearchState.FOLLOWING\n+    assert found.follow_enable is True\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/test/test_search_policy.py",
+      "old_path": "robot/ros2_ws/src/core/test/test_search_policy.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,6 +1,10 @@\n \"\"\"wake_search 노드의 순수 판단 함수를 검증한다.\"\"\"\n \n-from core.wake_search import is_person_currently_visible\n+import json\n+\n+from std_msgs.msg import String\n+\n+from core.wake_search import WakeSearchNode, is_person_currently_visible\n \n \n def test_visible_when_tracking_fresh_and_after_search_start() -> None:\n@@ -42,3 +46,130 @@ def test_not_visible_when_result_predates_search_start() -> None:\n         vision_timeout_sec=2.0,\n         search_started_at_sec=10.1,\n     )\n+\n+\n+# ── 도착 후 정지 (2026-08-09 실기: 대화 중 앞에서 깔짝거림) ──────────────────\n+\n+\n+def _status(payload: dict) -> String:\n+    message = String()\n+    message.data = json.dumps(payload)\n+    return message\n+\n+\n+class _StubPolicy:\n+    def __init__(self, active: bool) -> None:\n+        self.is_active = active\n+\n+\n+def _status_node(*, searching: bool = True) -> WakeSearchNode:\n+    node = object.__new__(WakeSearchNode)\n+    node._pending_resume = False\n+    node._pending_arrived = False\n+    node._pending_start = False\n+    node._policy = _StubPolicy(searching)\n+    return node\n+\n+\n+def test_arrival_status_requests_stopping_the_follow() -> None:\n+    node = _status_node()\n+\n+    node._on_follow_status(\n+        _status({\"state\": \"arrived\", \"reason\": \"person_too_close\"}))\n+\n+    assert node._pending_arrived is True\n+    assert node._pending_resume is False\n+\n+\n+def test_lost_status_requests_resuming_the_search() -> None:\n+    node = _status_node(searching=True)\n+\n+    node._on_follow_status(\n+        _status({\"state\": \"waiting_target\", \"reason\": \"target_lost_timeout\"}))\n+\n+    assert node._pending_resume is True\n+    assert node._pending_arrived is False\n+\n+\n+def test_lost_status_starts_a_new_search_when_none_is_running() -> None:\n+    \"\"\"탐색이 끝난 뒤 놓치면 재개할 것이 없으므로 새로 시작한다(팀원 383).\"\"\"\n+    node = _status_node(searching=False)\n+\n+    node._on_follow_status(\n+        _status({\"state\": \"waiting_target\", \"reason\": \"target_lost_timeout\"}))\n+\n+    assert node._pending_start is True\n+    assert node._pending_resume is False\n+\n+\n+def test_other_status_changes_nothing() -> None:\n+    node = _status_node()\n+\n+    node._on_follow_status(\n+        _status({\"state\": \"following\", \"reason\": \"target_confirmed\"}))\n+\n+    assert node._pending_resume is False\n+    assert node._pending_arrived is False\n+\n+\n+# ── 중복 시작 무시 (2026-08-09 실기: FOLLOW_START 가 힌트를 날림) ────────────\n+\n+\n+class _FakeLogger:\n+    def info(self, _message: str) -> None:\n+        pass\n+\n+    def error(self, _message: str) -> None:\n+        pass\n+\n+\n+class _FakePolicy:\n+    def __init__(self, active: bool) -> None:\n+        self.is_active = active\n+        self.started = False\n+\n+    def start(self, *_args, **_kwargs):\n+        self.started = True\n+        raise AssertionError(\"중복 시작이 정책까지 내려갔습니다.\")\n+\n+\n+def _debounce_node(*, active: bool, started_at: float) -> WakeSearchNode:\n+    node = object.__new__(WakeSearchNode)\n+    node._policy = _FakePolicy(active)\n+    node._start_debounce_sec = 3.0\n+    node._search_started_at_sec = started_at\n+    node.get_logger = lambda: _FakeLogger()\n+    return node\n+\n+\n+def test_duplicate_start_within_debounce_is_ignored() -> None:\n+    \"\"\"★ UDP 로 이미 시작했는데 FOLLOW_START 가 뒤따라오면 힌트를 잃는다.\"\"\"\n+    node = _debounce_node(active=True, started_at=100.0)\n+\n+    node._begin_search(100.5)\n+\n+    assert node._policy.started is False\n+    # 시작 시각을 갱신하지 않아야 원래 탐색의 기준이 유지된다.\n+    assert node._search_started_at_sec == 100.0\n+\n+\n+def _reaches_odom_check(node: WakeSearchNode, now: float) -> bool:\n+    \"\"\"중복 판정을 통과해 실제 시작 절차까지 갔는지 확인한다.\"\"\"\n+    reached = []\n+    node._odom_is_fresh = lambda _now: reached.append(True) or False\n+    node._publish_follow_enable = lambda _enable: None\n+    node._begin_search(now)\n+    return bool(reached)\n+\n+\n+def test_start_is_allowed_once_the_debounce_passes() -> None:\n+    node = _debounce_node(active=True, started_at=100.0)\n+\n+    # 3초를 넘겼으므로 중복이 아니다.\n+    assert _reaches_odom_check(node, 105.0) is True\n+\n+\n+def test_start_is_allowed_when_no_search_is_running() -> None:\n+    node = _debounce_node(active=False, started_at=100.0)\n+\n+    assert _reaches_odom_check(node, 100.1) is True\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/test/test_wake_search.py",
+      "old_path": "robot/ros2_ws/src/core/test/test_wake_search.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/scripts/run-wake-search.sh",
+      "old_path": "robot/scripts/run-wake-search.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "f4b2a8a1f8f3e832a2666680fc6641e088daaaeb",
+  "id": 2145888,
+  "merge_request_id": 927730,
+  "patch_id_sha": "c472a0f29302d994f4566a7b902366b6ad74310d",
+  "real_size": "10",
+  "start_commit_sha": "67cc7b21f1a21f9b79e22aafbff807e87f18945e",
+  "state": "collected"
+}

@@ -1,0 +1,119 @@
+[
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-03T10:37:56.000+09:00",
+    "committed_date": "2026-08-03T10:37:56.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-03T10:37:56.000+09:00",
+    "extended_trailers": {},
+    "id": "f8126812ac0f065004f9283bec7920e42f072245",
+    "message": "Merge branch 'S15P11E102-218-be-임베딩-환경변수-누락' into 'be-develop'\n\n[BE](infra) S15P11E102-218 임베딩 스위치가 컨테이너에 도달하지 않았다 — 후속 수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!153",
+    "parent_ids": [
+      "75cfb2c2ee9065f0ed8104ac7b3280b935be2302",
+      "228034ced30db59b6b493f3071700cf41e3ca5a4"
+    ],
+    "short_id": "f8126812",
+    "title": "Merge branch 'S15P11E102-218-be-임베딩-환경변수-누락' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f8126812ac0f065004f9283bec7920e42f072245"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-03T10:37:56.000+09:00",
+    "committed_date": "2026-08-03T10:37:56.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-03T10:37:56.000+09:00",
+    "extended_trailers": {},
+    "id": "228034ced30db59b6b493f3071700cf41e3ca5a4",
+    "message": "[BE](infra) S15P11E102-218 임베딩 스위치가 컨테이너에 도달하지 않았다 — 후속 수정\n",
+    "parent_ids": [
+      "75cfb2c2ee9065f0ed8104ac7b3280b935be2302"
+    ],
+    "short_id": "228034ce",
+    "title": "[BE](infra) S15P11E102-218 임베딩 스위치가 컨테이너에 도달하지 않았다 — 후속 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/228034ced30db59b6b493f3071700cf41e3ca5a4"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-03T08:11:35.000+09:00",
+    "committed_date": "2026-08-03T08:11:35.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-03T08:11:35.000+09:00",
+    "extended_trailers": {},
+    "id": "75cfb2c2ee9065f0ed8104ac7b3280b935be2302",
+    "message": "Merge branch 'S15P11E102-218-be-qdrant-벡터스토어' into 'be-develop'\n\n[BE](rag) S15P11E102-218 Qdrant 벡터 스토어와 임베딩 파이프라인 — pgvector 대체\n\nSee merge request s15-webmobile3-sub1/S15P11E102!150",
+    "parent_ids": [
+      "fa33f4a3059a74c4e2a8d71b185344a7700409ae",
+      "548a2cfbca3d1064ebf78485eeb60d9ccffed49e"
+    ],
+    "short_id": "75cfb2c2",
+    "title": "Merge branch 'S15P11E102-218-be-qdrant-벡터스토어' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/75cfb2c2ee9065f0ed8104ac7b3280b935be2302"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-03T08:11:35.000+09:00",
+    "committed_date": "2026-08-03T08:11:35.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-03T08:11:35.000+09:00",
+    "extended_trailers": {},
+    "id": "548a2cfbca3d1064ebf78485eeb60d9ccffed49e",
+    "message": "[BE](rag) S15P11E102-218 Qdrant 벡터 스토어와 임베딩 파이프라인 — pgvector 대체\n",
+    "parent_ids": [
+      "fa33f4a3059a74c4e2a8d71b185344a7700409ae"
+    ],
+    "short_id": "548a2cfb",
+    "title": "[BE](rag) S15P11E102-218 Qdrant 벡터 스토어와 임베딩 파이프라인 — pgvector 대체",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/548a2cfbca3d1064ebf78485eeb60d9ccffed49e"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-03T03:09:16.000+09:00",
+    "committed_date": "2026-08-03T03:09:16.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-03T03:09:16.000+09:00",
+    "extended_trailers": {},
+    "id": "fa33f4a3059a74c4e2a8d71b185344a7700409ae",
+    "message": "Merge branch 'S15P11E102-231-be-api-문서-통합' into 'be-develop'\n\n[BE](docs) API 문서 진입점 통합과 Try it out 활성화 — HTTP·MQTT·WebSocket을 /docs 아래로\n\nSee merge request s15-webmobile3-sub1/S15P11E102!148",
+    "parent_ids": [
+      "df9a4e5cf06242671249c73f0041095da0636c5f",
+      "cc4c2b7893e921d58e136d1eafe29ba8ce6d92cf"
+    ],
+    "short_id": "fa33f4a3",
+    "title": "Merge branch 'S15P11E102-231-be-api-문서-통합' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fa33f4a3059a74c4e2a8d71b185344a7700409ae"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-03T03:09:15.000+09:00",
+    "committed_date": "2026-08-03T03:09:15.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-03T03:09:15.000+09:00",
+    "extended_trailers": {},
+    "id": "cc4c2b7893e921d58e136d1eafe29ba8ce6d92cf",
+    "message": "[BE](docs) API 문서 진입점 통합과 Try it out 활성화 — HTTP·MQTT·WebSocket을 /docs 아래로\n",
+    "parent_ids": [
+      "df9a4e5cf06242671249c73f0041095da0636c5f"
+    ],
+    "short_id": "cc4c2b78",
+    "title": "[BE](docs) API 문서 진입점 통합과 Try it out 활성화 — HTTP·MQTT·WebSocket을 /docs 아래로",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/cc4c2b7893e921d58e136d1eafe29ba8ce6d92cf"
+  }
+]

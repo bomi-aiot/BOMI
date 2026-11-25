@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-03T11:34:56.000+09:00",
+    "committed_date": "2026-08-03T11:34:56.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-03T11:34:56.000+09:00",
+    "extended_trailers": {},
+    "id": "52945224e0be4c6f511c42d2be7b066a85fe021d",
+    "message": "Merge branch 'S15P11E102-218-be-배포-변수-검증' into 'be-develop'\n\n[BE](infra) S15P11E102-218 Qdrant 볼륨을 named volume 으로, 경로 환경변수 검증 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!156",
+    "parent_ids": [
+      "f8126812ac0f065004f9283bec7920e42f072245",
+      "54f9cbccd10cf62ef1debf8c7564e32da5bcc054"
+    ],
+    "short_id": "52945224",
+    "title": "Merge branch 'S15P11E102-218-be-배포-변수-검증' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/52945224e0be4c6f511c42d2be7b066a85fe021d"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-03T11:34:56.000+09:00",
+    "committed_date": "2026-08-03T11:34:56.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-03T11:34:56.000+09:00",
+    "extended_trailers": {},
+    "id": "54f9cbccd10cf62ef1debf8c7564e32da5bcc054",
+    "message": "[BE](infra) S15P11E102-218 Qdrant 볼륨을 named volume 으로, 경로 환경변수 검증 추가\n",
+    "parent_ids": [
+      "f8126812ac0f065004f9283bec7920e42f072245"
+    ],
+    "short_id": "54f9cbcc",
+    "title": "[BE](infra) S15P11E102-218 Qdrant 볼륨을 named volume 으로, 경로 환경변수 검증 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/54f9cbccd10cf62ef1debf8c7564e32da5bcc054"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "24ad9a937a2aeef6fa36573a1d5db83ae565e9a9",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "added 3 commits\n\n<ul><li>3c1f1691...7e70eba5 - 2 commits from branch <code>be-develop</code></li><li>456763b5 - Merge branch &#39;be-develop&#39; into &#39;be/feat/S15P11E102-292-medication-reminder&#39;</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/174/diffs?diff_id=2125888&start_sha=3c1f1691fc8cc39a56f081a8107c05ac23a64b3d)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T12:38:42.214+09:00",
+        "id": 2718875,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920732,
+        "noteable_iid": 174,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T12:38:42.220+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "59b21ccd1bedd31f394a2c4cc22d6f92436860f5",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit 3807f68dc13363cc1e4943ac6e477926ea72da5b",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T13:29:33.057+09:00",
+        "id": 2719399,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920732,
+        "noteable_iid": 174,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T13:29:33.062+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

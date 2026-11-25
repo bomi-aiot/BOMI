@@ -1,0 +1,52 @@
+{
+  "base_commit_sha": "91c717f0b940e910fc189074f0e7224a4cbd6bd1",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T04:10:19.000+09:00",
+      "committed_date": "2026-08-05T04:10:19.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T04:10:19.000+09:00",
+      "extended_trailers": {},
+      "id": "1d77fe1eef13f603461614296dfc3525ca42b51b",
+      "message": "[AI](memory) S15P11E102-255 사실 추출 큐를 붙인다 — 대화가 흘러가고 나면 남는 게 없었다\n\n- localstore/extraction.py + extraction_job 표(신설): memory_write 가 반응형\n  턴마다(킬스위치·능동턴·T1·onboarding/clarification·6자 미만·봉인·메시지\n  id 없음 7가지 스킵 조건을 통과하면) LLM 없이 큐잉만 한다.\n- jobs/ticks.extraction_flush(신설, 양쪽 스케줄러 경로 등록): 턴 밖에서\n  생성 호출 1회로 사실을 뽑고 backend_client/fact_client.py(신설, 실패 시\n  예외를 올려 conversation_client 와 반대 방향)로 제출한다.\n- prompts/templates/memory_extract.md(신설): contract_extract.md 의 금지\n  규칙을 계승, 발화당 최대 2건.\n- graph/build.py: response_shaper -> memory_write -> emit 이던 엣지를\n  response_shaper -> emit -> memory_write 로 재배선해, 블로킹 대화 적재\n  호출이 TTS 시작을 더 이상 막지 않게 했다.\n- 킬스위치 둘(policy.EXTRACTION_ENABLED + config 의 EXTRACTION_ENABLED\n  환경변수)을 T3_CONSENT_ENABLED 와 같은 구도로 추가.\n\n백엔드 POST /api/v1/robot/fact-candidates 의 정확한 페이로드는 255-be 가\n이 시점에 미확정이라 CLAUDE.md §12 계약 형태를 따라 추정했다 — 교차 확인\n필요(docs/carebot/PROGRESS.md §6 의 255 절 참고).\n\n620 passed, ruff 0 오류.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "5b566d0f3ac55cf50a41714509a3f0483d2063aa"
+      ],
+      "short_id": "1d77fe1e",
+      "title": "[AI](memory) S15P11E102-255 사실 추출 큐를 붙인다 — 대화가 흘러가고 나면 남는 게 없었다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1d77fe1eef13f603461614296dfc3525ca42b51b"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T03:43:59.000+09:00",
+      "committed_date": "2026-08-05T03:43:59.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T03:43:59.000+09:00",
+      "extended_trailers": {},
+      "id": "5b566d0f3ac55cf50a41714509a3f0483d2063aa",
+      "message": "[AI](dialogue) S15P11E102-253 T3 동의 지연을 완성한다 — 묻고 나서 답을 못 알아듣는 로봇을 고친다\n\nhandle_emotional(263)의 즉시 큐잉을 누적 문턱 기반 consent_tick 으로 바꾸고,\n\"응\"/\"아니\" 답을 규칙으로 판정해 GRANTED 만 outbox 로 보낸다. \"우리끼리 얘기\"\n봉인, 정서 전용 폴백, build_prompt try 누락, 온보딩 대기 중 정서 표현이\n필드값으로 삼켜지던 결함도 함께 고쳤다. 상위 동의 확인(guardianSharingConsent)은\nBE 별도 티켓 범위.\n",
+      "parent_ids": [
+        "91c717f0b940e910fc189074f0e7224a4cbd6bd1"
+      ],
+      "short_id": "5b566d0f",
+      "title": "[AI](dialogue) S15P11E102-253 T3 동의 지연을 완성한다 — 묻고 나서 답을 못 알아듣는 로봇을 고친다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5b566d0f3ac55cf50a41714509a3f0483d2063aa"
+    }
+  ],
+  "created_at": "2026-08-05T09:08:38.863+09:00",
+  "diffs": [],
+  "head_commit_sha": "1d77fe1eef13f603461614296dfc3525ca42b51b",
+  "id": 2130517,
+  "merge_request_id": 922274,
+  "patch_id_sha": "467401a4d4e031b2338050cbb8dc5a63cca7997a",
+  "real_size": "29",
+  "start_commit_sha": "6072256cc10d43f044edcfd1bbc83f0976cbf2bf",
+  "state": "without_files"
+}

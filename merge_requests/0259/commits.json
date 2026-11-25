@@ -1,0 +1,116 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-07T15:33:08.000+09:00",
+    "committed_date": "2026-08-07T15:33:08.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-07T15:33:08.000+09:00",
+    "extended_trailers": {},
+    "id": "4eb25f4220247b0c414e6c23f3d3aca15a0ba186",
+    "message": "[DOCS] PROGRESS 에 360~363 을 적는다 — 그리고 왜 \"미이행분\"인지도\n\n이 문서는 한 번 거짓말을 한 적이 있다(문서 머리말 참고). 갱신을 빠뜨리면 다음\n사람은 없는 문서가 아니라 틀린 문서를 읽는다.\n\n표에 네 줄을 더하면서 세 가지를 함께 적었다.\n- 360~363 이 새 기능이 아니라 254·211 의 미이행분이라는 것. 새 기능으로 적으면\n  \"원래 티켓은 왜 통과했나\"가 묻힌다.\n- 363 은 기본값이 꺼짐이고, 켜기 전에 삭제 대상을 SELECT 로 먼저 확인해야 한다는 것.\n- 360 의 실기 미검증 항목 — 로직은 테스트로 고정했지만 모델이 실제로 어떤 형태의\n  startsAt 을 뱉는지는 젯슨에서 처음 확인된다. 잘못된 형태는 전부 기억으로 강등되므로\n  실패 방향은 안전하지만, 강등만 계속되면 기능이 조용히 0% 가 된다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "67e6689a49ad51ab510f917489f0f13582fe6b11"
+    ],
+    "short_id": "4eb25f42",
+    "title": "[DOCS] PROGRESS 에 360~363 을 적는다 — 그리고 왜 \"미이행분\"인지도",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4eb25f4220247b0c414e6c23f3d3aca15a0ba186"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-07T15:32:13.000+09:00",
+    "committed_date": "2026-08-07T15:32:13.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-07T15:32:13.000+09:00",
+    "extended_trailers": {},
+    "id": "67e6689a49ad51ab510f917489f0f13582fe6b11",
+    "message": "[BE](test) S15P11E102-365 후속 — DoorOpenedHandler 생성자 변경에 E2E 를 맞춘다\n\n365(PIR 방향 판정)가 DoorOpenedHandler 생성자를 인자 하나에서 넷으로 늘렸는데\nHomecomingE2eTest 만 갱신되지 않아, 이 브랜치의 **테스트 트리 전체가 컴파일되지\n않았다**. compileTestJava 가 죽으므로 어떤 테스트도 돌릴 수 없는 상태였다.\n\nEntranceProperties.directionResolutionEnabled 기본값이 false 이고, 꺼져 있으면\nhandle() 이 orchestrator.startHomecoming 만 부르고 즉시 반환한다 —\ndoorEventService 와 homecomingProperties 에는 닿지 않는다. 그래서 이 테스트가\n검증하는 옛 경로(문 열림 하나로 귀가 시작)의 의미는 그대로다.\n\ndoorEventService 에 null 을 넘긴 이유와, 이 테스트에서 방향 판정을 켜려면 진짜\n객체가 필요하다는 사실을 주석에 남겼다. 365 담당이 그 시나리오를 추가할 때\n이 자리부터 보게 된다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "09b40adf28564978a853542a069186d37d0f690a"
+    ],
+    "short_id": "67e6689a",
+    "title": "[BE](test) S15P11E102-365 후속 — DoorOpenedHandler 생성자 변경에 E2E 를 맞춘다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/67e6689a49ad51ab510f917489f0f13582fe6b11"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-07T15:32:13.000+09:00",
+    "committed_date": "2026-08-07T15:32:13.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-07T15:32:13.000+09:00",
+    "extended_trailers": {},
+    "id": "09b40adf28564978a853542a069186d37d0f690a",
+    "message": "[AI](test) 리베이스로 들어온 import 정렬 오류 하나 — 푸시 게이트가 막혀 있었다\n\n446c862 로 들어온 test_search_signal.py 의 import 블록이 정렬돼 있지 않아\nruff I001 이 떴다. 그 상태에서는 이 브랜치의 어떤 푸시도 pre-push 게이트에\n막히므로, 내 작업과 무관하지만 여기서 푼다(ruff --fix 의 기계적 정렬 한 건).\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "c46c8ef18782f93e912e0856c5e2e853680f1846"
+    ],
+    "short_id": "09b40adf",
+    "title": "[AI](test) 리베이스로 들어온 import 정렬 오류 하나 — 푸시 게이트가 막혀 있었다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/09b40adf28564978a853542a069186d37d0f690a"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-07T15:22:13.000+09:00",
+    "committed_date": "2026-08-07T15:22:23.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-07T15:22:23.000+09:00",
+    "extended_trailers": {},
+    "id": "c46c8ef18782f93e912e0856c5e2e853680f1846",
+    "message": "[DOCS] 백엔드 동결 해제 — §7 의 \"백엔드 코드 수정 금지\"를 조건부로 푼다\n\n대화 데이터 생애주기 조사에서 시연과 무관하지만 조용히 깨져 있는 백엔드 갭 세 건이\n나왔다(361 일간 요약 생성, 362 보호자 일일 요약 발송, 363 Raw 보존기간 삭제).\n셋 다 \"완료 처리된 티켓의 미이행분\"이라, 발견자가 그대로 두면 다음 사람도 이미\n동작한다고 믿는다. 동결을 유지하면 시연이 끝날 때까지 아무도 손대지 않고, 그때는\n원인을 다시 찾는 비용부터 치러야 한다.\n\n해제 조건 두 가지를 §0 에 명시했다.\n1. 커밋 규율은 그대로다 — 오히려 동결을 풀었기 때문에 더 중요해졌다.\n   커밋 규율 문장에 backend/** 를 분리 대상으로 명시했다.\n2. 시연 경로를 건드리지 않는다 — 361·362·363 은 전부 스케줄러와 배치이고\n   5개 시나리오의 MQTT·주행·대화 경로에 닿지 않는다.\n\n§7 의 금지 항목은 지우지 않고 취소선과 §0 참조로 남겼다. 지우면 왜 바뀌었는지가\n사라진다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "8bbc21603e49e5f216db4f85c048dfaec6553461"
+    ],
+    "short_id": "c46c8ef1",
+    "title": "[DOCS] 백엔드 동결 해제 — §7 의 \"백엔드 코드 수정 금지\"를 조건부로 푼다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c46c8ef18782f93e912e0856c5e2e853680f1846"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-07T15:21:59.000+09:00",
+    "committed_date": "2026-08-07T15:22:22.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-07T15:22:22.000+09:00",
+    "extended_trailers": {},
+    "id": "8bbc21603e49e5f216db4f85c048dfaec6553461",
+    "message": "[BE](jobs) S15P11E102-361·362·363 대화 생애주기의 끝단 세 개를 잇는다\n\n셋 다 \"완료 처리된 티켓의 미이행분\"이다. 코드는 있는데 부르는 사람이 없어서\n한 번도 돈 적이 없고, 실패가 아니라 침묵이라 로그에도 안 남았다.\n\n361 일간 요약 생성 — ConversationSummary.forDay() 는 호출자가 0건이었다.\n  DailyConversationSummaryService 신설. 대화 단위 요약과 같은 3단계(짧은 트랜잭션\n  읽기 → 트랜잭션 밖 LLM → 짧은 트랜잭션 쓰기)를 지킨다. 어르신마다 시간대가\n  다르므로 고정 cron 하나로 재단하지 않고, 각자의 현지 새벽 창에 들어왔을 때\n  전날을 요약한다. 멱등성은 (senior_id, DAILY, 기간) UNIQUE 가 최종 방어선이다.\n\n362 보호자 일일 요약 발송 — sendDailySummary() 는 호출자가 0건이었다.\n  DailySummaryScheduler 신설. 발송은 어르신 현지 아침이다 — 새벽에 울린 알림은\n  다음부터 무시되고, 그렇게 훈련된 주의력은 T1 이 왔을 때 대가를 치른다.\n\n363 Raw 보존기간 만료 삭제 — raw_messages_expires_at 을 읽는 코드가 없었다.\n  ConversationRawPurgeService 신설. 기본값 꺼짐, 실행당 상한, 논리 참조를 먼저\n  비우고 발화를 나중에 지운다(순서를 뒤집으면 어느 id 를 비울지 알 방법이 사라진다).\n  ERD §4 의 네 선행조건을 쿼리로 강제한다.\n\n적대적 리뷰가 찾은 blocker 하나를 함께 고쳤다. Raw 삭제의 선행조건이\nfact_candidate.conversation_id 축을 보는데 실제로 지우는 것은 source_message_id\n축이었다. 두 값은 recordEvidence 가 독립적으로 갱신하고 로봇 재질의 경로는\nconversation_id 만 보내므로 정상 운영 중에 갈라진다 — 그 상태에서 만료가 오면\n아직 확인 대기 중인 복약 후보의 원본 발화가 선행조건을 통과한 채 영구 삭제된다.\n두 축을 모두 확인하고, 갈라진 상태를 재현하는 회귀 테스트를 넣었다.\n\n같은 리뷰가 찾은 나머지:\n- 일간 요약이 OPEN 대화를 배제하지 않았다. 봉인은 종료 시점에만 세워지므로\n  sealed=false 는 \"아직 봉인될 기회가 없었다\"일 수 있고, 그 발화가 외부 LLM 으로\n  나가면 \"우리끼리 얘기\"라는 약속이 깨진다.\n- 일간 요약이 탈퇴한 어르신까지 순회했다. 이 배치는 DB 안에서 끝나지 않는다 —\n  탈퇴 후 30일 내내 그 사람의 원문이 매일 밖으로 나간다.\n- 동의 없이 보류된 T2 알림이 보호자 대시보드에 그대로 떴다. 조회가 동의를 보지\n  않았는데, 지금까지 무해했던 이유는 T2 를 만드는 호출자가 0건이어서다.\n- Raw 삭제에 대화별 try/catch 가 없어 선두 대화 하나가 배치를 영원히 막을 수 있었다.\n- 배포 게이트(ComposeEnvironmentPassthroughTest)에 새 env 8개의 면제 사유가 빠졌다.\n- 중복 발송 방어가 단일 인스턴스 전제임을 자바독이 밝히지 않았다.\n\n새 Flyway 마이그레이션 없음. ./gradlew test 675건 중 5건 실패인데 전부\nComposeEnvironmentPassthroughTest 이고 원인은 infra/compose.prod.yml 이 백엔드 env 를\n7개만 넘기는 선재 결함이다(HEAD 에서도 동일하게 실패한다). 그 파일은 backend 라인\n밖이며, origin 의 82525d5 가 이미 복원 중이다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "3c8f8506377f4e6b1fc31baca27eb2500d09ee09"
+    ],
+    "short_id": "8bbc2160",
+    "title": "[BE](jobs) S15P11E102-361·362·363 대화 생애주기의 끝단 세 개를 잇는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8bbc21603e49e5f216db4f85c048dfaec6553461"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-07T15:21:02.000+09:00",
+    "committed_date": "2026-08-07T15:22:22.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-07T15:22:22.000+09:00",
+    "extended_trailers": {},
+    "id": "3c8f8506377f4e6b1fc31baca27eb2500d09ee09",
+    "message": "[AI](memory) S15P11E102-360 자유 대화 약속 등록 — 어르신이 말한 약속이 일정으로 잡힌다\n\n어르신이 \"다음 주 화요일 세 시에 병원 가\"라고 말해도 그 약속은 일정이 되지 않고\n\"일상 이야기\" 한 줄로 기억에만 남았다. 추출 프롬프트의 분류가 다섯 가지뿐이고\n(FAMILY/HOBBY/DAILY_LIFE/HEALTH/OTHER) 매핑표에 일정류가 없었기 때문이다.\n\n서버는 이미 열려 있었다 — FactRiskPolicy 가 CARE_RECORD+APPOINTMENT 를 자동 반영\n안전으로 판정하고, CareRecordTime 이 details.startsAt 을 occurred_at 에 넣는다.\n그래서 backend/ 는 한 줄도 건드리지 않는다.\n\n- memory_extract.md: APPOINTMENT 분류 하나와 \"오늘\" 블록 추가\n- builder.py: 프롬프트에 기준 시각 주입(순수 함수 유지 — 시계는 호출부가 읽는다)\n- ticks.py: 기준점을 발화가 말해진 시각(created_at)으로 잡는다\n- fact_contract.py: APPOINTMENT 매핑과 startsAt 검증\n\n검증은 세 겹이다. (1) 자바 ISO_OFFSET_DATE_TIME 과 같은 모양만 통과시킨다 —\n파이썬 fromisoformat 이 더 넓어서, 넓은 쪽으로 통과시키면 서버가 못 읽고\noccurred_at 이 조용히 \"지금\"으로 채워진다. (2) 과거와 1년 초과 미래를 거절한다 —\nAPPOINTMENT 는 사람 확인 없이 자동 반영되는 유일한 종류라 중간에 아무도 안 본다.\n(3) title 에만 있는 말도 content 에 실어 보낸다 — 서버의 회피 대상 인물 필터가\ncontent 하나만 읽는다.\n\n기준점을 \"틱이 도는 지금\"이 아니라 \"말한 시각\"으로 잡는 이유는 큐가 밀리기\n때문이다. 월요일 저녁 \"내일 세 시\"가 화요일 아침에 처리되면 수요일 일정이 되고,\n어르신은 화요일 진료를 놓친다.\n\n못 믿을 값은 버리지 않고 MEMORY/OTHER 로 강등한다. 분류를 놓치는 것과 내용을\n잃는 것은 다른 손해이고 후자가 더 크다.\n\npytest 822건 통과, ruff 클린.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "f296d59e809fa894d2d5f53ea224dc7caf12a9bd"
+    ],
+    "short_id": "3c8f8506",
+    "title": "[AI](memory) S15P11E102-360 자유 대화 약속 등록 — 어르신이 말한 약속이 일정으로 잡힌다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3c8f8506377f4e6b1fc31baca27eb2500d09ee09"
+  }
+]

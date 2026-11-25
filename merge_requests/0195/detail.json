@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "11",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T09:04:39.811+09:00",
+  "description": "## 📌 작업 내용\n\n개인차가 있어야 하는 값 세 가지(기상·취침 시각, 만성 통증 부위, 단골 병원)를 어르신별로\n저장하고 대화 문맥에 실어 보내도록 합니다(S15P11E102-261). V11 마이그레이션으로\n`app_user.wake_time`, `app_user.sleep_time`, `app_user.chronic_pain_area`,\n`app_user.preferred_hospital` 네 컬럼을 추가하고, 온보딩에서 답하면 저장되도록\n질문 계약과 `OnboardingMaterializer`를 확장했습니다.\n\n만성 통증 부위와 단골 병원은 원래 `care_record` 후보였으나, `OnboardingMaterializer`가\n아직 `care_record` 쓰기 경로를 갖지 못한 선행 문제(S15P11E102-258)에 걸리지 않도록\n`app_user`의 단순 문자열 컬럼으로 두었습니다. 이 결정 덕분에 258을 기다리지 않고 이\n티켓 하나로 완결할 수 있었습니다.\n\n## 🔍 주요 변경 사항\n\n- `V11__add_app_user_personalization_columns.sql`: `wake_time`, `sleep_time`,\n  `chronic_pain_area`, `preferred_hospital`(전부 nullable) 추가\n- `AppUser`: 네 필드와 setter 추가. `birthDate`와 달리 null을 그대로 허용해\n  \"응답하지 않음\"을 표현합니다.\n- `ConversationContextResponse.SeniorProfile` / `ConversationContextService.buildProfile()`:\n  네 필드를 대화 문맥에 싣습니다. 값이 없으면 해당 줄만 조용히 빠지고 오류가\n  나지 않습니다(CLAUDE.md §8).\n- `onboarding-question-set-v1.json`: `WAKE_TIME`·`SLEEP_TIME`(PERSONALIZATION_CONSENT\n  게이트, 비민감, BIRTH_DATE와 같은 모양) / `CHRONIC_PAIN_AREA`·`PREFERRED_HOSPITAL`\n  (HEALTH_DATA_CONSENT 게이트, 민감+확인 필수이나 `app_user` 대상이라 확정 즉시 반영)\n  네 질문 추가\n- `OnboardingMaterializer`: 네 필드에 대한 반영 분기 추가\n- `validate-column-definition.py`(required_codes), `columns.csv` 스냅샷,\n  `FlywayMigrationValidationTest`(기대 버전 목록에 \"11\") 갱신\n\n**만성 통증 부위는 응급 판정(triage)에 절대 쓰지 않습니다.** 컬럼 주석과\n`AppUser` 문서에 이 제약을 명시했습니다. 다만 이 제약을 실제로 고정하는\n회귀 테스트(로봇이 이 값을 읽어도 판정 결과가 안 바뀌는지)는 `robot/ai_chat`\n(AI 라인) 코드를 건드려야 해서 이 브랜치(BE 라인) 범위 밖입니다 — 별도\nAI 라인 작업이 필요합니다.\n\n**루틴 베이스라인(평소 패턴 학습)은 이 티켓 범위 밖입니다.** `wake_time`·\n`sleep_time` 컬럼만 채웠고, 침묵 사다리가 이 값을 실제로 읽어 판단하는\n필터 자체는 아직 구현되지 않았습니다(`jobs/ticks.py`의 기존 주석대로,\n로봇 라인의 후속 작업).\n\n## 🧪 테스트 내용\n\n```\ncd backend\n./gradlew.bat test\n```\n\n`313 tests completed, 0 failed` (전체 스위트, 이번 변경으로 추가한 테스트 포함)\n\n이 티켓에서 새로 추가한 테스트만 별도로도 확인했습니다.\n\n```\n./gradlew.bat test --tests \"com.ssafy.bomi.migration.FlywayMigrationValidationTest\" \\\n  --tests \"com.ssafy.bomi.context.ConversationContextServiceTest\" \\\n  --tests \"com.ssafy.bomi.onboarding.RobotOnboardingServiceTest\"\n```\n\n- `FlywayMigrationValidationTest`: 3 tests, 0 failed — 빈 PostgreSQL에 V1~V11이\n  순서대로 적용되고 Hibernate validate가 통과합니다.\n- `ConversationContextServiceTest`: 28 tests, 0 failed — 네 값이 채워진 경우와\n  전부 비어 있는 경우 모두 확인했습니다.\n- `RobotOnboardingServiceTest`: 26 tests, 0 failed — 네 질문에 답하면 실제로\n  `app_user`에 반영되는 것을 확인했습니다.\n\n`./gradlew.bat compileJava`도 별도로 통과를 확인했습니다.\n\n## 📷 스크린샷\n\n해당 없음 (백엔드 API/스키마 변경).\n\n## ✅ 리뷰 요청 사항\n\n- 만성 통증 부위·단골 병원을 `care_record`가 아니라 `app_user` 컬럼으로 둔\n  판단이 타당한지 확인 부탁드립니다. `care_record`로 옮기려면 S15P11E102-258\n  (온보딩 확정 답변의 care_record 반영)이 선행되어야 합니다.\n- `CHRONIC_PAIN_AREA`·`PREFERRED_HOSPITAL`의 동의 게이트를 `HEALTH_DATA_CONSENT`로\n  잡은 것이 맞는지(단골 병원은 `SCHEDULE_CONSENT`로 보는 시각도 가능합니다)\n  검토 부탁드립니다.\n- 만성 통증 부위를 응급 판정에서 제외한다는 회귀 테스트는 AI 라인(robot/ai_chat)\n  몫으로 남겨 두었습니다. 별도 티켓으로 챙겨야 합니다.\n\n## 📝 참고 사항\n\n선행: S15P11E102-260(머지됨, 257·259 포함) / 관련: S15P11E102-258(만성 통증 부위·\n단골 병원을 care_record로 옮기게 될 경우의 선행 조건)",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "866199727444865f025b4a4b3380c35fc442fd12",
+    "head_sha": "2ed15ff096077fd0c50f23201dda0623a8577549",
+    "start_sha": "797262748a772104e67ed6059197f5b197a72881"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 922267,
+  "iid": 195,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "34721888ec12bc323a06e0e87cc7a9e94a60d222",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T09:07:17.503+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T09:04:42.877+09:00",
+  "project_id": 1373900,
+  "reference": "!195",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!195",
+    "relative": "!195",
+    "short": "!195"
+  },
+  "reviewers": [],
+  "sha": "2ed15ff096077fd0c50f23201dda0623a8577549",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-261-be-개인화값",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](schema) S15P11E102-261 개인화 값 네 가지를 어르신별로 저장한다 — 기상·취침·통증부위·단골병원",
+  "updated_at": "2026-08-06T04:08:26.127+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/195",
+  "work_in_progress": false
+}

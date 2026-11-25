@@ -1,0 +1,47 @@
+{
+  "base_commit_sha": "c3353201d0499e9425a0d1d6c744ea2f1091e722",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-10T08:01:50.000+09:00",
+      "committed_date": "2026-08-10T08:01:50.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-10T08:01:50.000+09:00",
+      "extended_trailers": {},
+      "id": "9b6b24d14bb1c85c44603c43ba80e3f681b85336",
+      "message": "fix: keep confirmation card below header\n",
+      "parent_ids": [
+        "c3353201d0499e9425a0d1d6c744ea2f1091e722"
+      ],
+      "short_id": "9b6b24d1",
+      "title": "fix: keep confirmation card below header",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9b6b24d14bb1c85c44603c43ba80e3f681b85336"
+    }
+  ],
+  "created_at": "2026-08-10T08:02:07.670+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -62,6 +62,7 @@ function GuardianExperience({ pathname, navigate }: GuardianExperienceProps) {\n     elderProfile,\n     confirmationRequests,\n     toast,\n+    isLoading,\n     isMockMode,\n     apiBaseUrl,\n     refresh,\n@@ -69,6 +70,19 @@ function GuardianExperience({ pathname, navigate }: GuardianExperienceProps) {\n     clearToast,\n   } = useBomi()\n \n+  useEffect(() => {\n+    if (isLoading) return\n+\n+    const section = ROUTE_SECTIONS[pathname]\n+    if (!section) return\n+\n+    // 브라우저의 스크롤 복원은 첫 렌더의 scrollIntoView 뒤에\n+    // 돌아올 수 있다. 데이터까지 그려진 뒤 다시 맞춰야 고정 헤더 뒤로\n+    // 카드 상단이 숨지 않고, 확인 영역 전체가 한 화면에 들어온다.\n+    const frame = window.requestAnimationFrame(() => scrollToSection(section))\n+    return () => window.cancelAnimationFrame(frame)\n+  }, [isLoading, pathname])\n+\n   const isEmergencyToast = toast?.tone === 'EMERGENCY'\n \n   /*\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/App.tsx",
+      "old_path": "frontend/src/App.tsx",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "9b6b24d14bb1c85c44603c43ba80e3f681b85336",
+  "id": 2147608,
+  "merge_request_id": 928427,
+  "patch_id_sha": "02786599fdd35e8b7faf79c5946c78dfb4fada5b",
+  "real_size": "1",
+  "start_commit_sha": "c3353201d0499e9425a0d1d6c744ea2f1091e722",
+  "state": "collected"
+}

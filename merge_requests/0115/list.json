@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-01T17:04:51.419+09:00",
+  "description": "## 개요\n가디언 웹 P0 두 화면(대시보드·확인요청)을 목업에서 실제 API로 전환합니다.\n데이터 모델을 실제 스키마·enum에 정렬하고, HttpBomiService로 실서버를 호출합니다.\n\n## 주요 변경\n- 데이터 모델 정렬\n  - RobotStatus: 스키마에 없는 필드 제거(battery/connection/displayName 등), isActive·deviceId 추가\n  - ConfirmationRequest: confidence 제거, riskLevel·coordinationStatus 추가(배지)\n  - 복약 상태는 스케줄·응답 시각으로 FE 파생\n- 실서버 연동\n  - HttpBomiService: 대시보드·확인요청은 실호출, 미구현 영역은 목업 상속\n  - 서버 응답 매퍼(dashboard.ts / confirmationRequest.ts), fetch 래퍼(http.ts)\n  - USE_MOCK_API 스위치, vite /api 프록시(로컬)\n- 배포: Dockerfile 빌드 시 VITE_USE_MOCK_API=false 주입(운영 기본 실API)\n\n## 연동 계약\n- 서버는 fact_candidate 원본 enum을 전송, 표시값/kind 매핑은 FE(계약퍼스트)\n- 운영 Nginx가 /api·/ws를 백엔드로 프록시 → VITE_API_BASE_URL=/api 유지\n\n## 테스트\n- 로컬 tsc --noEmit 통과\n- BE(S15P11E102-221) 배포 + 시드 데이터 필요\n\nJira: S15P11E102-219",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917274,
+  "iid": 115,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "47fa8495e7e9edfe8472311a0738760b7d22f721",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-01T17:05:39.732+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-01T17:04:53.542+09:00",
+  "project_id": 1373900,
+  "reference": "!115",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!115",
+    "relative": "!115",
+    "short": "!115"
+  },
+  "reviewers": [],
+  "sha": "8cef0a9386f33dcadd51be16e077ab47d0c0537b",
+  "should_remove_source_branch": true,
+  "source_branch": "fe/feat/S15P11E102-219-p0-mock-escape",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "233fab16529bb8571f9b7ac5bdc914e22b2355ca",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "fe-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[FE] S15P11E102-219 P0 화면 mock 탈출 + 실서버 연동",
+  "updated_at": "2026-08-01T17:05:39.945+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/115",
+  "work_in_progress": false
+}

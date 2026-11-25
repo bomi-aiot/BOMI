@@ -1,0 +1,52 @@
+{
+  "base_commit_sha": "e12af0e8c38eb921476a3353824047a88c6f541d",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-05T14:19:14.000+09:00",
+      "committed_date": "2026-08-05T14:19:14.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-05T14:19:14.000+09:00",
+      "extended_trailers": {},
+      "id": "be44e2b7f650dc76c92d7fb43b0bebf5d79dd2ae",
+      "message": "[BE](test) S15P11E102-329\n",
+      "parent_ids": [
+        "5178dbec367ac917a04f153e6b2e874367d0e439"
+      ],
+      "short_id": "be44e2b7",
+      "title": "[BE](test) S15P11E102-329",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/be44e2b7f650dc76c92d7fb43b0bebf5d79dd2ae"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-05T14:18:38.000+09:00",
+      "committed_date": "2026-08-05T14:18:38.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-05T14:18:38.000+09:00",
+      "extended_trailers": {},
+      "id": "5178dbec367ac917a04f153e6b2e874367d0e439",
+      "message": "[BE](test) S15P11E102-329\n",
+      "parent_ids": [
+        "e12af0e8c38eb921476a3353824047a88c6f541d"
+      ],
+      "short_id": "5178dbec",
+      "title": "[BE](test) S15P11E102-329",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5178dbec367ac917a04f153e6b2e874367d0e439"
+    }
+  ],
+  "created_at": "2026-08-05T14:22:40.246+09:00",
+  "diffs": [],
+  "head_commit_sha": "be44e2b7f650dc76c92d7fb43b0bebf5d79dd2ae",
+  "id": 2132907,
+  "merge_request_id": 923054,
+  "patch_id_sha": "ff927093572fd1163cb6d9e72ddbded72a307c33",
+  "real_size": "9",
+  "start_commit_sha": "856e3cf99b94956ce766caf3ee11d733985acd67",
+  "state": "without_files"
+}

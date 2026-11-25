@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-01T15:12:49.747+09:00",
+  "description": ":pushpin: 작업 내용\n\n* 의도 분류용 임베딩 모델을 GMS API 모델(gemini-embedding-2, text-embedding-3-small/large)과 비교하여, 로컬 ko-sroberta 유지로 결정\n* ReSpeaker XVF3800 4-mic 배열의 앞쪽 빔 고정 기능을 대화 파이프라인에 연동\n* 리팩터 이후 발생한 마이크 캡처 문제(무음/저볼륨) 및 캡처 종료 응답성 문제 수정\n\n:mag: 주요 변경 사항\n\n* 임베딩 모델 비교 실험 후 로컬 ko-sroberta 유지 결정 (의도 라우팅 기준 정확도 동등, 분리 margin 우위, 턴당 지연 API 대비 50\\~100배 빠름, 오프라인 동작)\n* `beam_control.py`: XVF3800 고정 빔 제어(방향 고정 + 좌채널 라우팅 + 게이팅/간섭제거 문턱값), 대화 시작 시 고정 / 종료 시 해제\n* `sounddevice_backend.py`: 콜백 기반 캡처로 변경(DirectSound에서 0(무음) 반환되던 문제 우회), 네이티브 샘플레이트 녹음 후 16kHz 리샘플, 2채널 중 왼쪽(처리된 빔) 채널만 사용\n* 마이크 장치 이름 자동 검색(`_resolve_input_device`): USB 재연결로 인덱스가 바뀌어도 이름으로 자동 매칭\n* `config.py`: 오디오 입력 기본값을 reSpeaker + 2채널로 지정(원래 기본값은 주석으로 보존)\n* `main.py`: 임베딩 라우터 모델을 수음 시작 전에 미리 로드(warm-up)하여 첫 대화 턴 지연 제거\n* 캡처 루프 큐에 타임아웃 추가로 Ctrl+C 응답성 개선\n* 튜닝/확인용 스크립트 추가: `calibrate_beam.py`(앞각 실측), `beam_manual_check.py`(빔 상태 확인), `list_audio_devices.py`(장치 목록)\n\n:test_tube: 테스트 내용\n\n* 로컬 테스트 완료 (마이크 자동 인식, 빔 고정 상태 확인, 연속 대화 동작)\n* 임베딩 모델 비교: 날씨/의료/일반 3-way + 애매한(키워드 함정) 케이스로 검증\n* 기존 기능 정상 동작 확인 (STT→LLM→TTS 파이프라인)\n* py_compile / 관련 단위 테스트 통과 확인\n\n:camera: 스크린샷\n\n* 해당 없음 (음성/CLI 모듈, 화면 변경 없음)\n\n:white_check_mark: 리뷰 요청 사항\n\n* `sounddevice_backend.py`의 콜백 캡처 + 장치 이름 자동 검색 로직 (하드웨어/드라이버 의존 부분)\n* `config.py` 오디오 입력 기본값을 reSpeaker로 바꾼 결정 — 다른 마이크 사용 시 `.env`로 오버라이드 가능하나, 팀 합의 필요 여부 확인\n\n:pencil: 참고 사항\n\n* 빔 앞각(`BEAM_FRONT_AZIMUTH_DEG`)은 로봇 조립 후 `calibrate_beam.py`로 실측하여 확정 예정 (현재는 임시값)\n* 게이팅/간섭제거 문턱값은 조립 후 재튜닝 예정\n* 저장소 전반에 CRLF(줄바꿈) 차이가 있어 무관한 파일이 변경으로 잡힘 — `.gitattributes` 정리를 별도로 제안\n* 임베딩 비교 실험 스크립트는 결론 도출 후 삭제(코드 변경 없음, 로컬 모델 유지)\n\nCloses [S15P11E102-214](https://ssafy.atlassian.net/browse/S15P11E102-214?atlOrigin=eyJpIjoiYjM0MTA4MzUyYTYxNDVkY2IwMzVjOGQ3ZWQ3NzMwM2QiLCJwIjoianN3LWdpdGxhYlNNLWludCJ9)",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917195,
+  "iid": 112,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "type::refactor"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "9d6116f5bc85e52757a3c075504ec5c5eb9cca32",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-01T15:18:30.702+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-01T15:12:51.442+09:00",
+  "project_id": 1373900,
+  "reference": "!112",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!112",
+    "relative": "!112",
+    "short": "!112"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "sha": "3f68b4b534cd723f20a50e4be3a9ebbb8f0f349d",
+  "should_remove_source_branch": true,
+  "source_branch": "ai/refactor/S15P11E102-214-ai-임베딩-모델-변경-여부-결정-및-테스트",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "dbfa34c3eaf12a96b234805f1fea34d8175e5cb8",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chat) S15P11E102-214 임베딩 모델 유지 결정 및 오디오 입력·빔 고정 안정화",
+  "updated_at": "2026-08-01T15:18:31.174+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/112",
+  "work_in_progress": false
+}

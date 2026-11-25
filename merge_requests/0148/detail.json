@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "30",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-03T03:08:58.760+09:00",
+  "description": "## **📌 작업 내용**\n\nS15P11E102-231. 문 이벤트 흐름 중 ② Backend HTTP 구간만 문서가 있고 ① MQTT 구간은 마크다운을 찾아 읽어야 하는 상태였습니다. 세 프로토콜의 계약을 `/docs/` 한 진입점 아래로 모으고, 꺼져 있던 Swagger Try it out을 켰습니다.\n\n착수 전 코드를 확인하면서 방향을 두 번 바꿨습니다. 첫째, MQTT를 Swagger에 합치는 것은 불가능합니다 — OpenAPI 3.x에는 토픽·QoS·발행자를 표현할 문법이 없고, 억지로 `paths`에 넣으면 호출 가능한 REST처럼 보여 오해를 만듭니다. 그래서 AsyncAPI로 분리하되 진입점만 하나로 묶었습니다. 둘째, AsyncAPI 렌더러로 흔히 쓰는 CDN 번들은 운영 Nginx의 CSP(`script-src 'self'`)에 차단되고, 번들을 저장소에 넣을 Node 빌드 단계도 없습니다. 그래서 외부 의존성 없는 뷰어를 직접 만들었습니다.\n\nREST 쪽은 컨트롤러 12개 중 `@Tag`가 2개뿐이라 로봇·AI 채널과 가디언웹 채널이 한 목록에 섞여 있었습니다. 이걸 그룹으로 나누고 태그마다 호출 주체를 적었습니다.\n\n## **🔍 주요 변경 사항**\n\n| **영역** | **내용** |\n|--------|--------|\n| 진입점 | `/docs/` 랜딩 추가. Swagger UI ↔ MQTT ↔ WebSocket 상호 링크 |\n| MQTT | `bomi-mqtt.asyncapi.yaml` (AsyncAPI 3.0). `topic-convention.md`를 형식 변환한 것이며 내용은 동일합니다 |\n| MQTT 뷰어 | `/asyncapi/mqtt/` — 외부 라이브러리 없는 순수 HTML·CSS·JS |\n| 스펙 제공 | `AsyncApiSpecController` — YAML 단일 원본을 JSON으로 변환. JSON 사본을 따로 커밋하지 않기 위함입니다 |\n| WebSocket | `/asyncapi/websocket/` 자리만 확보. 구현체가 없다는 사실과 스펙 작성 시 지킬 규칙을 명시 |\n| REST 그룹 | `bomi-robot` / `bomi-guardian` / `bomi-backend` 3그룹. 229가 추가한 `/api/v1/elders/**`도 가디언 채널에 포함 |\n| 태그 | 컨트롤러 12개 전부 `@Tag` + 호출 주체 (`ai_chat door_client가 호출합니다` 형태) |\n| Try it out | `supported-submit-methods` 활성화 |\n| 미구현 표시 | vision-ai / vision-callback / voice-ai 제목에 `(계약·미구현)` |\n| Nginx | 문서 경로 허용 목록 갱신. 조회 전용 유지 |\n| 빌드 | h2를 `developmentOnly`로 추가 |\n\n## **🧪 테스트 내용**\n\n* `gradlew test` — **188 passed, 0 failed, 0 skipped** (37개 테스트 클래스)\n* 문서 검사 신규 8건 추가: 컨트롤러 태그 강제, 채널 그룹 격리, 드롭다운 중복, 스펙↔마크다운 토픽 동기화, `$ref` 해소, 디렉터리 URL, 페이지 상호 링크, 뷰어 외부 리소스 금지\n* `docs` 프로파일 기동 후 브라우저 확인: `/docs/`·`/asyncapi/mqtt/`·`/asyncapi/websocket/` 모두 200(끝 슬래시 유무 무관), 드롭다운 6항목 중복 없음, `supportedSubmitMethods`에 get·post·put·patch·delete\n* MQTT 뷰어 렌더링 확인: 채널 5개, 메시지 15개, `allOf` 상속(NAVIGATE·CANCEL_RESULT) 정상 전개\n* Nginx `location` 정규식을 허용 23건·차단 9건으로 검증\n\n## **📷 스크린샷**\n\n브라우저 환경 제약으로 이미지를 첨부하지 못했습니다. 대신 `docs` 프로파일로 직접 확인하실 수 있습니다.\n\n`cd backend && ./gradlew bootRun --args='--spring.profiles.active=docs'`\n\n## **✅ 리뷰 요청 사항**\n\n**1. Try it out을 배포에서 전면 허용한 결정을 확인해 주십시오.** 이 서비스에는 Spring Security가 없어 인증 필터체인이 하나도 없고, Nginx `/api/`는 메서드 제한 없이 프록시합니다. 따라서 문서 주소를 아는 외부 사용자가 운영 DB에 돌봄기록 생성·확인요청 응답·로봇 명령을 직접 수행할 수 있게 됩니다. 발표 기간 한정으로 감수하기로 한 판단이며, 티켓 `## 위험`에도 기록했습니다. 외부 공개가 길어지면 문서 경로 인증이 선행돼야 합니다.\n\n**2. AsyncAPI 뷰어를 직접 만든 선택.** CSP와 빌드 환경 때문이지만 유지보수 대상이 하나 늘어난 것은 사실입니다. `renderer.js` 약 250줄이며 `$ref` 해소와 `allOf` 병합만 다룹니다.\n\n**3. 채널 경로 분류.** `/api/v1/seniors/**`를 로봇 채널로, `/api/v1/elders/**`를 가디언 채널로 넣었습니다. 이름이 비슷해 헷갈릴 수 있어 확인 부탁드립니다.\n\n## **📝 참고 사항**\n\n* **WebSocket은 문서 자리만 만들었습니다.** `spring-boot-starter-websocket` 의존성은 있으나 핸들러·설정·엔드포인트가 없어 `wss://.../api/v1/ws`는 존재하지 않습니다. 랜딩 페이지에도 \"미구현\"으로 표시했고, 스펙은 스트리밍 구현 티켓에서 채웁니다.\n* **`docs` 프로파일이 기동하지 않던 결함을 함께 고쳤습니다.** h2가 `testRuntimeOnly`라 README가 안내하는 로컬 확인 절차가 `Cannot load driver class: org.h2.Driver`로 죽고 있었습니다. `developmentOnly`는 `bootRun`에만 들어가고 `bootJar`에는 빠지므로 배포 이미지에 영향이 없습니다.\n* **Try it out을 실데이터로 검증하지 못했습니다.** `docs` 프로파일의 H2가 비어 있어 `/api/v1/guardian/dashboard`는 \"등록된 어르신이 없습니다\"로 500을 반환합니다. 요청이 컨트롤러까지 도달하는 것은 확인했으나, 정상 응답 확인은 배포 또는 로컬 PostgreSQL 환경에서 해주셔야 합니다.\n* vision-ai / vision-callback / voice-ai는 셋 다 구현체가 없습니다. `vision-callback`은 수신 측이 백엔드라 구현돼 있을 것 같지만 `/api/v1/integrations/vision/results` 컨트롤러가 아직 없습니다.\n* 문서화 규칙은 `backend/CLAUDE.md`에 남겼습니다. 루트 `CLAUDE.md`는 `be-develop`에 없고 232 브랜치 전용이라 충돌을 피해 디렉터리 스코프로 두었습니다.\n*",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "451a693283279d83c29a3ba917b96ecccd5add17",
+    "head_sha": "ee95ab6ddce5b07a37f14b9a554206ce25576fdf",
+    "start_sha": "df9a4e5cf06242671249c73f0041095da0636c5f"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 918302,
+  "iid": 148,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "fa33f4a3059a74c4e2a8d71b185344a7700409ae",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-03T03:09:16.610+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-03T03:09:03.632+09:00",
+  "project_id": 1373900,
+  "reference": "!148",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!148",
+    "relative": "!148",
+    "short": "!148"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "ee95ab6ddce5b07a37f14b9a554206ce25576fdf",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-231-be-api-문서-통합",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "cc4c2b7893e921d58e136d1eafe29ba8ce6d92cf",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](docs) API 문서 진입점 통합과 Try it out 활성화 — HTTP·MQTT·WebSocket을 /docs 아래로",
+  "updated_at": "2026-08-03T03:09:16.926+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/148",
+  "work_in_progress": false
+}

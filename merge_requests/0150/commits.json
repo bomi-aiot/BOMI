@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-03T03:40:56.000+09:00",
+    "committed_date": "2026-08-03T03:40:59.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-03T03:40:59.000+09:00",
+    "extended_trailers": {},
+    "id": "56c45b7e1359b2770088550ce6a53baf3d3005ab",
+    "message": "[BE](rag) S15P11E102-218 Qdrant 벡터 스토어와 임베딩 파이프라인 — pgvector 대체\n\n## 왜 pgvector 가 아닌가 (실측)\n\nUpstage solar-embedding-1-large 의 출력은 4096차원이다. pgvector 0.8.5 의 인덱스\n상한은 vector 2,000 / halfvec 4,000 차원이다. 4096 은 halfvec 으로도 인덱스를 만들\n수 없고, 남는 것은 인덱스 없는 순차 스캔뿐이다. 한국어 품질 때문에 Upstage 를\n포기할 수 없다는 판단이라 저장소를 바꿨다.\n\n## 인프라\n\n- infra/compose.prod.yml, docker-compose.yml: qdrant/qdrant:v1.18.3\n- backend-net 전용, 호스트 포트 미노출 (Qdrant 는 기본 인증이 없다)\n- 001-enable-vector.sql: CREATE EXTENSION 제거, 경위를 적은 묘비로 대체\n- infra/README.md §4: \"확장 버전 0.8.5 가 나와야 한다\" → 빈 줄이 나와야 한다\n\nhealthcheck 가 처음에는 항상 실패하는 것이었다. 이 이미지의 /bin/sh 는 dash 이고\ndash 에는 /dev/tcp 가 없다. curl·wget·nc 도 전부 없다(이미지에서 확인). CMD 로 bash 를\n직접 부르도록 고쳤고, 실제 컨테이너에서 exit 0 을 확인했다. YAML 이 겹따옴표 안의\n\\r\\n 을 실제 개행으로 바꿔 HTTP 요청줄을 깨뜨리는 것도 함께 잡았다.\n\n## 백엔드\n\n- vector/: VectorStore 포트 + QdrantVectorStore 어댑터. 컬렉션 2개 4096차원 코사인 HNSW\n- embedding/: EmbeddingClient 포트 + Upstage 어댑터. 저장은 -passage, 검색은 -query\n- QdrantMemorySearch: MemorySemanticSearch 실구현. @Primary\n- EmbeddingSyncService/Scheduler: 턴 경로 밖. 부기 컬럼(V5) 기준 재색인\n\n## 판단이 필요했던 것들\n\n**포트가 내용을 돌려주지 않는다.** search 는 id 와 점수만 준다. 내용을 주면 \"턴을\n답하는 가장 짧은 경로\"가 Postgres 재검증을 우회하게 되고, 그 경로로 색인 당시의\n낡은 공개범위가 새어나간다. 재검증은 성능 낭비가 아니라 방어 계층이다.\n\n**query/passage 를 두 메서드로 나눴다.** 불리언 인자 하나면 오타 하나로 섞인다.\n섞여도 예외는 나지 않고 검색 품질만 영원히 조금 나빠진다 — 알려주는 장치가 없다.\n\n**차원 불일치를 고치지 않고 보고만 한다.** recreateCollection 은 한 줄로 고치면서\n모든 벡터를 버린다. 설정 오타 하나가 전량 재색인이 되고, 그것은 전액 재과금이다.\n\n**@Transactional 을 self-invocation 으로 걸어 두었던 것을 TransactionTemplate 으로\n바꿨다.** 프록시를 타지 않아 애너테이션이 아무 일도 하지 않았다.\n\n**@EnableScheduling 이 이 앱에 없었다.** 없으면 @Scheduled 는 무해하게 무시된다 —\n잡이 리뷰에서 맞아 보이고 한 번도 돌지 않는다. sync-enabled 조건으로만 켠다.\n\n## 과금 설계 (API 잔액 $10, 시연까지 감당해야 한다)\n\n- bomi.embedding.enabled 기본 false. sync-enabled 도 별도로 false\n- 한 행 = 과금 1회. syncBatchSize 가 지출 상한이고, 기억과 요약이 상한을 공유한다\n- FAILED 는 기본 실행에서 재시도하지 않는다 (같은 오류에 5분마다 지불 방지)\n- 스토어가 죽으면 행을 FAILED 로 만들지 않는다 (멀쩡한 행의 재시도 예산 보호)\n- 빈 문자열 임베딩을 거부한다 (빈 입력도 과금된다)\n- UpstageEmbeddingClient 가 누적 호출 수를 센다\n\n## 검증\n\n- ./gradlew test **200 passed, 0 failed** (신규 22건, 과금 없음)\n- ./gradlew integrationTest **7 passed** — EC2 에 임시 Qdrant 를 띄우고 SSH 터널로 확인.\n  실제 서버에 컬렉션 2개가 생성됨을 REST 로 확인:\n  size=4096, distance=Cosine, hnsw_config={m:16, ef_construct:128}\n- ./gradlew billedTest **1 passed, 호출 3회** — passage/query 가 같은 벡터 공간을\n  쓰는지 확인\n- 권위 재검증 6건: 색인 후 PRIVATE 이 된 기억, SUPERSEDED, REJECTED, 다른 어르신,\n  삭제된 행 — 전부 hit 가 있어도 답에 들어가지 않는다\n\nbilledTest 는 처음에 코사인 > 0.5 를 걸었고 실패했다(실측 0.451). 코드가 아니라\n테스트가 틀렸다 — 비대칭 쌍의 절대 코사인은 1 근처로 가지 않는다. 임계값을 올리거나\n내리는 것이 아니라 절대값 검증을 버리고 순서 검증으로 바꿨다.\n\n## 남은 것\n\nCLAUDE.md 갱신은 ai-develop 에만 있는 파일이라 이 브랜치에서 못 한다. 별도 AI 라인\nMR 로 낸다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "fa33f4a3059a74c4e2a8d71b185344a7700409ae"
+    ],
+    "short_id": "56c45b7e",
+    "title": "[BE](rag) S15P11E102-218 Qdrant 벡터 스토어와 임베딩 파이프라인 — pgvector 대체",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/56c45b7e1359b2770088550ce6a53baf3d3005ab"
+  }
+]

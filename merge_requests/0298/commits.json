@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-09T17:41:48.000+09:00",
+    "committed_date": "2026-08-09T17:41:48.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-09T17:41:48.000+09:00",
+    "extended_trailers": {},
+    "id": "6c769110455dc86c94299b084b0beec08001a299",
+    "message": "feat(robot): [S15P11E102-388] 시연 준비·정리 스크립트 추가\n",
+    "parent_ids": [
+      "bff8bd93b28c77d1c2ff7f3e308a48846c0b47f2"
+    ],
+    "short_id": "6c769110",
+    "title": "feat(robot): [S15P11E102-388] 시연 준비·정리 스크립트 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6c769110455dc86c94299b084b0beec08001a299"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-09T17:41:42.000+09:00",
+    "committed_date": "2026-08-09T17:41:42.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-09T17:41:42.000+09:00",
+    "extended_trailers": {},
+    "id": "bff8bd93b28c77d1c2ff7f3e308a48846c0b47f2",
+    "message": "fix(robot): [S15P11E102-388] 회전 탐색이 추종에 막혀 \"보미야\" 호출이 동작하지 않던 문제\n",
+    "parent_ids": [
+      "5db444cb3d0cb13fdb1ec3b8a866047b3dbefdff"
+    ],
+    "short_id": "bff8bd93",
+    "title": "fix(robot): [S15P11E102-388] 회전 탐색이 추종에 막혀 \"보미야\" 호출이 동작하지 않던 문제",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bff8bd93b28c77d1c2ff7f3e308a48846c0b47f2"
+  }
+]

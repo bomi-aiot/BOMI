@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-08T20:36:42.000+09:00",
+    "committed_date": "2026-08-08T20:36:42.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-08T20:36:42.000+09:00",
+    "extended_trailers": {},
+    "id": "f0aa0f8582524e9d24e571fcdfe0a250599a2987",
+    "message": "...\n",
+    "parent_ids": [
+      "aad8331409ab2ee27e54e0f7cb100e0a27295f99"
+    ],
+    "short_id": "f0aa0f85",
+    "title": "...",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+  }
+]

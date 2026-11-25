@@ -1,0 +1,37 @@
+[
+  {
+    "id": "e55a1a30c5942dc38bdbc0b0964042f052c6d4dd",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit 58109142a2fc69eedd30e50534f66ae064b5845c",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-08T20:47:05.099+09:00",
+        "id": 2740949,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 927435,
+        "noteable_iid": 275,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-08T20:47:05.115+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

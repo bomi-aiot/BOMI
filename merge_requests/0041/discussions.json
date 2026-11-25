@@ -1,0 +1,445 @@
+[
+  {
+    "id": "f9cca50282b646c10a17e9bf04e44a16b1d6d5f3",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "assigned to @sherry107",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T11:41:02.583+09:00",
+        "id": 2676628,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T11:41:02.592+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e6b5e1cecd335a37af646456fcd5a75b2b47c38d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "requested review from @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T11:41:07.179+09:00",
+        "id": 2676629,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T11:41:07.182+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ad8228f61e0bd2fdab769c0cd7b9b5e5a844d9e9",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "requested review from @dyftjr0860 and removed review request for @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T11:41:17.798+09:00",
+        "id": 2676630,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T11:41:17.801+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e6980d1cb711ed3d7fb09b07816490d743521bbb",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "requested review from @khyeon.dev and removed review request for @dyftjr0860",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T11:41:28.582+09:00",
+        "id": 2676631,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T11:41:28.587+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "fed5ab49c4ce9fc68113bf94d856d38ab7b47f1b",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "비서말고 손주 또는 친구로 변경하는거 어떨까요?",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-23T12:23:05.606+09:00",
+        "id": 2676698,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "e2c875186af5d194d29db907f9d1f91ace08e68d",
+          "head_sha": "7efb87d079899b708ccfa584db6113bc44e9ae61",
+          "line_range": {
+            "end": {
+              "line_code": "bd14f049d3de1ae8a5c18d7c3aee68721262a9b5_0_32",
+              "new_line": 32,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "bd14f049d3de1ae8a5c18d7c3aee68721262a9b5_0_32",
+              "new_line": 32,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 32,
+          "new_path": "robot/ai_chat/src/llm/common.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/common.py",
+          "position_type": "text",
+          "start_sha": "e2c875186af5d194d29db907f9d1f91ace08e68d"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-23T12:34:59.288+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-23T12:34:59.288+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "changed this line in [version 2 of the diff](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/41/diffs?diff_id=2087567&start_sha=7efb87d079899b708ccfa584db6113bc44e9ae61#bd14f049d3de1ae8a5c18d7c3aee68721262a9b5_32_32)",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-23T12:33:45.640+09:00",
+        "id": 2676721,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "e2c875186af5d194d29db907f9d1f91ace08e68d",
+          "head_sha": "7efb87d079899b708ccfa584db6113bc44e9ae61",
+          "line_range": {
+            "end": {
+              "line_code": "bd14f049d3de1ae8a5c18d7c3aee68721262a9b5_0_32",
+              "new_line": 32,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "bd14f049d3de1ae8a5c18d7c3aee68721262a9b5_0_32",
+              "new_line": 32,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 32,
+          "new_path": "robot/ai_chat/src/llm/common.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/common.py",
+          "position_type": "text",
+          "start_sha": "e2c875186af5d194d29db907f9d1f91ace08e68d"
+        },
+        "project_id": 1373900,
+        "resolvable": false,
+        "suggestions": [],
+        "system": true,
+        "type": "DiffNote",
+        "updated_at": "2026-07-23T12:33:45.640+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "87a8dbcb6f1eb1bd210cae56d8546e1419e2acb9",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "확인했습니다!!!",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T12:23:05.833+09:00",
+        "id": 2676699,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-23T12:23:05.833+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e0680702307d4ae0328a4a9c91dd1bbdcd7ec258",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T12:23:05.973+09:00",
+        "id": 2676700,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T12:23:05.983+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "0d35f1a06a52de17974c1a1bb786662dec6ab878",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "added 1 commit\n\n<ul><li>8ea38a29 - fix(ai) : LLM 프롬프트 수정(역할 재할당)</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/41/diffs?diff_id=2087567&start_sha=7efb87d079899b708ccfa584db6113bc44e9ae61)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T12:33:45.779+09:00",
+        "id": 2676722,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T12:33:45.782+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f0a84e0dc4670e20cd0b2dfff3b93852416e4fc7",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "resolved all threads",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T12:34:59.313+09:00",
+        "id": 2676726,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T12:34:59.316+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "372af4e71cac73c08634d202c146eb02624a5248",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "mentioned in commit 53b3de99b6faa9f057226449e8873d7ce4dc9166",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T12:35:08.244+09:00",
+        "id": 2676727,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907621,
+        "noteable_iid": 41,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T12:35:08.266+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

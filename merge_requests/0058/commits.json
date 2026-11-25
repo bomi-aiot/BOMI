@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-26T22:32:38.000+09:00",
+    "committed_date": "2026-07-26T22:32:38.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-26T22:32:38.000+09:00",
+    "extended_trailers": {},
+    "id": "e0dd35216ca695f124b422f6936fae531078321b",
+    "message": "fix(be): nginx에 Swagger 그룹 경로 개방 + 드롭다운 중복 제거\n\n- infra/nginx/conf.d/bomi.conf: /v3/api-docs/bomi-backend 외부 허용\n  (직전 커밋에서 누락되어 그룹 문서가 프론트엔드로 라우팅되던 문제 수정)\n- application.yml: group-configs 자동 등록과 겹치던 수동 url 항목 제거\n",
+    "parent_ids": [
+      "5cffa50871896e40cc1f85f59dc8d04db1472818"
+    ],
+    "short_id": "e0dd3521",
+    "title": "fix(be): nginx에 Swagger 그룹 경로 개방 + 드롭다운 중복 제거",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e0dd35216ca695f124b422f6936fae531078321b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-26T22:17:18.000+09:00",
+    "committed_date": "2026-07-26T22:17:18.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-26T22:17:18.000+09:00",
+    "extended_trailers": {},
+    "id": "5cffa50871896e40cc1f85f59dc8d04db1472818",
+    "message": "feat(be): 백엔드 자체 API를 Swagger에 실시간 노출\n",
+    "parent_ids": [
+      "a927076ae1be8dfd3434927d3af03e4c2915e97b"
+    ],
+    "short_id": "5cffa508",
+    "title": "feat(be): 백엔드 자체 API를 Swagger에 실시간 노출",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5cffa50871896e40cc1f85f59dc8d04db1472818"
+  }
+]

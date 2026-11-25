@@ -1,0 +1,97 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T06:18:15.000+09:00",
+    "committed_date": "2026-08-08T06:19:49.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T06:19:49.000+09:00",
+    "extended_trailers": {},
+    "id": "ae931be5b105d65ae93237609930e5587b022cbb",
+    "message": "fix(robot): AI 대화 명령 만료 시각 파싱 오류 수정\n",
+    "parent_ids": [
+      "d6bd7ce23a93737521a3c2ed6e9d709b713de79f"
+    ],
+    "short_id": "ae931be5",
+    "title": "fix(robot): AI 대화 명령 만료 시각 파싱 오류 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ae931be5b105d65ae93237609930e5587b022cbb"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T06:14:15.000+09:00",
+    "committed_date": "2026-08-08T06:14:15.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T06:14:15.000+09:00",
+    "extended_trailers": {},
+    "id": "d6bd7ce23a93737521a3c2ed6e9d709b713de79f",
+    "message": "fix(robot): AI 대화 명령 만료 시각 파싱 오류 수정\n",
+    "parent_ids": [
+      "7af4f85832ec54a675d203f873cc3b2169e6fa75"
+    ],
+    "short_id": "d6bd7ce2",
+    "title": "fix(robot): AI 대화 명령 만료 시각 파싱 오류 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d6bd7ce23a93737521a3c2ed6e9d709b713de79f"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T04:39:04.000+09:00",
+    "committed_date": "2026-08-08T04:39:04.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T04:39:04.000+09:00",
+    "extended_trailers": {},
+    "id": "7af4f85832ec54a675d203f873cc3b2169e6fa75",
+    "message": "fix: 지도 새롭게 생성, AI 명령 받은 시각 정규화\n",
+    "parent_ids": [
+      "89a48d501301943a3c7c7bcd2ce4a1683563d87f"
+    ],
+    "short_id": "7af4f858",
+    "title": "fix: 지도 새롭게 생성, AI 명령 받은 시각 정규화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7af4f85832ec54a675d203f873cc3b2169e6fa75"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T03:28:44.000+09:00",
+    "committed_date": "2026-08-08T03:28:44.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T03:28:44.000+09:00",
+    "extended_trailers": {},
+    "id": "89a48d501301943a3c7c7bcd2ce4a1683563d87f",
+    "message": "fix: waypoint 수정\n",
+    "parent_ids": [
+      "fe1b996181bce4161c4cc0e0e1ba721b2b097cc6"
+    ],
+    "short_id": "89a48d50",
+    "title": "fix: waypoint 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/89a48d501301943a3c7c7bcd2ce4a1683563d87f"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T03:26:51.000+09:00",
+    "committed_date": "2026-08-08T03:26:51.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T03:26:51.000+09:00",
+    "extended_trailers": {},
+    "id": "fe1b996181bce4161c4cc0e0e1ba721b2b097cc6",
+    "message": "feat(robot): 현관 이동 후 음성 대화 통합 실행 스크립트 추가\n",
+    "parent_ids": [
+      "3ff44e3710d78b2dd93fb144637adf39bc0217cc"
+    ],
+    "short_id": "fe1b9961",
+    "title": "feat(robot): 현관 이동 후 음성 대화 통합 실행 스크립트 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fe1b996181bce4161c4cc0e0e1ba721b2b097cc6"
+  }
+]

@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "40",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-23T15:01:07.912+09:00",
+  "description": "## :pushpin: 작업 내용\n\n- 보호자가 어르신의 프로필과 돌봄 정보를 종합적으로 확인할 수 있는 대시보드 MVP를 구현했습니다.\n- 기존 JavaScript 기반 프론트엔드를 React + TypeScript 구조로 전환했습니다.\n- 백엔드 API 연동 전에도 화면과 기능을 확인할 수 있도록 Mock 데이터 기반 서비스 계층을 구성했습니다.\n\n## :mag: 주요 변경 사항\n\n- 보호자 대시보드 및 공통 레이아웃 구현\n- 어르신 프로필 종합 조회 화면 구현\n- 대화 및 개인화 설정 화면 구현\n- 보호자 확인 요청 관리 화면 구현\n- 건강 상태 및 복약 정보 관리 화면 구현\n- 병원 방문 및 개인 일정 관리 화면 구현\n- 반응형 레이아웃, 모달, 토스트, 상태 표시 컴포넌트 구현\n- 프론트엔드 도메인 타입 및 Mock 데이터 정의\n- 데이터 접근 로직을 서비스 계층으로 분리\n- TypeScript 타입 검사 및 Vite 프로덕션 빌드 설정\n- 환경변수 예시, Dockerfile 및 README 정리\n\n### 구현 경로\n\n- `/dashboard`\n- `/elder/profile`\n- `/conversation-preferences`\n- `/confirmation-requests`\n- `/health`\n- `/medications`\n- `/schedules`\n\n## :test_tube: 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인\n\n### 실행한 검증\n\n```bash\nnpm run build\n```",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "42a395645687fb73a75befa372e7a6534aa4e151",
+    "head_sha": "3a0908ee398f4691147d149a3ead414a5a72a791",
+    "start_sha": "42a395645687fb73a75befa372e7a6534aa4e151"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 907808,
+  "iid": 45,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "2ee952758376864f63d519a6d1a31b88d747518b",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-23T15:04:21.214+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-23T15:01:10.241+09:00",
+  "project_id": 1373900,
+  "reference": "!45",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!45",
+    "relative": "!45",
+    "short": "!45"
+  },
+  "reviewers": [],
+  "sha": "3a0908ee398f4691147d149a3ead414a5a72a791",
+  "should_remove_source_branch": true,
+  "source_branch": "fe/feat/S15P11E102-87-guardian-dashboard-mvp",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "3a0908ee398f4691147d149a3ead414a5a72a791",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "fe-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 2,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "feat: 보호자용 어르신 관리 대시보드 MVP 구현",
+  "updated_at": "2026-07-23T15:04:21.608+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/45",
+  "work_in_progress": false
+}

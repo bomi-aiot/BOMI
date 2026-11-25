@@ -1,0 +1,149 @@
+{
+  "base_commit_sha": "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T15:14:21.000+09:00",
+      "committed_date": "2026-07-20T15:14:21.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T15:14:21.000+09:00",
+      "extended_trailers": {},
+      "id": "e7e53cbc264246c40752b9118d29430da718107c",
+      "message": "docs: [S15P11E102-57] 인증서 자동 갱신 절차 기록\n",
+      "parent_ids": [
+        "66c29d686a4af3f9d8c336385a7e9ab6fed692e2"
+      ],
+      "short_id": "e7e53cbc",
+      "title": "docs: [S15P11E102-57] 인증서 자동 갱신 절차 기록",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e7e53cbc264246c40752b9118d29430da718107c"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T15:07:58.000+09:00",
+      "committed_date": "2026-07-20T15:07:58.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T15:07:58.000+09:00",
+      "extended_trailers": {},
+      "id": "66c29d686a4af3f9d8c336385a7e9ab6fed692e2",
+      "message": "fix: [S15P11E102-57] Nginx 응답 정보 노출 최소화\n",
+      "parent_ids": [
+        "0f0020cb7b5e275134f028f3f0b97152b12b8bd6"
+      ],
+      "short_id": "66c29d68",
+      "title": "fix: [S15P11E102-57] Nginx 응답 정보 노출 최소화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/66c29d686a4af3f9d8c336385a7e9ab6fed692e2"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T14:55:28.000+09:00",
+      "committed_date": "2026-07-20T14:55:28.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T14:55:28.000+09:00",
+      "extended_trailers": {},
+      "id": "0f0020cb7b5e275134f028f3f0b97152b12b8bd6",
+      "message": "feat: [S15P11E102-57] Nginx reverse proxy 및 HTTPS 구성\n",
+      "parent_ids": [
+        "259edd639e151d77cf828d6e60a6a5a52774f14e"
+      ],
+      "short_id": "0f0020cb",
+      "title": "feat: [S15P11E102-57] Nginx reverse proxy 및 HTTPS 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0f0020cb7b5e275134f028f3f0b97152b12b8bd6"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T14:42:22.000+09:00",
+      "committed_date": "2026-07-20T14:42:22.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T14:42:22.000+09:00",
+      "extended_trailers": {},
+      "id": "259edd639e151d77cf828d6e60a6a5a52774f14e",
+      "message": "Merge branch 'be/feat/S15P11E102-56-backend-docker' into 'be-develop'\n\nfeat: [S15P11E102-56] Backend Docker 컨테이너 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!4",
+      "parent_ids": [
+        "91670dfe77a058b55f628901fed21a19bcaf5f8c",
+        "627a8d7eb3263ee42527709350318cd3f916ba23"
+      ],
+      "short_id": "259edd63",
+      "title": "Merge branch 'be/feat/S15P11E102-56-backend-docker' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/259edd639e151d77cf828d6e60a6a5a52774f14e"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T14:09:18.000+09:00",
+      "committed_date": "2026-07-20T14:09:18.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T14:09:18.000+09:00",
+      "extended_trailers": {},
+      "id": "627a8d7eb3263ee42527709350318cd3f916ba23",
+      "message": "feat: [S15P11E102-56] Backend Docker 컨테이너 구성\n",
+      "parent_ids": [
+        "91670dfe77a058b55f628901fed21a19bcaf5f8c"
+      ],
+      "short_id": "627a8d7e",
+      "title": "feat: [S15P11E102-56] Backend Docker 컨테이너 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/627a8d7eb3263ee42527709350318cd3f916ba23"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T13:57:45.000+09:00",
+      "committed_date": "2026-07-20T13:57:45.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T13:57:45.000+09:00",
+      "extended_trailers": {},
+      "id": "91670dfe77a058b55f628901fed21a19bcaf5f8c",
+      "message": "Merge branch 'be/feat/S15P11E102-46-postgresql-pgvector' into 'be-develop'\n\n[S15P11E102-46] PostgreSQL + pgvector 운영 환경 구축\n\nSee merge request s15-webmobile3-sub1/S15P11E102!3",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+        "6e92229f166fc771a7e917c6ffe21e4d2781a535"
+      ],
+      "short_id": "91670dfe",
+      "title": "Merge branch 'be/feat/S15P11E102-46-postgresql-pgvector' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/91670dfe77a058b55f628901fed21a19bcaf5f8c"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T13:57:45.000+09:00",
+      "committed_date": "2026-07-20T13:57:45.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T13:57:45.000+09:00",
+      "extended_trailers": {},
+      "id": "6e92229f166fc771a7e917c6ffe21e4d2781a535",
+      "message": "[S15P11E102-46] PostgreSQL + pgvector 운영 환경 구축\n",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+      ],
+      "short_id": "6e92229f",
+      "title": "[S15P11E102-46] PostgreSQL + pgvector 운영 환경 구축",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6e92229f166fc771a7e917c6ffe21e4d2781a535"
+    }
+  ],
+  "created_at": "2026-07-20T15:15:16.502+09:00",
+  "diffs": [],
+  "head_commit_sha": "e7e53cbc264246c40752b9118d29430da718107c",
+  "id": 2084017,
+  "merge_request_id": 906414,
+  "patch_id_sha": "f13fc6c097933b2bec0b9340176ece474b1b3174",
+  "real_size": "19",
+  "start_commit_sha": "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+  "state": "without_files"
+}

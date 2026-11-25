@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "17",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-02T23:08:50.763+09:00",
+  "description": "## **📌 작업 내용**\n\n`care_record`에 발생 시각 컬럼(`occurred_at`)을 추가하고, 흩어져 있던 네 개의 시각 규약을 이 컬럼 하나로 모았습니다.\n\n기존에는 시각 컬럼이 **하나도** 없었습니다. `created_at`도, `occurred_at`도 없습니다. '언제 일어난 일인가'가 `details` JSON 안에 규약으로만 들어 있었고, 그 규약이 넷이었습니다.\n\n| **키** | **형식** | **쓰는 곳** |\n|-------|--------|----------|\n| `details.scheduledAt` | ISO 문자열 | 복약이 매칭된 슬롯 (224) |\n| `details.startsAt` | ISO 문자열 | 일정의 시작 시각 (221) |\n| `details.ts` | epoch 초 | 로봇이 올린 `GUARDIAN_ALERT` (211) |\n| `details.metricDate` | ISO 날짜 | 일일 요약이 올린 `GUARDIAN_ALERT` (211) |\n\n그래서 세 가지 문제가 있었습니다.\n\n**1. 시계열 질의를 SQL로 할 수 없었습니다.** \"지난 14일 복약 추세\"를 물으면 그 어르신의 돌봄기록을 전부 로드해서 자바에서 JSON을 파싱하는 수밖에 없었습니다. 지금은 기록이 적어 동작하지만, 일간 배치를 스케줄하는 순간 매일 전체 스캔이 됩니다.\n\n**2. 키를 빠뜨린 쓰기가 조용히 사라졌고, 이미 일어나 있었습니다.** `GreetingDecider.todaysAppointment`는 일정 기록에서 `scheduledAt`을 읽는데, 일정을 쓰는 쪽(`CareRecordCommandService.createSchedule`)은 `startsAt`을 넣습니다. 같은 뜻의 규약이 둘이었고 스키마가 둘을 맞춰줄 수 없었으므로 어긋남이 조용했습니다. **\"오늘 약속 있으시죠\" 인사가 한 번도 나간 적이 없습니다.**\n\n**3. 관찰 기록에는 시각이 아예 없었습니다.** `REST_OBSERVATION`은 `details`에 상태만 있고 언제 관찰했는지가 없어서, \"어제 몇 시부터 주무셨나\"를 물을 방법이 없었습니다.\n\n## **🔍 주요 변경 사항**\n\n**V7 마이그레이션** — `occurred_at timestamptz`(NULL 허용) 추가, 인덱스 `(senior_id, record_type, occurred_at)` 생성\n\n**백필** — 네 규약을 `COALESCE`로 한 컬럼에 모읍니다. 읽을 수 없는 값은 지어내지 않고 NULL로 남깁니다. `details`는 jsonb라 값 형식을 아무도 강제하지 않았으므로, 깨진 문자열 한 줄이 캐스팅 예외를 던지면 마이그레이션 전체가 실패합니다. 정규식으로 걸러도 `2026-13-45T00:00:00Z` 같은 것은 통과한 뒤 죽습니다. 그래서 예외를 삼키고 NULL을 돌려주는 PL/pgSQL 함수 3개로 감싸고, 마이그레이션 끝에서 지웁니다.\n\n**`CareRecordTime` 신설** — 파생 규칙이 사는 한 곳입니다. V7의 `COALESCE`와 **같은 순서**입니다. 두 곳이 어긋나면 배포 날짜에 어르신 이력의 이음매가 생깁니다.\n\n**`CareRecord.create`가 `details`에서 시각을 꺼내 컬럼에 넣습니다** — 아래 리뷰 요청 사항에서 자세히 설명드립니다.\n\n**쓰기 경로 5곳** — `GuardianAlertService`, `CareRecordCommandService`, `RobotObservationService`, `ConfirmationRequestService`, 그리고 팩토리 자체\n\n**읽기 경로 4곳** — `DailyActivityMetricService`(전체 스캔 + JSON 파싱 → 카운트 질의 1건), `GreetingDecider`, `DashboardService`, `CareRecordQueryService`\n\n**문서** — `docs/database/mvp-erd.md`에 `record_type`별 `occurred_at` 규약 표를 추가했습니다.\n\n## **🧪 테스트 내용**\n\n* `./gradlew test` **202 passed, 0 failed** (기존 186 → 202, 신규 16건)\n* 빌드 성공 확인 (`compileJava`, `compileTestJava`)\n* **실제 PostgreSQL 백필 검증 8건** — `CareRecordOccurredAtBackfillTest`\n  * V6까지만 적용 → 옛 방식으로 6행 삽입 → V7 적용 → 검증하는 순서입니다\n  * 네 규약이 모두 컬럼에 들어옴 / 읽을 수 없는 값은 NULL / 반복 스케줄은 NULL / 인덱스 생성 / 임시 함수 정리 확인\n  * `FlywayMigrationValidationTest`와 별도로 뺀 이유: 빈 DB에 백필을 돌리면 **`UPDATE`문을 통째로 지워도 통과**합니다. 백필이 실제로 무언가를 하는지 보려면 V6에서 멈춰 행을 심어야 합니다\n  * H2가 아닌 이유: `jsonb`, `?|` 연산자, PL/pgSQL 예외 블록이 전부 PostgreSQL 전용입니다\n* **현관 인사 회귀 2건** — `DoorEventServiceTest`\n  * 오늘 약속이 실제로 언급됩니다(★ 이 인사가 나가는 것은 처음입니다)\n  * 내일 약속은 언급되지 않습니다\n  * 픽스처를 일부러 `startsAt`으로 적었습니다. `scheduledAt`으로 적으면 고쳐진 것을 검증하지 못합니다\n* **`CareRecordTimeTest` 14건** — 네 규약, 우선순위, 읽을 수 없는 값, 팩토리 파생\n* `FlywayMigrationValidationTest` — 적용 목록에 `\"7\"` 추가, `occurred_at`이 NULL 허용인지 검증 추가\n\n## **📷 스크린샷**\n\n화면 변경 없습니다. 다만 현관 인사에서 \"오늘 약속이 있으셨죠. 잊지 마세요.\"가 처음으로 실제 발화 대상이 됩니다 — 지금까지는 코드에 있었으나 조건이 영원히 거짓이었습니다.\n\n## **✅ 리뷰 요청 사항**\n\n**1. 팩토리가 `details`를 읽는 설계 — 구현 중에 방향을 바꾼 지점입니다**\n\n처음에는 각 쓰기 경로에서 명시적으로 `record.occurredAt(...)`을 호출했습니다. 그러자 기존 테스트 2건이 깨졌는데, 원인이 테스트가 아니라 설계였습니다. 픽스처는 `details`에만 시각을 넣었고, 그게 정확히 위 문제 2번의 모양입니다. 테스트만 고치면 구멍이 그대로 남습니다.\n\n그래서 `CareRecord.create`가 `details`에서 시각을 꺼내 컬럼에 넣도록 바꿨습니다. `details`에 시각을 넣은 쓰기는 컬럼을 잃을 수 없습니다. 명시적 호출은 여전히 우선합니다(관찰처럼 시각이 `details`에 없는 경우).\n\n**팩토리가 JSON 키를 읽는 것이 과한 마법인지** 봐 주시면 좋겠습니다. 대안은 \"리뷰로 막는다\"인데, 그 방식이 이미 한 번 실패해서 이 티켓이 생겼다고 판단했습니다.\n\n**2. `MEDICATION_TAKEN`의 `occurred_at`을 '슬롯 시각'으로 정한 것**\n\n티켓이 판단을 남겨둔 지점입니다(\"224 쪽은 '예정 시각'이라 의미가 다를 수 있음\"). 실제로 대답한 순간은 `details.respondedAt`에 그대로 뒀습니다. 집계가 묻는 것은 \"그 약이 몇 시 약이었나\"이지 \"몇 초에 대답했나\"가 아니라고 봤습니다. 22시 약을 23시 50분에 드셨다면 22시 슬롯으로 세는 것이 맞다고 판단했습니다. 이견 있으시면 말씀해 주세요.\n\n**3. NOT NULL로 만들지 않은 것**\n\nNULL이 두 가지를 뜻합니다 — \"모른다\", 그리고 **\"시점이 없다\"**(반복 스케줄, 처방 자체). NOT NULL이면 둘 다 표현할 수 없어 마이그레이션 시각을 지어내게 되고, 그러면 오래된 알림이 보호자 화면 맨 위에 뜹니다. `daily_activity_metric`의 \"모르는 것과 0은 다르다\"와 같은 원칙으로 갔습니다.\n\n**4. `GUARDIAN_ALERT`는 로봇이 관찰한 시각을 씁니다 — 서버 도착 시각이 아닙니다**\n\n네트워크가 끊긴 동안 큐에 쌓였다 한참 뒤 도착하는 알림이 있습니다. 도착 시각으로 적으면 \"새벽 3시에 반응이 없었다\"가 아침 알림으로 보입니다.\n\n## **📝 참고 사항**\n\n**`docs/database/column-definition/` 스냅샷은 갱신하지 않았습니다.**\\\nExcel(`BOMI_컬럼정의서.xlsx`)에서 생성되는 산출물인데, 확인해 보니 **V2의 `notification_tier`부터 이미 밀려 있습니다**(V3 `occupancy_event`, V5·V6 컬럼도 없습니다). 이 티켓에서 한 칸만 맞추면 나머지가 밀린 채로 남아 오히려 더 헷갈립니다. V7까지 한 번에 맞추는 별도 작업이 낫다고 판단했습니다 — 원하시면 티켓 만들겠습니다.\n\n**`MEDICATION_TAKEN`을 쓰는 백엔드 경로가 아직 없습니다.**\\\n읽는 곳은 4군데인데 쓰는 곳이 없습니다. 그래서 이번 백필이 실제 운영 DB에서 손댈 `MEDICATION_TAKEN` 행은 없을 가능성이 높습니다. 컬럼과 인덱스는 지금 넣는 것이 가장 싸고(기록이 적을 때), 나중에 쓰기 경로가 생길 때 팩토리가 자동으로 채웁니다.\n\n**성능은 실측하지 않았습니다.**\\\n전체 스캔이 사라졌다는 것은 코드로 확인했지만, 인덱스가 실제 질의 계획에서 선택되는지는 데이터가 쌓인 뒤에야 의미 있는 측정이 됩니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "6b0fe370103cff0be44437a459ea194d24ccecd8",
+    "head_sha": "a7e2946954d742681b9419e0d98bbe93d571363e",
+    "start_sha": "451a693283279d83c29a3ba917b96ecccd5add17"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 918148,
+  "iid": 143,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "958fed0c5f8cb34e2e2632b567a6ad73d54c166b",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-02T23:08:55.246+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-02T23:08:52.716+09:00",
+  "project_id": 1373900,
+  "reference": "!143",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!143",
+    "relative": "!143",
+    "short": "!143"
+  },
+  "reviewers": [],
+  "sha": "a7e2946954d742681b9419e0d98bbe93d571363e",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-230-be-돌봄기록-발생시각",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "2b96701c97e69f07363c9ab86cab7858c4bf335a",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](schema) S15P11E102-230 care_record 발생 시각 컬럼 — 시계열 질의를 가능하게 한다",
+  "updated_at": "2026-08-02T23:08:55.461+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/143",
+  "work_in_progress": false
+}

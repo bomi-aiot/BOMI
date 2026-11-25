@@ -1,0 +1,151 @@
+{
+  "base_commit_sha": "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T13:43:19.000+09:00",
+      "committed_date": "2026-08-04T13:43:19.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T13:43:19.000+09:00",
+      "extended_trailers": {},
+      "id": "50c4e6306311a9171f075f0eb18b4b881129b89f",
+      "message": "[BE](infra) S15P11E102-308 의미 검색 컬렉션 생성을 동기화 스위치에서 분리 — 빈 검색보다 나쁜 것은 조용히 빈 검색인 상태다\n\n- QdrantVectorStore.ensureCollections() 를 부르는 새 VectorStoreStartupInitializer\n  (ApplicationReadyEvent) 를 추가하고, 조건을 bomi.embedding.sync-enabled 대신\n  QdrantProperties.isConfigured() (QDRANT_HOST 설정 여부) 로 바꿨다. 기존 유일한\n  호출부였던 EmbeddingSyncScheduler.prepare() 는 sync-enabled=true 일 때만 존재하는\n  빈이라, 신선한 배포나 볼륨을 비운 뒤 EMBEDDING_SYNC_ENABLED=false 로 기동하면\n  컬렉션이 영영 만들어지지 않았다 — 첫 질의가 없는 컬렉션에 upsert 하다 실패해\n  QdrantVectorStore 가 재시작 전까지 래치돼 꺼졌다. 예외는 안 남고 답만 얕아졌다.\n- EmbeddingProperties 에 @PostConstruct 검증을 추가했다. passage 모델과 query 모델을\n  같게 설정해도 예외 없이 검색 품질만 조용히 나빠지던 것을, 기동 시 error 로그\n  한 줄로 드러낸다.\n- 루트/backend .env.example 에 EMBEDDING_ENABLED·EMBEDDING_SYNC_ENABLED·QDRANT_HOST·\n  UPSTAGE_API_KEY 를 꺼진 기본값과 한 줄 주석으로 추가했다.\n- infra/production.env.example 의 EMBEDDING_SYNC_ENABLED 주석에 최초 배포 절차를\n  명시했다 — sync 를 최소 한 번 켜서 백로그를 색인한 뒤에만 꺼야 한다는 것과,\n  색인 소요 시간 계산식(⌈행 수/30⌉ × 5분, 코드의 sync-batch-size·sync-interval-millis\n  실값을 인용).\n\n테스트: VectorStoreStartupInitializerTest(단위, 대역 스토어)와\nEmbeddingPropertiesTest(단위, Logback ListAppender 로 error 로그 1줄 확인) 를 추가했고,\n실서버 Qdrant 가 필요한 VectorStoreStartupInitializerIntegrationTest(@Tag(\"integration\"))\n를 218 의 기존 통합 테스트와 같은 패턴으로 추가했다 — sync 스케줄러를 아예 만들지\n않은 채 initializer 만으로 컬렉션이 생기는지, 그 뒤 첫 질의에도 스토어가 OFF 로\n래치되지 않는지 확인한다. ./gradlew test 273 passed, 0 failed.\n\ndocs/carebot/PROGRESS.md 갱신은 이 커밋에 없다 — 그 파일은 be-develop 라인에\n존재하지 않는다(git log --all 로 확인: [AI] 커밋에서만 만들어지고 고쳐졌다). 다른\n라인 소속 경로라 CLAUDE.md §25 에 따라 여기서 만들지 않았다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427"
+      ],
+      "short_id": "50c4e630",
+      "title": "[BE](infra) S15P11E102-308 의미 검색 컬렉션 생성을 동기화 스위치에서 분리 — 빈 검색보다 나쁜 것은 조용히 빈 검색인 상태다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/50c4e6306311a9171f075f0eb18b4b881129b89f"
+    }
+  ],
+  "created_at": "2026-08-04T21:06:06.911+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,7 +1,6 @@\n package com.ssafy.bomi.embedding.application;\n \n import com.ssafy.bomi.embedding.config.EmbeddingProperties;\n-import com.ssafy.bomi.vector.application.VectorStore;\n import org.slf4j.Logger;\n import org.slf4j.LoggerFactory;\n import org.springframework.boot.context.event.ApplicationReadyEvent;\n@@ -32,30 +31,36 @@ public class EmbeddingSyncScheduler {\n     private static final Logger log = LoggerFactory.getLogger(EmbeddingSyncScheduler.class);\n \n     private final EmbeddingSyncService syncService;\n-    private final VectorStore vectorStore;\n     private final EmbeddingProperties properties;\n \n-    public EmbeddingSyncScheduler(EmbeddingSyncService syncService, VectorStore vectorStore,\n+    public EmbeddingSyncScheduler(EmbeddingSyncService syncService,\n         EmbeddingProperties properties) {\n         this.syncService = syncService;\n-        this.vectorStore = vectorStore;\n         this.properties = properties;\n     }\n \n     /**\n-     * Prepares the store once the app is up.\n+     * Prepares the sync job once the app is up.\n      *\n-     * <p>{@code ApplicationReadyEvent} rather than {@code @PostConstruct}: creating a\n-     * collection is a network call, and a network call during bean construction turns a\n-     * temporarily unreachable Qdrant into a failed startup. The service must boot without\n-     * its derived index.</p>\n+     * <p><b>{@code ensureCollections()} used to be called here too (S15P11E102-218) — it no\n+     * longer is (S15P11E102-308).</b> This whole bean only exists when sync is switched on, but\n+     * search can be switched on without sync (that is the recommended demo-day shape), and\n+     * search needs the collections to exist regardless. Creating them from here would tie two\n+     * unrelated switches together, so that call moved to\n+     * {@code VectorStoreStartupInitializer}, which reacts to whether a Qdrant host is\n+     * configured instead. What stays here — marking stale rows after a model change — only\n+     * matters when this job actually runs to act on them, so it belongs with the switch that\n+     * gates the job.</p>\n+     *\n+     * <p>{@code ApplicationReadyEvent} rather than {@code @PostConstruct}: a network call\n+     * during bean construction turns a temporarily unreachable dependency into a failed\n+     * startup. The service must boot without its derived index.</p>\n      *\n      * <p>Marking rows stale after a model change costs nothing — no API calls, one UPDATE per\n      * table. The re-embedding then happens through the ordinary capped runs.</p>\n      */\n     @EventListener(ApplicationReadyEvent.class)\n     public void prepare() {\n-        vectorStore.ensureCollections();\n         syncService.markStaleAfterModelChange();\n         log.info(\"embedding sync scheduled every {}ms, at most {} billed calls per run\",\n             properties.getSyncIntervalMillis(), properties.getSyncBatchSize());\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/embedding/application/EmbeddingSyncScheduler.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/embedding/application/EmbeddingSyncScheduler.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,5 +1,8 @@\n package com.ssafy.bomi.embedding.config;\n \n+import jakarta.annotation.PostConstruct;\n+import org.slf4j.Logger;\n+import org.slf4j.LoggerFactory;\n import org.springframework.boot.context.properties.ConfigurationProperties;\n import org.springframework.stereotype.Component;\n \n@@ -16,6 +19,8 @@ import org.springframework.stereotype.Component;\n @ConfigurationProperties(prefix = \"bomi.embedding\")\n public class EmbeddingProperties {\n \n+    private static final Logger log = LoggerFactory.getLogger(EmbeddingProperties.class);\n+\n     /** Master switch. False means no calls are made at all, whatever else is set. */\n     private boolean enabled = false;\n \n@@ -151,4 +156,28 @@ public class EmbeddingProperties {\n     public boolean isUsable() {\n         return enabled && !apiKey.isBlank();\n     }\n+\n+    /**\n+     * Flags a passage/query model mix-up at startup (S15P11E102-308).\n+     *\n+     * <p><b>Why this needs its own check.</b> {@code EmbeddingClient}'s Javadoc already\n+     * explains that the two models are trained as a pair and mixing them does not throw — it\n+     * just returns slightly worse neighbours forever, with nothing in the system able to tell\n+     * anyone it happened. A typo'd env var (copy-pasting {@code UPSTAGE_QUERY_MODEL} into both\n+     * slots, say) would otherwise sit there silently degrading search quality until someone\n+     * happens to compare the two config values by hand.</p>\n+     *\n+     * <p>Package-private on purpose: production wiring only needs the {@code @PostConstruct}\n+     * to fire, and the test for it calls this method directly rather than booting Spring.</p>\n+     */\n+    @PostConstruct\n+    void validateModelPairing() {\n+        if (passageModel.equals(queryModel)) {\n+            log.error(\"bomi.embedding.passage-model and query-model are both '{}'. Upstage \"\n+                    + \"trains these as a pair; using the same model for both does not throw — \"\n+                    + \"it silently makes semantic search worse. Set them to the paired \"\n+                    + \"-passage / -query models (CLAUDE.md §8).\",\n+                passageModel);\n+        }\n+    }\n }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/embedding/config/EmbeddingProperties.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/embedding/config/EmbeddingProperties.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,68 @@\n+package com.ssafy.bomi.vector.application;\n+\n+import com.ssafy.bomi.vector.config.QdrantProperties;\n+import org.slf4j.Logger;\n+import org.slf4j.LoggerFactory;\n+import org.springframework.boot.context.event.ApplicationReadyEvent;\n+import org.springframework.context.event.EventListener;\n+import org.springframework.stereotype.Component;\n+\n+/**\n+ * Makes sure the Qdrant collections exist, independent of the embedding sync switch\n+ * (S15P11E102-308).\n+ *\n+ * <p><b>Why this bean exists at all.</b> Before this ticket, {@code ensureCollections()} was\n+ * only ever called from {@code EmbeddingSyncScheduler.prepare()}, and that whole bean is\n+ * conditional on {@code bomi.embedding.sync-enabled=true}. {@code production.env.example}\n+ * recommends running with sync disabled on demo day, assuming the collections already exist.\n+ * On a fresh deploy or a wiped Qdrant volume that assumption is false: nothing ever creates\n+ * them, the first real search upserts into a missing collection, and\n+ * {@code QdrantVectorStore.markUnreachable} latches semantic search off until restart — with\n+ * no exception surfacing, just quietly shallower answers.</p>\n+ *\n+ * <p><b>Why the condition is \"is a host configured\" and not \"is sync enabled.\"</b> Search and\n+ * sync are different concerns. If semantic search can run at all (a host is configured), the\n+ * collections it searches against must exist — whether or not the background reindex job is\n+ * running. Gating on the sync switch tied two unrelated decisions together.</p>\n+ *\n+ * <p><b>Why {@code ApplicationReadyEvent} and not {@code @PostConstruct}.</b> Same reasoning\n+ * {@code EmbeddingSyncScheduler} already used: creating a collection is a network call, and a\n+ * network call during bean construction can turn a temporarily unreachable Qdrant into a\n+ * failed application startup. The app must boot without its derived index.</p>\n+ */\n+@Component\n+public class VectorStoreStartupInitializer {\n+\n+    private static final Logger log = LoggerFactory.getLogger(VectorStoreStartupInitializer.class);\n+\n+    private final VectorStore vectorStore;\n+    private final QdrantProperties qdrantProperties;\n+\n+    public VectorStoreStartupInitializer(VectorStore vectorStore, QdrantProperties qdrantProperties) {\n+        this.vectorStore = vectorStore;\n+        this.qdrantProperties = qdrantProperties;\n+    }\n+\n+    /**\n+     * Ensures the {@code memory} and {@code conversation_summary} collections exist once the\n+     * app is up.\n+     *\n+     * <p>Skipped entirely when no Qdrant host is configured. {@code QdrantVectorStore.connect}\n+     * already logged that semantic search is off in that case; calling {@code ensureCollections}\n+     * here too would just repeat the same fact. This also means the check is safe on every test\n+     * and every developer boot with no Qdrant container running — nothing here does I/O unless\n+     * a host is set.</p>\n+     */\n+    @EventListener(ApplicationReadyEvent.class)\n+    public void ensureCollectionsOnStartup() {\n+        if (!qdrantProperties.isConfigured()) {\n+            return;\n+        }\n+        // ensureCollections() 자체도 store.isAvailable() 을 다시 확인한다(연결이 실제로\n+        // 됐는지는 QdrantVectorStore.connect 가 결정한다). 여기서는 \"해볼 가치가 있는가\"만\n+        // 판단하고, \"됐는가\"는 그 안에서 판단한다.\n+        vectorStore.ensureCollections();\n+        log.info(\"vector store collections ensured at startup (independent of \"\n+            + \"bomi.embedding.sync-enabled)\");\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/vector/application/VectorStoreStartupInitializer.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/vector/application/VectorStoreStartupInitializer.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,69 @@\n+package com.ssafy.bomi.embedding.config;\n+\n+import static org.assertj.core.api.Assertions.assertThat;\n+\n+import ch.qos.logback.classic.Level;\n+import ch.qos.logback.classic.Logger;\n+import ch.qos.logback.classic.spi.ILoggingEvent;\n+import ch.qos.logback.core.read.ListAppender;\n+import org.junit.jupiter.api.AfterEach;\n+import org.junit.jupiter.api.BeforeEach;\n+import org.junit.jupiter.api.DisplayName;\n+import org.junit.jupiter.api.Test;\n+import org.slf4j.LoggerFactory;\n+\n+/**\n+ * The passage/query model pairing guard (S15P11E102-308).\n+ *\n+ * <p>Mixing the two models does not throw anywhere in the call chain — {@code EmbeddingClient}'s\n+ * Javadoc says so explicitly. An error log at startup is the only signal this misconfiguration\n+ * ever produces, so the log line itself is the thing under test, not a return value or an\n+ * exception. That is why this attaches a Logback {@link ListAppender} directly to the logger\n+ * rather than asserting on a thrown exception.</p>\n+ */\n+class EmbeddingPropertiesTest {\n+\n+    private Logger logger;\n+    private ListAppender<ILoggingEvent> appender;\n+\n+    @BeforeEach\n+    void attachAppender() {\n+        logger = (Logger) LoggerFactory.getLogger(EmbeddingProperties.class);\n+        appender = new ListAppender<>();\n+        appender.start();\n+        logger.addAppender(appender);\n+    }\n+\n+    @AfterEach\n+    void detachAppender() {\n+        logger.detachAppender(appender);\n+    }\n+\n+    @Test\n+    @DisplayName(\"★ passage 모델과 query 모델이 같으면 기동 시 error 로그가 1줄 남는다\")\n+    void logsAnErrorWhenBothModelsAreTheSame() {\n+        EmbeddingProperties properties = new EmbeddingProperties();\n+        properties.setPassageModel(\"embedding-query\");\n+        properties.setQueryModel(\"embedding-query\");\n+\n+        // 실제로는 @PostConstruct 가 Spring 컨테이너에 의해 불린다. 여기서는 컨테이너를\n+        // 띄우지 않고 같은 메서드를 직접 호출한다 — 검증하려는 것은 로직이지 배선이 아니다.\n+        properties.validateModelPairing();\n+\n+        assertThat(appender.list)\n+            .filteredOn(event -> event.getLevel() == Level.ERROR)\n+            .as(\"모델이 같으면 error 로그가 정확히 한 줄이어야 한다\")\n+            .hasSize(1);\n+    }\n+\n+    @Test\n+    @DisplayName(\"모델이 다르면(정상 배선) 조용하다\")\n+    void staysQuietWhenTheModelsArePaired() {\n+        EmbeddingProperties properties = new EmbeddingProperties();\n+        // 기본값을 그대로 둔다: passage-model=\"embedding-passage\", query-model=\"embedding-query\".\n+\n+        properties.validateModelPairing();\n+\n+        assertThat(appender.list).isEmpty();\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/embedding/config/EmbeddingPropertiesTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/embedding/config/EmbeddingPropertiesTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,81 @@\n+package com.ssafy.bomi.vector.application;\n+\n+import static org.assertj.core.api.Assertions.assertThat;\n+\n+import com.ssafy.bomi.vector.config.QdrantProperties;\n+import java.util.List;\n+import java.util.UUID;\n+import org.junit.jupiter.api.DisplayName;\n+import org.junit.jupiter.api.Test;\n+\n+/**\n+ * The startup guard, with a fake store — no Qdrant needed (S15P11E102-308).\n+ *\n+ * <p>What this proves is narrower than the {@code integration}-tagged sibling test: only that\n+ * the initializer calls (or does not call) {@code ensureCollections()} depending on whether a\n+ * host is configured. Whether Qdrant actually creates the collections is a different question,\n+ * answered by {@code VectorStoreStartupInitializerIntegrationTest} against a real server.</p>\n+ */\n+class VectorStoreStartupInitializerTest {\n+\n+    @Test\n+    @DisplayName(\"★ 호스트가 설정돼 있으면 ensureCollections 를 부른다 (동기화 스위치와 무관)\")\n+    void callsEnsureCollectionsWhenHostIsConfigured() {\n+        RecordingVectorStore store = new RecordingVectorStore();\n+        QdrantProperties properties = new QdrantProperties();\n+        properties.setHost(\"localhost\");\n+\n+        new VectorStoreStartupInitializer(store, properties).ensureCollectionsOnStartup();\n+\n+        assertThat(store.ensureCollectionsCalls).isEqualTo(1);\n+    }\n+\n+    @Test\n+    @DisplayName(\"호스트가 비어 있으면 아무것도 하지 않는다\")\n+    void doesNothingWhenNoHostIsConfigured() {\n+        /*\n+         * QdrantVectorStore.connect() 가 이미 \"호스트 없음 = 의미 검색 OFF\" 를 기동 로그에\n+         * 남긴다. 여기서 다시 ensureCollections() 를 부르면 같은 사실을 두 번 알리는\n+         * 것도 문제지만, 더 중요한 것은 이 테스트가 증명하는 바다 — 개발 노트북처럼\n+         * Qdrant 컨테이너가 아예 없는 환경에서 이 빈이 네트워크 호출을 시도하지\n+         * 않는다는 것.\n+         */\n+        RecordingVectorStore store = new RecordingVectorStore();\n+        QdrantProperties properties = new QdrantProperties();\n+        // host 기본값은 \"\" — 명시적으로 다시 비워 의도를 드러낸다.\n+        properties.setHost(\"\");\n+\n+        new VectorStoreStartupInitializer(store, properties).ensureCollectionsOnStartup();\n+\n+        assertThat(store.ensureCollectionsCalls).isZero();\n+    }\n+\n+    /** Counts calls; never touches a network. */\n+    private static class RecordingVectorStore implements VectorStore {\n+        int ensureCollectionsCalls = 0;\n+\n+        @Override\n+        public void ensureCollections() {\n+            ensureCollectionsCalls++;\n+        }\n+\n+        @Override\n+        public void upsert(VectorCollection collection, UUID id, UUID seniorId, float[] vector) {\n+        }\n+\n+        @Override\n+        public List<VectorHit> search(VectorCollection collection, UUID seniorId,\n+            float[] queryVector, int limit) {\n+            return List.of();\n+        }\n+\n+        @Override\n+        public void delete(VectorCollection collection, UUID id) {\n+        }\n+\n+        @Override\n+        public boolean isAvailable() {\n+            return false;\n+        }\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/vector/application/VectorStoreStartupInitializerTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/vector/application/VectorStoreStartupInitializerTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,141 @@\n+package com.ssafy.bomi.vector.infrastructure;\n+\n+import static org.assertj.core.api.Assertions.assertThat;\n+import static org.junit.jupiter.api.Assumptions.abort;\n+\n+import com.ssafy.bomi.vector.application.VectorCollection;\n+import com.ssafy.bomi.vector.application.VectorStore.VectorHit;\n+import com.ssafy.bomi.vector.application.VectorStoreStartupInitializer;\n+import com.ssafy.bomi.vector.config.QdrantProperties;\n+import java.util.List;\n+import java.util.UUID;\n+import org.junit.jupiter.api.AfterAll;\n+import org.junit.jupiter.api.BeforeAll;\n+import org.junit.jupiter.api.DisplayName;\n+import org.junit.jupiter.api.Tag;\n+import org.junit.jupiter.api.Test;\n+\n+/**\n+ * Collection creation split from the sync switch, against a real server (S15P11E102-308).\n+ * <b>No API cost.</b>\n+ *\n+ * <p><b>What this proves that {@code QdrantVectorStoreIntegrationTest} does not.</b> That test\n+ * calls {@code store.ensureCollections()} directly in {@code @BeforeAll} — it was never\n+ * exercising the question this ticket is about, which is <em>who calls it in production</em>.\n+ * Before this ticket the only caller was {@code EmbeddingSyncScheduler.prepare()}, gated by\n+ * {@code bomi.embedding.sync-enabled=true}. This test never touches that scheduler at all — it\n+ * starts from an empty collection state and only calls {@link VectorStoreStartupInitializer},\n+ * the same way {@code ApplicationReadyEvent} would with sync disabled — and shows the\n+ * collections still get created.</p>\n+ *\n+ * <p>Same package as {@code QdrantVectorStoreIntegrationTest} on purpose: both need\n+ * {@code QdrantVectorStore.connect()} / {@code disconnect()}, which are package-private so\n+ * production code cannot call them outside the {@code @PostConstruct} / {@code @PreDestroy}\n+ * lifecycle.</p>\n+ *\n+ * <p>Run with:</p>\n+ *\n+ * <pre>QDRANT_HOST=localhost ./gradlew integrationTest</pre>\n+ *\n+ * <p>Same reasoning as the sibling test for why this is tagged and excluded from\n+ * {@code ./gradlew test}: Qdrant has no embedded mode, and not every developer machine here has\n+ * Docker for Testcontainers. When {@code QDRANT_HOST} is unset this aborts loudly rather than\n+ * passing — a skipped test that reports green is how an unverified completion condition gets\n+ * ticked off.</p>\n+ */\n+@Tag(\"integration\")\n+@DisplayName(\"컬렉션 생성이 동기화 스위치와 분리되어 있다 (S15P11E102-308)\")\n+class VectorStoreStartupInitializerIntegrationTest {\n+\n+    /** 4096 — the number that made pgvector impossible and this store necessary. */\n+    private static final int DIMENSIONS = 4096;\n+\n+    private static QdrantVectorStore store;\n+    private static VectorStoreStartupInitializer initializer;\n+\n+    @BeforeAll\n+    static void connect() {\n+        String host = System.getProperty(\"bomi.test.qdrant.host\", \"\");\n+        if (host.isBlank()) {\n+            abort(\"QDRANT_HOST 가 없습니다. 이 테스트는 실제 Qdrant 를 요구합니다 \"\n+                + \"(QDRANT_HOST=localhost ./gradlew integrationTest). \"\n+                + \"건너뛴 것을 통과로 읽지 마십시오.\");\n+        }\n+\n+        QdrantProperties properties = new QdrantProperties();\n+        properties.setHost(host);\n+        properties.setGrpcPort(Integer.parseInt(\n+            System.getProperty(\"bomi.test.qdrant.grpcPort\", \"6334\")));\n+        properties.setDimensions(DIMENSIONS);\n+        // 실제 서버 왕복은 로컬 인메모리보다 느리다. 턴 예산용 1.5초를 그대로 쓰면\n+        // 첫 컬렉션 생성에서 간헐적으로 터진다.\n+        properties.setTimeoutMillis(10_000);\n+\n+        store = new QdrantVectorStore(properties);\n+        store.connect();\n+        // ★ 여기서 store.ensureCollections() 를 직접 부르지 않는다. 이 테스트가\n+        //   확인하려는 것이 정확히 \"EmbeddingSyncScheduler 없이도 컬렉션이 생기는가\"\n+        //   이기 때문이다 — 직접 부르면 그 질문 자체를 우회하게 된다.\n+        initializer = new VectorStoreStartupInitializer(store, properties);\n+    }\n+\n+    @AfterAll\n+    static void disconnect() {\n+        if (store != null) {\n+            store.disconnect();\n+        }\n+    }\n+\n+    @Test\n+    @DisplayName(\n+        \"★ EMBEDDING_SYNC_ENABLED=false 를 흉내내도(스케줄러 없이도) 컬렉션 2개가 생긴다\")\n+    void collectionsAreCreatedWithoutTheSyncScheduler() {\n+        /*\n+         * ★★ 이 티켓의 출발점이다. 308 이전에는 ensureCollections() 를 부르는 유일한\n+         *    경로가 sync-enabled=true 일 때만 존재하는 EmbeddingSyncScheduler 뿐이었다.\n+         *    그 빈을 아예 만들지 않고(이 테스트가 하는 그대로) initializer 만으로\n+         *    컬렉션이 생기는지 확인한다.\n+         */\n+        initializer.ensureCollectionsOnStartup();\n+\n+        UUID senior = UUID.randomUUID();\n+        UUID id = UUID.randomUUID();\n+        for (VectorCollection collection : VectorCollection.values()) {\n+            store.upsert(collection, id, senior, unitVector(0));\n+            List<VectorHit> hits = store.search(collection, senior, unitVector(0), 1);\n+            assertThat(hits)\n+                .as(\"%s 컬렉션이 존재해야 업서트가 검색으로 돌아온다\", collection.collectionName())\n+                .isNotEmpty();\n+            store.delete(collection, id);\n+        }\n+    }\n+\n+    @Test\n+    @DisplayName(\"★ 컬렉션이 준비된 뒤 첫 질의를 보내도 스토어가 OFF 로 래치되지 않는다\")\n+    void theStoreDoesNotLatchOffAfterTheFirstRealQuery() {\n+        /*\n+         * ★★ 컬렉션이 없는 채로 upsert 를 보내면 QdrantVectorStore.markUnreachable 이\n+         *    reachable=false 로 래치하고, 재시작 전까지 의미 검색이 영구히 꺼진다 —\n+         *    이것이 308 배경 설명의 \"첫 질의가 조용히 스토어를 꺼뜨린다\"는 증상이다.\n+         *    이 테스트는 그 증상이 재현되지 않는다는 것을 보인다.\n+         */\n+        initializer.ensureCollectionsOnStartup();\n+\n+        UUID senior = UUID.randomUUID();\n+        UUID id = UUID.randomUUID();\n+        store.upsert(VectorCollection.MEMORY, id, senior, unitVector(0));\n+        store.search(VectorCollection.MEMORY, senior, unitVector(0), 1);\n+        store.delete(VectorCollection.MEMORY, id);\n+\n+        assertThat(store.isAvailable())\n+            .as(\"컬렉션이 없었다면 위 upsert 가 실패해 markUnreachable 이 이미 래치했을 것이다\")\n+            .isTrue();\n+    }\n+\n+    /** A unit vector along one axis. Free, deterministic, and 4096 long. */\n+    private static float[] unitVector(int axis) {\n+        float[] vector = new float[DIMENSIONS];\n+        vector[axis] = 1.0f;\n+        return vector;\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/vector/infrastructure/VectorStoreStartupInitializerIntegrationTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/vector/infrastructure/VectorStoreStartupInitializerIntegrationTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -8,3 +8,13 @@ MQTT_BROKER_PORT=1883\n MQTT_USERNAME=change-me\n MQTT_PASSWORD=change-me\n BACKEND_PORT=8080\n+\n+# 의미 검색 (S15P11E102-218/308). 넷 다 기본 꺼짐 — 과금 API 라 명시적으로 켠다.\n+EMBEDDING_ENABLED=false\n+# 배경 재색인 잡. 최초 1회는 켜서 컬렉션을 채운 뒤 꺼야 한다 (infra/production.env.example 참고).\n+EMBEDDING_SYNC_ENABLED=false\n+# 비우면 의미 검색이 꺼진 채로 뜬다. docker-compose 의 qdrant 서비스를 쓰면 보통 localhost.\n+QDRANT_HOST=\n+# 비우면 EMBEDDING_ENABLED=true 여도 임베딩을 만들 수 없다.\n+UPSTAGE_API_KEY=\n+\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/.env.example",
+      "old_path": "backend/.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -48,6 +48,25 @@ EMBEDDING_ENABLED=false\n #\n # 시연 중에는 false 로 두십시오. 질의 임베딩(발화 1건당 1회)만 돌고, 백로그를 훑는\n # 배치가 동시에 돌지 않습니다.\n+#\n+# ★★ 전제 (S15P11E102-308) — false 로 시연에 들어가도 되는 것은 딱 한 번, sync 를\n+#    켠 채로 기동해서 기존 memory/conversation_summary 백로그의 초기 색인을 끝낸\n+#    뒤뿐입니다. 컬렉션(memory, conversation_summary) 자체는 QDRANT_HOST 가 설정돼\n+#    있으면 이 스위치와 무관하게 기동 시 자동으로 생깁니다(VectorStoreStartupInitializer,\n+#    S15P11E102-308). 하지만 \"컬렉션이 있다\"와 \"그 안에 벡터가 들어 있다\"는 다른\n+#    얘기입니다 — 기존에 쌓인 기억·요약을 실제로 벡터로 채우는 것은 이 sync 잡의\n+#    역할이라서, 한 번도 켜지 않고 배포하면 검색은 계속 빈 컬렉션을 상대로 돌고\n+#    아무것도 찾지 못합니다(예외는 안 남고 결과만 늘 비어 있습니다).\n+#\n+#    색인 소요 시간 ≈ ⌈밀린 행 수 / EMBEDDING_SYNC_BATCH_SIZE(=30)⌉ × 5분\n+#    (sync-interval-millis 기본값 300000ms = 5분. 첫 실행도 기동 직후가 아니라\n+#    이 5분 뒤에 시작합니다 — initialDelay 를 interval 과 같은 값으로 씁니다.)\n+#    예: 밀린 행 200건 → ⌈200/30⌉ = 7회 × 5분 ≈ 35분.\n+#\n+#    순서: sync 를 true 로 기동 → 위 시간만큼 기다려 백로그가 SYNCED 로 바뀌는지\n+#    로그(embedding sync: N memories, M summaries indexed...)로 확인 → 그제서야\n+#    false 로 내리고 재기동. 이 순서를 건너뛰면 \"검색이 켜져 있는데 아무것도 안\n+#    나온다\"는 증상만 남고 원인은 로그를 뒤져야 보입니다.\n EMBEDDING_SYNC_ENABLED=false\n \n # 한 실행에 과금되는 호출 수의 상한. 튜닝 값이 아니라 지출 상한입니다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -14,3 +14,12 @@ MQTT_PASSWORD=change-me\n BACKEND_PORT=8080\n FRONTEND_PORT=5173\n \n+# 의미 검색 (S15P11E102-218/308). 넷 다 기본 꺼짐 — 과금 API 라 명시적으로 켠다.\n+EMBEDDING_ENABLED=false\n+# 배경 재색인 잡. 최초 1회는 켜서 컬렉션을 채운 뒤 꺼야 한다 (infra/production.env.example 참고).\n+EMBEDDING_SYNC_ENABLED=false\n+# 비우면 의미 검색이 꺼진 채로 뜬다. docker-compose 의 qdrant 서비스를 쓰면 보통 localhost.\n+QDRANT_HOST=\n+# 비우면 EMBEDDING_ENABLED=true 여도 임베딩을 만들 수 없다.\n+UPSTAGE_API_KEY=\n+\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": ".env.example",
+      "old_path": ".env.example",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "50c4e6306311a9171f075f0eb18b4b881129b89f",
+  "id": 2129344,
+  "merge_request_id": 921885,
+  "patch_id_sha": "3027b650884f96066857c04f77eec46d85c26a90",
+  "real_size": "9",
+  "start_commit_sha": "3807f68dc13363cc1e4943ac6e477926ea72da5b",
+  "state": "collected"
+}

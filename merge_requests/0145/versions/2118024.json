@@ -1,0 +1,73 @@
+{
+  "base_commit_sha": "6b0fe370103cff0be44437a459ea194d24ccecd8",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-02T17:40:34.000+09:00",
+      "committed_date": "2026-08-02T17:40:34.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-02T17:40:34.000+09:00",
+      "extended_trailers": {},
+      "id": "470de57817ad5b214a33b0a660276b8eac5f7c2c",
+      "message": "feat: 어르신 프로필 조회 API 구현 (GET /api/v1/elders/profile)\n\n- app_user 기반 기본정보(이름·호칭·동의·시간대·온보딩·대화설정) 반환\n- 스키마에 없는 건강정보·생년월일 등은 제외\n\nS15P11E102-229\n",
+      "parent_ids": [
+        "6b0fe370103cff0be44437a459ea194d24ccecd8"
+      ],
+      "short_id": "470de578",
+      "title": "feat: 어르신 프로필 조회 API 구현 (GET /api/v1/elders/profile)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/470de57817ad5b214a33b0a660276b8eac5f7c2c"
+    }
+  ],
+  "created_at": "2026-08-02T23:13:46.597+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,27 @@\n+package com.ssafy.bomi.user.web.dto;\n+\n+import java.util.Map;\n+\n+/**\n+ * 어르신 프로필 조회 DTO (기본정보). app_user 컬럼을 그대로 미러링한다.\n+ * 표시값 변환은 FE 매퍼가 담당(계약퍼스트).\n+ *\n+ * <p>주의: 건강정보(질환·알레르기 등)와 생년월일·성별·전화·주소는 app_user 스키마에 없어 포함하지 않는다.\n+ * {@code conversationPreferences} 는 jsonb 원본(예: speechRate/volume/repeatWhenUnclear).</p>\n+ */\n+public record ElderProfileDto(\n+        String id,\n+        String userType,\n+        String name,\n+        String preferredName,\n+        String onboardingStatus,\n+        String timeZone,\n+        String status,\n+        String personalizationConsentStatus,\n+        String healthDataConsentStatus,\n+        String scheduleConsentStatus,\n+        String guardianSharingConsentStatus,\n+        Map<String, Object> conversationPreferences,\n+        String createdAt,\n+        String updatedAt) {\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/user/web/dto/ElderProfileDto.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/user/web/dto/ElderProfileDto.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,26 @@\n+package com.ssafy.bomi.user.web;\n+\n+import com.ssafy.bomi.user.web.dto.ElderProfileDto;\n+import org.springframework.web.bind.annotation.GetMapping;\n+import org.springframework.web.bind.annotation.RequestMapping;\n+import org.springframework.web.bind.annotation.RestController;\n+\n+/**\n+ * 어르신 프로필(기본정보) 조회 API. 단일 어르신 전제(P0)라 경로에 elderId 없음.\n+ * 접두: {@code /api/v1/elders/profile} (FE API_ENDPOINTS.elderProfile 과 일치).\n+ */\n+@RestController\n+@RequestMapping(\"/api/v1/elders\")\n+public class ElderProfileController {\n+\n+    private final ElderProfileService service;\n+\n+    public ElderProfileController(ElderProfileService service) {\n+        this.service = service;\n+    }\n+\n+    @GetMapping(\"/profile\")\n+    public ElderProfileDto getProfile() {\n+        return service.getProfile();\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/user/web/ElderProfileController.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/user/web/ElderProfileController.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,50 @@\n+package com.ssafy.bomi.user.web;\n+\n+import com.ssafy.bomi.user.domain.AppUser;\n+import com.ssafy.bomi.user.repository.AppUserRepository;\n+import com.ssafy.bomi.user.web.dto.ElderProfileDto;\n+import java.time.OffsetDateTime;\n+import org.springframework.stereotype.Service;\n+import org.springframework.transaction.annotation.Transactional;\n+\n+/** 어르신 프로필(기본정보) 조회 서비스. 단일 어르신 전제(P0). */\n+@Service\n+public class ElderProfileService {\n+\n+    private static final String SENIOR_USER_TYPE = \"SENIOR\";\n+\n+    private final AppUserRepository appUserRepository;\n+\n+    public ElderProfileService(AppUserRepository appUserRepository) {\n+        this.appUserRepository = appUserRepository;\n+    }\n+\n+    @Transactional(readOnly = true)\n+    public ElderProfileDto getProfile() {\n+        AppUser senior = appUserRepository.findFirstByUserType(SENIOR_USER_TYPE)\n+                .orElseThrow(() -> new IllegalStateException(\"등록된 어르신이 없습니다.\"));\n+        return new ElderProfileDto(\n+                senior.getId().toString(),\n+                senior.getUserType(),\n+                senior.getName(),\n+                senior.getPreferredName(),\n+                name(senior.getOnboardingStatus()),\n+                senior.getTimeZone(),\n+                name(senior.getStatus()),\n+                name(senior.getPersonalizationConsentStatus()),\n+                name(senior.getHealthDataConsentStatus()),\n+                name(senior.getScheduleConsentStatus()),\n+                name(senior.getGuardianSharingConsentStatus()),\n+                senior.getConversationPreferences(),\n+                iso(senior.getCreatedAt()),\n+                iso(senior.getUpdatedAt()));\n+    }\n+\n+    private static String name(Enum<?> value) {\n+        return value == null ? null : value.name();\n+    }\n+\n+    private static String iso(OffsetDateTime value) {\n+        return value == null ? null : value.toString();\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/user/web/ElderProfileService.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/user/web/ElderProfileService.java",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "470de57817ad5b214a33b0a660276b8eac5f7c2c",
+  "id": 2118024,
+  "merge_request_id": 918155,
+  "patch_id_sha": "785f562feb17c1e092ea1b07b40f586aaf0af097",
+  "real_size": "3",
+  "start_commit_sha": "958fed0c5f8cb34e2e2632b567a6ad73d54c166b",
+  "state": "collected"
+}

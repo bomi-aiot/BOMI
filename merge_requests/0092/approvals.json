@@ -1,0 +1,20 @@
+{
+  "approved": true,
+  "approved_by": [
+    {
+      "approved_at": "2026-07-30T12:19:22.165+09:00",
+      "user": {
+        "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+        "id": 30869,
+        "locked": false,
+        "name": "우동균",
+        "public_email": "",
+        "state": "active",
+        "username": "wdg0434",
+        "web_url": "https://lab.ssafy.com/wdg0434"
+      }
+    }
+  ],
+  "user_can_approve": true,
+  "user_has_approved": false
+}

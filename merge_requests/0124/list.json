@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-02T14:35:35.264+09:00",
+  "description": "## 📌 작업 내용\n- 가디언 웹 P1 나머지 화면(일정·복약·기억)의 백엔드 API를 구현했습니다.\n- 신규 DB 마이그레이션 0건 — 기존 care_record/memory 스키마 위에 웹 계층만 추가했습니다.\n\n## 🔍 주요 변경 사항\n- 일정·복약 조회: `GET /api/v1/care-records/{schedules|medications|medication-responses}`\n- 일정·복약 쓰기: 복약 등록/수정/상태·알림 토글/삭제, 일정 등록/수정\n- 기억 조회: `GET /api/v1/memories`\n- care/web: CareRecordQueryService(조회) + CareRecordCommandService(쓰기) + DTO/공유 매퍼\n- memory/web: MemoryQueryService(조회)\n- CareRecord.assignParent 추가(복약-스케줄 부모연결), CareRecordRepository.findByParentRecordId\n\n## 🧪 테스트 내용\n- [x] 로컬 테스트 완료\n- [x] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인 (./gradlew compileJava)\n\n## 📷 스크린샷\n<!-- 서버 API라 화면 변경 없음 -->\n\n## ✅ 리뷰 요청 사항\n- 복약 등록 시 약(MEDICATION)–스케줄(MEDICATION_SCHEDULE) 부모연결(assignParent) 로직\n- care_record.details(jsonb) 키 매핑이 계약 문서와 일치하는지\n- 스키마 제약으로 제외한 범위(프로필 건강정보/기억 생성·수정/복약 PAUSED)가 타당한지\n\n## 📝 참고 사항\n- 프로필 건강정보: 대응 테이블 없음 → 미구현(목업 유지)\n- 기억 생성·수정: memory content 불변 + 확인(confirmation) 흐름이 정석 → 조회만 구현\n- 복약 PAUSED: care_record에 없어 CANCELLED로 매핑\n\nCloses S15P11E102-224",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917708,
+  "iid": 124,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "7e1937e6b45c7ce832f47be6254694b0e6f086a7",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-02T14:36:05.646+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-02T14:35:40.845+09:00",
+  "project_id": 1373900,
+  "reference": "!124",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!124",
+    "relative": "!124",
+    "short": "!124"
+  },
+  "reviewers": [],
+  "sha": "6406e7b3f6485a6a833988cac5fb2eafb45c9d6b",
+  "should_remove_source_branch": true,
+  "source_branch": "be/feat/S15P11E102-224-care-records-api",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "d425a7d6b5d29b466a346100a7c3789964bdd77e",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE] S15P11E102-224 돌봄기록·기억 조회/쓰기 API",
+  "updated_at": "2026-08-02T14:36:05.852+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/124",
+  "work_in_progress": false
+}

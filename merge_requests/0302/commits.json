@@ -1,0 +1,78 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T02:36:57.000+09:00",
+    "committed_date": "2026-08-10T02:36:57.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T02:36:57.000+09:00",
+    "extended_trailers": {},
+    "id": "e86cd5d3c886893c9211df41cd50c027e90ef48b",
+    "message": "[BE] (시연 임시) 대화 기억을 보호자에게 공개 - 시연 후 revert\n",
+    "parent_ids": [
+      "8c891d1f7c07b76a36da8fdc96160297f3a55d4b"
+    ],
+    "short_id": "e86cd5d3",
+    "title": "[BE] (시연 임시) 대화 기억을 보호자에게 공개 - 시연 후 revert",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e86cd5d3c886893c9211df41cd50c027e90ef48b"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T02:30:59.000+09:00",
+    "committed_date": "2026-08-10T02:30:59.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T02:30:59.000+09:00",
+    "extended_trailers": {},
+    "id": "8c891d1f7c07b76a36da8fdc96160297f3a55d4b",
+    "message": "[AI] 추출 flush 주기를 600초에서 60초로\n\n실측이 기존 전제(\"어제 이야기가 오늘 기억이 되어도 된다\")를 깼다. 대화 중 큐\n유입이 1.22행/분인데(2026-08-09 두 세션: 18행/14.4분, 41행/33.6분) 배출은\n배치 5행/600초 = 0.5행/분이다. 유입이 2.4배라 큐가 단조 증가하고 세션이 끝나면\n그대로 남는다 — 실제로 49행이 갇힌 채 memory 로 한 건도 가지 못했다.\n'늦게 기억됨'이 아니라 '영영 기억 안 됨'이었다.\n\n60초면 배출 5행/분으로 유입을 앞선다. 총 LLM 호출 수는 늘지 않는다 — 배치 5는\n상한이지 고정비가 아니고 대기 행이 있는 만큼만 부른다.\n\nCONTRACT_TICK_INTERVAL_SEC(온보딩·재질의 600초)은 건드리지 않는다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "cc2e0e5e1d25aeae2311f96952555211bb151fb4"
+    ],
+    "short_id": "8c891d1f",
+    "title": "[AI] 추출 flush 주기를 600초에서 60초로",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8c891d1f7c07b76a36da8fdc96160297f3a55d4b"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T00:26:20.000+09:00",
+    "committed_date": "2026-08-10T00:26:20.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T00:26:20.000+09:00",
+    "extended_trailers": {},
+    "id": "cc2e0e5e1d25aeae2311f96952555211bb151fb4",
+    "message": "[BE] DB 뷰어에 리허설 리셋 버튼 추가\n\n① 시나리오 상태 리셋 — scripts/dev/reset-demo.sql 과 같은 네 문장. 행은 지우지 않는다.\n② 테스트 잔여 삭제 — 미리보기로 행 수를 보여준 뒤에만 삭제 버튼이 나타나는 2단계 확인.\n\n이 DB 에는 FK 가 하나도 없어(실측) 삭제가 연쇄되지도 차단되지도 않는다. 그래서\n부모·자식(conversation·message·summary)을 목록에서 직접 짝지어 지우고, 보호 테이블\n목록을 임포트 시점에 검사한다. 어르신 기억(memory·fact_candidate)과 복약 시드\n(care_record 의 MEDICATION*)는 삭제 대상에서 제외 — 지우면 시연이 불가능해진다.\n\n읽기 전용은 기본값으로 남기고 리셋 호출에만 writable=True 로 연다.\n\n같은 SQL 이 reset-demo.sql 과 여기 두 곳에 있는 것은 도커 빌드 컨텍스트 제약 때문이다.\n복붙은 반드시 갈라지므로 테스트가 두 곳을 대조한다 — 정본을 고치면 테스트가 먼저 깨진다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "f825fef8a4ac458a1c15a28467357e873e5799b5"
+    ],
+    "short_id": "cc2e0e5e",
+    "title": "[BE] DB 뷰어에 리허설 리셋 버튼 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/cc2e0e5e1d25aeae2311f96952555211bb151fb4"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-09T23:24:21.000+09:00",
+    "committed_date": "2026-08-09T23:46:58.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-09T23:46:58.000+09:00",
+    "extended_trailers": {},
+    "id": "f825fef8a4ac458a1c15a28467357e873e5799b5",
+    "message": "[BE] DB 실시간 뷰어 추가 (/db-viewer)\n\n모든 테이블의 모든 컬럼을 가로 스크롤 없이 한 화면에 펼쳐 보는 Streamlit 도구.\ninformation_schema 를 매 새로고침마다 읽으므로 마이그레이션으로 테이블이 늘어도\n앱을 고칠 필요가 없다. 연결은 default_transaction_read_only 로 읽기 전용 고정.\n\noperator-console 과 같은 배선을 따른다 — nginx basic auth + 루프백 전용,\nbackend-net 으로 Postgres 직결(백엔드 API 로는 전체 스키마를 볼 수 없다).\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "041a3f624c88da888786e00d4387b9f33db78a3d"
+    ],
+    "short_id": "f825fef8",
+    "title": "[BE] DB 실시간 뷰어 추가 (/db-viewer)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f825fef8a4ac458a1c15a28467357e873e5799b5"
+  }
+]

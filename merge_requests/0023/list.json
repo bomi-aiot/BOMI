@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+      "id": 30876,
+      "locked": false,
+      "name": "조은채",
+      "public_email": null,
+      "state": "active",
+      "username": "gcodms56",
+      "web_url": "https://lab.ssafy.com/gcodms56"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-22T12:15:12.469+09:00",
+  "description": "## 📌 작업 내용\n\n* 구현 시 기록 문서 : [\\[마일스톤-M1\\]](https://app.notion.com/p/M1-3a17b8739cc680f8a894c28f9366e2b9?source=copy_link)\n* 향후 조이스틱 기반 주행 제어를 구현하기 위한 ROS 2 주행 명령 인터페이스를 구성했습니다.\n* 실제 모터 하드웨어 없이도 `/cmd_vel` 메시지의 발행과 수신을 확인할 수 있도록 Mock 모터 드라이버를 구현했습니다.\n* 키보드 입력을 `Twist` 메시지로 변환하는 Teleop 노드를 구현하고, Mock 드라이버 및 turtlesim을 통해 동작을 검증했습니다.\n\n## 🔍 주요 변경 사항\n\n* `/bomi/status` 토픽을 주기적으로 발행하는 상태 확인 노드 추가\n* `/cmd_vel`을 구독하고 수신한 선속도와 각속도를 출력하는 Mock 모터 드라이버 추가\n* 키보드 입력을 `/cmd_vel` 주행 명령으로 변환하는 Teleop 노드 추가\n* 전진, 후진, 좌·우 회전 및 대각선 이동 명령 지원\n* 정지 및 종료 시 속도가 0인 `Twist` 메시지 발행\n* 각 노드를 `ros2 run`으로 실행할 수 있도록 진입점 등록\n\n## 🧪 테스트 내용\n\n### 1. 상태 토픽 통신 확인\n\n* `status_publisher` 실행 후 별도 터미널에서 `/bomi/status` 토픽 수신 확인\n* `bomi is ready` 메시지가 1초 간격으로 발행되는지 확인\n\n### 2. Mock 모터 드라이버 단독 검증\n\n실제 모터 없이 `/cmd_vel` 명령을 정상적으로 수신하는지 확인했습니다.\n\n* 한 터미널에서 `mock_motor_driver` 실행\n* 다른 터미널에서 `ros2 topic pub`으로 테스트용 `Twist` 메시지 발행\n* Mock 드라이버 로그에서 다음 값의 수신 여부 확인\n  * 주행 명령: `linear.x=0.20`, `angular.z=0.50`\n  * 정지 명령: `linear.x=0.00`, `angular.z=0.00`\n\n### 3. 키보드 Teleop 연동 검증\n\n* 한 터미널에서 `mock_motor_driver` 실행\n* 다른 터미널에서 `keyboard_teleop` 실행\n* 키보드 입력에 대응하는 선속도와 각속도가 `/cmd_vel`로 발행되고 Mock 드라이버에서 수신되는지 확인\n* Space 및 종료 입력 시 정지 명령이 수신되는지 확인\n\n### 4. turtlesim 주행 검증\n\n* `keyboard_teleop`의 `/cmd_vel`을 `/turtle1/cmd_vel`로 remap\n* 키보드 입력에 따라 거북이의 직진, 후진 및 회전 동작이 반영되는지 확인\n\n`ros2 run bomi_core keyboard_teleop \\\n  --ros-args \\\n  -r /cmd_vel:=/turtle1/cmd_vel`\n\n* ROS 2 워크스페이스 빌드 성공\n* 상태 토픽 발행 및 수신 확인\n* 수동 `/cmd_vel` 발행과 Mock 드라이버 수신 확인\n* 키보드 Teleop과 Mock 드라이버 연동 확인\n* turtlesim 주행 동작 확인\n* 실제 로봇 모터 구동 테스트\n\n## 📷 스크린샷\n\n* Mock 드라이버의 `/cmd_vel` 수신 로그\n\n  ![image.png](/uploads/681e5dbe8029dec309b169cb90433a77/image.png){width=881 height=600}\n* 키보드 입력에 따른 turtlesim 주행 결과\n\n  ![image.png](/uploads/6c470b0d15f7ad56f62b9ddfbadf3720/image.png){width=569 height=600}\n\n## ✅ 리뷰 요청 사항\n\n* 키보드 입력과 `Twist` 선속도·각속도 매핑이 적절한지 확인 부탁드립니다.\n* 향후 키보드 입력을 조이스틱 입력으로 교체할 때 재사용할 `/cmd_vel` 인터페이스 구성이 적절한지 확인 부탁드립니다.\n* 종료 및 예외 발생 시 정지 명령을 발행하는 흐름이 안전한지 검토 부탁드립니다.\n\n## 📝 참고 사항\n\n* Mock 모터 드라이버는 실제 모터를 구동하지 않고 `/cmd_vel` 메시지의 수신 결과만 로그로 출력합니다.\n* 현재 MR의 검증 범위는 주행 명령 생성과 ROS 2 토픽 전달, 시뮬레이터 동작까지입니다.\n* 실제 로봇 제어를 위해서는 `/cmd_vel`을 모터 제어 신호로 변환하는 하드웨어 드라이버 또는 MCU 연동 노드가 추가로 필요합니다.\n* 이후 MR에서 키보드 입력을 조이스틱 입력으로 변경한 제어 기능을 추가할 예정입니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 906953,
+  "iid": 23,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-22T15:01:22.286+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-22T12:15:13.832+09:00",
+  "project_id": 1373900,
+  "reference": "!23",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!23",
+    "relative": "!23",
+    "short": "!23"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "7a967d3962fe26b41071c6040904161aede67a3e",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-42-keyboard-teleop",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "8ce2c7b697637e3c0813a22894cee13d394e68b0",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT] (ROS 2) S15P11E102-42 키보드 기반 주행 명령 발행 및 Mock 드라이버 검증",
+  "updated_at": "2026-07-22T15:01:22.506+09:00",
+  "upvotes": 0,
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/23",
+  "work_in_progress": false
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "9d593dca25ac349317d2d1966fb1b5a97ad7e2be",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit 6072256cc10d43f044edcfd1bbc83f0976cbf2bf",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T09:08:38.320+09:00",
+        "id": 2724098,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922272,
+        "noteable_iid": 200,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T09:08:38.328+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "217b5a00ddf31acbe65aa0b3dad1de58b1cab5ba",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:07:43.604+09:00",
+        "id": 2729912,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922272,
+        "noteable_iid": 200,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:07:43.611+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

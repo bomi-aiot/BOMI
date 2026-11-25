@@ -1,0 +1,247 @@
+[
+  {
+    "id": "cde7075f96d01a77d44483551e6d19a32e3fa99f",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "requested review from @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T13:58:52.971+09:00",
+        "id": 2676962,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907730,
+        "noteable_iid": 42,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T13:58:52.974+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "82be0ee46896ee952a449bcb3f948ee05a13336e",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T13:58:52.994+09:00",
+        "id": 2676963,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907730,
+        "noteable_iid": 42,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T13:58:53.002+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "34cee4f04228031eaddb94371e73534b96144e38",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 14 commits\n\n<ul><li>52dd489e...d45dc447 - 13 commits from branch <code>be-develop</code></li><li>e87de627 - merge: develop 브랜치 충돌 해결</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/42/diffs?diff_id=2087894&start_sha=52dd489eac270373affcec7b72529508fe699c22)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T14:25:05.465+09:00",
+        "id": 2677055,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907730,
+        "noteable_iid": 42,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T14:25:05.470+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "bc70ae5969a73040a330baaea6ee37429fa8057c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "## 초기 설문을 별도 테이블 없이 기존 8개 테이블에 분해 저장하는 방향의 적절성\n\n## 2. 현재 ERD에 추가로 필요한 구조\n\n현재 ERD에는 `app_user.onboarding_status`는 있지만, 12개 문항별 답변과 처리 상태를 장기 관리할 구조가 부족합니다.\n\n최소 두 개 구조가 필요합니다.\n\n### `onboarding_session`\n\n한 번의 초기 설문 전체를 나타냅니다.\n\n`id\nelder_id\nrobot_id\nquestion_set_version\nstatus\ncurrent_question_code\nstarted_at\ncompleted_at\ncreated_at\nupdated_at`\n\n상태:\n\n`NOT_STARTED\nIN_PROGRESS\nCOMPLETED\nDECLINED`\n\n### `onboarding_answer`\n\n12개 문항 각각의 응답과 AI 처리 결과입니다.\n\n`id\nsession_id\nquestion_code\nclient_event_id\nanswer_summary\ntranscript_excerpt\nstt_confidence\nextraction_jsonb\nai_confidence\nverification_status\nneeds_clarification\nsource_conversation_id\nsource_message_id\nanswered_at\nconfirmed_at\ncreated_at\nupdated_at`\n\n문항별 상태는 다음이 적절합니다.\n\n`UNANSWERED\nCAPTURED\nNEEDS_CLARIFICATION\nNEEDS_CONFIRMATION\nCONFIRMED\nSKIPPED\nREJECTED`\n\n`client_event_id`에는 UNIQUE 제약을 두는 것이 좋습니다. 로봇의 네트워크 재전송으로 동일한 답변이 두 번 저장되는 것을 막을 수 있습니다.\n\n### 원문 보존 정책\n\n장기 저장:\n\n* 질문 코드\n* 답변 요약\n* 구조화된 결과\n* AI/STT 신뢰도\n* 검증 상태\n* 출처 메시지 ID\n\n단기 저장:\n\n* 전체 STT 원문\n* 대화 메시지\n\n비저장 권장:\n\n* 음성 파일 원본\n\n프로필에서 장기적으로 보여줄 것은 전체 STT 원문보다 `answer_summary`와 확정된 구조화 결과입니다.",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T14:30:39.790+09:00",
+        "id": 2677072,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907730,
+        "noteable_iid": 42,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-23T14:30:39.790+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "7ca4ca66adc8790935efa7ef99e048c5cd2e4b31",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 1 commit\n\n<ul><li>4226261a - docs(common): [S15P11E102-84] 온보딩 설문 원장 및 컬럼 정의서 확장</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/42/diffs?diff_id=2088633&start_sha=e87de627bb8e591df82aeebb86e3061852ccafdc)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T19:58:57.680+09:00",
+        "id": 2677864,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907730,
+        "noteable_iid": 42,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T19:58:57.684+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "8a46db7246431a4978ba1d8d0e94f8a9a9b46144",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "수정했습니다 확인부탁드립니다",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T19:59:54.543+09:00",
+        "id": 2677866,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907730,
+        "noteable_iid": 42,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-23T19:59:54.543+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "fb97cea047b088883907c273aecf1ee02b2a12ab",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit 286bd958a7119ffec14d444148045faef44d9077",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T20:49:04.491+09:00",
+        "id": 2677874,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907730,
+        "noteable_iid": 42,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T20:49:04.558+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

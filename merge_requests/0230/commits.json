@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T04:27:04.000+09:00",
+    "committed_date": "2026-08-06T04:27:04.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T04:27:04.000+09:00",
+    "extended_trailers": {},
+    "id": "9568079216c3ed0613a4ee33769eb22dcf7d2976",
+    "message": "[AI](chat) S15P11E102-349 웨이크워드 감지를 MQTT로 발행한다 — 보미야 호출 시나리오(335)의 로봇 절반\n\n- robot_events.py 신설: bomi/v1/robot/{robotId}/events 로 WAKE_WORD_DETECTED 발행\n  (봉투 type/eventId/occurredAt/payload — 계약의 권위는 be-develop 파서)\n- bootstrap: wait_for_wake() 직후 1회 발행. 실패·브로커 부재·MQTT 꺼짐은\n  전부 대화를 막지 않는다 (시나리오는 부가, 대화가 본체)\n- 루프 종료 시 발행자 정리 (paho 스레드 잔존 방지)\n- tests/test_robot_events.py 신설(8건): 봉투 계약·빌더 게이트·실패 격리·루프 배선\n\n720 passed, ruff clean. 실브로커·BE 오케스트레이터 실통합은 UNVERIFIED (실기 확인 항목).\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "b84d3133b4c4ffad5564f1680a949ea4bfde566d"
+    ],
+    "short_id": "95680792",
+    "title": "[AI](chat) S15P11E102-349 웨이크워드 감지를 MQTT로 발행한다 — 보미야 호출 시나리오(335)의 로봇 절반",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9568079216c3ed0613a4ee33769eb22dcf7d2976"
+  }
+]

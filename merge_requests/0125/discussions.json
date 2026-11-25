@@ -1,0 +1,72 @@
+[
+  {
+    "id": "f2095a2c1a7284d6b34b58e5a4125baa278c93fc",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "assigned to @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-02T14:36:38.197+09:00",
+        "id": 2708680,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 917710,
+        "noteable_iid": 125,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-02T14:36:38.223+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e9a1534eabe839dd4bc5e7e2876014d214f2e660",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "added 2 commits\n\n<ul><li>4c0b1444 - [BE] S15P11E102-224 히스토리 동기화 (squash divergence 해소)</li><li>33e83a20 - Merge branch &#39;be/feat/S15P11E102-224-history-sync&#39; into &#39;be-develop&#39;</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/125/diffs?diff_id=2116849&start_sha=7e1937e6b45c7ce832f47be6254694b0e6f086a7)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-02T14:50:16.918+09:00",
+        "id": 2708718,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 917710,
+        "noteable_iid": 125,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-02T14:50:16.929+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

@@ -1,0 +1,2538 @@
+[
+  {
+    "id": 906330,
+    "iid": 1,
+    "state": "merged",
+    "title": "[setting] AI Vision 프로젝트 초기 구조 설정 (#2)",
+    "updated_at": "2026-07-20T12:01:32.624+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/1"
+  },
+  {
+    "id": 906372,
+    "iid": 2,
+    "state": "closed",
+    "title": "[S15P11E102-46] PostgreSQL + pgvector 운영 환경 구축",
+    "updated_at": "2026-07-20T13:54:13.581+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/2"
+  },
+  {
+    "id": 906374,
+    "iid": 3,
+    "state": "merged",
+    "title": "[S15P11E102-46] PostgreSQL + pgvector 운영 환경 구축",
+    "updated_at": "2026-07-20T14:38:09.118+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/3"
+  },
+  {
+    "id": 906394,
+    "iid": 4,
+    "state": "merged",
+    "title": "feat: [S15P11E102-56] Backend Docker 컨테이너 구성",
+    "updated_at": "2026-07-20T14:42:23.473+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/4"
+  },
+  {
+    "id": 906414,
+    "iid": 5,
+    "state": "merged",
+    "title": "[S15P11E102-57] Nginx Reverse Proxy 및 HTTPS 구성",
+    "updated_at": "2026-07-20T15:15:57.822+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/5"
+  },
+  {
+    "id": 906422,
+    "iid": 6,
+    "state": "merged",
+    "title": "feat: [S15P11E102-58] Frontend Docker 컨테이너 및 Nginx 연동",
+    "updated_at": "2026-07-20T15:30:15.495+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/6"
+  },
+  {
+    "id": 906425,
+    "iid": 7,
+    "state": "merged",
+    "title": "feat: [S15P11E102-59] 운영 배포 검증 자동화",
+    "updated_at": "2026-07-20T16:41:41.911+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/7"
+  },
+  {
+    "id": 906448,
+    "iid": 8,
+    "state": "merged",
+    "title": "feat(be): [S15P11E102-60] Jenkins CI/CD 파이프라인 및 GitLab 연동",
+    "updated_at": "2026-07-20T16:33:26.013+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/8"
+  },
+  {
+    "id": 906453,
+    "iid": 9,
+    "state": "closed",
+    "title": "feat(robot): [S15P11E102-51] ROS2 키보드 컨트롤러 추가 및 빌드 산출물 제외",
+    "updated_at": "2026-07-20T17:49:34.210+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/9"
+  },
+  {
+    "id": 906468,
+    "iid": 10,
+    "state": "merged",
+    "title": "[S15P11E102-61] 영역별 Jenkins Pipeline 및 배포 분리",
+    "updated_at": "2026-07-20T17:13:32.627+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/10"
+  },
+  {
+    "id": 906475,
+    "iid": 11,
+    "state": "merged",
+    "title": "[S15P11E102-61] Frontend 운영 배포 Pipeline 구성",
+    "updated_at": "2026-07-20T17:16:32.362+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/11"
+  },
+  {
+    "id": 906477,
+    "iid": 12,
+    "state": "merged",
+    "title": "[S15P11E102-61] AI 빌드 검증 Pipeline 기반 구성",
+    "updated_at": "2026-07-20T17:17:20.158+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/12"
+  },
+  {
+    "id": 906478,
+    "iid": 13,
+    "state": "merged",
+    "title": "[S15P11E102-61] Robot 빌드 검증 Pipeline 구성",
+    "updated_at": "2026-07-20T17:18:37.075+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/13"
+  },
+  {
+    "id": 906525,
+    "iid": 14,
+    "state": "merged",
+    "title": "[S15P11E102-61] Backend 운영 자동 배포 Pipeline 적용",
+    "updated_at": "2026-07-20T23:34:18.759+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/14"
+  },
+  {
+    "id": 906526,
+    "iid": 15,
+    "state": "merged",
+    "title": "[S15P11E102-61] Frontend 운영 자동 배포 Pipeline 적용",
+    "updated_at": "2026-07-20T23:37:33.557+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/15"
+  },
+  {
+    "id": 906527,
+    "iid": 16,
+    "state": "merged",
+    "title": "[S15P11E102-61] Robot 빌드 검증 Pipeline 적용",
+    "updated_at": "2026-07-20T23:47:51.275+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/16"
+  },
+  {
+    "id": 906528,
+    "iid": 17,
+    "state": "merged",
+    "title": "[S15P11E102-61] AI 빌드 검증 Pipeline 기반 적용",
+    "updated_at": "2026-07-20T23:56:35.831+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/17"
+  },
+  {
+    "id": 906701,
+    "iid": 18,
+    "state": "merged",
+    "title": "[BE] S15P11E102-63 귀가 환영 시나리오 통신 계약 및 상태 전이 정의",
+    "updated_at": "2026-07-21T14:53:06.817+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/18"
+  },
+  {
+    "id": 906727,
+    "iid": 19,
+    "state": "merged",
+    "title": "[BE] S15P11E102-63 Swagger 연동을 위한 application.yml 수정",
+    "updated_at": "2026-07-21T15:12:21.017+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/19"
+  },
+  {
+    "id": 906736,
+    "iid": 20,
+    "state": "merged",
+    "title": "docs(be): [S15P11E102-63] 배포 Swagger 문서 공개",
+    "updated_at": "2026-07-21T15:21:43.103+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/20"
+  },
+  {
+    "id": 906740,
+    "iid": 21,
+    "state": "merged",
+    "title": "[BE] S15P11E102-63 Swagger 문서 확인을 위한 배포를 위한 be-main 머지",
+    "updated_at": "2026-07-21T15:41:49.581+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/21"
+  },
+  {
+    "id": 906758,
+    "iid": 22,
+    "state": "merged",
+    "title": "충돌 해결 S15P11E102-63 \"Be/chore/ sync be main\"",
+    "updated_at": "2026-07-21T15:41:49.434+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/22"
+  },
+  {
+    "id": 906953,
+    "iid": 23,
+    "state": "merged",
+    "title": "[ROBOT] (ROS 2) S15P11E102-42 키보드 기반 주행 명령 발행 및 Mock 드라이버 검증",
+    "updated_at": "2026-07-22T15:01:22.506+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/23"
+  },
+  {
+    "id": 907075,
+    "iid": 24,
+    "state": "merged",
+    "title": "[S15P11E102-54] SST-LLM-TTS 파이프라인 연결 및 날씨 API 연동",
+    "updated_at": "2026-07-22T14:46:30.223+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/24"
+  },
+  {
+    "id": 907101,
+    "iid": 25,
+    "state": "merged",
+    "title": "[BE] S15P11E102-67 통신 규약 id별 의미 및 재사용 단위, 멱등성 규칙 재정의",
+    "updated_at": "2026-07-22T14:58:40.573+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/25"
+  },
+  {
+    "id": 907123,
+    "iid": 26,
+    "state": "merged",
+    "title": "[COMMON] S15P11E102-73 MR 기본 템플릿 추가",
+    "updated_at": "2026-07-22T15:04:24.834+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/26"
+  },
+  {
+    "id": 907168,
+    "iid": 27,
+    "state": "closed",
+    "title": "[TEST] MR 설정 테스트입니다.",
+    "updated_at": "2026-07-22T15:29:39.739+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/27"
+  },
+  {
+    "id": 907206,
+    "iid": 28,
+    "state": "closed",
+    "title": "[ROBOT](ROS2) S15P11E102-55 turtlesim 조이스틱 수동 제어 추가",
+    "updated_at": "2026-07-22T16:17:00.794+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/28"
+  },
+  {
+    "id": 907222,
+    "iid": 29,
+    "state": "merged",
+    "title": "[ROBOT](ROS2) S15P11E102-55 turtlesim 조이스틱 수동 제어 추가",
+    "updated_at": "2026-07-30T11:33:21.920+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/29"
+  },
+  {
+    "id": 907235,
+    "iid": 30,
+    "state": "merged",
+    "title": "[INFRA](MQTT) S15P11E102-72 Mosquitto Broker 운영 배포 및 독립 CI/CD 구성",
+    "updated_at": "2026-07-22T16:28:53.598+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/30"
+  },
+  {
+    "id": 907260,
+    "iid": 31,
+    "state": "merged",
+    "title": "[INFRA](MQTT) S15P11E102-72 Mosquitto Broker 운영 배포 및 독립 CI/CD 구성",
+    "updated_at": "2026-07-22T16:31:24.828+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/31"
+  },
+  {
+    "id": 907322,
+    "iid": 32,
+    "state": "merged",
+    "title": "fix(infra): [S15P11E102-72] Jenkins 변경 감지 커밋 전달",
+    "updated_at": "2026-07-22T17:17:22.251+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/32"
+  },
+  {
+    "id": 907323,
+    "iid": 33,
+    "state": "closed",
+    "title": "[INFRA](Jenkins) S15P11E102-72 변경 경로 기반 배포 감지 수정",
+    "updated_at": "2026-07-22T17:24:51.804+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/33"
+  },
+  {
+    "id": 907336,
+    "iid": 34,
+    "state": "merged",
+    "title": "[INFRA](Jenkins) S15P11E102-72 Jenkins 변경 감지 오류 수정",
+    "updated_at": "2026-07-22T17:25:32.070+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/34"
+  },
+  {
+    "id": 907345,
+    "iid": 35,
+    "state": "closed",
+    "title": "[ROBOT] (ROS 2) S15P11E102-83 ROS 2 패키지 구조 정리",
+    "updated_at": "2026-07-22T17:39:59.511+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/35"
+  },
+  {
+    "id": 907349,
+    "iid": 36,
+    "state": "closed",
+    "title": "[INFRA](Jenkins) S15P11E102-72 Jenkins 배포 조건 플래그 수정",
+    "updated_at": "2026-07-22T17:38:41.196+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/36"
+  },
+  {
+    "id": 907356,
+    "iid": 37,
+    "state": "merged",
+    "title": "[INFRA](Jenkins) S15P11E102-72 배포 조건 수정 및 브랜치 이력 동기화",
+    "updated_at": "2026-07-22T17:40:28.749+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/37"
+  },
+  {
+    "id": 907361,
+    "iid": 38,
+    "state": "merged",
+    "title": "[INFRA](Jenkins) S15P11E102-72 배포 조건 수정 및 브랜치 이력 동기화",
+    "updated_at": "2026-07-22T17:41:05.437+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/38"
+  },
+  {
+    "id": 907369,
+    "iid": 39,
+    "state": "merged",
+    "title": "[ROBOT](ROS 2) S15P11E102-83 ROS 2 패키지 구조 정리",
+    "updated_at": "2026-07-23T10:47:53.663+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/39"
+  },
+  {
+    "id": 907402,
+    "iid": 40,
+    "state": "merged",
+    "title": "[DB](erd) S15P11E102-84 1차 ERD 및 연계 계약 정비",
+    "updated_at": "2026-07-23T12:43:27.444+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/40"
+  },
+  {
+    "id": 907621,
+    "iid": 41,
+    "state": "merged",
+    "title": "[AI] S15P11E102-82-로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가",
+    "updated_at": "2026-07-23T12:35:08.268+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/41"
+  },
+  {
+    "id": 907730,
+    "iid": 42,
+    "state": "merged",
+    "title": "[DB](문서): [S15P11E102-84] 온보딩·휴식·온습도 데이터 설계 반영 및 컬럼정의서",
+    "updated_at": "2026-07-23T20:49:04.583+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/42"
+  },
+  {
+    "id": 907792,
+    "iid": 43,
+    "state": "merged",
+    "title": "[ROBOT](docs) S15P11E102-77 로봇 개발 및 하드웨어 제어 가이드 정리",
+    "updated_at": "2026-07-24T14:19:26.242+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/43"
+  },
+  {
+    "id": 907801,
+    "iid": 44,
+    "state": "closed",
+    "title": "[FE](feat) S15P11E102-87 보호자용 어르신 관리 대시보드 MVP 구현",
+    "updated_at": "2026-07-23T15:00:36.325+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/44"
+  },
+  {
+    "id": 907808,
+    "iid": 45,
+    "state": "merged",
+    "title": "feat: 보호자용 어르신 관리 대시보드 MVP 구현",
+    "updated_at": "2026-07-23T15:04:21.608+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/45"
+  },
+  {
+    "id": 907814,
+    "iid": 46,
+    "state": "closed",
+    "title": "[FE](feat) S15P11E102-87 보호자용 어르신 관리 대시보드 MVP 구현",
+    "updated_at": "2026-07-23T15:30:56.878+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/46"
+  },
+  {
+    "id": 907847,
+    "iid": 47,
+    "state": "merged",
+    "title": "[FE](브랜치 동기화) S15P11E102-87 fe-main 운영 배포 이력 동기화",
+    "updated_at": "2026-07-23T15:29:59.977+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/47"
+  },
+  {
+    "id": 907854,
+    "iid": 48,
+    "state": "merged",
+    "title": "[FE](보호자 대시보드) S15P11E102-87 어르신 관리 대시보드 MVP 구현",
+    "updated_at": "2026-07-23T15:36:07.071+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/48"
+  },
+  {
+    "id": 907857,
+    "iid": 49,
+    "state": "merged",
+    "title": "[FE](브랜치 동기화) S15P11E102-87 fe-main 운영 배포 이력 동기화",
+    "updated_at": "2026-07-23T15:35:43.436+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/49"
+  },
+  {
+    "id": 908355,
+    "iid": 50,
+    "state": "merged",
+    "title": "[ROBOT] S15P11E102-96 docs: README에 개발 환경 설정 및 ROS 2 설치 방법 추가",
+    "updated_at": "2026-07-26T19:27:34.672+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/50"
+  },
+  {
+    "id": 908677,
+    "iid": 51,
+    "state": "merged",
+    "title": "[AI](AI Vision) S15P11E102-119 사용자 객체 탐지 기능 구현",
+    "updated_at": "2026-07-26T19:31:12.939+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/51"
+  },
+  {
+    "id": 908746,
+    "iid": 52,
+    "state": "merged",
+    "title": "[AI](AI Vision) S15P11E102-121 사용자 위치 계산 및 비전 결과 생성",
+    "updated_at": "2026-07-27T09:35:52.894+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/52"
+  },
+  {
+    "id": 908755,
+    "iid": 53,
+    "state": "merged",
+    "title": "[BE] S15P11E102-125 Conversation 제외 코어 도메인 JPA 엔티티 최초 구현",
+    "updated_at": "2026-07-26T21:41:00.087+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/53"
+  },
+  {
+    "id": 908759,
+    "iid": 54,
+    "state": "merged",
+    "title": "[ROBOT](ROS 2) S15P11E102-126 Gazebo SLAM 지도 생성 시뮬레이션 구현",
+    "updated_at": "2026-07-27T14:46:47.854+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/54"
+  },
+  {
+    "id": 908772,
+    "iid": 55,
+    "state": "merged",
+    "title": "[BE] be-develop → be-main 배포 파이프라인 검증",
+    "updated_at": "2026-07-26T21:44:12.148+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/55"
+  },
+  {
+    "id": 908779,
+    "iid": 56,
+    "state": "merged",
+    "title": "[be] S15P11E102-127 백엔드 자체 API를 Swagger에 실시간 노출",
+    "updated_at": "2026-07-26T22:19:38.198+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/56"
+  },
+  {
+    "id": 908780,
+    "iid": 57,
+    "state": "merged",
+    "title": "[CDCI] 배포 확인을 위한 MR",
+    "updated_at": "2026-07-26T22:20:35.319+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/57"
+  },
+  {
+    "id": 908785,
+    "iid": 58,
+    "state": "merged",
+    "title": "[BE] nginx에 Swagger 그룹 경로 개방 + 드롭다운 중복 제거",
+    "updated_at": "2026-07-26T22:36:05.165+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/58"
+  },
+  {
+    "id": 908786,
+    "iid": 59,
+    "state": "merged",
+    "title": "[CDCI] 배포 확인을 위한 MR",
+    "updated_at": "2026-07-26T22:36:59.449+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/59"
+  },
+  {
+    "id": 908803,
+    "iid": 60,
+    "state": "merged",
+    "title": "[BE](MQTT) S15P11E102-130 MQTT 구독 및 발행 스켈레톤 코드 작성",
+    "updated_at": "2026-07-27T09:36:36.461+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/60"
+  },
+  {
+    "id": 908831,
+    "iid": 61,
+    "state": "merged",
+    "title": "docs(db): [S15P11E102-128] ERD 최종 재정의 및 ERD Cloud 기록",
+    "updated_at": "2026-07-27T01:56:00.058+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/61"
+  },
+  {
+    "id": 908840,
+    "iid": 62,
+    "state": "merged",
+    "title": "docs(db): [S15P11E102-134] 기억과 개인화 고도화를 위한 ERD 재정의",
+    "updated_at": "2026-07-27T02:45:09.371+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/62"
+  },
+  {
+    "id": 908933,
+    "iid": 63,
+    "state": "merged",
+    "title": "AI(AI Vision) S15P11E102-122 ByteTrack 사용자 추적 기능 구현",
+    "updated_at": "2026-07-27T10:35:22.344+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/63"
+  },
+  {
+    "id": 909036,
+    "iid": 64,
+    "state": "merged",
+    "title": "[BE](domain) S15P11E102-129 MVP ERD 기준 전체 JPA 엔티티 설계 완성",
+    "updated_at": "2026-07-27T11:37:41.192+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/64"
+  },
+  {
+    "id": 909062,
+    "iid": 65,
+    "state": "merged",
+    "title": "[AI](AI Vision) S15P11E102-136 사용자 위치 기반 추종 희망 명령 생성",
+    "updated_at": "2026-07-27T14:20:05.372+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/65"
+  },
+  {
+    "id": 909084,
+    "iid": 66,
+    "state": "merged",
+    "title": "[BE](test) S15P11E102-127 OpenAPI 문서 테스트를 백엔드 API 그룹 설정에 맞게 갱신",
+    "updated_at": "2026-07-27T12:21:26.411+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/66"
+  },
+  {
+    "id": 909086,
+    "iid": 67,
+    "state": "merged",
+    "title": "[BE](domain) S15P11E102-139 Scenario 상태 기계 도입 (HOMECOMING 전이)",
+    "updated_at": "2026-07-27T12:22:31.181+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/67"
+  },
+  {
+    "id": 909346,
+    "iid": 68,
+    "state": "merged",
+    "title": "[BE](MQTT) S15P11E102-137 인바운드 메시지 핸들러 라우팅 도입",
+    "updated_at": "2026-07-27T14:39:08.032+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/68"
+  },
+  {
+    "id": 909388,
+    "iid": 69,
+    "state": "merged",
+    "title": "[BE](MQTT) S15P11E102-138 인바운드 메시지 eventId 멱등 처리 도입",
+    "updated_at": "2026-07-27T14:56:11.269+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/69"
+  },
+  {
+    "id": 909496,
+    "iid": 70,
+    "state": "merged",
+    "title": "[BE](scenario) S15P11E102-140 귀가 시나리오 오케스트레이션 구현",
+    "updated_at": "2026-07-27T15:41:21.992+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/70"
+  },
+  {
+    "id": 909592,
+    "iid": 71,
+    "state": "merged",
+    "title": "[BE](observation) S15P11E102-141 로봇 상태·환경 관찰 반영 및 모드 동반 전이",
+    "updated_at": "2026-07-27T16:25:05.271+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/71"
+  },
+  {
+    "id": 909603,
+    "iid": 72,
+    "state": "merged",
+    "title": "[AI] S15P11E102-124 병원/약국/의약품 DB 배치 저장 로직 추가",
+    "updated_at": "2026-07-27T16:35:33.964+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/72"
+  },
+  {
+    "id": 909625,
+    "iid": 73,
+    "state": "merged",
+    "title": "[BE](test) S15P11E102-142 귀가 시나리오 Mock E2E 통합 테스트",
+    "updated_at": "2026-07-27T16:38:37.746+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/73"
+  },
+  {
+    "id": 909653,
+    "iid": 74,
+    "state": "merged",
+    "title": "[BE](docs) S15P11E102-146 MQTT 로봇-백엔드 메시지 계약서 작성",
+    "updated_at": "2026-07-30T10:35:08.547+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/74"
+  },
+  {
+    "id": 909901,
+    "iid": 75,
+    "state": "merged",
+    "title": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 적재 스크립트 추가",
+    "updated_at": "2026-07-28T09:06:48.935+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/75"
+  },
+  {
+    "id": 910056,
+    "iid": 76,
+    "state": "merged",
+    "title": "ROBOT S15P11E102-144 YDLIDAR X4-PRO 연동 및 거리 데이터 시각화",
+    "updated_at": "2026-07-28T15:10:26.100+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/76"
+  },
+  {
+    "id": 910077,
+    "iid": 77,
+    "state": "merged",
+    "title": "[ai](ai chat) S15P11E102-148-단일 API LLM 체제로 전환",
+    "updated_at": "2026-07-28T11:57:44.277+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/77"
+  },
+  {
+    "id": 910173,
+    "iid": 78,
+    "state": "merged",
+    "title": "[BE](chore) S15P11E102-160 Flyway 도입 및 초기 스키마 V1 구성",
+    "updated_at": "2026-07-28T11:29:18.561+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/78"
+  },
+  {
+    "id": 910183,
+    "iid": 79,
+    "state": "merged",
+    "title": "[BE] S15P11E102-160 be-develop → be-main 배포 (Flyway 스키마 마이그레이션 도입)",
+    "updated_at": "2026-07-28T11:34:41.851+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/79"
+  },
+  {
+    "id": 910190,
+    "iid": 80,
+    "state": "merged",
+    "title": "[BE](docs) S15P11E102-160 Flyway 마이그레이션 가이드 문서 추가",
+    "updated_at": "2026-07-28T11:45:19.163+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/80"
+  },
+  {
+    "id": 910206,
+    "iid": 81,
+    "state": "merged",
+    "title": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 별도 DB 적재 스크립트 추가",
+    "updated_at": "2026-07-28T12:05:21.300+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/81"
+  },
+  {
+    "id": 910909,
+    "iid": 82,
+    "state": "merged",
+    "title": "[ROBOT] S15P11E102-162 LiDAR 전방 장애물 거리 측정 구현",
+    "updated_at": "2026-07-30T11:08:53.731+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/82"
+  },
+  {
+    "id": 911167,
+    "iid": 83,
+    "state": "merged",
+    "title": "[ROBOT](MQTT) S15P11E102-164 Backend↔로봇 MQTT 브릿지 도입",
+    "updated_at": "2026-07-30T10:36:09.536+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/83"
+  },
+  {
+    "id": 911173,
+    "iid": 84,
+    "state": "merged",
+    "title": "[INFRA](MQTT) S15P11E102-131 백엔드 MQTT 브로커 연결 활성화",
+    "updated_at": "2026-07-28T23:10:37.211+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/84"
+  },
+  {
+    "id": 911176,
+    "iid": 85,
+    "state": "merged",
+    "title": "[INFRA](MQTT) S15P11E102-131 백엔드 MQTT 브로커 연결 활성화",
+    "updated_at": "2026-07-28T23:12:07.755+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/85"
+  },
+  {
+    "id": 911337,
+    "iid": 86,
+    "state": "merged",
+    "title": "[ROBOT] (ROS2) S15P11E102-79 Nav2 Waypoint 기반 반복 순찰 구현",
+    "updated_at": "2026-07-30T10:01:05.091+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/86"
+  },
+  {
+    "id": 911360,
+    "iid": 87,
+    "state": "merged",
+    "title": "[AI](chat)S15P11E102-147-ai-병원-약국-의약품-데이터-db-조회-코드-수정",
+    "updated_at": "2026-07-29T11:18:11.736+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/87"
+  },
+  {
+    "id": 913111,
+    "iid": 88,
+    "state": "merged",
+    "title": "[BE](DB) S15P11E102-170 김순자 더미 데이터 시드 추가",
+    "updated_at": "2026-07-29T20:41:06.312+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/88"
+  },
+  {
+    "id": 913768,
+    "iid": 89,
+    "state": "merged",
+    "title": "[AI](AI Chat) S15P11E102-180 패키지 및 설정 체계 정비",
+    "updated_at": "2026-07-30T11:46:25.723+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/89"
+  },
+  {
+    "id": 913784,
+    "iid": 90,
+    "state": "merged",
+    "title": "[AI](AI Chat) S15P11E102-181 테스트 자동화 및 깨진 테스트 복구",
+    "updated_at": "2026-07-30T11:46:08.876+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/90"
+  },
+  {
+    "id": 913802,
+    "iid": 91,
+    "state": "merged",
+    "title": "[AI](AI Chat) S15P11E102-182 STT·LLM·TTS·날씨 클라이언트 안정화",
+    "updated_at": "2026-07-30T11:58:18.870+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/91"
+  },
+  {
+    "id": 913824,
+    "iid": 92,
+    "state": "merged",
+    "title": "[AI](AI Chat) S15P11E102-183 의료 조회 안전성과 결정성 강화",
+    "updated_at": "2026-07-30T12:19:24.148+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/92"
+  },
+  {
+    "id": 913873,
+    "iid": 93,
+    "state": "merged",
+    "title": "[AI](AI Chat) S15P11E102-184 대화 파이프라인 및 오디오 자원 개선",
+    "updated_at": "2026-07-30T12:41:43.730+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/93"
+  },
+  {
+    "id": 913935,
+    "iid": 94,
+    "state": "merged",
+    "title": "[AI](AI Chat) S15P11E102-185 로봇 오디오 어댑터 구현",
+    "updated_at": "2026-07-30T12:54:53.104+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/94"
+  },
+  {
+    "id": 914155,
+    "iid": 95,
+    "state": "merged",
+    "title": "[AI](AI Chat) S15P11E102-186 미사용 코드 및 문서 정리",
+    "updated_at": "2026-07-30T14:06:41.538+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/95"
+  },
+  {
+    "id": 914290,
+    "iid": 96,
+    "state": "merged",
+    "title": "[ROBOT](IoT) S15P11E102-190 Zigbee2MQTT→백엔드 계약 이벤트 번역기 추가",
+    "updated_at": "2026-07-30T16:07:21.969+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/96"
+  },
+  {
+    "id": 914404,
+    "iid": 97,
+    "state": "merged",
+    "title": "[BE] S15P11E102-191 대화 종료 → 기본 위치 복귀 경로(CONVERSATION_ENDED) 구현",
+    "updated_at": "2026-07-30T15:09:20.314+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/97"
+  },
+  {
+    "id": 914484,
+    "iid": 98,
+    "state": "merged",
+    "title": "[BE] S15P11E102-192 NAVIGATION_RESULT status 기반 실패 처리 및 문서 status 통일",
+    "updated_at": "2026-07-30T16:34:55.175+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/98"
+  },
+  {
+    "id": 914560,
+    "iid": 99,
+    "state": "merged",
+    "title": "[BE] S15P11E102-196 귀가 시나리오 센서-어르신 매핑 추가 (door_sensor→김순자)",
+    "updated_at": "2026-07-30T16:35:05.652+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/99"
+  },
+  {
+    "id": 914563,
+    "iid": 100,
+    "state": "merged",
+    "title": "[ROBOT] S15P11E102-187 실제 환경 2D 지도 생성 기능 구현",
+    "updated_at": "2026-07-30T16:52:32.442+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/100"
+  },
+  {
+    "id": 914617,
+    "iid": 101,
+    "state": "merged",
+    "title": "[ROBOT] (ROS 2) S15P11E102-194 전역 경로 계획에 A* 적용",
+    "updated_at": "2026-07-30T16:25:17.203+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/101"
+  },
+  {
+    "id": 914731,
+    "iid": 102,
+    "state": "merged",
+    "title": "[BE] CDCI를 위한 be-main 머지",
+    "updated_at": "2026-07-30T16:36:11.730+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/102"
+  },
+  {
+    "id": 914799,
+    "iid": 103,
+    "state": "merged",
+    "title": "[be](infra) S15P11E102-195-젯슨 부팅 시 로봇 소프트웨어 자동 실행용 systemd 파일 추가",
+    "updated_at": "2026-07-30T17:29:44.485+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/103"
+  },
+  {
+    "id": 915924,
+    "iid": 104,
+    "state": "merged",
+    "title": "Resolve S15P11E102-199 \"Be bin 폴더 gitignore추가\"",
+    "updated_at": "2026-07-31T11:52:34.399+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/104"
+  },
+  {
+    "id": 916326,
+    "iid": 105,
+    "state": "merged",
+    "title": "[AI] S15P11E102-171 4mic 빔포밍 고정 및 의미 기반 날씨 판정 추가",
+    "updated_at": "2026-07-31T14:37:08.459+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/105"
+  },
+  {
+    "id": 916686,
+    "iid": 106,
+    "state": "merged",
+    "title": "[AI] S15P11E102-213 사용자 추적 상태 머신 안전성 개선",
+    "updated_at": "2026-07-31T17:46:14.711+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/106"
+  },
+  {
+    "id": 916708,
+    "iid": 107,
+    "state": "merged",
+    "title": "[AI](chore) S15P11E102-200 대화 런타임 모듈 구조 재편 및 주입 시계 도입 + Claude.md 와 설계문서 주입",
+    "updated_at": "2026-07-31T16:37:41.165+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/107"
+  },
+  {
+    "id": 916866,
+    "iid": 108,
+    "state": "merged",
+    "title": "[BE](db) S15P11E102-201 로봇 런타임용 스키마 보강",
+    "updated_at": "2026-08-01T14:03:11.492+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/108"
+  },
+  {
+    "id": 917157,
+    "iid": 109,
+    "state": "merged",
+    "title": "[AI](chore) S15P11E102-202 로컬 상태 저장소 및 보호자 알림 발신 큐",
+    "updated_at": "2026-08-01T13:51:48.088+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/109"
+  },
+  {
+    "id": 917179,
+    "iid": 110,
+    "state": "merged",
+    "title": "[BE](api) S15P11E102-203 대화 문맥 조립 API",
+    "updated_at": "2026-08-01T17:25:41.275+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/110"
+  },
+  {
+    "id": 917192,
+    "iid": 111,
+    "state": "merged",
+    "title": "[ROBOT](ROS 2) S15P11E102-165 비전 기반 사용자 추종 및 LiDAR 안전 정지 구현",
+    "updated_at": "2026-08-03T15:19:45.169+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/111"
+  },
+  {
+    "id": 917195,
+    "iid": 112,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-214 임베딩 모델 유지 결정 및 오디오 입력·빔 고정 안정화",
+    "updated_at": "2026-08-01T15:18:31.174+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/112"
+  },
+  {
+    "id": 917265,
+    "iid": 113,
+    "state": "merged",
+    "title": "[BE] S15P11E102-221 P0 가디언 API 구현 (대시보드·확인요청)",
+    "updated_at": "2026-08-01T16:53:49.569+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/113"
+  },
+  {
+    "id": 917266,
+    "iid": 114,
+    "state": "merged",
+    "title": "[BE] S15P11E102-221 P0 가디언 API 구현 (대시보드·확인요청)",
+    "updated_at": "2026-08-01T16:54:29.018+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/114"
+  },
+  {
+    "id": 917274,
+    "iid": 115,
+    "state": "merged",
+    "title": "[FE] S15P11E102-219 P0 화면 mock 탈출 + 실서버 연동",
+    "updated_at": "2026-08-01T17:05:39.945+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/115"
+  },
+  {
+    "id": 917277,
+    "iid": 116,
+    "state": "merged",
+    "title": "[FE Release] P0 화면 실서버 연동 배포 (S15P11E102-219)",
+    "updated_at": "2026-08-01T17:06:37.385+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/116"
+  },
+  {
+    "id": 917290,
+    "iid": 117,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-204 반응형 대화 1왕복 연결 및 프롬프트 조립 분리",
+    "updated_at": "2026-08-01T17:30:00.504+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/117"
+  },
+  {
+    "id": 917329,
+    "iid": 118,
+    "state": "merged",
+    "title": "[AI](audio) S15P11E102-205 에코 억제 및 barge-in 양보 처리",
+    "updated_at": "2026-08-01T18:33:24.336+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/118"
+  },
+  {
+    "id": 917364,
+    "iid": 119,
+    "state": "merged",
+    "title": "[docs] 위임 작업 상태를 코드 없이 판단할 수 있는 문서 4종",
+    "updated_at": "2026-08-01T20:00:08.480+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/119"
+  },
+  {
+    "id": 917393,
+    "iid": 120,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-207 침묵 사다리 및 압축 시계 기반 검증",
+    "updated_at": "2026-08-01T20:55:19.446+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/120"
+  },
+  {
+    "id": 917693,
+    "iid": 121,
+    "state": "merged",
+    "title": "[BE](api) S15P11E102-227 로봇용 온보딩 세션·재질의 계약 API",
+    "updated_at": "2026-08-02T14:03:31.246+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/121"
+  },
+  {
+    "id": 917704,
+    "iid": 122,
+    "state": "merged",
+    "title": "[AI] S15P11E102-208 현관 이벤트 연동 및 재실 상태 관리",
+    "updated_at": "2026-08-02T14:25:43.218+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/122"
+  },
+  {
+    "id": 917706,
+    "iid": 123,
+    "state": "merged",
+    "title": "[FE] S15P11E102-224 나머지 화면 실서버 연동 (일정·복약·기억)",
+    "updated_at": "2026-08-02T15:00:48.272+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/123"
+  },
+  {
+    "id": 917708,
+    "iid": 124,
+    "state": "merged",
+    "title": "[BE] S15P11E102-224 돌봄기록·기억 조회/쓰기 API",
+    "updated_at": "2026-08-02T14:36:05.852+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/124"
+  },
+  {
+    "id": 917710,
+    "iid": 125,
+    "state": "closed",
+    "title": "[BE] S15P11E102-224 돌봄기록·기억 API 배포",
+    "updated_at": "2026-08-02T14:50:34.378+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/125"
+  },
+  {
+    "id": 917716,
+    "iid": 126,
+    "state": "merged",
+    "title": "[BE] S15P11E102-224 히스토리 동기화 (squash divergence 해소)",
+    "updated_at": "2026-08-02T14:50:16.509+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/126"
+  },
+  {
+    "id": 917720,
+    "iid": 127,
+    "state": "closed",
+    "title": "[BE] S15P11E102-224 돌봄기록·기억 API 배포",
+    "updated_at": "2026-08-02T14:57:56.335+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/127"
+  },
+  {
+    "id": 917731,
+    "iid": 128,
+    "state": "merged",
+    "title": "[BE] S15P11E102-224 돌봄기록·기억 API 배포",
+    "updated_at": "2026-08-02T15:00:36.824+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/128"
+  },
+  {
+    "id": 917733,
+    "iid": 129,
+    "state": "merged",
+    "title": "[FE] S15P11E102-224 나머지 화면 실서버 연동 배포",
+    "updated_at": "2026-08-02T15:01:53.132+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/129"
+  },
+  {
+    "id": 917734,
+    "iid": 130,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-209 계약 주도형 대화 (온보딩·재질의)",
+    "updated_at": "2026-08-02T15:03:20.187+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/130"
+  },
+  {
+    "id": 917749,
+    "iid": 131,
+    "state": "merged",
+    "title": "[BE] S15P11E102-224 백엔드 Docker 빌드 docs/ 포함 수정",
+    "updated_at": "2026-08-02T15:19:51.774+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/131"
+  },
+  {
+    "id": 917752,
+    "iid": 132,
+    "state": "merged",
+    "title": "[BE] S15P11E102-224 Docker 빌드 수정 배포",
+    "updated_at": "2026-08-02T15:20:41.870+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/132"
+  },
+  {
+    "id": 917754,
+    "iid": 133,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-210-ai-트리아지-에스컬레이션",
+    "updated_at": "2026-08-02T15:41:39.281+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/133"
+  },
+  {
+    "id": 917771,
+    "iid": 134,
+    "state": "merged",
+    "title": "[BE](api) S15P11E102-227 로봇용 온보딩 세션·재질의 계약 API",
+    "updated_at": "2026-08-02T15:48:54.413+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/134"
+  },
+  {
+    "id": 917819,
+    "iid": 135,
+    "state": "merged",
+    "title": "[BE](api) S15P11E102-211 T2 일일 요약 집계·발송과 보호자 알림 수신",
+    "updated_at": "2026-08-02T16:38:29.202+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/135"
+  },
+  {
+    "id": 917838,
+    "iid": 136,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-211 보호자 알림 전달과 대화 이벤트 적재",
+    "updated_at": "2026-08-02T16:54:33.553+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/136"
+  },
+  {
+    "id": 917863,
+    "iid": 137,
+    "state": "merged",
+    "title": "[BE](scenario) S15P11E102-226 현관 방향 판정과 배웅·환영 인사 결정",
+    "updated_at": "2026-08-02T17:23:50.689+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/137"
+  },
+  {
+    "id": 917881,
+    "iid": 138,
+    "state": "merged",
+    "title": "[AI](infra) S15P11E102-232 런타임 배선 — 만든 것을 실제로 돌게 하는 작업",
+    "updated_at": "2026-08-02T17:41:45.724+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/138"
+  },
+  {
+    "id": 917896,
+    "iid": 139,
+    "state": "merged",
+    "title": "[FE] S15P11E102-229 미구현·목업 UI 정리 + 어르신 프로필·대화정보 실연동",
+    "updated_at": "2026-08-02T22:58:57.783+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/139"
+  },
+  {
+    "id": 918128,
+    "iid": 140,
+    "state": "merged",
+    "title": "[BE] S15P11E102-229 어르신 프로필 조회 API 구현",
+    "updated_at": "2026-08-02T22:55:13.866+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/140"
+  },
+  {
+    "id": 918130,
+    "iid": 141,
+    "state": "merged",
+    "title": "[BE] S15P11E102-229 어르신 프로필 API 배포",
+    "updated_at": "2026-08-02T22:56:23.084+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/141"
+  },
+  {
+    "id": 918139,
+    "iid": 142,
+    "state": "merged",
+    "title": "[FE](feat) S15P11E102-87 보호자용 어르신 관리 대시보드 MVP 구현",
+    "updated_at": "2026-08-02T23:00:23.481+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/142"
+  },
+  {
+    "id": 918148,
+    "iid": 143,
+    "state": "merged",
+    "title": "[BE](schema) S15P11E102-230 care_record 발생 시각 컬럼 — 시계열 질의를 가능하게 한다",
+    "updated_at": "2026-08-02T23:08:55.461+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/143"
+  },
+  {
+    "id": 918153,
+    "iid": 144,
+    "state": "merged",
+    "title": "refactor: 미구현·목업 기능 UI 숨김 (사이드바·대화정보 읽기전용·복약 토글)",
+    "updated_at": "2026-08-02T23:15:08.141+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/144"
+  },
+  {
+    "id": 918155,
+    "iid": 145,
+    "state": "merged",
+    "title": "feat: 어르신 프로필 조회 API 구현 (GET /api/v1/elders/profile)",
+    "updated_at": "2026-08-02T23:14:07.443+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/145"
+  },
+  {
+    "id": 918156,
+    "iid": 146,
+    "state": "merged",
+    "title": "cdci를 위한 배포",
+    "updated_at": "2026-08-02T23:14:59.964+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/146"
+  },
+  {
+    "id": 918157,
+    "iid": 147,
+    "state": "merged",
+    "title": "cdci를 위한 머지",
+    "updated_at": "2026-08-02T23:15:47.132+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/147"
+  },
+  {
+    "id": 918302,
+    "iid": 148,
+    "state": "merged",
+    "title": "[BE](docs) API 문서 진입점 통합과 Try it out 활성화 — HTTP·MQTT·WebSocket을 /docs 아래로",
+    "updated_at": "2026-08-03T03:09:16.926+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/148"
+  },
+  {
+    "id": 918320,
+    "iid": 149,
+    "state": "merged",
+    "title": "[AI](docs) S15P11E102-218 CLAUDE.md·PROGRESS 를 벡터 스토어 결정에 맞춘다",
+    "updated_at": "2026-08-03T08:10:46.768+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/149"
+  },
+  {
+    "id": 918321,
+    "iid": 150,
+    "state": "merged",
+    "title": "[BE](rag) S15P11E102-218 Qdrant 벡터 스토어와 임베딩 파이프라인 — pgvector 대체",
+    "updated_at": "2026-08-03T08:11:36.053+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/150"
+  },
+  {
+    "id": 918327,
+    "iid": 151,
+    "state": "merged",
+    "title": "[AI](dialogue) S15P11E102-263 정서 핸들러 — 외로움 표현에만 침묵하던 것을 고친다",
+    "updated_at": "2026-08-03T09:00:15.805+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/151"
+  },
+  {
+    "id": 918385,
+    "iid": 152,
+    "state": "closed",
+    "title": "[AI](dialogue) S15P11E102-263 정서 핸들러 — 외로움 표현에만 침묵하던 것을 고친다",
+    "updated_at": "2026-08-04T22:02:17.760+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/152"
+  },
+  {
+    "id": 918540,
+    "iid": 153,
+    "state": "merged",
+    "title": "[BE](infra) S15P11E102-218 임베딩 스위치가 컨테이너에 도달하지 않았다 — 후속 수정",
+    "updated_at": "2026-08-03T10:37:57.997+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/153"
+  },
+  {
+    "id": 918579,
+    "iid": 154,
+    "state": "merged",
+    "title": "[BE](infra) be-develop → be-main — Qdrant 벡터 스토어 배포",
+    "updated_at": "2026-08-03T10:48:55.143+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/154"
+  },
+  {
+    "id": 918649,
+    "iid": 155,
+    "state": "merged",
+    "title": "[ROBOT] (ROS2) S15P11E102-228 BOMI Gazebo 저장 지도 기반 AMCL·Nav2 통합",
+    "updated_at": "2026-08-03T11:55:07.667+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/155"
+  },
+  {
+    "id": 918719,
+    "iid": 156,
+    "state": "merged",
+    "title": "[BE](infra) S15P11E102-218 Qdrant 볼륨을 named volume 으로, 경로 환경변수 검증 추가",
+    "updated_at": "2026-08-03T11:34:57.477+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/156"
+  },
+  {
+    "id": 918731,
+    "iid": 157,
+    "state": "merged",
+    "title": "[BE](infra) S15P11E102-218 Qdrant 볼륨을 named volume 으로, 경로 환경변수 검증 추가",
+    "updated_at": "2026-08-03T11:46:01.255+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/157"
+  },
+  {
+    "id": 918808,
+    "iid": 158,
+    "state": "merged",
+    "title": "[BE](infra) 백엔드 배포 후 Nginx 리로드 — conf.d 변경이 반영되지 않던 문제",
+    "updated_at": "2026-08-03T12:30:42.399+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/158"
+  },
+  {
+    "id": 918815,
+    "iid": 159,
+    "state": "merged",
+    "title": "[BE](infra) 백엔드 배포 후 Nginx 리로드 — conf.d 변경이 반영되지 않던 문제",
+    "updated_at": "2026-08-03T12:32:25.146+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/159"
+  },
+  {
+    "id": 919804,
+    "iid": 160,
+    "state": "merged",
+    "title": "[ROBOT] (docs) S15P11E102-270 README 구조 정리 및 하드웨어 전환 반영",
+    "updated_at": "2026-08-03T17:37:35.335+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/160"
+  },
+  {
+    "id": 920032,
+    "iid": 161,
+    "state": "merged",
+    "title": "[S15P11E102-277] 시나리오 1~5 MQTT 계약 확정 + 미등록 센서 무한 재전송 버그 수정",
+    "updated_at": "2026-08-03T21:44:34.280+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/161"
+  },
+  {
+    "id": 920057,
+    "iid": 162,
+    "state": "merged",
+    "title": "[IoT](Raspberry Pi) S15P11E102-279 Zigbee2MQTT 및 Mosquitto 실행 환경 구성",
+    "updated_at": "2026-08-04T11:46:58.518+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/162"
+  },
+  {
+    "id": 920106,
+    "iid": 163,
+    "state": "merged",
+    "title": "[IoT](Raspberry Pi) S15P11E102-284 센서 이벤트 EC2 MQTT Broker 연동",
+    "updated_at": "2026-08-04T11:57:56.621+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/163"
+  },
+  {
+    "id": 920111,
+    "iid": 164,
+    "state": "merged",
+    "title": "[S15P11E102-283] 시나리오 ① 온습도 안부 확인 구현 + 시나리오 중복 방지 (①⑤ 로컬 E2E 검증 완료)",
+    "updated_at": "2026-08-03T23:47:44.952+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/164"
+  },
+  {
+    "id": 920430,
+    "iid": 165,
+    "state": "merged",
+    "title": "[S15P11E102-{번호}] 시나리오 ② 복약 알림 스케줄러 구현 (로컬 E2E 검증 완료)",
+    "updated_at": "2026-08-04T10:19:32.345+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/165"
+  },
+  {
+    "id": 920435,
+    "iid": 166,
+    "state": "merged",
+    "title": "[deploy] 시나리오 ② 복약 알림 스케줄러 구현 (로컬 E2E 검증 완료)",
+    "updated_at": "2026-08-04T10:20:42.891+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/166"
+  },
+  {
+    "id": 920507,
+    "iid": 167,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-222-웨이크워드 및 종료조건 설정",
+    "updated_at": "2026-08-04T10:45:23.221+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/167"
+  },
+  {
+    "id": 920563,
+    "iid": 168,
+    "state": "merged",
+    "title": "[AI+BE](infra) S15P11E102-296 작업 규칙 자동화를 저장소에 커밋한다 — 문서가 가리키는 대상을 실재하게 만든다",
+    "updated_at": "2026-08-04T11:08:00.252+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/168"
+  },
+  {
+    "id": 920601,
+    "iid": 169,
+    "state": "closed",
+    "title": "Delete HANDOFF.md",
+    "updated_at": "2026-08-04T22:02:18.175+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/169"
+  },
+  {
+    "id": 920618,
+    "iid": 170,
+    "state": "merged",
+    "title": "[ROBOT] (Pico) S15P11E102-293 Jetson↔Pico 시리얼 프로토콜 확정",
+    "updated_at": "2026-08-04T11:35:20.897+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/170"
+  },
+  {
+    "id": 920642,
+    "iid": 171,
+    "state": "closed",
+    "title": "[ROBOT] S15P11E102-286 조이스틱 SLAM 통합 시뮬레이션 실행 추가",
+    "updated_at": "2026-08-07T23:11:52.005+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/171"
+  },
+  {
+    "id": 920650,
+    "iid": 172,
+    "state": "merged",
+    "title": "[AI](test) S15P11E102-299 테스트 게이트를 복구하였습니다(무한 루프 해결)",
+    "updated_at": "2026-08-04T11:53:57.936+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/172"
+  },
+  {
+    "id": 920674,
+    "iid": 173,
+    "state": "merged",
+    "title": "[AI] S15P11E102-298 웨이크워드 대화 흐름을 그래프 런타임(기억)에 연결",
+    "updated_at": "2026-08-04T12:13:00.778+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/173"
+  },
+  {
+    "id": 920732,
+    "iid": 174,
+    "state": "merged",
+    "title": "[BE] IoT 미허용 이벤트(MOTION_DETECTED·DOOR_CLOSED) 수신 허용 + 시나리오 타임아웃 워치독",
+    "updated_at": "2026-08-04T13:29:33.241+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/174"
+  },
+  {
+    "id": 921032,
+    "iid": 175,
+    "state": "merged",
+    "title": "[IOT](Raspberry Pi) S15P11E102-303 DHT11 온습도 센서 MQTT 이벤트 발행 구현",
+    "updated_at": "2026-08-04T15:07:54.605+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/175"
+  },
+  {
+    "id": 921196,
+    "iid": 176,
+    "state": "merged",
+    "title": "CDCI용 머지",
+    "updated_at": "2026-08-04T15:08:17.645+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/176"
+  },
+  {
+    "id": 921204,
+    "iid": 177,
+    "state": "closed",
+    "title": "Resolve S15P11E102-292 \"Be/feat/ medication reminder\"",
+    "updated_at": "2026-08-04T15:13:40.944+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/177"
+  },
+  {
+    "id": 921249,
+    "iid": 178,
+    "state": "merged",
+    "title": "feat(ai) : echo guard 제외 및 보미 발언 시 음소거 기능 추가",
+    "updated_at": "2026-08-04T15:26:41.705+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/178"
+  },
+  {
+    "id": 921458,
+    "iid": 179,
+    "state": "merged",
+    "title": "[ROBOT] (Pico) S15P11E102-301 Pico 펌웨어·ROS 2 시리얼 드라이버 구현",
+    "updated_at": "2026-08-04T16:31:42.261+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/179"
+  },
+  {
+    "id": 921466,
+    "iid": 180,
+    "state": "merged",
+    "title": "ROBOT [S15P11E102-276] 백엔드 MQTT 명령 기반 현관 이동 기능 구현",
+    "updated_at": "2026-08-04T17:00:25.462+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/180"
+  },
+  {
+    "id": 921658,
+    "iid": 181,
+    "state": "merged",
+    "title": "[BE](MQTT) 5개 시나리오 메시지 계약 v1 확정",
+    "updated_at": "2026-08-05T08:46:19.189+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/181"
+  },
+  {
+    "id": 921724,
+    "iid": 182,
+    "state": "merged",
+    "title": "[AI](test) S15P11E102-212 자연스러움 회귀 세트와 성능 향상 구현",
+    "updated_at": "2026-08-04T17:53:35.572+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/182"
+  },
+  {
+    "id": 921734,
+    "iid": 183,
+    "state": "merged",
+    "title": "[AI] S15P11E102-306 대화가 한 턴 만에 끝난다 — conversation_id 를 다음 턴으로 잇는다",
+    "updated_at": "2026-08-04T17:56:58.875+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/183"
+  },
+  {
+    "id": 921738,
+    "iid": 184,
+    "state": "merged",
+    "title": "[AI](infra) S15P11E102-307 로봇 채널 인증 헤더 배선 — 네 클라이언트가 세션 한 곳에서 공유 시크릿을 얹는다",
+    "updated_at": "2026-08-04T21:36:04.328+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/184"
+  },
+  {
+    "id": 921873,
+    "iid": 185,
+    "state": "merged",
+    "title": "[AI](test) S15P11E102-319 298 낙진을 고친다 — test_bootstrap.py 가 끝나지 않던 것",
+    "updated_at": "2026-08-06T04:09:35.822+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/185"
+  },
+  {
+    "id": 921882,
+    "iid": 186,
+    "state": "merged",
+    "title": "[AI](docs) S15P11E102-309 검증 문서 4종과 CLAUDE.md §20 을 현재 코드와 맞춘다 — 이미 끝난 일을 안 끝났다고 말하는 문서는 실패보다 나쁘다",
+    "updated_at": "2026-08-06T04:09:27.448+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/186"
+  },
+  {
+    "id": 921883,
+    "iid": 187,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+    "updated_at": "2026-08-06T04:09:20.287+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/187"
+  },
+  {
+    "id": 921884,
+    "iid": 188,
+    "state": "merged",
+    "title": "[BE](infra) S15P11E102-307 로봇 채널에 인증을 건다 — 공개 도메인에서 어르신 정보가 무인증으로 나간다",
+    "updated_at": "2026-08-06T04:09:06.852+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/188"
+  },
+  {
+    "id": 921885,
+    "iid": 189,
+    "state": "merged",
+    "title": "[BE](infra) S15P11E102-308 의미 검색 컬렉션 생성을 동기화 스위치에서 분리한다 — 빈 검색보다 나쁜 것은 조용히 빈 검색인 상태다",
+    "updated_at": "2026-08-06T04:05:02.302+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/189"
+  },
+  {
+    "id": 921886,
+    "iid": 190,
+    "state": "merged",
+    "title": "[BE](infra) S15P11E102-310 가디언 채널과 Swagger 쓰기 노출을 막는다 — 무인증 DELETE 한 번으로 복약 스케줄이 지워지던 문을 닫는다",
+    "updated_at": "2026-08-06T04:05:12.740+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/190"
+  },
+  {
+    "id": 921931,
+    "iid": 191,
+    "state": "merged",
+    "title": "[AI](test) S15P11E102-309 자연스러움 회귀 세트의 대역을 306 계약에 맞춘다 — 세 번째 같은 유형",
+    "updated_at": "2026-08-06T04:05:28.789+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/191"
+  },
+  {
+    "id": 922249,
+    "iid": 192,
+    "state": "merged",
+    "title": "[BE](schema) S15P11E102-257 컬럼 정의서와 실제 스키마를 맞춘다 — CSV 스냅샷을 실측대로 고친다",
+    "updated_at": "2026-08-06T04:08:53.328+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/192"
+  },
+  {
+    "id": 922265,
+    "iid": 193,
+    "state": "merged",
+    "title": "[BE](schema) S15P11E102-259 나이와 지병이 대화 문맥에 실리도록 고친다 — record_type 오탈자를 바로잡는다",
+    "updated_at": "2026-08-06T04:08:44.842+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/193"
+  },
+  {
+    "id": 922266,
+    "iid": 194,
+    "state": "merged",
+    "title": "[BE](schema) S15P11E102-260 사람 명부로 회피 대상 화제를 판정한다 — known_person 우선, jsonb는 안전망",
+    "updated_at": "2026-08-06T04:08:34.695+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/194"
+  },
+  {
+    "id": 922267,
+    "iid": 195,
+    "state": "merged",
+    "title": "[BE](schema) S15P11E102-261 개인화 값 네 가지를 어르신별로 저장한다 — 기상·취침·통증부위·단골병원",
+    "updated_at": "2026-08-06T04:08:26.127+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/195"
+  },
+  {
+    "id": 922268,
+    "iid": 196,
+    "state": "merged",
+    "title": "[BE](fact) S15P11E102-258 온보딩·재질의 확정 답변을 실제로 저장한다 — 세 경로를 FactMaterializer로 통일한다",
+    "updated_at": "2026-08-06T04:08:17.826+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/196"
+  },
+  {
+    "id": 922269,
+    "iid": 197,
+    "state": "merged",
+    "title": "[BE](rag) S15P11E102-262 회상 대화의 재료를 심는다 — 반복 사용 감점과 보호자 노출 차단을 함께 고친다",
+    "updated_at": "2026-08-06T04:08:08.808+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/197"
+  },
+  {
+    "id": 922270,
+    "iid": 198,
+    "state": "merged",
+    "title": "[BE](api) S15P11E102-255 대화에서 나온 사실을 받는 입구를 연다 — fact-candidates 엔드포인트",
+    "updated_at": "2026-08-06T04:07:59.713+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/198"
+  },
+  {
+    "id": 922271,
+    "iid": 199,
+    "state": "merged",
+    "title": "[BE](llm) S15P11E102-254 대화 요약을 생성해 다음 대화에 싣는다 — 대화 경계 판정과 Gemini 요약기",
+    "updated_at": "2026-08-06T04:07:51.006+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/199"
+  },
+  {
+    "id": 922272,
+    "iid": 200,
+    "state": "merged",
+    "title": "[AI](dialogue) S15P11E102-256 같은 알림을 매번 다른 말로 한다 — recent_phrasings 배선을 완성한다",
+    "updated_at": "2026-08-06T04:07:43.547+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/200"
+  },
+  {
+    "id": 922273,
+    "iid": 201,
+    "state": "merged",
+    "title": "[AI](dialogue) S15P11E102-253 정서 발화 뒤 동의 질문에 실제로 응답을 알아듣는다 — T3 동의 흐름을 완성한다",
+    "updated_at": "2026-08-06T04:07:35.193+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/201"
+  },
+  {
+    "id": 922274,
+    "iid": 202,
+    "state": "merged",
+    "title": "[AI](memory) S15P11E102-255 자유 대화에서 기억을 뽑아 큐에 담는다 — 사실 추출 큐와 백엔드 제출",
+    "updated_at": "2026-08-06T04:07:25.968+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/202"
+  },
+  {
+    "id": 922275,
+    "iid": 203,
+    "state": "merged",
+    "title": "[AI](infra) S15P11E102-294 AI CI 파이프라인이 존재하지 않는 경로를 보던 것을 고친다 — robot/ai_chat을 가리키게 한다",
+    "updated_at": "2026-08-06T04:07:13.875+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/203"
+  },
+  {
+    "id": 922276,
+    "iid": 204,
+    "state": "merged",
+    "title": "[AI](docs) S15P11E102-295 CONTRIBUTING.md를 실제 절차에 맞게 고친다 — 라인 구조·GitLab·MR 서식 정정",
+    "updated_at": "2026-08-06T04:06:11.264+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/204"
+  },
+  {
+    "id": 922411,
+    "iid": 205,
+    "state": "merged",
+    "title": "[BE](fact) S15P11E102-255 위험도 분류·동의·회피 필터링을 사실 추출 입구에 붙인다 — 안전한 것만 곧장 반영한다",
+    "updated_at": "2026-08-06T04:05:52.461+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/205"
+  },
+  {
+    "id": 922466,
+    "iid": 206,
+    "state": "merged",
+    "title": "[AI](memory) S15P11E102-255 사실 제출 페이로드를 실제 서버 계약에 맞춘다 — 추정했던 형태가 전부 400 이었다",
+    "updated_at": "2026-08-06T04:05:40.400+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/206"
+  },
+  {
+    "id": 922472,
+    "iid": 207,
+    "state": "merged",
+    "title": "[BE](test) S15P11E102-329",
+    "updated_at": "2026-08-05T10:55:18.016+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/207"
+  },
+  {
+    "id": 922584,
+    "iid": 208,
+    "state": "merged",
+    "title": "[AI](docs) S15P11E102-233 실기 점검 문서를 본문·결과지·대조표로 나눈다",
+    "updated_at": "2026-08-05T11:21:16.651+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/208"
+  },
+  {
+    "id": 922687,
+    "iid": 209,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-311 날씨·의료 조회 그래프 대화 연결",
+    "updated_at": "2026-08-05T11:56:16.166+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/209"
+  },
+  {
+    "id": 922758,
+    "iid": 210,
+    "state": "merged",
+    "title": "[AI](docs) S15P11E102-233 팀원 실기 피드백을 점검 스텝으로 옮깁니다",
+    "updated_at": "2026-08-06T04:03:36.300+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/210"
+  },
+  {
+    "id": 922924,
+    "iid": 211,
+    "state": "merged",
+    "title": "[BE](infra) S15P11E102-329 Flyway V9 버전 충돌을 고칩니다 — 빈 DB에서 기동 자체가 안 되고 있었습니다",
+    "updated_at": "2026-08-06T04:03:45.505+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/211"
+  },
+  {
+    "id": 922990,
+    "iid": 212,
+    "state": "merged",
+    "title": "[BE](schema) S15P11E102-330 V9 중복본을 마저 지운다 — 333 이 V14 를 만들었지만 원본을 남겨 뒀다",
+    "updated_at": "2026-08-06T04:03:54.778+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/212"
+  },
+  {
+    "id": 922991,
+    "iid": 213,
+    "state": "merged",
+    "title": "[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거",
+    "updated_at": "2026-08-06T04:04:03.708+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/213"
+  },
+  {
+    "id": 922992,
+    "iid": 214,
+    "state": "merged",
+    "title": "[AI](dialogue) S15P11E102-253 상위 동의가 없으면 동의 질문 자체를 만들지 않는다 — 253 의 마지막 완료 조건",
+    "updated_at": "2026-08-06T04:04:29.587+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/214"
+  },
+  {
+    "id": 923054,
+    "iid": 215,
+    "state": "merged",
+    "title": "[BE](docs) S15P11E102-257 컬럼정의서 스냅샷 CSV를 실제 스키마와 맞춘다 — 문지기 티켓의 1단계",
+    "updated_at": "2026-08-05T14:23:50.131+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/215"
+  },
+  {
+    "id": 923121,
+    "iid": 216,
+    "state": "merged",
+    "title": "[AI](docs) S15P11E102-233 실기 점검 문서 4종을 253·312 이후 상태로 최신화합니다",
+    "updated_at": "2026-08-06T04:04:18.503+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/216"
+  },
+  {
+    "id": 923202,
+    "iid": 217,
+    "state": "merged",
+    "title": "[BE](infra) S15P11E102-310-be-가디언인증보류",
+    "updated_at": "2026-08-05T15:14:13.726+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/217"
+  },
+  {
+    "id": 923207,
+    "iid": 218,
+    "state": "merged",
+    "title": "[BE] 서버 DB Flyway 기반 스키마 최신화를 위한 BE 배포",
+    "updated_at": "2026-08-05T15:15:35.045+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/218"
+  },
+  {
+    "id": 923232,
+    "iid": 219,
+    "state": "merged",
+    "title": "[AI](docs) S15P11E102-233 0-4 의 INSERT 문을 실제로 검증한 버전으로 교체합니다",
+    "updated_at": "2026-08-06T04:03:13.282+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/219"
+  },
+  {
+    "id": 923387,
+    "iid": 220,
+    "state": "merged",
+    "title": "[BE] S15P11E102-335 보미야 호출 시나리오 구현",
+    "updated_at": "2026-08-05T16:17:46.706+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/220"
+  },
+  {
+    "id": 923601,
+    "iid": 221,
+    "state": "merged",
+    "title": "[AI](docs)Windows 노트북 기준 ->  젯슨기준 수정",
+    "updated_at": "2026-08-06T04:03:01.456+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/221"
+  },
+  {
+    "id": 923753,
+    "iid": 222,
+    "state": "merged",
+    "title": "feat: S15P11E102-337 산책 시나리오 백엔드 구현",
+    "updated_at": "2026-08-05T19:54:10.170+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/222"
+  },
+  {
+    "id": 923843,
+    "iid": 223,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+    "updated_at": "2026-08-05T21:57:46.040+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/223"
+  },
+  {
+    "id": 923927,
+    "iid": 224,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-311 자연스러운 대화 개선의 일환 - 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+    "updated_at": "2026-08-05T23:35:12.973+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/224"
+  },
+  {
+    "id": 923947,
+    "iid": 225,
+    "state": "merged",
+    "title": "cd-ci를 위한 머지입니다.",
+    "updated_at": "2026-08-05T23:58:37.375+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/225"
+  },
+  {
+    "id": 924011,
+    "iid": 226,
+    "state": "merged",
+    "title": "[ROBOT](ROS 2) S15P11E102-343 조이스틱 SLAM 빌드 개선 및 실물 구동 안정화",
+    "updated_at": "2026-08-06T02:30:32.575+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/226"
+  },
+  {
+    "id": 924020,
+    "iid": 227,
+    "state": "merged",
+    "title": "[AI](대화·RAG) 자연스러운 연속 대화와 검색 근거 E2E 연결",
+    "updated_at": "2026-08-06T04:02:33.746+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/227"
+  },
+  {
+    "id": 924021,
+    "iid": 228,
+    "state": "merged",
+    "title": "[BE](RAG) 검색 실행 계약·Qdrant 정합성·관측성·교차 E2E 강화",
+    "updated_at": "2026-08-06T04:02:20.423+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/228"
+  },
+  {
+    "id": 924023,
+    "iid": 229,
+    "state": "merged",
+    "title": "[AI](chat) 자연스러운 대화 - 5단계",
+    "updated_at": "2026-08-06T04:42:36.478+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/229"
+  },
+  {
+    "id": 924024,
+    "iid": 230,
+    "state": "merged",
+    "title": "[AI](chat) S15P11E102-349 웨이크워드 감지를 MQTT로 발행한다 — 보미야 호출 시나리오(335)의 로봇 절반",
+    "updated_at": "2026-08-06T04:33:15.266+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/230"
+  },
+  {
+    "id": 924029,
+    "iid": 231,
+    "state": "merged",
+    "title": "[BE](schema) S15P11E102-347 프로필에 집 주소를 싣는다 — '오늘 날씨 어때?'의 기본 지역",
+    "updated_at": "2026-08-06T07:11:03.962+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/231"
+  },
+  {
+    "id": 924030,
+    "iid": 232,
+    "state": "merged",
+    "title": "[BE](api) S15P11E102-348 fact_candidate 취소 엔드포인트 — '기억하지 마'의 서버 절반",
+    "updated_at": "2026-08-06T07:23:07.498+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/232"
+  },
+  {
+    "id": 924044,
+    "iid": 233,
+    "state": "merged",
+    "title": "feat: 보호자 웹 IA와 안전한 대시보드 전면 개편",
+    "updated_at": "2026-08-06T08:43:19.924+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/233"
+  },
+  {
+    "id": 924048,
+    "iid": 234,
+    "state": "merged",
+    "title": "feat: S15P11E102-340 로봇 안전 복구와 시나리오 시작 정책 추가",
+    "updated_at": "2026-08-06T09:11:11.319+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/234"
+  },
+  {
+    "id": 924071,
+    "iid": 235,
+    "state": "merged",
+    "title": "cdci",
+    "updated_at": "2026-08-06T09:12:20.970+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/235"
+  },
+  {
+    "id": 924073,
+    "iid": 236,
+    "state": "merged",
+    "title": "cdci",
+    "updated_at": "2026-08-06T09:13:20.090+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/236"
+  },
+  {
+    "id": 924126,
+    "iid": 237,
+    "state": "merged",
+    "title": "[AI](memory) S15P11E102-348 '기억하지 마'의 서버 절반 배선 — 취소 요청 큐와 배경 전송",
+    "updated_at": "2026-08-06T09:39:48.331+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/237"
+  },
+  {
+    "id": 924129,
+    "iid": 238,
+    "state": "merged",
+    "title": "[BE](dialogue) S15P11E102-353 온보딩 질문 세트 전면 재구성 — 초기 필수 데이터가 빠짐없이, 자연스럽게, 2트랙으로",
+    "updated_at": "2026-08-06T10:51:47.874+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/238"
+  },
+  {
+    "id": 924218,
+    "iid": 239,
+    "state": "closed",
+    "title": "[AI] S15P11E102-338 트래킹 결과 ROS2 연동용 UDP 송신부 구현",
+    "updated_at": "2026-08-07T14:37:54.359+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/239"
+  },
+  {
+    "id": 924406,
+    "iid": 240,
+    "state": "merged",
+    "title": "[BE](chore) 코드 통합 전 임시 PDF 의존성 정리",
+    "updated_at": "2026-08-06T11:37:09.158+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/240"
+  },
+  {
+    "id": 924409,
+    "iid": 241,
+    "state": "merged",
+    "title": "[AI] ai-develop을 ai-main으로 통합",
+    "updated_at": "2026-08-06T11:43:30.484+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/241"
+  },
+  {
+    "id": 924410,
+    "iid": 242,
+    "state": "merged",
+    "title": "[BE] be-develop을 be-main으로 통합",
+    "updated_at": "2026-08-06T11:43:40.995+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/242"
+  },
+  {
+    "id": 924411,
+    "iid": 243,
+    "state": "merged",
+    "title": "[ROBOT] robot-develop을 robot-main으로 통합",
+    "updated_at": "2026-08-06T11:43:51.243+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/243"
+  },
+  {
+    "id": 924412,
+    "iid": 244,
+    "state": "merged",
+    "title": "[BE] be-main을 main으로 통합 (1/4)",
+    "updated_at": "2026-08-06T11:47:21.878+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/244"
+  },
+  {
+    "id": 924413,
+    "iid": 245,
+    "state": "merged",
+    "title": "[FE] fe-main을 main으로 통합 (2/4)",
+    "updated_at": "2026-08-06T11:47:32.331+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/245"
+  },
+  {
+    "id": 924414,
+    "iid": 246,
+    "state": "merged",
+    "title": "[AI] ai-main을 main으로 통합 (3/4)",
+    "updated_at": "2026-08-06T11:47:42.247+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/246"
+  },
+  {
+    "id": 924415,
+    "iid": 247,
+    "state": "merged",
+    "title": "[ROBOT] robot-main을 main으로 통합 (4/4)",
+    "updated_at": "2026-08-06T11:47:50.877+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/247"
+  },
+  {
+    "id": 924484,
+    "iid": 248,
+    "state": "merged",
+    "title": "[FE] S15P11E102-356 핑크 WebGL 인터랙티브 랜딩 페이지 구현",
+    "updated_at": "2026-08-06T12:22:22.248+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/248"
+  },
+  {
+    "id": 924769,
+    "iid": 249,
+    "state": "merged",
+    "title": "ROBOT S15P11E102-358 MQTT 명령 기반 로봇 전진 통신 테스트 구현",
+    "updated_at": "2026-08-06T20:54:20.211+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/249"
+  },
+  {
+    "id": 924865,
+    "iid": 250,
+    "state": "merged",
+    "title": "cdci",
+    "updated_at": "2026-08-06T14:58:27.919+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/250"
+  },
+  {
+    "id": 925481,
+    "iid": 251,
+    "state": "merged",
+    "title": "[ROBOT] S15P11E102-355 실물 사용자 추종 통합",
+    "updated_at": "2026-08-06T21:01:09.478+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/251"
+  },
+  {
+    "id": 925539,
+    "iid": 252,
+    "state": "merged",
+    "title": "[ROBOT](ROS 2) S15P11E102-345 실물 지도 생성 정상화와 IMU 오도메트리 융합",
+    "updated_at": "2026-08-06T21:53:42.246+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/252"
+  },
+  {
+    "id": 925799,
+    "iid": 253,
+    "state": "merged",
+    "title": "[ROBOT] S15P11E102-359 현관 waypoint 실측과 Nav2 실주행 검증",
+    "updated_at": "2026-08-07T03:18:56.993+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/253"
+  },
+  {
+    "id": 925936,
+    "iid": 254,
+    "state": "merged",
+    "title": "[hotfix] 보미 호출 기능 통합 시도",
+    "updated_at": "2026-08-07T10:33:06.535+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/254"
+  },
+  {
+    "id": 926147,
+    "iid": 255,
+    "state": "merged",
+    "title": "[fix] 누락된 파일 추가 및 버그 수정",
+    "updated_at": "2026-08-07T11:50:00.933+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/255"
+  },
+  {
+    "id": 926163,
+    "iid": 256,
+    "state": "merged",
+    "title": "Resolve S15P11E102-365 \"Hotfix/scenario integration   pir\"",
+    "updated_at": "2026-08-07T12:04:37.900+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/256"
+  },
+  {
+    "id": 926361,
+    "iid": 257,
+    "state": "merged",
+    "title": "[Robot] 웨이포인트 순찰 기반 사용자 탐색 및 추종 전환 구현",
+    "updated_at": "2026-08-08T00:43:56.067+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/257"
+  },
+  {
+    "id": 926398,
+    "iid": 258,
+    "state": "merged",
+    "title": "[ROBOT](core) 자이로 영점 자동 보정 — 회전마다 지도가 겹치던 원인",
+    "updated_at": "2026-08-07T15:45:29.047+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/258"
+  },
+  {
+    "id": 926598,
+    "iid": 259,
+    "state": "merged",
+    "title": "[AI](memory) S15P11E102-360 자유 대화 약속 등록 — 어르신이 말한 약속이 일정으로 잡힌다",
+    "updated_at": "2026-08-07T15:53:21.685+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/259"
+  },
+  {
+    "id": 926645,
+    "iid": 260,
+    "state": "merged",
+    "title": "Frontend 실제 db 데이터로 수정",
+    "updated_at": "2026-08-07T16:16:28.683+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/260"
+  },
+  {
+    "id": 926648,
+    "iid": 261,
+    "state": "merged",
+    "title": "Fe develop",
+    "updated_at": "2026-08-07T16:17:04.101+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/261"
+  },
+  {
+    "id": 927039,
+    "iid": 262,
+    "state": "merged",
+    "title": "[ROBOT] S15P11E102-359 현관 waypoint 실측과 Nav2 실주행 검증",
+    "updated_at": "2026-08-07T23:11:17.062+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/262"
+  },
+  {
+    "id": 927094,
+    "iid": 263,
+    "state": "merged",
+    "title": "[BE] 운영자 활성 시나리오 안전 취소 및 로봇 상태 복구 기능 구현",
+    "updated_at": "2026-08-08T00:45:34.601+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/263"
+  },
+  {
+    "id": 927108,
+    "iid": 264,
+    "state": "merged",
+    "title": "[BE] 운영자용 로봇 제어 콘솔 구현",
+    "updated_at": "2026-08-08T01:08:06.861+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/264"
+  },
+  {
+    "id": 927122,
+    "iid": 265,
+    "state": "merged",
+    "title": "[INFRA] 운영자 로봇 제어 콘솔 자동 배포 구성",
+    "updated_at": "2026-08-08T01:34:36.185+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/265"
+  },
+  {
+    "id": 927126,
+    "iid": 266,
+    "state": "merged",
+    "title": "[INFRA] 운영 콘솔 로컬 포트 게시 네트워크 수정",
+    "updated_at": "2026-08-08T01:48:48.558+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/266"
+  },
+  {
+    "id": 927127,
+    "iid": 267,
+    "state": "merged",
+    "title": "[FE](build) 운영 빌드에서 mock 비활성화",
+    "updated_at": "2026-08-08T01:53:11.065+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/267"
+  },
+  {
+    "id": 927133,
+    "iid": 268,
+    "state": "merged",
+    "title": "[Robot] 현관 센서 자동주행 및 웨이포인트 순찰 원클릭 실행 스크립트 추가",
+    "updated_at": "2026-08-08T02:38:54.162+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/268"
+  },
+  {
+    "id": 927142,
+    "iid": 269,
+    "state": "merged",
+    "title": "[Robot] 현관 센서 자동주행 및 웨이포인트 순찰 원클릭 실행 스크립트 추가",
+    "updated_at": "2026-08-08T03:13:07.468+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/269"
+  },
+  {
+    "id": 927300,
+    "iid": 270,
+    "state": "merged",
+    "title": "[Robot] 현관 도착 후 음성 대화 통합 실행 스크립트 추가",
+    "updated_at": "2026-08-08T16:54:15.217+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/270"
+  },
+  {
+    "id": 927309,
+    "iid": 271,
+    "state": "merged",
+    "title": "[BE] 운영자 활성 시나리오 강제 종료 및 시연용 타임아웃 조정",
+    "updated_at": "2026-08-08T17:13:16.492+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/271"
+  },
+  {
+    "id": 927317,
+    "iid": 272,
+    "state": "merged",
+    "title": "[FE] S15P11E102-372 보호자 대시보드 1초 자동 갱신",
+    "updated_at": "2026-08-08T17:34:13.553+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/272"
+  },
+  {
+    "id": 927337,
+    "iid": 273,
+    "state": "merged",
+    "title": "복약 시연을 위한 리셋용 SQL 파일 추가",
+    "updated_at": "2026-08-08T18:01:55.920+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/273"
+  },
+  {
+    "id": 927398,
+    "iid": 274,
+    "state": "closed",
+    "title": "nav bar 간소화 (필요한 거만)",
+    "updated_at": "2026-08-08T19:48:25.683+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/274"
+  },
+  {
+    "id": 927435,
+    "iid": 275,
+    "state": "merged",
+    "title": "[FE] active scenario를 웹 화면에서 볼 수 있다.",
+    "updated_at": "2026-08-08T20:47:05.423+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/275"
+  },
+  {
+    "id": 927456,
+    "iid": 276,
+    "state": "merged",
+    "title": "[FE] active scenario를 웹 화면에서 볼 수 있다. 수정",
+    "updated_at": "2026-08-08T20:59:56.949+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/276"
+  },
+  {
+    "id": 927512,
+    "iid": 277,
+    "state": "merged",
+    "title": "[FE] 안전 알림을 보미와 집으로 옮기고 시연 동선 정리",
+    "updated_at": "2026-08-08T22:33:33.403+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/277"
+  },
+  {
+    "id": 927568,
+    "iid": 278,
+    "state": "merged",
+    "title": "[AI-Chat] 현관 귀가 인사 후 2턴 대화 및 자동 종료 구현",
+    "updated_at": "2026-08-09T00:08:36.262+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/278"
+  },
+  {
+    "id": 927582,
+    "iid": 279,
+    "state": "closed",
+    "title": "[AI-Chat] 현관 귀가 인사 후 2턴 대화 및 자동 종료 구현",
+    "updated_at": "2026-08-09T00:30:18.444+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/279"
+  },
+  {
+    "id": 927597,
+    "iid": 280,
+    "state": "merged",
+    "title": "[AI-Chat] 현관 귀가 인사 후 2턴 대화 및 자동 종료 구현",
+    "updated_at": "2026-08-09T00:56:03.581+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/280"
+  },
+  {
+    "id": 927600,
+    "iid": 281,
+    "state": "merged",
+    "title": "[AI+ROBOT](.env) 현관 음성 인식 기본 설정 조정",
+    "updated_at": "2026-08-09T01:00:00.678+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/281"
+  },
+  {
+    "id": 927608,
+    "iid": 282,
+    "state": "merged",
+    "title": "[BE] 현관 귀가 대화 종료 후 사용자 추종 시나리오로 전환",
+    "updated_at": "2026-08-09T01:22:39.589+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/282"
+  },
+  {
+    "id": 927622,
+    "iid": 283,
+    "state": "merged",
+    "title": "[Robot] S15P11E102-381 현관 대화 종료 후 사용자 추종 및 통합 실행 스크립트 추가",
+    "updated_at": "2026-08-09T04:26:29.473+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/283"
+  },
+  {
+    "id": 927628,
+    "iid": 284,
+    "state": "merged",
+    "title": "[BE+FE] S15P11E102-381 위급 알림을 사유별로 표시하고 도착 즉시 토스트로 띄운다",
+    "updated_at": "2026-08-09T01:56:49.857+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/284"
+  },
+  {
+    "id": 927640,
+    "iid": 285,
+    "state": "merged",
+    "title": "일정도 1초 폴링에 태운다",
+    "updated_at": "2026-08-09T02:20:48.448+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/285"
+  },
+  {
+    "id": 927687,
+    "iid": 286,
+    "state": "closed",
+    "title": "[ROBOT+AI] S15P11E102-376 \"보미야\" 호출 시 사용자 방향 탐색·접근·정지",
+    "updated_at": "2026-08-09T04:03:05.839+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/286"
+  },
+  {
+    "id": 927688,
+    "iid": 287,
+    "state": "merged",
+    "title": "[ROBOT+AI] S15P11E102-376 \"보미야\" 호출 시 사용자 방향 탐색·접근·정지",
+    "updated_at": "2026-08-09T04:02:53.433+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/287"
+  },
+  {
+    "id": 927719,
+    "iid": 288,
+    "state": "merged",
+    "title": "[Robot] 현관 귀가 대화 종료 후 사용자 추종 시나리오로 전환",
+    "updated_at": "2026-08-09T07:29:45.865+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/288"
+  },
+  {
+    "id": 927722,
+    "iid": 289,
+    "state": "merged",
+    "title": "[Robot] S15P11E102-383 귀가 시나리오 추종 후 온습도 대화 및 원위치 복귀 연동",
+    "updated_at": "2026-08-09T08:12:24.297+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/289"
+  },
+  {
+    "id": 927730,
+    "iid": 290,
+    "state": "merged",
+    "title": "[ROBOT+AI] S15P11E102-376 \"보미야\" 방향 탐색 실기 검증 + hotfix 통합",
+    "updated_at": "2026-08-09T11:13:52.086+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/290"
+  },
+  {
+    "id": 927808,
+    "iid": 291,
+    "state": "merged",
+    "title": "[FE] 랜딩 페이지 개편: 제품 실체 반영·섹션 스냅·모션 레이어",
+    "updated_at": "2026-08-09T14:42:26.259+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/291"
+  },
+  {
+    "id": 927816,
+    "iid": 292,
+    "state": "merged",
+    "title": "[ROBOT] S15P11E102-384 귀가 시나리오 복귀 주행 실패 수정 — BackUp 복구·CPU 분리·준비 확인",
+    "updated_at": "2026-08-09T15:06:28.448+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/292"
+  },
+  {
+    "id": 927840,
+    "iid": 293,
+    "state": "merged",
+    "title": "[Infra] S15P11E102-385 운영자 대시보드 외부 접근 경로 및 배포 구성 추가",
+    "updated_at": "2026-08-09T15:37:02.850+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/293"
+  },
+  {
+    "id": 927860,
+    "iid": 294,
+    "state": "merged",
+    "title": "[Infra] Streamlit 웨이포인트 편집기 운영 서버 배포 구성 추가",
+    "updated_at": "2026-08-09T16:01:32.453+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/294"
+  },
+  {
+    "id": 927870,
+    "iid": 295,
+    "state": "merged",
+    "title": "[Infra] S15P11E102-386 웨이포인트 편집기 인증 계정 분리",
+    "updated_at": "2026-08-09T16:12:17.301+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/295"
+  },
+  {
+    "id": 927884,
+    "iid": 296,
+    "state": "merged",
+    "title": "[FE] S15P11E102-387 랜딩 페이지에 설치 기사용 지도 설정 진입점 추가",
+    "updated_at": "2026-08-09T16:24:19.491+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/296"
+  },
+  {
+    "id": 927921,
+    "iid": 297,
+    "state": "merged",
+    "title": "[AI+BE] S15P11E102-389 시연 모드에서 독립 온습도 시나리오를 차단하고 귀가 후속 대화로 연계",
+    "updated_at": "2026-08-09T17:24:15.562+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/297"
+  },
+  {
+    "id": 927959,
+    "iid": 298,
+    "state": "merged",
+    "title": "[ROBOT] S15P11E102-388 귀가 복귀 후 \"보미야\" 호출 연결 — 회전 탐색이 추종에 막히던 문제 수정",
+    "updated_at": "2026-08-09T17:43:57.833+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/298"
+  },
+  {
+    "id": 927982,
+    "iid": 299,
+    "state": "merged",
+    "title": "[Robot] S15P11E102-326 로봇 상태 및 표정 상태 연동",
+    "updated_at": "2026-08-09T18:23:26.467+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/299"
+  },
+  {
+    "id": 928082,
+    "iid": 300,
+    "state": "merged",
+    "title": "[BE+FE] 최근 돌봄 기록·복약 연결 복구 및 근거 없는 표시 제거",
+    "updated_at": "2026-08-09T20:19:57.651+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/300"
+  },
+  {
+    "id": 928106,
+    "iid": 301,
+    "state": "merged",
+    "title": "[BE](fix) 머지로 중복된 emergencySummary 정의 제거",
+    "updated_at": "2026-08-09T20:54:26.875+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/301"
+  },
+  {
+    "id": 928333,
+    "iid": 302,
+    "state": "merged",
+    "title": "[BE] DB 실시간 뷰어 추가 (/db-viewer)",
+    "updated_at": "2026-08-10T02:43:53.624+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/302"
+  },
+  {
+    "id": 928373,
+    "iid": 303,
+    "state": "merged",
+    "title": "[ROBOT] S15P11E102-390 현관 시연 대본 마무리 — 웨이크워드 게이트·LCD·지그재그·좌표 이동 정확도",
+    "updated_at": "2026-08-10T04:13:20.512+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/303"
+  },
+  {
+    "id": 928388,
+    "iid": 304,
+    "state": "merged",
+    "title": "[FE,BE,DB] DB 실시간 뷰어 추가, 등",
+    "updated_at": "2026-08-10T05:46:13.958+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/304"
+  },
+  {
+    "id": 928421,
+    "iid": 305,
+    "state": "merged",
+    "title": "[BE](fix) 확인 요청·대시보드가 어르신의 말과 위급 알림을 잃던 경로 수정",
+    "updated_at": "2026-08-10T07:47:58.320+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/305"
+  },
+  {
+    "id": 928424,
+    "iid": 306,
+    "state": "closed",
+    "title": "fix: show confirmation request details",
+    "updated_at": "2026-08-12T10:39:20.828+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/306"
+  },
+  {
+    "id": 928425,
+    "iid": 307,
+    "state": "merged",
+    "title": "fix: compact confirmation request card",
+    "updated_at": "2026-08-10T07:58:51.735+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/307"
+  },
+  {
+    "id": 928427,
+    "iid": 308,
+    "state": "merged",
+    "title": "fix: keep confirmation card below header",
+    "updated_at": "2026-08-10T08:02:21.954+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/308"
+  },
+  {
+    "id": 928428,
+    "iid": 309,
+    "state": "merged",
+    "title": "fix: restore confirmation scroll position",
+    "updated_at": "2026-08-10T08:05:47.450+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/309"
+  },
+  {
+    "id": 928442,
+    "iid": 310,
+    "state": "merged",
+    "title": "[FE,BE](fix) 보호자 대시보드 응급 표시 및 한 화면 레이아웃 수정",
+    "updated_at": "2026-08-10T08:29:30.890+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/310"
+  },
+  {
+    "id": 928660,
+    "iid": 311,
+    "state": "merged",
+    "title": "Fix/dedupe emergency summary",
+    "updated_at": "2026-08-10T16:15:22.935+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/311"
+  },
+  {
+    "id": 928662,
+    "iid": 312,
+    "state": "merged",
+    "title": "[docs] carebot FIELD-TEST-233 문서 제거",
+    "updated_at": "2026-08-10T16:19:14.492+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/312"
+  },
+  {
+    "id": 928916,
+    "iid": 313,
+    "state": "merged",
+    "title": "[ROBOT] 삭제된 hotfix/scenario-integration 커밋 복구 통합 및 bomi_real_30 매핑 반영",
+    "updated_at": "2026-08-12T11:40:32.228+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/313"
+  },
+  {
+    "id": 928919,
+    "iid": 314,
+    "state": "closed",
+    "title": "Merge bomi(hot-fix) into main",
+    "updated_at": "2026-08-12T12:10:28.000+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/314"
+  },
+  {
+    "id": 928950,
+    "iid": 315,
+    "state": "closed",
+    "title": "머지 금지 MERGE NOT ALLOWED",
+    "updated_at": "2026-08-13T15:34:22.432+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/315"
+  },
+  {
+    "id": 928952,
+    "iid": 316,
+    "state": "merged",
+    "title": "fix(FE+BE): 스쿼시 머지 누락분 복구 — 확인 요청·응급 알림 대시보드",
+    "updated_at": "2026-08-12T15:41:35.077+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/316"
+  },
+  {
+    "id": 928994,
+    "iid": 317,
+    "state": "merged",
+    "title": "fix: CI deploy main branch",
+    "updated_at": "2026-08-16T18:16:50.008+09:00",
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/317"
+  }
+]

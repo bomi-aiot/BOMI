@@ -1,0 +1,111 @@
+{
+  "assignee": null,
+  "assignees": [],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "6",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-09T01:22:33.621+09:00",
+  "description": "<!--\nMR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n-->\n## 📌 작업 내용\n\n- 구현한 내용을 작성해주세요.\n\n## 🔍 주요 변경 사항\n\n- 변경 사항 1\n- 변경 사항 2\n\n## 🧪 테스트 내용\n\n- [ ] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [ ] 빌드 성공 확인\n\n## 📷 스크린샷\n\n<!-- 화면 변경이 있다면 첨부해주세요. -->\n\n## ✅ 리뷰 요청 사항\n\n- 중점적으로 확인했으면 하는 부분을 작성해주세요.\n\n## 📝 참고 사항\n\n<!-- 추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요. -->\n\nCloses S15P11E102-381",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "59ac87a690d8a4476f8f1a4194400dc732812c28",
+    "head_sha": "38d959f6ee2c283ad4c116c9deed02f41d1730a6",
+    "start_sha": "59ac87a690d8a4476f8f1a4194400dc732812c28"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 927608,
+  "iid": 282,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::be",
+    "type::feature"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "9a72c57d793c9037174ec8b93758d8cf0e730837",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-09T01:22:39.412+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-09T01:22:35.243+09:00",
+  "project_id": 1373900,
+  "reference": "!282",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!282",
+    "relative": "!282",
+    "short": "!282"
+  },
+  "reviewers": [],
+  "sha": "38d959f6ee2c283ad4c116c9deed02f41d1730a6",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-381-homecoming-person-following",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "91239c8f5d673cefc1ab862b4d9a6def48377dbc",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE] 현관 귀가 대화 종료 후 사용자 추종 시나리오로 전환",
+  "updated_at": "2026-08-09T01:22:39.589+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/282",
+  "work_in_progress": false
+}

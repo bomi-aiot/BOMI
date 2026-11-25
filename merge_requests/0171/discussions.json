@@ -1,0 +1,212 @@
+[
+  {
+    "id": "5444dbb6d716a730c309bfb21d68eab22e2ffde5",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "requested review from @dyftjr0860",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:48:00.503+09:00",
+        "id": 2718577,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920642,
+        "noteable_iid": 171,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:48:00.508+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "0c77e8b73da4fd21163a4d2eb6c08f32ece2efe4",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "assigned to @koo9609",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:48:00.545+09:00",
+        "id": 2718578,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920642,
+        "noteable_iid": 171,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:48:00.551+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d8ba53f793a881130130ad813b7c60ceca774b5d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "added 7 commits\n\n<ul><li>6e202e5a...403fd9b9 - 6 commits from branch <code>robot-develop</code></li><li>96138e5d - merge: robot-develop 최신 변경 반영</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/171/diffs?diff_id=2125674&start_sha=6e202e5af65e819c7c87d883afa7b3689ed683e9)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T12:04:23.035+09:00",
+        "id": 2718650,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920642,
+        "noteable_iid": 171,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T12:04:23.039+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "804724be343244f8145071e0b91c05a2c4025565",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T12:05:12.963+09:00",
+        "id": 2718652,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920642,
+        "noteable_iid": 171,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T12:05:12.966+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "167e453c7cc9295c2185302775c29daa62c2c7d4",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "requested review from @gcodms56 and removed review request for @dyftjr0860",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T14:52:22.310+09:00",
+        "id": 2720320,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920642,
+        "noteable_iid": 171,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T14:52:22.313+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "5623c656f24ebeccf9c2375b229ec43ba8bc8c1c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "조이스틱으로 Gazebo 로봇이 주행하고 지도 파일(`.pgm`, `.yaml`)이 생성되는 것까지 확인했습니다.\n\n다만 로컬 WSL2 그래픽 호환 문제로 RViz의 실시간 지도 표시는 확인하지 못했습니다. `/map`과 TF는 정상 동작해 기능 문제와는 별개로 보이며, RViz 화면은 네이티브 Ubuntu 환경에서 추가 확인이 필요합니다.\n\n또한 작업 설명의 `cmd_vel_topic`, `headless` 인자가 현재 통합 launch에는 선언되어 있지 않아 확인이 필요합니다.",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T17:33:36.892+09:00",
+        "id": 2722031,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920642,
+        "noteable_iid": 171,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-08-04T17:33:36.892+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

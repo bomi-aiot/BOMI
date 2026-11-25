@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T11:45:31.650+09:00",
+  "description": "<!--\nMR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n-->\n\n## 📌 작업 내용\n\n- 외부 API·DB·오디오 장치 없이 반복 실행할 수 있는 pytest 기본 기준선을 구성했습니다.\n- 자동 테스트와 실제 자격증명·장치를 사용하는 수동 점검 스크립트를 명확히 분리했습니다.\n- 현재 코드와 맞지 않던 수동 테스트의 생성자와 의료 API 호출을 복구했습니다.\n\n## 🔍 주요 변경 사항\n\n- pytest의 기본 수집 범위, strict 설정, `integration`·`manual` 마커를 `pyproject.toml`에 정의했습니다.\n- 테스트마다 로컬 `.env`와 설정 캐시를 격리하고 외부 HTTP 호출을 차단하는 공통 fixture를 추가했습니다.\n- 공통 `settings_factory`로 클라이언트와 DB 연결 테스트의 중복 환경설정을 제거했습니다.\n- 외부 연동 스크립트 10개를 `tests/manual`로 이동하고 모두 명시적인 `main()` 실행에서만 동작하도록 변경했습니다.\n- `LaptopMicInput()`과 `get_drug_permission_list()` 등 현재 인터페이스에 맞게 깨진 호출을 수정했습니다.\n- 수동 스크립트의 import 무부작용과 날씨 순수 변환 로직을 검증해 자동 테스트를 15건에서 20건으로 확장했습니다.\n\n## 🧪 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인\n\n- 기본 `pytest`: 20 passed\n- 저장소 루트에서 `pytest robot/ai_chat`: 20 passed\n- `pytest --collect-only`: 자동 테스트 20건만 수집, manual 스크립트 미수집 확인\n- `ruff check .`: 통과\n- Python AST 구문 검사: 45개 파일 통과\n- `pip install -e . --no-deps --no-build-isolation` 및 import smoke test: 통과\n- 누락된 필수 설정으로 `python -m bomi_ai_chat` 실행 시 외부 모듈 로드 전에 종료: 확인\n\n## 📷 스크린샷\n\n화면 변경이 없어 첨부하지 않았습니다.\n\n## ✅ 리뷰 요청 사항\n\n- `tests/manual`로 분리한 10개 외부 연동 점검의 범위가 적절한지 확인해주세요.\n- 기본 테스트의 외부 HTTP 차단 fixture와 향후 integration/manual 마커 경계가 적절한지 확인해주세요.\n- 복구한 수동 스크립트가 현재 클라이언트 생성자와 의료 API 메서드에 맞는지 확인해주세요.\n\n## 📝 참고 사항\n\n- 실제 RTZR, Gemini, Typecast, 기상청, EC2 PostgreSQL, 마이크·스피커 점검은 자격증명·네트워크·장치가 필요하여 수행하지 않았습니다.\n- 로컬 검증은 Python 3.12에서 수행했으며 Ubuntu 22.04 및 Jetson Python 3.10 실행은 수행하지 않았습니다.\n- 외부 클라이언트의 timeout·retry·응답 검증은 S15P11E102-182 범위입니다.\n- 변경 범위는 `robot/ai_chat` 내부로 제한했습니다.\n\nCloses S15P11E102-181",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 913784,
+  "iid": 90,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "beb335cbcfbc2daa29c3dfbfe95cf471d6137018",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T11:46:08.443+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-30T11:45:32.880+09:00",
+  "project_id": 1373900,
+  "reference": "!90",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!90",
+    "relative": "!90",
+    "short": "!90"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "b5293acd69e04293cb32625031b01bbb5cabeb32",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-181-ai-chat-테스트-자동화-및-깨진-테스트-복구",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "bf9d6d2dcb3a49e82ce0bca598fffdb390a2a2bc",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 2,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](AI Chat) S15P11E102-181 테스트 자동화 및 깨진 테스트 복구",
+  "updated_at": "2026-07-30T11:46:08.876+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/90",
+  "work_in_progress": false
+}

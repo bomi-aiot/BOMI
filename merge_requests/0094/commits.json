@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-30T12:51:38.000+09:00",
+    "committed_date": "2026-07-30T12:51:38.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-30T12:51:38.000+09:00",
+    "extended_trailers": {},
+    "id": "9d71caf48226c9cc29614a766ba6e5d3dd2d01bf",
+    "message": "feat(ai-chat): implement configurable robot audio adapter\n",
+    "parent_ids": [
+      "f6db34f44c97505f982d6f31bac72799a0d141b3"
+    ],
+    "short_id": "9d71caf4",
+    "title": "feat(ai-chat): implement configurable robot audio adapter",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9d71caf48226c9cc29614a766ba6e5d3dd2d01bf"
+  }
+]

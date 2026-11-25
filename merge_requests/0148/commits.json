@@ -1,0 +1,268 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:40:44.000+09:00",
+    "committed_date": "2026-08-02T23:40:44.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:40:44.000+09:00",
+    "extended_trailers": {},
+    "id": "ee95ab6ddce5b07a37f14b9a554206ce25576fdf",
+    "message": "fix: serve the doc pages from their directory urls\n",
+    "parent_ids": [
+      "a2cd8a02c75db3a71f31845d187ea5ac30bcd459"
+    ],
+    "short_id": "ee95ab6d",
+    "title": "fix: serve the doc pages from their directory urls",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ee95ab6ddce5b07a37f14b9a554206ce25576fdf"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:36:57.000+09:00",
+    "committed_date": "2026-08-02T23:36:57.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:36:57.000+09:00",
+    "extended_trailers": {},
+    "id": "a2cd8a02c75db3a71f31845d187ea5ac30bcd459",
+    "message": "docs: rewrite the contract guide for the new /docs entry point\n",
+    "parent_ids": [
+      "fe497b1258660cd6646e21aa174bf23125ed9d58"
+    ],
+    "short_id": "a2cd8a02",
+    "title": "docs: rewrite the contract guide for the new /docs entry point",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a2cd8a02c75db3a71f31845d187ea5ac30bcd459"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:35:33.000+09:00",
+    "committed_date": "2026-08-02T23:35:33.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:35:33.000+09:00",
+    "extended_trailers": {},
+    "id": "fe497b1258660cd6646e21aa174bf23125ed9d58",
+    "message": "test: guard the documentation rules so new code keeps them\n",
+    "parent_ids": [
+      "985218effae462f73f4c667a36f4a7e2b1af1947"
+    ],
+    "short_id": "fe497b12",
+    "title": "test: guard the documentation rules so new code keeps them",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fe497b1258660cd6646e21aa174bf23125ed9d58"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:12:49.000+09:00",
+    "committed_date": "2026-08-02T23:12:49.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:12:49.000+09:00",
+    "extended_trailers": {},
+    "id": "985218effae462f73f4c667a36f4a7e2b1af1947",
+    "message": "chore: allow the new documentation paths through nginx\n",
+    "parent_ids": [
+      "aa4d379ad2bf8108431bd028cee1e711c2263c47"
+    ],
+    "short_id": "985218ef",
+    "title": "chore: allow the new documentation paths through nginx",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/985218effae462f73f4c667a36f4a7e2b1af1947"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:11:54.000+09:00",
+    "committed_date": "2026-08-02T23:11:54.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:11:54.000+09:00",
+    "extended_trailers": {},
+    "id": "aa4d379ad2bf8108431bd028cee1e711c2263c47",
+    "message": "docs: mark the three hand-written specs as unimplemented contracts\n",
+    "parent_ids": [
+      "4d5f83c52265882afe7e7b7d6f5701ae7c55ce9c"
+    ],
+    "short_id": "aa4d379a",
+    "title": "docs: mark the three hand-written specs as unimplemented contracts",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aa4d379ad2bf8108431bd028cee1e711c2263c47"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:11:45.000+09:00",
+    "committed_date": "2026-08-02T23:11:45.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:11:45.000+09:00",
+    "extended_trailers": {},
+    "id": "4d5f83c52265882afe7e7b7d6f5701ae7c55ce9c",
+    "message": "docs: add the /docs landing page linking every contract\n",
+    "parent_ids": [
+      "12bdfbd3b7dd3d2fc77ac6eb4a60a55489ecfd22"
+    ],
+    "short_id": "4d5f83c5",
+    "title": "docs: add the /docs landing page linking every contract",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4d5f83c52265882afe7e7b7d6f5701ae7c55ce9c"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:11:16.000+09:00",
+    "committed_date": "2026-08-02T23:11:16.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:11:16.000+09:00",
+    "extended_trailers": {},
+    "id": "12bdfbd3b7dd3d2fc77ac6eb4a60a55489ecfd22",
+    "message": "docs: reserve the websocket contract page until streaming lands\n",
+    "parent_ids": [
+      "7761f55b445663138192d4f0c667fb0c02f12d13"
+    ],
+    "short_id": "12bdfbd3",
+    "title": "docs: reserve the websocket contract page until streaming lands",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/12bdfbd3b7dd3d2fc77ac6eb4a60a55489ecfd22"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:10:31.000+09:00",
+    "committed_date": "2026-08-02T23:10:31.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:10:31.000+09:00",
+    "extended_trailers": {},
+    "id": "7761f55b445663138192d4f0c667fb0c02f12d13",
+    "message": "docs: add a dependency-free AsyncAPI viewer for the MQTT contract\n",
+    "parent_ids": [
+      "1520546a75cd7fc0888d99ef844335e2974e0cf7"
+    ],
+    "short_id": "7761f55b",
+    "title": "docs: add a dependency-free AsyncAPI viewer for the MQTT contract",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7761f55b445663138192d4f0c667fb0c02f12d13"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:09:17.000+09:00",
+    "committed_date": "2026-08-02T23:09:17.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:09:17.000+09:00",
+    "extended_trailers": {},
+    "id": "1520546a75cd7fc0888d99ef844335e2974e0cf7",
+    "message": "feat: serve the AsyncAPI spec as JSON for the docs viewer\n",
+    "parent_ids": [
+      "444a4784a58bf0475466eb659098620d5b90a472"
+    ],
+    "short_id": "1520546a",
+    "title": "feat: serve the AsyncAPI spec as JSON for the docs viewer",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1520546a75cd7fc0888d99ef844335e2974e0cf7"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:09:17.000+09:00",
+    "committed_date": "2026-08-02T23:09:17.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:09:17.000+09:00",
+    "extended_trailers": {},
+    "id": "444a4784a58bf0475466eb659098620d5b90a472",
+    "message": "docs: describe the MQTT contract as an AsyncAPI spec\n",
+    "parent_ids": [
+      "195478ee9688b25e868437ae248a052cf4f5fa10"
+    ],
+    "short_id": "444a4784",
+    "title": "docs: describe the MQTT contract as an AsyncAPI spec",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/444a4784a58bf0475466eb659098620d5b90a472"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:08:34.000+09:00",
+    "committed_date": "2026-08-02T23:08:34.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:08:34.000+09:00",
+    "extended_trailers": {},
+    "id": "195478ee9688b25e868437ae248a052cf4f5fa10",
+    "message": "feat: enable swagger try it out for the live backend groups\n",
+    "parent_ids": [
+      "e8d429043e7a0853f00f2fe698537cfe9404c5b9"
+    ],
+    "short_id": "195478ee",
+    "title": "feat: enable swagger try it out for the live backend groups",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/195478ee9688b25e868437ae248a052cf4f5fa10"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:07:55.000+09:00",
+    "committed_date": "2026-08-02T23:07:55.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:07:55.000+09:00",
+    "extended_trailers": {},
+    "id": "e8d429043e7a0853f00f2fe698537cfe9404c5b9",
+    "message": "docs: split the swagger dropdown into robot and guardian channels\n",
+    "parent_ids": [
+      "c9b30fefae9ffee8de0ac742f1d25ee59d0c758b"
+    ],
+    "short_id": "e8d42904",
+    "title": "docs: split the swagger dropdown into robot and guardian channels",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e8d429043e7a0853f00f2fe698537cfe9404c5b9"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:07:26.000+09:00",
+    "committed_date": "2026-08-02T23:07:26.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:07:26.000+09:00",
+    "extended_trailers": {},
+    "id": "c9b30fefae9ffee8de0ac742f1d25ee59d0c758b",
+    "message": "docs: tag every controller with the caller that invokes it\n",
+    "parent_ids": [
+      "be4944ddfe8366abd471c922720d207774782ef5"
+    ],
+    "short_id": "c9b30fef",
+    "title": "docs: tag every controller with the caller that invokes it",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c9b30fefae9ffee8de0ac742f1d25ee59d0c758b"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T23:06:49.000+09:00",
+    "committed_date": "2026-08-02T23:06:49.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T23:06:49.000+09:00",
+    "extended_trailers": {},
+    "id": "be4944ddfe8366abd471c922720d207774782ef5",
+    "message": "fix: add h2 as developmentOnly so the docs profile can start\n",
+    "parent_ids": [
+      "451a693283279d83c29a3ba917b96ecccd5add17"
+    ],
+    "short_id": "be4944dd",
+    "title": "fix: add h2 as developmentOnly so the docs profile can start",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/be4944ddfe8366abd471c922720d207774782ef5"
+  }
+]

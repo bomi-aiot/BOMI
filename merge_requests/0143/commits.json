@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-02T18:54:40.000+09:00",
+    "committed_date": "2026-08-02T18:54:40.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-02T18:54:40.000+09:00",
+    "extended_trailers": {},
+    "id": "a7e2946954d742681b9419e0d98bbe93d571363e",
+    "message": "[BE](schema) S15P11E102-230 care_record 발생 시각 컬럼 — 시계열 질의를 가능하게 한다\n\n## 무엇이 문제였나\n\ncare_record 에 시각 컬럼이 하나도 없었다. created_at 도, occurred_at 도 없다.\n'언제 일어난 일인가'가 details jsonb 안에 규약으로만 들어 있었고, 규약이 넷이었다.\n\n    details.scheduledAt  ISO 문자열   복약이 매칭된 슬롯 (224)\n    details.startsAt     ISO 문자열   일정의 시작 시각 (221)\n    details.ts           epoch 초     로봇이 올린 GUARDIAN_ALERT (211)\n    details.metricDate   ISO 날짜     일일 요약이 올린 GUARDIAN_ALERT (211)\n\n결과 세 가지.\n\n1. 시계열 질의를 SQL 로 할 수 없었다. \"지난 14일 복약 추세\"를 물으면 그 어르신의\n   돌봄기록을 전부 로드해서 자바에서 JSON 을 파싱해야 했다. 일간 배치를 스케줄하는\n   순간 매일 전체 스캔이 된다.\n\n2. ★ 키를 빠뜨린 쓰기가 조용히 사라졌다. 그리고 이미 일어나 있었다 —\n   GreetingDecider.todaysAppointment 는 일정에서 scheduledAt 을 읽는데 쓰는 쪽은\n   startsAt 을 넣는다. \"오늘 약속 있으시죠\" 인사가 한 번도 나간 적이 없다.\n\n3. 관찰 기록에는 시각이 아예 없었다. REST_OBSERVATION 은 상태만 있고 언제인지가 없다.\n\n## 무엇을 했나\n\n- V7: occurred_at timestamptz(NULL 허용) + 인덱스 (senior_id, record_type, occurred_at)\n- 백필: 네 규약을 COALESCE 로 한 컬럼에 모은다. 읽을 수 없는 값은 NULL 로 남긴다\n  (PL/pgSQL 로 감싼다 — 깨진 행 하나가 배포를 막으면 안 된다)\n- CareRecordTime: 파생 규칙 한 곳. V7 의 COALESCE 와 같은 순서다\n- CareRecord.create 가 details 에서 시각을 꺼내 컬럼에 넣는다\n- 읽기 경로 4곳이 컬럼/범위 질의로 이동:\n  DailyActivityMetricService, GreetingDecider, DashboardService, CareRecordQueryService\n\n## 판단이 필요했던 것들\n\n**NOT NULL 로 만들지 않았다.** NULL 이 두 가지를 뜻한다 — \"모른다\", 그리고 \"시점이\n없다\"(반복 스케줄, 처방 자체). NOT NULL 이면 둘 다 표현할 수 없어서 마이그레이션\n시각을 지어내게 되고, 그러면 오래된 알림이 보호자 화면 맨 위에 뜬다.\n\n**MEDICATION_TAKEN 의 occurred_at 은 '슬롯 시각'이다.** 실제 대답한 순간은\ndetails.respondedAt 에 그대로 둔다. 집계가 묻는 것은 \"그 약이 몇 시 약이었나\"이지\n\"몇 초에 대답했나\"가 아니다. 티켓이 판단을 남겨둔 지점이다.\n\n**GUARDIAN_ALERT 는 로봇이 관찰한 시각을 쓴다.** 서버 도착 시각이 아니다. 네트워크가\n끊긴 동안 큐에 쌓였다 도착하는 알림이 있고, 도착 시각으로 적으면 \"새벽 3시에 반응이\n없었다\"가 아침 알림으로 보인다.\n\n**팩토리가 details 를 읽게 했다.** 처음에는 각 쓰기 경로에서 명시적으로 넣었는데,\n그러면 이 티켓이 존재하는 이유인 2번 실패가 그대로 남는다 — 새 경로가 잊으면 컴파일도\n저장도 되고 집계에서만 사라진다. 팩토리에서 파생하면 details 에 시각을 넣은 쓰기는\n컬럼을 잃을 수 없다. 명시적 호출은 여전히 이긴다.\n\n## 검증\n\n- pytest 아님, gradle test **202 passed** (186 → 202), 0 failed\n- 실제 PostgreSQL 백필 검증 8건 (CareRecordOccurredAtBackfillTest):\n  V6 까지 적용 → 옛 방식으로 6행 삽입 → V7 적용 → 네 규약이 모두 컬럼에 들어옴,\n  깨진 값은 NULL, 반복 스케줄은 NULL, 인덱스 생성, 임시 함수 정리\n- 빈 DB 에 백필을 돌리면 아무것도 안 해도 통과하므로 별도 테스트로 뺐다\n- 현관 인사 회귀 2건: 오늘 약속이 실제로 언급되고(★ 처음으로), 내일 약속은 아니다\n\n## 남은 것\n\ndocs/database/column-definition 스냅샷은 갱신하지 않았다. Excel(BOMI_컬럼정의서.xlsx)에서\n생성되는 산출물이고, V2 의 notification_tier 부터 이미 밀려 있다. 이 티켓에서 한 칸만\n맞추면 나머지가 밀린 채로 남아 더 헷갈린다. 별도로 한 번에 맞추는 편이 낫다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "6b0fe370103cff0be44437a459ea194d24ccecd8"
+    ],
+    "short_id": "a7e29469",
+    "title": "[BE](schema) S15P11E102-230 care_record 발생 시각 컬럼 — 시계열 질의를 가능하게 한다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a7e2946954d742681b9419e0d98bbe93d571363e"
+  }
+]

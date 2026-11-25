@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-30T14:53:37.000+09:00",
+    "committed_date": "2026-07-30T14:53:37.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-30T14:53:37.000+09:00",
+    "extended_trailers": {},
+    "id": "7c4d5e953f6c1dc11053d8fa39e5bb65203fb301",
+    "message": "feat(be): 대화 종료→기본 위치 복귀 경로 (CONVERSATION_ENDED) 구현 (S15P11E102-191)\n",
+    "parent_ids": [
+      "f7f163a0db0c459e27afaa8daeaa08c763742aaf"
+    ],
+    "short_id": "7c4d5e95",
+    "title": "feat(be): 대화 종료→기본 위치 복귀 경로 (CONVERSATION_ENDED) 구현 (S15P11E102-191)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7c4d5e953f6c1dc11053d8fa39e5bb65203fb301"
+  }
+]

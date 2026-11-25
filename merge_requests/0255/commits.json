@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-08-07T11:36:27.000+09:00",
+    "committed_date": "2026-08-07T11:36:27.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-08-07T11:36:27.000+09:00",
+    "extended_trailers": {},
+    "id": "446c862d32bb86b0d6c8a58712860a64d478e185",
+    "message": "[fix] 누락된 파일 추가 및 버그 수정\n",
+    "parent_ids": [
+      "5c752b1c9143f9897567b4620770c0a8f240c2a9"
+    ],
+    "short_id": "446c862d",
+    "title": "[fix] 누락된 파일 추가 및 버그 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/446c862d32bb86b0d6c8a58712860a64d478e185"
+  }
+]

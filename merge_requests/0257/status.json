@@ -1,0 +1,57 @@
+{
+  "all_ok": true,
+  "endpoints": {
+    "approvals": {
+      "http": 200,
+      "ok": true
+    },
+    "award_emoji": {
+      "count": 0,
+      "http": 200,
+      "ok": true,
+      "pages": 1
+    },
+    "commits": {
+      "count": 3,
+      "http": 200,
+      "ok": true,
+      "pages": 1
+    },
+    "detail": {
+      "http": 200,
+      "ok": true
+    },
+    "discussions": {
+      "count": 8,
+      "http": 200,
+      "ok": true,
+      "pages": 1
+    },
+    "note_award:2737816": {
+      "count": 0,
+      "http": 200,
+      "ok": true,
+      "pages": 1
+    },
+    "version:2142189": {
+      "http": 200,
+      "ok": true
+    },
+    "version:2142636": {
+      "http": 200,
+      "ok": true
+    },
+    "version:2144114": {
+      "http": 200,
+      "ok": true
+    },
+    "versions": {
+      "count": 3,
+      "http": 200,
+      "ok": true,
+      "pages": 1
+    }
+  },
+  "iid": 257,
+  "updated_at": "2026-08-08T00:43:56.067+09:00"
+}

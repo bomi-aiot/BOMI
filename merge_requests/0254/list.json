@@ -1,0 +1,126 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-07T09:50:51.088+09:00",
+  "description": "# 작업 내용\n\n\"보미야\" 호출 한 번으로 **로봇이 소리 난 쪽으로 몸을 돌려 사람을 찾고, 찾으면 다가가는** 시나리오를 구현했습니다.\n\n기존에는 \"사람이 보이면 따라간다\"(`person_follower`)는 있었지만 **\"사람을 찾으러 스스로 돈다\"가 없었습니다.** 사람이 안 보이면 추종 노드는 정지만 하므로, 사람을 찾으려면 돌아야 하는데 돌려면 사람이 먼저 보여야 하는 상태였습니다. 이번 MR이 그 고리를 끊습니다.\n\n`사용자: \"보미야\"\n   │\n   ├─ 웨이크워드 감지 → \"네, 말씀하세요.\" 발화              (기존)\n   │\n   ├─ UDP → 소리 방향 각도를 로봇 내부로                     (신규)\n   └─ MQTT → 백엔드 → FOLLOW_START → 브릿지                 (변경)\n          ↓\n     소리 난 쪽으로 회전 → 40°씩 끊어 돌며 관찰             (신규)\n          ↓\n     사람 발견 → 회전 정지 → 추종 스위치 ON                 (신규)\n          ↓\n     사람 앞 0.4m 까지 접근 후 정지                          (기존)`\n\n기존 동작이었던 \"거실 고정 좌표로 주행\"은 **대체**됩니다. 지도·좌표에 의존하지 않으므로 `living_room` 웨이포인트 미실측 문제를 우회합니다.\n\n---\n\n# 🔍 주요 변경 사항\n\n## 1. 회전 탐색 노드 신설 (`core`)\n\n시나리오에서 유일하게 없던 부품입니다.\n\n* **`core/core/search_policy.py`** (신규) — 회전 판단 **순수 로직**. ROS·시계·I/O 없이 동작해 하드웨어 없이 테스트됩니다.\n* **`core/core/wake_search.py`** (신규) — 위 로직을 토픽·UDP에 연결하는 ROS 2 노드.\n* **`core/config/wake_search.yaml`** (신규) — 파라미터. 값의 근거를 주석에 남겼습니다.\n\n**동작**: 소리 방향으로 먼저 돌고, 못 찾으면 40°씩 8스텝(총 320°)으로 한 바퀴를 훑고, 그래도 없으면 시작 방향으로 복귀 후 정지합니다.\n\n**왜 연속 회전이 아니라 스텝 회전인가**: `ai_vision`은 _연속 프레임 수_로 추적을 확정합니다. 계속 돌면 모션 블러와 프레임 이탈로 확정이 안 됩니다. 조금 돌고 멈춰서 보는 편이 발견율이 훨씬 높고, 사람 눈에도 두리번거리는 것처럼 자연스럽습니다.\n\n**주요 파라미터와 근거**\n\n| 값 | 근거 |\n|---|----|\n| 스텝 40° | 카메라 화각 58° → 가장자리 왜곡 뺀 유효 45° → 겹침 확보 |\n| 속도 0.6 rad/s | `pico_driver.yaml` 실측값에서 계산한 제자리 회전 한계 1.11 rad/s의 55% |\n| 관찰 0.8초 | `person_follower`의 `target_confirm_sec`(0.5초)보다 여유 |\n| 한 바퀴 320° | 40°×8스텝 → 관찰 지점 9곳이 360°를 모두 덮음 |\n\n**회전각 기준은 `/odom`의 yaw**입니다. `pico_driver.yaml` 주석대로 이 yaw는 자이로에서 오므로 바퀴 미끄러짐에 영향받지 않습니다.\n\n## 2. 소리 방향 전달 채널 (`ai_chat`)\n\n* **`search_signal.py`** (신규) — 웨이크워드 직후 로봇 정면 기준 각도를 **UDP(5006)** 로 발신.\n\n**왜 MQTT가 아니라 UDP인가**: 백엔드 파서(`MqttInboundMessageParser.validateWakeWordDetected`)가 `WAKE_WORD_DETECTED` payload 허용 필드를 `keyword`/`confidence` 두 개로 못 박고, 그 외 필드가 하나라도 있으면 메시지를 **통째로 버립니다.** 각도를 실을 수 없어 역할을 나눴습니다.\n\n| 채널 | 나르는 것 |\n|----|-------|\n| MQTT (백엔드 경유) | **언제** 시작할지 — 시나리오 기록·중복 방지·안전 차단 |\n| UDP (로봇 내부) | **어디로** 돌지 — 계약을 안 건드림 |\n\n각도를 못 읽으면 각도 없이 보내고 로봇은 전체 탐색으로 폴백합니다. 느릴 뿐 시나리오는 성립합니다.\n\n## 3. 백엔드: `NAVIGATE` → `FOLLOW_START` (`backend`)\n\n* **`WakeWordCallOrchestrator.java`** — 발행 명령을 `FOLLOW_START`(payload 없음)로 변경. `onFollowResult` 추가.\n* **`FollowResultRouter.java`** (신규) — `FOLLOW_RESULT`를 시나리오 타입으로 분기.\n* **`FollowResultHandler.java`** — 라우터를 거치도록 변경.\n\n**왜 라우터가 필요한가**: 기존 핸들러는 `FOLLOW_RESULT`를 **무조건 `WalkOrchestrator`로** 보냈습니다. 이제 산책과 보미야 호출이 같은 명령을 쓰므로 주인을 골라야 합니다. `NavigationResultRouter`가 `NAVIGATION_RESULT`에 대해 쓰는 패턴을 그대로 본떴습니다. **`WAKE_WORD_CALL`만 새 경로로 가고 나머지는 전부 기존 경로**라 산책 시나리오는 영향받지 않습니다.\n\n**왜 STARTED에서 시나리오를 종결하는가**: `FOLLOW_RESULT`는 완료 보고가 아니라 **접수 확인(ACK)** 입니다(`STARTED`/`STOPPED`/`UNCHANGED`). 백엔드 ACK 타임아웃은 10초인데 탐색은 최대 20초를 넘길 수 있어, 탐색 완료를 기다렸다 회신하면 시나리오가 `TIMED_OUT`으로 죽고 로봇이 `SAFE_STOP`에 잠깁니다. 그래서 즉시 회신하고 시나리오를 닫습니다. 운영상으로도 이게 맞습니다 — `NAVIGATING`으로 남겨두면 **다음 \"보미야\"가 `ACTIVE_SCENARIO_EXISTS`로 튕깁니다.**\n\n**`onNavigationResult`는 지웠지 않고 남겼습니다.** 시연에서 문제가 생기면 명령 타입 한 줄만 `NAVIGATE`로 되돌려 이전 동작을 복구할 수 있는 **롤백 경로**입니다. (리뷰 포인트 ②)\n\n## 4. 속도 명령 중재 등록 (`core/config/twist_mux.yaml`)\n\n기존엔 키보드·조이스틱·통신테스트 3개만 등록돼 있어, 회전과 추종이 `/cmd_vel`을 두고 **중재 없이 다투는** 상태였습니다.\n\n| 이름 | 우선순위 | 비고 |\n|----|------|----|\n| joystick | 100 | 사람의 수동 개입이 **항상 최우선** |\n| **person_follow** | **85** | 추종엔 LiDAR 긴급 정지가 있어, 인계 순간엔 안전 장치가 있는 쪽이 이겨야 함 |\n| **wake_search** | **80** | 회전 탐색 |\n| backend_test | 75 | 기존 |\n| keyboard | 50 | 기존 |\n\n## 5. 다중 인물 대응 (`ai_vision`, 기본 꺼짐)\n\n* **`primary_person.py`** (신규) — 여러 명이 보일 때 대표 한 명만 남기는 전처리기.\n\n**설계에서 가장 중요한 판단**: 상태 기계 안에서 대상을 고르려면 **세 곳의 안전 불변식**(`position.py`, `domain/tracking.py`, `person_follower.py`)을 동시에 고쳐야 합니다. 셋 다 _\"여러 명일 때 함부로 대상을 정하지 않는다\"_ 는 같은 규칙의 세 얼굴입니다.\n\n그래서 **상태 기계 앞에서 후보 목록 자체를 한 명으로 줄였습니다.**\n\n`tracker.track() → [3명] → PrimaryPersonSelector → [1명] → 기존 파이프라인 그대로`\n\n하류는 \"원래 한 명이었다\"고 봅니다. **불변식을 한 줄도 고치지 않았고 기존 테스트도 그대로 통과합니다.** 기본값이 꺼짐이라 켜지 않으면 동작이 1비트도 달라지지 않습니다.\n\n**선택 기준은 신뢰도가 아니라 화면 중앙**입니다. YOLO의 confidence는 \"사람일 확률\"이지 \"부른 사람일 확률\"이 아니라, 멀리 정면으로 선 낯선 사람이 가까이 옆으로 앉은 어르신보다 높게 나옵니다. 로봇은 소리 방향으로 이미 몸을 돌린 뒤라 **중앙에 있는 사람이 부른 사람일 확률이 가장 높습니다.** 신뢰도는 후보를 거르는 데만 씁니다. 한 번 고른 `track_id`는 유지합니다(히스테리시스) — 없으면 매 프레임 대상이 바뀌어 로봇이 좌우로 떱니다.\n\n## 6. 정지 수단 3가지\n\n| 방법 | 반응 | 경로 |\n|----|----|----|\n| 조이스틱 | 즉시 | twist_mux 최우선(100) |\n| \"기다려\" / \"잠깐만\" / \"보미야\" | 1\\~3초 | STT → 키워드(`SEARCH_STOP_CUES`) → UDP |\n| 대화 종료 | 즉시 | UDP |\n\n`is_farewell()`과 같은 값싼 부분일치 방식입니다(LLM 왕복을 추가하면 2초 예산이 무너짐). 대화를 끝내는 `is_farewell`과 달리 **몸만 멈추고 대화는 이어갑니다.**\n\n## 7. 명령 한 줄 실행 + 배포 (`launch`, `scripts`, `systemd`)\n\n* **`core/launch/bomi_wake_search.launch.py`** (신규) — ROS 2 노드 6개 + `ai_vision`·`ai_chat` 프로세스까지 한 번에.\n* **`robot/scripts/preflight.sh`** (신규) — 실행 전 자가진단(장치·빌드·파이썬 환경 3개·모델·`.env`·포트).\n* **`robot/scripts/99-bomi-devices.rules`** (신규) — udev로 장치 이름 고정.\n* **`robot/scripts/wsl_fake_robot.py`** (신규) — 하드웨어 없이 회전 탐색을 폐루프로 완주시키는 개발 도구.\n* **`iot/jetson/bomi-robot.service`** — 비어 있던 `ExecStart`를 채웠습니다.\n\n**`ai_vision`·`ai_chat`을 `ExecuteProcess`로 띄우는 이유**: 두 프로그램은 ROS 2 노드가 아니고 **서로 다른 가상환경**을 씁니다. 특히 `paho-mqtt`가 `ai_chat`은 1.x, ROS 2 브릿지는 2.x로 호환되지 않습니다. 각 venv의 python 실행 파일 경로를 직접 지정하면 `activate` 없이 환경이 섞이지 않습니다.\n\n`on_exit=Shutdown()`으로 **하나가 죽으면 전체가 내려갑니다.** 카메라가 죽었는데 바퀴 드라이버만 살아 있으면 마지막 명령대로 계속 돌 수 있어서입니다.\n\n## 8. 빌드 환경 문제 2건 수정\n\n작업 중 발견한 **기존 문제**입니다.\n\n* **`.gitattributes`** — `gradlew`에 CRLF가 붙어 WSL·CI에서 `bad interpreter: No such file or directory`로 실행 자체가 실패합니다. 루트 규칙이 `*.sh`만 LF로 고정하는데 `gradlew`는 확장자가 없어 안 걸렸습니다. 규칙 추가 + 파일 변환.\n* **`backend/build.gradle`** — 소스 인코딩 지정이 없어 javac가 플랫폼 기본 문자셋을 씁니다. 한국어 Windows + JDK 17이면 MS949인데 이 저장소는 **main 소스 179개 파일에 한글 주석**이 있습니다. CI(리눅스)는 UTF-8이라 통과하고 **로컬에서만 터져서** 원인 찾기가 어렵습니다. `options.encoding = 'UTF-8'` 추가.\n\n---\n\n# 🧪 테스트 내용\n\n## 자동 테스트 — 신규 72개 전부 통과\n\n| 파일 | 개수 | 무엇을 막는가 |\n|----|----|---------|\n| `core/test/test_search_policy.py` | 27 | 359°→1° 계산이 틀려 **로봇이 반대로 한 바퀴 도는 것** |\n| `ai_chat/tests/test_search_signal.py` | 16 | 350°를 \"왼쪽 350도\"로 읽어 **엉뚱한 방향으로 도는 것** |\n| `bridge/test/test_follow_command.py` | 9 | 봉투 필드가 어긋나 백엔드가 **조용히 폐기하는 것** |\n| `ai_vision/tests/test_primary_person.py` | 20 | 기본값이 켜져 **안전 규칙이 몰래 헐거워지는 것** |\n\n전부 실기에서는 눈으로 잡을 수 없는 종류입니다.\n\nbash\n\n`cd robot/ros2_ws/src/core   && python3 -m pytest test/test_search_policy.py -q     # 27 passed\ncd robot/ros2_ws/src/bridge && python3 -m pytest test/test_follow_command.py -q    # 9 passed\ncd robot/ai_chat            && python3 -m pytest tests/test_search_signal.py -q    # 16 passed\ncd robot/ai_vision          && python3 -m pytest tests/test_primary_person.py -q   # 20 passed`\n\n## 기존 기능 정상 동작 확인\n\n* **추가한 인자·파라미터의 기본값을 전부 기존 동작과 동일하게** 맞췄습니다.\n  * `person_following_robot.launch.py`의 `start_enabled` 기본값 `true` (기존 단독 사용 그대로)\n  * `PrimaryPersonSelector` 기본 꺼짐 — 꺼져 있으면 목록을 **`is` 동일성까지 유지**하는 테스트로 증명\n  * `mqtt_bridge_node`의 `search_enabled` 기본 꺼짐\n* **백엔드 기존 테스트를 지키기 위해 설계를 바꿨습니다.** `onNavigationResult`를 _이름 변경_하려다 호출처가 5개 파일에 퍼져 있는 것을 확인하고, _추가_ 방식으로 전환했습니다. 그 결과 `NavigationResultRouter`·`NavigationResultRouterTest`는 **한 줄도 안 건드렸습니다.**\n* 공통 로직은 `applyRobotResult(..., followVocabulary)`로 묶어 중복이 없습니다.\n\n## 빌드 성공 확인 — ⚠️ 미완료\n\n**정직하게 적습니다. Java 컴파일과 테스트는 아직 실행하지 못했습니다.**\n\n로컬에 JDK 17이 없어 `./gradlew test`가 **컴파일 시작 전에** 멈췄습니다.\n\n`Cannot find a Java installation on your machine (Windows 11) matching: {languageVersion=17}`\n\n대신 할 수 있는 검증은 전부 했습니다.\n\n| 검증 | 방법 | 결과 |\n|----|----|----|\n| Java 문법 | `javac -encoding UTF-8` (7개 파일) | **문법 오류 0건** — 진단 100건 전부 \"라이브러리 없음\"(`package does not exist` 등) |\n| 참조 일관성 | `onFollowResult` 정의/호출, 라우터 참조, import 대조 | 일치 |\n| 가정 검증 | `ScenarioRepository.findById` 존재, `WalkOrchestrator.onFollowResult` 8인자, `Scenario.create(3인자)` | 전부 확인 |\n| 계약 준수 | `RobotCommand`가 FOLLOW payload를 **빈 객체로 강제** | `Map.of()`가 정확 |\n\n**리뷰어께 부탁드립니다: JDK 17 환경에서 `./gradlew test`를 한 번 돌려주세요.** (리뷰 포인트 ⑤)\n\n## 실기 테스트 — ⚠️ 미완료\n\n하드웨어(젯슨·바퀴·카메라·마이크)가 필요해 아직 못 했습니다. 대신 **하드웨어 없이 폐루프로 돌려보는 도구**(`wsl_fake_robot.py`)를 만들어 뒀습니다.\n\nbash\n\n`# 터미널 1\nros2 run core wake_search --ros-args --params-file install/core/share/core/config/wake_search.yaml\n# 터미널 2 — 속도 명령을 적분해 /odom 을 돌려준다\npython3 robot/scripts/wsl_fake_robot.py --ros-args -p cmd_vel_topic:=/cmd_vel_search\n# 터미널 3\nros2 topic pub --once /wake_search/start std_msgs/msg/Bool '{data: true}'`\n\n터미널 2의 다이얼이 한 바퀴 돌고 제자리로 오면 정상입니다.\n\n---\n\n# 📷 스크린샷\n\n화면 변경 없음 (로봇 동작·백엔드 변경).\n\n대신 `wsl_fake_robot.py` 실행 시 회전 진행이 글자로 보입니다.\n\n`yaw=  +0.0도  명령=+0.00rad/s  누적회전=     0도  [@.......................]\nyaw= +39.8도  명령=+0.18rad/s  누적회전=    40도  [...@....................]   ← 1스텝\nyaw= +79.6도  명령=+0.20rad/s  누적회전=    80도  [.....@..................]   ← 2스텝\n      ...\nyaw=  +0.2도  명령=-0.18rad/s  누적회전=   640도  [@.......................]   ← 복귀`\n\n---\n\n# ✅ 리뷰 요청 사항\n\n## ① 백엔드 — `STARTED`에서 시나리오를 종결하는 게 맞나\n\n`FOLLOW_RESULT`가 접수 확인이라 성공 회신 시점에 시나리오를 `COMPLETED`로 닫습니다. 그래서 **\"탐색이 성공했는지\"는 DB에 남지 않습니다.**\n\n* 의도한 트레이드오프입니다(ACK 타임아웃 10초 \\< 탐색 20초, 다음 호출 차단 방지).\n* 다만 \"보미야를 불렀는데 아무도 못 찾은\" 케이스가 기록되지 않으므로, 운영 지표가 필요하다면 별도 status 채널을 논의해야 합니다.\n\n## ② `onNavigationResult`를 남긴 것 — 유지 vs 제거\n\n롤백 경로로 남겼습니다. 정상 운영에서는 도달하지 않는 코드입니다.\n\n* **유지 의견**: 시연 중 문제 발생 시 한 줄로 복구 가능\n* **제거 의견**: 죽은 코드는 없는 게 낫다\n\n시연 이후 제거를 전제로 남겼습니다. 판단 부탁드립니다.\n\n## ③ `twist_mux` 우선순위 숫자\n\n추종(85) \\> 회전(80)으로 뒀습니다. **인계 순간에 두 노드가 겹쳐도 LiDAR 안전 장치가 있는 쪽이 이겨야 한다**는 근거인데, 다른 관점이 있으면 알려주세요.\n\n## ④ 다중 인물 선택의 접근 방식\n\n안전 불변식을 고치는 대신 **전처리로 우회**했습니다. `AGENTS.md`의 _\"안전 제한을 약화해 구현을 통과시키지 않는다\"_ 를 지키려는 설계인데, 이 우회 자체가 규칙의 취지를 벗어나는지 봐주세요.\n\n## ⑤ Java 빌드·테스트 실행 (필수)\n\n위에 적은 대로 **컴파일·테스트가 미실행**입니다. JDK 17 환경에서 한 번 돌려주시고, 실패가 있으면 알려주세요.\n\n## ⑥ 기존 파일 수정 범위\n\n작업 중 `WakeWordCallOrchestrator.java`가 다른 분 손에 리팩터링된 것을 발견해(`ScenarioRobotStartPolicy` → `ScenarioStartGuard`), **전체 덮어쓰기를 버리고 앵커 기반 부분 수정으로 전환**했습니다. 의도치 않게 되돌린 부분이 없는지 diff를 봐주시면 감사하겠습니다.\n\n---\n\n# 📝 참고 사항\n\n## 백엔드 없이도 동작합니다\n\n`wake_search`의 `start_trigger` 기본값이 `both`라 **`ai_chat`의 UDP 신호만으로도 전체 시나리오가 완주합니다.** 백엔드 머지가 늦어져도 로봇 쪽 시연·테스트가 막히지 않습니다. 백엔드가 반영되면 `FOLLOW_START` 경로도 그대로 맞물립니다.\n\n## 젯슨 반입 시 준비가 필요한 것\n\n저장소에 없는 것들입니다(`.gitignore`).\n\n| 항목 | 준비 |\n|----|----|\n| `ai_chat/.env` | `.env.example` 복사 후 값 채우기 |\n| venv 2개 | 젯슨에서 생성. **`ai_vision`은 NVIDIA 전용 PyTorch 휠 필요** |\n| `yolo11n.pt` | 수동 복사 |\n| `install/` | `colcon build --symlink-install` (setup.py 변경으로 **재빌드 필수**) |\n\n`bash robot/scripts/preflight.sh` 로 위 항목을 한 번에 확인할 수 있습니다.\n\n## 실기에서 가장 먼저 확인할 것\n\n**로봇이 소리와 반대쪽으로 돌면** `.env`의 `SEARCH_AZIMUTH_SIGN=-1`로 뒤집으면 됩니다. 마이크가 각도를 시계 방향으로 세는지 반시계로 세는지는 코드로 알 수 없어 설정으로 뺐습니다. 1분이면 판별됩니다.\n\n그리고 소리 방향을 쓰려면 조립 후 `python tests/calibrate_beam.py`로 `BEAM_FRONT_AZIMUTH_DEG`를 **실측해야** 합니다. 안 하면 방향이 통째로 어긋납니다.\n\n## 알려진 제약\n\n* **부른 사람을 알아보지는 못합니다.** 얼굴 인식/재식별이 없어 소리 방향으로 돌아 먼저 눈에 띈 사람에게 갑니다.\n* **\"기다려\" 반응은 1\\~3초 걸립니다.** STT 왕복 때문입니다. 즉시 정지가 필요하면 조이스틱이 최우선이라 언제든 물리적으로 개입할 수 있습니다.\n* **탐색 실패는 백엔드에 보고되지 않습니다.** 로봇이 시작 방향으로 복귀 후 조용히 멈춥니다(의도).\n\n## 정리 필요\n\n`tmp/_to_delete/backend-src.tgz` — 빌드 검증용으로 만든 임시 파일입니다. `tmp/`가 `.gitignore`에 없으니 **커밋 전에 삭제**해 주세요.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 925936,
+  "iid": 254,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "component::be",
+    "type::hotfix"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "01e2424baf8dbc74750ae3f2d8fc426e58945c2a",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-07T10:33:06.294+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-07T09:50:53.264+09:00",
+  "project_id": 1373900,
+  "reference": "!254",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!254",
+    "relative": "!254",
+    "short": "!254"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "5c752b1c9143f9897567b4620770c0a8f240c2a9",
+  "should_remove_source_branch": true,
+  "source_branch": "scenario1_bomi_call",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "5c752b1c9143f9897567b4620770c0a8f240c2a9",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[hotfix] 보미 호출 기능 통합 시도",
+  "updated_at": "2026-08-07T10:33:06.535+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/254",
+  "work_in_progress": false
+}

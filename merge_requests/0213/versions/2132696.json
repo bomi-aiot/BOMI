@@ -1,0 +1,52 @@
+{
+  "base_commit_sha": "e12af0e8c38eb921476a3353824047a88c6f541d",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T13:56:35.000+09:00",
+      "committed_date": "2026-08-05T13:56:35.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T13:56:35.000+09:00",
+      "extended_trailers": {},
+      "id": "e3d816d99616982052599e73b841b757362b2928",
+      "message": "[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거\n\nT3 동의는 두 겹이다. 위(상위 동의)는 \"느낌을 가족과 나눠도 되는 범주인가\"이고,\n아래(개별 동의)는 \"이번 이야기를 전해도 되는가\"이다. 지금까지 로봇은 위쪽을 볼\n방법이 없어서, 이미 \"그런 건 묻지 말라\"고 설정해 둔 어르신에게도 45분 뒤\n\"가족분께 전해도 될까요\"를 던질 수 있었다 — 설정이 있으나 마나였다.\n\nSeniorProfile 에 guardianSharingConsentGranted 를 추가한다. 다른 동의 게이트와\n달리 boolean 을 그대로 노출하는데, 이 값은 걸러낼 내용이 있는 것이 아니라\n\"물어봐도 되는가\"라는 권한 자체이기 때문이다. 판정은 기존 isGranted 를 그대로\n써서, 명시적 GRANTED 만 통과하고 DENIED 와 기본값(NOT_REQUESTED)은 둘 다\n\"동의 아님\"으로 떨어진다.\n",
+      "parent_ids": [
+        "be4fce2d0fba4afa6609351e1c7b753148fecd50"
+      ],
+      "short_id": "e3d816d9",
+      "title": "[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e3d816d99616982052599e73b841b757362b2928"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T13:56:06.000+09:00",
+      "committed_date": "2026-08-05T13:56:06.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T13:56:06.000+09:00",
+      "extended_trailers": {},
+      "id": "be4fce2d0fba4afa6609351e1c7b753148fecd50",
+      "message": "[BE](schema) S15P11E102-330 be-develop 을 되살린다 — V9 를 두 브랜치가 동시에 점유했다\n\nS15P11E102-329 가 오래된 be-develop 위에서 만들어져 머지되면서 두 가지가 한꺼번에\n깨졌다. (1) V9__add_ai_conversation_runtime.sql 이 이미 있던\nV9__add_app_user_birth_date.sql(259) 과 번호를 다투어 Flyway 가 기동 자체를 거부했고\n(\"Found more than one migration with version 9\"), (2) 같은 머지가\nFlywayMigrationValidationTest 의 기대 목록을 \"1~8\" 로 되돌려 9~13 을 추가했던\n커밋들을 덮어썼다. 결과적으로 백엔드 테스트 401건 중 130건이 컨텍스트 로딩 단계에서\n실패하고 있었다.\n\n내용은 건드리지 않고 번호만 V14 로 옮긴다. 이 마이그레이션은 be-develop 이 기동에\n실패하는 동안 어디에도 성공적으로 적용된 적이 없어(체크섬 기록 없음) 재번호가\n안전하고, 반대로 V9 birth_date 는 259 머지 이후 이미 적용됐을 수 있어 건드리지\n않는다. 기대 목록도 실제 파일 수(14개)에 맞춰 복구하고, 같은 사고가 다시 나면\n이 단언이 잡아낸다는 근거를 주석에 남긴다.\n",
+      "parent_ids": [
+        "e12af0e8c38eb921476a3353824047a88c6f541d"
+      ],
+      "short_id": "be4fce2d",
+      "title": "[BE](schema) S15P11E102-330 be-develop 을 되살린다 — V9 를 두 브랜치가 동시에 점유했다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/be4fce2d0fba4afa6609351e1c7b753148fecd50"
+    }
+  ],
+  "created_at": "2026-08-05T14:03:58.166+09:00",
+  "diffs": [],
+  "head_commit_sha": "e3d816d99616982052599e73b841b757362b2928",
+  "id": 2132696,
+  "merge_request_id": 922991,
+  "patch_id_sha": "210661d1c96575a65987cc11c35a3aafa9d60749",
+  "real_size": "5",
+  "start_commit_sha": "7ddf5bd3b9c05825438a075b73a1380d489e1490",
+  "state": "without_files"
+}

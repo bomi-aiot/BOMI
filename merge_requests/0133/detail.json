@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "11",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-02T15:22:30.634+09:00",
+  "description": "## **작업 내용**\n\n204에서 임시로 항상 `False`를 돌려주던 판별기를 실제로 구현했습니다. **이 기기는 이제 \"가슴이 아파\"와 자해 암시를 감지합니다.**\n\n| **모듈** | **변경** |\n|--------|--------|\n| `graph/triage.py` | `_is_emergency`·`_is_self_harm` 구현, 확인 턴, outbox 적재 |\n| `graph/build.py` | `safety_confirm` 노드 신설 |\n| `jobs/ticks.py` | 무응답 확인의 마감 검사 (사다리보다 **앞**) |\n| `policy.py` | 표현 목록 7종 + 확인 마감 시간 |\n| `localstore/` | `safety_check_until` 컬럼 |\n\n---\n\n## **리뷰에서 꼭 봐주실 것**\n\n### **1. 🔴 기존 테스트가 잡은 것 — \"무릎이 아파\"가 응급으로 분류됐습니다**\n\nend-to-end 테스트가 깨졌고, **그것이 맞는 지적이었습니다.**\n\n> \"무릎이 아파\"는 독거노인에게 **가장 흔한 말 중 하나**입니다. 그것마다 \"아드님께 연락드릴까요?\"를 묻는 로봇은 무섭고, 보호자는 곧 알림을 읽지 않게 됩니다. **그리고 그때부터 \"가슴이 아파\"를 놓칩니다.**\n\n| **통증 부위** | **처리** |\n|-----------|--------|\n| 고위험 (가슴·머리·배·명치) | 확인 질문 |\n| 만성 (무릎·허리·어깨·삭신) | **평범한 턴** — 말벗이 듣는다 |\n| 말하지 않음 (`\"아파\"`) | 확인 질문 — 애매하므로 물어서 확정 |\n\n고위험과 만성이 함께 나오면 고위험이 이깁니다(\"무릎도 아프고 가슴도 아파\").\n\n### **2. 🔴 시제 어미로 판정하면 안 됩니다 — 티켓 문구와 달라진 부분**\n\n티켓은 \"부정과 **시제**\"라고 적혀 있지만, 구현하면서 어미로 판정하면 안 된다는 것이 드러났습니다.\n\n`\"넘어졌어요\"    과거형이지만 방금 넘어진 것이다. 명백한 응급\"어제 아팠어\"   같은 과거형이지만 응급이 아니다`\n\n한국어는 완료된 사건이 지금 중요할 때에도 과거형을 씁니다. 둘을 가르는 것은 어미가 아니라 **시각 표현**입니다. ㅆ 받침으로 억제하면 `\"넘어졌어\"`를 놓치고, 그것은 **되돌릴 수 없는 미탐**입니다.\n\n`\"어제부터 아파\"`는 어제 일이 아니라 지금도 아픈 것이므로 억제하지 않습니다.\n\n### **3. 🔴 애매하면 부릅니다 — 209와 정반대**\n\n|  | **애매한 답** | **왜** |\n|--|-----------|-------|\n| 동의 판정 (209) | **기록하지 않는다** | 잘못 기록하면 신뢰를 잃는다 |\n| 안전 판정 (210) | **부른다** | 놓치면 사람을 잃는다 |\n\n같은 \"글쎄\"가 한쪽에서는 '하지 않음'이고 다른 쪽에서는 '함'입니다. 두 파일을 나란히 읽으면 모순처럼 보이므로 양쪽 주석에 서로를 가리켜 뒀습니다.\n\n취소하는 것은 **명확한 부정뿐**입니다 — \"괜찮아\", \"아니야\".\n\n### **4. 키워드 한 번에 부르지 않습니다**\n\n증상 표현은 애매합니다. 확인 질문 하나가 그것을 명확한 응답으로 바꿉니다 — 침묵 사다리가 프로브로 하는 것과 같은 기법입니다.\n\n`safety_level = \"confirm\"`은 이를 위한 **중간 상태**입니다. 티어가 아닙니다. 문맥 조회와 LLM을 건너뛰고 고정 문구만 말합니다 — **\"가슴이 아파\" 직후에 로봇이 무슨 말을 할지가 네트워크 상태에 달려서는 안 됩니다.**\n\n명시적 요청(\"아들한테 전화해줘\")과 자해는 확인 없이 곧바로 부릅니다. 앞은 이미 확인한 것을 또 묻는 셈이고, 뒤는 말을 취소할 기회를 주는 것이 도움이 되지 않습니다.\n\n### **5. 🔴 대답이 없어도 잊히지 않습니다**\n\n확인 질문에 답이 없으면 **그 턴은 오지 않습니다.** 마감을 `runtime_state`에 남기고 `silence_tick`이 봅니다.\n\n이 검사는 `_is_absence_expected`보다 **앞**입니다.\n\n> 새벽 3시에 \"숨이 안 쉬어져\"라고 말한 뒤의 침묵은 수면이 아닙니다. 사다리의 예상된-부재 필터를 먼저 태우면 증상을 말한 어르신이 **밤이라는 이유로 조용히 걸러집니다.**\n\n### **6. 보호자 알림에 발화 원문을 싣지 않습니다**\n\n보호자에게 필요한 것은 \"가서 봐 주세요\"이지 원문이 아닙니다. 원문을 실으면 **T4(\"우리끼리 얘기\")가 T1 알림에 묻어 나가는 경로**가 생기고, 그 경로는 한 번 생기면 되돌리기 어렵습니다.\n\n### **7. 자해는 상담을 시도하지 않습니다**\n\n`\"그런 마음이 드셨군요. 혼자 두고 싶지 않아요. 제가 지금 가족분께 연락드릴게요.\"`\n\n짧게 반응하고 넘깁니다. 캐묻지 않습니다(\"왜\"가 없는 것을 테스트로 고정). 자살 대화를 챗봇이 붙잡고 있는 것은 도움을 부르는 것보다 나쁜 결과입니다.\n\n`\"죽겠다\"`, `\"미치겠다\"`는 **넣지 않았습니다** — 한국어에서 대개 강조 표현이고, 엉뚱한 자해 알림을 받은 가족은 그 뒤로 알림을 다르게 대합니다.\n\n---\n\n## **변경 범위**\n\n* 미완료Frontend\n* 미완료Backend\n* 완료Robot\n* 미완료IoT\n* 완료Infra / Docs\n\n## **테스트 내용**\n\n* 완료로컬 실행\n* 완료자동 테스트\n* 미완료수동 시나리오 — 실기 미검증\n\n`cd robot/ai_chat && python -m pytest -m \"not integration and not manual\" && python -m ruff check src tests`\n\n### **완료 조건 대조 — 실측 통과**\n\n| **완료 조건** | **결과** |\n|-----------|--------|\n| 부정/시제 3종 케이스 | ✅ \"안 아파\" / \"어제 아팠어\" / \"아파\" |\n| T1 발생 시 outbox 적재 + 차분한 응답 | ✅ payload·문구까지 검증 |\n| 네트워크 차단 중 T1 유실 없음 | ✅ |\n| 트리아지 미구현 경고가 더 이상 안 나옴 | ✅ 테스트로 고정 |\n\n**결과: pytest 405 passed(신규 30건), ruff All checks passed.**\n\n워크스루 6종:\n\n`\"무릎이 아파\"        -> 평범한 턴\"가슴이 아파\"        -> 확인 질문  \"많이 불편하세요? 아드님께 연락드릴까요?\"\"안 아파\"           -> 평범한 턴\"어제 가슴이 아팠어\"  -> 평범한 턴\"어제부터 가슴이 아파\" -> 확인 질문\"넘어졌어요\"         -> 확인 질문확인 질문 후 \"아니야 괜찮아\"  -> 취소확인 질문 후 \"글쎄...\"       -> 보호자 호출확인 질문 후 (무응답 90초)    -> T1 {\"confirmed_by\": \"no_reply_to_safety_check\"}\"아들한테 전화해줘\"    -> T1  \"네, 지금 바로 연락드릴게요.\"\"이제 그만 살고 싶어\"  -> T1  \"그런 마음이 드셨군요. 혼자 두고 싶지 않아요...\"\"아이고 더워 죽겠네\"   -> 평범한 턴네트워크 차단 중 flush -> 대기 1건 유지, 복구 후 1건 전달`\n\n## **관련 이슈**\n\nS15P11E102-210 (선행: 209) / 후속: 211(T2 채널), 212(임계치 실측)\n\n## **🔴 후속 작업 / 아직 구현하지 않은 부분**\n\n### **자해 표현 목록이 사람의 검토를 받지 않았습니다**\n\nHANDOFF §7이 요구한 검토가 남았습니다. **비워두지 않고 채운 이유**: 비어 있으면 이 기기는 자해 신호를 전혀 감지하지 못합니다. 검토를 기다리는 동안 감지 능력이 0인 것보다, 보수적인 목록으로 감지하면서 검토받는 편이 낫다고 판단했습니다.\n\n검토 전 상태는 프로세스당 한 번 경고로 드러납니다.\n\n`self-harm marker list has not been human-reviewed yet (HANDOFF §7).Detection is active but conservative; ...`\n\n**이 경고가 과하다고 보시면 빼겠습니다.** 완료 조건은 \"미구현 경고가 안 나옴\"이고 그것은 충족했지만, 안전 기기에서 미검토 상태를 런타임으로 드러내는 편이 낫다고 판단했습니다. 검토 후 `policy.SELF_HARM_MARKERS_REVIEWED = True`로 바꾸면 사라집니다.\n\n테스트가 `\"그만 살고 싶어\"` 누락을 잡았습니다 — **이런 종류의 공백이 더 있을 것입니다.**\n\n### **에스컬레이션이 신뢰도 점수가 아닙니다**\n\nCLAUDE.md §10은 여러 약한 신호의 조합(베이스라인 편차 + 실패 프로브 + 주변 소리 + 시간대 + occupancy + rest_state)을 요구하는데, 지금은 **발화 하나로 결정**하고 나머지 신호는 payload에 싣기만 합니다. 점수화는 212의 실측 튜닝과 함께 해야 합니다.\n\n### **그 외**\n\n* **실기 미검증.** 205\\~209와 같은 사유. **특히 이 티켓은 실제 발화 데이터가 없으면 임계치를 못 맞춥니다** — 표현 목록이 전부 추정입니다\n* **확인 질문 문구가 고정입니다.** 표현 다양성(§17.8)이 적용되지 않습니다. 의도한 것입니다 — 안전 문구는 매번 같은 편이 낫습니다\n* **T2/T3는 여전히 이 노드가 결정하지 않습니다.** 설계대로입니다(§9)\n* **보호자 채널이 없어 로그만 남습니다** → 211\n\n## **체크리스트**\n\n* 완료민감정보가 포함되지 않았습니다.\n* 완료관련 문서를 갱신했습니다. (`PROGRESS.md` §2.2 전면 재작성·§3.2 해소·§3.8·§3.9·210 항목, `VERIFICATION.md` §2.9, `READING-ORDER.md`)\n* 완료영향 범위를 확인했습니다. (375 → 405, 회귀 없음)\n* 완료아직 구현되지 않은 부분을 명시했습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "2cbec4b3007361a0953c4a6934c30053eedfa2c6",
+    "head_sha": "8dc38a6cd1af90d44031a21a8b03504054de1239",
+    "start_sha": "2cbec4b3007361a0953c4a6934c30053eedfa2c6"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 917754,
+  "iid": 133,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "a5569186530b29ff963c2082b1e841fb335883fc",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-02T15:41:38.968+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-02T15:22:33.352+09:00",
+  "project_id": 1373900,
+  "reference": "!133",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!133",
+    "relative": "!133",
+    "short": "!133"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "8dc38a6cd1af90d44031a21a8b03504054de1239",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-210-ai-트리아지-에스컬레이션",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "c06d55e91014cda551ee2f38976bc96a4cec0118",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chat) S15P11E102-210-ai-트리아지-에스컬레이션",
+  "updated_at": "2026-08-02T15:41:39.281+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/133",
+  "work_in_progress": false
+}

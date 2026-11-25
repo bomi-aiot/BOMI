@@ -1,0 +1,562 @@
+[
+  {
+    "id": "c81f0b75e511c47b564a8477e0ec2a717b65f23b",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "requested review from @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:05:32.752+09:00",
+        "id": 2675376,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:05:32.756+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "418d2ca561a814bfb7020428d9275e48bb7b35ad",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "assigned to @koo9609",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:05:32.774+09:00",
+        "id": 2675377,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:05:32.782+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "3d8d01d18086ffca05bdedb9b61455ba728aae4e",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "added 3 commits\n\n<ul><li>f7a55c4b...e294eac3 - 2 commits from branch <code>robot-develop</code></li><li>b208da14 - Merge branch &#39;robot-develop&#39; into &#39;robot/feat/S15P11E102-55-joystick-control&#39;</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/29/diffs?diff_id=2086495&start_sha=f7a55c4bdc15dc9b3701647aa59e6b2431d5f537)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:36:15.569+09:00",
+        "id": 2675502,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:36:15.595+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "5fd3af5359f3ebd9f03fb3bcd473d338b40ac229",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "marked the checklist item **조이스틱 입력확인** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:47:37.528+09:00",
+        "id": 2675554,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:47:37.531+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "4616af350f29eecf50b5a399a5050a14eadc6ab1",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "marked the checklist item **조이스틱 입력확인** as incomplete",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:47:37.972+09:00",
+        "id": 2675555,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:47:37.975+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "8344d7121d4b1a464c815a27e35264306d620b0c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "marked the checklist item **조이스틱 입력확인** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:47:46.590+09:00",
+        "id": 2675556,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:47:46.594+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "71a86418c8410d63f6e74ca5e200f1cc9e1b4e93",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "marked the checklist item **turtlesim 조이스틱 수동 제어 확인** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T16:47:49.144+09:00",
+        "id": 2675558,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T16:47:49.148+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e410e1e17a7116d2b6464eb1f5390a99c98d2668",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "package.json에 아래 사항들이 누락되어있는 것 같습니다. 저 코드 없이 제 컴퓨터에서 조이스틱 컨트롤 관련한거 설치해서 테스트해보고 merge 하는게 좋을 것 같습니다.\n\n* ament_index_python\n* launch\n* launch_ros\n* joy\n* teleop_twist_joy\n\n```xml\n  <depend>rclpy</depend>\n  <depend>std_msgs</depend>\n  <depend>geometry_msgs</depend>\n\n  <exec_depend>ament_index_python</exec_depend>\n  <exec_depend>launch</exec_depend>\n  <exec_depend>launch_ros</exec_depend>\n  <exec_depend>joy</exec_depend>\n  <exec_depend>teleop_twist_joy</exec_depend>\n\n  <test_depend>ament_copyright</test_depend>\n  <test_depend>ament_flake8</test_depend>\n  <test_depend>ament_pep257</test_depend>\n  <test_depend>python3-pytest</test_depend>\n```",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T17:13:10.359+09:00",
+        "id": 2675675,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-22T17:14:17.294+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d49aad80d500416b09d3fb3112a516ef41cb27b8",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "requested changes",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T17:13:10.434+09:00",
+        "id": 2675676,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T17:13:10.438+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "706842ee4101a5a23f2cc618a27ef4188e20e79c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "added 1 commit\n\n<ul><li>dffaa45c - fix: [S15P11E102-55] 리뷰 의견에 따른 조이스틱 설정 수정</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/29/diffs?diff_id=2087113&start_sha=b208da14320f752afab52678372dfa5a783ac0ce)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T09:25:37.499+09:00",
+        "id": 2676226,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T09:25:37.503+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "4eacf740a91cd18196ab5b530d8162f9e960dce3",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "mentioned in merge request !39",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T09:31:41.836+09:00",
+        "id": 2676244,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T09:31:41.866+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "5bbc3fd338206cdcd7f046d5ec673a2d70a38800",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "added 4 commits\n\n<ul><li>dffaa45c...b0e9af84 - 2 commits from branch <code>robot-develop</code></li><li>d965a053 - Merge remote-tracking branch &#39;origin/robot-develop&#39; into robot/feat/S15P11E102-55-joystick-control</li><li>6cbb61d6 - feat(robot): [S15P11E102-55] 조이스틱 우선 제어 및 자동 전환 추가</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/29/diffs?diff_id=2088112&start_sha=dffaa45c6ab603e8e75365037d8543c5f21a9550)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T15:23:48.399+09:00",
+        "id": 2677279,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T15:23:48.402+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "9883be9fc026fcb8d1c7e35a01fd4848eb2e9bf2",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "added 1 commit\n\n<ul><li>51d04c4f - docs: 조이스틱 설치 및 실행 가이드 추가</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/29/diffs?diff_id=2091023&start_sha=6cbb61d6d44a939ebdaa3b8d987f199fd5f847df)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T08:56:57.071+09:00",
+        "id": 2680735,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T08:56:57.075+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "69f2fee2f0af9bf63ca5aeba36b23ce475885288",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "added 1 commit\n\n<ul><li>1709c6d0 - docs: 조이스틱 설치 가이드 내용 추가</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/29/diffs?diff_id=2091024&start_sha=51d04c4f214acea29d3b7dacc96a8bde6908ea05)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T08:59:24.741+09:00",
+        "id": 2680736,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T08:59:24.746+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "c99b1a5243a0c229c750caf81af8c60a557fa46e",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "added 15 commits\n\n<ul><li>1709c6d0...9037438b - 14 commits from branch <code>robot-develop</code></li><li>c13cb735 - Merge branch &#39;robot-develop&#39; into &#39;robot/feat/S15P11E102-55-joystick-control&#39;</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/29/diffs?diff_id=2105308&start_sha=1709c6d0dc0c6b0a1bfb73930d4c9dff0335d459)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T11:32:46.806+09:00",
+        "id": 2695878,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T11:32:46.811+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e4579bc1b44649998b56fa6b13bbe57e4048453a",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "mentioned in commit 5a6c5bca65ac8a9d71b3dd75991581f911a9dc65",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T11:33:21.560+09:00",
+        "id": 2695881,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907222,
+        "noteable_iid": 29,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T11:33:21.574+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

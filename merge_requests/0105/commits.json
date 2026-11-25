@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-31T14:36:50.000+09:00",
+    "committed_date": "2026-07-31T14:36:50.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-31T14:36:50.000+09:00",
+    "extended_trailers": {},
+    "id": "06512544ff6d09aa18f7452532c18e0f391fa8d3",
+    "message": "feat(ai): 4mic beamforming + weather intent + medical examples (ported to bomi_ai_chat)\n",
+    "parent_ids": [
+      "e96a701522fb39c34d833cb36637c0ad2ee49e41"
+    ],
+    "short_id": "06512544",
+    "title": "feat(ai): 4mic beamforming + weather intent + medical examples (ported to bomi_ai_chat)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/06512544ff6d09aa18f7452532c18e0f391fa8d3"
+  }
+]

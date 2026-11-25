@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-27T16:53:10.624+09:00",
+  "description": "## 📌 작업 내용\n- 로봇/IoT ↔ 백엔드 MQTT 연동의 메시지 계약을 문서화. 현재 백엔드 구현 기준의 \"가정값\"을 정리해 로봇/IoT 팀이 검토·확정할 수 있게 함.\n\n## 🔍 주요 변경 사항\n- docs/mqtt/backend-robot-contract.md (정밀 계약서, 검토·O/X용)\n  - 토픽 규칙, 공통 봉투(eventId/type/occurredAt/sourceId·robotId/payload), QoS 1·retain=false 규약\n  - BE→Robot 명령(NAVIGATE/SPEAK/CANCEL) + Robot→BE 결과·상태 + IoT 이벤트, 각 payload 스키마·예시 JSON\n  - 기기 ID 규약, 귀가 흐름도, 로봇/IoT 팀 확인 체크리스트, 변경 관리\n- docs/mqtt/backend-robot-contract-explained.md (친절 설명판)\n  - 동일 내용을 우편/택배 비유로 풀어 쓴 이해용 문서 (신규 인원·팀 내부용)\n- 문서만 추가, 프로덕션 코드 변경 없음.\n\n## 🧪 테스트 내용\n- [x] 해당 없음 (문서 전용)\n- [x] 값 출처 대조 완료: MqttTopics, MqttInboundMessageParser, HomecomingContract, ObservationContract, RobotCommand\n\n## ✅ 리뷰 요청 사항\n- 로봇/IoT 팀: 정밀 계약서 8장 체크리스트에 O/X 및 실제 값 기입 요청.\n- 특히 3가지 확정 필요:\n  1) 결과 메시지에 scenarioId 그대로 echo 가능 여부\n  2) type 문자열이 문서 목록과 일치하는지\n  3) QoS 1 / retain=false / occurredAt ISO-8601(offset) 준수 여부\n\n## 📝 참고 사항\n- payload 키·타입 문자열은 백엔드 가정값이며, 팀 회신에 따라 달라질 수 있음. 변경 시 백엔드는 HomecomingContract/ObservationContract 한 곳만 수정하면 됨(구조 변경 없음).\n- 이 문서를 계약 정본으로 두고, 값이 바뀌면 문서를 먼저 갱신·버전 표기.\n\nCloses S15P11E102-146",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 909653,
+  "iid": 74,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "f7f163a0db0c459e27afaa8daeaa08c763742aaf",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T10:35:07.994+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-27T16:53:11.624+09:00",
+  "project_id": 1373900,
+  "reference": "!74",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!74",
+    "relative": "!74",
+    "short": "!74"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "3ec2032de7e0691a510e11fd5b57540702488c45",
+  "should_remove_source_branch": true,
+  "source_branch": "be/docs/S15P11E102-146-mqtt-robot-contract",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "c2fcf85c45325b777568ea7cb8509fb847c11707",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 2,
+    "count": 2
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](docs) S15P11E102-146 MQTT 로봇-백엔드 메시지 계약서 작성",
+  "updated_at": "2026-07-30T10:35:08.547+09:00",
+  "upvotes": 0,
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/74",
+  "work_in_progress": false
+}

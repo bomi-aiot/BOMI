@@ -1,0 +1,59 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T15:14:21.000+09:00",
+    "committed_date": "2026-07-20T15:14:21.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T15:14:21.000+09:00",
+    "extended_trailers": {},
+    "id": "e7e53cbc264246c40752b9118d29430da718107c",
+    "message": "docs: [S15P11E102-57] 인증서 자동 갱신 절차 기록\n",
+    "parent_ids": [
+      "66c29d686a4af3f9d8c336385a7e9ab6fed692e2"
+    ],
+    "short_id": "e7e53cbc",
+    "title": "docs: [S15P11E102-57] 인증서 자동 갱신 절차 기록",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e7e53cbc264246c40752b9118d29430da718107c"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T15:07:58.000+09:00",
+    "committed_date": "2026-07-20T15:07:58.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T15:07:58.000+09:00",
+    "extended_trailers": {},
+    "id": "66c29d686a4af3f9d8c336385a7e9ab6fed692e2",
+    "message": "fix: [S15P11E102-57] Nginx 응답 정보 노출 최소화\n",
+    "parent_ids": [
+      "0f0020cb7b5e275134f028f3f0b97152b12b8bd6"
+    ],
+    "short_id": "66c29d68",
+    "title": "fix: [S15P11E102-57] Nginx 응답 정보 노출 최소화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/66c29d686a4af3f9d8c336385a7e9ab6fed692e2"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T14:55:28.000+09:00",
+    "committed_date": "2026-07-20T14:55:28.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T14:55:28.000+09:00",
+    "extended_trailers": {},
+    "id": "0f0020cb7b5e275134f028f3f0b97152b12b8bd6",
+    "message": "feat: [S15P11E102-57] Nginx reverse proxy 및 HTTPS 구성\n",
+    "parent_ids": [
+      "259edd639e151d77cf828d6e60a6a5a52774f14e"
+    ],
+    "short_id": "0f0020cb",
+    "title": "feat: [S15P11E102-57] Nginx reverse proxy 및 HTTPS 구성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0f0020cb7b5e275134f028f3f0b97152b12b8bd6"
+  }
+]

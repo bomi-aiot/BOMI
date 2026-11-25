@@ -1,0 +1,47 @@
+{
+  "base_commit_sha": "543d7b9ec6bd40fb10761d152f7dcb639b20b37d",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-30T15:50:29.000+09:00",
+      "committed_date": "2026-07-30T15:50:29.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-30T15:50:29.000+09:00",
+      "extended_trailers": {},
+      "id": "74cfac5f79351c5eecb8774252eeb9ca48dbcf3e",
+      "message": "chore(be): 귀가 시나리오 센서-어르신 매핑 추가 (door_sensor→김순자, S15P11E102-196)\n",
+      "parent_ids": [
+        "543d7b9ec6bd40fb10761d152f7dcb639b20b37d"
+      ],
+      "short_id": "74cfac5f",
+      "title": "chore(be): 귀가 시나리오 센서-어르신 매핑 추가 (door_sensor→김순자, S15P11E102-196)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/74cfac5f79351c5eecb8774252eeb9ca48dbcf3e"
+    }
+  ],
+  "created_at": "2026-07-30T15:51:08.810+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -49,6 +49,12 @@ springdoc:\n     urls-primary-name: BOMI Backend API\n \n bomi:\n+  homecoming:\n+    # 문 센서(디바이스 id) → 어르신(UUID) 매핑. IoT 번역기가 발행하는\n+    # DOOR_OPENED의 sourceId를 해당 어르신 시나리오로 연결한다.\n+    # 값은 seed-kim-sunja.sql 기준 김순자 UUID.\n+    sensor-to-senior:\n+      door_sensor: 10000000-0000-4000-8000-000000000001\n   mqtt:\n     enabled: ${MQTT_ENABLED:false}\n     broker-url: ${MQTT_BROKER_URL:tcp://${MQTT_BROKER_HOST:localhost}:${MQTT_BROKER_PORT:1883}}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/resources/application.yml",
+      "old_path": "backend/src/main/resources/application.yml",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "74cfac5f79351c5eecb8774252eeb9ca48dbcf3e",
+  "id": 2107592,
+  "merge_request_id": 914560,
+  "patch_id_sha": "e8f04737da6ce1bb0a9dd269a496e2fae226b9b3",
+  "real_size": "1",
+  "start_commit_sha": "543d7b9ec6bd40fb10761d152f7dcb639b20b37d",
+  "state": "collected"
+}

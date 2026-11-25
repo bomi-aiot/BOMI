@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T14:09:33.000+09:00",
+    "committed_date": "2026-08-05T14:09:33.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T14:09:33.000+09:00",
+    "extended_trailers": {},
+    "id": "28f74a1eb29e003f52fd38dd536518a96f0a7f0a",
+    "message": "[BE](schema) S15P11E102-330 V9 중복본을 마저 지운다 — 333 이 V14 를 만들었지만 원본을 남겨 뒀다\n\nS15P11E102-333 이 V9__add_ai_conversation_runtime.sql 을 V14 로 옮기는 수정을 했지만,\n새 파일을 추가만 하고 원래 V9 파일을 삭제하지 않았다. 그래서 지금도 V9 를 두 파일이\n점유한 상태이고, Flyway 는 여전히 \"Found more than one migration with version 9\" 로\n기동을 거부한다 — be-develop 의 백엔드 테스트가 계속 빨갛다.\n\n내용은 V14 에 그대로(설명 주석까지 붙어) 살아 있으므로, 남은 중복본만 지운다.\nFlywayMigrationValidationTest 의 기대 목록은 333 이 이미 1~14 로 복구해 두었다.\n",
+    "parent_ids": [
+      "7ddf5bd3b9c05825438a075b73a1380d489e1490"
+    ],
+    "short_id": "28f74a1e",
+    "title": "[BE](schema) S15P11E102-330 V9 중복본을 마저 지운다 — 333 이 V14 를 만들었지만 원본을 남겨 뒀다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/28f74a1eb29e003f52fd38dd536518a96f0a7f0a"
+  }
+]

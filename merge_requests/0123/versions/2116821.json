@@ -1,0 +1,105 @@
+{
+  "base_commit_sha": "47fa8495e7e9edfe8472311a0738760b7d22f721",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-02T14:18:52.000+09:00",
+      "committed_date": "2026-08-02T14:18:52.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-02T14:18:52.000+09:00",
+      "extended_trailers": {},
+      "id": "382e08a18db7ee49944fa0be37dd5c70740745ba",
+      "message": "feat: 일정·복약 쓰기 실서버 연동 (FE)\n\n- httpPut/httpDelete 추가\n- HttpBomiService에 복약·일정 등록/수정/삭제/토글 오버라이드\n- 응답은 mapMedication/mapSchedule로 변환\n\nS15P11E102-224\n",
+      "parent_ids": [
+        "8289923977800a3b3259222dd6ba7230eb8ea022"
+      ],
+      "short_id": "382e08a1",
+      "title": "feat: 일정·복약 쓰기 실서버 연동 (FE)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/382e08a18db7ee49944fa0be37dd5c70740745ba"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-02T13:46:37.000+09:00",
+      "committed_date": "2026-08-02T13:46:37.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-02T13:46:37.000+09:00",
+      "extended_trailers": {},
+      "id": "8289923977800a3b3259222dd6ba7230eb8ea022",
+      "message": "feat: 일정·복약 화면 실서버 연동 (FE)\n\n- schedule/medication 매퍼 추가 (medicationName→name, dose+doseUnit→dosage)\n- HttpBomiService에 getSchedules/getMedications/getMedicationResponses 실호출\n- getInitialData 번들에 일정·복약 실데이터 포함\n\nS15P11E102-224\n",
+      "parent_ids": [
+        "47fa8495e7e9edfe8472311a0738760b7d22f721"
+      ],
+      "short_id": "82899239",
+      "title": "feat: 일정·복약 화면 실서버 연동 (FE)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8289923977800a3b3259222dd6ba7230eb8ea022"
+    }
+  ],
+  "created_at": "2026-08-02T14:34:44.032+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,103 @@\n+// 서버(GET /v1/care-records/medications, /medication-responses) → FE Medication/MedicationResponse.\n+// BE 는 seed 필드명(medicationName/dose/doseUnit)을 그대로 전송 → FE 에서 name/dosage 로 변환(계약퍼스트).\n+\n+import type {\n+  Medication,\n+  MedicationResponse,\n+  MedicationResponseStatus,\n+  MedicationSchedule,\n+  MedicationStatus,\n+  RecurrenceType,\n+} from '../../types/domain'\n+\n+interface MedicationScheduleDto {\n+  id: string\n+  medicationId?: string | null\n+  recurrence?: string | null\n+  timeZone?: string | null\n+  localTimes?: string[] | null\n+  reminderLeadMinutes?: number | null\n+  isActive: boolean\n+}\n+\n+export interface MedicationDto {\n+  id: string\n+  recordType: string\n+  status: string\n+  medicationName?: string | null\n+  dose?: string | null\n+  doseUnit?: string | null\n+  instruction?: string | null\n+  purpose?: string | null\n+  activeIngredient?: string | null\n+  startedOn?: string | null\n+  endedOn?: string | null\n+  reminderEnabled?: boolean | null\n+  schedules: MedicationScheduleDto[]\n+}\n+\n+export interface MedicationResponseDto {\n+  id: string\n+  medicationId?: string | null\n+  medicationScheduleId?: string | null\n+  scheduledAt: string\n+  respondedAt?: string | null\n+  status: string\n+  responseText?: string | null\n+}\n+\n+const undef = <T>(v: T | null | undefined): T | undefined =>\n+  v === null || v === undefined ? undefined : v\n+\n+function mapMedicationStatus(status: string): MedicationStatus {\n+  return status === 'ACTIVE' ? 'ACTIVE' : 'ENDED'\n+}\n+\n+function mapMedicationSchedule(dto: MedicationScheduleDto): MedicationSchedule {\n+  return {\n+    id: dto.id,\n+    recordType: 'MEDICATION_SCHEDULE',\n+    medicationId: dto.medicationId ?? '',\n+    recurrence: (dto.recurrence ?? 'DAILY') as RecurrenceType,\n+    timeZone: dto.timeZone ?? 'Asia/Seoul',\n+    localTimes: dto.localTimes ?? [],\n+    startsOn: '',\n+    reminderLeadMinutes: dto.reminderLeadMinutes ?? 0,\n+    isActive: dto.isActive,\n+  }\n+}\n+\n+export function mapMedication(dto: MedicationDto): Medication {\n+  const dosage = `${dto.dose ?? ''}${dto.doseUnit ?? ''}`.trim()\n+  return {\n+    id: dto.id,\n+    elderId: '',\n+    recordType: 'MEDICATION',\n+    name: dto.medicationName ?? '',\n+    dosage,\n+    purpose: undef(dto.purpose),\n+    instructions: undef(dto.instruction),\n+    activeIngredient: undef(dto.activeIngredient),\n+    startedOn: undef(dto.startedOn),\n+    endedOn: undef(dto.endedOn),\n+    status: mapMedicationStatus(dto.status),\n+    schedules: (dto.schedules ?? []).map(mapMedicationSchedule),\n+    reminderEnabled: dto.reminderEnabled ?? false,\n+    sourceType: 'GUARDIAN',\n+    verificationStatus: 'GUARDIAN_CONFIRMED',\n+    createdAt: dto.startedOn ?? '',\n+    updatedAt: dto.startedOn ?? '',\n+  }\n+}\n+\n+export function mapMedicationResponse(dto: MedicationResponseDto): MedicationResponse {\n+  return {\n+    id: dto.id,\n+    medicationId: dto.medicationId ?? '',\n+    medicationScheduleId: dto.medicationScheduleId ?? '',\n+    scheduledAt: dto.scheduledAt,\n+    respondedAt: undef(dto.respondedAt),\n+    status: dto.status as MedicationResponseStatus,\n+    responseText: undef(dto.responseText),\n+  }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "frontend/src/services/mappers/medication.ts",
+      "old_path": "frontend/src/services/mappers/medication.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,58 @@\n+// 서버(GET /v1/care-records/schedules, ScheduleDto) → FE Schedule 매핑.\n+// care_record.details(계약 §1-4)는 이미 FE 이름을 쓰므로 대부분 1:1.\n+// FE Schedule 이 더 넓은 필드는 기본값으로 채운다(sourceType/verificationStatus 등).\n+\n+import type {\n+  Schedule,\n+  ScheduleStatus,\n+  ScheduleType,\n+} from '../../types/domain'\n+\n+export interface ScheduleDto {\n+  id: string\n+  recordType: string\n+  status: string\n+  title?: string | null\n+  startsAt?: string | null\n+  endsAt?: string | null\n+  location?: string | null\n+  relatedPersonName?: string | null\n+  description?: string | null\n+  reminderEnabled?: boolean | null\n+  reminderLeadMinutes?: number | null\n+  followUpEnabled?: boolean | null\n+  followUpQuestion?: string | null\n+}\n+\n+const undef = <T>(v: T | null | undefined): T | undefined =>\n+  v === null || v === undefined ? undefined : v\n+\n+function mapScheduleStatus(status: string): ScheduleStatus {\n+  if (status === 'COMPLETED') return 'COMPLETED'\n+  if (status === 'CANCELLED') return 'CANCELLED'\n+  return 'UPCOMING'\n+}\n+\n+export function mapSchedule(dto: ScheduleDto): Schedule {\n+  const startsAt = dto.startsAt ?? ''\n+  return {\n+    id: dto.id,\n+    elderId: '',\n+    recordType: dto.recordType as ScheduleType,\n+    title: dto.title ?? '',\n+    description: undef(dto.description),\n+    startsAt,\n+    endsAt: undef(dto.endsAt),\n+    location: undef(dto.location),\n+    relatedPersonName: undef(dto.relatedPersonName),\n+    status: mapScheduleStatus(dto.status),\n+    reminderEnabled: dto.reminderEnabled ?? false,\n+    reminderLeadMinutes: dto.reminderLeadMinutes ?? 0,\n+    followUpEnabled: dto.followUpEnabled ?? false,\n+    followUpQuestion: undef(dto.followUpQuestion),\n+    sourceType: 'GUARDIAN',\n+    verificationStatus: 'GUARDIAN_CONFIRMED',\n+    createdAt: startsAt,\n+    updatedAt: startsAt,\n+  }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "frontend/src/services/mappers/schedule.ts",
+      "old_path": "frontend/src/services/mappers/schedule.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -9,12 +9,19 @@ import {\n   mockRobotStatus,\n   mockSchedules,\n } from \"../mocks/data\";\n-import { httpGet, httpPost } from \"./http\";\n+import { httpGet, httpPost, httpPut, httpDelete } from \"./http\";\n import { mapDashboard, type DashboardDto } from \"./mappers/dashboard\";\n import {\n   mapFactCandidate,\n   type FactCandidateDto,\n } from \"./mappers/confirmationRequest\";\n+import { mapSchedule, type ScheduleDto } from \"./mappers/schedule\";\n+import {\n+  mapMedication,\n+  mapMedicationResponse,\n+  type MedicationDto,\n+  type MedicationResponseDto,\n+} from \"./mappers/medication\";\n import type {\n   ActivitySummary,\n   ConfirmationRequest,\n@@ -1100,13 +1107,99 @@ class HttpBomiService extends MockBomiService {\n     return mapFactCandidate(dto);\n   }\n \n+  async getSchedules(): Promise<Schedule[]> {\n+    const dtos = await httpGet<ScheduleDto[]>(API_ENDPOINTS.schedules);\n+    return dtos.map(mapSchedule);\n+  }\n+\n+  async getMedications(): Promise<Medication[]> {\n+    const dtos = await httpGet<MedicationDto[]>(API_ENDPOINTS.medications);\n+    return dtos.map(mapMedication);\n+  }\n+\n+  async getMedicationResponses(): Promise<MedicationResponse[]> {\n+    const dtos = await httpGet<MedicationResponseDto[]>(\n+      API_ENDPOINTS.medicationResponses,\n+    );\n+    return dtos.map(mapMedicationResponse);\n+  }\n+\n+  async createMedication(input: CreateMedicationInput): Promise<Medication> {\n+    const dto = await httpPost<MedicationDto>(API_ENDPOINTS.medications, input);\n+    return mapMedication(dto);\n+  }\n+\n+  async updateMedication(\n+    id: string,\n+    input: UpdateMedicationInput,\n+  ): Promise<Medication> {\n+    const dto = await httpPut<MedicationDto>(\n+      `${API_ENDPOINTS.medications}/${id}`,\n+      input,\n+    );\n+    return mapMedication(dto);\n+  }\n+\n+  async toggleMedicationStatus(id: string): Promise<Medication> {\n+    const dto = await httpPost<MedicationDto>(\n+      `${API_ENDPOINTS.medications}/${id}/toggle-status`,\n+    );\n+    return mapMedication(dto);\n+  }\n+\n+  async toggleMedicationReminder(id: string): Promise<Medication> {\n+    const dto = await httpPost<MedicationDto>(\n+      `${API_ENDPOINTS.medications}/${id}/toggle-reminder`,\n+    );\n+    return mapMedication(dto);\n+  }\n+\n+  async deleteMedication(id: string): Promise<string> {\n+    const res = await httpDelete<{ id: string }>(\n+      `${API_ENDPOINTS.medications}/${id}`,\n+    );\n+    return res.id;\n+  }\n+\n+  async createSchedule(input: CreateScheduleInput): Promise<Schedule> {\n+    const dto = await httpPost<ScheduleDto>(API_ENDPOINTS.schedules, input);\n+    return mapSchedule(dto);\n+  }\n+\n+  async updateSchedule(\n+    id: string,\n+    input: UpdateScheduleInput,\n+  ): Promise<Schedule> {\n+    const dto = await httpPut<ScheduleDto>(\n+      `${API_ENDPOINTS.schedules}/${id}`,\n+      input,\n+    );\n+    return mapSchedule(dto);\n+  }\n+\n   async getInitialData(): Promise<BomiInitialData> {\n     const base = await super.getInitialData();\n-    const [dashboard, confirmationRequests] = await Promise.all([\n+    const [\n+      dashboard,\n+      confirmationRequests,\n+      schedules,\n+      medications,\n+      medicationResponses,\n+    ] = await Promise.all([\n       this.getDashboard(),\n       this.getConfirmationRequests(),\n+      this.getSchedules(),\n+      this.getMedications(),\n+      this.getMedicationResponses(),\n     ]);\n-    return { ...base, dashboard, confirmationRequests };\n+    return {\n+      ...base,\n+      dashboard,\n+      confirmationRequests,\n+      schedules,\n+      medications,\n+      medicationResponses,\n+    };\n   }\n }\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/services/bomiService.ts",
+      "old_path": "frontend/src/services/bomiService.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -32,3 +32,23 @@ export async function httpPost<T>(url: string, body?: unknown): Promise<T> {\n   })\n   return parseJson<T>(res)\n }\n+\n+export async function httpPut<T>(url: string, body?: unknown): Promise<T> {\n+  const res = await fetch(url, {\n+    method: 'PUT',\n+    headers: {\n+      'Content-Type': 'application/json',\n+      Accept: 'application/json',\n+    },\n+    body: JSON.stringify(body ?? {}),\n+  })\n+  return parseJson<T>(res)\n+}\n+\n+export async function httpDelete<T>(url: string): Promise<T> {\n+  const res = await fetch(url, {\n+    method: 'DELETE',\n+    headers: { Accept: 'application/json' },\n+  })\n+  return parseJson<T>(res)\n+}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/services/http.ts",
+      "old_path": "frontend/src/services/http.ts",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "382e08a18db7ee49944fa0be37dd5c70740745ba",
+  "id": 2116821,
+  "merge_request_id": 917706,
+  "patch_id_sha": "0f9eb8399a7889151226f317acc9077febbf6f0c",
+  "real_size": "4",
+  "start_commit_sha": "47fa8495e7e9edfe8472311a0738760b7d22f721",
+  "state": "collected"
+}

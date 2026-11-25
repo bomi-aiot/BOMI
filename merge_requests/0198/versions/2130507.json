@@ -1,0 +1,52 @@
+{
+  "base_commit_sha": "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T05:09:03.000+09:00",
+      "committed_date": "2026-08-05T05:09:03.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T05:09:03.000+09:00",
+      "extended_trailers": {},
+      "id": "94ccb88058ad40bb26c8abaa05b0805aa9924c6a",
+      "message": "[BE](memory) S15P11E102-255 대화 사실 후보 제출 엔드포인트를 만든다 — 자유 대화가 기억으로 남는 첫 통로\n\n로봇이 자유 대화에서 추출한 사실을 fact_candidate 큐에 쌓는 POST\n/api/v1/robot/fact-candidates 를 추가한다. 기존\nFactCandidate.fromConversationMessage 팩토리를 재사용하고,\nconversationId 가 요청한 seniorId 것이 맞는지, sourceMessageId 가 그\nconversationId 에 속하는지 검증해 다른 어르신의 발화가 섞여 들어가는\n것을 막는다. 위험도 분류·동의 확인·중복 억제는 이 티켓의 다른 절반\n(자동 저장/확인 대기 분기) 몫으로 남겨둔다.\n",
+      "parent_ids": [
+        "c0153e63626732e32c8ef258cf29b9780f3b58a9"
+      ],
+      "short_id": "94ccb880",
+      "title": "[BE](memory) S15P11E102-255 대화 사실 후보 제출 엔드포인트를 만든다 — 자유 대화가 기억으로 남는 첫 통로",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/94ccb88058ad40bb26c8abaa05b0805aa9924c6a"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T04:53:47.000+09:00",
+      "committed_date": "2026-08-05T04:53:47.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T04:53:47.000+09:00",
+      "extended_trailers": {},
+      "id": "c0153e63626732e32c8ef258cf29b9780f3b58a9",
+      "message": "[BE](memory) S15P11E102-262 회상 씨앗을 심고 반복·유출 결함을 먼저 닫는다 — 재료가 없던 회상이 이제는 있고, 있어도 새지 않는다\n\nrecencyWeight 가 lastUsedAt 을 가점에 섞어 방금 쓴 기억을 오히려 더 잘\n뽑히게 만들던 결함을 고쳐 usagePenaltyWeight 로 분리하고, selectMemories\n가 markUsed() 를 벌크로 호출하게 했다. DashboardService 의 memory 조회에\nfindRetrievable 과 같은 가시성 필터를 추가해 PRIVATE 기억이 보호자 화면에\n새던 경로를 막았다. 온보딩 질문 세트에 회상 씨앗 4문항(고향·예전 직업·\n좋아하는 음식·노래)을 추가하고 김순자 시드에 대응 데이터를 심었다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9"
+      ],
+      "short_id": "c0153e63",
+      "title": "[BE](memory) S15P11E102-262 회상 씨앗을 심고 반복·유출 결함을 먼저 닫는다 — 재료가 없던 회상이 이제는 있고, 있어도 새지 않는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c0153e63626732e32c8ef258cf29b9780f3b58a9"
+    }
+  ],
+  "created_at": "2026-08-05T09:07:35.603+09:00",
+  "diffs": [],
+  "head_commit_sha": "94ccb88058ad40bb26c8abaa05b0805aa9924c6a",
+  "id": 2130507,
+  "merge_request_id": 922270,
+  "patch_id_sha": "edb9e827127c1728e9b91ededecfacafe3e73143",
+  "real_size": "17",
+  "start_commit_sha": "6729d6bb7cca30eb805664be72899507733ec746",
+  "state": "without_files"
+}

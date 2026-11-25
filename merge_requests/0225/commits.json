@@ -1,0 +1,80 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T19:54:09.000+09:00",
+    "committed_date": "2026-08-05T19:54:09.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T19:54:09.000+09:00",
+    "extended_trailers": {},
+    "id": "4d548730fd2953a2d94b7bdf89b9a5838491d175",
+    "message": "Merge branch 'be/feat/S15P11E102-337-walk-along' into 'be-develop'\n\nfeat: S15P11E102-337 산책 시나리오 백엔드 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!222",
+    "parent_ids": [
+      "c1af86a2f83b43e895366c46bc18b7cb9cdb87f5",
+      "4f8e1faf0bf9fe57bc557801d30097065f9c96f8"
+    ],
+    "short_id": "4d548730",
+    "title": "Merge branch 'be/feat/S15P11E102-337-walk-along' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4d548730fd2953a2d94b7bdf89b9a5838491d175"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-05T19:52:27.000+09:00",
+    "committed_date": "2026-08-05T19:52:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-05T19:52:27.000+09:00",
+    "extended_trailers": {},
+    "id": "4f8e1faf0bf9fe57bc557801d30097065f9c96f8",
+    "message": "feat: S15P11E102-337 산책 시나리오 백엔드 구현\n",
+    "parent_ids": [
+      "c1af86a2f83b43e895366c46bc18b7cb9cdb87f5"
+    ],
+    "short_id": "4f8e1faf",
+    "title": "feat: S15P11E102-337 산책 시나리오 백엔드 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4f8e1faf0bf9fe57bc557801d30097065f9c96f8"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T16:17:45.000+09:00",
+    "committed_date": "2026-08-05T16:17:45.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T16:17:45.000+09:00",
+    "extended_trailers": {},
+    "id": "c1af86a2f83b43e895366c46bc18b7cb9cdb87f5",
+    "message": "Merge branch 'be/feat/S15P11E102-335-bomi-call' into 'be-develop'\n\n[BE] S15P11E102-335 보미야 호출 시나리오 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!220",
+    "parent_ids": [
+      "ffc3573c1f2c81080d3a9deed8699920574da4a1",
+      "cae96e69567ca46a127a2a0858152e8a593b6ddb"
+    ],
+    "short_id": "c1af86a2",
+    "title": "Merge branch 'be/feat/S15P11E102-335-bomi-call' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c1af86a2f83b43e895366c46bc18b7cb9cdb87f5"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T16:17:45.000+09:00",
+    "committed_date": "2026-08-05T16:17:45.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T16:17:45.000+09:00",
+    "extended_trailers": {},
+    "id": "cae96e69567ca46a127a2a0858152e8a593b6ddb",
+    "message": "[BE] S15P11E102-335 보미야 호출 시나리오 구현\n",
+    "parent_ids": [
+      "ffc3573c1f2c81080d3a9deed8699920574da4a1"
+    ],
+    "short_id": "cae96e69",
+    "title": "[BE] S15P11E102-335 보미야 호출 시나리오 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/cae96e69567ca46a127a2a0858152e8a593b6ddb"
+  }
+]

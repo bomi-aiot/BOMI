@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "17",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-02T14:02:50.611+09:00",
+  "description": "**작업 내용**\n\n209를 착수하려고 백엔드를 대조했더니 **로봇이 호출할 API가 하나도 없었습니다.** 엔티티와 리포지토리만 있고 컨트롤러가 없었으며, 203은 읽기 전용 문맥 조립만 만들었습니다.\n\n`docs/database/onboarding-rest-environment-design.md`가 이미 정의해 둔 계약(§1 시퀀스, §2 세션·후보 규칙)을 그대로 구현했습니다.\n\n| **엔드포인트** | **하는 일** |\n|-----------|----------|\n| `POST /api/v1/robot/onboarding/sessions` | 시작 또는 **이어받기** |\n| `GET .../sessions/{id}/next` | 다음에 물을 질문 **하나** |\n| `POST .../sessions/{id}/answers` | 답변 제출 → 다음 행동 지시 |\n| `GET /api/v1/robot/clarifications/active` | 활성 후보 **1건** (없으면 204) |\n| `POST /api/v1/robot/clarifications/{id}/answer` | 재질의 응답 |\n\n---\n\n## **리뷰에서 꼭 봐주실 것**\n\n### **1. 질문 세트를 복사하지 않습니다**\n\n`docs/database/onboarding-question-set-v1.json`이 유일한 출처입니다. 사본을 커밋하면 문구가 바뀔 때 한쪽만 갱신되고, **그것이 동의 문구라면 계약 위반**입니다.\n\n`processResources {    from(\"${rootDir}/../docs/database/onboarding-question-set-v1.json\") { into 'onboarding' }}`\n\n로봇 저장소에도 복사하지 않습니다. `robotPrompt`가 API 응답에 실려 가므로 문구 변경이 서버 배포와 함께 나갑니다.\n\n기동 시 계약을 검증합니다 — 파일이 없으면 **부팅 실패**(질문 세트 없는 서버는 모든 로봇에게 \"물을 것 없음\"을 답하며 조용히 아무도 온보딩하지 않습니다), `prerequisiteConsent`가 뒤 질문을 가리키면 실패(영원히 만족될 수 없는 선행조건).\n\n### **2. 🔴 루프가 끝나게 만드는 규칙 — \"검증된 답변만 질문을 닫는다\"**\n\n복창 확인을 받지 못한 민감 답변은 `UNVERIFIED`로 남고 `next`가 **다시 내려줍니다.**\n\n이게 없으면 확인 안 된 복약 용량이 조용히 건너뛰어지고 영영 확인되지 않습니다. 후보 흐름이 존재하는 이유 자체가 그것을 막기 위해서입니다.\n\n### **3. 🔴 저장은 전부, 질문은 하나**\n\n처음엔 `missing_fields`에 물어볼 한 필드만 저장했습니다. 그러면 **그 필드를 채우는 순간 후보가 완결된 것처럼 보이고, 나머지 두 필드가 빈 채로 복약 정보가 확정됩니다.**\n\n→ 저장은 전부, 응답은 하나. `FactCandidate.needsClarification`의 주석에 이유를 적었고, `threeMissingFieldsStillProduceOneQuestionButAreAllRemembered`와 `answeringOneFieldSurfacesTheNextOneNotAConfirmation`로 고정했습니다.\n\n### **4. 🔴 테스트가 실제 결함을 잡았습니다**\n\n`OnboardingAnswer.confirm(UNVERIFIED, null)`이 `confirmed_at`을 채우고 있었습니다.\n\n> 어르신이 듣고 동의한 적 없는 값에 확인 시각이 남으면, 나중에 그 행이 **\"동의했다\"는 근거**로 쓰입니다.\n\n`markUnverified()`를 추가해 확인 흔적을 남기지 않게 했고, 이전 확인도 함께 지웁니다(재답변 후 옛 동의가 새 값을 설명하지 않으므로).\n\n### **5. 선행 동의는 '건너뛰기'와 '순서 바꾸기'가 다릅니다**\n\n| **동의 상태** | **딸린 질문** |\n|-----------|-----------|\n| `GRANTED` | 정상 출제 |\n| `NOT_REQUESTED` | **동의 질문을 먼저** 내려준다 (건너뛰지 않음) |\n| `DENIED` / `REVOKED` | **아예 출제하지 않음**, 되묻지도 않음 |\n\n동의는 `app_user`에서 읽습니다. 답변 행이 아니라 — **답변됐지만 아직 반영되지 않은 동의는 동의가 아닙니다.**\n\n거절 후 완료는 실패가 아니라 정상 경로입니다(\"허용된 동의 거절 경로 뒤만 완료한다\", 설계 노트 §2).\n\n### **6. 활성 후보 선택 순서**\n\n위험도 높은 것 먼저, 같으면 오래된 것 먼저. 복약의 모호함을 취향보다 먼저 풀되, 새 후보가 계속 들어와도 오래된 것이 굶지 않습니다.\n\n로봇에게는 항상 1건만 가지만, 여러 건이 있으면 **로그로 남깁니다** — 감사를 위해서입니다.\n\n---\n\n## **변경 범위**\n\n* 미완료Frontend\n* 완료Backend\n* 미완료Robot\n* 미완료IoT\n* 미완료Infra / Docs\n\n## **테스트 내용**\n\n* 완료로컬 실행\n* 완료자동 테스트 (실제 PostgreSQL)\n* 미완료수동 시나리오\n\n`cd backend && ./gradlew test`\n\n### **완료 조건 대조 — 실측 통과**\n\n| **완료 조건** | **검증 테스트** |\n|-----------|------------|\n| 앱 세션을 로봇이 이어받고 `answered_channel=ROBOT` | `robotResumesTheSessionTheAppStarted` 외 1건 |\n| 동의 `NOT_REQUESTED` 시 복약 질문 미노출, 동의 질문 선행 | `medicationIsNeverAskedBeforeHealthDataConsent` |\n| 거절 시 건너뛰고 정상 종료 | `refusingConsentSkipsItsQuestionsAndStillCompletes` |\n| 후보 3건이어도 `active` 1건 | `threeOpenCandidatesStillYieldExactlyOne` |\n| `missingFields=[\"dose\"]` 한 필드만 | `aMedicationMissingItsDoseIsReAskedForThatFieldOnly` |\n| 실제 PostgreSQL | embedded-postgres, `ddl-auto: validate` |\n\n**결과: 138 tests, 0 failures** (기존 106 → 138, 신규 32건. 회귀 없음)\n\n## **관련 이슈**\n\nS15P11E102-227 / **blocks** S15P11E102-209 (AI 계약 주도형 대화)\n\n## **🔴 후속 작업 / 아직 구현하지 않은 부분**\n\n### **최종 반영이 app_user 까지만입니다**\n\n`memory` / `care_record` / `care_relationship`로 가는 쓰기 경로는 없습니다. 해당 후보는 `MATERIALIZED`가 아니라 **`CONFIRMED`에 머뭅니다** — 값은 합의됐고 최종 행은 없는, 정직한 상태입니다.\n\n`app_user`(동의 4종 + 호칭)는 반영합니다. 동의가 이후 질문을 막으므로 이것 없이는 흐름이 첫 복약 질문에서 멈춥니다. 그리고 이것이 계약의 **필수 질문 전부**입니다.\n\n나머지는 멱등성·`source_candidate_id` 유일성·PRIMARY 협의가 얽혀 있어 API 티켓의 범위를 넘습니다. 공백은 `OnboardingMaterializer` 클래스 주석과 로그로 드러나 있습니다.\n\n### **그 외**\n\n* **인증이 없습니다.** 203과 같은 상태입니다. 이 엔드포인트들도 누구나 호출하면 어르신의 온보딩을 진행시킬 수 있습니다. 프로젝트 전반 인증 도입 시 함께 잠가야 합니다\n* **PRIMARY 협의 경로 미구현.** `PRIMARY_GUARDIAN_CARE_MANAGEMENT_CONSENT` 질문은 출제되지만 충돌 시 `COORDINATION_REQUIRED` 흐름은 타지 않습니다\n* **민감 정규화 답변의 보존 정책 미적용** (설계 노트 §6 마지막 문단)\n* `docs/carebot/PROGRESS.md`는 `ai-develop` 계열에만 있어 이 브랜치에서 갱신하지 못했습니다. **209 브랜치에서 227·209를 함께 반영**하겠습니다\n\n## **체크리스트**\n\n* 완료민감정보가 포함되지 않았습니다.\n* 완료영향 범위를 확인했습니다. (106 → 138, 회귀 없음)\n* 완료아직 구현되지 않은 부분을 명시했습니다.\n\n---",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "931276134e30825943e898127b97b33c31a3d30c",
+    "head_sha": "7a4e353bdb64e0e1e0f9d3dd87a2686174bcde30",
+    "start_sha": "931276134e30825943e898127b97b33c31a3d30c"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 917693,
+  "iid": 121,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "bdbbcbd38e7a4b07782bafc35ec7140381594281",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-02T14:03:30.802+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-02T14:02:55.193+09:00",
+  "project_id": 1373900,
+  "reference": "!121",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!121",
+    "relative": "!121",
+    "short": "!121"
+  },
+  "reviewers": [],
+  "sha": "7a4e353bdb64e0e1e0f9d3dd87a2686174bcde30",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-227-be-온보딩-재질의-api",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "5af0c2b13d0de44d2cc2a39d2e72f1fb3b6522d8",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](api) S15P11E102-227 로봇용 온보딩 세션·재질의 계약 API",
+  "updated_at": "2026-08-02T14:03:31.246+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/121",
+  "work_in_progress": false
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "6a7369d73b256bfe8e62ef20f6dcc89c030b8488",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-10T09:01:20.639+09:00",
+        "id": 2744004,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 928424,
+        "noteable_iid": 306,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-10T09:01:20.643+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "31b915d5c322baf75fd0a3532c7fa62f08f6cab7",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "changed target branch from `fe-main` to `hotfix/scenario-integration`",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-10T09:01:20.682+09:00",
+        "id": 2744005,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 928424,
+        "noteable_iid": 306,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-10T09:01:20.686+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "b1be9fd521ef0aceba2050042393b4b4112aff0b",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-10T09:01:47.119+09:00",
+        "id": 2744007,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 928424,
+        "noteable_iid": 306,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-10T09:01:47.408+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d3adfbe34a676c6e80fb2140a291796e1766673d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "deleted the `hotfix/scenario-integration` branch. This merge request now targets the `main` branch",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-10T16:19:17.328+09:00",
+        "id": 2744703,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 928424,
+        "noteable_iid": 306,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-10T16:19:17.348+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

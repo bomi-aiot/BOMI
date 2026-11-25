@@ -1,0 +1,135 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-22T14:37:21.000+09:00",
+    "committed_date": "2026-07-22T14:37:21.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-22T14:37:21.000+09:00",
+    "extended_trailers": {},
+    "id": "9a1f808cebdfa4cc715852f3e03ab88e2169363e",
+    "message": "docs(be): [S15P11E102-67] Vision 인식 결과와 대화 정책 책임 분리\n",
+    "parent_ids": [
+      "5941527563d829eedcc3d2856ee6ffd63480c8e5"
+    ],
+    "short_id": "9a1f808c",
+    "title": "docs(be): [S15P11E102-67] Vision 인식 결과와 대화 정책 책임 분리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9a1f808cebdfa4cc715852f3e03ab88e2169363e"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-22T14:36:54.000+09:00",
+    "committed_date": "2026-07-22T14:36:54.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-22T14:36:54.000+09:00",
+    "extended_trailers": {},
+    "id": "5941527563d829eedcc3d2856ee6ffd63480c8e5",
+    "message": "docs(be): [S15P11E102-67] Robot 진행 상태 순서 규칙 정의\n",
+    "parent_ids": [
+      "7f419fec1816eef2dd6d94594c4cf9a8f2ff0c94"
+    ],
+    "short_id": "59415275",
+    "title": "docs(be): [S15P11E102-67] Robot 진행 상태 순서 규칙 정의",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5941527563d829eedcc3d2856ee6ffd63480c8e5"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-22T14:36:31.000+09:00",
+    "committed_date": "2026-07-22T14:36:31.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-22T14:36:31.000+09:00",
+    "extended_trailers": {},
+    "id": "7f419fec1816eef2dd6d94594c4cf9a8f2ff0c94",
+    "message": "docs(be): [S15P11E102-67] 현관 센서 이벤트 의미 분리\n",
+    "parent_ids": [
+      "7c90ba0ef23a54f539f12475deffc26ce3012817"
+    ],
+    "short_id": "7f419fec",
+    "title": "docs(be): [S15P11E102-67] 현관 센서 이벤트 의미 분리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7f419fec1816eef2dd6d94594c4cf9a8f2ff0c94"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-22T14:35:52.000+09:00",
+    "committed_date": "2026-07-22T14:35:52.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-22T14:35:52.000+09:00",
+    "extended_trailers": {},
+    "id": "7c90ba0ef23a54f539f12475deffc26ce3012817",
+    "message": "docs(be): [S15P11E102-67] HTTP 요청 식별자를 requestId로 통일\n",
+    "parent_ids": [
+      "53d2b1a9c95545806371c7d94f1f8f70ff868aba"
+    ],
+    "short_id": "7c90ba0e",
+    "title": "docs(be): [S15P11E102-67] HTTP 요청 식별자를 requestId로 통일",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7c90ba0ef23a54f539f12475deffc26ce3012817"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-22T14:34:58.000+09:00",
+    "committed_date": "2026-07-22T14:34:58.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-22T14:34:58.000+09:00",
+    "extended_trailers": {},
+    "id": "53d2b1a9c95545806371c7d94f1f8f70ff868aba",
+    "message": "docs(be): [S15P11E102-67] MQTT 명령 저장 및 발행 순서 정의\n",
+    "parent_ids": [
+      "124e1638d8f5a162f6240a9d334bee11f5fa5f66"
+    ],
+    "short_id": "53d2b1a9",
+    "title": "docs(be): [S15P11E102-67] MQTT 명령 저장 및 발행 순서 정의",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/53d2b1a9c95545806371c7d94f1f8f70ff868aba"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-22T14:33:41.000+09:00",
+    "committed_date": "2026-07-22T14:33:41.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-22T14:33:41.000+09:00",
+    "extended_trailers": {},
+    "id": "124e1638d8f5a162f6240a9d334bee11f5fa5f66",
+    "message": "docs(be): [S15P11E102-67] 전달 중복과 작업 중복 처리 분리\n",
+    "parent_ids": [
+      "242b3afb381be53124c53ab28a94aded6144d2c4"
+    ],
+    "short_id": "124e1638",
+    "title": "docs(be): [S15P11E102-67] 전달 중복과 작업 중복 처리 분리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/124e1638d8f5a162f6240a9d334bee11f5fa5f66"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-22T14:32:55.000+09:00",
+    "committed_date": "2026-07-22T14:32:55.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-22T14:32:55.000+09:00",
+    "extended_trailers": {},
+    "id": "242b3afb381be53124c53ab28a94aded6144d2c4",
+    "message": "docs(be): [S15P11E102-67] eventId 전역 유일성 규칙 명확화\n",
+    "parent_ids": [
+      "2d302ca9d9a5a9d11a9a647a15c87a2ee13b22f4"
+    ],
+    "short_id": "242b3afb",
+    "title": "docs(be): [S15P11E102-67] eventId 전역 유일성 규칙 명확화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/242b3afb381be53124c53ab28a94aded6144d2c4"
+  }
+]

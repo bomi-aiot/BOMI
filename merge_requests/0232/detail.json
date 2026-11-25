@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "14",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-06T07:11:41.395+09:00",
+  "description": "## :pushpin: 작업 내용\n\nS15P11E102-348 입니다. 어르신이 \"기억하지 마\"라고 하면 로봇은 아직 안 보낸 추출 대기 행을 지우지만(ai-develop, 92fb0c1), 이미 제출되어 fact_candidate 가 된 행은 닫을 방법이 없었습니다 — 지운 이야기가 며칠 뒤 재질의로 되살아나면 \"지웠어요\"는 거짓말이 되고, T4 신뢰 위에 선 T3 동의 구조(CLAUDE.md §9)가 함께 무너집니다. 대화 단위 취소인 이유는 로봇이 서버가 배정한 후보 id 를 모르기 때문이고, 물리 삭제가 아닌 상태 전이인 이유는 감사 이력을 보존하면서 열림 판정(전부 화이트리스트)에서 자동으로 빠지게 하기 위해서입니다. REJECTED 와 구분되는 새 상태를 둔 이유는 \"누가 왜 닫았는가\"가 이 약속의 근거이기 때문입니다.\n\n## :mag: 주요 변경 사항\n\n| 파일 | 변경 |\n|----|----|\n| fact/domain/FactCandidateStatus.java | `CANCELLED_BY_SENIOR` 신설 (varchar(40)+CHECK 없음 → DDL 변경 불필요) |\n| fact/domain/FactCandidate.java | `cancelBySenior()` — 미확정 4단계(CAPTURED/NEEDS_CLARIFICATION/NEEDS_CONFIRMATION/COORDINATION_REQUIRED)에서만 전이, 그 외 IllegalStateException (materialize 가드 관례) |\n| fact/repository/FactCandidateRepository.java | `findBySeniorIdAndConversationIdAndStatusIn` 신설 |\n| fact/application/FactCandidateCancellationService.java (신규) | 소유권 검증(인테이크와 동일 규칙) + 일괄 전이 + 개수 반환, 멱등 |\n| fact/web/RobotFactIntakeController.java + Cancel DTO 2종 (신규) | `POST /api/v1/robot/fact-candidates/cancel` → 200 `{cancelledCount}` (0 도 정상). `/api/v1/robot/*` 경로라 공유 시크릿 인증(307) 자동 적용 |\n| test: FactCandidateCancellationServiceTest (신규, 실 PostgreSQL) | 8건 — 대화 단위 취소·타 대화 보존·**재질의 제외**·CONFIRMED 보존·직접 취소 거절·멱등·소유권 2건 |\n| test: RobotFactIntakeControllerTest | 새 의존성 @MockitoBean 추가 |\n| docs: 코드사전 Excel·CSV 재생성, mvp-erd, 검증 스크립트 코드값 | 문서-코드 동기화 |\n\n## :test_tube: 테스트 내용\n\n- `./gradlew test` → `BUILD SUCCESSFUL in 4m 19s` (임베디드 PostgreSQL 포함 전체)\n- `python docs/database/column-definition/scripts/validate-column-definition.py` → `컬럼정의서 검증 완료`\n- 재질의·확인요청·대시보드의 열림 판정은 상태 화이트리스트(OPEN/PENDING_STATUSES)라 새 상태가 자동 제외됨을 코드로 확인했고, 핵심 경로(재질의)는 테스트로 고정했습니다\n\n## :camera: 스크린샷\n\n백엔드 API 변경으로 화면 변경이 없습니다.\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 취소 가능 범위 판단을 봐 주십시오: CONFIRMED/MATERIALIZED 는 이 경로로 닫지 않습니다(이미 반영됐거나 반영 직전 — 그쪽 되돌리기는 보호자 화면의 몫으로 남겼습니다, 티켓 미결 사항).\n- 감사 컬럼(cancelled_at 등)을 따로 두지 않고 `updated_at`(@UpdateTimestamp)+상태값으로 충분하다고 판단했습니다 — 기존 reject() 수준입니다.\n\n## :pencil: 참고 사항\n\n- 로봇 쪽 호출 배선(`extraction.forget_conversation` 실행 시 이 엔드포인트 호출 + 실패 시 재시도)은 AI 라인 후속입니다 — 이 MR 은 서버 절반만 담습니다.\n- 실 EC2 + 로봇까지의 실통합은 UNVERIFIED 입니다. 관련: S15P11E102-348(티켓), CLAUDE.md §8·§9.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "5cb4c922413c6b4283d15437594b573f4401422e",
+    "head_sha": "c09af0f387329f2cb35a99751a1f99e07f1687e6",
+    "start_sha": "5cb4c922413c6b4283d15437594b573f4401422e"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 924030,
+  "iid": 232,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "39fd56d5dcdde5c655b49d54b02a767ed200890b",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-06T07:23:07.298+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-06T07:11:43.170+09:00",
+  "project_id": 1373900,
+  "reference": "!232",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!232",
+    "relative": "!232",
+    "short": "!232"
+  },
+  "reviewers": [],
+  "sha": "c09af0f387329f2cb35a99751a1f99e07f1687e6",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-348-be-후보취소",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "d9e0b822c6c65b8ee9b424ca15b457de77885b21",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](api) S15P11E102-348 fact_candidate 취소 엔드포인트 — '기억하지 마'의 서버 절반",
+  "updated_at": "2026-08-06T07:23:07.498+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/232",
+  "work_in_progress": false
+}

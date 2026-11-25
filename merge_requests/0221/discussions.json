@@ -1,0 +1,177 @@
+[
+  {
+    "id": "118cc0212b5e7d659ce0ff9e52d8399db9ca5384",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 3 commits\n\n<ul><li>b71e9387...79ce1e20 - 2 commits from branch <code>ai-develop</code></li><li>af1ec4ae - Merge remote-tracking branch &#39;origin/ai-develop&#39; into S15P11E102-233-ai-문서정합</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/221/diffs?diff_id=2134479&start_sha=b71e93877d46b0f8d0b891a8b8451a28f3ccf3a7)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T17:33:36.038+09:00",
+        "id": 2728498,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 923601,
+        "noteable_iid": 221,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T17:33:36.041+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "55689ef2b924e000aa4a1e1132b26ace83511023",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit a904c3a50bd1f0bad335f6d755fc6ad4425881fc",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T17:33:43.358+09:00",
+        "id": 2728512,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 923601,
+        "noteable_iid": 221,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T17:33:43.370+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "baa4ce8046b2d76abd1a20f3d74b83390d7c9ce0",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "<p>changed title from <code class=\"idiff\">[AI](docs)<span class=\"idiff left right deletion\"> S15P11E102-233 실기 점검 문서 4종을 253·312 머지 이후 상태로 최신화한다 — 정서 동의 흐름이 조용히 틀려 있었다</span></code> to <code class=\"idiff\">[AI](docs)<span class=\"idiff left right addition\">Windows 노트북 기준 -&gt;  젯슨기준 수정</span></code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T17:34:43.878+09:00",
+        "id": 2728521,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 923601,
+        "noteable_iid": 221,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T17:34:43.882+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "566870388192892202b7f42933583619602e91e0",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T17:34:43.909+09:00",
+        "id": 2728522,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 923601,
+        "noteable_iid": 221,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T17:34:43.913+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d1e72a7658612b10e8005d69d064d2c2d665a96d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:03:01.406+09:00",
+        "id": 2729895,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 923601,
+        "noteable_iid": 221,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:03:01.413+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

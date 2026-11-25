@@ -1,0 +1,87 @@
+{
+  "base_commit_sha": "2ee952758376864f63d519a6d1a31b88d747518b",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-23T15:22:42.000+09:00",
+      "committed_date": "2026-07-23T15:22:42.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-23T15:22:42.000+09:00",
+      "extended_trailers": {},
+      "id": "bedf41d1c046b323a07e9a7458eb37d1ffea388f",
+      "message": "chore(fe): fe-main 운영 배포 이력 동기화\n",
+      "parent_ids": [
+        "2ee952758376864f63d519a6d1a31b88d747518b",
+        "846666c713dd7c7119811f7e29e8a0008f0783eb"
+      ],
+      "short_id": "bedf41d1",
+      "title": "chore(fe): fe-main 운영 배포 이력 동기화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bedf41d1c046b323a07e9a7458eb37d1ffea388f"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T23:37:32.000+09:00",
+      "committed_date": "2026-07-20T23:37:32.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T23:37:32.000+09:00",
+      "extended_trailers": {},
+      "id": "846666c713dd7c7119811f7e29e8a0008f0783eb",
+      "message": "Merge branch 'fe-develop' into 'fe-main'\n\n[S15P11E102-61] Frontend 운영 자동 배포 Pipeline 적용\n\nSee merge request s15-webmobile3-sub1/S15P11E102!15",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+        "10fed4d2f58fe1eef4350a0fdb7e5e0753cff1ae"
+      ],
+      "short_id": "846666c7",
+      "title": "Merge branch 'fe-develop' into 'fe-main'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/846666c713dd7c7119811f7e29e8a0008f0783eb"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T23:37:32.000+09:00",
+      "committed_date": "2026-07-20T23:37:32.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T23:37:32.000+09:00",
+      "extended_trailers": {},
+      "id": "10fed4d2f58fe1eef4350a0fdb7e5e0753cff1ae",
+      "message": "[S15P11E102-61] Frontend 운영 자동 배포 Pipeline 적용\n",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+      ],
+      "short_id": "10fed4d2",
+      "title": "[S15P11E102-61] Frontend 운영 자동 배포 Pipeline 적용",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/10fed4d2f58fe1eef4350a0fdb7e5e0753cff1ae"
+    }
+  ],
+  "created_at": "2026-07-23T15:29:45.857+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -15,13 +15,13 @@ npm run dev\n ## 검증과 빌드\n \n ```bash\n+npm ci\n npm run typecheck\n npm run build\n ```\n \n-빌드 결과는 `dist/`에 생성됩니다. 운영 컨테이너는 Node.js 단계에서 빌드한 뒤 결과물만\n-Nginx 이미지로 복사하며, 8080 포트와 `/frontend-health` 상태 확인 경로를 제공합니다.\n-SPA의 직접 경로 접근은 `index.html`로 연결됩니다.\n+빌드 결과는 `dist/`에 생성됩니다. 운영 배포에서는 로컬의 `dist/`를 사용하지 않고\n+Docker 이미지의 builder 단계에서 `npm ci`와 `npm run build`를 수행합니다.\n \n ## API 연결\n \n@@ -42,3 +42,17 @@ SPA의 직접 경로 접근은 `index.html`로 연결됩니다.\n - `/confirmation-requests`: AI 확인 요청\n - `/health`, `/medications`: 건강 참고 정보와 복약\n - `/schedules`: 병원·개인 일정\n+\n+## 운영 컨테이너\n+\n+`Dockerfile`은 다음 두 단계로 이미지를 생성합니다.\n+\n+1. Node.js 이미지에서 Vite 정적 파일을 빌드합니다.\n+2. 빌드 결과만 Nginx 이미지에 복사하여 8080 포트로 제공합니다.\n+\n+컨테이너의 8080 포트는 EC2 호스트에 공개하지 않습니다. 외부 요청은 공용 Nginx가\n+`bomi-proxy-net` 내부에서 `frontend:8080`으로 전달합니다. `/api/` 요청은 기존과\n+동일하게 Backend로 전달됩니다.\n+\n+컨테이너 상태 확인 경로는 `/frontend-health`입니다. SPA 경로는 파일이 없으면\n+`index.html`로 처리됩니다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/README.md",
+      "old_path": "frontend/README.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "bedf41d1c046b323a07e9a7458eb37d1ffea388f",
+  "id": 2088130,
+  "merge_request_id": 907847,
+  "patch_id_sha": "cc4dfd9f9dac3733e780e56d4a4131cca1a470fd",
+  "real_size": "1",
+  "start_commit_sha": "2ee952758376864f63d519a6d1a31b88d747518b",
+  "state": "collected"
+}

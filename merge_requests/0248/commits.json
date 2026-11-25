@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-06T12:19:16.000+09:00",
+    "committed_date": "2026-08-06T12:19:16.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-06T12:19:16.000+09:00",
+    "extended_trailers": {},
+    "id": "1ba51733b154a82f64dbd7c3999d9133056f4e5f",
+    "message": "[FE] S15P11E102-356 핑크 WebGL 인터랙티브 랜딩 페이지 구현\n",
+    "parent_ids": [
+      "daea5f1e322dd56f6d4077f0daf4c7a150d73d5a"
+    ],
+    "short_id": "1ba51733",
+    "title": "[FE] S15P11E102-356 핑크 WebGL 인터랙티브 랜딩 페이지 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1ba51733b154a82f64dbd7c3999d9133056f4e5f"
+  }
+]

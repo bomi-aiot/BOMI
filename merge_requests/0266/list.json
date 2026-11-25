@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+      "id": 30876,
+      "locked": false,
+      "name": "조은채",
+      "public_email": null,
+      "state": "active",
+      "username": "gcodms56",
+      "web_url": "https://lab.ssafy.com/gcodms56"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-08T01:48:32.014+09:00",
+  "description": "<!--\nMR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n-->\n## 📌 작업 내용\n\n- 구현한 내용을 작성해주세요.\n\n## 🔍 주요 변경 사항\n\n- 변경 사항 1\n- 변경 사항 2\n\n## 🧪 테스트 내용\n\n- [ ] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [ ] 빌드 성공 확인\n\n## 📷 스크린샷\n\n<!-- 화면 변경이 있다면 첨부해주세요. -->\n\n## ✅ 리뷰 요청 사항\n\n- 중점적으로 확인했으면 하는 부분을 작성해주세요.\n\n## 📝 참고 사항\n\n<!-- 추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요. -->\n\nCloses S15P11E102-370",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 927126,
+  "iid": 266,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::be",
+    "type::bugfix"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "09200a16219ae0b9cef6ca95023f188477683fb6",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-08T01:48:48.289+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-08T01:48:32.806+09:00",
+  "project_id": 1373900,
+  "reference": "!266",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!266",
+    "relative": "!266",
+    "short": "!266"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "ab4330d58dea59e9c44bb52c75b3458ec9cf8a5a",
+  "should_remove_source_branch": true,
+  "source_branch": "be/feat/S15P11E102-370-robot-control-console",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "ab4330d58dea59e9c44bb52c75b3458ec9cf8a5a",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[INFRA] 운영 콘솔 로컬 포트 게시 네트워크 수정",
+  "updated_at": "2026-08-08T01:48:48.558+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/266",
+  "work_in_progress": false
+}

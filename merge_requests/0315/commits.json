@@ -1,0 +1,1577 @@
+[
+  {
+    "author_email": "root@Joseph-Mac-mini.local",
+    "author_name": "System Administrator",
+    "authored_date": "2026-08-12T12:13:41.000+09:00",
+    "committed_date": "2026-08-12T12:13:41.000+09:00",
+    "committer_email": "root@Joseph-Mac-mini.local",
+    "committer_name": "System Administrator",
+    "created_at": "2026-08-12T12:13:41.000+09:00",
+    "extended_trailers": {},
+    "id": "7c79bedeff88263d41385210c5479772db7702c9",
+    "message": "Merge remote-tracking branch 'origin/bomi' into demo/video-scripted-dialogue\n",
+    "parent_ids": [
+      "c46a64099492abc965faadc9c794531398d281cc",
+      "abd4434b444817fca79b543a8a8a78905490b36a"
+    ],
+    "short_id": "7c79bede",
+    "title": "Merge remote-tracking branch 'origin/bomi' into demo/video-scripted-dialogue",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7c79bedeff88263d41385210c5479772db7702c9"
+  },
+  {
+    "author_email": "root@Joseph-Mac-mini.local",
+    "author_name": "System Administrator",
+    "authored_date": "2026-08-12T11:00:23.000+09:00",
+    "committed_date": "2026-08-12T11:00:23.000+09:00",
+    "committer_email": "root@Joseph-Mac-mini.local",
+    "committer_name": "System Administrator",
+    "created_at": "2026-08-12T11:00:23.000+09:00",
+    "extended_trailers": {},
+    "id": "c46a64099492abc965faadc9c794531398d281cc",
+    "message": "[AI](demo) 시연 영상용 대본 응답 모드 (SCRIPTED_DIALOGUE_ENABLED)\n\n발표 영상의 '지연 없는 대화' 촬영용. 반응형 턴의 그래프(문맥 조회+LLM\n생성+기억 저장)를 우회하고 미리 구성한 대본 답변을 TTS 로 즉시 재생한다.\n웨이크워드·현관 치어·이동·MQTT 계약 등 나머지 배선은 실제 코드 그대로다.\n\n- demo_script.py: 대본 테이블(응급 2단, 병원 지역 재질의 2단, 산책 맥락\n  체인, 복약 시각, 회상, 이야기, 마무리)+매칭 응답기+기동 시 TTS 사전 합성.\n  답변은 2026-08-12 로직 검증표 기준으로 실제 그래프가 낼 수 있는 문구에\n  맞춤(응급·에스컬레이션 문구는 graph/triage.py 상수와 동일).\n- bootstrap.py: 대본 모드일 때 run_user_turn/백엔드 시드 app.invoke 대신\n  블로킹 재생. 무응답 종료 초는 SCRIPTED_IDLE_TIMEOUT_SEC 로 촬영용 조절.\n- 기본 꺼짐(env 미설정 시 기존 경로 무변경). main/hotfix 환류 금지 브랜치.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "ff47378bec0471e6cb486d0513825a00c38c80c7"
+    ],
+    "short_id": "c46a6409",
+    "title": "[AI](demo) 시연 영상용 대본 응답 모드 (SCRIPTED_DIALOGUE_ENABLED)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c46a64099492abc965faadc9c794531398d281cc"
+  },
+  {
+    "author_email": "root@Joseph-Mac-mini.local",
+    "author_name": "System Administrator",
+    "authored_date": "2026-08-12T11:00:23.000+09:00",
+    "committed_date": "2026-08-12T11:00:23.000+09:00",
+    "committer_email": "root@Joseph-Mac-mini.local",
+    "committer_name": "System Administrator",
+    "created_at": "2026-08-12T11:00:23.000+09:00",
+    "extended_trailers": {},
+    "id": "ff47378bec0471e6cb486d0513825a00c38c80c7",
+    "message": "[AI](style) entrance_cheer Callable import 를 collections.abc 로 정리\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "54da13ab075398ef69b548f6a3a1c177453df23e"
+    ],
+    "short_id": "ff47378b",
+    "title": "[AI](style) entrance_cheer Callable import 를 collections.abc 로 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ff47378bec0471e6cb486d0513825a00c38c80c7"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-10T16:14:56.000+09:00",
+    "committed_date": "2026-08-10T16:14:56.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-10T16:14:56.000+09:00",
+    "extended_trailers": {},
+    "id": "abd4434b444817fca79b543a8a8a78905490b36a",
+    "message": "push\n",
+    "parent_ids": [
+      "1cd6f96911a5c4abfe7af809e0c8adc5145731ba"
+    ],
+    "short_id": "abd4434b",
+    "title": "push",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/abd4434b444817fca79b543a8a8a78905490b36a"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T08:29:30.000+09:00",
+    "committed_date": "2026-08-10T08:29:30.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T08:29:30.000+09:00",
+    "extended_trailers": {},
+    "id": "54da13ab075398ef69b548f6a3a1c177453df23e",
+    "message": "Merge branch 'fix/guardian-dashboard-emergency-layout' into 'hotfix/scenario-integration'\n\n[FE,BE](fix) 보호자 대시보드 응급 표시 및 한 화면 레이아웃 수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!310",
+    "parent_ids": [
+      "832fcde5f687cdecd12aae99a44e33bd7abf4651",
+      "106a8f13706beb0bbca4964299b8f3adafaa31ac"
+    ],
+    "short_id": "54da13ab",
+    "title": "Merge branch 'fix/guardian-dashboard-emergency-layout' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/54da13ab075398ef69b548f6a3a1c177453df23e"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T08:29:30.000+09:00",
+    "committed_date": "2026-08-10T08:29:30.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T08:29:30.000+09:00",
+    "extended_trailers": {},
+    "id": "106a8f13706beb0bbca4964299b8f3adafaa31ac",
+    "message": "[FE,BE](fix) 보호자 대시보드 응급 표시 및 한 화면 레이아웃 수정\n",
+    "parent_ids": [
+      "832fcde5f687cdecd12aae99a44e33bd7abf4651"
+    ],
+    "short_id": "106a8f13",
+    "title": "[FE,BE](fix) 보호자 대시보드 응급 표시 및 한 화면 레이아웃 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/106a8f13706beb0bbca4964299b8f3adafaa31ac"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T08:05:46.000+09:00",
+    "committed_date": "2026-08-10T08:05:46.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T08:05:46.000+09:00",
+    "extended_trailers": {},
+    "id": "832fcde5f687cdecd12aae99a44e33bd7abf4651",
+    "message": "Merge branch 'fix/confirmation-scroll-position' into 'hotfix/scenario-integration'\n\nfix: restore confirmation scroll position\n\nSee merge request s15-webmobile3-sub1/S15P11E102!309",
+    "parent_ids": [
+      "3711439f624e055d945c598bf4bae6e31085a46d",
+      "125defdde21252f98b93bf086fe93bf3f7c46383"
+    ],
+    "short_id": "832fcde5",
+    "title": "Merge branch 'fix/confirmation-scroll-position' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/832fcde5f687cdecd12aae99a44e33bd7abf4651"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T08:05:22.000+09:00",
+    "committed_date": "2026-08-10T08:05:22.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T08:05:22.000+09:00",
+    "extended_trailers": {},
+    "id": "125defdde21252f98b93bf086fe93bf3f7c46383",
+    "message": "fix: restore confirmation scroll position\n",
+    "parent_ids": [
+      "3711439f624e055d945c598bf4bae6e31085a46d"
+    ],
+    "short_id": "125defdd",
+    "title": "fix: restore confirmation scroll position",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/125defdde21252f98b93bf086fe93bf3f7c46383"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T08:02:21.000+09:00",
+    "committed_date": "2026-08-10T08:02:21.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T08:02:21.000+09:00",
+    "extended_trailers": {},
+    "id": "3711439f624e055d945c598bf4bae6e31085a46d",
+    "message": "Merge branch 'fix/confirmation-section-viewport' into 'hotfix/scenario-integration'\n\nfix: keep confirmation card below header\n\nSee merge request s15-webmobile3-sub1/S15P11E102!308",
+    "parent_ids": [
+      "c3353201d0499e9425a0d1d6c744ea2f1091e722",
+      "9b6b24d14bb1c85c44603c43ba80e3f681b85336"
+    ],
+    "short_id": "3711439f",
+    "title": "Merge branch 'fix/confirmation-section-viewport' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3711439f624e055d945c598bf4bae6e31085a46d"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T08:01:50.000+09:00",
+    "committed_date": "2026-08-10T08:01:50.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T08:01:50.000+09:00",
+    "extended_trailers": {},
+    "id": "9b6b24d14bb1c85c44603c43ba80e3f681b85336",
+    "message": "fix: keep confirmation card below header\n",
+    "parent_ids": [
+      "c3353201d0499e9425a0d1d6c744ea2f1091e722"
+    ],
+    "short_id": "9b6b24d1",
+    "title": "fix: keep confirmation card below header",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9b6b24d14bb1c85c44603c43ba80e3f681b85336"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T07:58:51.000+09:00",
+    "committed_date": "2026-08-10T07:58:51.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T07:58:51.000+09:00",
+    "extended_trailers": {},
+    "id": "c3353201d0499e9425a0d1d6c744ea2f1091e722",
+    "message": "Merge branch 'fix/confirmation-card-compact' into 'hotfix/scenario-integration'\n\nfix: compact confirmation request card\n\nSee merge request s15-webmobile3-sub1/S15P11E102!307",
+    "parent_ids": [
+      "825afdc4f9acb080d71312ac9ac476ca929f02c2",
+      "9b044c1a1b77f44f9ae4b4908a380f4400d4287d"
+    ],
+    "short_id": "c3353201",
+    "title": "Merge branch 'fix/confirmation-card-compact' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c3353201d0499e9425a0d1d6c744ea2f1091e722"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:56:59.000+09:00",
+    "committed_date": "2026-08-10T07:57:59.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T07:57:59.000+09:00",
+    "extended_trailers": {},
+    "id": "9b044c1a1b77f44f9ae4b4908a380f4400d4287d",
+    "message": "fix: compact confirmation request card\n",
+    "parent_ids": [
+      "825afdc4f9acb080d71312ac9ac476ca929f02c2"
+    ],
+    "short_id": "9b044c1a",
+    "title": "fix: compact confirmation request card",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9b044c1a1b77f44f9ae4b4908a380f4400d4287d"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T07:47:57.000+09:00",
+    "committed_date": "2026-08-10T07:47:57.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T07:47:57.000+09:00",
+    "extended_trailers": {},
+    "id": "825afdc4f9acb080d71312ac9ac476ca929f02c2",
+    "message": "Merge branch 'hotfix/scenario-integration--ai-soft-closing' into 'hotfix/scenario-integration'\n\n[BE](fix) 확인 요청·대시보드가 어르신의 말과 위급 알림을 잃던 경로 수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!305",
+    "parent_ids": [
+      "87428b91dedfa040b51b1113dd9a15e9727ec73c",
+      "1badda3475e17ba3094dd4cab521a34ced83e7c9"
+    ],
+    "short_id": "825afdc4",
+    "title": "Merge branch 'hotfix/scenario-integration--ai-soft-closing' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/825afdc4f9acb080d71312ac9ac476ca929f02c2"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T07:47:57.000+09:00",
+    "committed_date": "2026-08-10T07:47:57.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T07:47:57.000+09:00",
+    "extended_trailers": {},
+    "id": "1badda3475e17ba3094dd4cab521a34ced83e7c9",
+    "message": "[BE](fix) 확인 요청·대시보드가 어르신의 말과 위급 알림을 잃던 경로 수정\n",
+    "parent_ids": [
+      "d91355f50441aebf2802b59f4c78caa2997d4596"
+    ],
+    "short_id": "1badda34",
+    "title": "[BE](fix) 확인 요청·대시보드가 어르신의 말과 위급 알림을 잃던 경로 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1badda3475e17ba3094dd4cab521a34ced83e7c9"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-10T07:46:39.000+09:00",
+    "committed_date": "2026-08-10T07:46:39.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-10T07:46:39.000+09:00",
+    "extended_trailers": {},
+    "id": "87428b91dedfa040b51b1113dd9a15e9727ec73c",
+    "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n\nbootstrap.py 대화 종료 지점에서 충돌했다. 원격의 추출 큐 flush(393)와\n로컬의 귀가 게이트 해제가 같은 줄에 붙었다. flush 는 발행 뒤 try 안에,\n게이트 해제는 finally 에 둔다 — 대화가 실패로 끝나도 웨이크워드는 돌려줘야\n한다.\n\n.env.example 에 ENTRANCE_CHEER_MAX_SECONDS / ENTRANCE_CHEER_GAP_SEC /\nBOMI_DISPLAY_STATUS_FILE 을 추가했다. 병합 후 test_env_example_covers_\nevery_runtime_setting 이 이 셋을 잡았다.\n\n젯슨 검증: 943 passed / 1 failed (test_package 는 병합 전부터 실패).\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "f85be9ebdb315ca0868ba0d37f614fa22dcd3fe9",
+      "d91355f50441aebf2802b59f4c78caa2997d4596"
+    ],
+    "short_id": "87428b91",
+    "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/87428b91dedfa040b51b1113dd9a15e9727ec73c"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-10T06:40:01.000+09:00",
+    "committed_date": "2026-08-10T06:40:01.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-10T06:40:01.000+09:00",
+    "extended_trailers": {},
+    "id": "f85be9ebdb315ca0868ba0d37f614fa22dcd3fe9",
+    "message": "[AI](dialogue) S15P11E102-390 현관 환호를 여러 마디로 늘려 이동하는 내내 말하게 한다\n\n현관까지 15~30초인데 \"야호\" 한 마디는 2초면 끝나고 나머지는 침묵이라,\n마중 나오는 중이라는 인상이 그 침묵에 묻혔다. \"|\" 로 나눈 마디를 한\n스레드에서 차례로 말한다 — 동시에 두 문장을 재생하면 스피커를 두 번 여는\n셈이다. 주행은 bridge 가 하므로 말하는 동안에도 로봇은 계속 굴러간다.\n\n도착 직후 시작되는 귀가 인사와 겹치지 않도록 총 시간 상한(기본 20초)을 둔다.\n\n젯슨 실기: 4마디 10.28초, ai_chat 917 passed / 5 failed (실패 5건은 기존).\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "6783d975c7cc7351997fb646f0a5b27b677e333c"
+    ],
+    "short_id": "f85be9eb",
+    "title": "[AI](dialogue) S15P11E102-390 현관 환호를 여러 마디로 늘려 이동하는 내내 말하게 한다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f85be9ebdb315ca0868ba0d37f614fa22dcd3fe9"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-10T06:01:49.000+09:00",
+    "committed_date": "2026-08-10T06:01:49.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-10T06:01:49.000+09:00",
+    "extended_trailers": {},
+    "id": "6783d975c7cc7351997fb646f0a5b27b677e333c",
+    "message": "[ROBOT](infra) S15P11E102-390 귀가 중 웨이크워드 차단 스위치를 시연 스크립트에 노출\n\nWAKE_BLOCK_DURING_HOMECOMING / HOMECOMING_GATE_TIMEOUT_SEC.\n기본값은 코드와 같지만, 여기 적혀 있어야 시연 중에 끌 수 있다.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "aac5bd7725e03c83c4ff8fd38dc767fa9d0de044"
+    ],
+    "short_id": "6783d975",
+    "title": "[ROBOT](infra) S15P11E102-390 귀가 중 웨이크워드 차단 스위치를 시연 스크립트에 노출",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6783d975c7cc7351997fb646f0a5b27b677e333c"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-10T06:01:39.000+09:00",
+    "committed_date": "2026-08-10T06:01:39.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-10T06:01:39.000+09:00",
+    "extended_trailers": {},
+    "id": "aac5bd7725e03c83c4ff8fd38dc767fa9d0de044",
+    "message": "[AI](dialogue) S15P11E102-390 귀가 대본이 도는 동안 보미야를 막는다\n\n문 열림부터 온습도 마무리까지가 하나의 대본인데, 현관으로 가는 동안\n메인 루프는 웨이크워드 대기 상태라 무방비였다. 여기서 잡힌 보미야가\n대본을 버리고 거실 호출 시나리오를 새로 시작한다.\n\nDOOR_OPENED 에서 닫고 귀가 인사가 끝나면 연다. 대본이 도중에 실패해도\n웨이크워드가 죽지 않도록 마감(기본 300초)을 함께 둔다.\n\n젯슨 검증: 911 passed / 5 failed (실패 5건은 기존), 실기 모듈로 5단계 흐름 확인.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "9d2d2bcd37e5fdd6b04790f74155f4f0c42801c0"
+    ],
+    "short_id": "aac5bd77",
+    "title": "[AI](dialogue) S15P11E102-390 귀가 대본이 도는 동안 보미야를 막는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aac5bd7725e03c83c4ff8fd38dc767fa9d0de044"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T05:46:13.000+09:00",
+    "committed_date": "2026-08-10T05:46:13.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T05:46:13.000+09:00",
+    "extended_trailers": {},
+    "id": "d91355f50441aebf2802b59f4c78caa2997d4596",
+    "message": "Merge branch 'test/scenario-integration-sandbox' into 'hotfix/scenario-integration'\n\n[FE,BE,DB] DB 실시간 뷰어 추가, 등\n\nSee merge request s15-webmobile3-sub1/S15P11E102!304",
+    "parent_ids": [
+      "9d2d2bcd37e5fdd6b04790f74155f4f0c42801c0",
+      "56ecfa4e23773604ac10c7acedd794439bab7fef"
+    ],
+    "short_id": "d91355f5",
+    "title": "Merge branch 'test/scenario-integration-sandbox' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d91355f50441aebf2802b59f4c78caa2997d4596"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T05:46:13.000+09:00",
+    "committed_date": "2026-08-10T05:46:13.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T05:46:13.000+09:00",
+    "extended_trailers": {},
+    "id": "56ecfa4e23773604ac10c7acedd794439bab7fef",
+    "message": "[FE,BE,DB] DB 실시간 뷰어 추가, 등\n",
+    "parent_ids": [
+      "cab6e4979e1e10b7a3e78ea3b20dd747df508305"
+    ],
+    "short_id": "56ecfa4e",
+    "title": "[FE,BE,DB] DB 실시간 뷰어 추가, 등",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/56ecfa4e23773604ac10c7acedd794439bab7fef"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-10T05:00:55.000+09:00",
+    "committed_date": "2026-08-10T05:00:55.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-10T05:00:55.000+09:00",
+    "extended_trailers": {},
+    "id": "9d2d2bcd37e5fdd6b04790f74155f4f0c42801c0",
+    "message": "[AI](dialogue) S15P11E102-390 현관 환호가 소리까지 가도록 TTS 를 Runtime 에 담는다\n\n_wire_player 가 만든 TTSClient 를 버려서 runtime.tts 가 없었고,\n환호가 AttributeError 로 죽어 한 번도 소리 난 적이 없었다.\n\n젯슨 검증: 896 passed / 5 failed (실패 5건은 기존).\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "842a6963840e6720cb51bcd17be38889dcb70ecb"
+    ],
+    "short_id": "9d2d2bcd",
+    "title": "[AI](dialogue) S15P11E102-390 현관 환호가 소리까지 가도록 TTS 를 Runtime 에 담는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9d2d2bcd37e5fdd6b04790f74155f4f0c42801c0"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-10T05:00:50.000+09:00",
+    "committed_date": "2026-08-10T05:00:50.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-10T05:00:50.000+09:00",
+    "extended_trailers": {},
+    "id": "842a6963840e6720cb51bcd17be38889dcb70ecb",
+    "message": "[ROBOT](infra) S15P11E102-390 출발 좌표가 현관에 너무 가까우면 되묻는다\n\n로봇을 옮기지 않고 Enter 를 눌러 현관과 출발이 0.555m 로 찍혔고,\nNav2 가 팽창 영역 안에서 출발하느라 경로 생성부터 실패했다. 조용히\n지나간 것이 문제였다. 하한 1.0m 은 지그재그 min_distance_m 과 같다.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "982fc83ca9ce9ca441c79742dc64d9f9321236a5"
+    ],
+    "short_id": "842a6963",
+    "title": "[ROBOT](infra) S15P11E102-390 출발 좌표가 현관에 너무 가까우면 되묻는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/842a6963840e6720cb51bcd17be38889dcb70ecb"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-10T05:00:45.000+09:00",
+    "committed_date": "2026-08-10T05:00:45.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-10T05:00:45.000+09:00",
+    "extended_trailers": {},
+    "id": "982fc83ca9ce9ca441c79742dc64d9f9321236a5",
+    "message": "[ROBOT](nav) S15P11E102-390 바퀴 속도를 좌우 같은 비율로 줄인다 — 곡률 보존\n\n한계 초과분을 좌우 따로 잘라내면 비율이 바뀌어 곡률이 명령과 달라지고\n경로 바깥으로 빗겨 나간다. 주행 28초에 259회 잘렸고, 실행 v/w 가 명령\n0.3000 대신 0.1853 이었다. 같은 비율로 줄여 v/w 를 보존한다.\n\nnav2 속도 상한도 구동계 예산(0.1543 m/s)에 맞춘다 - 회전 시 바깥 바퀴는\nv + w x track/2 라 기존 값(0.15, 0.5)은 예산의 142% 였다.\n\n젯슨 검증: 클리핑 259회 -> 0회, core 테스트 57 passed.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "cab6e4979e1e10b7a3e78ea3b20dd747df508305"
+    ],
+    "short_id": "982fc83c",
+    "title": "[ROBOT](nav) S15P11E102-390 바퀴 속도를 좌우 같은 비율로 줄인다 — 곡률 보존",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/982fc83ca9ce9ca441c79742dc64d9f9321236a5"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-10T04:13:19.000+09:00",
+    "committed_date": "2026-08-10T04:13:19.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-10T04:13:19.000+09:00",
+    "extended_trailers": {},
+    "id": "cab6e4979e1e10b7a3e78ea3b20dd747df508305",
+    "message": "Merge branch 'robot/feat/S15P11E102-390-wakeword-gate-until-door' into 'hotfix/scenario-integration'\n\n[ROBOT] S15P11E102-390 현관 시연 대본 마무리 — 웨이크워드 게이트·LCD·지그재그·좌표 이동 정확도\n\nSee merge request s15-webmobile3-sub1/S15P11E102!303",
+    "parent_ids": [
+      "0013dca73916316f201cb4c0486ce3a724297945",
+      "a770c34f3d223ab2d8d9cdbb8be9ff081d7c851a"
+    ],
+    "short_id": "cab6e497",
+    "title": "Merge branch 'robot/feat/S15P11E102-390-wakeword-gate-until-door' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/cab6e4979e1e10b7a3e78ea3b20dd747df508305"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-10T04:13:19.000+09:00",
+    "committed_date": "2026-08-10T04:13:19.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-10T04:13:19.000+09:00",
+    "extended_trailers": {},
+    "id": "a770c34f3d223ab2d8d9cdbb8be9ff081d7c851a",
+    "message": "[ROBOT] S15P11E102-390 현관 시연 대본 마무리 — 웨이크워드 게이트·LCD·지그재그·좌표 이동 정확도\n",
+    "parent_ids": [
+      "0013dca73916316f201cb4c0486ce3a724297945"
+    ],
+    "short_id": "a770c34f",
+    "title": "[ROBOT] S15P11E102-390 현관 시연 대본 마무리 — 웨이크워드 게이트·LCD·지그재그·좌표 이동 정확도",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a770c34f3d223ab2d8d9cdbb8be9ff081d7c851a"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T02:43:53.000+09:00",
+    "committed_date": "2026-08-10T02:43:53.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T02:43:53.000+09:00",
+    "extended_trailers": {},
+    "id": "0013dca73916316f201cb4c0486ce3a724297945",
+    "message": "Merge branch 'test/scenario-integration-sandbox' into 'hotfix/scenario-integration'\n\n[BE] DB 실시간 뷰어 추가 (/db-viewer)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!302",
+    "parent_ids": [
+      "041a3f624c88da888786e00d4387b9f33db78a3d",
+      "478ae79c8adf1c103caef9b11c71c9974fe64361"
+    ],
+    "short_id": "0013dca7",
+    "title": "Merge branch 'test/scenario-integration-sandbox' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0013dca73916316f201cb4c0486ce3a724297945"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-10T02:43:53.000+09:00",
+    "committed_date": "2026-08-10T02:43:53.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-10T02:43:53.000+09:00",
+    "extended_trailers": {},
+    "id": "478ae79c8adf1c103caef9b11c71c9974fe64361",
+    "message": "[BE] DB 실시간 뷰어 추가 (/db-viewer)\n",
+    "parent_ids": [
+      "041a3f624c88da888786e00d4387b9f33db78a3d"
+    ],
+    "short_id": "478ae79c",
+    "title": "[BE] DB 실시간 뷰어 추가 (/db-viewer)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/478ae79c8adf1c103caef9b11c71c9974fe64361"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-09T23:03:13.000+09:00",
+    "committed_date": "2026-08-09T23:04:07.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-09T23:04:07.000+09:00",
+    "extended_trailers": {},
+    "id": "041a3f624c88da888786e00d4387b9f33db78a3d",
+    "message": "[docs] carebot FIELD-TEST-233 문서 제거\n\nCo-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "146b328fa33bcb9c08b4cf5b6bc076df25ba0138"
+    ],
+    "short_id": "041a3f62",
+    "title": "[docs] carebot FIELD-TEST-233 문서 제거",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/041a3f624c88da888786e00d4387b9f33db78a3d"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-09T20:54:25.000+09:00",
+    "committed_date": "2026-08-09T20:54:25.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-09T20:54:25.000+09:00",
+    "extended_trailers": {},
+    "id": "146b328fa33bcb9c08b4cf5b6bc076df25ba0138",
+    "message": "Merge branch 'fix/dedupe-emergency-summary' into 'hotfix/scenario-integration'\n\n[BE](fix) 머지로 중복된 emergencySummary 정의 제거\n\nSee merge request s15-webmobile3-sub1/S15P11E102!301",
+    "parent_ids": [
+      "1b1ac7e9e5a857dcadcee404e1545df929eee69b",
+      "1cd6f96911a5c4abfe7af809e0c8adc5145731ba"
+    ],
+    "short_id": "146b328f",
+    "title": "Merge branch 'fix/dedupe-emergency-summary' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/146b328fa33bcb9c08b4cf5b6bc076df25ba0138"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-09T20:53:11.000+09:00",
+    "committed_date": "2026-08-09T20:53:11.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-09T20:53:11.000+09:00",
+    "extended_trailers": {},
+    "id": "1cd6f96911a5c4abfe7af809e0c8adc5145731ba",
+    "message": "[BE](fix) 머지로 중복된 emergencySummary 정의 제거\n",
+    "parent_ids": [
+      "1b1ac7e9e5a857dcadcee404e1545df929eee69b"
+    ],
+    "short_id": "1cd6f969",
+    "title": "[BE](fix) 머지로 중복된 emergencySummary 정의 제거",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1cd6f96911a5c4abfe7af809e0c8adc5145731ba"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-09T20:19:57.000+09:00",
+    "committed_date": "2026-08-09T20:19:57.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-09T20:19:57.000+09:00",
+    "extended_trailers": {},
+    "id": "1b1ac7e9e5a857dcadcee404e1545df929eee69b",
+    "message": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'\n\n[BE+FE] 최근 돌봄 기록·복약 연결 복구 및 근거 없는 표시 제거\n\nSee merge request s15-webmobile3-sub1/S15P11E102!300",
+    "parent_ids": [
+      "ca203f67fcd169bc2bc786d5585f441f9e5144aa",
+      "12947cb0aaf122f813932f5f7f1e4d540f0edaa7"
+    ],
+    "short_id": "1b1ac7e9",
+    "title": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1b1ac7e9e5a857dcadcee404e1545df929eee69b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-09T20:19:56.000+09:00",
+    "committed_date": "2026-08-09T20:19:56.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-09T20:19:56.000+09:00",
+    "extended_trailers": {},
+    "id": "12947cb0aaf122f813932f5f7f1e4d540f0edaa7",
+    "message": "[BE+FE] 최근 돌봄 기록·복약 연결 복구 및 근거 없는 표시 제거\n",
+    "parent_ids": [
+      "ca203f67fcd169bc2bc786d5585f441f9e5144aa"
+    ],
+    "short_id": "12947cb0",
+    "title": "[BE+FE] 최근 돌봄 기록·복약 연결 복구 및 근거 없는 표시 제거",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/12947cb0aaf122f813932f5f7f1e4d540f0edaa7"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T18:23:25.000+09:00",
+    "committed_date": "2026-08-09T18:23:25.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T18:23:25.000+09:00",
+    "extended_trailers": {},
+    "id": "ca203f67fcd169bc2bc786d5585f441f9e5144aa",
+    "message": "Merge branch 'robot/feat/S15P11E102-326-robot-face-status' into 'hotfix/scenario-integration'\n\n[Robot] S15P11E102-326 로봇 상태 및 표정 상태 연동\n\nSee merge request s15-webmobile3-sub1/S15P11E102!299",
+    "parent_ids": [
+      "dc8994ff5eb35db1930cf40902b177594c398800",
+      "813baf79b8436008dd5c17d9ac9d6051a65b5cb3"
+    ],
+    "short_id": "ca203f67",
+    "title": "Merge branch 'robot/feat/S15P11E102-326-robot-face-status' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ca203f67fcd169bc2bc786d5585f441f9e5144aa"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T18:23:25.000+09:00",
+    "committed_date": "2026-08-09T18:23:25.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T18:23:25.000+09:00",
+    "extended_trailers": {},
+    "id": "813baf79b8436008dd5c17d9ac9d6051a65b5cb3",
+    "message": "[Robot] S15P11E102-326 로봇 상태 및 표정 상태 연동\n",
+    "parent_ids": [
+      "dc8994ff5eb35db1930cf40902b177594c398800"
+    ],
+    "short_id": "813baf79",
+    "title": "[Robot] S15P11E102-326 로봇 상태 및 표정 상태 연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/813baf79b8436008dd5c17d9ac9d6051a65b5cb3"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-09T17:43:57.000+09:00",
+    "committed_date": "2026-08-09T17:43:57.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-09T17:43:57.000+09:00",
+    "extended_trailers": {},
+    "id": "dc8994ff5eb35db1930cf40902b177594c398800",
+    "message": "Merge branch 'robot/feat/S15P11E102-388-homecoming-to-wakeword-chain' into 'hotfix/scenario-integration'\n\n[ROBOT] S15P11E102-388 귀가 복귀 후 \"보미야\" 호출 연결 — 회전 탐색이 추종에 막히던 문제 수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!298",
+    "parent_ids": [
+      "189c1fdfb19f15fafe7a689c92c807854689f892",
+      "fe2bf22c5e3a1da93d116b5895fa6d8d5bdab944"
+    ],
+    "short_id": "dc8994ff",
+    "title": "Merge branch 'robot/feat/S15P11E102-388-homecoming-to-wakeword-chain' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dc8994ff5eb35db1930cf40902b177594c398800"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-09T17:43:57.000+09:00",
+    "committed_date": "2026-08-09T17:43:57.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-09T17:43:57.000+09:00",
+    "extended_trailers": {},
+    "id": "fe2bf22c5e3a1da93d116b5895fa6d8d5bdab944",
+    "message": "[ROBOT] S15P11E102-388 귀가 복귀 후 \"보미야\" 호출 연결 — 회전 탐색이 추종에 막히던 문제 수정\n",
+    "parent_ids": [
+      "189c1fdfb19f15fafe7a689c92c807854689f892"
+    ],
+    "short_id": "fe2bf22c",
+    "title": "[ROBOT] S15P11E102-388 귀가 복귀 후 \"보미야\" 호출 연결 — 회전 탐색이 추종에 막히던 문제 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fe2bf22c5e3a1da93d116b5895fa6d8d5bdab944"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T17:24:14.000+09:00",
+    "committed_date": "2026-08-09T17:24:14.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T17:24:14.000+09:00",
+    "extended_trailers": {},
+    "id": "189c1fdfb19f15fafe7a689c92c807854689f892",
+    "message": "Merge branch 'ai-be/feat/S15P11E102-389-demo-homecoming-ambient-followup' into 'hotfix/scenario-integration'\n\n[AI+BE] S15P11E102-389 시연 모드에서 독립 온습도 시나리오를 차단하고 귀가 후속 대화로 연계\n\nSee merge request s15-webmobile3-sub1/S15P11E102!297",
+    "parent_ids": [
+      "5db444cb3d0cb13fdb1ec3b8a866047b3dbefdff",
+      "cb0b1c5cdcd247ecd9f996708214067c6207f9f1"
+    ],
+    "short_id": "189c1fdf",
+    "title": "Merge branch 'ai-be/feat/S15P11E102-389-demo-homecoming-ambient-followup' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/189c1fdfb19f15fafe7a689c92c807854689f892"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T17:24:14.000+09:00",
+    "committed_date": "2026-08-09T17:24:14.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T17:24:14.000+09:00",
+    "extended_trailers": {},
+    "id": "cb0b1c5cdcd247ecd9f996708214067c6207f9f1",
+    "message": "[AI+BE] S15P11E102-389 시연 모드에서 독립 온습도 시나리오를 차단하고 귀가 후속 대화로 연계\n",
+    "parent_ids": [
+      "5db444cb3d0cb13fdb1ec3b8a866047b3dbefdff"
+    ],
+    "short_id": "cb0b1c5c",
+    "title": "[AI+BE] S15P11E102-389 시연 모드에서 독립 온습도 시나리오를 차단하고 귀가 후속 대화로 연계",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/cb0b1c5cdcd247ecd9f996708214067c6207f9f1"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T16:24:19.000+09:00",
+    "committed_date": "2026-08-09T16:24:19.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T16:24:19.000+09:00",
+    "extended_trailers": {},
+    "id": "5db444cb3d0cb13fdb1ec3b8a866047b3dbefdff",
+    "message": "Merge branch 'fe/feat/S15P11E102-387-installer-map-entry' into 'hotfix/scenario-integration'\n\n[FE] S15P11E102-387 랜딩 페이지에 설치 기사용 지도 설정 진입점 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!296",
+    "parent_ids": [
+      "c303226ef96204f76c5ff027b94c77029ba54026",
+      "c1dd36e06d1fd9267e0a5f54cd0daaf560a7106b"
+    ],
+    "short_id": "5db444cb",
+    "title": "Merge branch 'fe/feat/S15P11E102-387-installer-map-entry' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5db444cb3d0cb13fdb1ec3b8a866047b3dbefdff"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T16:24:18.000+09:00",
+    "committed_date": "2026-08-09T16:24:18.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T16:24:18.000+09:00",
+    "extended_trailers": {},
+    "id": "c1dd36e06d1fd9267e0a5f54cd0daaf560a7106b",
+    "message": "[FE] S15P11E102-387 랜딩 페이지에 설치 기사용 지도 설정 진입점 추가\n",
+    "parent_ids": [
+      "c303226ef96204f76c5ff027b94c77029ba54026"
+    ],
+    "short_id": "c1dd36e0",
+    "title": "[FE] S15P11E102-387 랜딩 페이지에 설치 기사용 지도 설정 진입점 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c1dd36e06d1fd9267e0a5f54cd0daaf560a7106b"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T16:12:16.000+09:00",
+    "committed_date": "2026-08-09T16:12:16.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T16:12:16.000+09:00",
+    "extended_trailers": {},
+    "id": "c303226ef96204f76c5ff027b94c77029ba54026",
+    "message": "Merge branch 'infra/feat/S15P11E102-386-waypoint-editor-deployment' into 'hotfix/scenario-integration'\n\n[Infra] S15P11E102-386 웨이포인트 편집기 인증 계정 분리\n\nSee merge request s15-webmobile3-sub1/S15P11E102!295",
+    "parent_ids": [
+      "2e9c6ac5488167132c0847e064ec419582faaf32",
+      "9191a2d19e5ed682743c25208cf8b48fea9bfa28"
+    ],
+    "short_id": "c303226e",
+    "title": "Merge branch 'infra/feat/S15P11E102-386-waypoint-editor-deployment' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c303226ef96204f76c5ff027b94c77029ba54026"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T16:12:16.000+09:00",
+    "committed_date": "2026-08-09T16:12:16.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T16:12:16.000+09:00",
+    "extended_trailers": {},
+    "id": "9191a2d19e5ed682743c25208cf8b48fea9bfa28",
+    "message": "[Infra] S15P11E102-386 웨이포인트 편집기 인증 계정 분리\n",
+    "parent_ids": [
+      "2e9c6ac5488167132c0847e064ec419582faaf32"
+    ],
+    "short_id": "9191a2d1",
+    "title": "[Infra] S15P11E102-386 웨이포인트 편집기 인증 계정 분리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9191a2d19e5ed682743c25208cf8b48fea9bfa28"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T16:01:31.000+09:00",
+    "committed_date": "2026-08-09T16:01:31.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T16:01:31.000+09:00",
+    "extended_trailers": {},
+    "id": "2e9c6ac5488167132c0847e064ec419582faaf32",
+    "message": "Merge branch 'infra/feat/S15P11E102-386-waypoint-editor-deployment' into 'hotfix/scenario-integration'\n\n[Infra] Streamlit 웨이포인트 편집기 운영 서버 배포 구성 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!294",
+    "parent_ids": [
+      "beee1616326f142f1c902f08536a11906b363ba5",
+      "1053fc41a87b30d28127a6b70275383569407807"
+    ],
+    "short_id": "2e9c6ac5",
+    "title": "Merge branch 'infra/feat/S15P11E102-386-waypoint-editor-deployment' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2e9c6ac5488167132c0847e064ec419582faaf32"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T16:01:31.000+09:00",
+    "committed_date": "2026-08-09T16:01:31.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T16:01:31.000+09:00",
+    "extended_trailers": {},
+    "id": "1053fc41a87b30d28127a6b70275383569407807",
+    "message": "[Infra] Streamlit 웨이포인트 편집기 운영 서버 배포 구성 추가\n",
+    "parent_ids": [
+      "beee1616326f142f1c902f08536a11906b363ba5"
+    ],
+    "short_id": "1053fc41",
+    "title": "[Infra] Streamlit 웨이포인트 편집기 운영 서버 배포 구성 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1053fc41a87b30d28127a6b70275383569407807"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T15:37:02.000+09:00",
+    "committed_date": "2026-08-09T15:37:02.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T15:37:02.000+09:00",
+    "extended_trailers": {},
+    "id": "beee1616326f142f1c902f08536a11906b363ba5",
+    "message": "Merge branch 'infra/feat/S15P11E102-385-operator-console-deployment' into 'hotfix/scenario-integration'\n\n[Infra] S15P11E102-385 운영자 대시보드 외부 접근 경로 및 배포 구성 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!293",
+    "parent_ids": [
+      "96d356369c1e6a3538997d741b38084c5241d490",
+      "f4f439d3e05fd6b96e7b55dc948c36a879154463"
+    ],
+    "short_id": "beee1616",
+    "title": "Merge branch 'infra/feat/S15P11E102-385-operator-console-deployment' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/beee1616326f142f1c902f08536a11906b363ba5"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T15:37:02.000+09:00",
+    "committed_date": "2026-08-09T15:37:02.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T15:37:02.000+09:00",
+    "extended_trailers": {},
+    "id": "f4f439d3e05fd6b96e7b55dc948c36a879154463",
+    "message": "[Infra] S15P11E102-385 운영자 대시보드 외부 접근 경로 및 배포 구성 추가\n",
+    "parent_ids": [
+      "96d356369c1e6a3538997d741b38084c5241d490"
+    ],
+    "short_id": "f4f439d3",
+    "title": "[Infra] S15P11E102-385 운영자 대시보드 외부 접근 경로 및 배포 구성 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f4f439d3e05fd6b96e7b55dc948c36a879154463"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-09T15:06:27.000+09:00",
+    "committed_date": "2026-08-09T15:06:27.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-09T15:06:27.000+09:00",
+    "extended_trailers": {},
+    "id": "96d356369c1e6a3538997d741b38084c5241d490",
+    "message": "Merge branch 'robot/feat/S15P11E102-384-homecoming-return-to-charging' into 'hotfix/scenario-integration'\n\n[ROBOT] S15P11E102-384 귀가 시나리오 복귀 주행 실패 수정 — BackUp 복구·CPU 분리·준비 확인\n\nSee merge request s15-webmobile3-sub1/S15P11E102!292",
+    "parent_ids": [
+      "68c110c92725ee95618fb76d0648429a02357eb7",
+      "f26558e22577b08c0b59dd00bbcbff1714acb17b"
+    ],
+    "short_id": "96d35636",
+    "title": "Merge branch 'robot/feat/S15P11E102-384-homecoming-return-to-charging' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/96d356369c1e6a3538997d741b38084c5241d490"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-09T15:06:27.000+09:00",
+    "committed_date": "2026-08-09T15:06:27.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-09T15:06:27.000+09:00",
+    "extended_trailers": {},
+    "id": "f26558e22577b08c0b59dd00bbcbff1714acb17b",
+    "message": "[ROBOT] S15P11E102-384 귀가 시나리오 복귀 주행 실패 수정 — BackUp 복구·CPU 분리·준비 확인\n",
+    "parent_ids": [
+      "68c110c92725ee95618fb76d0648429a02357eb7"
+    ],
+    "short_id": "f26558e2",
+    "title": "[ROBOT] S15P11E102-384 귀가 시나리오 복귀 주행 실패 수정 — BackUp 복구·CPU 분리·준비 확인",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f26558e22577b08c0b59dd00bbcbff1714acb17b"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-09T14:42:25.000+09:00",
+    "committed_date": "2026-08-09T14:42:25.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-09T14:42:25.000+09:00",
+    "extended_trailers": {},
+    "id": "68c110c92725ee95618fb76d0648429a02357eb7",
+    "message": "Merge branch 'hotfix/scenario-integration--fe-landing-refresh' into 'hotfix/scenario-integration'\n\n[FE] 랜딩 페이지 개편: 제품 실체 반영·섹션 스냅·모션 레이어\n\nSee merge request s15-webmobile3-sub1/S15P11E102!291",
+    "parent_ids": [
+      "90d39de26a2d4cf5ce759c3568ebd22771d668c7",
+      "d90f2c4a86e0b4b4bbf8dc51801b5c7ca1c68f7c"
+    ],
+    "short_id": "68c110c9",
+    "title": "Merge branch 'hotfix/scenario-integration--fe-landing-refresh' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/68c110c92725ee95618fb76d0648429a02357eb7"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-09T14:42:25.000+09:00",
+    "committed_date": "2026-08-09T14:42:25.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-09T14:42:25.000+09:00",
+    "extended_trailers": {},
+    "id": "d90f2c4a86e0b4b4bbf8dc51801b5c7ca1c68f7c",
+    "message": "[FE] 랜딩 페이지 개편: 제품 실체 반영·섹션 스냅·모션 레이어\n",
+    "parent_ids": [
+      "90d39de26a2d4cf5ce759c3568ebd22771d668c7"
+    ],
+    "short_id": "d90f2c4a",
+    "title": "[FE] 랜딩 페이지 개편: 제품 실체 반영·섹션 스냅·모션 레이어",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d90f2c4a86e0b4b4bbf8dc51801b5c7ca1c68f7c"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-09T11:13:51.000+09:00",
+    "committed_date": "2026-08-09T11:13:51.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-09T11:13:51.000+09:00",
+    "extended_trailers": {},
+    "id": "90d39de26a2d4cf5ce759c3568ebd22771d668c7",
+    "message": "Merge branch 'robot/test/S15P11E102-376-wake-search-follow-verify' into 'hotfix/scenario-integration'\n\n[ROBOT+AI] S15P11E102-376 \"보미야\" 방향 탐색 실기 검증 + hotfix 통합\n\nSee merge request s15-webmobile3-sub1/S15P11E102!290",
+    "parent_ids": [
+      "67cc7b21f1a21f9b79e22aafbff807e87f18945e",
+      "48822b5153a5fe4dad8127b611c71d25046dda19"
+    ],
+    "short_id": "90d39de2",
+    "title": "Merge branch 'robot/test/S15P11E102-376-wake-search-follow-verify' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/90d39de26a2d4cf5ce759c3568ebd22771d668c7"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-09T11:13:51.000+09:00",
+    "committed_date": "2026-08-09T11:13:51.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-09T11:13:51.000+09:00",
+    "extended_trailers": {},
+    "id": "48822b5153a5fe4dad8127b611c71d25046dda19",
+    "message": "[ROBOT+AI] S15P11E102-376 \"보미야\" 방향 탐색 실기 검증 + hotfix 통합\n",
+    "parent_ids": [
+      "67cc7b21f1a21f9b79e22aafbff807e87f18945e"
+    ],
+    "short_id": "48822b51",
+    "title": "[ROBOT+AI] S15P11E102-376 \"보미야\" 방향 탐색 실기 검증 + hotfix 통합",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/48822b5153a5fe4dad8127b611c71d25046dda19"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T08:12:23.000+09:00",
+    "committed_date": "2026-08-09T08:12:23.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T08:12:23.000+09:00",
+    "extended_trailers": {},
+    "id": "67cc7b21f1a21f9b79e22aafbff807e87f18945e",
+    "message": "Merge branch 'robot/feat/S15P11E102-383-homecoming-follow-ambient' into 'hotfix/scenario-integration'\n\n[Robot] S15P11E102-383 귀가 시나리오 추종 후 온습도 대화 및 원위치 복귀 연동\n\nSee merge request s15-webmobile3-sub1/S15P11E102!289",
+    "parent_ids": [
+      "9111171364ca20549ee4f74d333f1af942fe6252",
+      "493634a96eb852d956a495e29a3b13d5142418d1"
+    ],
+    "short_id": "67cc7b21",
+    "title": "Merge branch 'robot/feat/S15P11E102-383-homecoming-follow-ambient' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/67cc7b21f1a21f9b79e22aafbff807e87f18945e"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T08:12:23.000+09:00",
+    "committed_date": "2026-08-09T08:12:23.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T08:12:23.000+09:00",
+    "extended_trailers": {},
+    "id": "493634a96eb852d956a495e29a3b13d5142418d1",
+    "message": "[Robot] S15P11E102-383 귀가 시나리오 추종 후 온습도 대화 및 원위치 복귀 연동\n",
+    "parent_ids": [
+      "9111171364ca20549ee4f74d333f1af942fe6252"
+    ],
+    "short_id": "493634a9",
+    "title": "[Robot] S15P11E102-383 귀가 시나리오 추종 후 온습도 대화 및 원위치 복귀 연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/493634a96eb852d956a495e29a3b13d5142418d1"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T04:28:42.000+09:00",
+    "committed_date": "2026-08-09T07:34:10.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T07:34:10.000+09:00",
+    "extended_trailers": {},
+    "id": "9111171364ca20549ee4f74d333f1af942fe6252",
+    "message": "feat(robot): 추종 종료 후 온습도 대화 연동\n",
+    "parent_ids": [
+      "d97febc2a1dc39bae46bec7ee3285572e8e187e4"
+    ],
+    "short_id": "91111713",
+    "title": "feat(robot): 추종 종료 후 온습도 대화 연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9111171364ca20549ee4f74d333f1af942fe6252"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T07:29:45.000+09:00",
+    "committed_date": "2026-08-09T07:29:45.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T07:29:45.000+09:00",
+    "extended_trailers": {},
+    "id": "d97febc2a1dc39bae46bec7ee3285572e8e187e4",
+    "message": "Merge branch 'robot/feat/S15P11E102-381-homecoming-person-following' into 'hotfix/scenario-integration'\n\n[Robot] 현관 귀가 대화 종료 후 사용자 추종 시나리오로 전환\n\nSee merge request s15-webmobile3-sub1/S15P11E102!288",
+    "parent_ids": [
+      "5873d262cc0ecb520423e5e670dc42e641e71e26",
+      "9e5521e751e2f604dcfba02064d56d2b9302313c"
+    ],
+    "short_id": "d97febc2",
+    "title": "Merge branch 'robot/feat/S15P11E102-381-homecoming-person-following' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d97febc2a1dc39bae46bec7ee3285572e8e187e4"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T07:29:45.000+09:00",
+    "committed_date": "2026-08-09T07:29:45.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T07:29:45.000+09:00",
+    "extended_trailers": {},
+    "id": "9e5521e751e2f604dcfba02064d56d2b9302313c",
+    "message": "[Robot] 현관 귀가 대화 종료 후 사용자 추종 시나리오로 전환\n",
+    "parent_ids": [
+      "5873d262cc0ecb520423e5e670dc42e641e71e26"
+    ],
+    "short_id": "9e5521e7",
+    "title": "[Robot] 현관 귀가 대화 종료 후 사용자 추종 시나리오로 전환",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9e5521e751e2f604dcfba02064d56d2b9302313c"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T04:26:28.000+09:00",
+    "committed_date": "2026-08-09T04:26:28.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T04:26:28.000+09:00",
+    "extended_trailers": {},
+    "id": "5873d262cc0ecb520423e5e670dc42e641e71e26",
+    "message": "Merge branch 'robot/feat/S15P11E102-381-homecoming-person-following' into 'hotfix/scenario-integration'\n\n[Robot] S15P11E102-381 현관 대화 종료 후 사용자 추종 및 통합 실행 스크립트 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!283",
+    "parent_ids": [
+      "fb58c9e04ac981fcea807644a19175ea577f9114",
+      "0fe9d7796f73ba553de7bb23f7259f498d0a3bbd"
+    ],
+    "short_id": "5873d262",
+    "title": "Merge branch 'robot/feat/S15P11E102-381-homecoming-person-following' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5873d262cc0ecb520423e5e670dc42e641e71e26"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T04:26:28.000+09:00",
+    "committed_date": "2026-08-09T04:26:28.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T04:26:28.000+09:00",
+    "extended_trailers": {},
+    "id": "0fe9d7796f73ba553de7bb23f7259f498d0a3bbd",
+    "message": "[Robot] S15P11E102-381 현관 대화 종료 후 사용자 추종 및 통합 실행 스크립트 추가\n",
+    "parent_ids": [
+      "9a72c57d793c9037174ec8b93758d8cf0e730837"
+    ],
+    "short_id": "0fe9d779",
+    "title": "[Robot] S15P11E102-381 현관 대화 종료 후 사용자 추종 및 통합 실행 스크립트 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0fe9d7796f73ba553de7bb23f7259f498d0a3bbd"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-09T04:02:52.000+09:00",
+    "committed_date": "2026-08-09T04:02:52.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-09T04:02:52.000+09:00",
+    "extended_trailers": {},
+    "id": "fb58c9e04ac981fcea807644a19175ea577f9114",
+    "message": "Merge branch 'robot/test/S15P11E102-376-wake-search-follow-verify' into 'hotfix/scenario-integration'\n\n[ROBOT+AI] S15P11E102-376 \"보미야\" 호출 시 사용자 방향 탐색·접근·정지\n\nSee merge request s15-webmobile3-sub1/S15P11E102!287",
+    "parent_ids": [
+      "d1edae075c2ca6ce03c256fe46c2fc40f70c5fe9",
+      "76687df3ca05221488758d1b6174d040863b5295"
+    ],
+    "short_id": "fb58c9e0",
+    "title": "Merge branch 'robot/test/S15P11E102-376-wake-search-follow-verify' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fb58c9e04ac981fcea807644a19175ea577f9114"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-09T04:02:52.000+09:00",
+    "committed_date": "2026-08-09T04:02:52.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-09T04:02:52.000+09:00",
+    "extended_trailers": {},
+    "id": "76687df3ca05221488758d1b6174d040863b5295",
+    "message": "[ROBOT+AI] S15P11E102-376 \"보미야\" 호출 시 사용자 방향 탐색·접근·정지\n",
+    "parent_ids": [
+      "d1edae075c2ca6ce03c256fe46c2fc40f70c5fe9"
+    ],
+    "short_id": "76687df3",
+    "title": "[ROBOT+AI] S15P11E102-376 \"보미야\" 호출 시 사용자 방향 탐색·접근·정지",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/76687df3ca05221488758d1b6174d040863b5295"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-09T02:20:47.000+09:00",
+    "committed_date": "2026-08-09T02:20:47.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-09T02:20:47.000+09:00",
+    "extended_trailers": {},
+    "id": "d1edae075c2ca6ce03c256fe46c2fc40f70c5fe9",
+    "message": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'\n\n일정도 1초 폴링에 태운다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!285",
+    "parent_ids": [
+      "8990c98f3df1ef447c7c4146a914de491ffc8370",
+      "fa5e35c0d6a61a5c108078fbfff5d0accd023d62"
+    ],
+    "short_id": "d1edae07",
+    "title": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d1edae075c2ca6ce03c256fe46c2fc40f70c5fe9"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-09T02:20:47.000+09:00",
+    "committed_date": "2026-08-09T02:20:47.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-09T02:20:47.000+09:00",
+    "extended_trailers": {},
+    "id": "fa5e35c0d6a61a5c108078fbfff5d0accd023d62",
+    "message": "일정도 1초 폴링에 태운다\n",
+    "parent_ids": [
+      "8990c98f3df1ef447c7c4146a914de491ffc8370"
+    ],
+    "short_id": "fa5e35c0",
+    "title": "일정도 1초 폴링에 태운다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fa5e35c0d6a61a5c108078fbfff5d0accd023d62"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-09T01:56:42.000+09:00",
+    "committed_date": "2026-08-09T01:56:42.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-09T01:56:42.000+09:00",
+    "extended_trailers": {},
+    "id": "8990c98f3df1ef447c7c4146a914de491ffc8370",
+    "message": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'\n\n[BE+FE] S15P11E102-381 위급 알림을 사유별로 표시하고 도착 즉시 토스트로 띄운다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!284",
+    "parent_ids": [
+      "9a72c57d793c9037174ec8b93758d8cf0e730837",
+      "f344146e4af2097b514a50afa5ad27f9fcb6fa17"
+    ],
+    "short_id": "8990c98f",
+    "title": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8990c98f3df1ef447c7c4146a914de491ffc8370"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-09T01:56:41.000+09:00",
+    "committed_date": "2026-08-09T01:56:41.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-09T01:56:41.000+09:00",
+    "extended_trailers": {},
+    "id": "f344146e4af2097b514a50afa5ad27f9fcb6fa17",
+    "message": "[BE+FE] S15P11E102-381 위급 알림을 사유별로 표시하고 도착 즉시 토스트로 띄운다\n",
+    "parent_ids": [
+      "9a72c57d793c9037174ec8b93758d8cf0e730837"
+    ],
+    "short_id": "f344146e",
+    "title": "[BE+FE] S15P11E102-381 위급 알림을 사유별로 표시하고 도착 즉시 토스트로 띄운다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f344146e4af2097b514a50afa5ad27f9fcb6fa17"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T01:22:39.000+09:00",
+    "committed_date": "2026-08-09T01:22:39.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T01:22:39.000+09:00",
+    "extended_trailers": {},
+    "id": "9a72c57d793c9037174ec8b93758d8cf0e730837",
+    "message": "Merge branch 'robot/feat/S15P11E102-381-homecoming-person-following' into 'hotfix/scenario-integration'\n\n[BE] 현관 귀가 대화 종료 후 사용자 추종 시나리오로 전환\n\nSee merge request s15-webmobile3-sub1/S15P11E102!282",
+    "parent_ids": [
+      "59ac87a690d8a4476f8f1a4194400dc732812c28",
+      "91239c8f5d673cefc1ab862b4d9a6def48377dbc"
+    ],
+    "short_id": "9a72c57d",
+    "title": "Merge branch 'robot/feat/S15P11E102-381-homecoming-person-following' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9a72c57d793c9037174ec8b93758d8cf0e730837"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T01:22:38.000+09:00",
+    "committed_date": "2026-08-09T01:22:38.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T01:22:38.000+09:00",
+    "extended_trailers": {},
+    "id": "91239c8f5d673cefc1ab862b4d9a6def48377dbc",
+    "message": "[BE] 현관 귀가 대화 종료 후 사용자 추종 시나리오로 전환\n",
+    "parent_ids": [
+      "59ac87a690d8a4476f8f1a4194400dc732812c28"
+    ],
+    "short_id": "91239c8f",
+    "title": "[BE] 현관 귀가 대화 종료 후 사용자 추종 시나리오로 전환",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/91239c8f5d673cefc1ab862b4d9a6def48377dbc"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T01:00:00.000+09:00",
+    "committed_date": "2026-08-09T01:00:00.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T01:00:00.000+09:00",
+    "extended_trailers": {},
+    "id": "59ac87a690d8a4476f8f1a4194400dc732812c28",
+    "message": "Merge branch 'config/ai_chat-env' into 'hotfix/scenario-integration'\n\n[AI+ROBOT](.env) 현관 음성 인식 기본 설정 조정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!281",
+    "parent_ids": [
+      "f49aab89371da42d9af7f98e63d1e358f9b5decd",
+      "2bc7ceedbb772509cb716efa46a9bd016dc0389f"
+    ],
+    "short_id": "59ac87a6",
+    "title": "Merge branch 'config/ai_chat-env' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/59ac87a690d8a4476f8f1a4194400dc732812c28"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T00:59:59.000+09:00",
+    "committed_date": "2026-08-09T00:59:59.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T00:59:59.000+09:00",
+    "extended_trailers": {},
+    "id": "2bc7ceedbb772509cb716efa46a9bd016dc0389f",
+    "message": "[AI+ROBOT](.env) 현관 음성 인식 기본 설정 조정\n",
+    "parent_ids": [
+      "f49aab89371da42d9af7f98e63d1e358f9b5decd"
+    ],
+    "short_id": "2bc7ceed",
+    "title": "[AI+ROBOT](.env) 현관 음성 인식 기본 설정 조정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2bc7ceedbb772509cb716efa46a9bd016dc0389f"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T00:56:02.000+09:00",
+    "committed_date": "2026-08-09T00:56:02.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T00:56:02.000+09:00",
+    "extended_trailers": {},
+    "id": "f49aab89371da42d9af7f98e63d1e358f9b5decd",
+    "message": "Merge branch 'feat/S15P11E102-380-homecoming-auto-end' into 'hotfix/scenario-integration'\n\n[AI-Chat] 현관 귀가 인사 후 2턴 대화 및 자동 종료 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!280",
+    "parent_ids": [
+      "6616029b93b53001866922bc5b35d6b6eb630729",
+      "375701c3f2bb749555107205c52baeb12a88f848"
+    ],
+    "short_id": "f49aab89",
+    "title": "Merge branch 'feat/S15P11E102-380-homecoming-auto-end' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f49aab89371da42d9af7f98e63d1e358f9b5decd"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T00:56:02.000+09:00",
+    "committed_date": "2026-08-09T00:56:02.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T00:56:02.000+09:00",
+    "extended_trailers": {},
+    "id": "375701c3f2bb749555107205c52baeb12a88f848",
+    "message": "[AI-Chat] 현관 귀가 인사 후 2턴 대화 및 자동 종료 구현\n",
+    "parent_ids": [
+      "6616029b93b53001866922bc5b35d6b6eb630729"
+    ],
+    "short_id": "375701c3",
+    "title": "[AI-Chat] 현관 귀가 인사 후 2턴 대화 및 자동 종료 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/375701c3f2bb749555107205c52baeb12a88f848"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T00:08:35.000+09:00",
+    "committed_date": "2026-08-09T00:08:35.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T00:08:35.000+09:00",
+    "extended_trailers": {},
+    "id": "6616029b93b53001866922bc5b35d6b6eb630729",
+    "message": "Merge branch 'feat/S15P11E102-380-homecoming-auto-end' into 'hotfix/scenario-integration'\n\n[AI-Chat] 현관 귀가 인사 후 2턴 대화 및 자동 종료 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!278",
+    "parent_ids": [
+      "bec13a8f5063c1a1c6bd09eb39f314bf4393dfeb",
+      "aabe230ad1f172788a46f1c9abcb0edebcaea83b"
+    ],
+    "short_id": "6616029b",
+    "title": "Merge branch 'feat/S15P11E102-380-homecoming-auto-end' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6616029b93b53001866922bc5b35d6b6eb630729"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T00:08:35.000+09:00",
+    "committed_date": "2026-08-09T00:08:35.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T00:08:35.000+09:00",
+    "extended_trailers": {},
+    "id": "aabe230ad1f172788a46f1c9abcb0edebcaea83b",
+    "message": "[AI-Chat] 현관 귀가 인사 후 2턴 대화 및 자동 종료 구현\n",
+    "parent_ids": [
+      "bec13a8f5063c1a1c6bd09eb39f314bf4393dfeb"
+    ],
+    "short_id": "aabe230a",
+    "title": "[AI-Chat] 현관 귀가 인사 후 2턴 대화 및 자동 종료 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aabe230ad1f172788a46f1c9abcb0edebcaea83b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-08T22:33:32.000+09:00",
+    "committed_date": "2026-08-08T22:33:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-08T22:33:32.000+09:00",
+    "extended_trailers": {},
+    "id": "bec13a8f5063c1a1c6bd09eb39f314bf4393dfeb",
+    "message": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'\n\n[FE] 안전 알림을 보미와 집으로 옮기고 시연 동선 정리\n\nSee merge request s15-webmobile3-sub1/S15P11E102!277",
+    "parent_ids": [
+      "d802907202ced3c6b22032257bc2e942b7184972",
+      "799d9c0e21cc28cfdf4e6d86715134cb2884342d"
+    ],
+    "short_id": "bec13a8f",
+    "title": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bec13a8f5063c1a1c6bd09eb39f314bf4393dfeb"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-08T22:33:32.000+09:00",
+    "committed_date": "2026-08-08T22:33:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-08T22:33:32.000+09:00",
+    "extended_trailers": {},
+    "id": "799d9c0e21cc28cfdf4e6d86715134cb2884342d",
+    "message": "[FE] 안전 알림을 보미와 집으로 옮기고 시연 동선 정리\n",
+    "parent_ids": [
+      "d802907202ced3c6b22032257bc2e942b7184972"
+    ],
+    "short_id": "799d9c0e",
+    "title": "[FE] 안전 알림을 보미와 집으로 옮기고 시연 동선 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/799d9c0e21cc28cfdf4e6d86715134cb2884342d"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-08T20:59:56.000+09:00",
+    "committed_date": "2026-08-08T20:59:56.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-08T20:59:56.000+09:00",
+    "extended_trailers": {},
+    "id": "d802907202ced3c6b22032257bc2e942b7184972",
+    "message": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'\n\n[FE] active scenario를 웹 화면에서 볼 수 있다. 수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!276",
+    "parent_ids": [
+      "58109142a2fc69eedd30e50534f66ae064b5845c",
+      "f22610ba597f865422112b2564da84040678a9e3"
+    ],
+    "short_id": "d8029072",
+    "title": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d802907202ced3c6b22032257bc2e942b7184972"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-08T20:59:56.000+09:00",
+    "committed_date": "2026-08-08T20:59:56.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-08T20:59:56.000+09:00",
+    "extended_trailers": {},
+    "id": "f22610ba597f865422112b2564da84040678a9e3",
+    "message": "[FE] active scenario를 웹 화면에서 볼 수 있다. 수정\n",
+    "parent_ids": [
+      "58109142a2fc69eedd30e50534f66ae064b5845c"
+    ],
+    "short_id": "f22610ba",
+    "title": "[FE] active scenario를 웹 화면에서 볼 수 있다. 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f22610ba597f865422112b2564da84040678a9e3"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-08T20:47:04.000+09:00",
+    "committed_date": "2026-08-08T20:47:04.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-08T20:47:04.000+09:00",
+    "extended_trailers": {},
+    "id": "58109142a2fc69eedd30e50534f66ae064b5845c",
+    "message": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'\n\n[FE] active scenario를 웹 화면에서 볼 수 있다.\n\nSee merge request s15-webmobile3-sub1/S15P11E102!275",
+    "parent_ids": [
+      "aad8331409ab2ee27e54e0f7cb100e0a27295f99",
+      "1d9f5cdcfabc1b19093ab5c4a524b32f06cae2e6"
+    ],
+    "short_id": "58109142",
+    "title": "Merge branch 'hotfix/scenario-integration--S15P11E102-379-active-scenario-type' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/58109142a2fc69eedd30e50534f66ae064b5845c"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-08T20:47:04.000+09:00",
+    "committed_date": "2026-08-08T20:47:04.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-08T20:47:04.000+09:00",
+    "extended_trailers": {},
+    "id": "1d9f5cdcfabc1b19093ab5c4a524b32f06cae2e6",
+    "message": "[FE] active scenario를 웹 화면에서 볼 수 있다.\n",
+    "parent_ids": [
+      "aad8331409ab2ee27e54e0f7cb100e0a27295f99"
+    ],
+    "short_id": "1d9f5cdc",
+    "title": "[FE] active scenario를 웹 화면에서 볼 수 있다.",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1d9f5cdcfabc1b19093ab5c4a524b32f06cae2e6"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-08T18:01:55.000+09:00",
+    "committed_date": "2026-08-08T18:01:55.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-08T18:01:55.000+09:00",
+    "extended_trailers": {},
+    "id": "aad8331409ab2ee27e54e0f7cb100e0a27295f99",
+    "message": "Merge branch 'hotfix/scenario-integration--S15P11E102-377-reset-demo-medication-slot' into 'hotfix/scenario-integration'\n\n복약 시연을 위한 리셋용 SQL 파일 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!273",
+    "parent_ids": [
+      "7971aa1193ce5a7c8c2e901de9ca95ce2dfddc0d",
+      "0d9d1019d55f5f9eb26465cfaf1f7759aeedaaad"
+    ],
+    "short_id": "aad83314",
+    "title": "Merge branch 'hotfix/scenario-integration--S15P11E102-377-reset-demo-medication-slot' into 'hotfix/scenario-integration'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aad8331409ab2ee27e54e0f7cb100e0a27295f99"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-08T18:01:55.000+09:00",
+    "committed_date": "2026-08-08T18:01:55.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-08T18:01:55.000+09:00",
+    "extended_trailers": {},
+    "id": "0d9d1019d55f5f9eb26465cfaf1f7759aeedaaad",
+    "message": "복약 시연을 위한 리셋용 SQL 파일 추가\n",
+    "parent_ids": [
+      "7971aa1193ce5a7c8c2e901de9ca95ce2dfddc0d"
+    ],
+    "short_id": "0d9d1019",
+    "title": "복약 시연을 위한 리셋용 SQL 파일 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0d9d1019d55f5f9eb26465cfaf1f7759aeedaaad"
+  }
+]

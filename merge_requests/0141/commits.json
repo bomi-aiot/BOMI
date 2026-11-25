@@ -1,0 +1,158 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T22:55:12.000+09:00",
+    "committed_date": "2026-08-02T22:55:12.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T22:55:12.000+09:00",
+    "extended_trailers": {},
+    "id": "451a693283279d83c29a3ba917b96ecccd5add17",
+    "message": "Merge branch 'be/feat/S15P11E102-229-elder-profile-api' into 'be-develop'\n\n[BE] S15P11E102-229 어르신 프로필 조회 API 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!140",
+    "parent_ids": [
+      "6b0fe370103cff0be44437a459ea194d24ccecd8",
+      "3cba5c7d17483760811c4905c02acf4614ac7bbd"
+    ],
+    "short_id": "451a6932",
+    "title": "Merge branch 'be/feat/S15P11E102-229-elder-profile-api' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/451a693283279d83c29a3ba917b96ecccd5add17"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T22:55:12.000+09:00",
+    "committed_date": "2026-08-02T22:55:12.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T22:55:12.000+09:00",
+    "extended_trailers": {},
+    "id": "3cba5c7d17483760811c4905c02acf4614ac7bbd",
+    "message": "[BE] S15P11E102-229 어르신 프로필 조회 API 구현\n",
+    "parent_ids": [
+      "6b0fe370103cff0be44437a459ea194d24ccecd8"
+    ],
+    "short_id": "3cba5c7d",
+    "title": "[BE] S15P11E102-229 어르신 프로필 조회 API 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3cba5c7d17483760811c4905c02acf4614ac7bbd"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-02T17:23:49.000+09:00",
+    "committed_date": "2026-08-02T17:23:49.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-02T17:23:49.000+09:00",
+    "extended_trailers": {},
+    "id": "6b0fe370103cff0be44437a459ea194d24ccecd8",
+    "message": "Merge branch 'S15P11E102-226-be-현관-방향-인사' into 'be-develop'\n\n[BE](scenario) S15P11E102-226 현관 방향 판정과 배웅·환영 인사 결정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!137",
+    "parent_ids": [
+      "93149d8d01d78ab8c99ede29e6d20a25536e9be0",
+      "b2ef6ba80f473fd21e162c5cd759bfe4700c779b"
+    ],
+    "short_id": "6b0fe370",
+    "title": "Merge branch 'S15P11E102-226-be-현관-방향-인사' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6b0fe370103cff0be44437a459ea194d24ccecd8"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-02T17:23:49.000+09:00",
+    "committed_date": "2026-08-02T17:23:49.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-02T17:23:49.000+09:00",
+    "extended_trailers": {},
+    "id": "b2ef6ba80f473fd21e162c5cd759bfe4700c779b",
+    "message": "[BE](scenario) S15P11E102-226 현관 방향 판정과 배웅·환영 인사 결정\n",
+    "parent_ids": [
+      "93149d8d01d78ab8c99ede29e6d20a25536e9be0"
+    ],
+    "short_id": "b2ef6ba8",
+    "title": "[BE](scenario) S15P11E102-226 현관 방향 판정과 배웅·환영 인사 결정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b2ef6ba80f473fd21e162c5cd759bfe4700c779b"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-02T16:38:28.000+09:00",
+    "committed_date": "2026-08-02T16:38:28.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-02T16:38:28.000+09:00",
+    "extended_trailers": {},
+    "id": "93149d8d01d78ab8c99ede29e6d20a25536e9be0",
+    "message": "Merge branch 'S15P11E102-211-be-일일요약-보호자채널' into 'be-develop'\n\n[BE](api) S15P11E102-211 T2 일일 요약 집계·발송과 보호자 알림 수신\n\nSee merge request s15-webmobile3-sub1/S15P11E102!135",
+    "parent_ids": [
+      "c69397f627f9487c926d36937092823669c8f42c",
+      "6e989af9dc398fd31f8068728523631189e8c923"
+    ],
+    "short_id": "93149d8d",
+    "title": "Merge branch 'S15P11E102-211-be-일일요약-보호자채널' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/93149d8d01d78ab8c99ede29e6d20a25536e9be0"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-02T16:38:28.000+09:00",
+    "committed_date": "2026-08-02T16:38:28.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-02T16:38:28.000+09:00",
+    "extended_trailers": {},
+    "id": "6e989af9dc398fd31f8068728523631189e8c923",
+    "message": "[BE](api) S15P11E102-211 T2 일일 요약 집계·발송과 보호자 알림 수신\n",
+    "parent_ids": [
+      "c69397f627f9487c926d36937092823669c8f42c"
+    ],
+    "short_id": "6e989af9",
+    "title": "[BE](api) S15P11E102-211 T2 일일 요약 집계·발송과 보호자 알림 수신",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6e989af9dc398fd31f8068728523631189e8c923"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-02T15:48:53.000+09:00",
+    "committed_date": "2026-08-02T15:48:53.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-02T15:48:53.000+09:00",
+    "extended_trailers": {},
+    "id": "c69397f627f9487c926d36937092823669c8f42c",
+    "message": "Merge branch 'S15P11E102-227-be-온보딩-재질의-api' into 'be-develop'\n\n[BE](api) S15P11E102-227 로봇용 온보딩 세션·재질의 계약 API\n\nSee merge request s15-webmobile3-sub1/S15P11E102!134",
+    "parent_ids": [
+      "12205d58c993d27140dcafea5b34cf55d8efe9cd",
+      "bdcb8f64494f7969e648a16901bd716b781fb29e"
+    ],
+    "short_id": "c69397f6",
+    "title": "Merge branch 'S15P11E102-227-be-온보딩-재질의-api' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c69397f627f9487c926d36937092823669c8f42c"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-02T15:48:53.000+09:00",
+    "committed_date": "2026-08-02T15:48:53.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-02T15:48:53.000+09:00",
+    "extended_trailers": {},
+    "id": "bdcb8f64494f7969e648a16901bd716b781fb29e",
+    "message": "[BE](api) S15P11E102-227 로봇용 온보딩 세션·재질의 계약 API\n",
+    "parent_ids": [
+      "12205d58c993d27140dcafea5b34cf55d8efe9cd"
+    ],
+    "short_id": "bdcb8f64",
+    "title": "[BE](api) S15P11E102-227 로봇용 온보딩 세션·재질의 계약 API",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bdcb8f64494f7969e648a16901bd716b781fb29e"
+  }
+]

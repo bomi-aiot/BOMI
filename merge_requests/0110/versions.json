@@ -1,0 +1,24 @@
+[
+  {
+    "base_commit_sha": "7aaaade00c8745514d36d51c0018058cdf99e2bc",
+    "created_at": "2026-08-01T17:19:55.046+09:00",
+    "head_commit_sha": "002112b00fafe71596894ea5195f847cd65642a8",
+    "id": 2115609,
+    "merge_request_id": 917179,
+    "patch_id_sha": "272bc6bea79e0a39cd7e9735338dd22a2e66ed21",
+    "real_size": "17",
+    "start_commit_sha": "7aaaade00c8745514d36d51c0018058cdf99e2bc",
+    "state": "collected"
+  },
+  {
+    "base_commit_sha": "5d59e70155a2d35dcbe5097a3754cf3443629791",
+    "created_at": "2026-08-01T14:31:24.600+09:00",
+    "head_commit_sha": "ac64a047c82907b47b26c2f5181d414f47aa5945",
+    "id": 2115298,
+    "merge_request_id": 917179,
+    "patch_id_sha": "f05a967110f26167881676ff1946ef0a5e3dc84b",
+    "real_size": "17",
+    "start_commit_sha": "5d59e70155a2d35dcbe5097a3754cf3443629791",
+    "state": "without_files"
+  }
+]

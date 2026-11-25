@@ -1,0 +1,384 @@
+{
+  "base_commit_sha": "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-23T15:29:59.000+09:00",
+      "committed_date": "2026-07-23T15:29:59.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-23T15:29:59.000+09:00",
+      "extended_trailers": {},
+      "id": "384e3bb66a733657ad8a1746dc4b0cf2393ba113",
+      "message": "Merge branch 'fe/feat/S15P11E102-87-guardian-dashboard-mvp' into 'fe-develop'\n\n[FE](브랜치 동기화) S15P11E102-87 fe-main 운영 배포 이력 동기화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!47",
+      "parent_ids": [
+        "2ee952758376864f63d519a6d1a31b88d747518b",
+        "4433bb7c1f3341c73dd136da3f212d3f2aca77d5"
+      ],
+      "short_id": "384e3bb6",
+      "title": "Merge branch 'fe/feat/S15P11E102-87-guardian-dashboard-mvp' into 'fe-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/384e3bb66a733657ad8a1746dc4b0cf2393ba113"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-23T15:29:59.000+09:00",
+      "committed_date": "2026-07-23T15:29:59.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-23T15:29:59.000+09:00",
+      "extended_trailers": {},
+      "id": "4433bb7c1f3341c73dd136da3f212d3f2aca77d5",
+      "message": "[FE](브랜치 동기화) S15P11E102-87 fe-main 운영 배포 이력 동기화\n",
+      "parent_ids": [
+        "2ee952758376864f63d519a6d1a31b88d747518b"
+      ],
+      "short_id": "4433bb7c",
+      "title": "[FE](브랜치 동기화) S15P11E102-87 fe-main 운영 배포 이력 동기화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4433bb7c1f3341c73dd136da3f212d3f2aca77d5"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-23T15:04:20.000+09:00",
+      "committed_date": "2026-07-23T15:04:20.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-23T15:04:20.000+09:00",
+      "extended_trailers": {},
+      "id": "2ee952758376864f63d519a6d1a31b88d747518b",
+      "message": "Merge branch 'fe/feat/S15P11E102-87-guardian-dashboard-mvp' into 'fe-develop'\n\nfeat: 보호자용 어르신 관리 대시보드 MVP 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!45",
+      "parent_ids": [
+        "42a395645687fb73a75befa372e7a6534aa4e151",
+        "3a0908ee398f4691147d149a3ead414a5a72a791"
+      ],
+      "short_id": "2ee95275",
+      "title": "Merge branch 'fe/feat/S15P11E102-87-guardian-dashboard-mvp' into 'fe-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2ee952758376864f63d519a6d1a31b88d747518b"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-23T14:54:39.000+09:00",
+      "committed_date": "2026-07-23T14:54:39.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-23T14:54:39.000+09:00",
+      "extended_trailers": {},
+      "id": "3a0908ee398f4691147d149a3ead414a5a72a791",
+      "message": "feat: 보호자용 어르신 관리 대시보드 MVP 구현\n",
+      "parent_ids": [
+        "42a395645687fb73a75befa372e7a6534aa4e151"
+      ],
+      "short_id": "3a0908ee",
+      "title": "feat: 보호자용 어르신 관리 대시보드 MVP 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3a0908ee398f4691147d149a3ead414a5a72a791"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T17:16:31.000+09:00",
+      "committed_date": "2026-07-20T17:16:31.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T17:16:31.000+09:00",
+      "extended_trailers": {},
+      "id": "42a395645687fb73a75befa372e7a6534aa4e151",
+      "message": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'fe-develop'\n\n[S15P11E102-61] Frontend 운영 배포 Pipeline 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!11",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+        "17706defd6cb5761607022fe68d567dfa21786b5"
+      ],
+      "short_id": "42a39564",
+      "title": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'fe-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/42a395645687fb73a75befa372e7a6534aa4e151"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T16:59:57.000+09:00",
+      "committed_date": "2026-07-20T16:59:57.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T16:59:57.000+09:00",
+      "extended_trailers": {},
+      "id": "17706defd6cb5761607022fe68d567dfa21786b5",
+      "message": "fix(infra): [S15P11E102-61] Robot 검증 캐시 경로 분리\n",
+      "parent_ids": [
+        "c62d3f6ee77f4226b67e01e093b0b88bd23d3018"
+      ],
+      "short_id": "17706def",
+      "title": "fix(infra): [S15P11E102-61] Robot 검증 캐시 경로 분리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/17706defd6cb5761607022fe68d567dfa21786b5"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T16:57:29.000+09:00",
+      "committed_date": "2026-07-20T16:57:29.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T16:57:29.000+09:00",
+      "extended_trailers": {},
+      "id": "c62d3f6ee77f4226b67e01e093b0b88bd23d3018",
+      "message": "feat(infra): [S15P11E102-61] 영역별 Jenkins Pipeline 분리\n",
+      "parent_ids": [
+        "8e48acf22aef73753f3aff593fb85b254fdd9ed6"
+      ],
+      "short_id": "c62d3f6e",
+      "title": "feat(infra): [S15P11E102-61] 영역별 Jenkins Pipeline 분리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c62d3f6ee77f4226b67e01e093b0b88bd23d3018"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T16:33:25.000+09:00",
+      "committed_date": "2026-07-20T16:33:25.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T16:33:25.000+09:00",
+      "extended_trailers": {},
+      "id": "8e48acf22aef73753f3aff593fb85b254fdd9ed6",
+      "message": "Merge branch 'be/feat/S15P11E102-60-jenkins-gitlab' into 'be-develop'\n\nfeat(be): [S15P11E102-60] Jenkins CI/CD 파이프라인 및 GitLab 연동\n\nSee merge request s15-webmobile3-sub1/S15P11E102!8",
+      "parent_ids": [
+        "d3c5d41006191fe3465cd022c389c97e7c872adb",
+        "3a58aaa02f64cc60e09a900bf60a81dea2d2262f"
+      ],
+      "short_id": "8e48acf2",
+      "title": "Merge branch 'be/feat/S15P11E102-60-jenkins-gitlab' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8e48acf22aef73753f3aff593fb85b254fdd9ed6"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T16:33:25.000+09:00",
+      "committed_date": "2026-07-20T16:33:25.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T16:33:25.000+09:00",
+      "extended_trailers": {},
+      "id": "3a58aaa02f64cc60e09a900bf60a81dea2d2262f",
+      "message": "feat(be): [S15P11E102-60] Jenkins CI/CD 파이프라인 및 GitLab 연동\n",
+      "parent_ids": [
+        "d3c5d41006191fe3465cd022c389c97e7c872adb"
+      ],
+      "short_id": "3a58aaa0",
+      "title": "feat(be): [S15P11E102-60] Jenkins CI/CD 파이프라인 및 GitLab 연동",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3a58aaa02f64cc60e09a900bf60a81dea2d2262f"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T15:39:20.000+09:00",
+      "committed_date": "2026-07-20T15:39:20.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T15:39:20.000+09:00",
+      "extended_trailers": {},
+      "id": "d3c5d41006191fe3465cd022c389c97e7c872adb",
+      "message": "Merge branch 'be/feat/S15P11E102-59-deploy-automation' into 'be-develop'\n\nfeat: [S15P11E102-59] 운영 배포 검증 자동화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!7",
+      "parent_ids": [
+        "dc7cd1e3fbc11fb50c163ebf235e4ded9f96b8c8",
+        "d9b004090f97be111d172bbdff08638134126084"
+      ],
+      "short_id": "d3c5d410",
+      "title": "Merge branch 'be/feat/S15P11E102-59-deploy-automation' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d3c5d41006191fe3465cd022c389c97e7c872adb"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T15:34:23.000+09:00",
+      "committed_date": "2026-07-20T15:34:23.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T15:34:23.000+09:00",
+      "extended_trailers": {},
+      "id": "d9b004090f97be111d172bbdff08638134126084",
+      "message": "feat: [S15P11E102-59] 운영 배포 검증 자동화\n",
+      "parent_ids": [
+        "dc7cd1e3fbc11fb50c163ebf235e4ded9f96b8c8"
+      ],
+      "short_id": "d9b00409",
+      "title": "feat: [S15P11E102-59] 운영 배포 검증 자동화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d9b004090f97be111d172bbdff08638134126084"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T15:30:14.000+09:00",
+      "committed_date": "2026-07-20T15:30:14.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T15:30:14.000+09:00",
+      "extended_trailers": {},
+      "id": "dc7cd1e3fbc11fb50c163ebf235e4ded9f96b8c8",
+      "message": "Merge branch 'be/feat/S15P11E102-58-frontend-docker' into 'be-develop'\n\nfeat: [S15P11E102-58] Frontend Docker 컨테이너 및 Nginx 연동\n\nSee merge request s15-webmobile3-sub1/S15P11E102!6",
+      "parent_ids": [
+        "d5314ec49d4c37dcb31dff5355b1a5e5a933884d",
+        "6a7bf64577765392caf227e92b6ff1a3553a09be"
+      ],
+      "short_id": "dc7cd1e3",
+      "title": "Merge branch 'be/feat/S15P11E102-58-frontend-docker' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dc7cd1e3fbc11fb50c163ebf235e4ded9f96b8c8"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T15:22:12.000+09:00",
+      "committed_date": "2026-07-20T15:22:12.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T15:22:12.000+09:00",
+      "extended_trailers": {},
+      "id": "6a7bf64577765392caf227e92b6ff1a3553a09be",
+      "message": "feat: [S15P11E102-58] Frontend Docker 컨테이너 및 Nginx 연동\n",
+      "parent_ids": [
+        "d5314ec49d4c37dcb31dff5355b1a5e5a933884d"
+      ],
+      "short_id": "6a7bf645",
+      "title": "feat: [S15P11E102-58] Frontend Docker 컨테이너 및 Nginx 연동",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6a7bf64577765392caf227e92b6ff1a3553a09be"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T15:15:56.000+09:00",
+      "committed_date": "2026-07-20T15:15:56.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T15:15:56.000+09:00",
+      "extended_trailers": {},
+      "id": "d5314ec49d4c37dcb31dff5355b1a5e5a933884d",
+      "message": "Merge branch 'be/feat/S15P11E102-57-nginx-https' into 'be-develop'\n\n[S15P11E102-57] Nginx Reverse Proxy 및 HTTPS 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!5",
+      "parent_ids": [
+        "259edd639e151d77cf828d6e60a6a5a52774f14e",
+        "cb0e3ab3c6385bfd98ef6742843f487882a847ba"
+      ],
+      "short_id": "d5314ec4",
+      "title": "Merge branch 'be/feat/S15P11E102-57-nginx-https' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d5314ec49d4c37dcb31dff5355b1a5e5a933884d"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T15:15:56.000+09:00",
+      "committed_date": "2026-07-20T15:15:56.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T15:15:56.000+09:00",
+      "extended_trailers": {},
+      "id": "cb0e3ab3c6385bfd98ef6742843f487882a847ba",
+      "message": "[S15P11E102-57] Nginx Reverse Proxy 및 HTTPS 구성\n",
+      "parent_ids": [
+        "259edd639e151d77cf828d6e60a6a5a52774f14e"
+      ],
+      "short_id": "cb0e3ab3",
+      "title": "[S15P11E102-57] Nginx Reverse Proxy 및 HTTPS 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/cb0e3ab3c6385bfd98ef6742843f487882a847ba"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T14:42:22.000+09:00",
+      "committed_date": "2026-07-20T14:42:22.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T14:42:22.000+09:00",
+      "extended_trailers": {},
+      "id": "259edd639e151d77cf828d6e60a6a5a52774f14e",
+      "message": "Merge branch 'be/feat/S15P11E102-56-backend-docker' into 'be-develop'\n\nfeat: [S15P11E102-56] Backend Docker 컨테이너 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!4",
+      "parent_ids": [
+        "91670dfe77a058b55f628901fed21a19bcaf5f8c",
+        "627a8d7eb3263ee42527709350318cd3f916ba23"
+      ],
+      "short_id": "259edd63",
+      "title": "Merge branch 'be/feat/S15P11E102-56-backend-docker' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/259edd639e151d77cf828d6e60a6a5a52774f14e"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T14:09:18.000+09:00",
+      "committed_date": "2026-07-20T14:09:18.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T14:09:18.000+09:00",
+      "extended_trailers": {},
+      "id": "627a8d7eb3263ee42527709350318cd3f916ba23",
+      "message": "feat: [S15P11E102-56] Backend Docker 컨테이너 구성\n",
+      "parent_ids": [
+        "91670dfe77a058b55f628901fed21a19bcaf5f8c"
+      ],
+      "short_id": "627a8d7e",
+      "title": "feat: [S15P11E102-56] Backend Docker 컨테이너 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/627a8d7eb3263ee42527709350318cd3f916ba23"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T13:57:45.000+09:00",
+      "committed_date": "2026-07-20T13:57:45.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T13:57:45.000+09:00",
+      "extended_trailers": {},
+      "id": "91670dfe77a058b55f628901fed21a19bcaf5f8c",
+      "message": "Merge branch 'be/feat/S15P11E102-46-postgresql-pgvector' into 'be-develop'\n\n[S15P11E102-46] PostgreSQL + pgvector 운영 환경 구축\n\nSee merge request s15-webmobile3-sub1/S15P11E102!3",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+        "6e92229f166fc771a7e917c6ffe21e4d2781a535"
+      ],
+      "short_id": "91670dfe",
+      "title": "Merge branch 'be/feat/S15P11E102-46-postgresql-pgvector' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/91670dfe77a058b55f628901fed21a19bcaf5f8c"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T13:57:45.000+09:00",
+      "committed_date": "2026-07-20T13:57:45.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T13:57:45.000+09:00",
+      "extended_trailers": {},
+      "id": "6e92229f166fc771a7e917c6ffe21e4d2781a535",
+      "message": "[S15P11E102-46] PostgreSQL + pgvector 운영 환경 구축\n",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+      ],
+      "short_id": "6e92229f",
+      "title": "[S15P11E102-46] PostgreSQL + pgvector 운영 환경 구축",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6e92229f166fc771a7e917c6ffe21e4d2781a535"
+    }
+  ],
+  "created_at": "2026-07-23T15:31:47.218+09:00",
+  "diffs": [],
+  "head_commit_sha": "384e3bb66a733657ad8a1746dc4b0cf2393ba113",
+  "id": 2088148,
+  "merge_request_id": 907854,
+  "patch_id_sha": "3e101d168ccd943c55976c2ff2a63d043fd0b61c",
+  "real_size": "81",
+  "start_commit_sha": "846666c713dd7c7119811f7e29e8a0008f0783eb",
+  "state": "without_files"
+}

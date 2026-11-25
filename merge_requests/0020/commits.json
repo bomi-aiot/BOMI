@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-21T15:06:24.000+09:00",
+    "committed_date": "2026-07-21T15:20:41.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-21T15:20:41.000+09:00",
+    "extended_trailers": {},
+    "id": "51683b69e2067306d9604635258e3b80d9523206",
+    "message": "docs(be): [S15P11E102-63] 배포 Swagger 문서 공개\n",
+    "parent_ids": [
+      "38a0fac46adc47da43f9e4b16ece47037026c3bc"
+    ],
+    "short_id": "51683b69",
+    "title": "docs(be): [S15P11E102-63] 배포 Swagger 문서 공개",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/51683b69e2067306d9604635258e3b80d9523206"
+  }
+]

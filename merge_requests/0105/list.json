@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-31T14:26:55.700+09:00",
+  "description": "## :pushpin: 작업 내용\n\nReSpeaker 4-mic 배열을 사용해 로봇 정면에 선 사람만 집중해서 듣도록 **마이크 빔을 대화 턴 동안 앞쪽으로 고정**하는 기능을 구현했습니다. 더불어 STT 오인식에 강하도록 **날씨 질문 여부를 임베딩 문장 유사도로 판단**하도록 바꾸고, 의료 질의 인식 커버리지를 넓히기 위해 **의료 예시 세트를 확장**했습니다.\n\n작업 기준 브랜치가 옛 패키지 구조(`src/llm`, `src/main.py` 등)였고 그사이 `ai-develop`이 `src/bomi_ai_chat/` 구조로 재편되어, 위 변경을 **새 구조 위로 이식**하여 MR 충돌 없이\n\n## :mag: 주요 변경 사항\n\n* **빔 제어 신규**: `src/bomi_ai_chat/audio_io/beam_control.py`\n  * `BeamController` — `xvf_host`로 XVF3800에 명령을 보내 앞쪽 방향 빔 고정/해제, 현재 방향 각도 읽기(캘리브레이션용) 제공\n  * 마이크 미연결·`BEAM_FIX_ENABLED=0`이면 에러 없이 자동 skip(노트북 개발 호환)\n* **파이프라인**: `src/bomi_ai_chat/pipeline.py`\n  * `run_once`를 빔 고정 래퍼로 감싸 **대화 시작 시 고정 → 종료 시 finally에서 반드시 해제** (오류로 끝나도 해제 보장), 실제 로직은 `_run_once_inner`로 분리\n  * 날씨 판정을 **주입형(`_detect_weather`)**으로 변경(기본은 키워드, 실행 시 임베딩 주입)\n* **진입점**: `src/bomi_ai_chat/main.py`\n  * 실제 실행에서만 `BeamController`와 의미 기반 날씨 판정을 **속성 주입** (단위 테스트의 파이프라인 생성자 계약을 깨지 않기 위함)\n* **라우터**: `src/bomi_ai_chat/llm/router.py`\n  * `is_weather_query()` 추가 — 임베딩 유사도(`WEATHER_THRESHOLD=0.7`)로 날씨 의도 판단\n  * `MEDICAL_EXAMPLES` 확장 — 증상+병원 문의 패턴, 상비약 브랜드명(게보린/정로환 등), 파스류, 진료과 명사형(\"정형외과\", \"대현동 정형외과\" 등)\n* **수동 점검 스크립트(신규)**: `tests/`\n  * `list_audio_devices.py`(USB 장치 확인), `calibrate_beam.py`(정면 각도 측정), `beam_manual_check.py`(빔 고정 on/off 실측) — pytest 자동수집 대상 아님\n\n## :test_tube: 테스트 내용\n\n* 로컬 테스트 완료 — **`pytest` 전체 126개 통과**\n* 기존 기능 정상 동작 확인 — 파이프라인/CLI/패키지 계약 테스트(`test_pipeline`, `test_main`, `test_package`, `test_project_contract`) 회귀 없음\n* 빌드/설치 성공 확인 — `pip install -e \".[dev]\"` 정상, `py_compile` 통과\n* 무거운 임베딩 모델은 지연 로딩이라 헤르메틱 테스트(HTTP 차단)에 영향 없음\n\n## :camera: 스크린샷\n\n해당 없음(백엔드/오디오 로직 변경, UI 변경 없음). 빔 실측 로그는 하드웨어 연결 PC에서 `python tests/beam_manual_check.py`로 확인 가능.\n\n## :white_check_mark: 리뷰 요청 사항\n\n* **속성 주입 설계**: `beam`/날씨 판정기를 생성자 대신 속성으로 주입한 방식이 적절한지 (test_main의 StubPipeline 생성자 계약 `audio_in, audio_out, settings` 유지 목적)\n* **날씨 판정 위치**: 임베딩 기반 판정을 기본 경로가 아닌 **실행 시(main)에만** 활성화한 결정 (conftest가 단위 테스트에서 HTTP를 차단 → 모델 로드가 테스트를 깨기 때문)\n* _BEAM\\_ 환경변수_\\*: 현재 `beam_control.py`에서 `os.getenv`로 직접 읽고 `.env.example`/ `config.py`에는 넣지 않음(`test_project_contract`의 config:left_right_arrow:env 일치 계약 때문). 향후 `Settings`로 통합할지 의견 요청\n\n## :pencil: 참고 사항\n\n* 원격 `ai-develop`의 `bomi_ai_chat` 재구조화 위로 이식하여 브랜치를 재작성(`--force-with-lease`).\n* **하드웨어 실동작 테스트는 CI에 미포함** — 마이크 연결 PC에서 위 수동 스크립트로 검증 필요.\n* `.env` 설정 필요: `BEAM_FIX_ENABLED=1`, `XVF_HOST_PATH=<xvf_host 경로>`, `BEAM_FRONT_AZIMUTH_DEG=<calibrate_beam.py로 측정한 값>`.\n* 로컬 CRLF/LF 줄바꿈 노이즈(무관 파일 158개)는 이식 과정에서 함께 정리됨.\n\nCloses [S15P11E102-171](https://ssafy.atlassian.net/browse/S15P11E102-171?atlOrigin=eyJpIjoiYjM0MTA4MzUyYTYxNDVkY2IwMzVjOGQ3ZWQ3NzMwM2QiLCJwIjoianN3LWdpdGxhYlNNLWludCJ9)",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 916326,
+  "iid": 105,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "component::robot"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "7e94b06ebebb5a5edc5981165dd57527d0838cdc",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-31T14:37:08.163+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-31T14:26:56.956+09:00",
+  "project_id": 1373900,
+  "reference": "!105",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!105",
+    "relative": "!105",
+    "short": "!105"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "sha": "06512544ff6d09aa18f7452532c18e0f391fa8d3",
+  "should_remove_source_branch": true,
+  "source_branch": "ai/feat/S15P11E102-171-ai-4-mic-beams-focused",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "9f77d92fdac64c8a961ede9a37b2e08edf6f0d66",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI] S15P11E102-171 4mic 빔포밍 고정 및 의미 기반 날씨 판정 추가",
+  "updated_at": "2026-07-31T14:37:08.459+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/105",
+  "work_in_progress": false
+}

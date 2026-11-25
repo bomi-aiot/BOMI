@@ -1,0 +1,174 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-07T03:16:05.000+09:00",
+    "committed_date": "2026-08-07T03:16:05.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-07T03:16:05.000+09:00",
+    "extended_trailers": {},
+    "id": "eb4ca37cec2136b4a8169dd19fd3c64d6cdd35c5",
+    "message": "[ROBOT](scripts) 시연용 2단계 스크립트 — 중복 실행·고아 프로세스·경로 미검증 방지\n",
+    "parent_ids": [
+      "4223a84f878e0b2dff223568bf758f8af4c76a89"
+    ],
+    "short_id": "eb4ca37c",
+    "title": "[ROBOT](scripts) 시연용 2단계 스크립트 — 중복 실행·고아 프로세스·경로 미검증 방지",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/eb4ca37cec2136b4a8169dd19fd3c64d6cdd35c5"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-07T02:18:02.000+09:00",
+    "committed_date": "2026-08-07T02:18:02.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-07T02:18:02.000+09:00",
+    "extended_trailers": {},
+    "id": "4223a84f878e0b2dff223568bf758f8af4c76a89",
+    "message": "[ROBOT](map) bomi_real_13 지도와 현관 실측 좌표 — Nav2 실주행 확인\n",
+    "parent_ids": [
+      "21759ce7ab2b46466be84f0a97e6c9322260906e"
+    ],
+    "short_id": "4223a84f",
+    "title": "[ROBOT](map) bomi_real_13 지도와 현관 실측 좌표 — Nav2 실주행 확인",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4223a84f878e0b2dff223568bf758f8af4c76a89"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-07T02:17:48.000+09:00",
+    "committed_date": "2026-08-07T02:17:48.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-07T02:17:48.000+09:00",
+    "extended_trailers": {},
+    "id": "21759ce7ab2b46466be84f0a97e6c9322260906e",
+    "message": "[ROBOT](core) robot_radius 0.31 -> 0.30, 모델 외접 반경 0.276 기준\n",
+    "parent_ids": [
+      "648748338f43b7c5abb4fc00fbe003c66e04736a"
+    ],
+    "short_id": "21759ce7",
+    "title": "[ROBOT](core) robot_radius 0.31 -> 0.30, 모델 외접 반경 0.276 기준",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/21759ce7ab2b46466be84f0a97e6c9322260906e"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-07T02:17:41.000+09:00",
+    "committed_date": "2026-08-07T02:17:41.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-07T02:17:41.000+09:00",
+    "extended_trailers": {},
+    "id": "648748338f43b7c5abb4fc00fbe003c66e04736a",
+    "message": "[ROBOT](core) 스캔 위생 노드가 이상 스캔을 처음 걸러낼 때 죽던 문제\n",
+    "parent_ids": [
+      "50a8bf080ca751e6f3caade5492ffc5708daf596"
+    ],
+    "short_id": "64874833",
+    "title": "[ROBOT](core) 스캔 위생 노드가 이상 스캔을 처음 걸러낼 때 죽던 문제",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/648748338f43b7c5abb4fc00fbe003c66e04736a"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-07T01:01:32.000+09:00",
+    "committed_date": "2026-08-07T01:01:32.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-07T01:01:32.000+09:00",
+    "extended_trailers": {},
+    "id": "50a8bf080ca751e6f3caade5492ffc5708daf596",
+    "message": "[ROBOT](docs) 현관 waypoint 실측·Nav2 주행 실기 절차 시트\n",
+    "parent_ids": [
+      "42fda7d4602ce1ce29f38f514f723baf4250e9f8"
+    ],
+    "short_id": "50a8bf08",
+    "title": "[ROBOT](docs) 현관 waypoint 실측·Nav2 주행 실기 절차 시트",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/50a8bf080ca751e6f3caade5492ffc5708daf596"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-07T01:00:29.000+09:00",
+    "committed_date": "2026-08-07T01:00:29.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-07T01:00:29.000+09:00",
+    "extended_trailers": {},
+    "id": "42fda7d4602ce1ce29f38f514f723baf4250e9f8",
+    "message": "Merge remote-tracking branch 'origin/hotfix/scenario-integration' into robot/feat/S15P11E102-359-entrance-waypoint-nav2-verify\n",
+    "parent_ids": [
+      "4333182dacc1640c70f4c9e1c036cb5ac26701c7",
+      "f7425705b486c0ad21f491ce3f6b0635cc526f2b"
+    ],
+    "short_id": "42fda7d4",
+    "title": "Merge remote-tracking branch 'origin/hotfix/scenario-integration' into robot/feat/S15P11E102-359-entrance-waypoint-nav2-verify",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/42fda7d4602ce1ce29f38f514f723baf4250e9f8"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-07T00:41:04.000+09:00",
+    "committed_date": "2026-08-07T00:41:04.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-07T00:41:04.000+09:00",
+    "extended_trailers": {},
+    "id": "4333182dacc1640c70f4c9e1c036cb5ac26701c7",
+    "message": "[ROBOT](bridge) launch에 waypoint_file 노출 — 좌표를 고쳐도 반영되지 않던 문제\n",
+    "parent_ids": [
+      "5eab2decb51de668260d74d7e468083ae27a8474"
+    ],
+    "short_id": "4333182d",
+    "title": "[ROBOT](bridge) launch에 waypoint_file 노출 — 좌표를 고쳐도 반영되지 않던 문제",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4333182dacc1640c70f4c9e1c036cb5ac26701c7"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-07T00:31:02.000+09:00",
+    "committed_date": "2026-08-07T00:31:02.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-07T00:31:02.000+09:00",
+    "extended_trailers": {},
+    "id": "5eab2decb51de668260d74d7e468083ae27a8474",
+    "message": "[ROBOT](bridge) LIVING_ROOM 목적지 복구 — 매핑표 누락으로 세 시나리오가 FAILED\n",
+    "parent_ids": [
+      "220f476192dc395858a26022be339af9a8bbcd56"
+    ],
+    "short_id": "5eab2dec",
+    "title": "[ROBOT](bridge) LIVING_ROOM 목적지 복구 — 매핑표 누락으로 세 시나리오가 FAILED",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5eab2decb51de668260d74d7e468083ae27a8474"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-07T00:24:57.000+09:00",
+    "committed_date": "2026-08-07T00:24:57.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-07T00:24:57.000+09:00",
+    "extended_trailers": {},
+    "id": "220f476192dc395858a26022be339af9a8bbcd56",
+    "message": "feat(robot): [S15P11E102-359] 이름으로 한 지점만 주행하는 goto_waypoint 추가\n",
+    "parent_ids": [
+      "82cc31e7c92d412c0254b0c31dd954e337126a49"
+    ],
+    "short_id": "220f4761",
+    "title": "feat(robot): [S15P11E102-359] 이름으로 한 지점만 주행하는 goto_waypoint 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/220f476192dc395858a26022be339af9a8bbcd56"
+  }
+]

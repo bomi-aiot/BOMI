@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-27T02:34:49.000+09:00",
+    "committed_date": "2026-07-27T02:34:49.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-27T02:34:49.000+09:00",
+    "extended_trailers": {},
+    "id": "d88ddf291601eccbec412d66b8ea8bce243ca478",
+    "message": "docs(db): [S15P11E102-134] 기억과 개인화 ERD 12테이블 재정의\n",
+    "parent_ids": [
+      "393cd2a2fd2de740c4fd5f5feec4ecc9096ae9c6"
+    ],
+    "short_id": "d88ddf29",
+    "title": "docs(db): [S15P11E102-134] 기억과 개인화 ERD 12테이블 재정의",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d88ddf291601eccbec412d66b8ea8bce243ca478"
+  }
+]

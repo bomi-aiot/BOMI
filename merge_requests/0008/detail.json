@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "9",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-20T16:33:18.418+09:00",
+  "description": "## 작업 내용\n\n- Jenkins 2.555.3 LTS 기반 운영 컨테이너 구성\n- Jenkins Java 21 및 Docker CLI·Compose 환경 구성\n- Jenkins 데이터 영속화\n- Nginx `/jenkins/` Reverse Proxy 연동\n- Jenkins 8080·50000 호스트 포트 비공개\n- Jenkins 컨테이너 메모리·CPU 제한 적용\n- GitLab, Git, Pipeline 플러그인 구성\n- GitLab Deploy Token 기반 저장소 Checkout\n- Jenkinsfile 기반 운영 Pipeline 추가\n- 동시 배포 방지 및 Pipeline timeout 적용\n- Compose 검증, 이미지 빌드, 운영 배포 자동화\n- Jenkins 작업공간과 EC2 호스트 경로 일치\n- Jenkins 운영·보안 절차 문서화\n\n## 검증 결과\n\n- Jenkins 컨테이너 healthy 및 RestartCount 0 확인\n- HTTPS `/jenkins/` 접근 확인\n- Jenkins 관리자 초기 설정 완료\n- GitLab 저장소 인증 및 Checkout 성공\n- Backend·Frontend Docker 이미지 빌드 성공\n- 운영 배포 스크립트 실행 성공\n- 전체 Pipeline `SUCCESS` 확인\n- PostgreSQL, Backend, Frontend, Nginx 정상 상태 확인\n- Jenkins 호스트 포트 비공개 확인\n\n## 보안\n\n- GitLab Deploy Token은 Jenkins Credentials에서 관리\n- 관리자 비밀번호와 운영 비밀값 Git 미포함\n- Docker socket 접근 및 Pipeline 수정 권한은 관리자에게만 부여",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "d3c5d41006191fe3465cd022c389c97e7c872adb",
+    "head_sha": "1f9601343ee3b63f8afe942651d497a5517df13c",
+    "start_sha": "d3c5d41006191fe3465cd022c389c97e7c872adb"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 906448,
+  "iid": 8,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "8e48acf22aef73753f3aff593fb85b254fdd9ed6",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-20T16:33:25.843+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-20T16:33:19.551+09:00",
+  "project_id": 1373900,
+  "reference": "!8",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!8",
+    "relative": "!8",
+    "short": "!8"
+  },
+  "reviewers": [],
+  "sha": "1f9601343ee3b63f8afe942651d497a5517df13c",
+  "should_remove_source_branch": true,
+  "source_branch": "be/feat/S15P11E102-60-jenkins-gitlab",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "3a58aaa02f64cc60e09a900bf60a81dea2d2262f",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "feat(be): [S15P11E102-60] Jenkins CI/CD 파이프라인 및 GitLab 연동",
+  "updated_at": "2026-07-20T16:33:26.013+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/8",
+  "work_in_progress": false
+}

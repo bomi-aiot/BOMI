@@ -1,0 +1,72 @@
+[
+  {
+    "id": "caa0e1b585910b26f90bce65b57690e6cc488b23",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "assigned to @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T15:34:18.201+09:00",
+        "id": 2677323,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907857,
+        "noteable_iid": 49,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T15:34:18.241+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "9c75e753402a22405cd7375025545c3fd3ac3fed",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit 6f46ea90a0083d733636d66ef639fb9e29e9ce4c",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T15:35:43.189+09:00",
+        "id": 2677324,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907857,
+        "noteable_iid": 49,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T15:35:43.197+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

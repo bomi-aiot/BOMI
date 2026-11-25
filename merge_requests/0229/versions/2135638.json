@@ -1,0 +1,342 @@
+{
+  "base_commit_sha": "d3c38e912575a892c0f24abce51f46af947d749f",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T04:40:18.000+09:00",
+      "committed_date": "2026-08-06T04:40:18.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T04:40:18.000+09:00",
+      "extended_trailers": {},
+      "id": "6269f10eca51a7ecde4f4c9b8442ce8e0e8537fe",
+      "message": "Merge origin/ai-develop into ai/natural-conversation-wip — MR 229 충돌 해결\n\n- 문서 5개(CLAUDE.md·natural-conversation 3종·PROGRESS)는 이 브랜치의 정정본 유지\n- bootstrap.py 는 ai-develop 쪽(349 웨이크워드 발행 포함) 채택\n- PROGRESS §7 에 349 행 복원 (양쪽 변경 병합)\n\n검증: 720 passed + ruff clean. robot/ 트리는 ai-develop 과 diff 0.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "4d86b71bb1f630e26ddbfac15310217cedc50845",
+        "d3c38e912575a892c0f24abce51f46af947d749f"
+      ],
+      "short_id": "6269f10e",
+      "title": "Merge origin/ai-develop into ai/natural-conversation-wip — MR 229 충돌 해결",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6269f10eca51a7ecde4f4c9b8442ce8e0e8537fe"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T04:11:59.000+09:00",
+      "committed_date": "2026-08-06T04:21:40.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T04:21:40.000+09:00",
+      "extended_trailers": {},
+      "id": "4d86b71bb1f630e26ddbfac15310217cedc50845",
+      "message": "[AI](docs) S15P11E102-346 자연스러운 대화 문서-구현 정합 — CLAUDE.md 재구성 완료와 적대 검증 반영\n\n- CLAUDE.md §1: 자연스러운 연속 대화를 기둥과 동급의 제품 기준으로 승격\n- §8: 정정·삭제 정책 신설 (구현된 1단계 + 서버 취소 부재의 정직한 한계)\n- §13: B1·B2 해소를 반영해 배포 상태 문단 재작성 (수정 전 서술 제거)\n- §17: 11~15번 항목 추가 (세션·문맥 이어짐·정정·화제 전환·프라이버시 — 번호 1~10 불변)\n- §20: 임베딩 라우터 서술 2곳을 d7ce99a(키워드 규칙 교체) 기준으로 정정\n- §23: 안티패턴 3건 추가 / §24: fact_candidate 취소·웨이크워드 MQTT 발행(BE 335 대기) 등재\n- §30: 경계 리셋의 귀속을 ingress 로 정정\n- 감사 §0: d7ce99a·666ae0d 행 추가, B6·B8 표기 정정, BE 335/337 통합 지점 기록\n- implementation-plan P1-B4 계약 고정 반영, target-architecture retrieval 주석 정정\n- PROGRESS 푸시·머지 상태 정정 / READING-ORDER·TRACE-MAP·FIELD-TEST-233 라우터 서술 갱신\n- WIP-RESUME.md 삭제 (재개 완료)\n\n검증: 워크플로 4차원 적대 검증(WRONG 16건 전부 수정) + 712 passed + ruff clean.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "1a1938f3fb66ca03dc4e6cb9dbb9e69bb2288077"
+      ],
+      "short_id": "4d86b71b",
+      "title": "[AI](docs) S15P11E102-346 자연스러운 대화 문서-구현 정합 — CLAUDE.md 재구성 완료와 적대 검증 반영",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4d86b71bb1f630e26ddbfac15310217cedc50845"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T03:11:31.000+09:00",
+      "committed_date": "2026-08-06T03:11:31.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T03:11:31.000+09:00",
+      "extended_trailers": {},
+      "id": "1a1938f3fb66ca03dc4e6cb9dbb9e69bb2288077",
+      "message": "[AI](test) 백엔드 RAG 교차 E2E 드라이버 추가\n",
+      "parent_ids": [
+        "666ae0d1a4ad62023883a62171e83981930d7608"
+      ],
+      "short_id": "1a1938f3",
+      "title": "[AI](test) 백엔드 RAG 교차 E2E 드라이버 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1a1938f3fb66ca03dc4e6cb9dbb9e69bb2288077"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T02:39:35.000+09:00",
+      "committed_date": "2026-08-06T02:39:35.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T02:39:35.000+09:00",
+      "extended_trailers": {},
+      "id": "666ae0d1a4ad62023883a62171e83981930d7608",
+      "message": "[AI](rag) 문서 검색 실행 계약을 실제 HTTP 흐름에 고정\n",
+      "parent_ids": [
+        "d7ce99a89a54dabcce6a3221c7efe69de30991f4"
+      ],
+      "short_id": "666ae0d1",
+      "title": "[AI](rag) 문서 검색 실행 계약을 실제 HTTP 흐름에 고정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/666ae0d1a4ad62023883a62171e83981930d7608"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T02:21:55.000+09:00",
+      "committed_date": "2026-08-06T02:21:55.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T02:21:55.000+09:00",
+      "extended_trailers": {},
+      "id": "d7ce99a89a54dabcce6a3221c7efe69de30991f4",
+      "message": "[AI](perf) 실측으로 무거운 의도 라우터를 제거\n",
+      "parent_ids": [
+        "1d6d2ebb538a63b2cfaf31736c845e1bafac5592"
+      ],
+      "short_id": "d7ce99a8",
+      "title": "[AI](perf) 실측으로 무거운 의도 라우터를 제거",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d7ce99a89a54dabcce6a3221c7efe69de30991f4"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T02:21:29.000+09:00",
+      "committed_date": "2026-08-06T02:21:29.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T02:21:29.000+09:00",
+      "extended_trailers": {},
+      "id": "1d6d2ebb538a63b2cfaf31736c845e1bafac5592",
+      "message": "[AI](obs) 대화 턴 단계별 지연을 연결\n",
+      "parent_ids": [
+        "1e04d043fd2d04fc6a880f87efacc634bf59b24d"
+      ],
+      "short_id": "1d6d2ebb",
+      "title": "[AI](obs) 대화 턴 단계별 지연을 연결",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1d6d2ebb538a63b2cfaf31736c845e1bafac5592"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T01:11:26.000+09:00",
+      "committed_date": "2026-08-06T01:11:26.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T01:11:26.000+09:00",
+      "extended_trailers": {},
+      "id": "1e04d043fd2d04fc6a880f87efacc634bf59b24d",
+      "message": "[AI](docs) 검색 실행 계약과 문맥 순서 정합화\n",
+      "parent_ids": [
+        "26e963551ac8b36a3fe3fa6f512e56cf38641138"
+      ],
+      "short_id": "1e04d043",
+      "title": "[AI](docs) 검색 실행 계약과 문맥 순서 정합화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1e04d043fd2d04fc6a880f87efacc634bf59b24d"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T01:07:09.000+09:00",
+      "committed_date": "2026-08-06T01:07:09.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T01:07:09.000+09:00",
+      "extended_trailers": {},
+      "id": "26e963551ac8b36a3fe3fa6f512e56cf38641138",
+      "message": "[AI](rag) 검색 의도·가용성 계약 — 문서 근거를 프롬프트까지 연결\n",
+      "parent_ids": [
+        "2d6aeaa9f83de607b3f07b422fedb96937023204"
+      ],
+      "short_id": "26e96355",
+      "title": "[AI](rag) 검색 의도·가용성 계약 — 문서 근거를 프롬프트까지 연결",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/26e963551ac8b36a3fe3fa6f512e56cf38641138"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T00:51:10.000+09:00",
+      "committed_date": "2026-08-06T00:51:10.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T00:51:10.000+09:00",
+      "extended_trailers": {},
+      "id": "2d6aeaa9f83de607b3f07b422fedb96937023204",
+      "message": "[AI](chat) 자연스러운 대화 3·5단계 — 프로필 필드 활용·주소 폴백·기억 봉인/삭제 (일시정지 지점)\n\n- builder: conversationPreferences·chronicPainArea 프롬프트 반영 (감사 C1)\n- context.py: 프로필 address 폴백 — BE 계약에 필드가 오는 순간 시나리오 C 동작\n- ingress._honor_privacy_requests: T4 봉인을 전 반응형 턴으로 확장(§9),\n  '기억하지 마' → 봉인 + 이 대화의 추출 대기 행 삭제 (시나리오 K 로컬 절반)\n- extraction.forget_conversation 신설 — extracted=1 은 지우지 않는다(정직한 한계)\n- policy: MEMORY_FORGET_MARKERS\n- tests/test_memory_privacy.py 신설(9건)\n- WIP-RESUME.md: 사용량 한도 일시정지 지점과 재개 절차\n\n698 passed, ruff clean. 다음 재개: CLAUDE.md 재구성(§30 신설이 최우선 — 코드가 이미 인용).\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "cfa3eb91437b92fa1bcb3296bc1f8d2b570e9f53"
+      ],
+      "short_id": "2d6aeaa9",
+      "title": "[AI](chat) 자연스러운 대화 3·5단계 — 프로필 필드 활용·주소 폴백·기억 봉인/삭제 (일시정지 지점)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2d6aeaa9f83de607b3f07b422fedb96937023204"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T00:45:53.000+09:00",
+      "committed_date": "2026-08-06T00:45:53.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T00:45:53.000+09:00",
+      "extended_trailers": {},
+      "id": "cfa3eb91437b92fa1bcb3296bc1f8d2b570e9f53",
+      "message": "[AI](chat) 자연스러운 대화 2단계 — 지역 문맥 슬롯: '거기'가 실제 조회에 닿는다\n\n- graph/context_slots.py 신설: ContextCandidate 수명(만료·감쇠·정정·참조 재사용) 순수 함수\n- state.py: ContextCandidate 스키마 + context_candidates 채널 (근거를 값과 함께 저장)\n- ingress: 매 반응형 턴 문맥 갱신, 30분 대화 경계에서 SESSION 문맥 리셋\n- context.py: 날씨 조회 지역을 발화→활성 문맥 순으로 해석(CONTEXT_RESOLVED 로그),\n  이어지는 질문 표지(비는/덥/춥/우산) 보강\n- policy.py: 문맥 다이얼 7종 (TTL·감쇠·임계·표지)\n- tests/test_context_slots.py 신설(16건): 시나리오 B·D·E·H\n\n689 passed, ruff clean. 프로필 기본 주소(시나리오 C)는 BE 계약 확장 대기.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "c7f87882593ddb418eccb67ca35291cc98cf84d9"
+      ],
+      "short_id": "cfa3eb91",
+      "title": "[AI](chat) 자연스러운 대화 2단계 — 지역 문맥 슬롯: '거기'가 실제 조회에 닿는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/cfa3eb91437b92fa1bcb3296bc1f8d2b570e9f53"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T00:38:27.000+09:00",
+      "committed_date": "2026-08-06T00:38:27.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T00:38:27.000+09:00",
+      "extended_trailers": {},
+      "id": "c7f87882593ddb418eccb67ca35291cc98cf84d9",
+      "message": "[AI](chat) 자연스러운 대화 1단계 — 세션 상태 명시화·바지인 상태 수명·나머지 재큐 배선\n\n- docs/natural-conversation/ 3종 신설 (감사·구현 계획·목표 설계)\n- conversation_control: SessionState 5상태 + 순수 전이 함수\n- ingress: 정상 종료된 재생을 barge-in 으로 오분류하던 결함(B1) 수정\n- gate: interrupted_remainder 를 제안 경쟁에 합류(B2), 재큐 docstring 정합\n- policy: 작별 큐에 '이제됐어' 추가, 웨이크워드 임계 스테일 주석 정정\n- bootstrap: 세션 전이 구동 + SESSION_STARTED/ENDED 로그, 스테일 주석 정정\n- tests: test_conversation_session.py 신설(18건, 시나리오 A·B·L·무응답·B1·B2)\n- CLAUDE.md/PROGRESS/VERIFICATION/READING-ORDER 실측 기준 최신화\n\n673 passed, ruff clean. 실기(젯슨) 재검증은 미실시.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "eadc3bff81a153119ec4ec07a63bd8e954c5bb8c"
+      ],
+      "short_id": "c7f87882",
+      "title": "[AI](chat) 자연스러운 대화 1단계 — 세션 상태 명시화·바지인 상태 수명·나머지 재큐 배선",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c7f87882593ddb418eccb67ca35291cc98cf84d9"
+    }
+  ],
+  "created_at": "2026-08-06T04:40:21.432+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -771,6 +771,13 @@ grep -c \"falling back to cache\" var/localstore/logs/ai_chat.log\n \n ## 4-4. 🔴 첫 날씨·병원 질문만 유독 느린가 (팀원 피드백)\n \n+> **⚠️ 2026-08-06 갱신 — 이 스텝의 전제가 바뀌었습니다.** 아래가 문제 삼는 임베딩\n+> 모델(`ko-sroberta-multitask`)은 실측(기동 6.28s·메모리 약 732MB·정확도 이득 없음)\n+> 후 **운영 경로에서 제거**되었습니다(커밋 d7ce99a — 의도 판정은 키워드 규칙).\n+> 따라서 이 스텝의 기대 결과는 \"첫 질문도 다른 턴과 지연 차이가 없어야 한다\"로\n+> 바뀝니다. 여전히 첫 질문만 수 초 느리다면 그것은 새 결함입니다.\n+> 아래 원문은 제거 전 기록으로 보존합니다.\n+\n > **왜 이 스텝이 따로 필요한가.** 4-2 는 \"안녕하세요\" 같은 잡담으로 지연을 쟀습니다.\n > 그런데 **날씨·병원 질문의 첫 한 번은 다른 경로**를 탑니다.\n >\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/carebot/FIELD-TEST-233.md",
+      "old_path": "docs/carebot/FIELD-TEST-233.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -406,8 +406,12 @@ deploying to a real senior.\n \n 자연스러운 대화 작업 착수 전에 코드 전수 감사를 했고\n ([근거 전체](../natural-conversation/current-state-audit.md)), 티켓에 안 잡혀 있던\n-결함이 나왔습니다. 전부 로직으로 확인했고 아직 고치지 않았습니다 — Phase 1\n-(세션 계층)과 이후 Phase 에 배정되어 있습니다.\n+결함이 나왔습니다.\n+\n+**갱신 (같은 날, `ai/natural-conversation-wip`):** 아래 표의 **1·2번은 해소**됐습니다\n+(세션 테스트 18건으로 고정, 감사 문서 §0 해소 현황 참고). T4 봉인의 정서 턴 한정\n+문제도 전 반응형 턴 검사로 해소됐고, \"기억하지 마\"의 로컬 처리(봉인+대기 행 삭제)가\n+추가됐습니다. **3·4·5·6·7번은 여전히 유효합니다.**\n \n | # | 결함 | 위치 | 영향 |\n |---|---|---|---|\n@@ -1098,6 +1102,7 @@ LastValue 채널) 그 `None` 이 체크포인터에 저장돼 있던 값을 매\n | 255 계약 정합 푸시 후 | **추정했던 페이로드가 실제 서버 계약과 달랐던 것을 바로잡음.** 255-be(위험도 분류)가 확정되면서 두 가지 어긋남이 드러났다. (1) 서버는 요청 하나당 후보 **한 건**을 만드는데 로봇은 `facts` 배열을 묶어 보내고 있었다 — 첫 건 외에는 서버에 도달조차 못 하는 구조였다. (2) 서버가 요구하는 필수 필드 여덟 개 중 `targetDomain`·`operation`·`proposedValue`·`riskLevel` 네 개가 아예 빠져 있어 bean validation 이 전부 400 으로 거절할 상태였다. `backend_client/fact_contract.py`(신규)에 추출 프롬프트 어휘(FAMILY/HOBBY/DAILY_LIFE/HEALTH/OTHER) → 서버 계약 변환표를 두고, `fact_client` 가 사실마다 한 번씩 POST 하도록 고쳤다. **HEALTH 만 CARE_RECORD 로 보낸다** — MEMORY 로 새면 서버의 `FactRiskPolicy` 가 \"안전한 사실\"로 보고 확인 없이 저장하기 때문이다. 목록 밖 factType 은 버리지 않고 OTHER 기억으로 떨어뜨린다(분류를 놓치는 것보다 내용을 잃는 것이 더 큰 손해). |\n | 253 상위 동의 푸시 후 | **253 의 마지막 남은 완료 조건을 닫았다.** 253 본작업은 \"상위 동의 확인은 BE 별도 티켓\"으로 남겨 뒀었다 — 백엔드가 `guardianSharingConsentGranted` 를 문맥에 실어주지 않아 로봇이 판단할 근거 자체가 없었기 때문이다. BE(`S15P11E102-253-be-상위동의`)가 그 필드를 `SeniorProfile` 에 추가했고, 로봇은 `consent_tick` 이 두 번째 게이트로 이 값을 확인하게 했다(`_guardian_sharing_consented`). 값의 출처는 `localstore/context_cache` 다 — 배경 틱이 백엔드를 직접 부르면 네트워크가 끊긴 동안 틱이 통째로 멈추기 때문이다. **캐시가 없거나·필드가 없거나·False 면 전부 묻지 않는다**(서버 `isGranted` 와 같은 \"명시적 GRANTED 만 통과\" 방향). 기존 T3 테스트 두 파일에 `guardian_sharing_granted` autouse 픽스처를 넣어, 새 게이트가 기존 검증을 \"동의 없어서 0건\"으로 무력화하지 않게 했다. |\n | 233 문서 개정 (2026-08-05) | 실기 점검 문서를 **본문(읽기 전용) / 결과지 / 대조표** 셋으로 나누고 상태 도구 `probe.py` 를 추가. 스텝마다 함수 호출 순서·DB 접근 지점(로컬/서버, 표·칼럼 단위)·API 방향을 표로 명시. 판정을 **일치 / 불일치 / 확인 못함** 3택으로 바꿔, 못 본 것을 \"일치\"로 적는 사고를 막았다. `ai-develop` 머지 과정에서 5-3(날씨) 스텝의 \"미배선\" 전제가 **311 로 이미 해소된 것을 확인해 정정**했다. **실기 본검사 0~11 은 여전히 미실시** |\n+| 자연대화 WIP Phase 1·2·3·5 (2026-08-06) | **자연스러운 대화 구현 (`ai/natural-conversation-wip` — 원격 푸시됨, `92fb0c1` 로 스쿼시되어 ai-develop 머지 완료. Jira 티켓은 미발행).** ① 세션 FSM 명시화(`SessionState` 5상태+순수 전이 함수)와 세션 수명주기 테스트 18건 — 시나리오 A(웨이크 전 무반응)·B(세션 중 웨이크워드 생략)·L(작별 종료 후 재대기)이 처음으로 자동 검증됨. 감사 결함 B1(`speaking` 미복원, 2턴째부터 바지인 오분류)·B2(`interrupted_remainder` 소비처 부재) 수정. ② `graph/context_slots.py` 신설 — 지역 문맥의 만료·감쇠·정정·참조 재사용을 결정론 규칙으로. \"제주도 가\" 다음의 \"날씨 어때?\"·\"거긴 비 와?\"가 제주로 조회되고(시나리오 B·D), \"그런데\" 화제 전환이 이전 지역을 버리며(E), \"대전 말고 대구\" 정정이 이전 문맥을 제거한다(H). 문맥 선택 우선순위는 CLAUDE.md §30 으로 성문화. ③ 프로필 `conversationPreferences`·`chronicPainArea` 프롬프트 반영, `address` 폴백(계약 확장 시 시나리오 C 즉시 동작). ④ T4 봉인을 전 반응형 턴으로 확장 + \"기억하지 마\"=봉인+추출 대기 행 삭제(시나리오 K 로컬 절반, `extraction.forget_conversation`). 제출된 fact_candidate 취소는 **BE 엔드포인트 부재로 불가 — 지웠다고 말하지 않는다.** 신규 테스트 43건, 실기(젯슨) 전부 미실시 |\n | 자연스러운 대화 감사 (2026-08-06) | **코드 전수 감사 + 단계별 계획 수립 (코드 무변경).** `docs/natural-conversation/` 3종 신설 — 감사(현재 실태), 구현 계획(P0~P3·Phase 1~7), 목표 설계. 핵심 발견: 웨이크워드 게이트·세션(후속 발화 웨이크워드 생략, 15초/작별 종료)은 **이미 구현**되어 있으나 테스트 0건, 반면 문맥 슬롯(지역·인물·주제)·참조 해소·기억 삭제는 **부재**. 신규 결함 7건은 §2.10. CLAUDE.md 의 낡은 서술(§13 바지인 배포 상태, §22 빌드 순서, §24 미결 2건 추가)과 VERIFICATION.md 의 낡은 기준선(633→655, 19→23, 45→54 — 전부 2026-08-06 실측)을 같은 작업에서 정정 |\n | 341 푸시 후 (2026-08-05) | **실기 로그 후속.** 실기 로그 4건 분석에서 **T1 상태 고착**(§2.9)을 발견해 고쳤다 — 매 반응형 턴의 안전 상태 리셋, 확인 질문 시효, 반복 T1 의 \"이미 연락드렸어요\" 응답 분리. 안전 문구의 \"아드님\" 하드코딩을 \"가족분\"으로, `maxOutputTokens` 60(문장 중간 잘림의 원인)을 256 으로, 시스템 프롬프트의 데이터 줄 예시(없는 날씨 수치를 지어내게 유도)를 제거했다. 333 의 1·2번을 동봉 — 기상청 코드값 변환을 `weather/client.describe_forecast` 하나로 통일(레거시·그래프 공용), 빔 컨트롤러를 그래프 경로에 배선. 의도 판정 모델은 로컬 캐시 우선 로드로 HF 허브 왕복을 제거. 회귀 테스트 10건 추가, `655 passed`. **실기 재검증은 전부 내일 젯슨 몫** |\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/carebot/PROGRESS.md",
+      "old_path": "docs/carebot/PROGRESS.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -136,7 +136,7 @@\n | 파일 | 역할 |\n |---|---|\n | `llm/client.py` | Gemini 호출 |\n-| `llm/router.py` | 의료 질의 판정 (**로컬** 임베딩) |\n+| `llm/router.py` | 의료·날씨 질의 판정 — **키워드 결정 규칙**. 임베딩 라우터는 실측(기동 6.28s·약 732MB) 후 제거됨(d7ce99a); 비교 평가용으로만 `evals/`에 남음 |\n | `stt/`, `tts/` | 외부 API 클라이언트 |\n | `weather/`, `db/` | 날씨, 의료 참조 조회 |\n | `audio_io/` | 장치 입출력. `audio/`(판단)와 다르다 |\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/carebot/READING-ORDER.md",
+      "old_path": "docs/carebot/READING-ORDER.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -49,7 +49,7 @@\n | 1 | `_EMOTIONAL_MARKERS` | `emotional` | `\"외로운데 오늘 며칠이야\"` 는 날짜를 알려주는 턴이 아니라 **들어야 하는 턴**입니다. 정보로 처리하면 사람이 아니라 검색창이 됩니다 |\n | 2 | `_SCHEDULE_MARKERS` | `schedule` | 복약·일정은 조회가 아니라 **상태 변경**입니다 |\n | 3 | `_INFO_MARKERS` | `info` | 지남력·날씨·사실 질문 |\n-| 4 | 물음표로 끝나고 의료 질의 | `info` | 임베딩 라우터에 위임 (여기서만) |\n+| 4 | 물음표로 끝나고 의료 질의 | `info` | `llm/router.py` 의 **키워드 결정 규칙**에 위임 (여기서만). 임베딩 모델은 실측 후 제거됨(d7ce99a) — 아래 4-4 의 로딩 지연 문제가 근본적으로 사라진 이유 |\n | 5 | (아무것도 안 걸림) | `companion` | **기본값이 말벗인 것은 의도입니다.** 외로움이 1번 문제이고 대화가 본체입니다 |\n \n > **단, 안전 판정이 이보다 먼저입니다.** `safety_triage` 가 `confirm`/`T1` 을 내면 위 표는\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/carebot/TRACE-MAP.md",
+      "old_path": "docs/carebot/TRACE-MAP.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -95,6 +95,24 @@ cd robot/ai_chat && python -m pytest tests/test_emotional_handler.py tests/test_\n 확인됩니다. **상위 동의(`guardian_sharing_consent_status`)가 없는 어르신에게는\n 아무리 말해도 질문이 안 나가야 정상입니다** — 이걸 결함으로 오해하지 마십시오.\n \n+### 자연스러운 대화 — 세션·문맥·기억 프라이버시 (WIP 자연대화, 2026-08-06)\n+\n+```bash\n+cd robot/ai_chat && python -m pytest tests/test_conversation_session.py tests/test_context_slots.py tests/test_memory_privacy.py -q\n+```\n+\n+`43 passed` 여야 합니다 (18+16+9, 2026-08-06 실측). 파일별로 이것이 깨지면:\n+\n+| 파일 | 무엇이 깨진 것인가 |\n+|---|---|\n+| `test_conversation_session.py` | 웨이크워드 게이트(시나리오 A), 세션 중 웨이크워드 생략(B), \"이제 됐어\" 종료 후 재대기(L), 무응답 종료, **정상 종료된 재생을 끼어들기로 오분류하는 결함(B1)의 재발**, 잘린 발화 나머지의 재경쟁(B2) |\n+| `test_context_slots.py` | \"제주도 가\"→\"날씨 어때?\" 지역 이어짐(D), \"그런데\" 화제 전환의 문맥 해제(E), \"대전 말고 대구\" 정정(H), 만료·감쇠 수명 규칙 (CLAUDE.md §30) |\n+| `test_memory_privacy.py` | 잡담 중 \"우리끼리\" 봉인, \"기억하지 마\"의 대기 행 삭제(K), 프로필 성향·만성 부위 프롬프트 반영, 주소 폴백(C 준비) |\n+\n+**실기에서 확인할 것:** \"보미야\" 한 번으로 여러 질문이 이어지는지, \"이제 됐어\" 후\n+일반 발화에 무반응인지, \"제주도 가\" 다음 \"날씨 어때?\"가 제주 날씨인지. 전부\n+**실기 미실시** 상태입니다.\n+\n ### 자연스러움 10개 항목 (212)\n \n ```bash\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/carebot/VERIFICATION.md",
+      "old_path": "docs/carebot/VERIFICATION.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -10,6 +10,40 @@\n \n ---\n \n+## 0. 해소 현황 — 이 감사 이후 무엇이 바뀌었나 (2026-08-06 갱신)\n+\n+이 문서의 본문은 `eadc3bf`(감사 시점) 기준 스냅샷이다. 이후 `ai/natural-conversation-wip`\n+브랜치가 아래를 해소했다 — **본문에서 아래 항목을 만나면 이 표가 우선한다.**\n+\n+| 감사 항목 | 상태 | 근거 |\n+| --- | --- | --- |\n+| B1 `speaking` 미복원 (2턴째부터 바지인 오분류) | **해소** | `ingress.note_interaction` 핸들 생사 확인, `test_conversation_session.py` |\n+| B2 `interrupted_remainder` 소비처 부재 | **해소** | `proactive_gate` 합류·소비, 동 테스트 |\n+| §1.2 세션 FSM 부재 | **해소** — `SessionState` 5상태 + 순수 전이 함수, 라이브 루프 구동 | `conversation_control.py`, 세션 테스트 18건 |\n+| A1 문맥 슬롯 부재 (지역) | **해소(지역 한정)** — `context_candidates` + 수명 규칙(만료·감쇠·정정·경계 리셋) | `graph/context_slots.py`, `test_context_slots.py` 16건, CLAUDE.md §30 |\n+| A2/D1 \"거기\" 참조가 조회에 안 닿음 | **해소(날씨 한정)** — 발화→활성 문맥 순 해석. 의료 지역 주입은 후속 | `context.py` 날씨 조회 |\n+| A3 기억 삭제 부재 | **1단계 해소** — \"기억하지 마\" = 봉인+대기 행 삭제. 제출된 fact_candidate 취소는 **BE 엔드포인트 부재로 불가**(정직한 한계) | `ingress._honor_privacy_requests`, `extraction.forget_conversation`, `test_memory_privacy.py` |\n+| T4 봉인이 정서 턴 한정 | **해소** — 전 반응형 턴, 인텐트 분류 전 | 상동 |\n+| C1 프로필 5필드 미사용 | **부분 해소** — `conversationPreferences`·`chronicPainArea` 프롬프트 반영. 나머지 3필드는 미착수 | `prompts/builder.py` |\n+| A4 주소 부재 | **로봇 측 준비 완료** — `profile.address` 가 오면 즉시 기본 지역으로 동작. 계약 확장은 BE 티켓 | `context.py` 주소 폴백 |\n+| A7 종료 응답 부재 | **정정** — 감사가 절반 틀렸다. 작별 발화는 그래프로 처리된 뒤 종료되므로 그 응답이 곧 종료 응답이다(재생 완료 후 세션 닫음). 무응답 종료가 무언인 것은 설계(§14) | `bootstrap._run_graph_conversation` docstring |\n+| J 세션 수명주기 테스트 0건 | **해소** — 시나리오 A·B·L·무응답 + FSM | `test_conversation_session.py` |\n+| 시나리오 커버리지 (8종 중 1종) | A·B·C(로봇측)·D·E·H·K(로컬)·L 커버로 확대. F·G·I·J·M 은 잔여 | 신규 테스트 3파일 43건 |\n+| (감사 이후) 그래프 순서 | `classify_intent → context_read` 로 교체됨. §1.1 흐름도는 `1e04d04` 에서 이미 신순서로 갱신되어 있음 | 커밋 `26e9635` |\n+| (감사 이후) 의도 라우터 | **본문 §1.1·§2 의 \"로컬 임베딩 라우터\" 서술은 구버전** — 실측(기동 6.28s·약 732MB, 정확도 이득 없음) 근거로 SentenceTransformer 를 제거하고 키워드 결정 규칙으로 교체. 비교 평가는 `evals/router-evaluation.md` | 커밋 `d7ce99a` |\n+| (감사 이후) BE 계약 | `retrieval`(요청별 실행 결과) 필드가 실제 계약으로 고정되어 로봇이 소비. BE 쪽은 `0436b71` 로 be-develop 머지 | 커밋 `666ae0d` |\n+\n+여전히 유효한 것: B3(에코 입력 미배선), B4(`audio_ctx`), B5(`proposal_meta`), B6·B8\n+(B7 `availability` 미소비는 `26e9635` 로 해소 — 본문 B7 행 참고), K1·K2(원문 로깅 —\n+행 번호는 감사 시점 기준, 결함 자체는 유효), K4(T2 동의 확인), A5b(이동 시간 도구),\n+A6(구조화 이벤트 — 부분: CONTEXT_RESOLVED/T4_SEALED/MEMORY_FORGOTTEN/SESSION_* 로그\n+라인은 생김), A8(T2 요약).\n+\n+신규 통합 지점 (원격 be-develop 머지로 생김, 2026-08-06): BE `S15P11E102-335`(보미야\n+호출 시나리오)가 로봇의 **웨이크워드 감지 MQTT 발행**을 기다린다 — 로봇은 현재 로컬\n+감지만 하고 발행하지 않는다(전수 grep 0히트). `S15P11E102-337`(산책)은 RobotCommand\n+타입을 확장했다. CLAUDE.md §24 미결 표에 등재.\n+\n ## 1. 현재 처리 흐름 (실제 코드 기준)\n \n ### 1.1 반응형 턴 전체 경로\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/natural-conversation/current-state-audit.md",
+      "old_path": "docs/natural-conversation/current-state-audit.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,6 +1,20 @@\n # 자연스러운 대화 — 구현 계획 (implementation-plan)\n \n 작성일: 2026-08-06 · 전제: [current-state-audit.md](current-state-audit.md)\n+\n+> **진행 현황 (2026-08-06, `ai/natural-conversation-wip`)**\n+>\n+> | 항목 | 상태 |\n+> | --- | --- |\n+> | P0-1(speaking 수명)·P0-2(세션 FSM)·P0-3(세션 테스트)·P0-5(remainder 재큐) | **구현·검증 완료** |\n+> | P0-4(종료 응답) | **계획 정정으로 종결** — 작별 발화에 대한 그래프 응답이 곧 종료 응답임을 확인(감사 §0). 별도 인사 미추가 |\n+> | P1-A1~A4, A6(날씨 한정) | **구현·검증 완료** (`context_slots` + 시나리오 B·D·E·H 테스트) |\n+> | P1-A5(주소 기본값) | **AI측 완료** — `profile.address` 폴백 구현. **BE 계약 확장 대기** |\n+> | P1-A7(일정 목적지)·P1-A8(이동 시간) | 미착수 (A7: careRecords 구조 협의, A8: 신규 API 결정 필요) |\n+> | P1-B1(삭제) 1단계 | **구현·검증 완료** — 봉인+대기 행 삭제. 2단계(서버 취소)는 BE 엔드포인트 대기 |\n+> | P1-B3(프로필 필드) | **일부 완료** — 2/5 필드. B2·B4·B5 미착수 |\n+> | P1-C, P2, P3 | 미착수 (C1 은 기왕 구현돼 있었음 — 리플레이 확장만 잔여) |\n+> | 검증 | 712 passed + ruff clean (2026-08-06 실측). **실기(젯슨) 전부 미실시** |\n 우선순위 산식: **사용자 경험 영향도 × 선행조건 여부 × 안전·개인정보 중요도 × 기존 구조 결합도 ÷ (구현 비용 × 회귀 위험)**\n \n ## 0. 기본안에서 바꾼 것과 이유\n@@ -53,7 +67,7 @@\n | P1-B1 | 기억 삭제·봉인 발화 처리 | A3 — 전무 | 없음(로봇측 1단계는 로컬로 가능) | 1단계: \"기억하지 마\" 표지 → 해당 대화 T4 봉인 확장(현재 정서 턴 한정 `handlers.py:368` → 전 인텐트로) + 추출 큐에서 해당 대화 행 삭제. 2단계: 이미 제출된 fact_candidate 취소는 **BE 엔드포인트 필요(별도 BE 티켓)** | 중 | 시나리오 K 후반. 봉인 후 추출 큐에 안 들어감을 고정 |\n | P1-B2 | 기억 정정 | A3 | BE의 fact_candidate UPDATE 경로 협의 | 로봇은 `operation: \"CREATE\"` 고정을 유지하되(사유: `fact_contract.py:76-77`), 모순 발화 감지 시 새 후보에 `supersedes` 힌트 첨부는 BE 계약 확장 후 | 중 | 시나리오 K 전반 — BE 반영 전은 \"새 후보 생성\"까지만 검증 |\n | P1-B3 | 미사용 프로필 5필드 활용 | C1 | 없음 | `conversationPreferences` 프롬프트 반영, `wakeTime`/`sleepTime` → quiet hours 보조, `preferredHospital` → 의료 조회 기본값 | 낮음 | 프롬프트 빌더 단위 테스트 |\n-| P1-B4 | `availability` 소비 | **AI 구현 완료(26e9635), BE 요청별 계약 대기** | BE의 `retrieval` 필드 확장 | 기능 가용성과 요청별 실행·폴백을 `retrieval_status`로 분리하고 상태·로그·프롬프트 경고에 반영. 문서 출처·버전·청크·인용도 프롬프트까지 보존 | 낮음 | 그래프 E2E + 빌더 테스트 통과. 실제 BE 교차 E2E는 UNVERIFIED |\n+| P1-B4 | `availability` 소비 | **완료 — 계약 고정(666ae0d, BE `0436b71` 머지됨)** | (해소) | 기능 가용성(`availability`)과 요청별 실행 결과(`retrieval`, 문서 실행 필드 포함)를 분리 소비. 구버전 백엔드·캐시가 필드를 안 주면 `false`로 지어내지 않고 '모름' 유지. 문서 출처·버전·청크·인용도 프롬프트까지 보존 | 낮음 | 그래프 E2E + 빌더 테스트 + BE 브랜치 교차 E2E(`cross_module_rag_driver.py`) |\n | P1-B5 | 사건 연속성(단기 사건 기억) | 부분 — conversation_summary 존재 | 의미 검색 켜기(운영 미결: `EMBEDDING_ENABLED`·EC2 API 키) | 걱정·검진 등 후속 확인 대상 사건을 fact_candidate(factType 확장) 또는 care_record 관찰로 적재하고, 능동 제안(silence_tick 계열)으로 후속 확인 | 높음 — 운영 의존 | 시나리오 J. 의미 검색 미개통 동안 UNVERIFIED 명시 |\n \n ### P1-C — 응답 정책\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/natural-conversation/implementation-plan.md",
+      "old_path": "docs/natural-conversation/implementation-plan.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,6 +2,12 @@\n \n 작성일: 2026-08-06 · 전제: [current-state-audit.md](current-state-audit.md), [implementation-plan.md](implementation-plan.md)\n \n+> **구현 반영 (2026-08-06):** §2 의 `context_candidates` 와 §3(ContextCandidate·수명 규칙·\n+> 선택 우선순위)은 구현되어 CLAUDE.md §30 으로 승격됐다 — 이제 §30 이 권위다. §4 세션\n+> FSM 도 구현됐다(`conversation_control.SessionState`). `session_state` 스냅샷 필드와\n+> `pending_tool_action` 은 계획대로 **도입하지 않았다**(쓰는 곳이 생길 때 추가 — 미사용\n+> 필드 금지 원칙). 감사 §0 해소 현황 참고.\n+\n 설계 원칙: **새 서비스·새 프레임워크·새 테이블을 만들지 않는다.** 요청서의 책임 목록을 기존 모듈에 사상(mapping)하고, 없는 것만 기존 자리에 추가한다. 기존 그래프 구조(§6)·게이트(§7)·기억 경계(§8)·ERD 어휘(§4)는 그대로 유지된다.\n \n ---\n@@ -38,7 +44,8 @@ session_state: str            # IDLE/LISTENING/PROCESSING/RESPONDING/ENDING —\n                               # 권위는 bootstrap 루프. 그래프는 기록만 한다.\n context_candidates: list[ContextCandidate]   # 아래 §3. 유일한 신규 \"문맥\" 저장소.\n retrieval_status: RetrievalStatus            # 기능 가용성과 이번 요청의 실제 검색·폴백을 분리.\n-                                              # AI 구현됨(26e9635), BE 요청별 필드 확장 대기.\n+                                              # 계약 고정(666ae0d + BE 0436b71 머지). 구버전\n+                                              # 응답에는 필드가 없을 수 있고 그때는 '모름' 유지.\n pending_tool_action: dict | None             # 행동형 도구 확인 대기. 현재 도구는 읽기 전용이라\n                                              # Phase 6 전까지 항상 None.\n ```\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/natural-conversation/target-architecture.md",
+      "old_path": "docs/natural-conversation/target-architecture.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -42,6 +42,24 @@ alone, information delivery is the *least* important part. Three pillars carry t\n Medication, weather, and clinic lookup sit **on top** of these three. Do not let retrieval features\n crowd out the pillars.\n \n+### Natural continuous conversation is the bar, not an add-on (2026-08)\n+\n+All three pillars are delivered through one surface: conversation. A robot that answers each\n+utterance correctly but in isolation — re-asks the wakeword mid-session, loses \"제주\" by the next\n+question, keeps proposing solutions while the senior is voicing a feeling, or ignores \"기억하지\n+마\" — fails the pillars even when every lookup is right. So **conversational continuity is a core\n+product requirement with the same standing as the pillars**, not polish:\n+\n+- one wakeword opens a *session*; follow-ups need no re-trigger, and the session closes on a\n+  farewell cue or silence (the session state machine in `conversation_control.py`);\n+- lookup context (region, later schedule/person) carries across turns under the deterministic\n+  rules of §30 — never by hoping the LLM infers it;\n+- emotion-first response ordering, correction handling, and privacy/forget requests are\n+  deterministic application rules (§8, §9), not prompt suggestions.\n+\n+The operational definition is §17's checklist; the phased plan and current status live in\n+`docs/natural-conversation/`.\n+\n ### Concrete needs the three pillars imply\n \n **Safety.** Non-response detection and escalation. Emergency triage that *routes*, never diagnoses.\n@@ -452,6 +470,24 @@ The ERD already solves this, more thoroughly than our original design: extractio\n - **One active candidate queried per conversation.** This is a dialogue-policy rule and the graph\n   must enforce it (§12).\n \n+### Correction and forgetting — the senior's word beats the stored fact (2026-08)\n+\n+When the current utterance contradicts stored data, the utterance wins in *conversation*\n+immediately, and the *store* catches up through the safe write path above — never by a silent\n+in-place edit. Two deterministic rules are implemented on the robot (`ingress.\n+_honor_privacy_requests`, every reactive turn, before intent classification):\n+\n+- **\"우리끼리 얘기\" (T4 seal)** — the conversation is sealed regardless of which intent the turn\n+  classifies into. A privacy promise that depends on the intent classifier is not a promise (§9).\n+- **\"기억하지 마\" (forget)** — the conversation is sealed *and* its still-pending extraction rows\n+  are deleted (`extraction.forget_conversation`). Rows already submitted to the backend become\n+  `fact_candidate`s the robot cannot cancel: **a server-side cancel endpoint does not exist yet,\n+  and the BE ticket for it still needs to be filed** (§24). Until it exists, never describe a\n+  submitted fact as deleted — the honest guarantee is \"nothing not yet sent will ever be sent.\"\n+\n+Corrections of *context* (\"대전 말고 대구\") are handled in the context layer (§30): the wrong\n+candidate is replaced, not merely outranked, so a later \"거기\" cannot resurrect it.\n+\n ### Orientation repetition — a design principle, not a bug\n \n Seniors ask \"what day is it?\" repeatedly; early dementia makes it frequent.\n@@ -787,13 +823,15 @@ system.** Settle the boundary before building on it.\n **Deployed state (2026-08-06):** the live graph path is intentionally **half-duplex** — after each\n turn `bootstrap._wait_for_playback()` polls until playback ends and the mic stays closed (commit\n `035f71e`, 2026-08-04). The barge-in machinery above (cancel, back-channel test, remainder\n-extraction) exists and is unit-tested, but is not reachable in this mode; `interrupted_remainder`\n-is written and never consumed; EchoGuard is wired into playback but **not into capture**. The\n-\"sync-bug-prone spot\" warning proved out anyway: `speaking` is set on emit and never cleared on\n-normal playback end, so from the second turn on every utterance classifies as a barge-in. Fix plan\n-and evidence: `docs/natural-conversation/current-state-audit.md` §3-B1~B3, Phase 1 of the\n-implementation plan. Re-enabling true barge-in still requires §13.1 (echo on the capture side)\n-first.\n+extraction) exists and is unit-tested, but is not reachable in this mode. EchoGuard is wired into\n+playback but **not into capture**. Two audit findings here were since fixed (Phase 1,\n+`tests/test_conversation_session.py`): `note_interaction` now asks the playback handle whether it\n+already finished — so a turn after normal playback is no longer misclassified as a barge-in — and\n+`proactive_gate` merges `interrupted_remainder` back into the proposal competition at its original\n+priority, so a cut-off remainder is actually respoken. The \"sync-bug-prone spot\" warning stands:\n+the handle, not the checkpointed state, is the authority on progress. Evidence:\n+`docs/natural-conversation/current-state-audit.md` §0. Re-enabling true barge-in still requires\n+§13.1 (echo on the capture side) first.\n \n ---\n \n@@ -893,7 +931,24 @@ one prompt line that buys §17.8 outright.\n 10. **Reminiscence works.** Can invite and follow an old story. Therapeutic value, and the emotional\n     pillar's core loop.\n \n-Bank a small set of transcripts and replay them against these ten points. That is our regression\n+Added 2026-08 (natural-conversation work stream — items 11+ so the numbering of 1–10, which code\n+comments cite, never moves):\n+\n+11. **One wakeword carries a whole session.** Follow-up utterances need no re-trigger; the session\n+    ends on a farewell cue or silence and re-arms the wakeword (scenario A·B·L,\n+    `tests/test_conversation_session.py`).\n+12. **Lookup context carries.** \"제주도 가\" then \"날씨 어때?\" queries Jeju; \"거기\" resolves through\n+    §30, deterministically — the LLM continues the *sentences*, the context layer continues the\n+    *tool arguments* (scenario B·D, `tests/test_context_slots.py`).\n+13. **Corrections are honored and stick.** \"대전 말고 대구\" replaces the context; a later \"거기\"\n+    means Daegu, and Daejeon does not come back (scenario H).\n+14. **Topic shifts release old context.** \"그런데 오늘 분리수거 날이야?\" is not about Jeju\n+    (scenario E). Decay plus discourse markers, not an LLM guess.\n+15. **Privacy requests are kept immediately.** \"우리끼리 얘기\" seals in any intent; \"기억하지 마\"\n+    also drops pending extraction rows (scenario K, `tests/test_memory_privacy.py`). What cannot be\n+    deleted (already-submitted facts) is never claimed deleted.\n+\n+Bank a small set of transcripts and replay them against these points. That is our regression\n test for naturalness.\n \n ---\n@@ -1077,7 +1132,9 @@ S15P11E102/\n │           ├── audio_io/           <- laptop/robot adapters, sounddevice backend, beam\n │           │                          control, wakeword\n │           ├── contracts/          <- wire-format schemas shared across machines (door events)\n-│           ├── llm/                <- Gemini client, medical flow, embedding router (EXISTS)\n+│           ├── llm/                <- Gemini client, medical flow, intent rules (the embedding\n+│           │                          router was removed after measurement — d7ce99a; evals/ keeps\n+│           │                          the comparison harness)\n │           ├── stt/, tts/, weather/, db/   <- external clients (EXIST — delegate, do not rewrite)\n │           ├── pipeline.py         <- legacy STT -> LLM -> TTS driver, `--legacy` flag only;\n │           │                          does not go through the graph (232)\n@@ -1105,8 +1162,10 @@ Rules:\n   merged: `config.py` changes when you move deployments, `policy.py` changes when a product\n   judgement changes. (Earlier drafts of this section said `config.py` — `policy.py` is correct.)\n - `llm/`, `stt/`, `tts/`, `weather/`, `db/`, and `audio_io/` already exist and are tested.\n-  Handlers **delegate** to them; do not reimplement. `llm/router.py` already does embedding-based\n-  intent routing — filter with rules first and only delegate when genuinely ambiguous (§16).\n+  Handlers **delegate** to them; do not reimplement. `llm/router.py` judges medical/weather lookup\n+  intent with cheap local keyword rules — the SentenceTransformer embedding router was removed\n+  after measurement (startup 6.28s, ~732MB working set, no accuracy win — d7ce99a); the legacy\n+  model survives only as an offline comparison in `evals/` (§16).\n - `db/` is medical *reference* lookup (hospital, pharmacy, drug). The senior's own facts and\n   memories go through `backend_client/`. Never read memory through `db/ssh_tunnel`.\n - The guardian channel is one adapter in `notify/`. Its shape must not leak into the graph.\n@@ -1239,10 +1298,11 @@ Each step exists because the next is untestable otherwise. Do not reorder withou\n The classic failure mode is building proactivity and safety while the basic reactive loop is still\n broken. Resist it.\n \n-> **Status (2026-08-06):** steps 0–7 are all built and wired (232) — logic green (`655 passed`),\n-> hardware largely unverified (233 본검사 미실시). This list is now history, not a to-do. Ongoing\n-> conversation work follows the phases in `docs/natural-conversation/implementation-plan.md`\n-> (Phase 1: session-layer bug fixes + the first session-lifecycle tests).\n+> **Status (2026-08-06):** steps 0–7 are all built and wired (232) — logic green (`712 passed`\n+> measured on `ai/natural-conversation-wip`), hardware largely unverified (233 본검사 미실시).\n+> This list is now history, not a to-do. Ongoing conversation work follows the phases in\n+> `docs/natural-conversation/implementation-plan.md`; Phases 1·2·3·5(1단계) are implemented and\n+> regression-locked, with field verification still pending.\n \n ---\n \n@@ -1303,6 +1363,12 @@ and writing it that way is what lets someone else trust the parts that *are* fin\n - Letting the robot play therapist on self-harm signals, compute a dose, or make a medical\n   judgement.\n - Adding fall detection.\n+- Adding a cross-turn context field (LastValue channel) without an expiry/scope rule and a real\n+  downstream reader in the same change (§30) — that is a state leak, not memory.\n+- Handling a privacy request (\"우리끼리 얘기\", \"기억하지 마\") after intent classification, or\n+  leaving it to the LLM. It is deterministic and runs in `note_interaction`, first (§8, §9).\n+- Claiming a memory is deleted when only the robot-local pending row was dropped — an\n+  already-submitted `fact_candidate` needs the (not yet existing) server cancel endpoint (§24).\n \n ---\n \n@@ -1328,6 +1394,8 @@ and writing it that way is what lets someone else trust the parts that *are* fin\n | Reference document corpus for welfare-program RAG | Source and chunking not decided (§8). |\n | Weather default region — the profile contract has no address | \"오늘 날씨 어때\" cannot resolve a city; the robot re-asks (and field test 233 saw the LLM invent temperatures instead). Needs a BE contract change to `SeniorProfile` before the robot can default to the senior's home region. See `docs/natural-conversation/implementation-plan.md` P1-A5. |\n | Travel-time lookup (route API) | \"거기까지 얼마나 걸려?\" has no tool at all — adopting a route/duration API is a new-service decision (§28: propose first). P1-A8. |\n+| Server-side `fact_candidate` cancel endpoint | Step 2 of the forget flow (§8): the robot can only drop *pending* extraction rows; an already-submitted candidate needs a BE cancel/deactivate endpoint. **A BE ticket has not been filed yet** — file it before promising deletion to the senior. |\n+| Robot-side wakeword MQTT publish | BE `S15P11E102-335` (`WakeWordDetectedHandler`, merged to be-develop) expects the robot to publish wakeword detections; the robot currently detects locally and publishes nothing. Decide the topic/payload with `docs/mqtt/topic-convention.md` and wire it, or the 보미야-호출 scenario never fires. |\n \n ---\n \n@@ -1490,7 +1558,8 @@ Priority, highest first:\n 6. No candidate: ask a short clarification question or skip the lookup.\n \n Lifecycle is as important as ranking. `context_slots.update` removes expired/low-confidence values,\n-replaces an older value on an explicit correction, decays unrelated topics, and clears `SESSION`\n-values at a conversation boundary. A reference expression refreshes the candidate it actually\n-uses. Every new context type needs an expiry/scope rule and a real downstream reader in the same\n+replaces an older value on an explicit correction, and decays unrelated topics; the conversation-\n+boundary reset is the caller's job — `ingress.note_interaction` passes an empty candidate list into\n+`update` when the 30-minute boundary (§8) was crossed. A reference expression refreshes the\n+candidates it uses instead of decaying them. Every new context type needs an expiry/scope rule and a real downstream reader in the same\n change; a LastValue field with no expiry is a cross-turn leak, not memory.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "CLAUDE.md",
+      "old_path": "CLAUDE.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "6269f10eca51a7ecde4f4c9b8442ce8e0e8537fe",
+  "id": 2135638,
+  "merge_request_id": 924023,
+  "patch_id_sha": "53ba0a76d46a9a0bbb3578a819f09ddbea972a86",
+  "real_size": "9",
+  "start_commit_sha": "d3c38e912575a892c0f24abce51f46af947d749f",
+  "state": "collected"
+}

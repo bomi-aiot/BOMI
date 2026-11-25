@@ -1,0 +1,59 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T14:14:32.000+09:00",
+    "committed_date": "2026-08-02T14:14:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T14:14:32.000+09:00",
+    "extended_trailers": {},
+    "id": "6406e7b3f6485a6a833988cac5fb2eafb45c9d6b",
+    "message": "feat: 일정·복약 쓰기 API 구현 (등록·수정·삭제·토글)\n\n- CareRecordCommandService + 요청 DTO + 공유 DTO 매퍼\n- CareRecord.assignParent (복약-스케줄 부모연결), findByParentRecordId\n- 복약: 등록(약+스케줄)/수정/상태·알림 토글/삭제, 일정: 등록/수정\n\nS15P11E102-224\n",
+    "parent_ids": [
+      "b26af7282ad29b540e9912488aa369a2b05606d4"
+    ],
+    "short_id": "6406e7b3",
+    "title": "feat: 일정·복약 쓰기 API 구현 (등록·수정·삭제·토글)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6406e7b3f6485a6a833988cac5fb2eafb45c9d6b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T13:57:03.000+09:00",
+    "committed_date": "2026-08-02T13:57:03.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T13:57:03.000+09:00",
+    "extended_trailers": {},
+    "id": "b26af7282ad29b540e9912488aa369a2b05606d4",
+    "message": "feat: 기억(대화정보) 조회 API 구현 (GET /api/v1/memories)\n\n- MemoryQueryService: 삭제 제외한 어르신 기억 목록\n- MemoryDto (title/isEnabled는 FE 파생 — memory 테이블에 컬럼 없음)\n\nS15P11E102-224\n",
+    "parent_ids": [
+      "5fda069ec87c56b58dfa507a34214f63f6999f1d"
+    ],
+    "short_id": "b26af728",
+    "title": "feat: 기억(대화정보) 조회 API 구현 (GET /api/v1/memories)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b26af7282ad29b540e9912488aa369a2b05606d4"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T13:43:06.000+09:00",
+    "committed_date": "2026-08-02T13:43:06.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T13:43:06.000+09:00",
+    "extended_trailers": {},
+    "id": "5fda069ec87c56b58dfa507a34214f63f6999f1d",
+    "message": "feat: 돌봄기록 조회 API 구현 (일정·복약·복약응답)\n\n- GET /api/v1/care-records/schedules|medications|medication-responses\n- CareRecordQueryService: care_record details 기반 조립, 복약응답 시각 파생\n- 단일 어르신 전제, 신규 마이그레이션 0건\n\nS15P11E102-224\n",
+    "parent_ids": [
+      "931276134e30825943e898127b97b33c31a3d30c"
+    ],
+    "short_id": "5fda069e",
+    "title": "feat: 돌봄기록 조회 API 구현 (일정·복약·복약응답)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5fda069ec87c56b58dfa507a34214f63f6999f1d"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "approved": true,
+  "approved_by": [
+    {
+      "approved_at": "2026-07-21T14:47:30.513+09:00",
+      "user": {
+        "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+        "id": 30812,
+        "locked": false,
+        "name": "김용석",
+        "public_email": null,
+        "state": "active",
+        "username": "dyftjr0860",
+        "web_url": "https://lab.ssafy.com/dyftjr0860"
+      }
+    }
+  ],
+  "user_can_approve": true,
+  "user_has_approved": false
+}

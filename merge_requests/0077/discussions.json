@@ -1,0 +1,337 @@
+[
+  {
+    "id": "8d35ef0c93c6533440fdf06c2a54986e754ce35e",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "assigned to @sherry107",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T10:41:46.516+09:00",
+        "id": 2684758,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910077,
+        "noteable_iid": 77,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T10:41:46.524+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f626d7f85cec16ed936f39d8ad84072b3ba220ca",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "확인했습니다!",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T11:51:00.280+09:00",
+        "id": 2685177,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910077,
+        "noteable_iid": 77,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-28T11:51:00.280+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e59ac18a739e347180e175e61362013980d8c05a",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "mentioned in commit ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T11:51:02.864+09:00",
+        "id": 2685178,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910077,
+        "noteable_iid": 77,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T11:51:02.870+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "75cb4b1891ec78e8287d69af3199b98a92bceaed",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "예전 `router.py`에 있던 결정론적 키워드 분기가 삭제되었고, pipeline.py에서 날씨만 별도 키워드 처리가 남아있으며, 시간/날짜/요일은 빠지고 API LLM으로 가는 걸로 보이는데 LLM은 현재 시각을 모르니 `client.py`의 프롬프트에 `current_time_info`가 실제로 주입되는지 꼭 확인하세요. 안 그러면 \"지금 몇 시야\"에 틀린 답 줍니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-28T11:57:44.150+09:00",
+        "id": 2685204,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910077,
+        "noteable_iid": 77,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d",
+          "head_sha": "ea0222d9da8baa2b0f67e256a1f62a96b48b66ae",
+          "line_range": {
+            "end": {
+              "line_code": "d273c84ab612c8f415d70fc8259d84a143e47e1f_8_8",
+              "new_line": null,
+              "old_line": 8,
+              "type": "old"
+            },
+            "start": {
+              "line_code": "d273c84ab612c8f415d70fc8259d84a143e47e1f_8_8",
+              "new_line": null,
+              "old_line": 8,
+              "type": "old"
+            }
+          },
+          "new_line": null,
+          "new_path": "robot/ai_chat/src/llm/router.py",
+          "old_line": 8,
+          "old_path": "robot/ai_chat/src/llm/router.py",
+          "position_type": "text",
+          "start_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": false,
+        "resolved_at": null,
+        "resolved_by": null,
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-28T11:57:44.150+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": false
+  },
+  {
+    "id": "096ef34565dbb794b85a17d9e8228c7040e69b37",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "의학 질문인지 판정이 이제 `is_medical_query` 하나로 갈리는데, false positive가 나면 일상 대화가 medical flow로 샙니다. 근데 `is_medical_query`가 `bool`만 리턴하게 바뀌어서 튜닝할 때 점수를 못 봅니다. 로그용으로 `(bool, score)` 정도는 리턴해두면 THRESHOLD 조정이 훨씬 쉬워요",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-28T11:57:44.256+09:00",
+        "id": 2685205,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910077,
+        "noteable_iid": 77,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d",
+          "head_sha": "ea0222d9da8baa2b0f67e256a1f62a96b48b66ae",
+          "line_range": {
+            "end": {
+              "line_code": "d273c84ab612c8f415d70fc8259d84a143e47e1f_54_24",
+              "new_line": 24,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "d273c84ab612c8f415d70fc8259d84a143e47e1f_54_24",
+              "new_line": 24,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 24,
+          "new_path": "robot/ai_chat/src/llm/router.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/router.py",
+          "position_type": "text",
+          "start_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": false,
+        "resolved_at": null,
+        "resolved_by": null,
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-28T11:57:44.256+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": false
+  },
+  {
+    "id": "d26f5e7e880765e37ebcf66aa5b6ca99a223e786",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "현재 TEST 코드는 print만 하고 있는데 최소한 `\"타이레놀...\" → True`, `\"오늘 날씨...\" → False` 같은 기대값 몇 개는 `assert` 문을 통해서 작성하면 디버깅할 때 편합니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-28T11:57:44.404+09:00",
+        "id": 2685206,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910077,
+        "noteable_iid": 77,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d",
+          "head_sha": "ea0222d9da8baa2b0f67e256a1f62a96b48b66ae",
+          "line_range": {
+            "end": {
+              "line_code": "16718ebb9dca7920ba85fe4b349c332dae9dcb8d_55_53",
+              "new_line": 53,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "16718ebb9dca7920ba85fe4b349c332dae9dcb8d_55_53",
+              "new_line": 53,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 53,
+          "new_path": "robot/ai_chat/tests/test_llm.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/tests/test_llm.py",
+          "position_type": "text",
+          "start_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": false,
+        "resolved_at": null,
+        "resolved_by": null,
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-28T11:57:44.404+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": false
+  },
+  {
+    "id": "ea316f73d918673943a4af9890cd3aec75ef1526",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "개인맥락/정서 대화 품질은 코드만으로는 판단이 안 되고 실제 응답 비교가 필요해요. 로컬 폴백이 사라진 만큼, 예전 로컬이 담당하던 \"말동무\" 톤이 프롬프트에 명시돼 있는지 그 부분을 먼저 보세요. 없으면 Gemini가 딱딱하게 답할 수 있습니다.",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T11:57:44.659+09:00",
+        "id": 2685208,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910077,
+        "noteable_iid": 77,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-28T11:57:44.659+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

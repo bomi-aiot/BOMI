@@ -1,0 +1,272 @@
+{
+  "base_commit_sha": "6f46ea90a0083d733636d66ef639fb9e29e9ce4c",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-01T16:46:44.000+09:00",
+      "committed_date": "2026-08-01T16:46:44.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-01T16:46:44.000+09:00",
+      "extended_trailers": {},
+      "id": "8cef0a9386f33dcadd51be16e077ab47d0c0537b",
+      "message": "feat: P0 화면 실서버 연동 + 배포 빌드 실API 기본값\n\n- HttpBomiService(대시보드·확인요청 실호출) + 매퍼/‌fetch 래퍼\n- vite /api 프록시(로컬), Dockerfile 빌드 시 VITE_USE_MOCK_API=false 주입\n- USE_MOCK_API 스위치\n\nS15P11E102-219\n",
+      "parent_ids": [
+        "8060000ee7b16b581ad8b642f6d5935078c9a6a3"
+      ],
+      "short_id": "8cef0a93",
+      "title": "feat: P0 화면 실서버 연동 + 배포 빌드 실API 기본값",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8cef0a9386f33dcadd51be16e077ab47d0c0537b"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-01T16:38:03.000+09:00",
+      "committed_date": "2026-08-01T16:38:03.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-01T16:38:03.000+09:00",
+      "extended_trailers": {},
+      "id": "8060000ee7b16b581ad8b642f6d5935078c9a6a3",
+      "message": "feat: P0 화면 실제 API 연동 (HttpBomiService + 프록시)\n\n- HttpBomiService: 대시보드·확인요청은 실서버 호출, 나머지는 목업 상속\n- 대시보드 응답 매퍼(dashboard.ts), fetch 래퍼(http.ts) 추가\n- USE_MOCK_API로 목업/실서버 스위치, vite /api 프록시 추가\n\nS15P11E102-219\n",
+      "parent_ids": [
+        "1bfbe71e58a924a125624118cb08e8d20c394cb7"
+      ],
+      "short_id": "8060000e",
+      "title": "feat: P0 화면 실제 API 연동 (HttpBomiService + 프록시)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8060000ee7b16b581ad8b642f6d5935078c9a6a3"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-01T15:16:17.000+09:00",
+      "committed_date": "2026-08-01T15:16:17.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-01T15:16:17.000+09:00",
+      "extended_trailers": {},
+      "id": "1bfbe71e58a924a125624118cb08e8d20c394cb7",
+      "message": "feat: fact_candidate 응답 → ConfirmationRequest 매핑 계층 추가\n\n- 서버 원본 enum → FE 표시 상태 매핑(A-3), target_domain+fact_type 분류 파생(A-4)\n- FactCandidateDto로 BE 응답 계약 정의(계약퍼스트, 매핑은 FE에 배치)\n- 14개 케이스 검증 완료\n\nS15P11E102-219\n",
+      "parent_ids": [
+        "09e459a0a2269f56fd9dc159b63dcaf237d2f91c"
+      ],
+      "short_id": "1bfbe71e",
+      "title": "feat: fact_candidate 응답 → ConfirmationRequest 매핑 계층 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1bfbe71e58a924a125624118cb08e8d20c394cb7"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-01T15:02:27.000+09:00",
+      "committed_date": "2026-08-01T15:02:27.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-01T15:02:27.000+09:00",
+      "extended_trailers": {},
+      "id": "09e459a0a2269f56fd9dc159b63dcaf237d2f91c",
+      "message": "feat: 확인요청 카드를 fact_candidate 실제 필드에 맞춤\n\n- ConfirmationRequest에서 스키마에 없는 confidence 제거\n- riskLevel(정상/민감/높음), coordinationStatus 추가 및 배지 렌더\n- 신뢰도 미터 삭제\n- 목업 데이터를 실제 필드 모양으로 정렬\n\nS15P11E102-219\n",
+      "parent_ids": [
+        "8f0394d1a30afc6d013e9381e1032ae37e3af53e"
+      ],
+      "short_id": "09e459a0",
+      "title": "feat: 확인요청 카드를 fact_candidate 실제 필드에 맞춤",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/09e459a0a2269f56fd9dc159b63dcaf237d2f91c"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-01T14:42:53.000+09:00",
+      "committed_date": "2026-08-01T14:42:53.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-01T14:42:53.000+09:00",
+      "extended_trailers": {},
+      "id": "8f0394d1a30afc6d013e9381e1032ae37e3af53e",
+      "message": "feat: 오늘 복약 상태를 스케줄·응답 시각 기반으로 파생 계산\n\n- deriveMedicationStatus로 UPCOMING/MISSED/CONFIRMED/DECLINED 파생\n- 진행률도 파생 상태에서 집계, 서버 medicationProgress 의존 제거\n- 기준시각은 dashboard.generatedAt 사용\n\nS15P11E102-219\n",
+      "parent_ids": [
+        "07cacf20840fed52d5a75a14bda1609ea5cde7a8"
+      ],
+      "short_id": "8f0394d1",
+      "title": "feat: 오늘 복약 상태를 스케줄·응답 시각 기반으로 파생 계산",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8f0394d1a30afc6d013e9381e1032ae37e3af53e"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-01T14:36:00.000+09:00",
+      "committed_date": "2026-08-01T14:36:00.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-01T14:36:00.000+09:00",
+      "extended_trailers": {},
+      "id": "07cacf20840fed52d5a75a14bda1609ea5cde7a8",
+      "message": "feat: 대시보드 로봇·환경 카드를 robot 테이블 실제 컬럼에 맞춤\n",
+      "parent_ids": [
+        "6f46ea90a0083d733636d66ef639fb9e29e9ce4c"
+      ],
+      "short_id": "07cacf20",
+      "title": "feat: 대시보드 로봇·환경 카드를 robot 테이블 실제 컬럼에 맞춤",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/07cacf20840fed52d5a75a14bda1609ea5cde7a8"
+    }
+  ],
+  "created_at": "2026-08-01T17:04:51.738+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -289,17 +289,18 @@ export const mockConfirmationRequests: ConfirmationRequest[] = [\n     title: \"새로운 관심사로 저장할까요?\",\n     summary: \"최근 트로트 가수와 노래 이야기가 여러 번 나왔습니다.\",\n     question: \"트로트를 봄순 어르신의 관심사로 계속 활용할까요?\",\n-    evidence: \"최근 3회 대화 중 2회 언급 · AI 신뢰도 94%\",\n+    evidence: \"최근 3회 대화 중 2회 언급\",\n     proposedValue: {\n       memoryType: \"HOBBY\",\n       title: \"트로트 음악\",\n       keywords: [\"트로트\", \"음악\"],\n     },\n     status: \"PENDING\",\n+    riskLevel: \"NORMAL\",\n+    coordinationStatus: \"NOT_REQUIRED\",\n     source: \"AI\",\n     sourceConversationId: \"conversation-20260723-morning\",\n     sourceMessageId: \"message-114\",\n-    confidence: 0.94,\n     createdAt: \"2026-07-23T09:22:00+09:00\",\n   },\n   {\n@@ -309,17 +310,18 @@ export const mockConfirmationRequests: ConfirmationRequest[] = [\n     title: \"다음 주 화요일 일정을 확인해 주세요\",\n     summary: \"'다음 주 화요일 오후 두 시에 병원에 가요'라고 말씀하셨습니다.\",\n     question: \"2026년 7월 28일 오후 2시 병원 일정으로 저장할까요?\",\n-    evidence: \"로봇 대화에서 일정 표현 감지 · AI 신뢰도 88%\",\n+    evidence: \"로봇 대화에서 일정 표현 감지\",\n     proposedValue: {\n       recordType: \"APPOINTMENT\",\n       title: \"병원 방문\",\n       startsAt: \"2026-07-28T14:00:00+09:00\",\n     },\n     status: \"PENDING\",\n+    riskLevel: \"NORMAL\",\n+    coordinationStatus: \"NOT_REQUIRED\",\n     source: \"AI\",\n     sourceConversationId: \"conversation-20260723-morning\",\n     sourceMessageId: \"message-128\",\n-    confidence: 0.88,\n     createdAt: \"2026-07-23T09:48:00+09:00\",\n   },\n   {\n@@ -339,10 +341,11 @@ export const mockConfirmationRequests: ConfirmationRequest[] = [\n       localTime: \"18:30\",\n     },\n     status: \"PENDING\",\n+    riskLevel: \"SENSITIVE\",\n+    coordinationStatus: \"WAITING_PRIMARY_GUARDIAN\",\n     source: \"AI\",\n     sourceConversationId: \"conversation-20260723-morning\",\n     sourceMessageId: \"message-133\",\n-    confidence: 0.82,\n     createdAt: \"2026-07-23T10:02:00+09:00\",\n   },\n   {\n@@ -352,17 +355,18 @@ export const mockConfirmationRequests: ConfirmationRequest[] = [\n     title: \"허리 상태가 좋아진 것으로 기록할까요?\",\n     summary: \"'어제보다 허리가 한결 낫다'고 말씀하셨습니다.\",\n     question: \"허리 불편감이 완화된 건강 관찰 기록으로 남길까요?\",\n-    evidence: \"사용자 직접 발화 · AI 신뢰도 91%\",\n+    evidence: \"사용자 직접 발화\",\n     proposedValue: {\n       recordType: \"HEALTH_OBSERVATION\",\n       title: \"허리 불편감 완화\",\n       statusLevel: \"NORMAL\",\n     },\n     status: \"PENDING\",\n+    riskLevel: \"NORMAL\",\n+    coordinationStatus: \"NOT_REQUIRED\",\n     source: \"AI\",\n     sourceConversationId: \"conversation-20260723-morning\",\n     sourceMessageId: \"message-139\",\n-    confidence: 0.91,\n     createdAt: \"2026-07-23T10:14:00+09:00\",\n   },\n ];\n@@ -548,18 +552,12 @@ export const mockSchedules: Schedule[] = [\n export const mockRobotStatus: RobotStatus = {\n   id: \"robot-001\",\n   elderId: MOCK_ELDER_ID,\n-  serialNumber: \"BOMI-01\",\n-  displayName: \"보미\",\n-  registrationStatus: \"ACTIVE\",\n-  connectionStatus: \"ONLINE\",\n+  deviceId: \"BOMI-01\",\n   currentMode: \"IDLE\",\n-  batteryLevel: 78,\n-  lastSeenAt: \"2026-07-23T10:33:30+09:00\",\n+  isActive: true,\n   ambientTemperatureC: 25.1,\n   ambientHumidityPercent: 58,\n   ambientObservedAt: \"2026-07-23T10:33:20+09:00\",\n-  ambientSensorCode: \"BOMI-ENV-01\",\n-  sensorConnectionStatus: \"CONNECTED\",\n };\n \n export const mockActivities: ActivitySummary[] = [\n@@ -610,7 +608,6 @@ export const mockDashboardSummary: HomeDashboardSummary = {\n     label: \"실내 환경이 쾌적해요\",\n     temperatureC: 25.1,\n     humidityPercent: 58,\n-    sensorConnectionStatus: \"CONNECTED\",\n     lastObservedAt: \"2026-07-23T10:33:20+09:00\",\n   },\n   todaySchedules: mockSchedules.filter((schedule) =>\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/mocks/data.ts",
+      "old_path": "frontend/src/mocks/data.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -22,6 +22,8 @@ import type {\n   ConfirmationRequest,\n   ConfirmationRequestStatus,\n   ConfirmationResolution,\n+  CoordinationStatus,\n+  RiskLevel,\n   StructuredValue,\n } from '../types/domain'\n import { formatDateTime } from '../utils/date'\n@@ -78,6 +80,30 @@ const STATUS_TONES: Record<\n   REASK_REQUESTED: 'info',\n }\n \n+const RISK_LABELS: Record<RiskLevel, string> = {\n+  NORMAL: '정상',\n+  SENSITIVE: '민감',\n+  HIGH: '높음',\n+}\n+\n+const RISK_TONES: Record<RiskLevel, 'neutral' | 'warning' | 'danger'> = {\n+  NORMAL: 'neutral',\n+  SENSITIVE: 'warning',\n+  HIGH: 'danger',\n+}\n+\n+const COORDINATION_LABELS: Record<CoordinationStatus, string> = {\n+  NOT_REQUIRED: '',\n+  COORDINATION_REQUIRED: '조율 필요',\n+  WAITING_PRIMARY_GUARDIAN: '주 보호자 확인 대기',\n+  WAITING_SENIOR: '어르신 확인 대기',\n+  AGREED: '조율 완료',\n+  DISAGREED: '조율 불일치',\n+  SENIOR_UNREACHABLE: '어르신 연결 안 됨',\n+  GUARDIAN_OVERRIDE_CONFIRMED: '보호자 우선 확정',\n+  COMPLETED: '조율 종료',\n+}\n+\n const VALUE_KEY_LABELS: Record<string, string> = {\n   memoryType: '정보 종류',\n   title: '제목',\n@@ -545,7 +571,8 @@ export function ConfirmationRequestsPage() {\n             const isPending = request.status === 'PENDING'\n             const isProcessing =\n               pendingActionId === `confirmation-${request.id}`\n-            const confidencePercent = Math.round(request.confidence * 100)\n+            const showCoordination =\n+              request.coordinationStatus !== 'NOT_REQUIRED'\n \n             return (\n               <li key={request.id}>\n@@ -563,6 +590,14 @@ export function ConfirmationRequestsPage() {\n                       <Badge tone={STATUS_TONES[request.status]} dot>\n                         {STATUS_LABELS[request.status]}\n                       </Badge>\n+                      <Badge tone={RISK_TONES[request.riskLevel]}>\n+                        {RISK_LABELS[request.riskLevel]}\n+                      </Badge>\n+                      {showCoordination ? (\n+                        <Badge tone=\"info\">\n+                          {COORDINATION_LABELS[request.coordinationStatus]}\n+                        </Badge>\n+                      ) : null}\n                     </div>\n                   }\n                 >\n@@ -576,21 +611,6 @@ export function ConfirmationRequestsPage() {\n                     <p>{request.evidence}</p>\n                   </blockquote>\n \n-                  <div className=\"confidence-meter\">\n-                    <div className=\"confidence-meter__label\">\n-                      <span>AI 판단 신뢰도</span>\n-                      <strong>{confidencePercent}%</strong>\n-                    </div>\n-                    <progress\n-                      max={100}\n-                      value={confidencePercent}\n-                      aria-label={`AI 판단 신뢰도 ${confidencePercent}%`}\n-                    />\n-                    <p>\n-                      신뢰도는 참고 수치이며, 보호자의 확인을 대신하지 않습니다.\n-                    </p>\n-                  </div>\n-\n                   <div\n                     className={`confirmation-comparison${\n                       request.currentValue === undefined\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/ConfirmationRequestsPage.tsx",
+      "old_path": "frontend/src/pages/ConfirmationRequestsPage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,6 +1,8 @@\n import { Badge, Button, Card, ErrorState, LoadingState, PageHeader } from '../components'\n import { useBomi } from '../state/BomiContext'\n+import { formatRelativeTime } from '../utils/date'\n import type {\n+  MedicationResponse,\n   MedicationResponseStatus,\n   Schedule,\n   StatusLevel,\n@@ -51,6 +53,18 @@ const medicationStatusTone: Record<\n   DECLINED: 'neutral',\n }\n \n+function deriveMedicationStatus(\n+  response: MedicationResponse,\n+  now: Date,\n+): MedicationResponseStatus {\n+  if (response.respondedAt) {\n+    return response.status === 'DECLINED' ? 'DECLINED' : 'CONFIRMED'\n+  }\n+  return new Date(response.scheduledAt).getTime() > now.getTime()\n+    ? 'UPCOMING'\n+    : 'MISSED'\n+}\n+\n function ScheduleRow({ schedule }: { schedule: Schedule }) {\n   return (\n     <li className=\"timeline-row\">\n@@ -96,11 +110,23 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {\n     todayIncidentCount,\n     todaySchedules,\n     medicationResponses,\n-    medicationProgress,\n     confirmationRequests,\n     recentActivities,\n   } = dashboard\n \n+  const now = new Date(dashboard.generatedAt)\n+  const medicationStatuses = medicationResponses.map((response) => ({\n+    response,\n+    status: deriveMedicationStatus(response, now),\n+  }))\n+  const medicationProgress = {\n+    total: medicationStatuses.length,\n+    confirmed: medicationStatuses.filter((m) => m.status === 'CONFIRMED').length,\n+    upcoming: medicationStatuses.filter((m) => m.status === 'UPCOMING').length,\n+    missed: medicationStatuses.filter((m) => m.status === 'MISSED').length,\n+    noResponse: medicationStatuses.filter((m) => m.status === 'NO_RESPONSE').length,\n+  }\n+\n   return (\n     <div className=\"page-stack\">\n       <PageHeader\n@@ -135,15 +161,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {\n         <article className=\"summary-card summary-card--blue\">\n           <div className=\"summary-card__topline\">\n             <span className=\"summary-card__icon\" aria-hidden=\"true\">B</span>\n-            <Badge tone={robot.connectionStatus === 'ONLINE' ? 'success' : 'neutral'} dot>\n-              {robot.connectionStatus === 'ONLINE' ? '온라인' : '오프라인'}\n+            <Badge tone={robot.isActive ? 'success' : 'neutral'} dot>\n+              {robot.isActive ? '활성' : '비활성'}\n             </Badge>\n           </div>\n           <p className=\"summary-card__label\">돌봄 로봇</p>\n-          <strong className=\"summary-card__value\">{robot.batteryLevel}%</strong>\n-          <span className=\"summary-card__detail\">\n-            {robot.displayName} · {robot.currentMode === 'IDLE' ? '대기 중' : '돌봄 수행 중'}\n-          </span>\n+          <strong className=\"summary-card__value\">\n+            {robot.currentMode === 'IDLE' ? '돌봄 대기 중' : '돌봄 수행 중'}\n+          </strong>\n+          <span className=\"summary-card__detail\">현재 모드 · {robot.currentMode}</span>\n         </article>\n \n         <article className=\"summary-card summary-card--orange\">\n@@ -163,19 +189,18 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {\n         <article className=\"summary-card summary-card--lavender\">\n           <div className=\"summary-card__topline\">\n             <span className=\"summary-card__icon\" aria-hidden=\"true\">집</span>\n-            <Badge\n-              tone={homeEnvironment.sensorConnectionStatus === 'CONNECTED' ? 'success' : 'neutral'}\n-              dot\n-            >\n-              {homeEnvironment.sensorConnectionStatus === 'CONNECTED' ? '센서 연결' : '연결 끊김'}\n-            </Badge>\n+            {homeEnvironment.lastObservedAt ? (\n+              <Badge tone=\"neutral\">\n+                {formatRelativeTime(homeEnvironment.lastObservedAt)}\n+              </Badge>\n+            ) : null}\n           </div>\n           <p className=\"summary-card__label\">집 안 환경</p>\n           <strong className=\"summary-card__value\">\n             {homeEnvironment.temperatureC ?? '—'}℃\n           </strong>\n           <span className=\"summary-card__detail\">\n-            습도 {homeEnvironment.humidityPercent ?? '—'}% · {homeEnvironment.label}\n+            습도 {homeEnvironment.humidityPercent ?? '—'}% · 로봇 관찰값\n           </span>\n         </article>\n       </section>\n@@ -230,7 +255,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {\n               />\n             </div>\n             <ul className=\"compact-list\">\n-              {medicationResponses.map((response) => (\n+              {medicationStatuses.map(({ response, status }) => (\n                 <li key={response.id}>\n                   <div>\n                     <strong>\n@@ -238,8 +263,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {\n                     </strong>\n                     <span>{timeFormatter.format(new Date(response.scheduledAt))}</span>\n                   </div>\n-                  <Badge tone={medicationStatusTone[response.status]}>\n-                    {medicationStatusLabel[response.status]}\n+                  <Badge tone={medicationStatusTone[status]}>\n+                    {medicationStatusLabel[status]}\n                   </Badge>\n                 </li>\n               ))}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/DashboardPage.tsx",
+      "old_path": "frontend/src/pages/DashboardPage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,143 @@\n+// 서버(fact_candidate) 응답 → FE ConfirmationRequest 매핑.\n+//\n+// 계약: 서버는 fact_candidate 원본 enum/필드를 그대로 내려주고, FE가 이 모듈에서\n+// 화면 표시값(status)·분류(kind)로 변환한다. (P0 필드매핑 문서 A-3 / A-4)\n+// USE_MOCK_API=false 로 실제 API를 붙일 때 HttpBomiService 가 이 함수를 사용한다.\n+\n+import type {\n+  ConfirmationKind,\n+  ConfirmationRequest,\n+  ConfirmationRequestStatus,\n+  CoordinationStatus,\n+  InformationSource,\n+  RiskLevel,\n+  StructuredValue,\n+} from '../../types/domain'\n+\n+// --- 서버 원본 enum (fact_candidate) ---------------------------------------\n+\n+export type FactCandidateStatus =\n+  | 'CAPTURED'\n+  | 'NEEDS_CLARIFICATION'\n+  | 'NEEDS_CONFIRMATION'\n+  | 'COORDINATION_REQUIRED'\n+  | 'CONFIRMED'\n+  | 'MATERIALIZED'\n+  | 'REJECTED'\n+  | 'EXPIRED'\n+\n+export type FactTargetDomain =\n+  | 'PROFILE'\n+  | 'CARE_RELATIONSHIP'\n+  | 'MEMORY'\n+  | 'CARE_RECORD'\n+\n+export type FactOperation = 'CREATE' | 'UPDATE' | 'CANCEL'\n+\n+export type FactSourceType = 'ONBOARDING_ANSWER' | 'CONVERSATION_MESSAGE'\n+\n+// --- 서버 응답 DTO (fact_candidate 컬럼 + 서버 생성 문구) ---------------------\n+// 평평한 형태로, DB 컬럼명을 camelCase 로만 바꿔 미러링한다.\n+// title/summary/question/evidence 는 DB 컬럼이 아니라 서버가 생성하는 표시 문구.\n+\n+export interface FactCandidateDto {\n+  id: string\n+  seniorId: string\n+  targetDomain: FactTargetDomain\n+  factType: string\n+  operation: FactOperation\n+  status: FactCandidateStatus\n+  riskLevel: RiskLevel\n+  coordinationStatus: CoordinationStatus\n+  sourceType: FactSourceType\n+  conversationId?: string | null\n+  sourceMessageId?: string | null\n+  proposedValue: StructuredValue\n+  confirmedValue?: StructuredValue | null\n+  // 충돌(UPDATE) 시 기존 값. 서버가 대상 엔티티의 현재 값을 함께 실어 보낸다.\n+  currentValue?: StructuredValue | null\n+  // 서버 생성 표시 문구\n+  title: string\n+  summary: string\n+  question: string\n+  evidence: string\n+  materializedTargetId?: string | null\n+  createdAt: string\n+  confirmedAt?: string | null\n+  materializedAt?: string | null\n+}\n+\n+// --- A-3: 상태 매핑 --------------------------------------------------------\n+\n+export function mapFactCandidateStatus(\n+  status: FactCandidateStatus,\n+): ConfirmationRequestStatus {\n+  switch (status) {\n+    case 'NEEDS_CLARIFICATION':\n+      return 'REASK_REQUESTED'\n+    case 'CONFIRMED':\n+    case 'MATERIALIZED':\n+      return 'CONFIRMED'\n+    case 'REJECTED':\n+    case 'EXPIRED':\n+      return 'REJECTED'\n+    // CAPTURED / NEEDS_CONFIRMATION / COORDINATION_REQUIRED\n+    // → 보호자 확인 대기. COORDINATION_REQUIRED 는 coordinationStatus 배지로 세부 표시.\n+    default:\n+      return 'PENDING'\n+  }\n+}\n+\n+// --- A-4: 분류(kind) 파생 --------------------------------------------------\n+// fact_type 은 자유 문자열이라 target_domain + fact_type prefix 규칙으로 파생.\n+// ⚠️ FE ConfirmationKind 에는 일반 '복약' 값이 없어, 복약 CREATE 는 임시로 HEALTH 로\n+//    떨어진다. 복약 카테고리가 필요해지면 ConfirmationKind 확장 필요(후속).\n+\n+export function deriveConfirmationKind(\n+  targetDomain: FactTargetDomain,\n+  factType: string,\n+  operation: FactOperation,\n+): ConfirmationKind {\n+  const ft = factType.toUpperCase()\n+\n+  if (targetDomain === 'CARE_RECORD') {\n+    if (ft.startsWith('MEDICATION')) {\n+      return operation === 'UPDATE' ? 'MEDICATION_CONFLICT' : 'HEALTH'\n+    }\n+    if (ft.includes('SCHEDULE') || ft.includes('APPOINTMENT')) {\n+      return 'SCHEDULE'\n+    }\n+    return 'HEALTH'\n+  }\n+\n+  // PROFILE / CARE_RELATIONSHIP / MEMORY → 관심사·선호 계열\n+  return 'INTEREST'\n+}\n+\n+// 온보딩 답변·대화 메시지 모두 AI 가 추출한 후보이므로 표시상 'AI'.\n+const CONFIRMATION_SOURCE: InformationSource = 'AI'\n+\n+// --- 전체 매핑 -------------------------------------------------------------\n+\n+export function mapFactCandidate(dto: FactCandidateDto): ConfirmationRequest {\n+  return {\n+    id: dto.id,\n+    elderId: dto.seniorId,\n+    kind: deriveConfirmationKind(dto.targetDomain, dto.factType, dto.operation),\n+    title: dto.title,\n+    summary: dto.summary,\n+    question: dto.question,\n+    evidence: dto.evidence,\n+    currentValue: dto.currentValue ?? undefined,\n+    proposedValue: dto.proposedValue,\n+    status: mapFactCandidateStatus(dto.status),\n+    riskLevel: dto.riskLevel,\n+    coordinationStatus: dto.coordinationStatus,\n+    source: CONFIRMATION_SOURCE,\n+    sourceConversationId: dto.conversationId ?? undefined,\n+    sourceMessageId: dto.sourceMessageId ?? undefined,\n+    createdAt: dto.createdAt,\n+    resolvedAt: dto.confirmedAt ?? dto.materializedAt ?? undefined,\n+    appliedEntityId: dto.materializedTargetId ?? undefined,\n+  }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "frontend/src/services/mappers/confirmationRequest.ts",
+      "old_path": "frontend/src/services/mappers/confirmationRequest.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,197 @@\n+// 서버(GET /v1/guardian/dashboard, DashboardResponse) → FE HomeDashboardSummary 매핑.\n+// robot/homeEnvironment/medicationResponses 는 필드가 이미 정렬돼 거의 1:1.\n+// schedule 은 FE Schedule 타입이 더 넓어 서버에 없는 필드는 기본값으로 채운다.\n+\n+import type {\n+  ActivitySummary,\n+  HomeDashboardSummary,\n+  HomeEnvironmentSummary,\n+  InformationSource,\n+  MedicationProgress,\n+  MedicationResponse,\n+  MedicationResponseStatus,\n+  RobotMode,\n+  RobotStatus,\n+  Schedule,\n+  ScheduleStatus,\n+  ScheduleType,\n+  StatusLevel,\n+} from '../../types/domain'\n+import { mapFactCandidate, type FactCandidateDto } from './confirmationRequest'\n+\n+// --- 서버 응답 DTO (BE DashboardResponse 미러) -----------------------------\n+\n+interface DashboardElderDto {\n+  id: string\n+  displayName: string\n+  statusLevel: string\n+  statusLabel: string\n+  lastCheckedAt: string\n+}\n+\n+interface DashboardRobotDto {\n+  id: string | null\n+  elderId: string\n+  deviceId?: string | null\n+  currentMode?: string | null\n+  isActive: boolean\n+  ambientTemperatureC?: number | null\n+  ambientHumidityPercent?: number | null\n+  ambientObservedAt?: string | null\n+}\n+\n+interface DashboardEnvDto {\n+  statusLevel: string\n+  label: string\n+  temperatureC?: number | null\n+  humidityPercent?: number | null\n+  lastObservedAt?: string | null\n+}\n+\n+interface DashboardScheduleDto {\n+  id: string\n+  recordType: string\n+  title?: string | null\n+  startsAt?: string | null\n+  endsAt?: string | null\n+  location?: string | null\n+  relatedPersonName?: string | null\n+  status: string\n+}\n+\n+interface DashboardMedResponseDto {\n+  id: string\n+  medicationId?: string | null\n+  medicationScheduleId?: string | null\n+  scheduledAt: string\n+  respondedAt?: string | null\n+  status: string\n+  responseText?: string | null\n+}\n+\n+interface DashboardActivityDto {\n+  id: string\n+  title: string\n+  summary: string\n+  occurredAt: string\n+  source: string\n+  statusLevel: string\n+}\n+\n+export interface DashboardDto {\n+  elder: DashboardElderDto\n+  robot: DashboardRobotDto\n+  homeEnvironment: DashboardEnvDto\n+  todayIncidentCount: number\n+  todaySchedules: DashboardScheduleDto[]\n+  medicationResponses: DashboardMedResponseDto[]\n+  medicationProgress: MedicationProgress\n+  pendingConfirmationCount: number\n+  confirmationRequests: FactCandidateDto[]\n+  recentActivities: DashboardActivityDto[]\n+  generatedAt: string\n+}\n+\n+// --- 매핑 ------------------------------------------------------------------\n+\n+const undef = <T>(value: T | null | undefined): T | undefined =>\n+  value === null || value === undefined ? undefined : value\n+\n+function mapScheduleStatus(status: string): ScheduleStatus {\n+  if (status === 'COMPLETED') return 'COMPLETED'\n+  if (status === 'CANCELLED') return 'CANCELLED'\n+  return 'UPCOMING'\n+}\n+\n+function mapRobot(dto: DashboardRobotDto): RobotStatus {\n+  return {\n+    id: dto.id ?? '',\n+    elderId: dto.elderId,\n+    deviceId: undef(dto.deviceId),\n+    currentMode: (dto.currentMode ?? 'IDLE') as RobotMode,\n+    isActive: dto.isActive,\n+    ambientTemperatureC: undef(dto.ambientTemperatureC),\n+    ambientHumidityPercent: undef(dto.ambientHumidityPercent),\n+    ambientObservedAt: undef(dto.ambientObservedAt),\n+  }\n+}\n+\n+function mapEnv(dto: DashboardEnvDto): HomeEnvironmentSummary {\n+  return {\n+    statusLevel: dto.statusLevel as StatusLevel,\n+    label: dto.label,\n+    temperatureC: undef(dto.temperatureC),\n+    humidityPercent: undef(dto.humidityPercent),\n+    lastObservedAt: undef(dto.lastObservedAt),\n+  }\n+}\n+\n+function mapSchedule(dto: DashboardScheduleDto, elderId: string): Schedule {\n+  const startsAt = dto.startsAt ?? ''\n+  return {\n+    id: dto.id,\n+    elderId,\n+    recordType: dto.recordType as ScheduleType,\n+    title: dto.title ?? '',\n+    startsAt,\n+    endsAt: undef(dto.endsAt),\n+    location: undef(dto.location),\n+    relatedPersonName: undef(dto.relatedPersonName),\n+    status: mapScheduleStatus(dto.status),\n+    reminderEnabled: false,\n+    reminderLeadMinutes: 0,\n+    followUpEnabled: false,\n+    sourceType: 'GUARDIAN',\n+    verificationStatus: 'GUARDIAN_CONFIRMED',\n+    createdAt: startsAt,\n+    updatedAt: startsAt,\n+  }\n+}\n+\n+function mapMedicationResponse(dto: DashboardMedResponseDto): MedicationResponse {\n+  return {\n+    id: dto.id,\n+    medicationId: dto.medicationId ?? '',\n+    medicationScheduleId: dto.medicationScheduleId ?? '',\n+    scheduledAt: dto.scheduledAt,\n+    respondedAt: undef(dto.respondedAt),\n+    status: dto.status as MedicationResponseStatus,\n+    responseText: undef(dto.responseText),\n+  }\n+}\n+\n+function mapActivity(dto: DashboardActivityDto, elderId: string): ActivitySummary {\n+  return {\n+    id: dto.id,\n+    elderId,\n+    title: dto.title,\n+    summary: dto.summary,\n+    occurredAt: dto.occurredAt,\n+    source: dto.source as InformationSource,\n+    statusLevel: dto.statusLevel as StatusLevel,\n+  }\n+}\n+\n+export function mapDashboard(dto: DashboardDto): HomeDashboardSummary {\n+  const elderId = dto.elder.id\n+  return {\n+    elder: {\n+      id: dto.elder.id,\n+      displayName: dto.elder.displayName,\n+      statusLevel: dto.elder.statusLevel as StatusLevel,\n+      statusLabel: dto.elder.statusLabel,\n+      lastCheckedAt: dto.elder.lastCheckedAt,\n+    },\n+    robot: mapRobot(dto.robot),\n+    todayIncidentCount: dto.todayIncidentCount,\n+    homeEnvironment: mapEnv(dto.homeEnvironment),\n+    todaySchedules: dto.todaySchedules.map((s) => mapSchedule(s, elderId)),\n+    medications: [],\n+    medicationResponses: dto.medicationResponses.map(mapMedicationResponse),\n+    medicationProgress: dto.medicationProgress,\n+    pendingConfirmationCount: dto.pendingConfirmationCount,\n+    confirmationRequests: dto.confirmationRequests.map(mapFactCandidate),\n+    recentActivities: dto.recentActivities.map((a) => mapActivity(a, elderId)),\n+    generatedAt: dto.generatedAt,\n+  }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "frontend/src/services/mappers/dashboard.ts",
+      "old_path": "frontend/src/services/mappers/dashboard.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -9,6 +9,12 @@ import {\n   mockRobotStatus,\n   mockSchedules,\n } from \"../mocks/data\";\n+import { httpGet, httpPost } from \"./http\";\n+import { mapDashboard, type DashboardDto } from \"./mappers/dashboard\";\n+import {\n+  mapFactCandidate,\n+  type FactCandidateDto,\n+} from \"./mappers/confirmationRequest\";\n import type {\n   ActivitySummary,\n   ConfirmationRequest,\n@@ -342,7 +348,7 @@ class MockBomiService implements BomiService {\n         source: \"AI\",\n         sourceConversationId: request.sourceConversationId,\n         sourceMessageId: request.sourceMessageId,\n-        confidence: request.confidence,\n+        confidence: 1,\n         verificationStatus: \"GUARDIAN_CONFIRMED\",\n         lifecycleStatus: \"ACTIVE\",\n         visibility: \"SHARED_WITH_GUARDIANS\",\n@@ -1051,4 +1057,59 @@ class MockBomiService implements BomiService {\n   }\n }\n \n-export const bomiService: BomiService = new MockBomiService();\n+/**\n+ * 실제 API 연동 서비스. P0 두 화면(대시보드·확인요청)만 실제 서버를 호출하고,\n+ * 아직 백엔드가 없는 나머지(프로필·복약·일정 등)는 MockBomiService 동작을 그대로 상속한다.\n+ */\n+class HttpBomiService extends MockBomiService {\n+  async getDashboard(): Promise<HomeDashboardSummary> {\n+    const dto = await httpGet<DashboardDto>(API_ENDPOINTS.dashboard);\n+    return mapDashboard(dto);\n+  }\n+\n+  async getConfirmationRequests(): Promise<ConfirmationRequest[]> {\n+    const dtos = await httpGet<FactCandidateDto[]>(\n+      API_ENDPOINTS.confirmationRequests,\n+    );\n+    return dtos.map(mapFactCandidate);\n+  }\n+\n+  async resolveConfirmationRequest(\n+    id: string,\n+    resolution: ConfirmationResolution,\n+    options?: {\n+      editedValue?: StructuredValue;\n+      note?: string;\n+    },\n+  ): Promise<ConfirmationRequest> {\n+    const dto = await httpPost<FactCandidateDto>(\n+      `${API_ENDPOINTS.confirmationRequests}/${id}/resolve`,\n+      {\n+        resolution,\n+        editedValue: options?.editedValue,\n+        note: options?.note,\n+      },\n+    );\n+    return mapFactCandidate(dto);\n+  }\n+\n+  async undoConfirmationResolution(id: string): Promise<ConfirmationRequest> {\n+    const dto = await httpPost<FactCandidateDto>(\n+      `${API_ENDPOINTS.confirmationRequests}/${id}/undo`,\n+    );\n+    return mapFactCandidate(dto);\n+  }\n+\n+  async getInitialData(): Promise<BomiInitialData> {\n+    const base = await super.getInitialData();\n+    const [dashboard, confirmationRequests] = await Promise.all([\n+      this.getDashboard(),\n+      this.getConfirmationRequests(),\n+    ]);\n+    return { ...base, dashboard, confirmationRequests };\n+  }\n+}\n+\n+export const bomiService: BomiService = USE_MOCK_API\n+  ? new MockBomiService()\n+  : new HttpBomiService();\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/services/bomiService.ts",
+      "old_path": "frontend/src/services/bomiService.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,34 @@\n+// 실제 API 호출용 fetch 래퍼. USE_MOCK_API=false 일 때 HttpBomiService 가 사용한다.\n+\n+async function parseJson<T>(res: Response): Promise<T> {\n+  if (!res.ok) {\n+    let detail = ''\n+    try {\n+      detail = await res.text()\n+    } catch {\n+      detail = ''\n+    }\n+    throw new Error(`요청 실패 (${res.status})${detail ? `: ${detail}` : ''}`)\n+  }\n+  return (await res.json()) as T\n+}\n+\n+export async function httpGet<T>(url: string): Promise<T> {\n+  const res = await fetch(url, {\n+    method: 'GET',\n+    headers: { Accept: 'application/json' },\n+  })\n+  return parseJson<T>(res)\n+}\n+\n+export async function httpPost<T>(url: string, body?: unknown): Promise<T> {\n+  const res = await fetch(url, {\n+    method: 'POST',\n+    headers: {\n+      'Content-Type': 'application/json',\n+      Accept: 'application/json',\n+    },\n+    body: JSON.stringify(body ?? {}),\n+  })\n+  return parseJson<T>(res)\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "frontend/src/services/http.ts",
+      "old_path": "frontend/src/services/http.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -436,6 +436,23 @@ export type ConfirmationRequestStatus =\n   (typeof CONFIRMATION_REQUEST_STATUSES)[number];\n \n export type ConfirmationResolution = \"CONFIRM\" | \"EDIT\" | \"REJECT\" | \"REASK\";\n+\n+export const RISK_LEVELS = [\"NORMAL\", \"SENSITIVE\", \"HIGH\"] as const;\n+export type RiskLevel = (typeof RISK_LEVELS)[number];\n+\n+export const COORDINATION_STATUSES = [\n+  \"NOT_REQUIRED\",\n+  \"COORDINATION_REQUIRED\",\n+  \"WAITING_PRIMARY_GUARDIAN\",\n+  \"WAITING_SENIOR\",\n+  \"AGREED\",\n+  \"DISAGREED\",\n+  \"SENIOR_UNREACHABLE\",\n+  \"GUARDIAN_OVERRIDE_CONFIRMED\",\n+  \"COMPLETED\",\n+] as const;\n+export type CoordinationStatus = (typeof COORDINATION_STATUSES)[number];\n+\n export type StructuredValue =\n   | string\n   | number\n@@ -455,10 +472,11 @@ export interface ConfirmationRequest {\n   currentValue?: StructuredValue;\n   proposedValue: StructuredValue;\n   status: ConfirmationRequestStatus;\n+  riskLevel: RiskLevel;\n+  coordinationStatus: CoordinationStatus;\n   source: InformationSource;\n   sourceConversationId?: string;\n   sourceMessageId?: string;\n-  confidence: number;\n   createdAt: string;\n   resolvedAt?: string;\n   resolutionNote?: string;\n@@ -482,18 +500,12 @@ export interface ActivitySummary {\n export interface RobotStatus {\n   id: string;\n   elderId: string;\n-  serialNumber: string;\n-  displayName: string;\n-  registrationStatus: RobotRegistrationStatus;\n-  connectionStatus: RobotConnectionStatus;\n+  deviceId?: string;\n   currentMode: RobotMode;\n-  batteryLevel: number;\n-  lastSeenAt: string;\n+  isActive: boolean;\n   ambientTemperatureC?: number;\n   ambientHumidityPercent?: number;\n   ambientObservedAt?: string;\n-  ambientSensorCode?: string;\n-  sensorConnectionStatus: SensorConnectionStatus;\n }\n \n export interface HomeEnvironmentSummary {\n@@ -501,7 +513,6 @@ export interface HomeEnvironmentSummary {\n   label: string;\n   temperatureC?: number;\n   humidityPercent?: number;\n-  sensorConnectionStatus: SensorConnectionStatus;\n   lastObservedAt?: string;\n }\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/types/domain.ts",
+      "old_path": "frontend/src/types/domain.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -65,10 +65,8 @@ function App() {\n   const pendingConfirmationCount = confirmationRequests.filter(\n     (request) => request.status === 'PENDING',\n   ).length\n-  const robotOnline = dashboard?.robot.connectionStatus === 'ONLINE'\n-  const sensorConnected =\n-    dashboard?.homeEnvironment.sensorConnectionStatus === 'CONNECTED'\n-  const systemNormal = robotOnline && sensorConnected\n+  const robotActive = dashboard?.robot.isActive ?? false\n+  const systemNormal = robotActive\n \n   return (\n     <AppLayout\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/App.tsx",
+      "old_path": "frontend/src/App.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -9,6 +9,16 @@ COPY index.html ./\n COPY tsconfig*.json ./\n COPY vite.config.ts ./\n COPY src ./src\n+\n+# 빌드 시점에 Vite 환경변수를 주입한다(Vite는 빌드 때 값을 번들에 박음).\n+# 운영 기본값: 실제 API 사용. 같은 도메인에서 Nginx가 /api·/ws를 백엔드로 프록시.\n+ARG VITE_USE_MOCK_API=false\n+ARG VITE_API_BASE_URL=/api\n+ARG VITE_WS_URL=/ws\n+ENV VITE_USE_MOCK_API=$VITE_USE_MOCK_API \\\n+    VITE_API_BASE_URL=$VITE_API_BASE_URL \\\n+    VITE_WS_URL=$VITE_WS_URL\n+\n RUN npm run build\n \n FROM nginx:1.30.4-alpine\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/Dockerfile",
+      "old_path": "frontend/Dockerfile",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -6,6 +6,13 @@ export default defineConfig({\n   server: {\n     host: '0.0.0.0',\n     port: 5173,\n+    // 개발 중 /api 요청을 백엔드(8080)로 프록시 → CORS 없이 실제 API 연동.\n+    proxy: {\n+      '/api': {\n+        target: process.env.VITE_PROXY_TARGET ?? 'http://localhost:8080',\n+        changeOrigin: true,\n+      },\n+    },\n   },\n   preview: {\n     host: '0.0.0.0',\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/vite.config.ts",
+      "old_path": "frontend/vite.config.ts",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "8cef0a9386f33dcadd51be16e077ab47d0c0537b",
+  "id": 2115581,
+  "merge_request_id": 917274,
+  "patch_id_sha": "b4a365133f448c1b6fa8021611517ad5086cf487",
+  "real_size": "11",
+  "start_commit_sha": "6f46ea90a0083d733636d66ef639fb9e29e9ce4c",
+  "state": "collected"
+}

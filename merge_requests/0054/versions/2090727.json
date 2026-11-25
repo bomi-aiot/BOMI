@@ -1,0 +1,33 @@
+{
+  "base_commit_sha": "6748aaf3624846da7603e21b4d6766a0700a140d",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T20:52:34.000+09:00",
+      "committed_date": "2026-07-26T20:52:34.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T20:52:34.000+09:00",
+      "extended_trailers": {},
+      "id": "8745ea32d5a899acb1b8ef880009cd6023c355a8",
+      "message": "feat : SLAM simulation 패키지 골격 생성\n",
+      "parent_ids": [
+        "6748aaf3624846da7603e21b4d6766a0700a140d"
+      ],
+      "short_id": "8745ea32",
+      "title": "feat : SLAM simulation 패키지 골격 생성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8745ea32d5a899acb1b8ef880009cd6023c355a8"
+    }
+  ],
+  "created_at": "2026-07-26T20:54:21.307+09:00",
+  "diffs": [],
+  "head_commit_sha": "8745ea32d5a899acb1b8ef880009cd6023c355a8",
+  "id": 2090727,
+  "merge_request_id": 908759,
+  "patch_id_sha": "64b5baacd4103a0719d0f346ab3992d76d4137a1",
+  "real_size": "18",
+  "start_commit_sha": "6748aaf3624846da7603e21b4d6766a0700a140d",
+  "state": "without_files"
+}

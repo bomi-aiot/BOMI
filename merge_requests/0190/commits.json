@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-04T13:43:10.000+09:00",
+    "committed_date": "2026-08-04T13:43:10.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-04T13:43:10.000+09:00",
+    "extended_trailers": {},
+    "id": "a408562f0693da0c0c19d5740233e01c588a9ee3",
+    "message": "[BE](infra) S15P11E102-310 가디언 채널과 Swagger 쓰기 노출을 막는다 — 무인증 DELETE 한 번으로 복약 스케줄이 지워지던 문을 닫는다\n\n- springdoc supported-submit-methods 를 GET 하나로 제한한다. Try it out 의\n  실행(Execute) 버튼이 쓰기 메서드에서 사라지고, 오퍼레이션 문서 자체는\n  그대로 남는다.\n- nginx 에 /api/v1/{guardian,memories,care-records,confirmation-requests,elders}\n  전용 location 을 추가해 auth_basic 을 건다. 로봇 채널(robot/seniors)은\n  기존 캐치올을 그대로 타며 307 의 별도 메커니즘을 따른다.\n- htpasswd 파일은 저장소에 두지 않고 compose.prod.yml 이 필수 환경변수로\n  마운트한다. deploy-common.sh 에 절대경로 검증을 추가해\n  ComposeEnvironmentPassthroughTest 의 가드를 통과시킨다.\n- infra/README.md 에 생성·마운트 확인·curl 검증 절차를 남긴다. 세션/로그인\n  기반의 진짜 가디언 인증은 범위 밖이며 이번 변경은 단기 완화다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427"
+    ],
+    "short_id": "a408562f",
+    "title": "[BE](infra) S15P11E102-310 가디언 채널과 Swagger 쓰기 노출을 막는다 — 무인증 DELETE 한 번으로 복약 스케줄이 지워지던 문을 닫는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a408562f0693da0c0c19d5740233e01c588a9ee3"
+  }
+]

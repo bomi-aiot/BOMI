@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-07T16:16:27.000+09:00",
+    "committed_date": "2026-08-07T16:16:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-07T16:16:27.000+09:00",
+    "extended_trailers": {},
+    "id": "0fa4a1d1983bd99b07b6cb7573487f548b6e070a",
+    "message": "Merge branch 'hothix2' into 'fe-develop'\n\nFrontend 실제 db 데이터로 수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!260",
+    "parent_ids": [
+      "cf87fd54303ca0ce292dbe5da957ece7cefc9cf7",
+      "07413a99f9e18e8f4177c290a204aca9bfb32371"
+    ],
+    "short_id": "0fa4a1d1",
+    "title": "Merge branch 'hothix2' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0fa4a1d1983bd99b07b6cb7573487f548b6e070a"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-07T16:16:27.000+09:00",
+    "committed_date": "2026-08-07T16:16:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-07T16:16:27.000+09:00",
+    "extended_trailers": {},
+    "id": "07413a99f9e18e8f4177c290a204aca9bfb32371",
+    "message": "Frontend 실제 db 데이터로 수정\n",
+    "parent_ids": [
+      "cf87fd54303ca0ce292dbe5da957ece7cefc9cf7"
+    ],
+    "short_id": "07413a99",
+    "title": "Frontend 실제 db 데이터로 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/07413a99f9e18e8f4177c290a204aca9bfb32371"
+  }
+]

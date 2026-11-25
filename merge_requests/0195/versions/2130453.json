@@ -1,0 +1,90 @@
+{
+  "base_commit_sha": "69548bf63176e117b60fc31b7c85b1164491c168",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T03:59:29.000+09:00",
+      "committed_date": "2026-08-05T03:59:29.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T03:59:29.000+09:00",
+      "extended_trailers": {},
+      "id": "2ed15ff096077fd0c50f23201dda0623a8577549",
+      "message": "[BE](schema) S15P11E102-261 기상·취침 시각과 만성 통증 부위·단골 병원을 개인값으로 채운다 — 개인차가 있어야 할 값이 전역 상수이거나 없던 문제를 닫는다\n\nV11 마이그레이션으로 app_user.wake_time·sleep_time·chronic_pain_area·\npreferred_hospital(전부 nullable) 을 추가한다. 만성 통증 부위와 단골 병원은\ncare_record 대신 app_user 의 단순 문자열 컬럼으로 둔다 —\nOnboardingMaterializer 가 아직 care_record 쓰기 경로를 갖지 못한 문제\n(S15P11E102-258) 에 걸리지 않고 이 티켓 하나로 끝내기 위해서다.\nchronic_pain_area 는 응급 판정(triage)에 절대 쓰지 않는다는 제약을 컬럼\n주석과 엔티티 문서에 명시했다 — 실제 판정 로직을 읽지 않게 고정하는\n회귀 테스트는 robot/ai_chat(AI 라인) 몫이라 이 브랜치 범위 밖이다.\n\nConversationContextResponse.SeniorProfile 에 네 필드를 추가하고\nbuildProfile() 에서 채운다. 값이 없으면 해당 줄만 조용히 빠지고 오류가\n나지 않는다(CLAUDE.md §8). 온보딩 질문 세트에 WAKE_TIME·SLEEP_TIME\n(PERSONALIZATION_CONSENT 게이트, 비민감)·CHRONIC_PAIN_AREA·\nPREFERRED_HOSPITAL(HEALTH_DATA_CONSENT 게이트, 민감+확인 필수이지만\napp_user 대상이라 확정 즉시 반영) 을 추가하고 OnboardingMaterializer 에\n분기를 더한다. validate-column-definition.py 의 required_codes, 컬럼정의서\nCSV 스냅샷(columns.csv), FlywayMigrationValidationTest 의 기대 버전 목록에\n\"11\" 을 반영한다.\n\n루틴 베이스라인(평소 패턴 학습) 자체는 이 티켓 범위 밖이다 — 컬럼만 채우고\n필터 구현은 남겨 둔다(jobs/ticks.py 의 기존 주석대로).\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "866199727444865f025b4a4b3380c35fc442fd12"
+      ],
+      "short_id": "2ed15ff0",
+      "title": "[BE](schema) S15P11E102-261 기상·취침 시각과 만성 통증 부위·단골 병원을 개인값으로 채운다 — 개인차가 있어야 할 값이 전역 상수이거나 없던 문제를 닫는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2ed15ff096077fd0c50f23201dda0623a8577549"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T03:41:18.000+09:00",
+      "committed_date": "2026-08-05T03:41:18.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T03:41:18.000+09:00",
+      "extended_trailers": {},
+      "id": "866199727444865f025b4a4b3380c35fc442fd12",
+      "message": "[BE](schema) S15P11E102-260 known_person 테이블을 신설한다 — 회피 대상 안전장치를 처음으로 작동시킨다\n\nV10 마이그레이션으로 known_person(이름·관계·is_deceased·동거 여부 등)을 신설하고,\nConversationContextService.extractAvoidTopics 의 권위를 conversation_preferences\njsonb 의 avoid_topics 문자열 목록에서 known_person 조회로 옮긴다. is_deceased 는\nTRUE/FALSE/NULL 세 값을 구분하며 NULL(모름)도 TRUE 와 동일하게 회피 대상으로\n취급한다. jsonb 경로는 known_person 이 전혀 없을 때만 쓰는 호환 폴백으로 남는다.\n\n보호자 앱용 명부 CRUD API(KnownPersonController/Service)를 추가한다 — 화면(FE)은\n별도 티켓(S15P11E102-327)이 맡는다. 김순자 시드에 사망 가족 1명(박정호)·생존\n가족 1명(김민수)을 추가해 \"말하지 않을 주제\" 섹션이 실제로 채워지는 경로를\n만든다. 컬럼정의서 스냅샷(tables.csv, 14→15)과 mvp-erd.md 를 갱신한다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a"
+      ],
+      "short_id": "86619972",
+      "title": "[BE](schema) S15P11E102-260 known_person 테이블을 신설한다 — 회피 대상 안전장치를 처음으로 작동시킨다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/866199727444865f025b4a4b3380c35fc442fd12"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T03:16:14.000+09:00",
+      "committed_date": "2026-08-05T03:16:14.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T03:16:14.000+09:00",
+      "extended_trailers": {},
+      "id": "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a",
+      "message": "[BE](schema) S15P11E102-259 생년월일과 질환을 대화 문맥에 싣는다 — 프롬프트가 찾던 두 칸을 서버가 채운다\n\nrecord_type 이름표 오타부터 고친다: ConversationContextService 만\n\"CONDITION\"·\"SCHEDULE\" 이라는 존재하지 않는 값을 찾고 있었다(실제 값은\nHEALTH_CONDITION·PERSONAL_SCHEDULE). record_type 이 raw String 이라 컴파일러가\n막지 못했고 결과가 항상 0건이라 오류도 없었다.\n\nV9 마이그레이션으로 app_user.birth_date(nullable) 를 추가하고, 나이는 저장하지\n않고 조회 시점에 계산한다. ConversationContextResponse.SeniorProfile 에 age·\nconditions 를 추가했다 — conditions 는 동의된 HEALTH_CONDITION care_record 를\n정확 조회로 싣는다(CLAUDE.md §8, 벡터 검색 아님). 생년월일이 없으면 age 는\nnull 이고 오류는 나지 않는다.\n\n온보딩 질문 세트에 BIRTH_DATE(개인화 동의 게이트, 비민감, PREFERRED_NAME 과\n같은 모양)를 추가하고 OnboardingMaterializer 에 분기를 더했다.\nvalidate-column-definition.py 의 required_codes 와 컬럼정의서 CSV 스냅샷\n(257 이 만든 columns.csv)에도 이번 스키마 변경분을 반영했다.\nFlywayMigrationValidationTest 의 기대 버전 목록에 \"9\" 를 추가했다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "eab018e55b6b9451d7e08db3eb10136caf8ecbe9"
+      ],
+      "short_id": "5a8c1e6a",
+      "title": "[BE](schema) S15P11E102-259 생년월일과 질환을 대화 문맥에 싣는다 — 프롬프트가 찾던 두 칸을 서버가 채운다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T02:51:48.000+09:00",
+      "committed_date": "2026-08-05T02:51:48.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T02:51:48.000+09:00",
+      "extended_trailers": {},
+      "id": "eab018e55b6b9451d7e08db3eb10136caf8ecbe9",
+      "message": "[BE](docs) S15P11E102-257 컬럼정의서 스냅샷 CSV를 실제 스키마와 맞춘다 — 문지기 티켓의 1단계\n\nCSV(tables.csv, columns.csv)를 V1~V8 실제 마이그레이션 기준으로 정정한다.\ntables.csv에 occupancy_event(V3)·daily_activity_metric(V4) 2개 테이블을 추가해\n14개로 맞추고, columns.csv의 app_user에 quiet_hours_start/end·home_latitude/\nlongitude(V2) 4개 컬럼을 추가한다.\n\nxlsx 원본은 이 MR 범위 밖이다(전용 도구 없이 편집하면 깨질 위험이 커서 사람이\n별도로 처리한다). export-column-definition-csv.py는 xlsx→CSV 단방향이라\nxlsx를 고치지 않는 한 되돌려 쓰므로 실행하지 않았고, validate-column-\ndefinition.py는 CSV를 xlsx 파생값과 항상 비교하므로 xlsx가 갱신되기 전까지는\ntables.csv·columns.csv 불일치가 남는다 — 이는 알려진 상태이며 MR 본문에 기록한다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "69548bf63176e117b60fc31b7c85b1164491c168"
+      ],
+      "short_id": "eab018e5",
+      "title": "[BE](docs) S15P11E102-257 컬럼정의서 스냅샷 CSV를 실제 스키마와 맞춘다 — 문지기 티켓의 1단계",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/eab018e55b6b9451d7e08db3eb10136caf8ecbe9"
+    }
+  ],
+  "created_at": "2026-08-05T09:04:40.841+09:00",
+  "diffs": [],
+  "head_commit_sha": "2ed15ff096077fd0c50f23201dda0623a8577549",
+  "id": 2130453,
+  "merge_request_id": 922267,
+  "patch_id_sha": "81f57fe704ae3d132b7f751cec2a6cbb97ede21b",
+  "real_size": "27",
+  "start_commit_sha": "46e1aae6221273fc9d3faad1c38bdefa24037450",
+  "state": "without_files"
+}

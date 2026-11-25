@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-26T23:42:14.007+09:00",
+  "description": "## 📌 작업 내용\n\n- Spring Integration MQTT 기반 Backend 구독·발행 스켈레톤을 추가했습니다.\n- MQTT 연결 설정, QoS 1 수신, 수동 ACK, 공통 Envelope 파싱, Robot 명령 발행 포트를 구성했습니다.\n- 운영 인프라가 준비되지 않은 환경에서는 자동 연결되지 않도록 `MQTT_ENABLED=false`를 기본값으로 설정했습니다.\n\n## 🔍 주요 변경 사항\n\n### MQTT 연결 및 구독\n\n- `bomi/v1/robot/+/events` 토픽을 QoS 1로 구독합니다.\n- `eventId`, `type`, `occurredAt`, `source`, `payload` 공통 Envelope를 파싱합니다.\n- 파싱과 디스패치가 성공한 경우에만 수동 ACK하고, 실패하면 예외를 전파해 ACK하지 않습니다.\n- Backend 인스턴스별 MQTT client ID와 연결 옵션을 환경변수로 설정할 수 있습니다.\n\n### Robot 명령 발행\n\n- `RobotCommandPublisher` 포트와 Spring Integration 기반 구현체를 추가했습니다.\n- `bomi/v1/robot/{robotId}/commands` 토픽으로 QoS 1, retain=false 명령을 발행합니다.\n- `commandId`, `type`, `issuedAt`, `expiresAt`, `scenarioId`, `payload` 구조를 사용합니다.\n\n### 토픽 및 메시지 예시\n\n구독 토픽: `bomi/v1/robot/+/events`\n\n발행 토픽: `bomi/v1/robot/{robotId}/commands`\n\n```json\n{\n  \"commandId\": \"cmd-01J...\",\n  \"type\": \"NAVIGATE\",\n  \"issuedAt\": \"2026-07-26T14:00:00Z\",\n  \"expiresAt\": \"2026-07-26T14:05:00Z\",\n  \"scenarioId\": \"7b78d9f8-...\",\n  \"payload\": {\n    \"waypointId\": \"living-room\"\n  }\n}\n```\n\n### 설정 및 문서\n\n- MQTT 환경변수와 로컬 활성화 방법을 Backend README에 추가했습니다.\n- 현재 운영 Compose 네트워크와 Mosquitto ACL에 필요한 후속 설정을 명시했습니다.\n\n## 🧪 테스트 내용\n\n검증 환경:\n\n- Eclipse Temurin JDK `17.0.19+10`\n- Spring Integration MQTT `6.4.5`\n- Eclipse Paho `1.2.5`\n\n- [x] `git diff --check be-develop...HEAD`\n- [x] `./gradlew clean bootJar`\n- [x] MQTT 단위 테스트 19개 통과\n- [x] MQTT 및 기존 주요 테스트 25개 통과\n- [x] MQTT 비활성화 기본값과 조건부 Bean 구성 확인\n- [x] 정상 메시지 수동 ACK 및 파싱 실패 시 미ACK 경로 확인\n- [x] Robot 명령 토픽·QoS·retain·JSON 발행 구조 확인\n- [ ] `./gradlew test` 전체 통과\n\n전체 테스트는 29개 중 2개가 실패했습니다. 실패 항목은 기존 `OpenApiDocumentationTest`의 정적 OpenAPI URL 개수 및 `/v3/api-docs` 기대값 불일치입니다. MQTT 변경으로 추가된 테스트는 모두 통과했지만, Ready 전환 전 전체 테스트 처리 방침 확인이 필요합니다.\n\n현재 환경에 Docker/Mosquitto가 없어 실제 브로커 연결·재연결 통합 테스트는 수행하지 못했습니다. MQTT를 활성화하고 닫힌 브로커 포트로 실행했을 때 애플리케이션은 시작되며 `/actuator/health`가 `UP`을 반환하는 것을 확인했습니다.\n\n## 📷 스크린샷\n\n- Backend MQTT 스켈레톤 작업으로 화면 변경이 없습니다.\n\n## ✅ 리뷰 요청 사항\n\n1. 공통 Envelope 검증 범위와 이벤트 타입별 Payload 검증을 이번 스켈레톤에 포함할지 확인 부탁드립니다.\n2. 현재 디스패처는 확장 지점만 제공하고 로그 후 ACK하므로, 실제 핸들러·영속화가 연결되기 전 MQTT 활성화를 금지하는 정책이 적절한지 확인 부탁드립니다.\n3. 브로커 연결 실패를 Actuator Health 또는 Readiness에 반영할 범위를 확인 부탁드립니다.\n4. `RobotCommand`의 범용 Map Payload를 타입별 DTO로 분리할 시점을 확인 부탁드립니다.\n5. 운영 Compose 네트워크와 Mosquitto ACL 변경을 별도 Infra 작업으로 진행하는 것이 적절한지 확인 부탁드립니다.\n\n## 📝 참고 사항\n\n- 이 MR은 운영 활성화 완료본이 아니라 구독·발행 스켈레톤을 제공하는 Draft MR입니다.\n- `MQTT_ENABLED` 기본값은 `false`입니다.\n- 운영 활성화 전 실제 이벤트 핸들러 또는 영속화 경계, 타입별 Payload 검증, MQTT 연결 상태 헬스 체크, 실브로커 통합 테스트, 운영 네트워크와 ACL 보완이 필요합니다.\n- 민감정보가 포함되지 않았으며 관련 README와 영향 범위를 확인했습니다.\n\nCloses S15P11E102-130",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 908803,
+  "iid": 60,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "09ee5398f8f42c005bc91b06621485280022b9ba",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-27T09:36:36.254+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-26T23:42:15.624+09:00",
+  "project_id": 1373900,
+  "reference": "!60",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!60",
+    "relative": "!60",
+    "short": "!60"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "16f1881133065316a94867d580c9b50022c0dab9",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-130-be-mqtt-구독-및-발행-스켈레톤-코드-작성",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "453dc8e0c1bfa3351360e5df1330d687c680bc1d",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 7,
+    "count": 8
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](MQTT) S15P11E102-130 MQTT 구독 및 발행 스켈레톤 코드 작성",
+  "updated_at": "2026-07-27T09:36:36.461+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/60",
+  "work_in_progress": false
+}

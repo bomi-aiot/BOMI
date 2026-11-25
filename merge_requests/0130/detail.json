@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "20",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-02T15:02:52.959+09:00",
+  "description": "## **작업 내용**\n\n227이 만든 계약 API를 로봇 대화로 연결했습니다. 이 흐름의 설계는 **\"무엇을 LLM에게 맡기지 않는가\"** 이고, 그 경계가 이 티켓의 핵심입니다.\n\n| **판정** | **누가** | **왜** |\n|--------|--------|-------|\n| 질문 문장 | **계약** (`robotPrompt` 그대로) | 다듬으면 앱 화면의 문장과 달라집니다. 동의 문구라면 계약 위반 |\n| 동의 예/아니오 | **규칙** | 모델에게 물으면 \"동의한 것으로 보인다\"가 되고 재현되지 않습니다 |\n| 복창 확인 | **규칙** | 같은 이유 |\n| 필드명 → 사람의 질문 | LLM | `\"dose\"`를 소리내어 읽으면 돌봄 로봇이 아니라 서식입니다 |\n| 발화 → 값 추출 | LLM | 턴당 생성 호출 1회 예산 안에서 |\n\n| **모듈** | **변경** |\n|--------|--------|\n| `backend_client/contract_client.py` | **신규** — 227 호출 |\n| `graph/contract_dialogue.py` | **신규** — 확인 판정 규칙 |\n| `prompts/templates/contract_{question,extract}.md` | **신규** |\n| `graph/handlers.py` | `handle_onboarding`·`handle_clarification` 구현 |\n| `graph/context.py` | 어르신이 물은 턴은 가로채지 않는 규칙 |\n| `jobs/ticks.py` | `contract_tick` — 한 대화에 후보 하나 |\n| `config.py` | `ROBOT_ID` |\n\n---\n\n## **리뷰에서 꼭 봐주실 것**\n\n### **1. 🔴 오프라인이면 아무것도 하지 않습니다 — 문맥 조회와 정반대**\n\n`context_client`는 실패해도 예외를 던지지 않고 캐시로 내려갑니다. 네트워크가 끊겼다고 로봇이 벙어리가 되면 안 되기 때문입니다.\n\n**`contract_client`는 반대로 예외를 올립니다.**\n\n> 계약을 서버가 강제하는데 서버에 못 닿으면 계약이 없는 상태입니다. 그 상태로 민감정보를 물으면 안 됩니다. 캐시된 질문을 되풀이하면 이미 답한 것을 또 묻고, **문구가 바뀐 동의를 옛 문구로 받게 됩니다.**\n\n온보딩과 재질의는 미뤄도 되는 일입니다. 침묵 사다리나 T1과 다릅니다 — 저것들은 네트워크가 없을 때가 가장 중요한 순간이고, 이것은 다음 기회에 하면 됩니다.\n\n`None`(물을 것 없음)과 예외(못 닿음)를 구분한 것도 같은 이유입니다. 합치면 \"오프라인이라 안 물었다\"와 \"물을 게 없어서 안 물었다\"가 구분되지 않고, 온보딩이 왜 진행되지 않는지 아무도 모르게 됩니다.\n\n### **2. 🔴 테스트가 잡은 오탐 2건 — 동의 판정에서는 치명적입니다**\n\n**(1) `\"네\"`를 부분 문자열로 찾으면 `\"좋네\"`, `\"약이 참 많네\"`가 전부 동의입니다.**\n\n`\"오늘 날씨가 참 좋네\"  →  True   ❌`\n\n한 글자 표지는 **낱말이 통째로 같을 때만** 인정하도록 고쳤습니다.\n\n**(2) `\"그래\"`가 `\"그래서 어제 병원에 갔는데…\"`에 걸렸습니다.**\n\n부분 일치는 짧은 발화(20자)에서만 인정합니다. 실제 확인 응답은 짧고, 길게 말하고 있다면 확인이 아니라 다른 이야기입니다.\n\n두 글자 이상에 부분 일치를 남긴 이유는 한국어 어미 변화입니다 — `\"아니\"`가 `\"아니요\"`를, `\"모르겠\"`이 `\"모르겠어요\"`를 잡아야 하는데 변화형을 전부 나열할 수는 없습니다.\n\n### **3. 🔴 압축 워크스루가 잡은 결함 2건 — 유닛 테스트는 못 잡았습니다**\n\n**(1) 로봇이 어르신에게 `\"GRANTED. 이렇게 맞을까요?\"`라고 말했습니다.**\n\n동의 질문은 이미 명확한 예/아니오 질문이고 어르신은 그것을 듣고 답했습니다. 값을 복창하면 **내부 코드값을 읽어주는 것**이고(§17.9 위반) 확인에 아무것도 보태지 않습니다. → 동의 답변은 그 자체가 명시적 확인으로 제출합니다.\n\n**(2) 모델이 `\"{}\"`를 돌려줬고 그대로 TTS로 나갔습니다.**\n\n어르신은 로봇이 무의미한 소리를 내는 것을 들었습니다. → 한글이 한 글자도 없으면 말하지 않습니다.\n\n**(3) 그리고 백엔드 결함 하나.** 온보딩 답변이 서버에서 누적되지 않아 아래 순환이 생겼습니다.\n\n`로봇  : 현재 드시는 약의 이름과 양, 단위를 알려 주세요.어르신: 혈압약 먹어요로봇  : 한 번에 몇 알 드세요?어르신: 한 알이요로봇  : (약 이름이 사라져 다시 묻는다)   ← 끝나지 않음`\n\n계약이 한 필드씩 되묻는 이상 재답변은 본질적으로 '부분'입니다. 재질의 경로는 이미 병합하는데 온보딩 경로만 덮어쓰는 비대칭이었습니다. **227 브랜치에 `383ff2f`로 수정했습니다**(141 tests).\n\n### **4. 얼버무림은 긍정도 부정도 아닙니다**\n\n`\"글쎄\"  →  None  (거절 아님, 동의 아님 → 다시 묻는다)`\n\n긍정으로 접으면 동의한 적 없는 동의가 기록되고, 부정으로 접으면 거절한 적 없는 거절이 기록되어 **딸린 질문이 영영 안 나옵니다.**\n\n`\"괜찮아요\"`를 긍정 목록에서 뺀 것도 같은 판단입니다 — 한국어에서 권유에 대한 \"괜찮아요\"는 거절인 경우가 많고, 동의 판정에서 그 모호함은 감당할 수 없습니다.\n\n### **5. 어르신이 먼저 물은 턴은 가로채지 않습니다**\n\n로봇이 복약 용량을 묻고 기다리는 중에 어르신이 \"오늘 며칠이야?\"라고 하면, 그것은 답이 아니라 새 질문입니다.\n\n**먼저 답하고, 재질의는 다음 턴에.** 대기 상태는 사라지지 않으므로 이어집니다. 재질의가 한 턴 늦는 비용은 작고, 어르신의 질문을 무시하는 비용은 큽니다.\n\nASR이 물음표를 잘 붙이지 않아 어미로도 봅니다. 놓치는 쪽이 가로채는 쪽보다 낫습니다.\n\n### **6. 한 대화에 후보 하나 — 서버만으로는 부족합니다**\n\n백엔드가 활성 후보를 하나만 내려주지만, 한 대화 안에서 틱이 여러 번 돌면 첫 후보 해결 직후 두 번째가 나옵니다. 어르신 입장에서는 연달아 심문받는 것과 같습니다.\n\n→ 대화별로 한 번만 제안합니다. 키에 `conversation_id`가 들어가므로 다음 대화에서는 다시 물을 수 있습니다(영구히 막으면 후보가 영영 해결되지 않습니다).\n\n---\n\n## **변경 범위**\n\n* 미완료Frontend\n* 미완료Backend\n* 완료Robot\n* 미완료IoT\n* 완료Infra / Docs\n\n## **테스트 내용**\n\n* 완료로컬 실행\n* 완료자동 테스트\n* 미완료수동 시나리오 — 실기 미검증, **실제 백엔드 호출 미검증**\n\n`cd robot/ai_chat && python -m pytest -m \"not integration and not manual\" && python -m ruff check src tests`\n\n### **완료 조건 대조 — 실측 통과**\n\n| **완료 조건** | **결과** |\n|-----------|--------|\n| 온보딩 세션을 음성만으로 완주 (필수 질문 + 동의 거절 경로) | ✅ 워크스루 |\n| 복약 용량 누락 시 한 필드만 재질의 | ✅ |\n| 한 대화에서 두 번째 후보를 질의하지 않음 | ✅ |\n| 백엔드에 못 닿을 때 시도하지 않고 조용히 넘어감 | ✅ |\n\n**결과: pytest 375 passed(신규 59건), ruff All checks passed.**\n\n압축 워크스루 — 온보딩을 음성만으로 완주:\n\n`로봇  : 개인화된 대화를 위해 취향과 일상 기억을 저장하고 사용해도 될까요?어르신: 네, 좋아요로봇  : 건강 상태와 복약 정보를 돌봄 서비스에 사용하도록 저장해도 될까요?어르신: 네 그렇게 해주세요로봇  : 현재 드시는 약의 이름과 한 번에 드시는 양, 단위를 알려 주세요.어르신: 혈압약 먹어요로봇  : 한 번에 몇 알 드세요?          ← 누락 필드 하나만어르신: 한 알이요로봇  : 혈압약, 1, 알. 이렇게 맞을까요?   ← 민감 항목 복창어르신: 네 맞아요로봇  : (침묵)                          ← 남은 질문 없음LLM 생성 호출 3회 (추출 2 + 필드 질문 1). 동의 판정 0회.`\n\n동의 거절 경로 / 얼버무림 경로도 함께 확인했습니다 — 거절 시 복약 질문 미출제 후 정상 종료, 얼버무리면 같은 질문을 계속 기다립니다.\n\n## **관련 이슈**\n\nS15P11E102-209 / **선행**: 227(BE 계약 API) — `be-develop` 머지 전\n\n## **🔴 후속 작업 / 아직 구현하지 않은 부분**\n\n### **실제 호출이 검증되지 않았습니다**\n\n227이 `be-develop`에 머지되기 전까지 두 계약이 실제로 맞물리는지 확인할 수 없습니다. **대역(fake)으로만 검증했습니다.** 227 머지 후 한 번 맞춰봐야 합니다.\n\n### **그 외**\n\n* **실기 미검증.** 205\\~208과 같은 사유\n* **`memory`/`care_record` 최종 반영이 없습니다**(227 범위). 후보가 `CONFIRMED`에 머물러 실제 복약 기록은 아직 생기지 않습니다\n* **`_extract_value`가 스키마를 검증하지 않습니다.** 계약이 요구하지 않은 필드는 버리지만, 타입까지 보지는 않습니다. 백엔드가 막습니다\n* **`contract_tick`이 대화 밖에서는 대화별 제한을 못 겁니다.** 게이트 쿨다운이 남용을 막지만, `clarification` 우선순위는 쿨다운을 무시합니다. quiet hours와 끼어들기 검사는 그대로 적용됩니다\n* **표현 다양성(§17.8)이 계약 대화에는 적용되지 않습니다.** 의도된 것입니다 — 계약 문장은 매번 같아야 합니다\n\n## **체크리스트**\n\n* 완료민감정보가 포함되지 않았습니다.\n* 완료관련 문서를 갱신했습니다. (`PROGRESS.md` §2.6·§3.7·209·227 항목, `CONCEPTS.md` §3.9.1, `READING-ORDER.md`, `VERIFICATION.md` §2.8)\n* 완료영향 범위를 확인했습니다. (316 → 375, 회귀 없음)\n* 완료아직 구현되지 않은 부분을 명시했습니다.\n\n---",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "d420863d75414d3c9688f6aa4d166203083198a2",
+    "head_sha": "832ef5a0fe8c95df9150e71664558cde69527d93",
+    "start_sha": "d420863d75414d3c9688f6aa4d166203083198a2"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 917734,
+  "iid": 130,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "2cbec4b3007361a0953c4a6934c30053eedfa2c6",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-02T15:03:19.954+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-02T15:02:57.888+09:00",
+  "project_id": 1373900,
+  "reference": "!130",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!130",
+    "relative": "!130",
+    "short": "!130"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "832ef5a0fe8c95df9150e71664558cde69527d93",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-209-ai-온보딩-재질의",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "9c846fc70d288caee2cb5b64b3afbb167a877086",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chat) S15P11E102-209 계약 주도형 대화 (온보딩·재질의)",
+  "updated_at": "2026-08-02T15:03:20.187+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/130",
+  "work_in_progress": false
+}

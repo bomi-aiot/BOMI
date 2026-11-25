@@ -1,0 +1,73 @@
+{
+  "base_commit_sha": "dc7cd1e3fbc11fb50c163ebf235e4ded9f96b8c8",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T15:34:23.000+09:00",
+      "committed_date": "2026-07-20T15:34:23.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T15:34:23.000+09:00",
+      "extended_trailers": {},
+      "id": "d9b004090f97be111d172bbdff08638134126084",
+      "message": "feat: [S15P11E102-59] 운영 배포 검증 자동화\n",
+      "parent_ids": [
+        "dc7cd1e3fbc11fb50c163ebf235e4ded9f96b8c8"
+      ],
+      "short_id": "d9b00409",
+      "title": "feat: [S15P11E102-59] 운영 배포 검증 자동화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d9b004090f97be111d172bbdff08638134126084"
+    }
+  ],
+  "created_at": "2026-07-20T15:39:12.405+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,49 @@\n+# 운영 배포 스크립트\n+\n+`deploy-production.sh`는 EC2에 checkout된 Git 커밋을 Backend와 Frontend 운영\n+컨테이너로 배포합니다. Jenkins에서도 동일한 스크립트를 호출할 수 있습니다.\n+\n+## 사전 조건\n+\n+- 실행 위치의 Git 작업 트리가 깨끗해야 합니다.\n+- `/home/ubuntu/bomi/secrets/production.env`가 존재하고 권한이 600이어야 합니다.\n+- Docker Engine과 Docker Compose가 실행 중이어야 합니다.\n+- 인증서가 발급되어 있고 `BOMI_DOMAIN`이 환경 파일에 설정되어 있어야 합니다.\n+\n+스크립트는 실제 비밀번호를 출력하지 않습니다. PostgreSQL 컨테이너와 데이터 볼륨을\n+삭제하거나 초기화하지 않습니다.\n+\n+## 실행\n+\n+```bash\n+cd /home/ubuntu/bomi/deploy/source\n+chmod 750 scripts/deploy/deploy-production.sh\n+scripts/deploy/deploy-production.sh\n+```\n+\n+스크립트는 필수 파일 검사, Git SHA 이미지 태그 기록, Compose 검증, 이미지 빌드,\n+컨테이너 기동, health 및 HTTPS 검증을 순서대로 수행합니다. 성공 시 종료 코드는 0이고\n+마지막에 `Deployment completed successfully`가 출력됩니다. 실패하면 0이 아닌 코드와\n+실패한 줄을 출력합니다.\n+\n+## 배포 결과 확인\n+\n+```bash\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  ps postgres backend frontend nginx\n+\n+curl --fail https://i15e102.p.ssafy.io/ > /dev/null\n+curl --fail https://i15e102.p.ssafy.io/api/health\n+```\n+\n+## 경로 재정의\n+\n+기본 EC2 경로가 아닌 환경에서 검사할 때만 다음 환경변수를 사용할 수 있습니다.\n+\n+```bash\n+BOMI_SOURCE_DIR=/path/to/source \\\n+BOMI_ENV_FILE=/path/to/production.env \\\n+scripts/deploy/deploy-production.sh\n+```\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "scripts/deploy/DEPLOYMENT.md",
+      "old_path": "scripts/deploy/DEPLOYMENT.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,3 +1,8 @@\n # Deployment Scripts\n \n-배포 보조 스크립트를 배치합니다. 비밀값은 스크립트에 작성하지 않습니다.\n+- `deploy-production.sh`: Backend·Frontend 이미지 빌드, 컨테이너 기동 및 HTTPS 검증\n+- `renew-certificates.sh`: Let's Encrypt 인증서 갱신 및 Nginx reload\n+- 자세한 운영 배포 절차: `DEPLOYMENT.md`\n+\n+비밀값은 스크립트에 작성하지 않고 EC2의\n+`/home/ubuntu/bomi/secrets/production.env`에서만 관리합니다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/README.md",
+      "old_path": "scripts/deploy/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,98 @@\n+#!/usr/bin/env bash\n+set -Eeuo pipefail\n+\n+readonly BOMI_SOURCE_DIR=\"${BOMI_SOURCE_DIR:-/home/ubuntu/bomi/deploy/source}\"\n+readonly BOMI_ENV_FILE=\"${BOMI_ENV_FILE:-/home/ubuntu/bomi/secrets/production.env}\"\n+readonly BOMI_COMPOSE_FILE=\"$BOMI_SOURCE_DIR/infra/compose.prod.yml\"\n+\n+compose() {\n+  docker compose --env-file \"$BOMI_ENV_FILE\" -f \"$BOMI_COMPOSE_FILE\" \"$@\"\n+}\n+\n+log() {\n+  printf '[deploy] %s\\n' \"$*\"\n+}\n+\n+fail() {\n+  printf '[deploy] ERROR: %s\\n' \"$*\" >&2\n+  exit 1\n+}\n+\n+read_env_value() {\n+  local key=\"$1\"\n+  awk -F= -v key=\"$key\" '$1 == key { sub(/^[^=]*=/, \"\"); print; exit }' \"$BOMI_ENV_FILE\"\n+}\n+\n+set_env_value() {\n+  local key=\"$1\"\n+  local value=\"$2\"\n+  local temporary_file\n+\n+  temporary_file=\"$(mktemp \"${BOMI_ENV_FILE}.tmp.XXXXXX\")\"\n+  chmod 600 \"$temporary_file\"\n+  awk -F= -v key=\"$key\" -v value=\"$value\" '\n+    BEGIN { updated = 0 }\n+    $1 == key { print key \"=\" value; updated = 1; next }\n+    { print }\n+    END { if (!updated) print key \"=\" value }\n+  ' \"$BOMI_ENV_FILE\" > \"$temporary_file\"\n+  mv \"$temporary_file\" \"$BOMI_ENV_FILE\"\n+}\n+\n+on_error() {\n+  local exit_code=$?\n+  printf '[deploy] FAILED at line %s (exit code %s)\\n' \"$1\" \"$exit_code\" >&2\n+  exit \"$exit_code\"\n+}\n+\n+trap 'on_error \"$LINENO\"' ERR\n+\n+command -v git >/dev/null 2>&1 || fail 'git is not installed'\n+command -v docker >/dev/null 2>&1 || fail 'docker is not installed'\n+command -v curl >/dev/null 2>&1 || fail 'curl is not installed'\n+[[ -d \"$BOMI_SOURCE_DIR/.git\" ]] || fail \"Git repository not found: $BOMI_SOURCE_DIR\"\n+[[ -r \"$BOMI_ENV_FILE\" ]] || fail \"Environment file not readable: $BOMI_ENV_FILE\"\n+[[ -r \"$BOMI_COMPOSE_FILE\" ]] || fail \"Compose file not readable: $BOMI_COMPOSE_FILE\"\n+\n+cd \"$BOMI_SOURCE_DIR\"\n+[[ -z \"$(git status --porcelain)\" ]] \\\n+  || fail 'Git working tree is not clean; commit or discard changes before deployment'\n+\n+readonly GIT_SHA=\"$(git rev-parse --short=12 HEAD)\"\n+readonly BOMI_DOMAIN=\"$(read_env_value BOMI_DOMAIN)\"\n+[[ -n \"$BOMI_DOMAIN\" ]] || fail 'BOMI_DOMAIN is missing from the environment file'\n+\n+log \"Starting deployment for Git commit $GIT_SHA\"\n+log 'Updating Backend and Frontend image tags'\n+set_env_value BACKEND_IMAGE_TAG \"$GIT_SHA\"\n+set_env_value FRONTEND_IMAGE_TAG \"$GIT_SHA\"\n+\n+log 'Validating Docker Compose configuration'\n+compose config --quiet\n+\n+log 'Ensuring PostgreSQL is healthy'\n+compose up -d --wait --wait-timeout 60 postgres\n+\n+log 'Building Backend and Frontend images'\n+compose build backend frontend\n+\n+log 'Starting application containers'\n+compose up -d --wait --wait-timeout 120 backend frontend\n+\n+log 'Recreating public Nginx with the current configuration'\n+compose up -d --force-recreate --wait --wait-timeout 60 nginx\n+\n+log 'Verifying container health'\n+compose ps postgres backend frontend nginx\n+for container in bomi-postgres bomi-backend bomi-frontend bomi-nginx; do\n+  health=\"$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' \"$container\")\"\n+  [[ \"$health\" == 'healthy' ]] || fail \"$container is not healthy (state: $health)\"\n+done\n+\n+log 'Verifying HTTPS endpoints'\n+curl --fail --silent --show-error --retry 5 --retry-delay 2 \\\n+  \"https://$BOMI_DOMAIN/\" >/dev/null\n+curl --fail --silent --show-error --retry 5 --retry-delay 2 \\\n+  \"https://$BOMI_DOMAIN/api/health\" >/dev/null\n+\n+log \"Deployment completed successfully for Git commit $GIT_SHA\"\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "scripts/deploy/deploy-production.sh",
+      "old_path": "scripts/deploy/deploy-production.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "d9b004090f97be111d172bbdff08638134126084",
+  "id": 2084051,
+  "merge_request_id": 906425,
+  "patch_id_sha": "bc4ceee4572982cf1be478d8d4db2abfc875e830",
+  "real_size": "3",
+  "start_commit_sha": "dc7cd1e3fbc11fb50c163ebf235e4ded9f96b8c8",
+  "state": "collected"
+}

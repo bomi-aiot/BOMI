@@ -1,0 +1,60 @@
+[
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-08-01T14:51:21.000+09:00",
+    "committed_date": "2026-08-01T14:51:21.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-08-01T14:51:21.000+09:00",
+    "extended_trailers": {},
+    "id": "3f68b4b534cd723f20a50e4be3a9ebbb8f0f349d",
+    "message": "refactor(ai): 캡처 루프 Ctrl+C 응답성 개선(큐 타임아웃), 임베딩 모델 변경 여부 테스트\n",
+    "parent_ids": [
+      "f724b1cb6489cd3b0e4985d1f14b3998201104f6"
+    ],
+    "short_id": "3f68b4b5",
+    "title": "refactor(ai): 캡처 루프 Ctrl+C 응답성 개선(큐 타임아웃), 임베딩 모델 변경 여부 테스트",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3f68b4b534cd723f20a50e4be3a9ebbb8f0f349d"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-31T16:42:00.000+09:00",
+    "committed_date": "2026-07-31T16:42:00.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-31T16:42:00.000+09:00",
+    "extended_trailers": {},
+    "id": "f724b1cb6489cd3b0e4985d1f14b3998201104f6",
+    "message": "Merge branch 'ai-develop' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into ai/refactor/S15P11E102-214-ai-임베딩-모델-변경-여부-결정-및-테스트\n",
+    "parent_ids": [
+      "4f00b813b3e3b99819276cdaf24f8acfa8fb075a",
+      "63a13ebaf1aa964df5735d4c69f2748f5961c2ab"
+    ],
+    "short_id": "f724b1cb",
+    "title": "Merge branch 'ai-develop' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into ai/refactor/S15P11E102-214-ai-임베딩-모델-변경-여부-결정-및-테스트",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f724b1cb6489cd3b0e4985d1f14b3998201104f6"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-31T16:41:53.000+09:00",
+    "committed_date": "2026-07-31T16:41:53.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-31T16:41:53.000+09:00",
+    "extended_trailers": {},
+    "id": "4f00b813b3e3b99819276cdaf24f8acfa8fb075a",
+    "message": "refactor(ai) : 빔 기능 작업 중\n",
+    "parent_ids": [
+      "7e94b06ebebb5a5edc5981165dd57527d0838cdc"
+    ],
+    "short_id": "4f00b813",
+    "title": "refactor(ai) : 빔 기능 작업 중",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4f00b813b3e3b99819276cdaf24f8acfa8fb075a"
+  }
+]

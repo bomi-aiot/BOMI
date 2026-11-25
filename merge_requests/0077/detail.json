@@ -1,0 +1,131 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "blocking_discussions_resolved": false,
+  "changes_count": "7",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-28T10:41:46.365+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n- 로컬 LLM(EXAONE)과 API LLM을 임베딩 유사도로 분기하던 하이브리드 라우팅 구조를 제거하고, 단일 API LLM 체제로 전환했습니다.\n\n## :mag: 주요 변경 사항\n\n* `llm/router.py`: 로컬/API 분기 로직(`choose_backend`) 제거, 의료(병원/약국/의약품) 질문 여부만 판단하는 `is_medical_query`로 축소\n* `llm/client.py`: `common.py`의 프롬프트 구성 함수(`SYSTEM_PROMPT`, `current_time_info`, `format_weather`)를 통합\n* `llm/local_client.py`: 삭제 (로컬 LLM 클라이언트)\n* `llm/common.py`: 삭제 (로컬 전용 후처리 함수 `clean_response`, `fix_incomplete_ending` 포함 — `client.py`로 필요한 부분만 이관)\n* `pipeline.py`: `choose_backend` 기반 3단 분기(local/api/medical_lookup)를 `is_medical_query` 기반 2단 분기(의료/일반)로 단순화\n* `tests/test_llm.py`: 로컬/API 비교 테스트 로직 제거, API 단일 테스트로 수정\n\n## :test_tube: 테스트 내용\n\n- [ ] 로컬 환경에서 main.py 실행하여 의도대로 동작하는지 확인\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 로컬 LLM 제거로 인해 기존에 로컬로 폴백되던 개인 맥락/정서 관련 대화가 전부 API(Gemini) 단일 응답으로 처리되는데, 이 부분 응답 품질 괜찮은지 확인 부탁드립니다.\n\n## :pencil: 참고 사항\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\nCloses S15P11E102-148",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d",
+    "head_sha": "ea0222d9da8baa2b0f67e256a1f62a96b48b66ae",
+    "start_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 910077,
+  "iid": 77,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "type::feature"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-28T11:51:02.928+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-28T10:41:49.154+09:00",
+  "project_id": 1373900,
+  "reference": "!77",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!77",
+    "relative": "!77",
+    "short": "!77"
+  },
+  "reviewers": [],
+  "sha": "ea0222d9da8baa2b0f67e256a1f62a96b48b66ae",
+  "should_remove_source_branch": true,
+  "source_branch": "ai/refactor/S15P11E102-148-ai-api-llm-single-model",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "c5c3ba81a10284bc3f84fcb6969a4b16b827c400",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 1
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ai](ai chat) S15P11E102-148-단일 API LLM 체제로 전환",
+  "updated_at": "2026-07-28T11:57:44.277+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 5,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/77",
+  "work_in_progress": false
+}

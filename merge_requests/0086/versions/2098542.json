@@ -1,0 +1,128 @@
+{
+  "base_commit_sha": "6748aaf3624846da7603e21b4d6766a0700a140d",
+  "commits": [
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "kooyunji",
+      "authored_date": "2026-07-28T15:59:54.000+09:00",
+      "committed_date": "2026-07-28T15:59:54.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "kooyunji",
+      "created_at": "2026-07-28T15:59:54.000+09:00",
+      "extended_trailers": {},
+      "id": "36b5651d1339d46b743bc826071974761ab026e2",
+      "message": "feat: Nav2 waypoint 반복 순찰·대기 및 안전 복구 BT 연결\n",
+      "parent_ids": [
+        "58e4fb1f5fe8164c1d781b8a738cc4ef54387c93"
+      ],
+      "short_id": "36b5651d",
+      "title": "feat: Nav2 waypoint 반복 순찰·대기 및 안전 복구 BT 연결",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/36b5651d1339d46b743bc826071974761ab026e2"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-27T00:12:15.000+09:00",
+      "committed_date": "2026-07-27T00:12:15.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-27T00:12:15.000+09:00",
+      "extended_trailers": {},
+      "id": "58e4fb1f5fe8164c1d781b8a738cc4ef54387c93",
+      "message": "refactor(robot): [S15P11E102-79] waypoint 설정 이름 일반화\n",
+      "parent_ids": [
+        "3972c6cc39e8df89ed7bf13898b0ed3ccbbcb9aa"
+      ],
+      "short_id": "58e4fb1f",
+      "title": "refactor(robot): [S15P11E102-79] waypoint 설정 이름 일반화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/58e4fb1f5fe8164c1d781b8a738cc4ef54387c93"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-27T00:01:11.000+09:00",
+      "committed_date": "2026-07-27T00:01:11.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-27T00:01:11.000+09:00",
+      "extended_trailers": {},
+      "id": "3972c6cc39e8df89ed7bf13898b0ed3ccbbcb9aa",
+      "message": "fix(robot): [S15P11E102-79] core pep257 실패 수정\n",
+      "parent_ids": [
+        "4ea12329f13bc9d29568b07c5f5ad64a61e1c233"
+      ],
+      "short_id": "3972c6cc",
+      "title": "fix(robot): [S15P11E102-79] core pep257 실패 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3972c6cc39e8df89ed7bf13898b0ed3ccbbcb9aa"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-26T23:49:24.000+09:00",
+      "committed_date": "2026-07-26T23:49:24.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-26T23:49:24.000+09:00",
+      "extended_trailers": {},
+      "id": "4ea12329f13bc9d29568b07c5f5ad64a61e1c233",
+      "message": "fix(robot): [S15P11E102-79] core 노드 docstring 보강\n",
+      "parent_ids": [
+        "76ab9553be8c8a3fb726c5356d2166933ed16cb3"
+      ],
+      "short_id": "4ea12329",
+      "title": "fix(robot): [S15P11E102-79] core 노드 docstring 보강",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4ea12329f13bc9d29568b07c5f5ad64a61e1c233"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-26T23:35:36.000+09:00",
+      "committed_date": "2026-07-26T23:35:36.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-26T23:35:36.000+09:00",
+      "extended_trailers": {},
+      "id": "76ab9553be8c8a3fb726c5356d2166933ed16cb3",
+      "message": "refactor(robot): [S15P11E102-79] waypoint 순찰 경로 메서드명 개선\n",
+      "parent_ids": [
+        "6cce639d3f2c652016e7d5f7e41cfe8434cffb50"
+      ],
+      "short_id": "76ab9553",
+      "title": "refactor(robot): [S15P11E102-79] waypoint 순찰 경로 메서드명 개선",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/76ab9553be8c8a3fb726c5356d2166933ed16cb3"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-26T23:28:01.000+09:00",
+      "committed_date": "2026-07-26T23:28:01.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-26T23:28:01.000+09:00",
+      "extended_trailers": {},
+      "id": "6cce639d3f2c652016e7d5f7e41cfe8434cffb50",
+      "message": "feat(robot): [S15P11E102-79] Nav2 waypoint 순찰 기능 추가\n",
+      "parent_ids": [
+        "6748aaf3624846da7603e21b4d6766a0700a140d"
+      ],
+      "short_id": "6cce639d",
+      "title": "feat(robot): [S15P11E102-79] Nav2 waypoint 순찰 기능 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6cce639d3f2c652016e7d5f7e41cfe8434cffb50"
+    }
+  ],
+  "created_at": "2026-07-29T09:56:15.138+09:00",
+  "diffs": [],
+  "head_commit_sha": "36b5651d1339d46b743bc826071974761ab026e2",
+  "id": 2098542,
+  "merge_request_id": 911337,
+  "patch_id_sha": "c2187e8bda4c042eccf400e5a310c0528384699d",
+  "real_size": "15",
+  "start_commit_sha": "6e963d359cf5d534dc5e9482af96c75fd0d46563",
+  "state": "without_files"
+}

@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "2",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-03T08:10:39.743+09:00",
+  "description": "## **📌 작업 내용**\n\n`CLAUDE.md`와 `docs/carebot/`은 `ai-develop`에만 있는 파일입니다. BE 브랜치에서 같이 고치면 없는 파일을 새로 만들게 되므로 라인을 나눴습니다.\n\n## **🔍 주요 변경 사항**\n\n`CLAUDE.md` 여섯 곳 — §3 용어, §5 소유권, §8 pull 표, **§8 신설**(벡터 스토어가 파생 인덱스라는 규칙 한 덩이: 검색 순서가 프라이버시 경계, hit는 순위만 바꿈, 볼륨을 백업하지 않는 이유, query/passage 혼용, 과금 상한), §19 \"Decide now\" 두 항목 종결, §24 미결 항목 종료.\n\n§19에 **`CREATE EXTENSION vector` 마이그레이션을 추가하지 말라**고 명시했습니다 — 다음 사람이 친절하게 다시 켜는 것을 막는 게 이 문서의 일입니다.\n\n`PROGRESS.md` — 218·230 상태 갱신, §2.4를 \"동작하지 않습니다\" → **\"만들어졌으나 기본값이 꺼져 있습니다\"**로 정정, §3.1 종결.\n\n## **🧪 테스트 내용**\n\n문서만 변경. 코드·테스트 변경 없습니다(BE MR에서 235 passed).\n\n## **📷 스크린샷**\n\n해당 없습니다.\n\n## **✅ 리뷰 요청 사항**\n\n§8에 새로 넣은 규칙 덩이가 §8의 기존 흐름(push/pull 분리)을 해치지 않는지 봐 주시면 좋겠습니다.\n\n## **📝 참고 사항**\n\n컬럼정의서 `xlsx` 본체는 여전히 미반영입니다(V2 `notification_tier`부터 밀려 있음). 230 MR에서도 같은 사유로 남겼습니다 — 한 번에 맞추는 별도 작업을 권합니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "6528ba1a8fdf4ea4d04020021c6f7bf9c9f74f16",
+    "head_sha": "7097edabad2c04b6d7dc4e4981dcfc1e2957fcb5",
+    "start_sha": "6528ba1a8fdf4ea4d04020021c6f7bf9c9f74f16"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 918320,
+  "iid": 149,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "8913222870fec9f51936c112480320801df6e616",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-03T08:10:46.557+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-03T08:10:44.243+09:00",
+  "project_id": 1373900,
+  "reference": "!149",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!149",
+    "relative": "!149",
+    "short": "!149"
+  },
+  "reviewers": [],
+  "sha": "7097edabad2c04b6d7dc4e4981dcfc1e2957fcb5",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-218-ai-claudemd-벡터스토어",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "32c9e57ef2db1d6a1cbc6bafa2ce4a287a3477b1",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](docs) S15P11E102-218 CLAUDE.md·PROGRESS 를 벡터 스토어 결정에 맞춘다",
+  "updated_at": "2026-08-03T08:10:46.768+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/149",
+  "work_in_progress": false
+}

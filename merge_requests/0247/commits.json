@@ -1,0 +1,998 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T11:25:41.000+09:00",
+    "committed_date": "2026-08-06T11:25:41.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T11:25:41.000+09:00",
+    "extended_trailers": {},
+    "id": "6064973cd60b9e4f84142ec3fca394b191f5229b",
+    "message": "Merge robot-main into main for code integration\n",
+    "parent_ids": [
+      "e313aee786d4c0510db3628681a39ea6d969e7a0",
+      "905550c50d655092685c3c3d37bf4a4f78255b85"
+    ],
+    "short_id": "6064973c",
+    "title": "Merge robot-main into main for code integration",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6064973cd60b9e4f84142ec3fca394b191f5229b"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T11:25:05.000+09:00",
+    "committed_date": "2026-08-06T11:25:05.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T11:25:05.000+09:00",
+    "extended_trailers": {},
+    "id": "905550c50d655092685c3c3d37bf4a4f78255b85",
+    "message": "Merge robot-develop into robot-main for code integration\n",
+    "parent_ids": [
+      "d93c5131a0b6d95fff2c062813067e0e47a5847d",
+      "5bafad7974834506b57b6903d1919effe933017d"
+    ],
+    "short_id": "905550c5",
+    "title": "Merge robot-develop into robot-main for code integration",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/905550c50d655092685c3c3d37bf4a4f78255b85"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-06T02:30:31.000+09:00",
+    "committed_date": "2026-08-06T02:30:31.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-06T02:30:31.000+09:00",
+    "extended_trailers": {},
+    "id": "5bafad7974834506b57b6903d1919effe933017d",
+    "message": "Merge branch 'robot/fix/S15P11E102-343-joystick-slam-build-and-mapping' into 'robot-develop'\n\n[ROBOT](ROS 2) S15P11E102-343 조이스틱 SLAM 빌드 개선 및 실물 구동 안정화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!226",
+    "parent_ids": [
+      "1ace7063205b18f544bb4222a64b7c406bf39bc7",
+      "54a62ebea28f729b851539b0879bea5d8bf2ecf8"
+    ],
+    "short_id": "5bafad79",
+    "title": "Merge branch 'robot/fix/S15P11E102-343-joystick-slam-build-and-mapping' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5bafad7974834506b57b6903d1919effe933017d"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-06T02:30:31.000+09:00",
+    "committed_date": "2026-08-06T02:30:31.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-06T02:30:31.000+09:00",
+    "extended_trailers": {},
+    "id": "54a62ebea28f729b851539b0879bea5d8bf2ecf8",
+    "message": "[ROBOT](ROS 2) S15P11E102-343 조이스틱 SLAM 빌드 개선 및 실물 구동 안정화\n",
+    "parent_ids": [
+      "1ace7063205b18f544bb4222a64b7c406bf39bc7"
+    ],
+    "short_id": "54a62ebe",
+    "title": "[ROBOT](ROS 2) S15P11E102-343 조이스틱 SLAM 빌드 개선 및 실물 구동 안정화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/54a62ebea28f729b851539b0879bea5d8bf2ecf8"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-08-04T17:00:24.000+09:00",
+    "committed_date": "2026-08-04T17:00:24.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-08-04T17:00:24.000+09:00",
+    "extended_trailers": {},
+    "id": "1ace7063205b18f544bb4222a64b7c406bf39bc7",
+    "message": "Merge branch 'robot/feat/S15P11E102-276-entrance-nav2-driver' into 'robot-develop'\n\nROBOT [S15P11E102-276] 백엔드 MQTT 명령 기반 현관 이동 기능 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!180",
+    "parent_ids": [
+      "587cc4307de04773e7bb2e3062b787242a029cbb",
+      "dc547b6cc0c181f92ad5477edc746902a4bd8b35"
+    ],
+    "short_id": "1ace7063",
+    "title": "Merge branch 'robot/feat/S15P11E102-276-entrance-nav2-driver' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1ace7063205b18f544bb4222a64b7c406bf39bc7"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-08-04T17:00:24.000+09:00",
+    "committed_date": "2026-08-04T17:00:24.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-08-04T17:00:24.000+09:00",
+    "extended_trailers": {},
+    "id": "dc547b6cc0c181f92ad5477edc746902a4bd8b35",
+    "message": "ROBOT [S15P11E102-276] 백엔드 MQTT 명령 기반 현관 이동 기능 구현\n",
+    "parent_ids": [
+      "e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38"
+    ],
+    "short_id": "dc547b6c",
+    "title": "ROBOT [S15P11E102-276] 백엔드 MQTT 명령 기반 현관 이동 기능 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dc547b6cc0c181f92ad5477edc746902a4bd8b35"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-04T16:31:41.000+09:00",
+    "committed_date": "2026-08-04T16:31:41.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-04T16:31:41.000+09:00",
+    "extended_trailers": {},
+    "id": "587cc4307de04773e7bb2e3062b787242a029cbb",
+    "message": "Merge branch 'robot/feat/S15P11E102-301-pico-serial-driver' into 'robot-develop'\n\n[ROBOT] (Pico) S15P11E102-301 Pico 펌웨어·ROS 2 시리얼 드라이버 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!179",
+    "parent_ids": [
+      "e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38",
+      "89d9b6b1c2073fd50bcaf74e14bf6bac286d73c5"
+    ],
+    "short_id": "587cc430",
+    "title": "Merge branch 'robot/feat/S15P11E102-301-pico-serial-driver' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/587cc4307de04773e7bb2e3062b787242a029cbb"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-04T16:31:41.000+09:00",
+    "committed_date": "2026-08-04T16:31:41.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-04T16:31:41.000+09:00",
+    "extended_trailers": {},
+    "id": "89d9b6b1c2073fd50bcaf74e14bf6bac286d73c5",
+    "message": "[ROBOT] (Pico) S15P11E102-301 Pico 펌웨어·ROS 2 시리얼 드라이버 구현\n",
+    "parent_ids": [
+      "e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38"
+    ],
+    "short_id": "89d9b6b1",
+    "title": "[ROBOT] (Pico) S15P11E102-301 Pico 펌웨어·ROS 2 시리얼 드라이버 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/89d9b6b1c2073fd50bcaf74e14bf6bac286d73c5"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-04T15:03:20.000+09:00",
+    "committed_date": "2026-08-04T15:03:20.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-04T15:03:20.000+09:00",
+    "extended_trailers": {},
+    "id": "e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38",
+    "message": "Merge branch 'robot/feat/S15P11E102-303-iot-dht11-mqtt' into 'robot-develop'\n\n[IOT](Raspberry Pi) S15P11E102-303 DHT11 온습도 센서 MQTT 이벤트 발행 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!175",
+    "parent_ids": [
+      "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5",
+      "e5fb81c7235bd2e8be141234bf9b630e81568332"
+    ],
+    "short_id": "e6d950d5",
+    "title": "Merge branch 'robot/feat/S15P11E102-303-iot-dht11-mqtt' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-04T15:03:20.000+09:00",
+    "committed_date": "2026-08-04T15:03:20.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-04T15:03:20.000+09:00",
+    "extended_trailers": {},
+    "id": "e5fb81c7235bd2e8be141234bf9b630e81568332",
+    "message": "[IOT](Raspberry Pi) S15P11E102-303 DHT11 온습도 센서 MQTT 이벤트 발행 구현\n",
+    "parent_ids": [
+      "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5"
+    ],
+    "short_id": "e5fb81c7",
+    "title": "[IOT](Raspberry Pi) S15P11E102-303 DHT11 온습도 센서 MQTT 이벤트 발행 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e5fb81c7235bd2e8be141234bf9b630e81568332"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-04T11:57:55.000+09:00",
+    "committed_date": "2026-08-04T11:57:55.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-04T11:57:55.000+09:00",
+    "extended_trailers": {},
+    "id": "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5",
+    "message": "Merge branch 'robot/feat/S15P11E102-284-iot-raspberry-pi-ec2-mqtt-broker' into 'robot-develop'\n\n[IoT](Raspberry Pi) S15P11E102-284 센서 이벤트 EC2 MQTT Broker 연동\n\nSee merge request s15-webmobile3-sub1/S15P11E102!163",
+    "parent_ids": [
+      "403fd9b975150de19b5c509dd56834e061a444b8",
+      "a757635cd459db3921ca3e1a6e61787733c0a6d8"
+    ],
+    "short_id": "f6a9d103",
+    "title": "Merge branch 'robot/feat/S15P11E102-284-iot-raspberry-pi-ec2-mqtt-broker' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f6a9d103369c7f6a320f7cbf77ff0a950b850ef5"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-04T11:57:55.000+09:00",
+    "committed_date": "2026-08-04T11:57:55.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-04T11:57:55.000+09:00",
+    "extended_trailers": {},
+    "id": "a757635cd459db3921ca3e1a6e61787733c0a6d8",
+    "message": "[IoT](Raspberry Pi) S15P11E102-284 센서 이벤트 EC2 MQTT Broker 연동\n",
+    "parent_ids": [
+      "403fd9b975150de19b5c509dd56834e061a444b8"
+    ],
+    "short_id": "a757635c",
+    "title": "[IoT](Raspberry Pi) S15P11E102-284 센서 이벤트 EC2 MQTT Broker 연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a757635cd459db3921ca3e1a6e61787733c0a6d8"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-04T11:46:57.000+09:00",
+    "committed_date": "2026-08-04T11:46:57.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-04T11:46:57.000+09:00",
+    "extended_trailers": {},
+    "id": "403fd9b975150de19b5c509dd56834e061a444b8",
+    "message": "Merge branch 'robot/feat/S15P11E102-279-iot-raspberry-pi-zigbee2mqtt' into 'robot-develop'\n\n[IoT](Raspberry Pi) S15P11E102-279 Zigbee2MQTT 및 Mosquitto 실행 환경 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!162",
+    "parent_ids": [
+      "0b206d21b30129d53467d6782ff1780744cdce9e",
+      "8cd5f0e29e49ddcc26bc5f1136a9e0005f16dc92"
+    ],
+    "short_id": "403fd9b9",
+    "title": "Merge branch 'robot/feat/S15P11E102-279-iot-raspberry-pi-zigbee2mqtt' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/403fd9b975150de19b5c509dd56834e061a444b8"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-04T11:46:57.000+09:00",
+    "committed_date": "2026-08-04T11:46:57.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-04T11:46:57.000+09:00",
+    "extended_trailers": {},
+    "id": "8cd5f0e29e49ddcc26bc5f1136a9e0005f16dc92",
+    "message": "[IoT](Raspberry Pi) S15P11E102-279 Zigbee2MQTT 및 Mosquitto 실행 환경 구성\n",
+    "parent_ids": [
+      "62f9cf305b0ae77e642ad92fa919089b6f592ba9"
+    ],
+    "short_id": "8cd5f0e2",
+    "title": "[IoT](Raspberry Pi) S15P11E102-279 Zigbee2MQTT 및 Mosquitto 실행 환경 구성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8cd5f0e29e49ddcc26bc5f1136a9e0005f16dc92"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-04T11:35:19.000+09:00",
+    "committed_date": "2026-08-04T11:35:19.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-04T11:35:19.000+09:00",
+    "extended_trailers": {},
+    "id": "0b206d21b30129d53467d6782ff1780744cdce9e",
+    "message": "Merge branch 'robot/docs/S15P11E102-293-pico-serial-protocol' into 'robot-develop'\n\n[ROBOT] (Pico) S15P11E102-293 Jetson↔Pico 시리얼 프로토콜 확정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!170",
+    "parent_ids": [
+      "62f9cf305b0ae77e642ad92fa919089b6f592ba9",
+      "a87826dc55ce4b6ca2c8ec06ee8150204f6b377c"
+    ],
+    "short_id": "0b206d21",
+    "title": "Merge branch 'robot/docs/S15P11E102-293-pico-serial-protocol' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0b206d21b30129d53467d6782ff1780744cdce9e"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-04T11:35:19.000+09:00",
+    "committed_date": "2026-08-04T11:35:19.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-04T11:35:19.000+09:00",
+    "extended_trailers": {},
+    "id": "a87826dc55ce4b6ca2c8ec06ee8150204f6b377c",
+    "message": "[ROBOT] (Pico) S15P11E102-293 Jetson↔Pico 시리얼 프로토콜 확정\n",
+    "parent_ids": [
+      "62f9cf305b0ae77e642ad92fa919089b6f592ba9"
+    ],
+    "short_id": "a87826dc",
+    "title": "[ROBOT] (Pico) S15P11E102-293 Jetson↔Pico 시리얼 프로토콜 확정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a87826dc55ce4b6ca2c8ec06ee8150204f6b377c"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-03T17:37:34.000+09:00",
+    "committed_date": "2026-08-03T17:37:34.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-03T17:37:34.000+09:00",
+    "extended_trailers": {},
+    "id": "62f9cf305b0ae77e642ad92fa919089b6f592ba9",
+    "message": "Merge branch 'robot/docs/S15P11E102-270-readme-restructure' into 'robot-develop'\n\n[ROBOT] (docs) S15P11E102-270 README 구조 정리 및 하드웨어 전환 반영\n\nSee merge request s15-webmobile3-sub1/S15P11E102!160",
+    "parent_ids": [
+      "21664f95a6e7442d1ce0d93edaa96fabba7bf622",
+      "95e6e63a88812c7feb3cd714f31e7b6b9267ecf8"
+    ],
+    "short_id": "62f9cf30",
+    "title": "Merge branch 'robot/docs/S15P11E102-270-readme-restructure' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/62f9cf305b0ae77e642ad92fa919089b6f592ba9"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-03T17:37:34.000+09:00",
+    "committed_date": "2026-08-03T17:37:34.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-03T17:37:34.000+09:00",
+    "extended_trailers": {},
+    "id": "95e6e63a88812c7feb3cd714f31e7b6b9267ecf8",
+    "message": "[ROBOT] (docs) S15P11E102-270 README 구조 정리 및 하드웨어 전환 반영\n",
+    "parent_ids": [
+      "21664f95a6e7442d1ce0d93edaa96fabba7bf622"
+    ],
+    "short_id": "95e6e63a",
+    "title": "[ROBOT] (docs) S15P11E102-270 README 구조 정리 및 하드웨어 전환 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/95e6e63a88812c7feb3cd714f31e7b6b9267ecf8"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "구윤지",
+    "authored_date": "2026-08-03T15:19:44.000+09:00",
+    "committed_date": "2026-08-03T15:19:44.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "구윤지",
+    "created_at": "2026-08-03T15:19:44.000+09:00",
+    "extended_trailers": {},
+    "id": "21664f95a6e7442d1ce0d93edaa96fabba7bf622",
+    "message": "Merge branch 'robot/feat/S15P11E102-165-person-following' into 'robot-develop'\n\n[ROBOT](ROS 2) S15P11E102-165 비전 기반 사용자 추종 및 LiDAR 안전 정지 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!111",
+    "parent_ids": [
+      "6b0471d6360f2898827c78efd47815a3663b31ed",
+      "5e08fbc12ea2fde3892203cd028cf68d28ae83cd"
+    ],
+    "short_id": "21664f95",
+    "title": "Merge branch 'robot/feat/S15P11E102-165-person-following' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/21664f95a6e7442d1ce0d93edaa96fabba7bf622"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "구윤지",
+    "authored_date": "2026-08-03T15:19:44.000+09:00",
+    "committed_date": "2026-08-03T15:19:44.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "구윤지",
+    "created_at": "2026-08-03T15:19:44.000+09:00",
+    "extended_trailers": {},
+    "id": "5e08fbc12ea2fde3892203cd028cf68d28ae83cd",
+    "message": "[ROBOT](ROS 2) S15P11E102-165 비전 기반 사용자 추종 및 LiDAR 안전 정지 구현\n",
+    "parent_ids": [
+      "6b0471d6360f2898827c78efd47815a3663b31ed"
+    ],
+    "short_id": "5e08fbc1",
+    "title": "[ROBOT](ROS 2) S15P11E102-165 비전 기반 사용자 추종 및 LiDAR 안전 정지 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5e08fbc12ea2fde3892203cd028cf68d28ae83cd"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-03T11:55:06.000+09:00",
+    "committed_date": "2026-08-03T11:55:06.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-03T11:55:06.000+09:00",
+    "extended_trailers": {},
+    "id": "6b0471d6360f2898827c78efd47815a3663b31ed",
+    "message": "Merge branch 'robot/feat/S15P11E102-228-bomi-amcl-nav2-integration' into 'robot-develop'\n\n[ROBOT] (ROS2) S15P11E102-228 BOMI Gazebo 저장 지도 기반 AMCL·Nav2 통합\n\nSee merge request s15-webmobile3-sub1/S15P11E102!155",
+    "parent_ids": [
+      "e211a2b162937eabd04696a8502d91fc58453ddc",
+      "d561ef63d11c199908aeb1df8b8baef95e399d40"
+    ],
+    "short_id": "6b0471d6",
+    "title": "Merge branch 'robot/feat/S15P11E102-228-bomi-amcl-nav2-integration' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6b0471d6360f2898827c78efd47815a3663b31ed"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-08-03T11:55:06.000+09:00",
+    "committed_date": "2026-08-03T11:55:06.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-08-03T11:55:06.000+09:00",
+    "extended_trailers": {},
+    "id": "d561ef63d11c199908aeb1df8b8baef95e399d40",
+    "message": "[ROBOT] (ROS2) S15P11E102-228 BOMI Gazebo 저장 지도 기반 AMCL·Nav2 통합\n",
+    "parent_ids": [
+      "e211a2b162937eabd04696a8502d91fc58453ddc"
+    ],
+    "short_id": "d561ef63",
+    "title": "[ROBOT] (ROS2) S15P11E102-228 BOMI Gazebo 저장 지도 기반 AMCL·Nav2 통합",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d561ef63d11c199908aeb1df8b8baef95e399d40"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-30T16:52:31.000+09:00",
+    "committed_date": "2026-07-30T16:52:31.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-30T16:52:31.000+09:00",
+    "extended_trailers": {},
+    "id": "e211a2b162937eabd04696a8502d91fc58453ddc",
+    "message": "Merge branch 'robot/test/S15P11E102-187-lidar-2d-mapping' into 'robot-develop'\n\n[ROBOT] S15P11E102-187 실제 환경 2D 지도 생성 기능 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!100",
+    "parent_ids": [
+      "ee84aa503c549efea63156cb1a92039238b05694",
+      "8b4f7ec1f9faaea57aff8b5c305b93bf73ab56b3"
+    ],
+    "short_id": "e211a2b1",
+    "title": "Merge branch 'robot/test/S15P11E102-187-lidar-2d-mapping' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e211a2b162937eabd04696a8502d91fc58453ddc"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-30T16:52:31.000+09:00",
+    "committed_date": "2026-07-30T16:52:31.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-30T16:52:31.000+09:00",
+    "extended_trailers": {},
+    "id": "8b4f7ec1f9faaea57aff8b5c305b93bf73ab56b3",
+    "message": "[ROBOT] S15P11E102-187 실제 환경 2D 지도 생성 기능 구현\n",
+    "parent_ids": [
+      "ee84aa503c549efea63156cb1a92039238b05694"
+    ],
+    "short_id": "8b4f7ec1",
+    "title": "[ROBOT] S15P11E102-187 실제 환경 2D 지도 생성 기능 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8b4f7ec1f9faaea57aff8b5c305b93bf73ab56b3"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-07-30T16:25:11.000+09:00",
+    "committed_date": "2026-07-30T16:25:11.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-07-30T16:25:11.000+09:00",
+    "extended_trailers": {},
+    "id": "ee84aa503c549efea63156cb1a92039238b05694",
+    "message": "Merge branch 'robot/feat/S15P11E102-194-nav2-a-star-planner' into 'robot-develop'\n\n[ROBOT] (ROS 2) S15P11E102-194 전역 경로 계획에 A* 적용\n\nSee merge request s15-webmobile3-sub1/S15P11E102!101",
+    "parent_ids": [
+      "6870ffea01bf0eaa844d26abfae95e6833c86fca",
+      "5d9ab15bece72e1dd99c4daf01a9078cd4d47dd2"
+    ],
+    "short_id": "ee84aa50",
+    "title": "Merge branch 'robot/feat/S15P11E102-194-nav2-a-star-planner' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ee84aa503c549efea63156cb1a92039238b05694"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-07-30T16:25:01.000+09:00",
+    "committed_date": "2026-07-30T16:25:01.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-07-30T16:25:01.000+09:00",
+    "extended_trailers": {},
+    "id": "5d9ab15bece72e1dd99c4daf01a9078cd4d47dd2",
+    "message": "[ROBOT] (ROS 2) S15P11E102-194 전역 경로 계획에 A* 적용\n",
+    "parent_ids": [
+      "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+    ],
+    "short_id": "5d9ab15b",
+    "title": "[ROBOT] (ROS 2) S15P11E102-194 전역 경로 계획에 A* 적용",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5d9ab15bece72e1dd99c4daf01a9078cd4d47dd2"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-30T16:07:21.000+09:00",
+    "committed_date": "2026-07-30T16:07:21.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-30T16:07:21.000+09:00",
+    "extended_trailers": {},
+    "id": "6870ffea01bf0eaa844d26abfae95e6833c86fca",
+    "message": "Merge branch 'robot/feat/S15P11E102-190-iot-zigbee-translator' into 'robot-develop'\n\n[ROBOT](IoT) S15P11E102-190 Zigbee2MQTT→백엔드 계약 이벤트 번역기 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!96",
+    "parent_ids": [
+      "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65",
+      "aae5b87fa3344f09e2a58b5987b465cd578c3826"
+    ],
+    "short_id": "6870ffea",
+    "title": "Merge branch 'robot/feat/S15P11E102-190-iot-zigbee-translator' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6870ffea01bf0eaa844d26abfae95e6833c86fca"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-30T16:07:21.000+09:00",
+    "committed_date": "2026-07-30T16:07:21.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-30T16:07:21.000+09:00",
+    "extended_trailers": {},
+    "id": "aae5b87fa3344f09e2a58b5987b465cd578c3826",
+    "message": "[ROBOT](IoT) S15P11E102-190 Zigbee2MQTT→백엔드 계약 이벤트 번역기 추가\n",
+    "parent_ids": [
+      "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+    ],
+    "short_id": "aae5b87f",
+    "title": "[ROBOT](IoT) S15P11E102-190 Zigbee2MQTT→백엔드 계약 이벤트 번역기 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aae5b87fa3344f09e2a58b5987b465cd578c3826"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-30T11:33:20.000+09:00",
+    "committed_date": "2026-07-30T11:33:20.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-30T11:33:20.000+09:00",
+    "extended_trailers": {},
+    "id": "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65",
+    "message": "Merge branch 'robot/feat/S15P11E102-55-joystick-control' into 'robot-develop'\n\n[ROBOT](ROS2) S15P11E102-55 turtlesim 조이스틱 수동 제어 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!29",
+    "parent_ids": [
+      "9037438b78379685829631139bb40085659a06bd",
+      "bc4e6e95c34155774a7b5826f7b9eb1f2299d746"
+    ],
+    "short_id": "5a6c5bca",
+    "title": "Merge branch 'robot/feat/S15P11E102-55-joystick-control' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "구윤지",
+    "authored_date": "2026-07-30T11:33:20.000+09:00",
+    "committed_date": "2026-07-30T11:33:20.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-30T11:33:20.000+09:00",
+    "extended_trailers": {},
+    "id": "bc4e6e95c34155774a7b5826f7b9eb1f2299d746",
+    "message": "[ROBOT](ROS2) S15P11E102-55 turtlesim 조이스틱 수동 제어 추가\n",
+    "parent_ids": [
+      "9037438b78379685829631139bb40085659a06bd"
+    ],
+    "short_id": "bc4e6e95",
+    "title": "[ROBOT](ROS2) S15P11E102-55 turtlesim 조이스틱 수동 제어 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bc4e6e95c34155774a7b5826f7b9eb1f2299d746"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-30T11:08:52.000+09:00",
+    "committed_date": "2026-07-30T11:08:52.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-30T11:08:52.000+09:00",
+    "extended_trailers": {},
+    "id": "9037438b78379685829631139bb40085659a06bd",
+    "message": "Merge branch 'robot/feat/S15P11E102-162-front-obstacle-distance' into 'robot-develop'\n\n[ROBOT] S15P11E102-162 LiDAR 전방 장애물 거리 측정 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!82",
+    "parent_ids": [
+      "2b99df2b5011af11354cdb9afb1feebf7e0e0b10",
+      "5bf279b204b10e16323fc8f18e15dba87e597eff"
+    ],
+    "short_id": "9037438b",
+    "title": "Merge branch 'robot/feat/S15P11E102-162-front-obstacle-distance' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9037438b78379685829631139bb40085659a06bd"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-30T11:08:52.000+09:00",
+    "committed_date": "2026-07-30T11:08:52.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-30T11:08:52.000+09:00",
+    "extended_trailers": {},
+    "id": "5bf279b204b10e16323fc8f18e15dba87e597eff",
+    "message": "[ROBOT] S15P11E102-162 LiDAR 전방 장애물 거리 측정 구현\n",
+    "parent_ids": [
+      "6e963d359cf5d534dc5e9482af96c75fd0d46563"
+    ],
+    "short_id": "5bf279b2",
+    "title": "[ROBOT] S15P11E102-162 LiDAR 전방 장애물 거리 측정 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5bf279b204b10e16323fc8f18e15dba87e597eff"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-30T10:36:08.000+09:00",
+    "committed_date": "2026-07-30T10:36:08.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-30T10:36:08.000+09:00",
+    "extended_trailers": {},
+    "id": "2b99df2b5011af11354cdb9afb1feebf7e0e0b10",
+    "message": "Merge branch 'robot/feat/S15P11E102-164-mqtt-bridge' into 'robot-develop'\n\n[ROBOT](MQTT) S15P11E102-164 Backend↔로봇 MQTT 브릿지 도입\n\nSee merge request s15-webmobile3-sub1/S15P11E102!83",
+    "parent_ids": [
+      "63ea00bb16b1daf706618ee1fe6220c8526f250f",
+      "3c99e1be6707a1fc69846d846129d5bf8fc65ddc"
+    ],
+    "short_id": "2b99df2b",
+    "title": "Merge branch 'robot/feat/S15P11E102-164-mqtt-bridge' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2b99df2b5011af11354cdb9afb1feebf7e0e0b10"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-30T10:36:08.000+09:00",
+    "committed_date": "2026-07-30T10:36:08.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-30T10:36:08.000+09:00",
+    "extended_trailers": {},
+    "id": "3c99e1be6707a1fc69846d846129d5bf8fc65ddc",
+    "message": "[ROBOT](MQTT) S15P11E102-164 Backend↔로봇 MQTT 브릿지 도입\n",
+    "parent_ids": [
+      "6e963d359cf5d534dc5e9482af96c75fd0d46563"
+    ],
+    "short_id": "3c99e1be",
+    "title": "[ROBOT](MQTT) S15P11E102-164 Backend↔로봇 MQTT 브릿지 도입",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3c99e1be6707a1fc69846d846129d5bf8fc65ddc"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "구윤지",
+    "authored_date": "2026-07-30T10:01:04.000+09:00",
+    "committed_date": "2026-07-30T10:01:04.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "구윤지",
+    "created_at": "2026-07-30T10:01:04.000+09:00",
+    "extended_trailers": {},
+    "id": "63ea00bb16b1daf706618ee1fe6220c8526f250f",
+    "message": "Merge branch 'robot/feat/S15P11E102-79-nav2-waypoint-patrol' into 'robot-develop'\n\n[ROBOT] (ROS2) S15P11E102-79 Nav2 Waypoint 기반 반복 순찰 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!86",
+    "parent_ids": [
+      "6e963d359cf5d534dc5e9482af96c75fd0d46563",
+      "23825a0bdfcf5d450c3ac2e0334ce9b9b5fcf8f3"
+    ],
+    "short_id": "63ea00bb",
+    "title": "Merge branch 'robot/feat/S15P11E102-79-nav2-waypoint-patrol' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/63ea00bb16b1daf706618ee1fe6220c8526f250f"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "구윤지",
+    "authored_date": "2026-07-30T10:01:04.000+09:00",
+    "committed_date": "2026-07-30T10:01:04.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "구윤지",
+    "created_at": "2026-07-30T10:01:04.000+09:00",
+    "extended_trailers": {},
+    "id": "23825a0bdfcf5d450c3ac2e0334ce9b9b5fcf8f3",
+    "message": "[ROBOT] (ROS2) S15P11E102-79 Nav2 Waypoint 기반 반복 순찰 구현\n",
+    "parent_ids": [
+      "6e963d359cf5d534dc5e9482af96c75fd0d46563"
+    ],
+    "short_id": "23825a0b",
+    "title": "[ROBOT] (ROS2) S15P11E102-79 Nav2 Waypoint 기반 반복 순찰 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/23825a0bdfcf5d450c3ac2e0334ce9b9b5fcf8f3"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-28T15:10:25.000+09:00",
+    "committed_date": "2026-07-28T15:10:25.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-28T15:10:25.000+09:00",
+    "extended_trailers": {},
+    "id": "6e963d359cf5d534dc5e9482af96c75fd0d46563",
+    "message": "Merge branch 'robot/feat/S15P11E102-144-ydlidar-x4-pro' into 'robot-develop'\n\nROBOT S15P11E102-144 YDLIDAR X4-PRO 연동 및 거리 데이터 시각화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!76",
+    "parent_ids": [
+      "aafbce3a141908963e5554767a2f2f6228bc5590",
+      "eb4bd77b7470fbfb9a1c84b44969149e199d0418"
+    ],
+    "short_id": "6e963d35",
+    "title": "Merge branch 'robot/feat/S15P11E102-144-ydlidar-x4-pro' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6e963d359cf5d534dc5e9482af96c75fd0d46563"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-28T15:10:25.000+09:00",
+    "committed_date": "2026-07-28T15:10:25.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-28T15:10:25.000+09:00",
+    "extended_trailers": {},
+    "id": "eb4bd77b7470fbfb9a1c84b44969149e199d0418",
+    "message": "ROBOT S15P11E102-144 YDLIDAR X4-PRO 연동 및 거리 데이터 시각화\n",
+    "parent_ids": [
+      "aafbce3a141908963e5554767a2f2f6228bc5590"
+    ],
+    "short_id": "eb4bd77b",
+    "title": "ROBOT S15P11E102-144 YDLIDAR X4-PRO 연동 및 거리 데이터 시각화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/eb4bd77b7470fbfb9a1c84b44969149e199d0418"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "구윤지",
+    "authored_date": "2026-07-27T14:46:46.000+09:00",
+    "committed_date": "2026-07-27T14:46:46.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "구윤지",
+    "created_at": "2026-07-27T14:46:46.000+09:00",
+    "extended_trailers": {},
+    "id": "aafbce3a141908963e5554767a2f2f6228bc5590",
+    "message": "Merge branch 'robot/feat/S15P11E102-126-gazebo-slam-mapping' into 'robot-develop'\n\n[ROBOT](ROS 2) S15P11E102-126 Gazebo SLAM 지도 생성 시뮬레이션 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!54",
+    "parent_ids": [
+      "6748aaf3624846da7603e21b4d6766a0700a140d",
+      "a53360f1c15f487bceaab4b1889461cff0d2354e"
+    ],
+    "short_id": "aafbce3a",
+    "title": "Merge branch 'robot/feat/S15P11E102-126-gazebo-slam-mapping' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aafbce3a141908963e5554767a2f2f6228bc5590"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-07-27T14:46:46.000+09:00",
+    "committed_date": "2026-07-27T14:46:46.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "구윤지",
+    "created_at": "2026-07-27T14:46:46.000+09:00",
+    "extended_trailers": {},
+    "id": "a53360f1c15f487bceaab4b1889461cff0d2354e",
+    "message": "[ROBOT](ROS 2) S15P11E102-126 Gazebo SLAM 지도 생성 시뮬레이션 구현\n",
+    "parent_ids": [
+      "6748aaf3624846da7603e21b4d6766a0700a140d"
+    ],
+    "short_id": "a53360f1",
+    "title": "[ROBOT](ROS 2) S15P11E102-126 Gazebo SLAM 지도 생성 시뮬레이션 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a53360f1c15f487bceaab4b1889461cff0d2354e"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-07-26T19:27:33.000+09:00",
+    "committed_date": "2026-07-26T19:27:33.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-07-26T19:27:33.000+09:00",
+    "extended_trailers": {},
+    "id": "6748aaf3624846da7603e21b4d6766a0700a140d",
+    "message": "Merge branch 'robot/docs/S15P11E102-96-ros2-humble-setup' into 'robot-develop'\n\n[ROBOT] S15P11E102-96 docs: README에 개발 환경 설정 및 ROS 2 설치 방법 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!50",
+    "parent_ids": [
+      "76407398da5db5a1b47a9a9fcd7746d0e6b01797",
+      "0b031e47fbb39f7c8fc9d361c54f1b2ddb3abee6"
+    ],
+    "short_id": "6748aaf3",
+    "title": "Merge branch 'robot/docs/S15P11E102-96-ros2-humble-setup' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6748aaf3624846da7603e21b4d6766a0700a140d"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-07-26T19:27:33.000+09:00",
+    "committed_date": "2026-07-26T19:27:33.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-07-26T19:27:33.000+09:00",
+    "extended_trailers": {},
+    "id": "0b031e47fbb39f7c8fc9d361c54f1b2ddb3abee6",
+    "message": "[ROBOT] S15P11E102-96 docs: README에 개발 환경 설정 및 ROS 2 설치 방법 추가\n",
+    "parent_ids": [
+      "76407398da5db5a1b47a9a9fcd7746d0e6b01797"
+    ],
+    "short_id": "0b031e47",
+    "title": "[ROBOT] S15P11E102-96 docs: README에 개발 환경 설정 및 ROS 2 설치 방법 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0b031e47fbb39f7c8fc9d361c54f1b2ddb3abee6"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-07-24T14:19:25.000+09:00",
+    "committed_date": "2026-07-24T14:19:25.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-07-24T14:19:25.000+09:00",
+    "extended_trailers": {},
+    "id": "76407398da5db5a1b47a9a9fcd7746d0e6b01797",
+    "message": "Merge branch 'robot/docs/S15P11E102-77-add-robot-agents-guidelines' into 'robot-develop'\n\n[ROBOT](docs) S15P11E102-77 로봇 개발 및 하드웨어 제어 가이드 정리\n\nSee merge request s15-webmobile3-sub1/S15P11E102!43",
+    "parent_ids": [
+      "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1",
+      "478e87595adf0e1fcc38f31ddd1d30b21c088a5d"
+    ],
+    "short_id": "76407398",
+    "title": "Merge branch 'robot/docs/S15P11E102-77-add-robot-agents-guidelines' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/76407398da5db5a1b47a9a9fcd7746d0e6b01797"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-07-24T14:19:25.000+09:00",
+    "committed_date": "2026-07-24T14:19:25.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-07-24T14:19:25.000+09:00",
+    "extended_trailers": {},
+    "id": "478e87595adf0e1fcc38f31ddd1d30b21c088a5d",
+    "message": "[ROBOT](docs) S15P11E102-77 로봇 개발 및 하드웨어 제어 가이드 정리\n",
+    "parent_ids": [
+      "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1"
+    ],
+    "short_id": "478e8759",
+    "title": "[ROBOT](docs) S15P11E102-77 로봇 개발 및 하드웨어 제어 가이드 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/478e87595adf0e1fcc38f31ddd1d30b21c088a5d"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-07-23T10:47:52.000+09:00",
+    "committed_date": "2026-07-23T10:47:52.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-07-23T10:47:52.000+09:00",
+    "extended_trailers": {},
+    "id": "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1",
+    "message": "Merge branch 'robot/refactor/S15P11E102-83-robot-ros2-directory-structure' into 'robot-develop'\n\n[ROBOT](ROS 2) S15P11E102-83 ROS 2 패키지 구조 정리\n\nSee merge request s15-webmobile3-sub1/S15P11E102!39",
+    "parent_ids": [
+      "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8",
+      "341835f6a2c9dcc4ecd3e5ef9e5e4f1b64569bed"
+    ],
+    "short_id": "b0e9af84",
+    "title": "Merge branch 'robot/refactor/S15P11E102-83-robot-ros2-directory-structure' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b0e9af84fb0c46fdba9c8f9cf848f83379f460f1"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-07-23T10:47:52.000+09:00",
+    "committed_date": "2026-07-23T10:47:52.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "강현",
+    "created_at": "2026-07-23T10:47:52.000+09:00",
+    "extended_trailers": {},
+    "id": "341835f6a2c9dcc4ecd3e5ef9e5e4f1b64569bed",
+    "message": "[ROBOT](ROS 2) S15P11E102-83 ROS 2 패키지 구조 정리\n",
+    "parent_ids": [
+      "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8"
+    ],
+    "short_id": "341835f6",
+    "title": "[ROBOT](ROS 2) S15P11E102-83 ROS 2 패키지 구조 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/341835f6a2c9dcc4ecd3e5ef9e5e4f1b64569bed"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-07-22T15:01:21.000+09:00",
+    "committed_date": "2026-07-22T15:01:21.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-07-22T15:01:21.000+09:00",
+    "extended_trailers": {},
+    "id": "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8",
+    "message": "Merge branch 'robot/feat/S15P11E102-42-keyboard-teleop' into 'robot-develop'\n\n[ROBOT] (ROS 2) S15P11E102-42 키보드 기반 주행 명령 발행 및 Mock 드라이버 검증\n\nSee merge request s15-webmobile3-sub1/S15P11E102!23",
+    "parent_ids": [
+      "bb93765787057805a92cd8942afb13851c577257",
+      "8ce2c7b697637e3c0813a22894cee13d394e68b0"
+    ],
+    "short_id": "e294eac3",
+    "title": "Merge branch 'robot/feat/S15P11E102-42-keyboard-teleop' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-07-22T15:01:21.000+09:00",
+    "committed_date": "2026-07-22T15:01:21.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-07-22T15:01:21.000+09:00",
+    "extended_trailers": {},
+    "id": "8ce2c7b697637e3c0813a22894cee13d394e68b0",
+    "message": "[ROBOT] (ROS 2) S15P11E102-42 키보드 기반 주행 명령 발행 및 Mock 드라이버 검증\n",
+    "parent_ids": [
+      "bb93765787057805a92cd8942afb13851c577257"
+    ],
+    "short_id": "8ce2c7b6",
+    "title": "[ROBOT] (ROS 2) S15P11E102-42 키보드 기반 주행 명령 발행 및 Mock 드라이버 검증",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8ce2c7b697637e3c0813a22894cee13d394e68b0"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-20T23:47:50.000+09:00",
+    "committed_date": "2026-07-20T23:47:50.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-20T23:47:50.000+09:00",
+    "extended_trailers": {},
+    "id": "d93c5131a0b6d95fff2c062813067e0e47a5847d",
+    "message": "Merge branch 'robot-develop' into 'robot-main'\n\n[S15P11E102-61] Robot 빌드 검증 Pipeline 적용\n\nSee merge request s15-webmobile3-sub1/S15P11E102!16",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+      "f54b441ff3a5fab80db9b5274785c5af1065d156"
+    ],
+    "short_id": "d93c5131",
+    "title": "Merge branch 'robot-develop' into 'robot-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d93c5131a0b6d95fff2c062813067e0e47a5847d"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-20T23:47:50.000+09:00",
+    "committed_date": "2026-07-20T23:47:50.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-20T23:47:50.000+09:00",
+    "extended_trailers": {},
+    "id": "f54b441ff3a5fab80db9b5274785c5af1065d156",
+    "message": "[S15P11E102-61] Robot 빌드 검증 Pipeline 적용\n",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+    ],
+    "short_id": "f54b441f",
+    "title": "[S15P11E102-61] Robot 빌드 검증 Pipeline 적용",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f54b441ff3a5fab80db9b5274785c5af1065d156"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-20T17:18:36.000+09:00",
+    "committed_date": "2026-07-20T17:18:36.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-20T17:18:36.000+09:00",
+    "extended_trailers": {},
+    "id": "bb93765787057805a92cd8942afb13851c577257",
+    "message": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'robot-develop'\n\n[S15P11E102-61] Robot 빌드 검증 Pipeline 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!13",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+      "17706defd6cb5761607022fe68d567dfa21786b5"
+    ],
+    "short_id": "bb937657",
+    "title": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'robot-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bb93765787057805a92cd8942afb13851c577257"
+  }
+]

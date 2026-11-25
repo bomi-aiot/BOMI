@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "5",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T09:04:42.983+09:00",
+  "description": "## 📌 작업 내용\n\n`ci/Jenkinsfile.ai` 와 `scripts/ci/verify-ai.sh` 가 이 저장소 역사상 한 번도 만들어진 적 없는 `ai/` 디렉터리를 보고 있어서, 대화 런타임 테스트 540건이 서버 CI 에서 한 번도 돌지 않았습니다. 실제 경로 `robot/ai_chat` 을 보도록 정정하고, 경로가 없을 때 보류(`UNSTABLE`)가 아니라 실패(`error`)하도록 바꿨습니다.\n\n## 🔍 주요 변경 사항\n\n- `ci/Jenkinsfile.ai`: `fileExists('ai')` → `fileExists('robot/ai_chat')`, `unstable(...)` → `error(...)`(실패를 노란불로 넘기지 않음)\n- `scripts/ci/verify-ai.sh`: `$SOURCE_DIR/ai` → `$SOURCE_DIR/robot/ai_chat`, `ruff check src tests` 신규 추가(기존에는 ruff 검사가 전혀 없었습니다), pytest 에 `-m \"not integration and not manual\"` 추가\n- `ci/README.md`: \"AI 프로젝트는 향후 `ai/`에 생성\" / `UNSTABLE` 표시 문단을 실제 경로 · 실패 표시로 교체\n- `.claude/hooks/pre-push-gate.sh`: 14~17행 주석을 \"verify-ai.sh 가 존재하지 않는 ai/ 를 가리켜 죽는다\"에서 \"경로는 고쳤지만 도커 빌드가 분 단위라 push 직전 게이트로는 여전히 부적합하다\"로 정정\n- `docs/carebot/PROGRESS.md` §6에 294 절, §7에 갱신 이력 행 추가\n\n## 🧪 테스트 내용\n\n```\ncd robot/ai_chat\nvenv/Scripts/pytest.exe -q -m \"not integration and not manual\"\n540 passed in 14.87s\n\nvenv/Scripts/ruff.exe check src tests\nAll checks passed!\n```\n\n## 📷 스크린샷\n\n해당 없음(CI 설정 파일 및 문서 변경입니다).\n\n## ✅ 리뷰 요청 사항\n\n- `Jenkinsfile.ai` 의 Groovy 문법은 실제 Jenkins 서버로 돌려보지 못했습니다(이 워크트리에서 접근 불가) — **UNVERIFIED**. 문법 오류 여부만 확인 부탁드립니다.\n- 완료 조건 중 \"고의로 깨뜨린 커밋이 파이프라인을 실패시키는 것\"은 `ai-main` 에 `robot/ai_chat` 이 아직 릴리스되지 않아 실시 불가능한 선행 조건입니다. 릴리스 시점은 사람이 정할 사항으로 남겨 뒀습니다.\n\n## 📝 참고 사항\n\n- 티켓 본문의 작업 내용 5번(트리거 브랜치를 `develop` 대상까지 넓힐지)과 6번(pip 캐시 전략, torch 의존성 timeout 대응)은 사람 결정 사항이라 이 워크트리에서 의도적으로 건드리지 않았습니다. 둘 다 후속 작업으로 남습니다.\n- 참고: CLAUDE.md §20, §26 / docs/carebot/PROGRESS.md:432-441 / 선행: S15P11E102-61, S15P11E102-200 / 관련: S15P11E102-296",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "157a71126bc8c5dbac1940d38d182ffc227531dc",
+    "head_sha": "79c487b1335300e92a08c84e07c374620048ea52",
+    "start_sha": "157a71126bc8c5dbac1940d38d182ffc227531dc"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 922275,
+  "iid": 203,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "c379155f80b031e56764eb975139627110f20e7c",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T09:24:51.996+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T09:04:46.722+09:00",
+  "project_id": 1373900,
+  "reference": "!203",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!203",
+    "relative": "!203",
+    "short": "!203"
+  },
+  "reviewers": [],
+  "sha": "79c487b1335300e92a08c84e07c374620048ea52",
+  "should_remove_source_branch": null,
+  "source_branch": "S15P11E102-294-ai-ci파이프라인",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](infra) S15P11E102-294 AI CI 파이프라인이 존재하지 않는 경로를 보던 것을 고친다 — robot/ai_chat을 가리키게 한다",
+  "updated_at": "2026-08-06T04:07:13.875+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/203",
+  "work_in_progress": false
+}

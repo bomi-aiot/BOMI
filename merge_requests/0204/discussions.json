@@ -1,0 +1,107 @@
+[
+  {
+    "id": "bd97b824486d56e8550a9fe6e1afb5f880ffdbd5",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 8 commits\n\n<ul><li>59d81c74...157a7112 - 6 commits from branch <code>ai-develop</code></li><li>79c487b1 - [AI](infra) S15P11E102-294 CI 파이프라인이 존재하지 않는 경로를 정정한다 — robot/ai_chat 을 봐야 검사가 의미 있다</li><li>e59cb934 - [AI+BE](docs) S15P11E102-295 기여 문서를 실제 브랜치 구조에 맞춘다 — 없는 절차를 규정으로 남겨두지 않는다</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/204/diffs?diff_id=2130612&start_sha=59d81c7401f585ea8170b1052a68e464920c0698)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T09:23:28.550+09:00",
+        "id": 2724206,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922276,
+        "noteable_iid": 204,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T09:23:28.554+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e4babd228060af3474e4326f7db2cf4a8b6e189a",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit c379155f80b031e56764eb975139627110f20e7c",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T09:24:51.927+09:00",
+        "id": 2724217,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922276,
+        "noteable_iid": 204,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T09:24:51.941+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "20067e074bf40d71d155f5936543afb0a5750758",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:06:11.321+09:00",
+        "id": 2729908,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922276,
+        "noteable_iid": 204,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:06:11.327+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-19T17:49:51.000+09:00",
+    "committed_date": "2026-07-19T17:49:51.000+09:00",
+    "committer_email": "noreply@github.com",
+    "committer_name": "GitHub",
+    "created_at": "2026-07-19T17:49:51.000+09:00",
+    "extended_trailers": {},
+    "id": "4c0a302de02323c918178aba7ca10f96a3f7c230",
+    "message": "[setting] AI Vision 프로젝트 초기 구조 설정 (#2)\n\n* chore: AI Vision 프로젝트 초기 구조 설정\n\n* fix: AI Vision 초기 환경 리뷰 사항 반영\n\n* fix: Makefile help output을 영어로 변경",
+    "parent_ids": [
+      "14ad628d4b3a402f912366856fc6ef76af4fde7b"
+    ],
+    "short_id": "4c0a302d",
+    "title": "[setting] AI Vision 프로젝트 초기 구조 설정 (#2)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4c0a302de02323c918178aba7ca10f96a3f7c230"
+  },
+  {
+    "author_email": "150120907+Seol-Munhyeok@users.noreply.github.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-16T16:36:45.000+09:00",
+    "committed_date": "2026-07-16T16:36:45.000+09:00",
+    "committer_email": "noreply@github.com",
+    "committer_name": "GitHub",
+    "created_at": "2026-07-16T16:36:45.000+09:00",
+    "extended_trailers": {},
+    "id": "14ad628d4b3a402f912366856fc6ef76af4fde7b",
+    "message": "docs: 팀 협업 규칙 추가 및 feat 브랜치 명명 규칙 통일 (#1)",
+    "parent_ids": [
+      "196c2b9b96cdccb3a8854fda0ec25785fc7518ba"
+    ],
+    "short_id": "14ad628d",
+    "title": "docs: 팀 협업 규칙 추가 및 feat 브랜치 명명 규칙 통일 (#1)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/14ad628d4b3a402f912366856fc6ef76af4fde7b"
+  }
+]

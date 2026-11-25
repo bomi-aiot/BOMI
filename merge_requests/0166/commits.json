@@ -1,0 +1,119 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-04T10:19:31.000+09:00",
+    "committed_date": "2026-08-04T10:19:31.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-04T10:19:31.000+09:00",
+    "extended_trailers": {},
+    "id": "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427",
+    "message": "Merge branch 'be/feat/S15P11E102-292-medication-reminder' into 'be-develop'\n\n[S15P11E102-{번호}] 시나리오 ② 복약 알림 스케줄러 구현 (로컬 E2E 검증 완료)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!165",
+    "parent_ids": [
+      "b57303a10c4edf857ee372b480a38395fa3b3afa",
+      "41378acf2dc73c40c7b3de86ef61854437030c87"
+    ],
+    "short_id": "7e70eba5",
+    "title": "Merge branch 'be/feat/S15P11E102-292-medication-reminder' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-04T10:19:31.000+09:00",
+    "committed_date": "2026-08-04T10:19:31.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-04T10:19:31.000+09:00",
+    "extended_trailers": {},
+    "id": "41378acf2dc73c40c7b3de86ef61854437030c87",
+    "message": "[S15P11E102-{번호}] 시나리오 ② 복약 알림 스케줄러 구현 (로컬 E2E 검증 완료)\n",
+    "parent_ids": [
+      "b57303a10c4edf857ee372b480a38395fa3b3afa"
+    ],
+    "short_id": "41378acf",
+    "title": "[S15P11E102-{번호}] 시나리오 ② 복약 알림 스케줄러 구현 (로컬 E2E 검증 완료)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/41378acf2dc73c40c7b3de86ef61854437030c87"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-03T23:47:44.000+09:00",
+    "committed_date": "2026-08-03T23:47:44.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-03T23:47:44.000+09:00",
+    "extended_trailers": {},
+    "id": "b57303a10c4edf857ee372b480a38395fa3b3afa",
+    "message": "Merge branch 'be/feat/S15P11E102-283-humidity' into 'be-develop'\n\n[S15P11E102-283] 시나리오 ① 온습도 안부 확인 구현 + 시나리오 중복 방지 (①⑤ 로컬 E2E 검증 완료)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!164",
+    "parent_ids": [
+      "16bf23dc8bc1623bc3a8a85a8eb03a710942abe2",
+      "c135b80461ed89f81a86cc3aba224a957a1bf54d"
+    ],
+    "short_id": "b57303a1",
+    "title": "Merge branch 'be/feat/S15P11E102-283-humidity' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b57303a10c4edf857ee372b480a38395fa3b3afa"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-03T23:47:44.000+09:00",
+    "committed_date": "2026-08-03T23:47:44.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-03T23:47:44.000+09:00",
+    "extended_trailers": {},
+    "id": "c135b80461ed89f81a86cc3aba224a957a1bf54d",
+    "message": "[S15P11E102-283] 시나리오 ① 온습도 안부 확인 구현 + 시나리오 중복 방지 (①⑤ 로컬 E2E 검증 완료)\n",
+    "parent_ids": [
+      "16bf23dc8bc1623bc3a8a85a8eb03a710942abe2"
+    ],
+    "short_id": "c135b804",
+    "title": "[S15P11E102-283] 시나리오 ① 온습도 안부 확인 구현 + 시나리오 중복 방지 (①⑤ 로컬 E2E 검증 완료)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c135b80461ed89f81a86cc3aba224a957a1bf54d"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-03T21:44:33.000+09:00",
+    "committed_date": "2026-08-03T21:44:33.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-03T21:44:33.000+09:00",
+    "extended_trailers": {},
+    "id": "16bf23dc8bc1623bc3a8a85a8eb03a710942abe2",
+    "message": "Merge branch 'be/docs/S15P11E102-277-scenario-contracts' into 'be-develop'\n\n[S15P11E102-277] 시나리오 1~5 MQTT 계약 확정 + 미등록 센서 무한 재전송 버그 수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!161",
+    "parent_ids": [
+      "45b601053cd790194ac85b1d175da65a5fe47ee4",
+      "fcca4eaf870862711c9af1980397725b5662ad19"
+    ],
+    "short_id": "16bf23dc",
+    "title": "Merge branch 'be/docs/S15P11E102-277-scenario-contracts' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/16bf23dc8bc1623bc3a8a85a8eb03a710942abe2"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-03T21:44:33.000+09:00",
+    "committed_date": "2026-08-03T21:44:33.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-03T21:44:33.000+09:00",
+    "extended_trailers": {},
+    "id": "fcca4eaf870862711c9af1980397725b5662ad19",
+    "message": "[S15P11E102-277] 시나리오 1~5 MQTT 계약 확정 + 미등록 센서 무한 재전송 버그 수정\n",
+    "parent_ids": [
+      "45b601053cd790194ac85b1d175da65a5fe47ee4"
+    ],
+    "short_id": "fcca4eaf",
+    "title": "[S15P11E102-277] 시나리오 1~5 MQTT 계약 확정 + 미등록 센서 무한 재전송 버그 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fcca4eaf870862711c9af1980397725b5662ad19"
+  }
+]

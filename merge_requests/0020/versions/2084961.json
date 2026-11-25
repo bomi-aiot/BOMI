@@ -1,0 +1,138 @@
+{
+  "base_commit_sha": "38a0fac46adc47da43f9e4b16ece47037026c3bc",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-21T15:06:24.000+09:00",
+      "committed_date": "2026-07-21T15:20:41.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-21T15:20:41.000+09:00",
+      "extended_trailers": {},
+      "id": "51683b69e2067306d9604635258e3b80d9523206",
+      "message": "docs(be): [S15P11E102-63] 배포 Swagger 문서 공개\n",
+      "parent_ids": [
+        "38a0fac46adc47da43f9e4b16ece47037026c3bc"
+      ],
+      "short_id": "51683b69",
+      "title": "docs(be): [S15P11E102-63] 배포 Swagger 문서 공개",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/51683b69e2067306d9604635258e3b80d9523206"
+    }
+  ],
+  "created_at": "2026-07-21T15:21:35.978+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -8,6 +8,8 @@ info:\n     `eventId`는 Callback 멱등 키입니다. AI Vision은 네트워크 오류 또는 5xx 응답일 때 같은\n     `eventId`로 재전송하고, Spring Boot는 이미 처리한 요청에 부수 효과를 다시 발생시키지 않습니다.\n servers:\n+  - url: https://i15e102.p.ssafy.io\n+    description: BOMI 배포 Spring Boot 서버\n   - url: http://localhost:8080\n     description: 로컬 Spring Boot 개발 서버\n tags:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/resources/static/openapi/vision-callback.openapi.yaml",
+      "old_path": "backend/src/main/resources/static/openapi/vision-callback.openapi.yaml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,5 +1,6 @@\n server:\n   port: ${BACKEND_PORT:8080}\n+  forward-headers-strategy: framework\n \n spring:\n   application:\n@@ -23,8 +24,11 @@ management:\n         include: health,info\n \n springdoc:\n+  api-docs:\n+    enabled: true\n   enable-default-api-docs: false\n   swagger-ui:\n+    enabled: true\n     path: /swagger-ui.html\n     disable-swagger-default-url: true\n     supported-submit-methods: []\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/resources/application.yml",
+      "old_path": "backend/src/main/resources/application.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -3,6 +3,8 @@ package com.ssafy.bomi.docs;\n import static org.assertj.core.api.Assertions.assertThat;\n import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;\n import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;\n+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;\n+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;\n import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;\n \n import java.io.IOException;\n@@ -69,6 +71,9 @@ class OpenApiDocumentationTest {\n     void swaggerConfigListsEveryStaticSpec() throws Exception {\n         String config = mockMvc.perform(get(\"/v3/api-docs/swagger-config\"))\n             .andExpect(status().isOk())\n+            .andExpect(jsonPath(\"$.urls.length()\").value(SPECS.size()))\n+            .andExpect(jsonPath(\"$['urls.primaryName']\").value(\"AI Vision Recognition API\"))\n+            .andExpect(jsonPath(\"$.supportedSubmitMethods\").isEmpty())\n             .andReturn()\n             .getResponse()\n             .getContentAsString();\n@@ -81,6 +86,10 @@ class OpenApiDocumentationTest {\n \n     @Test\n     void swaggerUiAndStaticSpecsAreServed() throws Exception {\n+        mockMvc.perform(get(\"/swagger-ui.html\"))\n+            .andExpect(status().is3xxRedirection())\n+            .andExpect(redirectedUrl(\"/swagger-ui/index.html\"));\n+\n         mockMvc.perform(get(\"/swagger-ui/index.html\"))\n             .andExpect(status().isOk());\n \n@@ -89,6 +98,26 @@ class OpenApiDocumentationTest {\n                 .andExpect(status().isOk())\n                 .andExpect(content().string(org.hamcrest.Matchers.containsString(\"openapi: 3.0.3\")));\n         }\n+\n+        mockMvc.perform(get(\"/v3/api-docs\"))\n+            .andExpect(status().isNotFound());\n+    }\n+\n+    @Test\n+    void visionCallbackSpecListsTheDeployedBackendFirst() throws IOException {\n+        ClassPathResource resource = new ClassPathResource(\n+            \"static/openapi/vision-callback.openapi.yaml\"\n+        );\n+        OpenAPI openApi;\n+\n+        try (InputStream inputStream = resource.getInputStream()) {\n+            openApi = io.swagger.v3.core.util.Yaml.mapper()\n+                .readValue(inputStream.readAllBytes(), OpenAPI.class);\n+        }\n+\n+        assertThat(openApi.getServers()).isNotEmpty();\n+        assertThat(openApi.getServers().get(0).getUrl())\n+            .isEqualTo(\"https://i15e102.p.ssafy.io\");\n     }\n \n     private record OpenApiSpec(String name, String fileName) {}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/docs/OpenApiDocumentationTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/docs/OpenApiDocumentationTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -11,7 +11,15 @@ MQTT 라이브러리와 접속 환경변수의 기반만 포함하며 실제 구\n \n ## API 계약과 Swagger UI\n \n-AI Vision과 대화·음성 AI의 OpenAPI 계약은 `src/main/resources/static/openapi/`에서 관리합니다. PostgreSQL 없이 문서만 확인하려면 `docs` Profile로 실행합니다.\n+AI Vision과 대화·음성 AI의 OpenAPI 계약은 `src/main/resources/static/openapi/`에서 관리합니다. 팀 공용 문서는 배포 Swagger UI를 기준으로 확인합니다.\n+\n+```text\n+https://i15e102.p.ssafy.io/swagger-ui.html\n+```\n+\n+Swagger UI 상단에서 사람 인식 요청, Vision 결과 Callback, 대화·음성 생성 명세를 선택할 수 있습니다. 계약 열람 전용이므로 `Try it out`은 비활성화되어 있습니다.\n+\n+배포 전 변경 내용을 로컬에서 확인하거나 PostgreSQL 없이 문서만 확인하려면 `docs` Profile로 실행합니다.\n \n Windows PowerShell:\n \n@@ -25,7 +33,7 @@ macOS 또는 Linux:\n ./gradlew bootRun --args='--spring.profiles.active=docs'\n ```\n \n-Swagger UI:\n+로컬 Swagger UI:\n \n ```text\n http://localhost:8080/swagger-ui.html\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/README.md",
+      "old_path": "backend/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -19,13 +19,35 @@ OpenAPI YAML은 Spring Boot 정적 리소스 디렉터리를 단일 원본으로\n - MQTT: [`../mqtt/topic-convention.md`](../mqtt/topic-convention.md)\n - 시나리오: [`../scenario/homecoming-welcome.md`](../scenario/homecoming-welcome.md)\n \n-## 3. Swagger UI 실행\n+## 3. 팀 공용 배포 Swagger UI\n+\n+팀원은 다음 배포 주소를 API 계약의 공용 열람 링크로 사용합니다.\n+\n+```text\n+https://i15e102.p.ssafy.io/swagger-ui.html\n+```\n \n Backend는 Springdoc Swagger UI에서 세 OpenAPI 명세를 선택해 볼 수 있도록 설정되어 있습니다.\n \n-### 문서 전용 Profile\n+```text\n+AI Vision Recognition API\n+AI Vision Result Callback API\n+Conversation and Voice AI API\n+```\n+\n+개별 YAML도 같은 배포 서버에서 확인할 수 있습니다.\n+\n+```text\n+https://i15e102.p.ssafy.io/openapi/vision-ai.openapi.yaml\n+https://i15e102.p.ssafy.io/openapi/vision-callback.openapi.yaml\n+https://i15e102.p.ssafy.io/openapi/voice-ai.openapi.yaml\n+```\n+\n+계약 단계에서 실수로 서비스 연동 API를 호출하지 않도록 Swagger UI의 `Try it out` 기능은 비활성화되어 있습니다. 배포 Swagger에 표시되는 문서는 배포된 Backend 이미지에 포함된 YAML이므로, 최신 Git 변경은 Backend가 다시 배포된 뒤 반영됩니다.\n+\n+### 로컬 문서 확인\n \n-문서만 확인할 때는 PostgreSQL 없이 실행할 수 있는 `docs` Profile을 사용합니다.\n+배포 전 변경 내용을 검토할 때는 PostgreSQL 없이 실행할 수 있는 `docs` Profile을 사용합니다.\n \n Windows PowerShell:\n \n@@ -41,23 +63,13 @@ cd backend\n ./gradlew bootRun --args='--spring.profiles.active=docs'\n ```\n \n-실행 후 다음 주소를 엽니다.\n+실행 후 다음 로컬 주소를 엽니다.\n \n ```text\n http://localhost:8080/swagger-ui.html\n ```\n \n-Swagger UI 상단의 명세 선택 메뉴에서 다음 항목을 전환할 수 있습니다.\n-\n-```text\n-AI Vision Recognition API\n-AI Vision Result Callback API\n-Conversation and Voice AI API\n-```\n-\n-계약 단계에서 실수로 서비스 연동 API를 호출하지 않도록 Swagger UI의 `Try it out` 기능은 비활성화되어 있습니다.\n-\n-### 개별 YAML 확인\n+로컬 개별 YAML 주소:\n \n ```text\n http://localhost:8080/openapi/vision-ai.openapi.yaml\n@@ -100,7 +112,11 @@ cd backend\n - enum과 필드 길이 제한\n - 오류 응답 형식\n \n-OpenAPI의 `localhost` 서버 주소와 토큰 형식은 계약 예시입니다. 실제 주소와 인증정보를 YAML, 코드 또는 Git에 저장하지 않습니다.\n+Swagger UI를 제공하는 주소와 각 API를 실제로 호출하는 주소는 구분합니다.\n+\n+- Vision Callback은 배포 Backend인 `https://i15e102.p.ssafy.io`를 사용합니다.\n+- AI Vision과 대화·음성 AI는 별도 AI 서버에서 실행되므로 해당 명세의 `localhost` 주소는 개발 예시입니다.\n+- AI 서버의 실제 주소와 인증정보는 환경변수 또는 비밀 저장소로 주입하며 Git에 저장하지 않습니다.\n \n ## 6. 변경 규칙\n \n@@ -124,15 +140,21 @@ YAML 원본을 `docs/api/`에 복사해서 이중 관리하지 않습니다.\n - [ ] 모든 서비스가 타임존을 포함한 ISO 8601 시각을 사용함\n - [ ] 내부 서비스 토큰을 저장소가 아닌 환경변수 또는 비밀 저장소로 주입함\n \n-## 8. 운영 노출 주의사항\n-\n-현재 Swagger UI는 개발자가 Backend의 8080 포트에 직접 접근하는 로컬 확인용입니다. 운영 Nginx는 Swagger 및 OpenAPI 경로를 외부로 프록시하지 않습니다.\n+## 8. 배포 노출 정책\n \n-운영 환경에 Swagger UI를 공개하려면 별도 보안 검토 후 다음 경로의 접근 정책을 결정해야 합니다.\n+운영 Nginx는 팀 공용 계약 열람을 위해 다음 경로만 Backend로 전달합니다.\n \n ```text\n /swagger-ui.html\n /swagger-ui/**\n-/v3/api-docs/**\n-/openapi/**\n+/v3/api-docs/swagger-config\n+/openapi/vision-ai.openapi.yaml\n+/openapi/vision-callback.openapi.yaml\n+/openapi/voice-ai.openapi.yaml\n ```\n+\n+- Swagger UI와 YAML은 조회 전용이며 GET·HEAD 이외의 요청은 거부합니다.\n+- 자동 생성 API 문서인 `/v3/api-docs`는 비활성화하고 외부에 공개하지 않습니다.\n+- 현재 문서 경로에는 별도 로그인이 없으므로 공개 가능한 계약과 예시만 작성합니다.\n+- OpenAPI YAML과 예시에는 실제 서비스 토큰이나 비밀번호를 기록하지 않습니다.\n+- 문서에 새로운 YAML을 추가하면 Springdoc 목록과 Nginx 허용 목록을 함께 변경합니다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/api/README.md",
+      "old_path": "docs/api/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -73,6 +73,29 @@ server {\n         return 404;\n     }\n \n+    # Shared, read-only Swagger UI for the API contracts bundled in Backend.\n+    # Keep the dynamic /v3/api-docs endpoint private and expose only the\n+    # Swagger configuration plus the three reviewed static specifications.\n+    location ~ ^/(?:swagger-ui(?:\\.html|/.*)|v3/api-docs/swagger-config|openapi/(?:vision-ai|vision-callback|voice-ai)\\.openapi\\.yaml)$ {\n+        limit_except GET {\n+            deny all;\n+        }\n+\n+        limit_req zone=api_limit burst=40 nodelay;\n+\n+        proxy_pass http://bomi_backend;\n+        proxy_http_version 1.1;\n+        proxy_set_header Host $host;\n+        proxy_set_header X-Real-IP $remote_addr;\n+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n+        proxy_set_header X-Forwarded-Proto $scheme;\n+        proxy_set_header X-Forwarded-Host $host;\n+        proxy_set_header X-Forwarded-Port $server_port;\n+        proxy_connect_timeout 5s;\n+        proxy_send_timeout 30s;\n+        proxy_read_timeout 30s;\n+    }\n+\n     location /api/ {\n         limit_req zone=api_limit burst=40 nodelay;\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/nginx/conf.d/bomi.conf",
+      "old_path": "infra/nginx/conf.d/bomi.conf",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -370,10 +370,16 @@ docker compose \\\n curl -I http://i15e102.p.ssafy.io/api/health\n curl --fail --silent --show-error https://i15e102.p.ssafy.io/api/health\n curl -I https://i15e102.p.ssafy.io/actuator/health\n+curl -I https://i15e102.p.ssafy.io/swagger-ui.html\n+curl --fail --silent --show-error https://i15e102.p.ssafy.io/openapi/vision-ai.openapi.yaml > /dev/null\n+curl --fail --silent --show-error https://i15e102.p.ssafy.io/openapi/vision-callback.openapi.yaml > /dev/null\n+curl --fail --silent --show-error https://i15e102.p.ssafy.io/openapi/voice-ai.openapi.yaml > /dev/null\n ```\n \n 정상 기준은 HTTP 요청의 HTTPS 리다이렉트, `/api/health`의 `UP` 응답,\n-`/actuator/health`의 404 응답입니다.\n+`/actuator/health`의 404 응답, `/swagger-ui.html`의 Backend Swagger UI 리다이렉트,\n+세 OpenAPI YAML의 200 응답입니다. Swagger UI는 계약 열람 전용이며 Nginx는 지정된\n+문서 경로에 GET·HEAD만 허용합니다.\n \n Backend 포트가 계속 비공개인지 함께 확인합니다.\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/README.md",
+      "old_path": "infra/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -74,6 +74,8 @@ cd backend\n \n Windows에서는 `gradlew.bat bootRun`을 사용합니다. 상태 확인은 `GET http://localhost:8080/api/health`입니다.\n \n+팀 공용 REST 계약은 [배포 Swagger UI](https://i15e102.p.ssafy.io/swagger-ui.html)에서 확인합니다. 상단 선택 메뉴에서 AI Vision 요청, Vision 결과 Callback, 대화·음성 AI 명세를 전환할 수 있습니다.\n+\n ### 5. Robot / IoT\n \n Robot은 Ubuntu 22.04 및 ROS 2 Humble 환경에서 `robot/README.md`를 따릅니다. IoT Python 의존성은 대상 장치에서 `pip install -r iot/requirements.txt`로 설치합니다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "README.md",
+      "old_path": "README.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "51683b69e2067306d9604635258e3b80d9523206",
+  "id": 2084961,
+  "merge_request_id": 906736,
+  "patch_id_sha": "0980b93720a15ccacfad5b873de5a8dd08f47c6c",
+  "real_size": "8",
+  "start_commit_sha": "38a0fac46adc47da43f9e4b16ece47037026c3bc",
+  "state": "collected"
+}

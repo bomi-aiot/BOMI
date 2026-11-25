@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-04T13:43:19.000+09:00",
+    "committed_date": "2026-08-04T13:43:19.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-04T13:43:19.000+09:00",
+    "extended_trailers": {},
+    "id": "50c4e6306311a9171f075f0eb18b4b881129b89f",
+    "message": "[BE](infra) S15P11E102-308 의미 검색 컬렉션 생성을 동기화 스위치에서 분리 — 빈 검색보다 나쁜 것은 조용히 빈 검색인 상태다\n\n- QdrantVectorStore.ensureCollections() 를 부르는 새 VectorStoreStartupInitializer\n  (ApplicationReadyEvent) 를 추가하고, 조건을 bomi.embedding.sync-enabled 대신\n  QdrantProperties.isConfigured() (QDRANT_HOST 설정 여부) 로 바꿨다. 기존 유일한\n  호출부였던 EmbeddingSyncScheduler.prepare() 는 sync-enabled=true 일 때만 존재하는\n  빈이라, 신선한 배포나 볼륨을 비운 뒤 EMBEDDING_SYNC_ENABLED=false 로 기동하면\n  컬렉션이 영영 만들어지지 않았다 — 첫 질의가 없는 컬렉션에 upsert 하다 실패해\n  QdrantVectorStore 가 재시작 전까지 래치돼 꺼졌다. 예외는 안 남고 답만 얕아졌다.\n- EmbeddingProperties 에 @PostConstruct 검증을 추가했다. passage 모델과 query 모델을\n  같게 설정해도 예외 없이 검색 품질만 조용히 나빠지던 것을, 기동 시 error 로그\n  한 줄로 드러낸다.\n- 루트/backend .env.example 에 EMBEDDING_ENABLED·EMBEDDING_SYNC_ENABLED·QDRANT_HOST·\n  UPSTAGE_API_KEY 를 꺼진 기본값과 한 줄 주석으로 추가했다.\n- infra/production.env.example 의 EMBEDDING_SYNC_ENABLED 주석에 최초 배포 절차를\n  명시했다 — sync 를 최소 한 번 켜서 백로그를 색인한 뒤에만 꺼야 한다는 것과,\n  색인 소요 시간 계산식(⌈행 수/30⌉ × 5분, 코드의 sync-batch-size·sync-interval-millis\n  실값을 인용).\n\n테스트: VectorStoreStartupInitializerTest(단위, 대역 스토어)와\nEmbeddingPropertiesTest(단위, Logback ListAppender 로 error 로그 1줄 확인) 를 추가했고,\n실서버 Qdrant 가 필요한 VectorStoreStartupInitializerIntegrationTest(@Tag(\"integration\"))\n를 218 의 기존 통합 테스트와 같은 패턴으로 추가했다 — sync 스케줄러를 아예 만들지\n않은 채 initializer 만으로 컬렉션이 생기는지, 그 뒤 첫 질의에도 스토어가 OFF 로\n래치되지 않는지 확인한다. ./gradlew test 273 passed, 0 failed.\n\ndocs/carebot/PROGRESS.md 갱신은 이 커밋에 없다 — 그 파일은 be-develop 라인에\n존재하지 않는다(git log --all 로 확인: [AI] 커밋에서만 만들어지고 고쳐졌다). 다른\n라인 소속 경로라 CLAUDE.md §25 에 따라 여기서 만들지 않았다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427"
+    ],
+    "short_id": "50c4e630",
+    "title": "[BE](infra) S15P11E102-308 의미 검색 컬렉션 생성을 동기화 스위치에서 분리 — 빈 검색보다 나쁜 것은 조용히 빈 검색인 상태다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/50c4e6306311a9171f075f0eb18b4b881129b89f"
+  }
+]

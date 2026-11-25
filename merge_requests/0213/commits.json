@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T13:56:35.000+09:00",
+    "committed_date": "2026-08-05T14:09:59.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T14:09:59.000+09:00",
+    "extended_trailers": {},
+    "id": "776852056cccf540537bd32e4bdb8e2eff8b3e3f",
+    "message": "[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거\n\nT3 동의는 두 겹이다. 위(상위 동의)는 \"느낌을 가족과 나눠도 되는 범주인가\"이고,\n아래(개별 동의)는 \"이번 이야기를 전해도 되는가\"이다. 지금까지 로봇은 위쪽을 볼\n방법이 없어서, 이미 \"그런 건 묻지 말라\"고 설정해 둔 어르신에게도 45분 뒤\n\"가족분께 전해도 될까요\"를 던질 수 있었다 — 설정이 있으나 마나였다.\n\nSeniorProfile 에 guardianSharingConsentGranted 를 추가한다. 다른 동의 게이트와\n달리 boolean 을 그대로 노출하는데, 이 값은 걸러낼 내용이 있는 것이 아니라\n\"물어봐도 되는가\"라는 권한 자체이기 때문이다. 판정은 기존 isGranted 를 그대로\n써서, 명시적 GRANTED 만 통과하고 DENIED 와 기본값(NOT_REQUESTED)은 둘 다\n\"동의 아님\"으로 떨어진다.\n",
+    "parent_ids": [
+      "28f74a1eb29e003f52fd38dd536518a96f0a7f0a"
+    ],
+    "short_id": "77685205",
+    "title": "[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/776852056cccf540537bd32e4bdb8e2eff8b3e3f"
+  }
+]

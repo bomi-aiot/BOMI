@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T01:19:12.000+09:00",
+    "committed_date": "2026-08-09T01:19:12.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T01:19:12.000+09:00",
+    "extended_trailers": {},
+    "id": "38d959f6ee2c283ad4c116c9deed02f41d1730a6",
+    "message": "feat(be): 현관 귀가 대화 종료 후 사용자 추종 시작\n",
+    "parent_ids": [
+      "59ac87a690d8a4476f8f1a4194400dc732812c28"
+    ],
+    "short_id": "38d959f6",
+    "title": "feat(be): 현관 귀가 대화 종료 후 사용자 추종 시작",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/38d959f6ee2c283ad4c116c9deed02f41d1730a6"
+  }
+]

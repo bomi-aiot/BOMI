@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T11:24:47.000+09:00",
+    "committed_date": "2026-07-27T11:24:47.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T11:24:47.000+09:00",
+    "extended_trailers": {},
+    "id": "5b3c80572a054c8ebdd11648818a215dcfaa8782",
+    "message": "[BE] S15P11E102-129 MVP ERD 기준 전체 JPA 엔티티 설계 완성\n",
+    "parent_ids": [
+      "a927076ae1be8dfd3434927d3af03e4c2915e97b"
+    ],
+    "short_id": "5b3c8057",
+    "title": "[BE] S15P11E102-129 MVP ERD 기준 전체 JPA 엔티티 설계 완성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5b3c80572a054c8ebdd11648818a215dcfaa8782"
+  }
+]

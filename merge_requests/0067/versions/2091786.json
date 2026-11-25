@@ -1,0 +1,99 @@
+{
+  "base_commit_sha": "e92998e7eecf1f78e2a22e761f694a8d0a402118",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-27T12:06:18.000+09:00",
+      "committed_date": "2026-07-27T12:06:18.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-27T12:06:18.000+09:00",
+      "extended_trailers": {},
+      "id": "2a9d0b941d8bb17b28f23ecd9602c5058c5ecbe7",
+      "message": "[BE](domain) S15P11E102-139 Scenario 상태 기계 도입 (HOMECOMING 전이 규칙)\n",
+      "parent_ids": [
+        "e92998e7eecf1f78e2a22e761f694a8d0a402118"
+      ],
+      "short_id": "2a9d0b94",
+      "title": "[BE](domain) S15P11E102-139 Scenario 상태 기계 도입 (HOMECOMING 전이 규칙)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2a9d0b941d8bb17b28f23ecd9602c5058c5ecbe7"
+    }
+  ],
+  "created_at": "2026-07-27T12:22:23.740+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,10 +2,16 @@ package com.ssafy.bomi.scenario.domain;\n \n import jakarta.persistence.Column;\n import jakarta.persistence.Entity;\n+import jakarta.persistence.EnumType;\n+import jakarta.persistence.Enumerated;\n import jakarta.persistence.GeneratedValue;\n import jakarta.persistence.GenerationType;\n import jakarta.persistence.Id;\n import jakarta.persistence.Table;\n+import java.util.EnumMap;\n+import java.util.EnumSet;\n+import java.util.Map;\n+import java.util.Set;\n import java.util.UUID;\n import lombok.AccessLevel;\n import lombok.Getter;\n@@ -14,11 +20,23 @@ import lombok.NoArgsConstructor;\n /**\n  * Scenario triggered for a senior/robot (maps table {@code scenario}).\n  *\n- * <p>Aggregate root. Although {@code conversation} references {@code scenario},\n- * this entity is independent and deliberately holds <b>no</b> back-reference to\n- * conversations. {@code scenario_type} and {@code final_status} are raw\n- * {@link String}s because the SQL enumerates no allowed values (final_status even\n- * defaults to an empty string).</p>\n+ * <p>Aggregate root representing <b>one run of a robot behavior flow</b>.\n+ * {@code externalEventId} is the MQTT event that triggered it; {@code seniorId}\n+ * and {@code robotId} are raw {@link UUID} logical references. Although\n+ * {@code conversation} references {@code scenario}, this entity holds no\n+ * back-reference to conversations.</p>\n+ *\n+ * <p>{@code finalStatus} keeps the <b>current</b> coarse status throughout the\n+ * flow (the column name is kept for compatibility; see {@link ScenarioStatus}).\n+ * Only allowed transitions succeed — see {@link #ALLOWED_TRANSITIONS} and\n+ * {@link #transitionTo(ScenarioStatus)}.</p>\n+ *\n+ * <p><b>Scope note (this sprint):</b> the transition map below encodes the\n+ * {@code HOMECOMING} happy path plus \"any active state → terminal\". This is one\n+ * shared rule set for all types; {@code FALL_RESPONSE} / {@code MANUAL_INTERACTION}\n+ * paths are added on top of the same map in a follow-up sprint. Robot mode\n+ * co-transition is intentionally out of scope here and handled by the robot\n+ * status/observation ticket.</p>\n  */\n @Entity\n @Table(name = \"scenario\")\n@@ -26,6 +44,10 @@ import lombok.NoArgsConstructor;\n @NoArgsConstructor(access = AccessLevel.PROTECTED)\n public class Scenario {\n \n+    /** Shared transition rules: from-status → allowed next statuses. */\n+    private static final Map<ScenarioStatus, Set<ScenarioStatus>> ALLOWED_TRANSITIONS =\n+        buildAllowedTransitions();\n+\n     @Id\n     @GeneratedValue(strategy = GenerationType.UUID)\n     @Column(name = \"id\", nullable = false, updatable = false)\n@@ -40,24 +62,29 @@ public class Scenario {\n     @Column(name = \"external_event_id\", length = 255)\n     private String externalEventId;\n \n+    @Enumerated(EnumType.STRING)\n     @Column(name = \"scenario_type\", nullable = false, length = 50)\n-    private String scenarioType;\n+    private ScenarioType scenarioType;\n \n-    @Column(name = \"final_status\", nullable = false, length = 255)\n-    private String finalStatus = \"\";\n+    /** Current coarse status (column kept as {@code final_status}); starts at RECEIVED. */\n+    @Enumerated(EnumType.STRING)\n+    @Column(name = \"final_status\", nullable = false, length = 50)\n+    private ScenarioStatus finalStatus = ScenarioStatus.RECEIVED;\n \n-    private Scenario(UUID seniorId, UUID robotId, String scenarioType, String externalEventId) {\n+    private Scenario(UUID seniorId, UUID robotId, ScenarioType scenarioType, String externalEventId) {\n         this.seniorId = requireNonNull(seniorId, \"seniorId\");\n         this.robotId = requireNonNull(robotId, \"robotId\");\n-        this.scenarioType = requireText(scenarioType, \"scenarioType\");\n+        this.scenarioType = requireNonNull(scenarioType, \"scenarioType\");\n         this.externalEventId = externalEventId;\n+        this.finalStatus = ScenarioStatus.RECEIVED;\n     }\n \n-    public static Scenario create(UUID seniorId, UUID robotId, String scenarioType) {\n+    public static Scenario create(UUID seniorId, UUID robotId, ScenarioType scenarioType) {\n         return new Scenario(seniorId, robotId, scenarioType, null);\n     }\n \n-    public static Scenario create(UUID seniorId, UUID robotId, String scenarioType, String externalEventId) {\n+    public static Scenario create(\n+        UUID seniorId, UUID robotId, ScenarioType scenarioType, String externalEventId) {\n         return new Scenario(seniorId, robotId, scenarioType, externalEventId);\n     }\n \n@@ -65,15 +92,94 @@ public class Scenario {\n         this.externalEventId = externalEventId;\n     }\n \n-    public void updateFinalStatus(String finalStatus) {\n-        this.finalStatus = finalStatus == null ? \"\" : finalStatus;\n-    }\n+    // --- State machine -------------------------------------------------------\n \n-    private static String requireText(String value, String field) {\n-        if (value == null || value.isBlank()) {\n-            throw new IllegalArgumentException(field + \" must not be blank\");\n+    /**\n+     * Moves to {@code next} if the transition is allowed by the shared rule set,\n+     * otherwise throws {@link IllegalStateException}. This is the single\n+     * enforcement point; the intent methods below delegate here.\n+     */\n+    public void transitionTo(ScenarioStatus next) {\n+        requireNonNull(next, \"next\");\n+        Set<ScenarioStatus> allowed = ALLOWED_TRANSITIONS.getOrDefault(finalStatus, Set.of());\n+        if (!allowed.contains(next)) {\n+            throw new IllegalStateException(\n+                \"Illegal scenario transition: \" + finalStatus + \" -> \" + next);\n         }\n-        return value;\n+        this.finalStatus = next;\n+    }\n+\n+    // Intent methods for the HOMECOMING happy path (readability for orchestration).\n+    public void beginMovingToEntrance() {\n+        transitionTo(ScenarioStatus.MOVING_TO_ENTRANCE);\n+    }\n+\n+    public void checkInteraction() {\n+        transitionTo(ScenarioStatus.CHECKING_INTERACTION);\n+    }\n+\n+    public void beginConversation() {\n+        transitionTo(ScenarioStatus.CONVERSING);\n+    }\n+\n+    public void decideReturn() {\n+        transitionTo(ScenarioStatus.RETURN_DECISION);\n+    }\n+\n+    public void returnToDefault() {\n+        transitionTo(ScenarioStatus.RETURNING_TO_DEFAULT);\n+    }\n+\n+    public void complete() {\n+        transitionTo(ScenarioStatus.COMPLETED);\n+    }\n+\n+    // Terminal exits available from any active state.\n+    public void fail() {\n+        transitionTo(ScenarioStatus.FAILED);\n+    }\n+\n+    public void cancel() {\n+        transitionTo(ScenarioStatus.CANCELLED);\n+    }\n+\n+    public void timeOut() {\n+        transitionTo(ScenarioStatus.TIMED_OUT);\n+    }\n+\n+    public boolean isTerminated() {\n+        return finalStatus.isTerminal();\n+    }\n+\n+    private static Map<ScenarioStatus, Set<ScenarioStatus>> buildAllowedTransitions() {\n+        // Terminal statuses reachable from every active (non-terminal) status.\n+        Set<ScenarioStatus> terminals = EnumSet.of(\n+            ScenarioStatus.FAILED, ScenarioStatus.CANCELLED, ScenarioStatus.TIMED_OUT);\n+\n+        Map<ScenarioStatus, Set<ScenarioStatus>> map = new EnumMap<>(ScenarioStatus.class);\n+        // HOMECOMING happy path (linear).\n+        putTransition(map, ScenarioStatus.RECEIVED, ScenarioStatus.MOVING_TO_ENTRANCE, terminals);\n+        putTransition(map, ScenarioStatus.MOVING_TO_ENTRANCE, ScenarioStatus.CHECKING_INTERACTION, terminals);\n+        putTransition(map, ScenarioStatus.CHECKING_INTERACTION, ScenarioStatus.CONVERSING, terminals);\n+        putTransition(map, ScenarioStatus.CONVERSING, ScenarioStatus.RETURN_DECISION, terminals);\n+        putTransition(map, ScenarioStatus.RETURN_DECISION, ScenarioStatus.RETURNING_TO_DEFAULT, terminals);\n+        putTransition(map, ScenarioStatus.RETURNING_TO_DEFAULT, ScenarioStatus.COMPLETED, terminals);\n+        // Terminal statuses admit no outgoing transitions.\n+        map.put(ScenarioStatus.COMPLETED, Set.of());\n+        map.put(ScenarioStatus.FAILED, Set.of());\n+        map.put(ScenarioStatus.CANCELLED, Set.of());\n+        map.put(ScenarioStatus.TIMED_OUT, Set.of());\n+        return map;\n+    }\n+\n+    private static void putTransition(\n+        Map<ScenarioStatus, Set<ScenarioStatus>> map,\n+        ScenarioStatus from,\n+        ScenarioStatus happyNext,\n+        Set<ScenarioStatus> terminals) {\n+        Set<ScenarioStatus> allowed = EnumSet.of(happyNext);\n+        allowed.addAll(terminals);\n+        map.put(from, allowed);\n     }\n \n     private static <T> T requireNonNull(T value, String field) {\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/Scenario.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/Scenario.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,31 @@\n+package com.ssafy.bomi.scenario.domain;\n+\n+/**\n+ * Current coarse status of a {@link Scenario}.\n+ *\n+ * <p>Values follow the {@code SCENARIO_ENUM} code dictionary of the MVP ERD.\n+ * Although the column is named {@code final_status}, it holds the <b>current</b>\n+ * status throughout the flow, and the terminal values ({@link #COMPLETED},\n+ * {@link #FAILED}, {@link #CANCELLED}, {@link #TIMED_OUT}) are simply the states\n+ * that end it. {@link #RECEIVED} is the starting status.</p>\n+ *\n+ * <p>The linear progression here is the {@code HOMECOMING} happy path. Allowed\n+ * transitions are enforced by {@link Scenario}.</p>\n+ */\n+public enum ScenarioStatus {\n+    RECEIVED,\n+    MOVING_TO_ENTRANCE,\n+    CHECKING_INTERACTION,\n+    CONVERSING,\n+    RETURN_DECISION,\n+    RETURNING_TO_DEFAULT,\n+    COMPLETED,\n+    FAILED,\n+    CANCELLED,\n+    TIMED_OUT;\n+\n+    /** Terminal statuses admit no further transition. */\n+    public boolean isTerminal() {\n+        return this == COMPLETED || this == FAILED || this == CANCELLED || this == TIMED_OUT;\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/ScenarioStatus.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/ScenarioStatus.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,20 @@\n+package com.ssafy.bomi.scenario.domain;\n+\n+/**\n+ * Type of robot behavior flow a {@link Scenario} represents.\n+ *\n+ * <p>Values follow the {@code SCENARIO_ENUM} code dictionary of the MVP ERD.</p>\n+ *\n+ * <p><b>Scope note (this sprint):</b> only the {@link #HOMECOMING} flow has a\n+ * defined transition path in {@link ScenarioStatus}. {@link #FALL_RESPONSE} and\n+ * {@link #MANUAL_INTERACTION} are reserved values only — their flows are added on\n+ * top of the shared transition map in a follow-up sprint.</p>\n+ */\n+public enum ScenarioType {\n+    /** 귀가 환영 — fully implemented this sprint. */\n+    HOMECOMING,\n+    /** 낙상 대응 — value reserved; flow not implemented yet. */\n+    FALL_RESPONSE,\n+    /** 수동 상호작용 — value reserved; flow not implemented yet. */\n+    MANUAL_INTERACTION\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/ScenarioType.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/ScenarioType.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,52 @@\n+package com.ssafy.bomi.scenario;\n+\n+import static org.assertj.core.api.Assertions.assertThat;\n+\n+import com.ssafy.bomi.scenario.domain.Scenario;\n+import com.ssafy.bomi.scenario.domain.ScenarioStatus;\n+import com.ssafy.bomi.scenario.domain.ScenarioType;\n+import com.ssafy.bomi.scenario.repository.ScenarioRepository;\n+import java.util.UUID;\n+import org.junit.jupiter.api.Test;\n+import org.springframework.beans.factory.annotation.Autowired;\n+import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;\n+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;\n+import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;\n+import org.springframework.test.context.ActiveProfiles;\n+\n+@DataJpaTest\n+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)\n+@ActiveProfiles(\"datajpa\")\n+class ScenarioRepositoryTest {\n+\n+    @Autowired ScenarioRepository scenarioRepository;\n+    @Autowired TestEntityManager em;\n+\n+    @Test\n+    void persistsEnumsWithDefaultStatus() {\n+        Scenario scenario = Scenario.create(\n+            UUID.randomUUID(), UUID.randomUUID(), ScenarioType.HOMECOMING, \"door-open-01\");\n+        Scenario saved = scenarioRepository.saveAndFlush(scenario);\n+        em.clear();\n+\n+        Scenario found = scenarioRepository.findById(saved.getId()).orElseThrow();\n+        assertThat(found.getScenarioType()).isEqualTo(ScenarioType.HOMECOMING);\n+        assertThat(found.getFinalStatus()).isEqualTo(ScenarioStatus.RECEIVED);\n+        assertThat(found.getExternalEventId()).isEqualTo(\"door-open-01\");\n+    }\n+\n+    @Test\n+    void persistsAdvancedStatusAsString() {\n+        Scenario scenario = Scenario.create(\n+            UUID.randomUUID(), UUID.randomUUID(), ScenarioType.HOMECOMING);\n+        scenario.beginMovingToEntrance();\n+        Scenario saved = scenarioRepository.saveAndFlush(scenario);\n+        em.clear();\n+\n+        Object raw = em.getEntityManager()\n+            .createNativeQuery(\"select final_status from scenario where id = ?1\")\n+            .setParameter(1, saved.getId())\n+            .getSingleResult();\n+        assertThat(raw.toString()).isEqualTo(\"MOVING_TO_ENTRANCE\");\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/scenario/ScenarioRepositoryTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/scenario/ScenarioRepositoryTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,68 @@\n+package com.ssafy.bomi.scenario;\n+\n+import static org.assertj.core.api.Assertions.assertThat;\n+import static org.assertj.core.api.Assertions.assertThatThrownBy;\n+\n+import com.ssafy.bomi.scenario.domain.Scenario;\n+import com.ssafy.bomi.scenario.domain.ScenarioStatus;\n+import com.ssafy.bomi.scenario.domain.ScenarioType;\n+import java.util.UUID;\n+import org.junit.jupiter.api.Test;\n+\n+/**\n+ * Pure-domain unit tests for the {@link Scenario} state machine (no persistence).\n+ */\n+class ScenarioTest {\n+\n+    private Scenario newHomecoming() {\n+        return Scenario.create(UUID.randomUUID(), UUID.randomUUID(), ScenarioType.HOMECOMING);\n+    }\n+\n+    @Test\n+    void startsAtReceived() {\n+        Scenario scenario = newHomecoming();\n+        assertThat(scenario.getFinalStatus()).isEqualTo(ScenarioStatus.RECEIVED);\n+        assertThat(scenario.isTerminated()).isFalse();\n+    }\n+\n+    @Test\n+    void walksHomecomingHappyPathToCompleted() {\n+        Scenario scenario = newHomecoming();\n+        scenario.beginMovingToEntrance();\n+        scenario.checkInteraction();\n+        scenario.beginConversation();\n+        scenario.decideReturn();\n+        scenario.returnToDefault();\n+        scenario.complete();\n+\n+        assertThat(scenario.getFinalStatus()).isEqualTo(ScenarioStatus.COMPLETED);\n+        assertThat(scenario.isTerminated()).isTrue();\n+    }\n+\n+    @Test\n+    void rejectsSkippingSteps() {\n+        Scenario scenario = newHomecoming();\n+        // RECEIVED -> CONVERSING is not allowed (must go through the linear path).\n+        assertThatThrownBy(scenario::beginConversation)\n+            .isInstanceOf(IllegalStateException.class)\n+            .hasMessageContaining(\"Illegal scenario transition\");\n+        assertThat(scenario.getFinalStatus()).isEqualTo(ScenarioStatus.RECEIVED);\n+    }\n+\n+    @Test\n+    void allowsTerminalExitFromActiveState() {\n+        Scenario scenario = newHomecoming();\n+        scenario.beginMovingToEntrance();\n+        scenario.fail();\n+        assertThat(scenario.getFinalStatus()).isEqualTo(ScenarioStatus.FAILED);\n+    }\n+\n+    @Test\n+    void rejectsTransitionFromTerminalState() {\n+        Scenario scenario = newHomecoming();\n+        scenario.cancel();\n+        assertThat(scenario.isTerminated()).isTrue();\n+        assertThatThrownBy(scenario::beginMovingToEntrance)\n+            .isInstanceOf(IllegalStateException.class);\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/scenario/ScenarioTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/scenario/ScenarioTest.java",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "2a9d0b941d8bb17b28f23ecd9602c5058c5ecbe7",
+  "id": 2091786,
+  "merge_request_id": 909086,
+  "patch_id_sha": "be2a705359068ad11177b88f248a86240bd91604",
+  "real_size": "5",
+  "start_commit_sha": "270e945a44e7224a2ce82fd8901f3f9051695562",
+  "state": "collected"
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-04T16:38:25.000+09:00",
+    "committed_date": "2026-08-04T21:38:50.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-04T21:38:50.000+09:00",
+    "extended_trailers": {},
+    "id": "7347cad9511f7fa74bdd831faf9184b9809886cb",
+    "message": "[AI](docs) S15P11E102-309 검증 문서 4종과 CLAUDE.md §20 을 현재 코드와 맞춘다 — 이미 끝난 일을 안 끝났다고 말하는 문서는 실패보다 나쁘다\n\nVERIFICATION.md §3 에서 이미 머지된 263·226·218·227·232 를 참조하던 항목을\n걷어내고(263/232/226/227 삭제, 218 은 \"완료됐지만 기본값이 꺼짐\"으로 정정),\n§0 에 백엔드 명령이 be-develop 전용이라는 전제를 명시했다. 존재하지 않던\n테스트 이름과 하드코딩된 V1~V5 마이그레이션 범위를\nFlywayMigrationValidationTest 자기참조로 바꿨다.\n\nREADING-ORDER.md 에 mvp-erd.md 가 be-develop 전용이라는 것과 bootstrap.py +\n232 이후 신규 모듈들을 추가했다. CONCEPTS.md 의 \"의미 검색이 없어서\"를\n\"꺼져 있어서\"로 정정했다. CLAUDE.md §20 의 \"아직 없음\" 구분선을 지우고 실제\n트리로 승격했다.\n\nHANDOFF.md 를 지우고 6곳의 참조를 docs/carebot/PROGRESS.md §2.2 로 옮겼다.\n스프린트 경위·선행조건 순서·자해 목록 검토 요구사항의 유래는 PROGRESS.md §8\n부록으로 보존했다. CLAUDE.md §26 과 pre-push-gate.sh 의 pytest 마커 설명을\n실측(norecursedirs + block_external_http 가 실제 격리를 담당)에 맞게\n정정했다.\n\ntest_bootstrap.py 의 오디오 스텁이 bootstrap.py(298)가 넘기는\nonset_timeout_seconds 를 받지 않아 무한 대기하던, 이 티켓 범위 밖의 사전\n존재 결함(S15P11E102-319)도 함께 고쳤다 — 안 그러면 게이트가 초록이 될 수\n없었다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "9be5cf5a2c36038b87b5fa550a9def87b3589ec6"
+    ],
+    "short_id": "7347cad9",
+    "title": "[AI](docs) S15P11E102-309 검증 문서 4종과 CLAUDE.md §20 을 현재 코드와 맞춘다 — 이미 끝난 일을 안 끝났다고 말하는 문서는 실패보다 나쁘다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7347cad9511f7fa74bdd831faf9184b9809886cb"
+  }
+]

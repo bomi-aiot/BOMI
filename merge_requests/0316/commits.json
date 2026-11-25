@@ -1,0 +1,97 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T08:28:08.000+09:00",
+    "committed_date": "2026-08-12T13:52:53.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-12T13:52:53.000+09:00",
+    "extended_trailers": {},
+    "id": "818bdda4b391dfdcd561d33f3b15922aae26e963",
+    "message": "fix: compact emergency dashboard layout\n\n(cherry picked from commit dbd7c991733502900579885246537dc496cf74f8)\n",
+    "parent_ids": [
+      "4e774aa78f5daf57dd9c006d5e9bc55e31a3fba7"
+    ],
+    "short_id": "818bdda4",
+    "title": "fix: compact emergency dashboard layout",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/818bdda4b391dfdcd561d33f3b15922aae26e963"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T08:27:52.000+09:00",
+    "committed_date": "2026-08-12T13:52:53.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-12T13:52:53.000+09:00",
+    "extended_trailers": {},
+    "id": "4e774aa78f5daf57dd9c006d5e9bc55e31a3fba7",
+    "message": "fix: stabilize guardian dashboard alerts\n\n(cherry picked from commit 1a3cc0cbf031c47d5b13e32a5096cbceaf623ccd)\n",
+    "parent_ids": [
+      "9aeada0100df6e9cd9b24895c120db8cd7b0f6ef"
+    ],
+    "short_id": "4e774aa7",
+    "title": "fix: stabilize guardian dashboard alerts",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4e774aa78f5daf57dd9c006d5e9bc55e31a3fba7"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T08:05:22.000+09:00",
+    "committed_date": "2026-08-12T13:52:53.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-12T13:52:53.000+09:00",
+    "extended_trailers": {},
+    "id": "9aeada0100df6e9cd9b24895c120db8cd7b0f6ef",
+    "message": "fix: restore confirmation scroll position\n\n(cherry picked from commit 125defdde21252f98b93bf086fe93bf3f7c46383)\n",
+    "parent_ids": [
+      "819ef30392b20db5b633665313b2329005ae6a1d"
+    ],
+    "short_id": "9aeada01",
+    "title": "fix: restore confirmation scroll position",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9aeada0100df6e9cd9b24895c120db8cd7b0f6ef"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T08:01:50.000+09:00",
+    "committed_date": "2026-08-12T13:52:53.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-12T13:52:53.000+09:00",
+    "extended_trailers": {},
+    "id": "819ef30392b20db5b633665313b2329005ae6a1d",
+    "message": "fix: keep confirmation card below header\n\n(cherry picked from commit 9b6b24d14bb1c85c44603c43ba80e3f681b85336)\n",
+    "parent_ids": [
+      "c1819f88ac2061c3809f5dbd5068fe34d29865a5"
+    ],
+    "short_id": "819ef303",
+    "title": "fix: keep confirmation card below header",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/819ef30392b20db5b633665313b2329005ae6a1d"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:56:59.000+09:00",
+    "committed_date": "2026-08-12T13:52:52.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-12T13:52:52.000+09:00",
+    "extended_trailers": {},
+    "id": "c1819f88ac2061c3809f5dbd5068fe34d29865a5",
+    "message": "fix: compact confirmation request card\n\n(cherry picked from commit 9b044c1a1b77f44f9ae4b4908a380f4400d4287d)\n",
+    "parent_ids": [
+      "41a1918e962fe6ae30602b884fd9306672100e01"
+    ],
+    "short_id": "c1819f88",
+    "title": "fix: compact confirmation request card",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c1819f88ac2061c3809f5dbd5068fe34d29865a5"
+  }
+]

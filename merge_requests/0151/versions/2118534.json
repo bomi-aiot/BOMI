@@ -1,0 +1,151 @@
+{
+  "base_commit_sha": "6528ba1a8fdf4ea4d04020021c6f7bf9c9f74f16",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-03T08:20:55.000+09:00",
+      "committed_date": "2026-08-03T08:20:55.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-03T08:20:55.000+09:00",
+      "extended_trailers": {},
+      "id": "bcdd8af4021ca0e9c97f1ed74d43e3ac9602c732",
+      "message": "[AI](dialogue) S15P11E102-263 정서 핸들러 — 외로움 표현에만 침묵하던 것을 고친다\n\n## 무엇이 문제였나\n\nhandle_emotional 이 raise NotImplementedError 였다. classify_intent 가 분류하는\n인텐트 중 핸들러가 없는 마지막 하나였다.\n\nrun_user_turn 이 예외를 삼켜서 로봇이 멈추지는 않았다. 대신 아무 말도 하지 않았다.\n어르신이 \"외로워\"라고 말하면 침묵을 받았다.\n\n정보 질문에는 답하고 잡담에도 답하는데, 속마음을 꺼낼 때만 조용해진다. 외로움이\n1번 문제인 제품에서(CLAUDE.md §1) 낼 수 있는 가장 나쁜 모양의 실패다.\n\n정서 표지를 정보 표지보다 먼저 보기 때문에 \"외로운데 오늘 며칠이야\"도 여기로 왔다.\n즉 정서 표현이 섞이면 날짜조차 대답을 못 받았다.\n\n## 무엇을 했나\n\n- handle_emotional 구현. 기존 _generate 경로를 쓰므로 턴당 생성 호출은 1회다\n- prompts/templates/emotional_stance.md 신설. 정서 턴에만 붙는 태도 지시\n- T3 동의 질문을 45분 뒤로 미루는 제안을 큐에 넣는다\n- 게이트에 is_too_early(meta.not_before) 추가\n\n## 판단이 필요했던 것들\n\n**태도 지시를 system.md 에 넣지 않았다.** system.md 는 모든 턴에 들어간다.\n\"조언하지 마세요\"를 늘 켜 두면 정보 질문에도 조언을 못 하게 되고, \"약은 식후에\n드세요\"를 말하지 못한다. 태도는 턴의 성격에 따라 바뀌어야 한다.\n\n**★ 게이트에 not_before 를 추가한 것이 이 커밋에서 가장 중요한 부분이다.**\n처음에는 제안만 큐에 넣었다. 그런데 게이트는 만료만 보고 시작 시각은 보지 않는다.\n큐에 넣은 제안은 다음 틱에 바로 후보가 되고, \"45분 뒤에 묻겠다\"는 의도가 코드\n어디에서도 지켜지지 않는다. T3_CONSENT_DELAY_SEC 가 장식이 된다.\n\n그 확인을 만료(게이트 1)와 같은 함수에 두지 않았다. 결과가 반대다 — 만료는 폐기,\n이것은 연기다. 합치면 아직 이른 제안이 폐기되어 영영 사라진다.\n\n어떤 우선순위도 이것을 우회하지 않는다. PRIORITY_POLICY 에 항목을 만들지 않은\n것도 그 이유다. '아직 그 시점이 아니다'를 급하다고 앞당길 수 있으면 지연 자체가\n의미를 잃는다. 급한 것은 애초에 not_before 를 달지 않는다.\n\n**동의 질문은 우선순위 low 다.** 급하지 않고, 복약이나 안전 프로브를 밀어낼 이유가\n전혀 없다. quiet hours 와 쿨다운을 모두 지킨다.\n\n**대기 중인 질문이 있으면 새로 만들지 않는다.** 정서 대화가 이어질 때마다 만들면\n하루에 여러 번 같은 것을 묻는다. 동의 턴 자신도 다시 큐에 넣지 않는다 — 넣으면\n동의 질문이 동의 질문을 낳는다.\n\n## 검증\n\n- pytest 454 passed (신규 20건), ruff All checks passed\n- 자해 표지가 이 핸들러에 도달하지 않는 것을 회귀로 고정했다. 트리아지가 먼저 T1 로\n  잡는다. 여기에 상담 로직이 들어가면 방향이 잘못된 것이다(§1 비목표)\n- 회피 목록이 정서 경로에서도 유지되는 것을 확인했다. \"보고 싶다\"는 돌아가신 배우자\n  이야기일 가능성이 높은 발화이고, 하필 그 턴에서 금지가 빠지면 최악이다\n\n## 남은 것\n\n실기 미검증. \"외로워\"는 시연에서 누구든 가장 먼저 시도할 발화이므로 233 의 우선\n확인 대상이다. 45분 지연은 압축 시계로만 확인했다 — 실시간 45분은 실기에서만\n드러난다.\n\ndocs/carebot/PROGRESS.md 의 이력 표와 신설 티켓 목록은 이 커밋에서 건드리지 않았다.\n아직 머지되지 않은 218 AI 브랜치가 같은 줄을 고쳤고, 양쪽을 다 고치면 충돌이 된다.\n218 이 머지된 뒤 반영한다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "6528ba1a8fdf4ea4d04020021c6f7bf9c9f74f16"
+      ],
+      "short_id": "bcdd8af4",
+      "title": "[AI](dialogue) S15P11E102-263 정서 핸들러 — 외로움 표현에만 침묵하던 것을 고친다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bcdd8af4021ca0e9c97f1ed74d43e3ac9602c732"
+    }
+  ],
+  "created_at": "2026-08-03T08:37:02.408+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -39,6 +39,7 @@\n | **230** | **BE care_record 시각 컬럼** | **미착수** | — | — | — |\n | **232** | **런타임 배선** | 완료 | 통과 | **미실시** | 푸시됨 |\n | **233** | **실기 통합 점검** | **미착수** | — | — | — |\n+| **263** | **정서 핸들러·T3 지연** | 완료 | 통과 (신규 20건) | **미실시** | 푸시됨 |\n \n 218·226·227·230·232·233 은 원래 계획에 없던 신설 티켓입니다. 사유는 §3.\n \n@@ -90,20 +91,25 @@ deploying to a real senior.\n \n 검토가 끝나면 `policy.SELF_HARM_MARKERS_REVIEWED = True` 로 바꾸고 그 사실을 커밋 메시지에 남깁니다.\n \n-### 2.3 일부 발화는 지금 턴이 실패합니다\n+### 2.3 해소됨 — 모든 인텐트에 핸들러가 있습니다 (263)\n \n-`classify_intent` 가 분류하는 인텐트 중 **핸들러가 아직 `NotImplementedError`** 인 것이 남아 있습니다.\n+`handle_emotional` 이 `NotImplementedError` 여서 \"외로워\"에 **아무 대답도 하지 않았습니다.** 외로움이 1번 문제인데 하필 외로움 표현에만 침묵하는, 이 제품에서 가장 나쁜 모양의 실패였습니다. 정보 질문에는 답하고 잡담에도 답하면서, 속마음을 꺼낼 때만 조용했습니다.\n+\n+263 에서 구현했습니다. 이제 `classify_intent` 가 분류하는 인텐트 중 미구현이 없습니다.\n \n | 발화 예 | 분류 | 결과 |\n |---|---|---|\n | \"오늘 며칠이야\" | info | 정상 |\n | \"심심해\" | companion | 정상 |\n-| \"약 먹었어\" | schedule | **정상** (206 에서 구현) |\n-| **\"외로워\"** | emotional | **턴 실패** |\n+| \"약 먹었어\" | schedule | 정상 (206) |\n+| **\"외로워\"** | emotional | **정상 (263)** |\n+| \"외로운데 오늘 며칠이야\" | emotional | 정상 (263) — 정서를 정보보다 먼저 봅니다 |\n+\n+**함께 들어간 것: T3 동의 질문의 지연.** 속마음을 꺼낸 직후 \"가족분께 전해도 될까요\"로 끊으면, 로봇은 그 한 문장으로 말벗에서 감시 장치가 됩니다. 그 뒤로 어르신은 털어놓지 않고, 그러면 T3 로 보낼 내용 자체가 사라집니다(CLAUDE.md §9). 그래서 45분 뒤에 묻도록 제안 큐에 넣습니다.\n \n-`run_user_turn` 이 예외를 삼켜서 로봇이 멈추지는 않지만, **아무 대답도 하지 않습니다.** 정서 표현에 무응답은 이 제품에서 특히 나쁜 실패입니다 — 외로움이 1번 문제인데 외로움 표현에만 침묵합니다.\n+게이트에 `not_before` 연기 확인을 추가했습니다. **이 확인이 없으면 지연은 장식입니다** — 큐에 넣은 제안은 다음 틱에 바로 후보가 되기 때문입니다. 폐기가 아니라 연기인 것이 중요합니다(아직 이른 것을 폐기하면 영영 사라집니다).\n \n-→ `handle_emotional` 임시 폴백이 필요하면 말씀해 주십시오. 30분이면 됩니다.\n+미검증: 실기. \"외로워\"는 시연에서 누구든 가장 먼저 시도할 발화이므로 233 에서 우선 확인 대상입니다.\n \n ### 2.4 의미 검색이 동작하지 않습니다\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/carebot/PROGRESS.md",
+      "old_path": "docs/carebot/PROGRESS.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -87,10 +87,10 @@\n | `turn_timer.py` | 턴 지연 실측. `clock` 이 아니라 `monotonic` 을 쓰는 이유가 적혀 있다 |\n | `graph/build.py` | 배선만 |\n | `graph/ingress.py` | 진입 **4경로** + barge-in. `door_event` 가 왜 END 로 끝나는지 여기 |\n-| `graph/gate.py` | 능동 발화 게이트 (**206 에서 채움**) |\n+| `graph/gate.py` | 능동 발화 게이트 (**206**). `not_before` 연기 확인은 263 — 지연이 필요한 제안(T3 동의)을 위한 것이고, 폐기가 아니라 연기다 |\n | `graph/triage.py` | 안전 분류. **부정을 먼저, 통증은 부위로, 애매하면 부른다** |\n | `graph/context.py` | 문맥 조회 + 인텐트 분류 |\n-| `graph/handlers.py` | 7개 핸들러 (**6개 구현됨**, `handle_emotional` 만 남음) |\n+| `graph/handlers.py` | 7개 핸들러 (**전부 구현됨**. `handle_emotional` 은 263) |\n | `graph/output.py` | 정제 + 재생 시작 |\n | `graph/turn.py` | 반응형 한 턴 실행 |\n | `prompts/builder.py` | 프롬프트 조립 (순수 함수) |\n@@ -131,6 +131,7 @@\n | 알고 싶은 것 | 읽을 것 |\n |---|---|\n | 로봇이 언제 말하는가 | `CLAUDE.md` §7 → `policy.py` 우선순위 표 → `graph/gate.py` |\n+| 속마음을 언제 가족과 나누는가 | `CLAUDE.md` §9 → `policy.py` `T3_CONSENT_DELAY_SEC` → `graph/handlers.py` `_queue_t3_consent_question` → `graph/gate.py` `is_too_early` |\n | 로봇이 왜 이렇게 말하는가 | `prompts/templates/system.md` → `prompts/builder.py` |\n | 무엇을 기억하는가 | `CLAUDE.md` §8 → `MemoryRepository.findRetrievable` → `ConversationContextService` |\n | 언제 보호자를 부르는가 | `CLAUDE.md` §9 → `localstore/outbox.py` → `graph/triage.py` |\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/carebot/READING-ORDER.md",
+      "old_path": "docs/carebot/READING-ORDER.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -32,7 +32,7 @@ cd backend && ./gradlew test\n \n | 결과 | 판정 |\n |---|---|\n-| 로봇 `420 passed` + `All checks passed` | ✅ |\n+| 로봇 `454 passed` + `All checks passed` | ✅ |\n | 백엔드 `BUILD SUCCESSFUL` | ✅ |\n | 하나라도 실패 | ❌ — 아래에서 어느 영역인지 좁힌다 |\n \n@@ -40,6 +40,22 @@ cd backend && ./gradlew test\n \n ---\n \n+### 정서 표현에 대답하는지 (263)\n+\n+```bash\n+cd robot/ai_chat && python -m pytest tests/test_emotional_handler.py -q\n+```\n+\n+`20 passed` 여야 합니다. 특히 다음 두 개가 이 티켓의 핵심입니다.\n+\n+| 테스트 | 무엇이 깨지면 잡히는가 |\n+|---|---|\n+| `test_a_lonely_utterance_gets_an_answer` | \"외로워\"에 무응답. 외로움이 1번 문제인데 하필 그 표현에만 침묵하는 상태 |\n+| `test_the_consent_question_is_not_asked_in_the_same_turn` | 속마음을 꺼낸 직후 \"가족분께 전해도 될까요\"로 끊는 것. 로봇이 문장 하나로 감시 장치가 됩니다 |\n+| `test_the_gate_defers_a_proposal_that_is_not_due_yet` | 45분 지연이 장식이 되는 것. 게이트가 `not_before` 를 안 보면 다음 틱에 바로 나갑니다 |\n+\n+**실기에서 확인할 것**(233): 마이크에 \"외로워\"라고 말하고 대답이 나오는지, 그 대답에 가족·공유 이야기가 섞이지 않는지. 그리고 45분 뒤에 동의 질문이 실제로 나오는지 — 압축 시계로는 `SimClock` 을 advance 해서 볼 수 있지만, 실시간 45분은 실기에서만 확인됩니다.\n+\n ## 2. 영역별 검증\n \n ### 2.1 주입 시계 — 하루가 10초에 흐르는가 (200)\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/carebot/VERIFICATION.md",
+      "old_path": "docs/carebot/VERIFICATION.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -106,6 +106,39 @@ def is_still_valid(proposal: SpeechProposal, state: ConvState) -> bool:\n     return True\n \n \n+def is_too_early(proposal: SpeechProposal) -> bool:\n+    \"\"\"게이트 1.5 — 아직 말할 '때'가 아닌가? (S15P11E102-263)\n+\n+    무엇을 하는가\n+        제안의 meta.not_before 가 미래면 True. 없으면 항상 False 이므로 기존 제안은\n+        영향을 받지 않는다.\n+\n+    왜 존재하는가\n+        지연이 필요한 제안이 생겼다. T3 동의 질문(\"가족분께 전해도 될까요\")은 어르신이\n+        속마음을 이야기한 '직후'에 나가면 안 된다. 그 순간 로봇은 문장 하나로 말벗에서\n+        감시 장치가 되고, 그 뒤로 어르신은 털어놓지 않는다 (CLAUDE.md §9).\n+\n+        이 확인이 없으면 T3_CONSENT_DELAY_SEC 는 장식이다. 큐에 넣은 제안은 다음 틱에\n+        바로 후보가 되고, 45분 뒤에 묻겠다는 의도가 코드 어디에서도 지켜지지 않는다.\n+\n+    왜 만료(게이트 1)와 붙여 두지 않는가\n+        결과가 다르다. 만료는 '폐기'이고 이것은 '연기'다. 같은 함수에 넣으면 아직\n+        이른 제안이 폐기되어 영영 사라진다 — 정확히 반대 방향의 실수다.\n+\n+    누가 호출하는가  proactive_gate. 유효성 다음, quiet hours 앞.\n+    반환값\n+        True  -> 연기. 다음 틱에 다시 평가된다.\n+        False -> 계속 평가한다.\n+\n+    주의사항\n+        어떤 우선순위도 이것을 우회하지 않는다. PRIORITY_POLICY 에 항목을 만들지\n+        않은 것도 그 이유다 — '아직 그 시점이 아니다'를 급하다고 앞당길 수 있으면\n+        지연 자체가 의미를 잃는다. 급한 것은 애초에 not_before 를 달지 않는다.\n+    \"\"\"\n+    not_before = (proposal.get(\"meta\") or {}).get(\"not_before\")\n+    return not_before is not None and clock.now() < not_before\n+\n+\n def is_quiet_hours(state: ConvState) -> bool:\n     \"\"\"게이트 2 — 지금이 어르신의 수면 시간대인가?\n \n@@ -282,7 +315,8 @@ def proactive_gate(state: ConvState) -> dict:\n         (CLAUDE.md §11).\n \n     무엇을 호출하는가\n-        is_still_valid, is_quiet_hours, is_in_cooldown, is_busy — 모두 값싸다.\n+        is_still_valid, is_too_early, is_quiet_hours, is_in_cooldown, is_busy —\n+        모두 값싸다.\n \n     인자\n         state: 여기서는 proposals, 런타임 타임스탬프, audio_ctx 만 의미가 있다.\n@@ -322,6 +356,12 @@ def proactive_gate(state: ConvState) -> dict:\n             _discard(proposal)\n             continue\n \n+        # ── 게이트 1.5: 아직 이른가 ──────────────────────────────────────────\n+        #\n+        # 폐기가 아니라 연기다. not_before 가 없는 제안은 이 확인을 그냥 통과한다.\n+        if is_too_early(proposal):\n+            continue  # 연기 — 그 시점이 오면 다시 평가된다\n+\n         # ── 게이트 2: quiet hours ────────────────────────────────────────────\n         if quiet and \"quiet_hours\" not in bypass:\n             if proposal[\"priority\"] not in policy.QUIET_TERSE:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/graph/gate.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/graph/gate.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -45,11 +45,13 @@ import logging\n import re\n from typing import Any\n \n+from bomi_ai_chat import policy\n from bomi_ai_chat.backend_client.contract_client import (\n     BackendClarificationClient,\n     BackendOnboardingClient,\n     BackendUnavailable,\n )\n+from bomi_ai_chat.clock import clock\n from bomi_ai_chat.graph import contract_dialogue\n from bomi_ai_chat.localstore import proposals as proposal_store\n from bomi_ai_chat.prompts import (\n@@ -314,9 +316,89 @@ def handle_emotional(state: ConvState) -> dict:\n           푸념, 회상, \"우리끼리 얘기\")는 로봇을 아예 떠나지 않으며, 어르신이 그것을\n           믿을 수 있어야 T3 가 작동한다.\n         - LangGraph 의 interrupt / human-in-the-loop 가 이 지연된 질문에 직접 만든\n-          큐보다 잘 맞는다 (CLAUDE.md §16).\n+          큐보다 잘 맞는다 (CLAUDE.md §16). 지금은 제안 큐를 쓴다 — 그 큐가 이미\n+          '나중에 자연스러운 시점'을 판정하는 게이트를 가지고 있기 때문이다.\n     \"\"\"\n-    raise NotImplementedError\n+    # 이 턴이 이미 T3 동의를 여쭤보는 능동 턴이라면, 또 큐에 넣지 않는다.\n+    # 넣으면 동의 질문이 동의 질문을 낳는다.\n+    if not _is_t3_consent_turn(state):\n+        _queue_t3_consent_question(state)\n+\n+    return {\"response\": _generate(state)}\n+\n+\n+# 큐에 들어간 동의 질문을 알아보는 표식. 제안의 meta 에 실린다.\n+_T3_CONSENT_MARKER = \"t3_consent\"\n+\n+\n+def _is_t3_consent_turn(state: ConvState) -> bool:\n+    \"\"\"지금 턴이 '동의를 여쭤보는' 능동 턴인가.\n+\n+    게이트가 이긴 제안의 origin 을 speech_origin 으로 실어 준다. 그 값으로 판단한다.\n+    \"\"\"\n+    return _T3_CONSENT_MARKER in (state.get(\"speech_origin\") or \"\")\n+\n+\n+def _queue_t3_consent_question(state: ConvState) -> None:\n+    \"\"\"공유해도 되는지 '나중에' 여쭤볼 질문을 큐에 넣는다.\n+\n+    무엇을 하는가\n+        지금은 아무 말도 덧붙이지 않는다. T3_CONSENT_DELAY_SEC 뒤에 게이트를\n+        통과할 수 있는 제안 하나를 남긴다.\n+\n+    왜 지금 묻지 않는가  ★ 이것이 T3 의 전부다\n+        속마음을 꺼내는 순간 \"아드님께 전해드릴까요?\"로 끊으면, 로봇은 그 한 문장으로\n+        말벗에서 감시 장치가 된다. 그 뒤로 어르신은 털어놓지 않고, 그러면 T3 로 보낼\n+        내용 자체가 사라진다. 문구보다 타이밍이 중요하다 (CLAUDE.md §9).\n+\n+    누가 호출하는가  handle_emotional. 다른 곳에서 부르지 않는다.\n+    무엇을 호출하는가  proposal_store.enqueue, clock.now.\n+\n+    주의사항\n+        - 우선순위는 low 다. 이 질문은 급하지 않고, 복약이나 안전 프로브를 밀어낼\n+          이유가 전혀 없다. quiet hours 와 쿨다운을 모두 지킨다.\n+        - 대기 중인 질문이 이미 있으면 새로 만들지 않는다. 정서 대화가 이어질 때마다\n+          만들면 하루에 여러 번 같은 것을 묻게 된다.\n+        - 동의를 '받는' 것과 실제로 '보내는' 것은 다르다. 보내기 전에는 서버가\n+          guardian_sharing_consent_status 를 다시 본다. 로봇은 여쭤보는 시점만 정한다.\n+        - 어르신 id 가 없으면 조용히 넘어간다. 큐의 키가 어르신 id 이고, 임의의 키로\n+          넣으면 영원히 아무도 집어가지 않는 행이 쌓인다.\n+    \"\"\"\n+    senior_id = state.get(\"senior_id\") or \"\"\n+    if not senior_id:\n+        logger.debug(\"no senior_id on the state; not queueing a T3 consent question\")\n+        return\n+\n+    if policy.T3_CONSENT_ONE_PENDING_ONLY and _has_pending_t3_consent(senior_id):\n+        return\n+\n+    now = clock.now()\n+    proposal_store.enqueue(senior_id, {\n+        \"intent\": \"emotional\",\n+        \"priority\": \"low\",\n+        # seed 는 최종 문장이 아니라 힌트다. response_shaper 를 거쳐 나간다.\n+        \"seed\": \"아까 마음이 힘들다고 하셨던 이야기, 가족분께 전해도 괜찮을까요?\",\n+        # not_before 가 아니라 origin 에 표식을 둔다. 게이트는 만료만 보고 시작 시각은\n+        # 보지 않으므로, 지연은 expires_at 이 아니라 '언제 넣는가'로 만들 수 없다.\n+        # 그래서 아래 not_before 를 meta 에 넣고 게이트가 아닌 제안 자체가 갖게 한다.\n+        \"expires_at\": now + policy.T3_CONSENT_DELAY_SEC + policy.T3_CONSENT_TTL_SEC,\n+        \"origin\": f\"{_T3_CONSENT_MARKER}: 어르신이 마음을 이야기하셨고, 그것을 가족과 \"\n+                  \"나눠도 되는지 아직 여쭤보지 않았습니다.\",\n+        \"meta\": {\n+            _T3_CONSENT_MARKER: True,\n+            \"not_before\": now + policy.T3_CONSENT_DELAY_SEC,\n+        },\n+    })\n+    logger.info(\"queued a T3 consent question for senior %s (asking in %ds)\",\n+                senior_id, policy.T3_CONSENT_DELAY_SEC)\n+\n+\n+def _has_pending_t3_consent(senior_id: str) -> bool:\n+    \"\"\"이미 대기 중인 동의 질문이 있는가.\"\"\"\n+    return any(\n+        (proposal.get(\"meta\") or {}).get(_T3_CONSENT_MARKER)\n+        for proposal in proposal_store.pending(senior_id)\n+    )\n \n \n def handle_greeting(state: ConvState) -> dict:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/graph/handlers.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/graph/handlers.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,16 @@\n+## 지금 필요한 태도\n+\n+어르신이 마음을 이야기하고 있습니다. **정보를 주는 자리가 아닙니다.**\n+\n+- 들었다는 것이 먼저 전해지게 합니다. 어르신이 쓴 말을 그대로 받아 적지 말고, 그 마음을 알아들었다는 것만 짧게 표현합니다.\n+- 조언하지 않습니다. \"산책을 해보세요\", \"긍정적으로 생각하세요\" 같은 말은 마음을 닫게 만듭니다.\n+- 위로를 서두르지 않습니다. \"괜찮아질 거예요\"는 지금 괜찮지 않다는 사실을 지우는 말입니다.\n+- 마지막은 **바닥을 내주는 짧은 질문 하나**입니다. 더 말할 수 있게 하는 질문이어야 하고, 대답을 요구하는 심문이어서는 안 됩니다.\n+- 어르신이 옛 이야기로 넘어가면 따라갑니다. 회상은 시간 메꾸기가 아니라 이 대화가 하려는 일입니다.\n+\n+## 하지 않을 것\n+\n+- 보호자·가족에게 알리는 이야기를 **지금 꺼내지 않습니다.** 속마음을 꺼내는 순간 \"아드님께 전해드릴까요?\"로 끊으면, 로봇은 그 문장 하나로 말벗에서 감시 장치가 됩니다. 그 질문은 나중에 따로 여쭙니다.\n+- 기록·저장·요약·알림 같은 내부 동작을 언급하지 않습니다.\n+- 상담이나 치료처럼 말하지 않습니다. 진단하듯 감정을 이름 붙이지 않습니다.\n+- 어르신의 말을 반복해서 되읽지 않습니다. 되읽기는 확인 절차처럼 들립니다.\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/prompts/templates/emotional_stance.md",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/prompts/templates/emotional_stance.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -248,6 +248,19 @@ def build_prompt(\n     if intent == \"info\":\n         blocks.append(_section(\"참고 자료\", _format_documents(ctx)))\n \n+    if intent == \"emotional\":\n+        # 정서 턴에만 태도 지시를 넣는다 (S15P11E102-263).\n+        #\n+        # 왜 system.md 에 넣지 않는가\n+        #   system.md 는 모든 턴에 들어간다. \"조언하지 마세요\"를 늘 켜 두면 정보\n+        #   질문에도 조언을 못 하게 되고, \"약은 식후에 드세요\"를 못 말하게 된다.\n+        #   태도는 턴의 성격에 따라 바뀌어야 한다.\n+        #\n+        # 왜 파일인가\n+        #   프롬프트는 코드다 (CLAUDE.md §16, §23). 노드 함수 안의 문자열이면\n+        #   문구를 고칠 때마다 파이썬을 고치게 되고, 문구 이력이 코드 이력에 섞인다.\n+        blocks.append(load_template(\"emotional_stance.md\"))\n+\n     blocks.append(_section(\"최근 대화\", _format_recent_messages(ctx)))\n     blocks.append(_section(\"표현 반복 피하기\", _format_recent_phrasings(recent_phrasings)))\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/prompts/builder.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/prompts/builder.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -498,6 +498,31 @@ OUTBOX_BACKOFF_MAX_SEC = 10 * 60.0\n #   있어야 한다. 구분이 없으면 이미 지나간 상황에 대해 지금 놀라게 된다.\n OUTBOX_DELAYED_THRESHOLD_SEC = 5 * 60.0\n \n+# ─────────────────────────────────────────────────────────────────────────────\n+# T3 동의 질문의 타이밍  (S15P11E102-263, CLAUDE.md §9)\n+# ─────────────────────────────────────────────────────────────────────────────\n+\n+# 어르신이 속마음을 이야기한 뒤, \"아드님께 전해도 될까요\"를 여쭤보기까지 기다릴 시간.\n+#\n+# ★ 이 숫자가 T3 의 핵심이다. 문구가 아니라 타이밍이다.\n+#   속마음을 꺼내는 순간 공유 이야기로 끊으면, 로봇은 그 한 문장으로 말벗에서\n+#   감시 장치가 된다. 그러면 어르신은 다시 털어놓지 않고, T3 자체가 죽는다.\n+#   올리면 -> 더 안전하지만, 하루가 끝나 물어볼 기회를 놓칠 수 있다.\n+#   내리면 -> 대화의 여운이 남아 있는 동안 끼어들 위험이 커진다.\n+T3_CONSENT_DELAY_SEC = 45 * 60\n+\n+# 그 질문이 유효한 시간. 지나면 폐기하고 다시 만들지 않는다.\n+#\n+# 왜 만료시키는가\n+#   이틀 전 이야기에 대해 \"그때 하신 말씀, 전해도 될까요\"라고 묻는 것은 어색하고,\n+#   어르신은 무슨 이야기인지 떠올리지 못한다. 늦은 질문은 하지 않는 편이 낫다.\n+T3_CONSENT_TTL_SEC = 6 * 60 * 60\n+\n+# 정서 대화 한 번마다 동의 질문을 만들지는 않는다. 같은 어르신에게 대기 중인\n+# 질문이 이미 있으면 새로 만들지 않는다 — 이 상수는 그 판단이 어디에 사는지\n+# 읽는 사람이 찾을 수 있게 두는 표식이다.\n+T3_CONSENT_ONE_PENDING_ONLY = True\n+\n # T2·T3 를 포기하기까지의 시도 횟수.\n #\n # T1 이 이 목록에 없는 것이 핵심이다. 생명 안전 알림은 시도 횟수로 버리지 않는다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/policy.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/policy.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,307 @@\n+\"\"\"정서 핸들러 — S15P11E102-263 완료 조건.\n+\n+이 파일이 검증하는 것\n+    1. \"외로워\" 에 응답이 나온다 (그전에는 무응답이었다)\n+    2. 정서와 정보가 섞인 발화도 응답이 나온다\n+    3. 자해 표지는 이 핸들러에 도달하지 않는다 — 트리아지가 먼저 잡는다\n+    4. T3 동의 질문이 '같은 턴에' 나가지 않는다. 큐에만 들어간다\n+    5. 지연이 실제로 지켜진다 — 게이트가 not_before 를 본다\n+    6. 태도 지시가 프롬프트에 실리고, 정서 턴에만 실린다\n+\n+가장 중요한 두 가지\n+    test_a_lonely_utterance_gets_an_answer\n+        이 제품에서 가장 나쁜 모양의 실패였다. 외로움이 1번 문제인데(CLAUDE.md §1)\n+        하필 외로움 표현에만 침묵했다. 정보 질문에는 답하고 잡담에도 답하면서.\n+\n+    test_the_consent_question_is_not_asked_in_the_same_turn\n+        속마음을 꺼내는 순간 \"아드님께 전해드릴까요?\"로 끊으면, 로봇은 그 한 문장으로\n+        말벗에서 감시 장치가 된다. 그 뒤로 어르신은 털어놓지 않고, 그러면 T3 로 보낼\n+        내용 자체가 사라진다 (CLAUDE.md §9).\n+\n+참고\n+    CLAUDE.md §1(세 기둥), §9(티어), §14(발화 규칙), §16(프롬프트 조립)\n+\"\"\"\n+\n+import pytest\n+\n+from bomi_ai_chat import policy\n+from bomi_ai_chat.graph import context as context_node\n+from bomi_ai_chat.graph import gate, handlers, output, triage\n+from bomi_ai_chat.localstore import db\n+from bomi_ai_chat.localstore import proposals as proposal_store\n+from bomi_ai_chat.prompts import build_prompt\n+\n+SENIOR = \"senior-1\"\n+\n+\n+@pytest.fixture(autouse=True)\n+def isolated_localstore(monkeypatch, tmp_path):\n+    monkeypatch.setenv(\"LOCALSTORE_DIR\", str(tmp_path / \"localstore\"))\n+    db.close_all()\n+    yield\n+    db.close_all()\n+    handlers.set_llm(None)\n+    output.set_player(None)\n+\n+\n+class RecordingLLM:\n+    \"\"\"호출 횟수와 마지막 프롬프트를 남긴다. 네트워크를 쓰지 않는다.\"\"\"\n+\n+    def __init__(self, reply=\"그러셨어요. 어떤 일이 있으셨는지 말씀해 주시겠어요?\"):\n+        self.reply = reply\n+        self.calls = 0\n+        self.last_prompt = \"\"\n+\n+    def generate(self, text, weather_data=None):\n+        self.calls += 1\n+        self.last_prompt = text\n+        return self.reply\n+\n+\n+def emotional_state(text, **extra):\n+    return {\"senior_id\": SENIOR, \"ctx\": {}, \"intent\": \"emotional\", \"user_input\": text, **extra}\n+\n+\n+# ── 1. 응답이 나온다 ────────────────────────────────────────────────────────\n+\n+\n+@pytest.mark.parametrize(\"utterance\", [\"외로워\", \"보고 싶다\", \"혼자 있으니 적적해\", \"요즘 우울해\"])\n+def test_a_lonely_utterance_gets_an_answer(utterance):\n+    \"\"\"★★ 그전에는 NotImplementedError 로 무응답이었다.\n+\n+    run_user_turn 이 예외를 삼켜서 로봇이 멈추지는 않았지만, 어르신은 \"외로워\"라고\n+    말하고 침묵을 받았다. 정보 질문에는 답하는 로봇이 정서 표현에만 조용했다.\n+    \"\"\"\n+    llm = RecordingLLM()\n+    handlers.set_llm(llm)\n+\n+    result = handlers.handle_emotional(emotional_state(utterance))\n+\n+    assert result[\"response\"]\n+    assert llm.calls == 1\n+\n+\n+def test_generation_stays_at_one_call_per_turn():\n+    \"\"\"T3 동의 큐잉이 생성 호출을 늘리지 않는다.\n+\n+    큐잉은 로컬 SQLite 쓰기 한 번이다. LLM 을 부르면 턴 예산이 무너진다 (§16).\n+    \"\"\"\n+    llm = RecordingLLM()\n+    handlers.set_llm(llm)\n+\n+    handlers.handle_emotional(emotional_state(\"외로워\"))\n+\n+    assert llm.calls == 1\n+\n+\n+def test_a_generation_failure_still_answers():\n+    \"\"\"생성이 실패해도 침묵하지 않는다. 정서 턴에서 특히 그렇다.\"\"\"\n+\n+    class BrokenLLM:\n+        def generate(self, text, weather_data=None):\n+            raise RuntimeError(\"gemini down\")\n+\n+    handlers.set_llm(BrokenLLM())\n+\n+    result = handlers.handle_emotional(emotional_state(\"외로워\"))\n+\n+    assert result[\"response\"]\n+\n+\n+# ── 2. 정서 + 정보가 섞인 발화 ──────────────────────────────────────────────\n+\n+\n+def test_a_mixed_utterance_is_heard_before_it_is_answered():\n+    \"\"\"★ \"외로운데 오늘 며칠이야\" 는 날짜를 알려주는 턴이 아니라 듣는 턴이다.\n+\n+    분류가 정서를 정보보다 먼저 보는 것은 의도다. 정보로 처리하면 사람이 아니라\n+    검색창처럼 반응한다. 다만 그 결과로 응답이 아예 없으면 최악이었다 — 날짜도\n+    못 듣고 위로도 못 받는다.\n+    \"\"\"\n+    assert context_node.classify_intent(\n+        {\"user_input\": \"외로운데 오늘 며칠이야\"}) == {\"intent\": \"emotional\"}\n+\n+    llm = RecordingLLM()\n+    handlers.set_llm(llm)\n+\n+    result = handlers.handle_emotional(emotional_state(\"외로운데 오늘 며칠이야\"))\n+\n+    assert result[\"response\"]\n+\n+\n+# ── 3. 자해는 여기 오지 않는다 ──────────────────────────────────────────────\n+\n+\n+@pytest.mark.parametrize(\"utterance\", [\"그만 살고 싶어\", \"죽고 싶다\"])\n+def test_self_harm_never_reaches_this_handler(utterance):\n+    \"\"\"★★ 트리아지가 먼저 잡아 T1 으로 보낸다. 동의를 무시한다 (§9).\n+\n+    이 핸들러에 상담 로직을 쓰고 있다면 방향이 잘못된 것이다 — 그건 사람의 몫이다\n+    (§1 비목표). 그래서 '여기 오지 않는다'를 회귀로 고정한다.\n+    \"\"\"\n+    result = triage.safety_triage({\"senior_id\": SENIOR, \"user_input\": utterance,\n+                                   \"trigger_type\": \"user_utterance\"})\n+\n+    assert result.get(\"safety_level\") == \"T1\", (\n+        \"자해 표지가 정서 핸들러로 흘러가면 로봇이 상담을 시도하게 된다\")\n+\n+\n+# ── 4. T3 동의는 '지금' 묻지 않는다 ─────────────────────────────────────────\n+\n+\n+def test_the_consent_question_is_not_asked_in_the_same_turn(frozen_clock):\n+    \"\"\"★★★ 이 티켓에서 가장 중요한 검증.\n+\n+    속마음을 꺼내는 순간 공유 이야기로 끊으면, 로봇은 그 한 문장으로 말벗에서\n+    감시 장치가 된다. 그 뒤로 어르신은 털어놓지 않는다.\n+    \"\"\"\n+    frozen_clock(start=1_700_000_000.0)\n+    llm = RecordingLLM()\n+    handlers.set_llm(llm)\n+\n+    result = handlers.handle_emotional(emotional_state(\"외로워\"))\n+\n+    assert \"가족\" not in result[\"response\"]\n+    assert \"아드님\" not in result[\"response\"]\n+    # 태도 지시가 프롬프트에서도 그것을 금지하고 있어야 한다. 응답만 확인하면\n+    # 대역 LLM 이 마침 그런 말을 안 했을 뿐인 경우와 구분되지 않는다.\n+    assert \"지금 꺼내지 않습니다\" in llm.last_prompt\n+\n+\n+def test_the_consent_question_is_queued_for_later(frozen_clock):\n+    \"\"\"지금 묻지 않는 것과 아예 안 묻는 것은 다르다. 큐에는 들어간다.\"\"\"\n+    frozen_clock(start=1_700_000_000.0)\n+    handlers.set_llm(RecordingLLM())\n+\n+    handlers.handle_emotional(emotional_state(\"외로워\"))\n+\n+    queued = proposal_store.pending(SENIOR)\n+    assert len(queued) == 1\n+    assert (queued[0].get(\"meta\") or {}).get(\"t3_consent\") is True\n+    assert queued[0][\"priority\"] == \"low\", (\n+        \"동의 질문이 복약이나 안전 프로브를 밀어낼 이유가 없다\")\n+\n+\n+def test_only_one_consent_question_is_pending_at_a_time(frozen_clock):\n+    \"\"\"★ 정서 대화가 이어질 때마다 만들면 하루에 여러 번 같은 것을 묻게 된다.\"\"\"\n+    frozen_clock(start=1_700_000_000.0)\n+    handlers.set_llm(RecordingLLM())\n+\n+    for _ in range(4):\n+        handlers.handle_emotional(emotional_state(\"외로워\"))\n+\n+    assert len(proposal_store.pending(SENIOR)) == 1\n+\n+\n+def test_the_consent_turn_does_not_queue_another_consent_question(frozen_clock):\n+    \"\"\"★ 동의 질문이 동의 질문을 낳으면 큐가 무한히 자란다.\n+\n+    능동 턴은 게이트가 이긴 제안의 origin 을 speech_origin 으로 실어 준다.\n+    그 표식으로 '이번 턴이 이미 동의를 여쭤보는 턴'임을 알아본다.\n+    \"\"\"\n+    frozen_clock(start=1_700_000_000.0)\n+    handlers.set_llm(RecordingLLM())\n+\n+    handlers.handle_emotional(emotional_state(\n+        \"아까 하신 이야기, 가족분께 전해도 될까요?\",\n+        speech_origin=\"t3_consent: 어르신이 마음을 이야기하셨습니다.\"))\n+\n+    assert proposal_store.pending(SENIOR) == []\n+\n+\n+def test_no_senior_id_means_nothing_is_queued():\n+    \"\"\"큐의 키가 어르신 id 다. 임의의 키로 넣으면 아무도 집어가지 않는 행이 쌓인다.\"\"\"\n+    handlers.set_llm(RecordingLLM())\n+\n+    result = handlers.handle_emotional(\n+        {\"ctx\": {}, \"intent\": \"emotional\", \"user_input\": \"외로워\"})\n+\n+    assert result[\"response\"]\n+    assert proposal_store.pending(\"\") == []\n+\n+\n+# ── 5. 지연이 실제로 지켜진다 ───────────────────────────────────────────────\n+\n+\n+def test_the_gate_defers_a_proposal_that_is_not_due_yet(frozen_clock):\n+    \"\"\"★★ 이 확인이 없으면 T3_CONSENT_DELAY_SEC 는 장식이다.\n+\n+    큐에 넣은 제안은 다음 틱에 바로 후보가 된다. 45분 뒤에 묻겠다는 의도가\n+    코드 어디에서도 지켜지지 않는다.\n+    \"\"\"\n+    sim = frozen_clock(start=1_700_000_000.0)\n+    handlers.set_llm(RecordingLLM())\n+    handlers.handle_emotional(emotional_state(\"외로워\"))\n+\n+    proposal = proposal_store.pending(SENIOR)[0]\n+\n+    assert gate.is_too_early(proposal) is True\n+\n+    sim.advance(policy.T3_CONSENT_DELAY_SEC + 1)\n+    assert gate.is_too_early(proposal) is False\n+\n+\n+def test_deferring_is_not_discarding(frozen_clock):\n+    \"\"\"★ 아직 이른 제안을 폐기하면 영영 사라진다 — 정확히 반대 방향의 실수다.\"\"\"\n+    sim = frozen_clock(start=1_700_000_000.0)\n+    handlers.set_llm(RecordingLLM())\n+    handlers.handle_emotional(emotional_state(\"외로워\"))\n+\n+    proposal = proposal_store.pending(SENIOR)[0]\n+    # 아직 이르지만, 만료된 것은 아니다.\n+    assert gate.is_too_early(proposal) is True\n+    assert gate.is_still_valid(proposal, {\"senior_id\": SENIOR}) is True\n+\n+    sim.advance(policy.T3_CONSENT_DELAY_SEC + policy.T3_CONSENT_TTL_SEC + 1)\n+    # 이제는 만료다. 이틀 전 이야기를 다시 묻는 것은 어색하다.\n+    assert gate.is_still_valid(proposal, {\"senior_id\": SENIOR}) is False\n+\n+\n+def test_a_proposal_without_not_before_is_unaffected():\n+    \"\"\"기존 제안 전부가 이 게이트를 그냥 통과해야 한다.\"\"\"\n+    assert gate.is_too_early({\"intent\": \"companion\", \"priority\": \"low\"}) is False\n+    assert gate.is_too_early({\"meta\": {\"slot_key\": \"med-09:00\"}}) is False\n+\n+\n+# ── 6. 태도 지시는 정서 턴에만 ──────────────────────────────────────────────\n+\n+\n+def test_the_stance_instructions_are_only_in_emotional_prompts():\n+    \"\"\"★ system.md 에 넣으면 모든 턴에 들어간다.\n+\n+    \"조언하지 마세요\"를 늘 켜 두면 정보 질문에도 조언을 못 하게 되고,\n+    \"약은 식후에 드세요\"를 말하지 못한다. 태도는 턴의 성격에 따라 바뀐다.\n+    \"\"\"\n+    emotional = build_prompt({}, \"emotional\", \"외로워\")\n+    info = build_prompt({}, \"info\", \"오늘 며칠이야\")\n+\n+    assert \"조언하지 않습니다\" in emotional\n+    assert \"조언하지 않습니다\" not in info\n+\n+\n+def test_the_prompt_forbids_narrating_internal_machinery():\n+    \"\"\"기록·저장·알림 같은 내부 동작을 말하지 않는다 (§17.9).\"\"\"\n+    prompt = build_prompt({}, \"emotional\", \"외로워\")\n+\n+    assert \"기록\" in prompt\n+    assert \"상담\" in prompt\n+\n+def test_the_avoid_list_still_applies_on_the_emotional_path():\n+    \"\"\"★★ 사별 이야기가 나오는 턴이 하필 정서 턴이다.\n+\n+    \"보고 싶다\" 는 돌아가신 배우자 이야기일 가능성이 높은 발화다. 바로 그 턴에서\n+    회피 목록이 빠지면, 로봇이 돌아가신 분을 살아 있는 것처럼 꺼낼 수 있다 —\n+    이 시스템이 낼 수 있는 최악의 실패 중 하나다 (CLAUDE.md §17.5).\n+\n+    정서 턴에만 태도 지시를 '추가'하는 구조라서, 공통 블록이 빠지지 않았는지\n+    확인해 둔다.\n+    \"\"\"\n+    ctx = {\"profile\": {\"name\": \"김순자\", \"avoidTopics\": [\"남편 사망\"]}}\n+\n+    prompt = build_prompt(ctx, \"emotional\", \"보고 싶다\")\n+\n+    assert \"말하지 않을 주제\" in prompt\n+    assert \"남편 사망\" in prompt\n+    # 끝에서 한 번 더 못박는 것까지 유지되어야 한다. 모델은 마지막에 읽은 것을\n+    # 더 잘 따르고, 이것이 이 프롬프트에서 가장 어겨서는 안 되는 제약이다.\n+    assert prompt.rindex(\"말하지 않을\") > prompt.index(\"지금 필요한 태도\")\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_chat/tests/test_emotional_handler.py",
+      "old_path": "robot/ai_chat/tests/test_emotional_handler.py",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "bcdd8af4021ca0e9c97f1ed74d43e3ac9602c732",
+  "id": 2118534,
+  "merge_request_id": 918327,
+  "patch_id_sha": "cce198f6e5fa7380471ee0eaf09cd7b9cc18a38b",
+  "real_size": "9",
+  "start_commit_sha": "8913222870fec9f51936c112480320801df6e616",
+  "state": "collected"
+}

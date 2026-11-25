@@ -1,0 +1,196 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-30T11:32:45.000+09:00",
+    "committed_date": "2026-07-30T11:32:45.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-30T11:32:45.000+09:00",
+    "extended_trailers": {},
+    "id": "c13cb735bffd614a9c1a3024d5a0fad7d4152243",
+    "message": "Merge branch 'robot-develop' into 'robot/feat/S15P11E102-55-joystick-control'\n\n# Conflicts:\n#   .gitignore\n#   robot/ros2_ws/src/core/package.xml\n#   robot/ros2_ws/src/core/setup.py",
+    "parent_ids": [
+      "1709c6d0dc0c6b0a1bfb73930d4c9dff0335d459",
+      "9037438b78379685829631139bb40085659a06bd"
+    ],
+    "short_id": "c13cb735",
+    "title": "Merge branch 'robot-develop' into 'robot/feat/S15P11E102-55-joystick-control'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c13cb735bffd614a9c1a3024d5a0fad7d4152243"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-07-27T08:58:19.000+09:00",
+    "committed_date": "2026-07-27T08:58:19.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-07-27T08:58:19.000+09:00",
+    "extended_trailers": {},
+    "id": "1709c6d0dc0c6b0a1bfb73930d4c9dff0335d459",
+    "message": "docs: 조이스틱 설치 가이드 내용 추가\n",
+    "parent_ids": [
+      "51d04c4f214acea29d3b7dacc96a8bde6908ea05"
+    ],
+    "short_id": "1709c6d0",
+    "title": "docs: 조이스틱 설치 가이드 내용 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1709c6d0dc0c6b0a1bfb73930d4c9dff0335d459"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-07-27T08:56:28.000+09:00",
+    "committed_date": "2026-07-27T08:56:28.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-07-27T08:56:28.000+09:00",
+    "extended_trailers": {},
+    "id": "51d04c4f214acea29d3b7dacc96a8bde6908ea05",
+    "message": "docs: 조이스틱 설치 및 실행 가이드 추가\n",
+    "parent_ids": [
+      "6cbb61d6d44a939ebdaa3b8d987f199fd5f847df"
+    ],
+    "short_id": "51d04c4f",
+    "title": "docs: 조이스틱 설치 및 실행 가이드 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/51d04c4f214acea29d3b7dacc96a8bde6908ea05"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-07-23T15:23:36.000+09:00",
+    "committed_date": "2026-07-23T15:23:36.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-07-23T15:23:36.000+09:00",
+    "extended_trailers": {},
+    "id": "6cbb61d6d44a939ebdaa3b8d987f199fd5f847df",
+    "message": "feat(robot): [S15P11E102-55] 조이스틱 우선 제어 및 자동 전환 추가\n",
+    "parent_ids": [
+      "d965a0539c3074daaa5f3b2c0a5405acab2a7db4"
+    ],
+    "short_id": "6cbb61d6",
+    "title": "feat(robot): [S15P11E102-55] 조이스틱 우선 제어 및 자동 전환 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6cbb61d6d44a939ebdaa3b8d987f199fd5f847df"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-07-23T11:16:35.000+09:00",
+    "committed_date": "2026-07-23T11:16:35.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-07-23T11:16:35.000+09:00",
+    "extended_trailers": {},
+    "id": "d965a0539c3074daaa5f3b2c0a5405acab2a7db4",
+    "message": "Merge remote-tracking branch 'origin/robot-develop' into robot/feat/S15P11E102-55-joystick-control\n",
+    "parent_ids": [
+      "dffaa45c6ab603e8e75365037d8543c5f21a9550",
+      "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1"
+    ],
+    "short_id": "d965a053",
+    "title": "Merge remote-tracking branch 'origin/robot-develop' into robot/feat/S15P11E102-55-joystick-control",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d965a0539c3074daaa5f3b2c0a5405acab2a7db4"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-07-23T09:25:29.000+09:00",
+    "committed_date": "2026-07-23T09:25:29.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-07-23T09:25:29.000+09:00",
+    "extended_trailers": {},
+    "id": "dffaa45c6ab603e8e75365037d8543c5f21a9550",
+    "message": "fix: [S15P11E102-55] 리뷰 의견에 따른 조이스틱 설정 수정\n",
+    "parent_ids": [
+      "b208da14320f752afab52678372dfa5a783ac0ce"
+    ],
+    "short_id": "dffaa45c",
+    "title": "fix: [S15P11E102-55] 리뷰 의견에 따른 조이스틱 설정 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dffaa45c6ab603e8e75365037d8543c5f21a9550"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "구윤지",
+    "authored_date": "2026-07-22T16:35:00.000+09:00",
+    "committed_date": "2026-07-22T16:35:00.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "구윤지",
+    "created_at": "2026-07-22T16:35:00.000+09:00",
+    "extended_trailers": {},
+    "id": "b208da14320f752afab52678372dfa5a783ac0ce",
+    "message": "Merge branch 'robot-develop' into 'robot/feat/S15P11E102-55-joystick-control'\n\n# Conflicts:\n#   robot/ros2_ws/src/bomi_core/setup.py",
+    "parent_ids": [
+      "f7a55c4bdc15dc9b3701647aa59e6b2431d5f537",
+      "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8"
+    ],
+    "short_id": "b208da14",
+    "title": "Merge branch 'robot-develop' into 'robot/feat/S15P11E102-55-joystick-control'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b208da14320f752afab52678372dfa5a783ac0ce"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-07-22T15:34:02.000+09:00",
+    "committed_date": "2026-07-22T15:34:02.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-07-22T15:34:02.000+09:00",
+    "extended_trailers": {},
+    "id": "f7a55c4bdc15dc9b3701647aa59e6b2431d5f537",
+    "message": "feat: [S15P11E102-55] turtlesim 조이스틱 수동 제어 추가\n",
+    "parent_ids": [
+      "bd45aacd6f50a6b3afe6db830f301dffd133c7d9"
+    ],
+    "short_id": "f7a55c4b",
+    "title": "feat: [S15P11E102-55] turtlesim 조이스틱 수동 제어 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f7a55c4bdc15dc9b3701647aa59e6b2431d5f537"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-07-21T12:26:39.000+09:00",
+    "committed_date": "2026-07-21T12:26:39.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-07-21T12:26:39.000+09:00",
+    "extended_trailers": {},
+    "id": "bd45aacd6f50a6b3afe6db830f301dffd133c7d9",
+    "message": "Merge remote-tracking branch 'origin/robot/feat/S15P11E102-42-keyboard-teleop' into robot/feat/S15P11E102-55-manual-control\n",
+    "parent_ids": [
+      "bb93765787057805a92cd8942afb13851c577257",
+      "7a967d3962fe26b41071c6040904161aede67a3e"
+    ],
+    "short_id": "bd45aacd",
+    "title": "Merge remote-tracking branch 'origin/robot/feat/S15P11E102-42-keyboard-teleop' into robot/feat/S15P11E102-55-manual-control",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bd45aacd6f50a6b3afe6db830f301dffd133c7d9"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "givesilverstick",
+    "authored_date": "2026-07-18T19:48:22.000+09:00",
+    "committed_date": "2026-07-20T13:26:57.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-07-20T13:26:57.000+09:00",
+    "extended_trailers": {},
+    "id": "7a967d3962fe26b41071c6040904161aede67a3e",
+    "message": "feat : [S15P11E102-42] 키보드 기반 로봇 원격 주행 제어 구현\n",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+    ],
+    "short_id": "7a967d39",
+    "title": "feat : [S15P11E102-42] 키보드 기반 로봇 원격 주행 제어 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7a967d3962fe26b41071c6040904161aede67a3e"
+  }
+]

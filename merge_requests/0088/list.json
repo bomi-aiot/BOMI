@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-29T17:53:03.375+09:00",
+  "description": "## 📌 작업 내용\n\n- `scripts/dev/seed-kim-sunja.sql` 개발용 수동 seed SQL을 추가했습니다.\n- 김순자 시니어, PRIMARY 보호자 우동균, SECONDARY 보호자 차서영, 로봇 `bomi-AA001`을 중심으로 12개 테이블에 연결된 테스트 데이터 32행을 구성했습니다.\n\n## 🔍 주요 변경 사항\n\n- 사용자·돌봄 관계·로봇·온보딩·시나리오·대화·사실 후보·기억·돌봄 기록을 고정 UUID로 연결했습니다.\n- 관절염약 1정과 세 끼 식후 30분 복약 일정을 JSONB 및 DAILY 반복 규칙으로 구성했습니다.\n- `BEGIN/COMMIT`과 단일 `CURRENT_TIMESTAMP` 기준 상대 시각을 사용했습니다.\n- 대상 12개 테이블 중 하나라도 비어 있지 않으면 실행을 중단하는 사전 가드를 추가했습니다.\n- 삭제, 초기화, UPSERT, Flyway 자동 실행은 포함하지 않았습니다.\n\n## 🧪 테스트 내용\n\n- [x] 로컬 테스트 완료\n  - JDK 17에서 Backend `test --no-daemon` 실행: `BUILD SUCCESSFUL`\n  - `git diff --cached --check` 통과 및 민감정보 문자열 미포함 확인\n- [x] 기존 기능 정상 동작 확인\n  - EC2 `bomi` DB의 12개 대상 테이블이 모두 비어 있음을 확인한 후 SQL 실제 실행\n  - 테이블별 32행, 사용자-보호자-로봇, 시나리오-대화-메시지, 후보-돌봄 기록 연결 및 JSONB 값 확인\n  - 실행 후 Backend Actuator `UP` 확인\n- [x] 빌드 성공 확인\n  - `compileJava`, `compileTestJava`, `test` 포함 Gradle 작업 성공\n\n## 📷 스크린샷\n\n- 해당 없음 (개발용 SQL 파일 추가)\n\n## ✅ 리뷰 요청 사항\n\n- 빈 테이블 가드와 트랜잭션이 기존 데이터를 변경하지 않는지 확인 부탁드립니다.\n- 고정 UUID 간 논리 참조와 허용 코드값이 현재 V1 스키마에 맞는지 확인 부탁드립니다.\n- 복수 복약 시각을 담은 JSONB 구조와 DAILY 반복 규칙이 테스트 목적에 적절한지 확인 부탁드립니다.\n\n## 📝 참고 사항\n\n- Flyway migration, DDL, JPA 엔티티, 애플리케이션 자동 seed 설정은 변경하지 않았습니다.\n- 현재 공유 `bomi` DB에는 검증용 데이터가 이미 주입되어 있어 동일 SQL 재실행 시 가드가 의도대로 중단합니다.\n- 삭제 SQL은 작업 범위에 포함하지 않았습니다.\n- `BOMI_E102_12table_151column_snapshot.json`과 `backend/bin/`은 MR에서 제외했습니다.\n\nCloses S15P11E102-170",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 913111,
+  "iid": 88,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "55cf46576311e064b40d58223a4a5d866d04d6d4",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-29T20:41:05.753+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-29T17:53:04.493+09:00",
+  "project_id": 1373900,
+  "reference": "!88",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!88",
+    "relative": "!88",
+    "short": "!88"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "a193fad2f12c15f0dab16de57e7a2e0022c80bf7",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-170-be-db-더미데이터-주입-김순자",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "a193fad2f12c15f0dab16de57e7a2e0022c80bf7",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](DB) S15P11E102-170 김순자 더미 데이터 시드 추가",
+  "updated_at": "2026-07-29T20:41:06.312+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/88",
+  "work_in_progress": false
+}

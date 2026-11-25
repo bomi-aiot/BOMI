@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-28T22:48:04.209+09:00",
+  "description": "## :pushpin: 작업 내용\n\n- 백엔드 MQTT와 로봇 동작을 잇는 통역 브릿지 패키지(`ros2_ws/src/bridge`)를 신규 추가했습니다.\n- 백엔드 명령(NAVIGATE/SPEAK/CANCEL)을 수신·처리하고, 결과·상태를 백엔드 계약대로 발행합니다.\n- 주행 실행은 `RobotDriver` 경계 뒤로 격리해, 하드웨어/Nav2 준비 시 주입 한 곳만 교체하면 실물로 전환되도록 설계했습니다. (현재는 `MockRobotDriver`)\n\n## :mag: 주요 변경 사항\n\n- `contract.py`: 토픽 규칙·명령 파싱/검증·결과/상태 envelope. 백엔드 `RobotCommand`/`HomecomingContract`/`ObservationContract`와 정합.\n- `mqtt_bridge.py`: 명령 → 주행 실행 → 결과 발행(scenarioId echo-back), status 발행(REST/NAV).\n- `robot_driver.py`: `RobotDriver` 인터페이스 + `MockRobotDriver`.\n- `mqtt_client.py`: paho 기반 러너, 평문 + TLS(8883) 접속 지원.\n- `mqtt_bridge_node.py`: 러너를 감싼 얇은 ROS 2 노드 진입점.\n- 테스트 27개, `README.md`, 설계 결정 기록(`docs/decisions/0001`).\n\n## :test_tube: 테스트 내용\n\n- [x] 로컬 테스트 완료 (단위 + 실제 브로커 E2E 27개 통과)\n- [x] 기존 기능 정상 동작 확인 (신규 패키지, 기존 코드 영향 없음)\n- [x] 빌드 성공 확인 (`colcon build --packages-select bridge`)\n\n## :camera: 스크린샷\n\n- 실제 브로커에서 NAVIGATE 명령 → NAVIGATION_RESULT(scenarioId echo-back, status=ARRIVED) 왕복 확인 로그 첨부\n- ![스크린샷 2026-07-28 221716.png](/uploads/efca8ae216b400b7f43adc19bb6c5d6c/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-07-28_221716.png){width=900 height=530}\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 계약(`contract.py`)이 백엔드 메시지 스펙과 정확히 맞는지 (필드명·QoS 1·retain=false·scenarioId echo-back).\n- `RobotDriver` 경계 설계가 실물(Nav2) 전환에 적절한지.\n\n## :pencil: 참고 사항\n\n- 현재 주행은 `MockRobotDriver`이며, 실물 Nav2 연동은 하드웨어 준비 후 진행합니다(`docs/decisions/0001` 참고).\n- 백엔드 MQTT 활성화(ACL·네트워크·계정)는 별도 BE/INFRA 티켓에서 진행합니다.\n\nCloses S15P11E102-164",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 911167,
+  "iid": 83,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "2b99df2b5011af11354cdb9afb1feebf7e0e0b10",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T10:36:09.362+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-28T22:48:06.019+09:00",
+  "project_id": 1373900,
+  "reference": "!83",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!83",
+    "relative": "!83",
+    "short": "!83"
+  },
+  "reviewers": [],
+  "sha": "20cd8e4dbd516fad4ab3d4c9c1d3722741e63fab",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-164-mqtt-bridge",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "3c99e1be6707a1fc69846d846129d5bf8fc65ddc",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT](MQTT) S15P11E102-164 Backend↔로봇 MQTT 브릿지 도입",
+  "updated_at": "2026-07-30T10:36:09.536+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/83",
+  "work_in_progress": false
+}

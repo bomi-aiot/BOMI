@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-04T10:33:44.000+09:00",
+    "committed_date": "2026-08-04T11:05:19.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-04T11:05:19.000+09:00",
+    "extended_trailers": {},
+    "id": "6695d47beedbd6e7305d6e39a98a9acb67d79a5a",
+    "message": "[AI](docs) S15P11E102-297 인계 전 문서 정합 — PROGRESS 가 233 을 \"미실시\"로 적고 있었다\n\n08-02 이후 커밋 다섯 개(263·212·233x3)가 PROGRESS.md 를 갱신하지 않고 들어갔다.\nCLAUDE.md §22a·§26 이 \"같은 푸시에 갱신한다\"를 완료 조건으로 못박아 둔 것을 다섯 번\n연속으로 빠뜨린 것이다. 결과로 §1 표가 233 을 \"미실시\"로 적고 있었는데, 실제로는\n실기를 착수해 여섯 건을 찾아 고친 뒤였다.\n\n토큰 한도로 다른 계정에 인계하는 시점이라 이게 특히 위험하다. 새 세션은\nREADING-ORDER 가 시키는 대로 PROGRESS 를 읽고 \"233 미실시\"를 사실로 믿는다.\n문서가 없으면 물어보지만, 틀린 문서는 확신을 준다. 230·218·정서핸들러를 미머지로\n착각해 세션 하나와 253 구현 하나를 버린 사고와 같은 종류다 — 다른 점은 이번에\n알아챌 사람이 문서만 읽고 들어오는 새 에이전트라는 것뿐이다.\n\n- 머리 갱신 시점을 08-04 로 바꾸고, 이 문서가 한 번 거짓말을 했다는 사실 자체를\n  남겼다. 재발 방지는 규칙 문장보다 사고 기록이 오래간다.\n- §1 표: 233 을 \"부분 실시(준비단계만, A~G 미완)\"로, 263 을 \"ai-develop\"(머지됨)으로,\n  212 를 \"푸시됨, 미머지\"로 고쳤다. 296·297 행을 추가했다.\n- 자동 검증 현황을 434건 -> 504건으로 고쳤다. 실측값이다.\n\n      504 passed in 11.49s\n      All checks passed!\n\n  백엔드 178건은 232 시점 측정치 그대로 두고 출처를 밝혔다. AI 라인에서는\n  backend/src 가 없어 재측정이 불가능하다.\n- 263 중복 커밋을 경고로 남겼다. ai-develop 의 9fd1dfa 와 이 계열의 bcdd8af 가\n  같은 변경이다. 머지 전에 확인하지 않으면 이력이 두 번 나온다.\n- §2.1 제목을 \"한 번도 돌려본 적이 없습니다\" -> \"아직 끝까지 돌려보지 못했습니다\"로\n  바꾸고, 발견 6건을 표로, 남은 범위(A~G, 분류표 3개, SELF_HARM_MARKERS_REVIEWED)를\n  표로 적었다. 위험 자체는 유효하므로 절을 지우지 않았다.\n\n맨 위에 경고 블록을 넣었다. 07-31 문서인데 본문이 \"코드는 전부 스텁\"이라고 말하고,\n동시에 \"첫 세션에서 이 문서를 먼저 읽게 한다\"고 지시한다. 지시를 성실히 따를수록\n더 틀린 그림을 갖게 되는 구조였다. 그 지시 줄에 취소선을 긋고 PROGRESS.md 로\n보냈다. 파일을 지우지는 않았다 — §2 의 경로 정정처럼 다른 곳에 없는 기록이 있다.\n\n\"실기 완료\"로 적지 않았다. FIELD-TEST-233.md 의 분류표 세 개가 비어 있고 B~G 가\n남아 있다. 반대 방향의 같은 거짓말이 된다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "2774237ca6708fa0f8d842170cdb16a4f2c2000f"
+    ],
+    "short_id": "6695d47b",
+    "title": "[AI](docs) S15P11E102-297 인계 전 문서 정합 — PROGRESS 가 233 을 \"미실시\"로 적고 있었다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6695d47beedbd6e7305d6e39a98a9acb67d79a5a"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-04T10:30:02.000+09:00",
+    "committed_date": "2026-08-04T10:50:27.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-04T10:50:27.000+09:00",
+    "extended_trailers": {},
+    "id": "2774237ca6708fa0f8d842170cdb16a4f2c2000f",
+    "message": "[AI+BE](infra) S15P11E102-296 작업 규칙 자동화를 저장소에 커밋한다 — 문서가 가리키는 대상을 실재하게 만든다\n\nCLAUDE.md §25~§29 는 .claude/skills/ 9개와 .claude/hooks/ 2개를 표로 명시해 가리킨다.\n그런데 그 대상이 전부 untracked 였고, §25~§29 자체도 워킹트리에만 있는 132줄이었다.\n문서와 대상이 둘 다 이 머신의 작업 트리 하나에만 존재하는 상태다. 브랜치를 옮기거나\n작업 트리를 정리하면 규칙 본문이 사라진다 — 개인 메모리에 있던 규칙 네 개를 이번에\n저장소를 가리키는 포인터로 바꿨기 때문에 되살릴 근거도 남지 않는다.\n\n## 무엇을 했나\n\n- .gitignore — .claude/settings.local.json 을 명시했다. 지금까지는 개인 전역\n  ignore(~/.config/git/ignore)에만 의존하고 있었다. 그 설정이 없는 팀원이\n  `git add .claude` 를 하면 남의 로컬 권한 목록이 조용히 커밋된다. 실패하지 않고\n  그냥 커밋되므로, 알아차리는 시점은 리뷰에서 남의 설정을 보게 될 때다.\n  .claude/ 전체를 무시하지는 않는다 — skills/ 와 hooks/ 는 공유 대상이다.\n\n- .gitattributes (신규) — *.sh 를 eol=lf 로 고정했다. core.autocrlf=true 라서\n  그냥 커밋하면 체크아웃 때 훅이 CRLF 로 바뀐다. 윈도우에서는 settings.json 이\n  `bash <path>` 로 명시 호출하므로 넘어가지만, 젯슨(aarch64 리눅스)에서는 줄 끝의\n  \\r 가 명령의 일부로 읽혀 죽는다. 티켓이 \"젯슨 미검증\"으로 적어둔 위험의 절반은\n  실은 이것이었다.\n\n- .claude/ 12개 파일을 tracked 로 만들었다. 훅 2개는 git update-index --chmod=+x\n  로 100755 를 강제했다. core.fileMode=false 라서 그냥 add 하면 100644 로 들어간다.\n\n- CLAUDE.md §25~§29 를 커밋했다. 내용 변경 없이 기존 워킹트리 diff 그대로다.\n\n## 티켓 작업 내용 3번은 이미 되어 있었다\n\npre-push-gate.sh 가 upstream 없는 첫 push 를 무조건 검사한다는 지적이었는데,\n현재 파일에는 resolve_base() 가 있고 브랜치 이름에서 라인을 뽑아\norigin/<line>-develop 을 기준으로 삼는다. 이 브랜치로 실제 확인했다.\n\n    branch = S15P11E102-296-ai-작업규칙-커밋\n    derived line = [ai]\n    origin/ai-develop = EXISTS -> base resolved, no unconditional gate\n\n## 남는 것\n\nbe·fe·robot 라인만 체크아웃한 팀원 머신에서는 아직 훅이 발동하지 않는다.\n공통 파일의 네 라인 복제 여부는 S15P11E102-295 에서 브랜치 규칙과 함께 정한다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "603b2a7fc7490bf113cbe4666e6b01045050ad65"
+    ],
+    "short_id": "2774237c",
+    "title": "[AI+BE](infra) S15P11E102-296 작업 규칙 자동화를 저장소에 커밋한다 — 문서가 가리키는 대상을 실재하게 만든다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2774237ca6708fa0f8d842170cdb16a4f2c2000f"
+  }
+]

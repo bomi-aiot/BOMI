@@ -1,0 +1,72 @@
+[
+  {
+    "id": "f67f676b82e581f1c765fa9cfb5d4f1a360f1083",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "<p>changed title from <code class=\"idiff\"><span class=\"idiff left right deletion\">MR하지 마세요</span></code> to <code class=\"idiff\"><span class=\"idiff left right addition\">머지 금지 MERGE NOT ALLOWED</span></code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-12T14:18:39.617+09:00",
+        "id": 2746384,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 928950,
+        "noteable_iid": 315,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-12T14:18:39.620+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ab2dc03773ef663f0a70799c473a9f404a35c535",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "changed target branch from `bomi` to `hotfix/scenario-integration--S15P11E102-378-fe-hide-nav`",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-12T14:18:39.653+09:00",
+        "id": 2746385,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 928950,
+        "noteable_iid": 315,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-12T14:18:39.657+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "037be27c30de75f6a648907119477ca8dc172b2d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 5 commits\n\n<ul><li>31ff9163...3d5532a3 - 4 commits from branch <code>ai-develop</code></li><li>b8a12dd6 - [AI](test) S15P11E102-319 298 낙진을 고친다 — test_bootstrap.py 가 끝나지 않던 것</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/185/diffs?diff_id=2129416&start_sha=31ff916387c6a99813ad909e87c8a30a7f220b15)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T21:27:22.208+09:00",
+        "id": 2722859,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921873,
+        "noteable_iid": 185,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T21:27:22.211+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "1ba0b00e9088119cc866c9533c2fbb5b3a86af3f",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit ca674e0a1d960c5426b8677cb76bb64158bb4778",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T21:36:14.320+09:00",
+        "id": 2722898,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921873,
+        "noteable_iid": 185,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T21:36:14.328+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "53295e9d1b5a27b4d4013536b024e5373c955f54",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:09:35.910+09:00",
+        "id": 2729924,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921873,
+        "noteable_iid": 185,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:09:35.921+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

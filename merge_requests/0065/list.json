@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-27T11:48:39.258+09:00",
+  "description": "## 작업 개요\n\n추적 중인 사용자의 화면 내 위치와 크기 비율을 기반으로 로봇이 사용자를 따라가기 위한 추종 희망 명령을 생성하도록 구현했습니다.\n\n이번 작업에서 생성하는 명령은 실제 모터를 직접 제어하는 최종 주행 명령이 아닙니다. 추후 ROS 2 주행 제어 모듈과 LiDAR 안전 판단에서 사용할 AI Vision 측 추종 요청값입니다.\n\n## 주요 변경 사항\n\n* 사용자 추적 결과를 입력으로 받는 추종 판단 로직 구현\n* `offset_x`를 이용한 좌회전·우회전 판단\n* `height_ratio`를 이용한 전진·정지 판단\n* 좌우 정렬을 전진 판단보다 우선하도록 처리\n* 추적 실패 및 불확실한 상태에서 안전하게 `STOP` 반환\n* 추종 명령과 판단 이유를 포함하는 결과 구조 추가\n* 추종 판단 임계값 설정 및 유효성 검사 추가\n* 디버그 화면에 추종 명령과 판단 이유 표시\n* 관련 단위 테스트 및 통합 테스트 추가\n* README와 작업 계획 문서 갱신\n\n## 추종 명령\n\n* `TURN_LEFT`: 사용자가 화면 중앙 기준 왼쪽에 위치\n* `TURN_RIGHT`: 사용자가 화면 중앙 기준 오른쪽에 위치\n* `MOVE_FORWARD`: 사용자가 화면 중앙에 있고 멀리 위치\n* `STOP`: 적정 거리 도달 또는 추적 상태가 불확실한 경우\n\n## 판단 순서\n\n`1. 추적 상태 확인\n2. 사용자 위치 정보 확인\n3. 좌우 정렬 여부 판단\n4. 중앙 정렬 상태에서만 전진 여부 판단`\n\n사용자가 좌우에 위치한 경우 거리와 관계없이 회전 명령을 우선합니다.\n\n## 안전 처리\n\n다음 상황에서는 항상 `STOP`을 반환합니다.\n\n* 사용자가 탐지되지 않음\n* 사용자를 일시적으로 놓침\n* 두 명 이상이 탐지됨\n* 위치 정보가 없음\n* 대표 Track ID가 없음\n* 추적 결과가 유효하지 않음\n\n이전 프레임의 위치를 사용해 이동을 계속하지 않도록 처리했습니다.\n\n## 초기 임계값\n\n`horizontal_dead_zone = 0.15\nforward_threshold = 0.45`\n\n해당 값은 초기 설정값이며 실제 카메라 설치 위치와 로봇 환경에서 추가 조정이 필요합니다.\n\n## 테스트 항목\n\n* 화면 왼쪽 사용자 → `TURN_LEFT`\n* 화면 오른쪽 사용자 → `TURN_RIGHT`\n* 화면 중앙 및 먼 거리 → `MOVE_FORWARD`\n* 화면 중앙 및 적정 거리 이상 → `STOP`\n* 좌우 임계값 경계 처리\n* 사용자 미탐지 → `STOP`\n* 일시적 추적 실패 → `STOP`\n* 다중 인물 탐지 → `STOP`\n* 위치 정보 누락 → `STOP`\n* Track ID 누락 → `STOP`\n* 잘못된 임계값 입력 검증\n* 좌우 회전 명령 우선순위 검증\n* 기존 추적 결과에서 추종 명령까지의 통합 흐름 검증\n\n## 실행\n\n### 카메라 실행\n\n```bash\npython -m bomi_vision.main --model yolo11n.pt --camera 0 --confidence 0.5 --horizontal-dead-zone 0.15 --forward-threshold 0.45\n```\n\n카메라 번호가 다르면 `--camera` 값을 변경합니다.\n\n## 후속 작업\n\n* AI Vision 추종 결과 ROS 2 Topic 발행\n* ROS 2 메시지 계약 정의\n* LiDAR 장애물 감지 결과와 추종 명령 통합\n* 최종 주행 명령 및 모터 제어 연동\n\n## 리뷰 요청 사항\n\n* 추종 판단 순서가 현재 MVP 동작에 적절한지\n* 좌우 임계값과 전진 임계값의 초기 설정이 합리적인지\n* 추적 불확실 상태에서 `STOP`을 반환하는 안전 정책이 적절한지\n* 추후 ROS 2 연동을 고려한 결과 구조가 과도하거나 부족하지 않은지",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 909062,
+  "iid": 65,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "14dd119f04928f2874680b683a44aec888ca5420",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-27T14:20:04.882+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-27T11:48:40.702+09:00",
+  "project_id": 1373900,
+  "reference": "!65",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!65",
+    "relative": "!65",
+    "short": "!65"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "feae14a34c808ad530a857eeec3d6a844d266b82",
+  "should_remove_source_branch": true,
+  "source_branch": "ai/feat/S15P11E102-136-follow-command",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "506fea9fb164d44b39e0ff1c7db09fed960928cf",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](AI Vision) S15P11E102-136 사용자 위치 기반 추종 희망 명령 생성",
+  "updated_at": "2026-07-27T14:20:05.372+09:00",
+  "upvotes": 0,
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/65",
+  "work_in_progress": false
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-07-22T16:57:33.000+09:00",
+    "committed_date": "2026-07-22T16:57:33.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-07-22T16:57:33.000+09:00",
+    "extended_trailers": {},
+    "id": "7e7706723e33a4f70bfc3f1f4d7342d0f632608b",
+    "message": "refactor(robot): [S15P11E102-83] ROS 2 패키지 구조 정리\n",
+    "parent_ids": [
+      "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8"
+    ],
+    "short_id": "7e770672",
+    "title": "refactor(robot): [S15P11E102-83] ROS 2 패키지 구조 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7e7706723e33a4f70bfc3f1f4d7342d0f632608b"
+  }
+]

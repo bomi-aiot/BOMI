@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T23:27:49.000+09:00",
+    "committed_date": "2026-08-05T23:27:49.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T23:27:49.000+09:00",
+    "extended_trailers": {},
+    "id": "f80156b21f855395daae3edda383bd3480132447",
+    "message": "[AI](chat) S15P11E102-341 T1 한 번이 대화 전체를 삼키지 않게 한다 — 안전 상태 매 턴 리셋과 굳은 응답의 자연화\n\n실기 로그(2026-08-05) 분석 결과를 고친다.\n\n- note_interaction 이 매 반응형 턴에 safety_level/escalation 을 리셋한다.\n  checkpoint 로 넘어온 지난 턴의 T1 을 safety_triage 가 사전 세팅으로\n  오인해, T1 한 번 뒤 모든 발화가 분류 없이 T1 로 직행했다(14연속 실측).\n- pending_safety_check 에 시효를 적용한다. 마감 지난 확인 질문의 답으로\n  지금 발화를 판정하지 않고 새 턴으로 재판정한다.\n- 억제 창 안의 반복 T1 응답을 \"조금 전에 가족분께 연락드렸어요\"로 분리하고,\n  안전 문구의 \"아드님\" 하드코딩을 \"가족분\"으로 바꾼다.\n- maxOutputTokens 60 -> 256. 한국어 두 문장이 토큰 상한에 걸려 문장이\n  중간에 잘린 채 음성으로 나가던 원인.\n- 시스템 프롬프트의 데이터 줄 예시를 제거한다. 날씨 데이터가 없는 턴에\n  모델이 예시의 서식과 수치를 흉내 내 없는 날씨를 지어냈다.\n- (S15P11E102-333 1·2번 동봉) 기상청 코드값 변환을 weather/client.py 의\n  describe_forecast 하나로 통일해 레거시·그래프 경로가 공유하고, 빔\n  컨트롤러를 그래프 경로 기동 시점에 배선한다.\n- 의도 판정 모델을 로컬 캐시 우선으로 로드해 HF 허브 왕복을 없앤다.\n\nruff 초록, 655 passed. 실기 재검증은 젯슨에서 (UNVERIFIED).\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "0a530ea9275039615fb94e08f9ccc3a042809734"
+    ],
+    "short_id": "f80156b2",
+    "title": "[AI](chat) S15P11E102-341 T1 한 번이 대화 전체를 삼키지 않게 한다 — 안전 상태 매 턴 리셋과 굳은 응답의 자연화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f80156b21f855395daae3edda383bd3480132447"
+  }
+]

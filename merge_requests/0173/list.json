@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T12:12:50.986+09:00",
+  "description": "📌 **작업 내용**\n\n* 기존에 레거시 파이프라인에만 있던 웨이크워드 대화 흐름(“보미야” 감지 → 호출 응답 → 대화 묶기 → 종료)을 **기본 실행 경로인 그래프 런타임에 연결**했습니다. 이제 웨이크워드로 시작한 대화가 팀원이 만든 대화 저장·기억(`run_user_turn`의 `context_read`/`memory_write`)과 함께 동작합니다.\n* 팀원의 그래프 노드·`run_user_turn`·`backend_client`는 수정하지 않고, 그 위를 감싸는 “대화 껍데기”만 얹었습니다.\n* 호출 응답 문구를 팀 협의에 따라 **“네, 말씀하세요.”** 로 정했습니다.\n\n🔍 **주요 변경 사항**\n\n* `conversation_control.py`(신규): 마무리 판정(`is_farewell`)과 호출 응답 문구(`WAKE_ACK_MESSAGE`)를 공용화. 그래프·레거시가 같은 정의를 사용(문구 분기 방지).\n* `bootstrap.py`: `run_conversation_loop`에 웨이크워드 대기 → 호출 응답(블로킹 재생) → 대화 → 종료(무응답/마무리)를 감쌈. `_speak_ack`, `_run_graph_conversation` 추가, `_listen`에 단일 리슨(onset 타임아웃) + 무응답 신호 반영. `wake=None`이면 기존(팀원) 동작 유지.\n* `main.py`: `_build_wakeword` 공용 헬퍼로 웨이크워드를 그래프 런타임에도 주입·warm-up.\n* `pipeline.py`: 마무리 판정·호출 응답 문구를 공용 모듈에서 가져오도록 정리(중복 제거).\n* `audio_io/sounddevice_backend.py`: `_resolve_output_device` 추가(입력용의 출력판). 출력 장치를 **이름**으로 지정하면 `max_output_channels>0`인 항목만 골라 인덱스로 해석 → 재연결에도 자동 대응하고, 입력 장치 오선택으로 인한 `Invalid number of channels`를 방지.\n\n🧪 **테스트 내용**\n\n* 로컬 실행(그래프 경로, `--legacy` 없이): “보미야” 감지 → “네, 말씀하세요.” 재생 확인, `run_user_turn`으로 기억 경로 진입 확인.\n* 격리 로직 검증(메서드 추출 실행): 종료 분기(무응답/마무리/못알아들음 구분), 웨이크 흐름(대기→인사→대화→재대기→Ctrl+C 종료), 출력 리졸버(이름→인덱스, out\\>0 필터로 입력 장치 오선택 차단, reSpeaker는 출력 항목 선택).\n* 전 파일 문법 검증, `wake=None`(팀원 기본) 경로 계약 유지 확인.\n\n📷 **스크린샷**\n\n(음성 기능이라 화면 변경 없음 — 필요 시 실행 터미널 로그 첨부)\n\n✅ **리뷰 요청 사항**\n\n* `bootstrap.run_conversation_loop`의 웨이크워드/호출응답/종료 감싸기 구조가 팀원 그래프 루프와 잘 맞물리는지 검토 부탁드립니다.\n* `_resolve_output_device`의 호스트 API 우선순위(MME 우선)가 적절한지 봐주세요(입력은 DirectSound 우선).\n* 그래프 경로의 단일 리슨(onset 게이트)이 실제 마이크에서 저레벨 발화를 놓칠 여지가 있어(아래 참고), 캡처 방식에 대한 의견 부탁드립니다.\n\n📝 **참고 사항** (테스트하지 못했거나 남은 항목)\n\n* **에코 겹침(미해결):** 그래프는 응답을 논블로킹으로 재생(barge-in)하므로, 응답 재생 중 다음 리슨이 열려 로봇 자기 목소리를 수음할 수 있습니다. `EchoGuard`는 재생 쪽에만 연결돼 있고 **캡처 쪽엔 아직 미연결**입니다(실기 확인 항목, `docs/hardware/...`). 후속으로 캡처에 EchoGuard 연결 예정.\n* **저레벨 발화 인식:** 일부 마이크(ReSpeaker 처리 빔의 낮은 레벨)에서 onset 게이트가 발화 시작을 놓칠 수 있습니다. 실기 튜닝 필요.\n* **“사용자 찾은 뒤 인사” 흐름 미포함:** 비전/구동 연동(‘사용자 찾음’ 신호) 방식이 정해지면 후속으로 “보미야 → 사용자 찾기 → 인사” 단계를 끼워 넣을 예정.\n* 기억 동작 전제: `.env`의 `SENIOR_ID` + `BACKEND_BASE_URL` 필요(백엔드·Qdrant healthy 확인함).\n* Jetson(aarch64) `onnxruntime` 설치는 실기 미검증.\n\nCloses [S15P11E298](https://ssafy.atlassian.net/browse/S15P11E102-298?atlOrigin=eyJpIjoiYjM0MTA4MzUyYTYxNDVkY2IwMzVjOGQ3ZWQ3NzMwM2QiLCJwIjoianN3LWdpdGxhYlNNLWludCJ9)",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 920674,
+  "iid": 173,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "106b715a2964fa66a29d9aa5f11c7e2778257369",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T12:13:00.606+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-04T12:12:52.221+09:00",
+  "project_id": 1373900,
+  "reference": "!173",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!173",
+    "relative": "!173",
+    "short": "!173"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "52b0374371e5f02990ddc1b9e700e8237aceb78b",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-298-wakeword-chat-end-connection",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "f63a19f9150e65fd03152b24a33ab1f535f55774",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI] S15P11E102-298 웨이크워드 대화 흐름을 그래프 런타임(기억)에 연결",
+  "updated_at": "2026-08-04T12:13:00.778+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/173",
+  "work_in_progress": false
+}

@@ -1,0 +1,60 @@
+{
+  "base_commit_sha": "69548bf63176e117b60fc31b7c85b1164491c168",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T02:51:48.000+09:00",
+      "committed_date": "2026-08-05T02:51:48.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T02:51:48.000+09:00",
+      "extended_trailers": {},
+      "id": "eab018e55b6b9451d7e08db3eb10136caf8ecbe9",
+      "message": "[BE](docs) S15P11E102-257 컬럼정의서 스냅샷 CSV를 실제 스키마와 맞춘다 — 문지기 티켓의 1단계\n\nCSV(tables.csv, columns.csv)를 V1~V8 실제 마이그레이션 기준으로 정정한다.\ntables.csv에 occupancy_event(V3)·daily_activity_metric(V4) 2개 테이블을 추가해\n14개로 맞추고, columns.csv의 app_user에 quiet_hours_start/end·home_latitude/\nlongitude(V2) 4개 컬럼을 추가한다.\n\nxlsx 원본은 이 MR 범위 밖이다(전용 도구 없이 편집하면 깨질 위험이 커서 사람이\n별도로 처리한다). export-column-definition-csv.py는 xlsx→CSV 단방향이라\nxlsx를 고치지 않는 한 되돌려 쓰므로 실행하지 않았고, validate-column-\ndefinition.py는 CSV를 xlsx 파생값과 항상 비교하므로 xlsx가 갱신되기 전까지는\ntables.csv·columns.csv 불일치가 남는다 — 이는 알려진 상태이며 MR 본문에 기록한다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "69548bf63176e117b60fc31b7c85b1164491c168"
+      ],
+      "short_id": "eab018e5",
+      "title": "[BE](docs) S15P11E102-257 컬럼정의서 스냅샷 CSV를 실제 스키마와 맞춘다 — 문지기 티켓의 1단계",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/eab018e55b6b9451d7e08db3eb10136caf8ecbe9"
+    }
+  ],
+  "created_at": "2026-08-05T08:43:35.671+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -14,6 +14,10 @@ app_user,12,guardian_sharing_consent_status,보호자 공유 동의 상태,VARCH\n app_user,13,status,계정 상태,VARCHAR(30),Y,,,app_user.status에는 정상·정지·탈퇴 계정을 구분하는 값을 저장한다.,계정 상태은(는) 정상·정지·탈퇴 계정을 구분할 때 조회·검증·갱신한다.,WITHDRAWN은 즉시 물리 삭제가 아니다.,ACTIVE\n app_user,14,created_at,생성 시각,TIMESTAMPTZ,Y,,,app_user.created_at에는 사용자 행 최초 생성 시각을 기록하는 값을 저장한다.,생성 시각은(는) 사용자 행 최초 생성 시각을 기록할 때 조회·검증·갱신한다.,저장 기준은 UTC로 통일한다.,UTC 2026-07-27T01:00:00Z\n app_user,15,updated_at,수정 시각,TIMESTAMPTZ,Y,,,app_user.updated_at에는 프로필·상태의 마지막 변경을 표시하는 값을 저장한다.,수정 시각은(는) 프로필·상태의 마지막 변경을 표시할 때 조회·검증·갱신한다.,동의·관계 상세 이력을 대신하지 않는다.,UTC 2026-07-27T02:15:00Z\n+app_user,16,quiet_hours_start,조용 시간 시작,TIME,Y,,,app_user.quiet_hours_start에는 능동 발화를 자제할 조용 시간대의 시작 시각을 저장한다.,조용 시간 시작은(는) 능동 발화 게이트와 침묵 사다리가 매 틱마다 조회한다.,UTC가 아닌 현지 시각(time)이며 quiet_hours_end보다 늦어 자정을 넘는 창일 수 있다.,22:00:00\n+app_user,17,quiet_hours_end,조용 시간 종료,TIME,Y,,,app_user.quiet_hours_end에는 조용 시간대가 끝나는 시각을 저장한다.,조용 시간 종료은(는) quiet_hours_start와 함께 자정을 넘는 창을 판단할 때 조회한다.,start > end 인 경우를 정상으로 처리해야 하며 단순 비교로는 틀린다.,07:00:00\n+app_user,18,home_latitude,집 위도,\"NUMERIC(9,6)\",N,,,app_user.home_latitude에는 병원·약국 근처 조회의 기준 위도를 저장한다.,집 위도은(는) 근처 시설 조회 기능이 거리 계산에서 조회한다.,NULL을 허용하며 좌표를 모르는 어르신은 위치 기능만 저하된다.,37.501234\n+app_user,19,home_longitude,집 경도,\"NUMERIC(9,6)\",N,,,app_user.home_longitude에는 병원·약국 근처 조회의 기준 경도를 저장한다.,집 경도은(는) home_latitude와 함께 거리 계산에서 조회한다.,NULL을 허용하며 좌표를 모르는 어르신은 위치 기능만 저하된다.,127.039876\n care_relationship,1,id,관계 ID,UUID,Y,PK,,care_relationship.id에는 시니어-보호자 연결을 식별하는 값을 저장한다.,관계 ID은(는) 시니어-보호자 연결을 식별할 때 조회·검증·갱신한다.,사용자 ID 조합을 외부 식별자로 쓰지 않는다.,b839bd4c-efeb-4c86-917c-51896392819e\n care_relationship,2,senior_id,시니어 ID,UUID,Y,FK,app_user.id,care_relationship.senior_id에는 돌봄 대상 시니어를 연결하는 값을 저장한다.,시니어 ID은(는) 돌봄 대상 시니어를 연결할 때 조회·검증·갱신한다.,참조 사용자가 SENIOR인지 검증한다.,a2b64af3-5ee5-42ea-98c5-35ac9de10570\n care_relationship,3,guardian_id,보호자 ID,UUID,Y,FK,app_user.id,care_relationship.guardian_id에는 연결 보호자를 지정하는 값을 저장한다.,보호자 ID은(는) 연결 보호자를 지정할 때 조회·검증·갱신한다.,참조 사용자가 GUARDIAN인지 검증한다.,8e1339cb-b0bf-42df-9a7f-f6592be3e84f\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/database/column-definition/snapshots/columns.csv",
+      "old_path": "docs/database/column-definition/snapshots/columns.csv",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -11,3 +11,5 @@ conversation_summary,대화 요약,대화 하나 또는 사용자 현지 날짜\n fact_candidate,사실 후보,아직 최종 원본에 반영되지 않은 사실 후보 한 건,\"재질의, 민감정보 확인, 시니어·PRIMARY 협의와 멱등 반영을 한 생명주기로 관리한다.\",답변·대화·메시지·사용자 FK; 최종 대상은 논리 참조,status와 coordination_status는 서로 다른 축이며 confirmed_value만 물리 반영한다.\n memory,장기 기억,대화 없이 이해되고 장기간 재사용할 개인화 사실 한 건,키워드와 벡터를 혼합해 관련 기억을 찾고 확인·공개·수명을 적용한다.,senior·대화·요약·후보 FK; superseded self FK,Raw 전문이나 요약 전문을 복사하지 않고 건강 업무 원본을 대신하지 않는다.\n care_record,돌봄 기록,확정된 건강·복약·일정·관찰·알림 사실 한 건,\"민감 돌봄 사실과 반복 규칙, 근거, 버전 관계를 보존한다.\",사용자·시나리오·대화·메시지·후보·parent self FK,변경은 기존 행 덮어쓰기가 아니라 새 행과 parent_record_id로 연결한다.\n+occupancy_event,현관 이벤트,현관을 통과했거나 재실 상태가 바뀐 사건 한 건,\"루틴 베이스라인 학습, 외출 빈도 추세, 야간 배회 감지처럼 침묵 사다리가 원리적으로 잡지 못하는 신호를 남긴다.\",senior_id·robot_id → app_user·robot,\"시나리오 실행 기록이 아니라 통과 사실 원장이며, 하루 몇 행 수준이고 원본 이동 로그를 보호자에게 그대로 보내지 않는다.\"\n+daily_activity_metric,일간 활동 지표,시니어 한 명의 하루치 집계 지표 한 건,T2 일일 요약이 복약·식사·수면·발화량·외출 추세를 시계열로 조회하도록 원본 관찰이 아닌 집계만 보관한다.,senior_id → app_user,\"(senior_id, metric_date) 유일 제약으로 하루 한 행이며, 측정하지 못한 지표는 0이 아니라 NULL로 남긴다.\"\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/database/column-definition/snapshots/tables.csv",
+      "old_path": "docs/database/column-definition/snapshots/tables.csv",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "eab018e55b6b9451d7e08db3eb10136caf8ecbe9",
+  "id": 2130386,
+  "merge_request_id": 922249,
+  "patch_id_sha": "bee16143589bf5b6bc3e06e0605d70ce74c1bd3f",
+  "real_size": "2",
+  "start_commit_sha": "69548bf63176e117b60fc31b7c85b1164491c168",
+  "state": "collected"
+}

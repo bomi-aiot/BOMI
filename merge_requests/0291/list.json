@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-09T14:42:20.969+09:00",
+  "description": "## :pushpin: 작업 내용\n\n랜딩 페이지를 개편했습니다. 출발점은 두 가지 문제였습니다.\n\n1. **핵심이 전달되지 않았습니다.** 기존 카피는 \"돌봄의 매일에, 보미가 함께\" 같은 정서 문구만으로 구성되어, 자율주행 로봇이라는 제품의 실체(보미야 호출·자율주행· 센서 트리거)가 본문에 한 번도 등장하지 않았습니다. 어느 돌봄 앱에나 붙을 수 있는 소개였습니다.\n2. **스크롤이 특정 위치에서 붙잡히는 감각이 있었습니다.** 실측 결과 원인은 세 가지 였습니다 — 모든 섹션이 화면 높이 언저리(0.97\\~1.32뷰포트)로 균일해 지나가는 랜드마크가 없었고, 히어로의 three.js 씬이 스크롤 반대 방향으로 로봇을 이동·축소 시켰으며, 리빌 애니메이션(720ms/34px, threshold 0.12)이 늦게 발화했습니다.\n\n콘텐츠는 README·docs/carebot/CONCEPTS.md 의 실제 제품 정의를 기준으로 다시 썼고, 스크롤은 전 섹션 100svh 스냅으로 재구성했습니다. 여기에 참고 레퍼런스 (Cuberto·Dogstudio·Bruno Simon·Obys·Refik Anadol 등)의 시그니처를 기존 톤앤매너 안에서 옮긴 모션 레이어를 추가했습니다. 외부 라이브러리는 추가하지 않았습니다.\n\n## :mag: 주요 변경 사항\n\n| 파일 | 변경 |\n|----|----|\n| `pages/LandingPage.tsx` | 섹션 4→6개 재구성(호출 3단계·센서 절 신규), 카피 전면 교체, 제목 라인 리빌 마크업, 모션 컴포넌트 배선 |\n| `pages/LandingPage.css` | 섹션 스냅(데스크톱 전용)·히어로 풀블리드·word-break keep-all 전역·리빌/스테이징/모션 레이어 스타일 |\n| `components/landing/BomiHeroScene.tsx` | 역방향 스크롤 패럴랙스 제거, 스크롤 핸들러 rAF 코얼레싱 + closest() 캐싱 |\n| `components/landing/LandingMotion.tsx` **(신규)** | 커서 링·마그네틱 CTA·미니 보미 동행(말풍선)·\"보미야\" 호출 데모·카드 틸트 — 단일 rAF 루프, 언마운트 시 전부 정리 |\n| `components/landing/LandingDust.tsx` **(신규)** | 어두운 절 입자 캔버스 — 화면에 보일 때만 렌더 |\n\n대시보드 관련 파일은 건드리지 않았습니다. 타깃 브랜치에 이후 들어온 커밋들과 파일 교집합이 없음을 확인했습니다(충돌 없음).\n\n## :test_tube: 테스트 내용\n\n| 항목 | 결과 |\n|----|----|\n| `tsc --noEmit` | exit 0 |\n| `vite build` | ✓ built (에러 0건) |\n| 프로덕션 콘솔 (`vite preview`) | 에러 0건 |\n| 섹션 스냅 정렬 (1920×950) | 6개 판 시작점 0/950/1900/2850/3800/4750 — 전부 화면 높이 배수, 마지막 판 = 최대 스크롤 일치 |\n| 가로 오버플로 | 390·800·1920px 모두 없음 |\n| 모바일 게이트 (390, pointer:coarse) | 모션 전체 비활성·스냅 해제 확인 |\n| 대시보드 잔류물 | `/bomi-home` 이동 후 `landing-motion-on`·커서 요소·`cursor:none` 전부 제거 확인 (프로덕션 빌드) |\n| 접근성 | `prefers-reduced-motion` 에서 스냅·리빌·모션 전부 해제 |\n\n## :camera: 스크린샷\n\n화면 전면 개편이라 스크린샷 대신 확인 경로를 적습니다 — `cd frontend && npm run dev` 후 [http://localhost:5173](http://localhost:5173) 에서 확인 가능합니다. 스크린샷은 MR 화면에서 첨부하겠습니다. 핵심 장면: ① 히어로 시차 등장 ② 스크롤 스냅(휠 한 번 = 한 섹션) ③ 미니 보미가 섹션마다 이동하며 말풍선 ④ 호출 섹션의 \"\"보미야\" 하고 불러보기\" 버튼 — 누르면 미니 보미가 실제로 달려옵니다.\n\n## :white_check_mark: 리뷰 요청 사항\n\n1. **`LandingMotion.tsx` 의 언마운트 정리(cleanups 배열)** — 대시보드와 html 을 공유하므로 리스너·클래스 잔류가 없는지 봐 주시면 좋겠습니다.\n2. **`scroll-snap-stop: always`** — 휠 한 번에 한 섹션씩 강제됩니다. 체감이 무거우면 이 속성만 빼서 완화할 수 있습니다. 실기기 감각 판단 부탁드립니다.\n3. **미니 보미 동행의 톤 적합성** — 기술이 아니라 기획 판단 영역입니다. 과하다고 판단되면 `landing-buddy-on` 게이트 하나로 비활성화됩니다.\n4. **BomiHeroScene 패럴랙스 제거** — 원작자분께서 의도 훼손 여부를 봐 주시면 좋겠습니다.\n\n## :pencil: 참고 사항\n\n- **애니메이션 체감은 실브라우저 미검증입니다.** 레이아웃·정렬·정리 로직은 실측 검증했지만, 움직임 자체(버디 주행 속도감·등장 타이밍)는 검증 환경 제약으로 확인하지 못했습니다. 속도 상수(`0.012`)·복귀 시간(`3200ms`)·링 배율(`1.7`)로 조절 가능합니다.\n- **dev 서버 첫 로드에서만 발생하는 기존 렌더 에러가 있습니다** (\"object is not iterable\", React 자동 복구로 화면 정상). origin 원본에서도 재현되어 본 MR 과 무관함을 확인했고, 프로덕션 빌드에는 없습니다. 별도 처리 예정입니다.\n- 커밋 제목에 티켓 번호가 없습니다(미발급 상태로 진행). 번호를 받으면 이후 커밋부터 반영하겠습니다.\n- CTA 목적지는 시연 동선(`/bomi-home`) 그대로 유지했습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 927808,
+  "iid": 291,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "68c110c92725ee95618fb76d0648429a02357eb7",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-09T14:42:26.064+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-09T14:42:22.370+09:00",
+  "project_id": 1373900,
+  "reference": "!291",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!291",
+    "relative": "!291",
+    "short": "!291"
+  },
+  "reviewers": [],
+  "sha": "050fe6993a3bd7d394c3b998c480a521fa48e721",
+  "should_remove_source_branch": true,
+  "source_branch": "hotfix/scenario-integration--fe-landing-refresh",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "d90f2c4a86e0b4b4bbf8dc51801b5c7ca1c68f7c",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[FE] 랜딩 페이지 개편: 제품 실체 반영·섹션 스냅·모션 레이어",
+  "updated_at": "2026-08-09T14:42:26.259+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/291",
+  "work_in_progress": false
+}

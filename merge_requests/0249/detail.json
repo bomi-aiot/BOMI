@@ -1,0 +1,142 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "18",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-06T14:27:11.280+09:00",
+  "description": "## 📌 작업 내용\n\n라즈베리 파이에서 발생한 이벤트가 백엔드를 거쳐 로봇까지 정상적으로 전달되는지 확인하기 위한 MQTT 통신 테스트 기능을 구현했습니다.\n\n로봇이 백엔드로부터 유효한 `NAVIGATE` 명령을 수신하면 실제 Nav2 목적지 주행 대신, 통신 테스트용으로 로봇을 `0.08m/s` 속도로 2초간 전진시킨 뒤 반드시 정지합니다.\n\n이번 작업은 실제 목적지 좌표 기반 자율주행 기능이 아니라 다음 통신 구간을 검증하기 위한 기능입니다.\n\n`Raspberry Pi / Sensor\n→ Backend\n→ MQTT command\n→ Robot MQTT bridge\n→ ROS 2 velocity command\n→ Motor\n`\n\n## 🔍 주요 변경 사항\n\n### 1. MQTT NAVIGATE 통신 테스트 드라이버 추가\n\n* 기존 `MqttBridge → RobotDriver` 구조를 유지했습니다.\n* `forward_test` 전용 RobotDriver를 추가했습니다.\n* 유효한 `NAVIGATE` 명령을 받으면 `/cmd_vel_backend_test` 토픽으로 전진 속도를 발행합니다.\n* 약 10Hz 주기로 전진 명령을 반복 발행합니다.\n* 2초 경과 후 zero Twist를 발행하여 로봇을 정지합니다.\n* 정상적으로 정지한 뒤 `NAVIGATION_RESULT`의 상태를 `ARRIVED`로 회신합니다.\n* 수신한 `scenarioId`를 결과 메시지에 그대로 포함합니다.\n\n### 2. 유효한 NAVIGATE target 반영\n\n다음 세 target은 모두 동일한 통신 테스트 전진 동작을 수행합니다.\n\n* `ENTRANCE`\n* `DEFAULT`\n* `LIVING_ROOM`\n\n알 수 없거나 누락된 target은 이동하지 않고 `NAVIGATION_RESULT: FAILED`로 처리합니다.\n\n### 3. 비차단 명령 실행\n\n* MQTT callback 내부에서 `time.sleep()`을 사용하지 않습니다.\n* NAVIGATE 실행은 별도의 단일 작업 실행기에 제출합니다.\n* MQTT callback은 작업을 제출한 후 즉시 반환합니다.\n* ROS 2 timer를 사용해 전진 속도를 반복 발행합니다.\n* 여러 전진 작업이 동시에 실행되지 않도록 제한했습니다.\n\n### 4. 이동 중 추가 명령 처리\n\n* 이동 중 새로운 고유 `NAVIGATE` 명령은 대기열에 넣지 않습니다.\n* 현재 이동이 끝날 때까지 추가 NAVIGATE는 `FAILED`로 회신합니다.\n* 전진 시간이 새로운 명령으로 연장되거나 여러 timer가 중복 생성되지 않도록 했습니다.\n\n### 5. 중복 및 만료 명령 방어\n\n* MQTT QoS 1에서 동일한 메시지가 중복 전달될 수 있으므로 `commandId` 중복 방지를 추가했습니다.\n* 동일한 `commandId`는 다시 실행하지 않으며 결과도 재발행하지 않습니다.\n* 최근 처리한 commandId는 최대 256개까지만 보관합니다.\n* `expiresAt`이 지난 NAVIGATE 명령은 이동하지 않고 `FAILED`로 처리합니다.\n* ISO 8601 시간대가 포함된 날짜를 검증하도록 구현했습니다.\n\n### 6. 명령별 이동 조건\n\n* `NAVIGATE`: 유효한 target인 경우 2초 전진\n* `SPEAK`: 이동하지 않고 기존 결과 처리 유지\n* `FOLLOW_START`: 이번 테스트에서 이동하지 않음\n* `FOLLOW_STOP`: 이번 테스트에서 이동하지 않음\n* `CANCEL`: 새로운 이동을 시작하지 않으며 활성 전진이 있다면 즉시 정지\n\n현관 인사, 약 알림, 온습도 안부처럼 `NAVIGATE`와 `SPEAK`가 연속으로 전달되는 시나리오에서도 `NAVIGATE`에서만 한 번 전진합니다.\n\n### 7. 안전 정지 처리\n\n다음 상황에서 zero Twist 발행을 보장합니다.\n\n* 2초 전진 정상 완료\n* CANCEL 수신\n* 속도 발행 중 예외 발생\n* 노드 종료\n* ROS 2 shutdown\n* 드라이버 정리\n\n성공 결과는 정지 명령을 발행한 이후에만 전송합니다.\n\n### 8. twist_mux 연결\n\n* 통신 테스트 전용 `/cmd_vel_backend_test` 입력을 추가했습니다.\n* `twist_mux` priority는 `75`로 설정했습니다.\n* timeout은 `0.5초`로 설정했습니다.\n* 최종 모터 드라이버가 사용하는 `/cmd_vel` 경로를 유지했습니다.\n* 기존 키보드 및 조이스틱 제어 구조는 제거하지 않았습니다.\n\n### 9. 실행 설정 및 문서 추가\n\n* 브릿지와 `twist_mux`를 함께 실행하는 `backend_drive_test.launch.py`를 추가했습니다.\n* MQTT 테스트 드라이버 선택과 TLS 관련 launch 파라미터를 연결했습니다.\n* 실행 방법, MQTT 테스트 명령, 속도 확인 방법과 실차 안전 절차를 README에 작성했습니다.\n* 실제 Nav2 좌표 이동과 관련된 `named_waypoints.yaml`은 수정하지 않았습니다.\n\n## 🗂 주요 변경 파일\n\n### 핵심 구현\n\n* `robot/ros2_ws/src/bridge/bridge/forward_test_robot_driver.py`\n  * ROS 2 timer 기반 2초 전진 및 안전 정지 구현\n* `robot/ros2_ws/src/bridge/bridge/mqtt_bridge.py`\n  * NAVIGATE target, 만료, 중복 및 busy 상태 검증\n* `robot/ros2_ws/src/bridge/bridge/mqtt_client.py`\n  * MQTT callback을 차단하지 않는 단일 작업 실행기 추가\n* `robot/ros2_ws/src/bridge/bridge/contract.py`\n  * `LIVING_ROOM`, `FOLLOW_START`, `FOLLOW_STOP` 계약 반영\n* `robot/ros2_ws/src/bridge/bridge/mqtt_bridge_node.py`\n  * forward_test 드라이버와 ROS 2 parameter 연결\n* `robot/ros2_ws/src/bridge/bridge/robot_driver.py`\n  * `forward_test` 드라이버 선택지 추가\n\n### 실행 및 설정\n\n* `robot/ros2_ws/src/bridge/launch/backend_drive_test.launch.py`\n  * MQTT bridge와 twist_mux 통신 테스트 실행 구성\n* `robot/ros2_ws/src/bridge/launch/mqtt_bridge.launch.py`\n  * 테스트 드라이버 및 TLS 관련 launch argument 연결\n* `robot/ros2_ws/src/core/config/twist_mux.yaml`\n  * `/cmd_vel_backend_test` 입력 추가\n  * priority `75`\n  * timeout `0.5초`\n* `robot/ros2_ws/src/bridge/package.xml`\n  * 실행 및 테스트 의존성 반영\n\n## 🧪 테스트 내용\n\n* `ENTRANCE` 수신 시 전진 및 2초 후 정지\n  * [ ] `DEFAULT` 수신 시 전진 및 2초 후 정지\n  * [ ] `LIVING_ROOM` 수신 시 전진 및 2초 후 정지\n  * [ ] 전진 중 약 10Hz 속도 명령 반복 발행\n  * [ ] 마지막 속도 명령이 zero Twist인지 확인\n  * [ ] `SPEAK` 수신 시 비이동\n  * [ ] `FOLLOW_START` 수신 시 비이동\n  * [ ] `FOLLOW_STOP` 수신 시 비이동\n  * [ ] 알 수 없는 target 실패 처리\n  * [ ] 누락된 target 실패 처리\n  * [ ] 만료된 명령 비이동\n  * [ ] 동일한 commandId 중복 실행 방지\n  * [ ] 이동 중 추가 NAVIGATE 거부\n  * [ ] CANCEL 수신 시 즉시 정지\n  * [ ] 속도 발행 예외 시 정지\n  * [ ] 노드 종료 시 정지\n  * [ ] `scenarioId` 결과 메시지 유지\n  * [ ] MQTT bridge → 전진 Twist → zero Twist → ARRIVED 순서 검증\n  * [ ] launch 설정과 twist_mux 입력 검증\n  * [ ] 로컬 MQTT 브로커 기반 E2E 테스트\n\n## ✅ 검사 결과\n\n### 빌드\n\n`colcon build --packages-select core bridge --symlink-install\n`\n\n결과:\n\n`2 packages finished\n`\n\n### Bridge 테스트\n\n`colcon test --packages-select bridge\ncolcon test-result --verbose\n`\n\n결과:\n\n`87 tests\n0 errors\n0 failures\n0 skipped\n`\n\n### Flake8\n\n`ament_flake8 bridge test launch setup.py\n`\n\n결과:\n\n`23 files checked\nNo problems found\n`\n\n### 변경 파일 형식 검사\n\n`git diff --check\n`\n\n결과:\n\n`성공\n`\n\n새로 추가한 파일을 대상으로 실행한 `ament_pep257` 검사도 통과했습니다.\n\n## ⚠️ 기존 검사 오류\n\n전체 `core + bridge` 테스트에서는 이번 변경과 관계없는 기존 파일에서 docstring lint 오류가 발생했습니다.\n\n대상 파일:\n\n`core/launch/joystick_slam_robot.launch.py\n`\n\n기존 오류:\n\n`D202\nD213\n`\n\n해당 파일은 이번 Jira 작업 범위에 포함되지 않아 수정하지 않았습니다.\n\ncore 기능 테스트 결과는 다음과 같습니다.\n\n`93 passed\n1 skipped\n`\n\n또한 bridge 패키지 전체 `ament_pep257` 검사에서는 기존 bridge 파일들의 다음 오류로 전체 검사가 통과하지 못했습니다.\n\n`D213\nD403\nD301\n`\n\n이번 작업에서 새로 추가한 파일들은 별도로 검사했으며 모두 통과했습니다.\n\n## 🔧 로컬 실행 방법\n\n### 빌드 및 환경 적용\n\n`cd /mnt/c/S15P11E102/robot/ros2_ws\nsource /opt/ros/humble/setup.bash\n\ncolcon build --packages-select core bridge --symlink-install\nsource install/setup.bash\n`\n\n### 로컬 MQTT 브로커 실행\n\n`mosquitto\n`\n\n### 통신 테스트 실행\n\n`ros2 launch bridge backend_drive_test.launch.py \\\n  robot_id:=robot-01 \\\n  broker_host:=localhost \\\n  broker_port:=1883\n`\n\n### 속도 토픽 확인\n\n`ros2 topic echo /cmd_vel_backend_test\n`\n\n`ros2 topic echo /cmd_vel\n`\n\n### 결과 메시지 확인\n\n`mosquitto_sub -h localhost \\\n  -t 'bomi/v1/robot/robot-01/results' \\\n  -v\n`\n\n### NAVIGATE 테스트 명령 발행\n\n`mosquitto_pub -h localhost \\\n  -t 'bomi/v1/robot/robot-01/commands' \\\n  -q 1 \\\n  -m '{\n    \"commandId\": \"drive-test-1\",\n    \"scenarioId\": \"scenario-drive-test\",\n    \"robotId\": \"robot-01\",\n    \"type\": \"NAVIGATE\",\n    \"occurredAt\": \"2026-08-06T10:00:00+09:00\",\n    \"expiresAt\": \"2099-12-31T23:59:59+09:00\",\n    \"payload\": {\n      \"target\": \"LIVING_ROOM\"\n    }\n  }'\n`\n\n### 기대 결과\n\n* `/cmd_vel_backend_test`에서 `linear.x=0.08`, `angular.z=0.0`이 약 10Hz로 2초간 발행\n* `/cmd_vel`에서 mux를 통과한 전진 속도 확인\n* 마지막 Twist 메시지의 모든 값이 `0`\n* 같은 `scenarioId`를 포함한 `NAVIGATION_RESULT`\n* 결과 상태 `ARRIVED`\n\n## 🚗 실제 로봇 테스트 절차\n\n1. 로봇 바퀴를 바닥에서 띄운 상태로 테스트합니다.\n2. 별도 터미널에서 Pico 드라이버를 실행합니다.\n\n`ros2 launch core pico_driver.launch.py\n`\n\n 3. NAVIGATE 명령을 한 번 발행합니다.\n 4. 바퀴가 약 2초간 회전하는지 확인합니다.\n 5. 2초 후 양쪽 바퀴가 완전히 정지하는지 확인합니다.\n 6. `/cmd_vel_backend_test`와 `/cmd_vel`의 마지막 메시지가 zero Twist인지 확인합니다.\n 7. 바닥 테스트 전 로봇 전방 공간을 확보합니다.\n 8. 조이스틱과 물리적인 전원 차단 수단을 준비합니다.\n 9. 보미 호출, 현관 인사, 약 알림, 온습도 안부 시나리오를 순서대로 검증합니다.\n10. 각 테스트 사이 로봇이 완전히 정지했는지 확인합니다.\n\n테스트 중에는 Nav2, 사람 추종, 키보드 주행 기능을 동시에 실행하지 않습니다.\n\n## ✅ 리뷰 요청 사항\n\n다음 내용을 중점적으로 확인 부탁드립니다.\n\n* MQTT callback이 전진 동작으로 인해 차단되지 않는지\n* NAVIGATE 명령에서만 전진이 실행되는지\n* `ENTRANCE`, `DEFAULT`, `LIVING_ROOM`이 동일하게 처리되는지\n* 만료 및 중복 commandId 명령이 안전하게 차단되는지\n* 이동 중 새로운 NAVIGATE를 거부하는 정책이 적절한지\n* 모든 정상·예외·취소·종료 상황에서 zero Twist가 보장되는지\n* `/cmd_vel_backend_test`의 twist_mux priority `75`가 기존 조이스틱 및 키보드 우선순위와 충돌하지 않는지\n* forward_test 드라이버가 실제 Nav2 드라이버와 동시에 실행되지 않는지\n* 동일 commandId 재수신 시 결과를 다시 발행하지 않는 정책이 백엔드 처리 방식과 일치하는지\n\n## 📝 참고 사항\n\n* 실제 모터를 연결한 실차 테스트는 아직 수행하지 않았습니다.\n* 운영 MQTT 브로커와 Raspberry Pi 실제 이벤트를 이용한 전체 구간 테스트는 현장에서 추가로 진행해야 합니다.\n* 운영 환경에서는 실제 robot ID, TLS 계정과 인증서를 팀 설정에 맞게 입력해야 합니다.\n* `.claude/` 디렉터리는 작업 시작 전부터 존재하던 추적되지 않은 항목이며 이번 변경에 포함하지 않았습니다.\n* 실제 로봇 검증이 완료되기 전까지 MR은 Draft 상태로 유지합니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "5a7039b545baed73b24c4491f3991148d42d2c4c",
+    "head_sha": "86a8bc2bff01a4488557f31a109f7912d62071e1",
+    "start_sha": "5a7039b545baed73b24c4491f3991148d42d2c4c"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 924769,
+  "iid": 249,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "2e6ea1938da5625795ef87c2d06361656372a0f4",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-06T20:54:19.825+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-06T14:27:13.075+09:00",
+  "project_id": 1373900,
+  "reference": "!249",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!249",
+    "relative": "!249",
+    "short": "!249"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "86a8bc2bff01a4488557f31a109f7912d62071e1",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/test/S15P11E102-358-mqtt-command-drive-test",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "c15148f77689142352756afa2f3a0b6338e18bc6",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 19
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "ROBOT S15P11E102-358 MQTT 명령 기반 로봇 전진 통신 테스트 구현",
+  "updated_at": "2026-08-06T20:54:20.211+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/249",
+  "work_in_progress": false
+}

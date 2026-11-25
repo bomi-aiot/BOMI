@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T14:38:09.000+09:00",
+    "committed_date": "2026-07-27T14:38:09.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T14:38:09.000+09:00",
+    "extended_trailers": {},
+    "id": "b826447af1828931badda8fa43ec97a06e69a3f0",
+    "message": "[BE](MQTT) S15P11E102-137 인바운드 메시지 핸들러 라우팅 도입\n",
+    "parent_ids": [
+      "6420200492624c7e86b812119f69297491cc9bf2"
+    ],
+    "short_id": "b826447a",
+    "title": "[BE](MQTT) S15P11E102-137 인바운드 메시지 핸들러 라우팅 도입",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b826447af1828931badda8fa43ec97a06e69a3f0"
+  }
+]

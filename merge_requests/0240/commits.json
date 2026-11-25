@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T11:24:34.000+09:00",
+    "committed_date": "2026-08-06T11:24:34.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T11:24:34.000+09:00",
+    "extended_trailers": {},
+    "id": "c1c74879611a58af953b648370df7f631f39c535",
+    "message": "[BE](chore) remove temporary PDF dependencies\n",
+    "parent_ids": [
+      "10d9fc79f54c80948477d53e853076eb1605bab3"
+    ],
+    "short_id": "c1c74879",
+    "title": "[BE](chore) remove temporary PDF dependencies",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c1c74879611a58af953b648370df7f631f39c535"
+  }
+]

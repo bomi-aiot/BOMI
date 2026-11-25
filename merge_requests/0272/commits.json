@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-08T17:22:27.000+09:00",
+    "committed_date": "2026-08-08T17:22:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-08T17:22:27.000+09:00",
+    "extended_trailers": {},
+    "id": "c984499638c08d67b52b4ec5b11dc1c6a55a5fd6",
+    "message": "[FE] S15P11E102-XXX 보호자 대시보드 1초 자동 갱신\n\ngetDashboard() 만 1초 주기로 폴링한다. 로봇 모드·실내 온습도·복약 진행·확인 대기 건수가 모두 이 응답 하나에 담기므로 화면 목적은 이것으로 충분하다.\n\nrefresh() 전체는 API 를 9개 호출하므로 1초로 돌리면 nginx limit_req(20r/s, IP 기준)에 탭 3개부터 걸린다. 대시보드 단독은 탭당 1r/s.\n\nisLoading 을 건드리지 않아 로딩 스켈레톤이 깜빡이지 않는다. in-flight 가드로 응답 지연 시 요청이 쌓이지 않게 하고, 탭이 숨겨지면 요청하지 않는다. 폴링 실패는 삼킨다 — 다음 틱에 복구된다.\n",
+    "parent_ids": [
+      "3218c72bdd086d2ecb6ddd36b5ed4ea74dfdd3ea"
+    ],
+    "short_id": "c9844996",
+    "title": "[FE] S15P11E102-XXX 보호자 대시보드 1초 자동 갱신",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c984499638c08d67b52b4ec5b11dc1c6a55a5fd6"
+  }
+]

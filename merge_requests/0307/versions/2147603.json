@@ -1,0 +1,60 @@
+{
+  "base_commit_sha": "825afdc4f9acb080d71312ac9ac476ca929f02c2",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-10T07:56:59.000+09:00",
+      "committed_date": "2026-08-10T07:57:59.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-10T07:57:59.000+09:00",
+      "extended_trailers": {},
+      "id": "9b044c1a1b77f44f9ae4b4908a380f4400d4287d",
+      "message": "fix: compact confirmation request card\n",
+      "parent_ids": [
+        "825afdc4f9acb080d71312ac9ac476ca929f02c2"
+      ],
+      "short_id": "9b044c1a",
+      "title": "fix: compact confirmation request card",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9b044c1a1b77f44f9ae4b4908a380f4400d4287d"
+    }
+  ],
+  "created_at": "2026-08-10T07:58:17.339+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -593,6 +593,7 @@ export function ConfirmationRequestsPage() {\n             return (\n               <li key={request.id}>\n                 <Card\n+                  compact\n                   as=\"article\"\n                   className={`confirmation-card confirmation-card--${request.kind\n                     .toLocaleLowerCase()\n@@ -667,6 +668,7 @@ export function ConfirmationRequestsPage() {\n                       {canDirectlyResolve ? (\n                         <div className=\"confirmation-card__actions\">\n                           <Button\n+                            size=\"small\"\n                             onClick={() => void resolve(request, 'CONFIRM')}\n                             isLoading={isProcessing}\n                             disabled={pendingActionId !== null && !isProcessing}\n@@ -674,6 +676,7 @@ export function ConfirmationRequestsPage() {\n                             {ACTION_LABELS[request.kind].confirm}\n                           </Button>\n                           <Button\n+                            size=\"small\"\n                             variant=\"ghost\"\n                             onClick={() => void resolve(request, 'REJECT')}\n                             disabled={pendingActionId !== null}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/ConfirmationRequestsPage.tsx",
+      "old_path": "frontend/src/pages/ConfirmationRequestsPage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2410,6 +2410,36 @@ p {\n   font-size: 0.72rem;\n }\n \n+/*\n+  한 화면에 제목·어르신의 말·질문·선택을 모두 보여 준다.\n+  내용을 접지 않고 카드 안의 수직 여백만 줄인다.\n+*/\n+.one-page__section .confirmation-card .card__content {\n+  padding: 12px 16px 14px;\n+}\n+\n+.one-page__section .confirmation-card__when {\n+  margin-bottom: 6px;\n+}\n+\n+.one-page__section .confirmation-card__quote {\n+  margin-bottom: 10px;\n+  font-size: 0.95rem;\n+  line-height: 1.45;\n+}\n+\n+.one-page__section .confirmation-card__ask {\n+  margin: 10px 0 7px;\n+}\n+\n+.one-page__section .confirmation-card__actions {\n+  gap: 6px;\n+}\n+\n+.one-page__section .confirmation-card__recheck {\n+  margin-top: 7px;\n+}\n+\n /* 버튼이 아니라 글 안의 링크처럼 보여야 한다 — 선택지 셋이 동등해 보이면 안 된다. */\n .link-button {\n   padding: 0;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/styles.css",
+      "old_path": "frontend/src/styles.css",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "9b044c1a1b77f44f9ae4b4908a380f4400d4287d",
+  "id": 2147603,
+  "merge_request_id": 928425,
+  "patch_id_sha": "c192b5e423079f4b5ad6735a6828bffe4e7e20d2",
+  "real_size": "2",
+  "start_commit_sha": "825afdc4f9acb080d71312ac9ac476ca929f02c2",
+  "state": "collected"
+}

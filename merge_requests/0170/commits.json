@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-04T11:20:44.000+09:00",
+    "committed_date": "2026-08-04T11:20:44.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-04T11:20:44.000+09:00",
+    "extended_trailers": {},
+    "id": "9256a3a5f7816a4417419ff6794348ba03be8ed0",
+    "message": "docs(robot): [S15P11E102-293] 엔코더 부호와 바퀴 치수 실측값 반영\n",
+    "parent_ids": [
+      "a037a4adff719909bff60267aac5d3443972cbe6"
+    ],
+    "short_id": "9256a3a5",
+    "title": "docs(robot): [S15P11E102-293] 엔코더 부호와 바퀴 치수 실측값 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9256a3a5f7816a4417419ff6794348ba03be8ed0"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-04T10:41:39.000+09:00",
+    "committed_date": "2026-08-04T10:41:39.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-04T10:41:39.000+09:00",
+    "extended_trailers": {},
+    "id": "a037a4adff719909bff60267aac5d3443972cbe6",
+    "message": "docs(robot): [S15P11E102-293] Jetson↔Pico 시리얼 프로토콜 초안\n",
+    "parent_ids": [
+      "62f9cf305b0ae77e642ad92fa919089b6f592ba9"
+    ],
+    "short_id": "a037a4ad",
+    "title": "docs(robot): [S15P11E102-293] Jetson↔Pico 시리얼 프로토콜 초안",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a037a4adff719909bff60267aac5d3443972cbe6"
+  }
+]

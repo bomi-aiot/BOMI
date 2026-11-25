@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "4",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-06T09:40:03.430+09:00",
+  "description": "## :pushpin: 작업 내용\n\nS15P11E102-353 입니다. 온보딩 질문 세트가 스키마 성장을 따라오지 못해, 최초로 입력되어 있어야 하는 데이터에 구멍이 있었습니다 — 주소(347 폴백의 수집 통로 부재), 조용한 시간(전 어르신이 기본값 22\\~07시), 회피 명부(known_person 가 보호자 화면 입력에만 의존 — 돌아가신 분을 화제로 꺼내는 최악의 실패의 방어 데이터). 22문항으로 재구성하되 기존 코드 19개는 전부 보존해 진행 중 세션이 깨지지 않고, 전 문항을 음성으로 자연스러운 문장으로 다시 썼으며, 문항마다 whenMissing(없으면 무엇이 조용히 죽는가)을 계약 파일 자체에 남겼습니다. 앱(설문 컨트롤)과 로봇(음성)의 2트랙은 기존 구조를 그대로 씁니다.\n\n## :mag: 주요 변경 사항\n\n| 파일 | 변경 |\n|----|----|\n| docs/database/onboarding-question-set-v1.json | 22문항 전면 재작성 — 신규 HOME_ADDRESS·QUIET_HOURS·CLOSE_FAMILY, 전 문항 문구·순서 재구성, whenMissing 신설(로더는 ignoreUnknown 이라 안전) |\n| onboarding/application/OnboardingMaterializer.java | home_address·quiet_hours(쌍 강제) 분기 + known_person 실체화 경로 신설. isDeceased 미언급 시 null(\"모름\" — false 로 지어내지 않음, isAvoidTarget 이 보수 처리) |\n| docs/.../validate-column-definition.py | 질문 코드 완전 일치 목록 +3 |\n| onboarding/RobotOnboardingServiceTest.java | +3건 — 주소·조용한시간·가족 실체화 (실 PostgreSQL) |\n\n## :test_tube: 테스트 내용\n\n- `./gradlew test` → `BUILD SUCCESSFUL in 6m 25s` (임베디드 PostgreSQL 포함 전체)\n- `python docs/database/column-definition/scripts/validate-column-definition.py` → `컬럼정의서 검증 완료`\n\n## :camera: 스크린샷\n\n계약 JSON·백엔드 변경으로 화면 변경이 없습니다. 앱 설문 UI 는 FE 라인에서 appControl(TIME_RANGE·REPEATABLE_PERSON_FORM 신규 포함)을 소비합니다.\n\n## :white_check_mark: 리뷰 요청 사항\n\n- CLOSE_FAMILY 의 민감도 처리(고인 여부는 캐묻지 않고 밝힐 때만 기록)와 known_person 실체화 판단을 봐 주십시오.\n- required=true 를 동의 4종에만 둔 판단 — required 플래그는 현재 코드 어디에서도 소비되지 않는 문서용 값입니다(강제는 별도 후속으로 명시).\n\n## :pencil: 참고 사항\n\n- FE 신규 컨트롤 2종(TIME_RANGE, REPEATABLE_PERSON_FORM)은 FE 라인 후속입니다.\n- required 강제(완료 전 필수 질문 확인), 주소 온보딩→로봇 폴백 실통합은 UNVERIFIED/후속입니다. 관련: S15P11E102-347·353, CLAUDE.md §12·§17.5.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "39fd56d5dcdde5c655b49d54b02a767ed200890b",
+    "head_sha": "ec06433bbc2652d4ab9783ec8c722165d5794f3d",
+    "start_sha": "2ad474b69c621f4a17e94b1d4d4698159751256c"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 924129,
+  "iid": 238,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "10d9fc79f54c80948477d53e853076eb1605bab3",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-06T10:51:47.697+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-06T09:40:04.679+09:00",
+  "project_id": 1373900,
+  "reference": "!238",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!238",
+    "relative": "!238",
+    "short": "!238"
+  },
+  "reviewers": [],
+  "sha": "ec06433bbc2652d4ab9783ec8c722165d5794f3d",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-353-be-온보딩질문",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "38796e94e7a5ee8e58852686cb47326a74e8057f",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](dialogue) S15P11E102-353 온보딩 질문 세트 전면 재구성 — 초기 필수 데이터가 빠짐없이, 자연스럽게, 2트랙으로",
+  "updated_at": "2026-08-06T10:51:47.874+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/238",
+  "work_in_progress": false
+}

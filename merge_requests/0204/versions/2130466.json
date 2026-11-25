@@ -1,0 +1,33 @@
+{
+  "base_commit_sha": "071bea72b293a19fe5859443fb4cb99ef2f76e54",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T02:52:54.000+09:00",
+      "committed_date": "2026-08-05T02:52:54.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T02:52:54.000+09:00",
+      "extended_trailers": {},
+      "id": "59d81c7401f585ea8170b1052a68e464920c0698",
+      "message": "[AI+BE](docs) S15P11E102-295 기여 문서를 실제 브랜치 구조에 맞춘다 — 없는 절차를 규정으로 남겨두지 않는다\n\nCONTRIBUTING.md 가 단일 develop 을 전제하던 것을 라인 4갈래(ai/be/fe/robot-develop,\n-main) 구조로 정정한다. clone 주소·PR 용어를 GitLab MR 로 바꾸고, 커밋 형식을\n[영역](카테고리) S15P11E102-<n> 제목 — 부제 로 교체한다. 한 라인 체크아웃 시 다른\n라인 소스가 untracked 로 보이는 것이 정상이라는 절을 신설한다 — 이걸 몰라서 실제\n브랜치 혼선 사고가 있었다. 브랜치 서식(경로형/슬러그형)은 라인별 실측 분포를 그대로\n두고 통일하지 않는다. 문서 머리에 CLAUDE.md §25 와의 권위 관계를 명시한다.\n",
+      "parent_ids": [
+        "071bea72b293a19fe5859443fb4cb99ef2f76e54"
+      ],
+      "short_id": "59d81c74",
+      "title": "[AI+BE](docs) S15P11E102-295 기여 문서를 실제 브랜치 구조에 맞춘다 — 없는 절차를 규정으로 남겨두지 않는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/59d81c7401f585ea8170b1052a68e464920c0698"
+    }
+  ],
+  "created_at": "2026-08-05T09:04:45.089+09:00",
+  "diffs": [],
+  "head_commit_sha": "59d81c7401f585ea8170b1052a68e464920c0698",
+  "id": 2130466,
+  "merge_request_id": 922276,
+  "patch_id_sha": "da6bf4f0ab1e6470f6f0aef8993bf53f30adec46",
+  "real_size": "2",
+  "start_commit_sha": "071bea72b293a19fe5859443fb4cb99ef2f76e54",
+  "state": "without_files"
+}

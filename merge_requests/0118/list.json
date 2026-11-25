@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-01T18:33:09.180+09:00",
+  "description": "## **작업 내용**\n\n로봇이 자기 목소리에 멈추는 문제를 먼저 잡고, 어르신이 끼어들면 양보하도록 했습니다.\n\n| **모듈** | **역할** |\n|--------|--------|\n| `audio/echo_guard.py` | 재생 상태로 \"이 입력을 믿어도 되는가\" 판정 |\n| `audio/playback.py` | 문장 단위 비블로킹 재생·취소·진행 상황 추적 |\n| `audio/vad.py` | VAD 경계 + 에코 인지 래퍼 (실물 모델은 실기에서) |\n| `graph/output.py` | 재생 핸들과 발화 메타데이터 보관 |\n| `graph/ingress.py` | 취소, 잔여분 재큐, critical 예외 |\n\n`audio/` 와 `audio_io/` 를 나눈 기준: **`audio_io/` 는 장치 입출력**(하드웨어가 있어야 검증됨), **`audio/` 는 그 위의 판단**(없어도 검증됨). 섞으면 둘 다 테스트할 수 없게 됩니다.\n\n---\n\n## **리뷰에서 봐주실 것**\n\n### **1. 에코는 두 겹으로 막고, 막지는 않습니다**\n\n1. 재생 직후 `ECHO_GUARD_SEC` 동안 입력을 아예 버린다\n2. 재생 중에는 VAD 임계치를 **올린다**\n\n2번이 핵심입니다. **\"재생 중에는 듣지 않는다\"가 아니라 \"재생 중에는 더 크게 말해야 들린다\"** 입니다. 완전히 막으면 barge-in 이 원리적으로 불가능해지고, 청력이 떨어진 어르신은 로봇이 말하는 중인 줄 모르고 말을 시작합니다.\n\n### **2. 진행 상황의 권위를 재생 핸들로 고정했습니다**\n\nCLAUDE.md 가 **\"시스템에서 동기화 버그가 가장 나기 쉬운 지점\"** 이라고 못박은 곳입니다. 경계를 이렇게 정했습니다:\n\n* **재생 핸들(`SpeechPlayback`) = 진행 상황의 권위**\n* **`ConvState` = 그 순간의 스냅샷**\n\nbarge-in 이 나면 `note_interaction` 은 state 가 아니라 **핸들에게** 몇 문장까지 말했는지 묻습니다. state 는 그래프 실행 시점 값이라 이미 낡았을 수 있고, 낡은 값을 믿으면 이미 말한 문장을 다시 말합니다.\n\n부수 결정 하나: **합성이 실패한 문장은 '말했다'로 세지 않습니다.** 세면 재큐에서 그 문장이 조용히 사라집니다.\n\n### **3. critical 프로브는 재개하지 않습니다**\n\n생존 확인 중 끼어들면 **끼어든 것 자체가 답입니다.** 나머지를 일부러 버리고 사다리만 리셋합니다. 재개하면 방금 대답한 사람에게 \"괜찮으세요?\"를 다시 묻는 로봇이 됩니다.\n\n### **4. ⚠️ ai-develop 에 있던 실패 4건도 함께 고쳤습니다**\n\n제 변경 없이도 실패하는 것을 **워크트리에서 확인**했습니다. 214(오디오 입력·빔 고정 안정화)가 의도적으로 바꾼 기본값을 테스트가 따라가지 못한 것입니다.\n\n| **변경** | **테스트** |\n|--------|---------|\n| `audio_input_device` 기본값 `None` → `\"reSpeaker\"` | `test_config` 갱신 |\n| `audio_channels` 기본값 `1` → `2` | `test_config` 갱신 |\n| 캡처 경로가 `with` + 콜백 방식으로 변경 | 대역을 컨텍스트 매니저로 다시 씀 |\n\n캡처 수명주기 테스트는 **의도(\"실패해도 자원이 해제된다\")를 유지하면서** 새 구조 기준으로 다시 썼습니다. `with` 가 이제 그것을 보장하지만, 누군가 수동 start/stop 으로 되돌리면 조용히 마이크가 열린 채 남으므로 테스트는 남겼습니다.\n\n별도 PR 로 뺄 수도 있었지만, 이 브랜치를 초록으로 만들려면 어차피 필요했고 원인이 하나(214)라 함께 뒀습니다.\n\n---\n\n## **변경 범위**\n\n* 미완료Frontend\n* 미완료Backend\n* 완료Robot\n* 미완료IoT\n* 완료Infra / Docs\n\n## **테스트 내용**\n\n* 완료로컬 실행\n* 완료자동 테스트\n* 미완료수동 시나리오 — **실기 미검증, 아래 참고**\n\n`cd robot/ai_chatpython -m pytest -m \"not integration and not manual\"python -m ruff check src tests`\n\n**pytest 228 passed**(신규 20건 + ai-develop 빨간 4건 해소), **ruff All checks passed**.\n\n### **완료 조건 대조**\n\n| **완료 조건** | **로직** | **실기** |\n|-----------|--------|--------|\n| TTS 재생 중 로봇이 자기 말에 멈추지 않음 | ✅ 테스트 고정 | ❌ **미확인** |\n| \"응/그래\" 발화 시 문장을 끝까지 말함 | ✅ 테스트 고정 | ❌ **미확인** |\n| 실제 끼어들기 시 중단 + 잔여분 재큐 | ✅ 테스트 고정 | ❌ **미확인** |\n\n## **🔴 실기 검증이 남아 있습니다 (의도적으로 미룸)**\n\n임계치 두 개가 **추정치**입니다. 스피커 음량과 마이크 거리를 두고 측정해야 정해집니다.\n\n| **상수** | **현재값** |\n|--------|---------|\n| `ECHO_GUARD_SEC` | 0.3 |\n| `ECHO_VAD_THRESHOLD_MULTIPLIER` | 2.5 |\n\nSilero VAD 와 openWakeWord 실물도 붙이지 않았습니다. 오디오 장치 없이 쓴 연동 코드는 검증할 수 없고, **검증되지 않은 오디오 코드는 실기에서 어차피 다시 쓰게 됩니다.** 대신 경계(`VoiceActivityDetector`)만 정의하고, 그 위의 판단 로직은 전부 검증해 뒀습니다.\n\n**남은 항목 전체:** `docs/hardware/audio-echo-bargein-verification.md`\n\n`policy.py` 상수와 `audio/vad.py` 주석에도 실기 필요를 명시했고, README 에 경고 섹션을 넣었습니다.\n\n> ### **⚠️ 이 항목들이 끝나기 전에 능동 발화(206)를 실기에서 테스트하지 마십시오.**\n>\n> 에코를 안 잡은 상태에서는 **모든 버그 리포트가 실제로는 에코**이고, 게이트 버그로 오진하면 디버깅이 지옥이 됩니다. CLAUDE.md §22 가 3단계를 4단계보다 앞에 둔 이유입니다.\n\n## **관련 이슈**\n\nS15P11E102-205 (선행: 204) / 후속: 206(능동 게이트)\n\n## **후속 작업 / 아직 구현하지 않은 부분**\n\n* **실기 검증 전체** — 위 문서\n* **`pipeline.py` 가 아직 그래프를 부르지 않습니다.** 연결할 때 재생 완료를 기다리는 구조인지 확인해야 하고, `EchoGuard` 인스턴스를 캡처 루프와 `SentencePlayer` 가 **공유**해야 합니다(따로 만들면 가드가 동작하지 않습니다). 문서에 적어뒀습니다\n* **`policy.BACKCHANNELS` 가 8개뿐이고 상상으로 만든 목록입니다.** CLAUDE.md §13 이 못박은 대로 실제 녹취록에서 채워야 합니다. 여기서의 오탐은 어르신이 실제로 한 말을 로봇이 무시하는 것입니다\n* **AEC 를 쓸지 미결**(CLAUDE.md §24). 지금 것은 값싼 완화책입니다. 임계치 실측에서 \"에코를 막으면 끼어들기도 못 잡는\" 구간이 나오면 완화책의 한계이고 AEC 가 필요합니다\n* 문장 경계 중단이라 프레임 단위로 자르지 않습니다. 체감 지연이 거슬리면 재검토 대상입니다\n\n## **체크리스트**\n\n* 완료민감정보가 포함되지 않았습니다.\n* 완료관련 문서를 갱신했습니다. (README 에코/barge-in 섹션, 실기 검증 체크리스트 신규)\n* 완료영향 범위를 확인했습니다.\n* 완료아직 구현되지 않은 부분을 명시했습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917329,
+  "iid": 118,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "82ae9a2ee3b8bab6a46b45f83fe76d3c1b15c6fa",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-01T18:33:23.978+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-01T18:33:11.440+09:00",
+  "project_id": 1373900,
+  "reference": "!118",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!118",
+    "relative": "!118",
+    "short": "!118"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "bb2224c353d54530bfee96262e2a5520b2dbcdaa",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-205-ai-에코-bargein",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "64a7137d74d17ae51e4c4072441c72471c553ea7",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](audio) S15P11E102-205 에코 억제 및 barge-in 양보 처리",
+  "updated_at": "2026-08-01T18:33:24.336+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/118",
+  "work_in_progress": false
+}

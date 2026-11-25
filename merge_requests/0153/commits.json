@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-03T10:36:28.000+09:00",
+    "committed_date": "2026-08-03T10:36:28.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-03T10:36:28.000+09:00",
+    "extended_trailers": {},
+    "id": "89d3b4f598c6c858f0dfd7d0665b8bc8aff6d31c",
+    "message": "[BE](infra) S15P11E102-218 임베딩 스위치가 컨테이너에 도달하지 않았다 — 후속 수정\n\n## 무엇이 잘못됐나\n\n218 에서 빠뜨렸다. application.yml 은 ${EMBEDDING_ENABLED:false} 를 읽는데\ncompose.prod.yml 의 backend 서비스가 그 변수를 넘기지 않았다.\n\nDocker 는 호스트 환경변수를 컨테이너로 흘려보내지 않는다. environment 에 명시하지\n않은 변수는 컨테이너 안에 존재하지 않는다. 그래서 production.env 에\nEMBEDDING_ENABLED=true 를 적어도 아무 일도 일어나지 않고, Spring 은 기본값 false 를\n그대로 읽는다.\n\n즉 UPSTAGE_API_KEY 를 넣고 배포해도 **의미 검색이 켜지지 않는다.** 218 MR 에 적은\n\"4번 시크릿 추가 -> 5번 EMBEDDING_ENABLED=true\" 순서가 실행 불가능했다.\n\n이 실패가 위험한 이유: 아무것도 깨지지 않는다. 예외도 경고도 없다. 운영자는 env 를\n고쳤고 배포는 성공했고 기능은 꺼져 있다. 유일한 단서는 기동 로그의 \"embedding OFF\"\n한 줄이고, 그것을 찾으려면 이미 뭔가 이상하다는 것을 알고 있어야 한다.\n\n## 무엇을 고쳤나\n\n- compose.prod.yml: EMBEDDING_ENABLED, EMBEDDING_SYNC_ENABLED,\n  EMBEDDING_SYNC_BATCH_SIZE, QDRANT_USE_TLS 를 backend 에 넘긴다\n- production.env.example: 키만 넣으면 켜지지 않는다는 사실과 세 스위치를 적었다\n- deploy-backend.sh: bomi-qdrant 건강 확인을 명시했다. 없으면 Qdrant 가 불건강할 때\n  \"backend 가 healthy 가 되지 않았다\"로만 실패하고 원인이 로그에 남지 않는다\n\n## 같은 실패를 다시 잡는 테스트\n\nComposeEnvironmentPassthroughTest 신설. application.yml 의 ${VAR} 을 전부 뽑아\ncompose 의 backend environment 와 대조한다. 넘기지 않는 변수는 이유를 적어야 하고,\n그 이유가 20자 미만이면 실패한다.\n\n판단 기준은 하나다 — 운영 중에 값을 바꿔서 동작을 바꿀 일이 있는가. 있으면 넘긴다.\n없으면(차원·모델명처럼 바꾸려면 재색인이 필요하면) 넘기지 않고 그 사실을 적는다.\n\n**★ 이 테스트를 작성하면서 두 가지를 실제로 겪었다.**\n\n첫째, 처음 쓴 이유가 \"위와 같다\"(5자)여서 테스트가 스스로를 걸렀다. 게으른 이유는\n다음 사람이 판단을 이어받을 수 없다.\n\n둘째, 더 심각한 것 — compose 에서 EMBEDDING_ENABLED 를 지우고 돌렸는데\n\"BUILD SUCCESSFUL in 1s\" 가 나왔다. 통과한 것이 아니라 **실행되지 않은 것이다.**\ncompose 는 모듈 밖 파일이라 Gradle 이 입력으로 보지 않고, test 태스크가 UP-TO-DATE\n로 판정된다. build.gradle 에 inputs.files 로 선언해 고쳤다. --rerun-tasks 로\n실패하는 것을 확인한 뒤, 선언 후에도 다시 확인했다(2건 실패).\n\nCI 는 매번 새로 받으니 잡히지만 로컬에서는 조용히 넘어간다. 고친 사람이 초록을\n보고 넘어가는 것이, 이 테스트가 막으려던 실패와 정확히 같은 모양이다.\n\n## 함께 고친 flake\n\nEmbeddingSyncServiceTest.memoriesAndSummariesShareOneCap 이 이 브랜치에서 실패했다.\n218 에서 넣은 픽스처 문제다 — conversation_summary 는\n(senior_id, summary_type, period_started_at, period_ended_at) 유일 제약이 있는데\n세 요약에 전부 now() 를 썼다. 연속 now() 호출이 보통 미세하게 달라서 통과했고,\n두 호출이 같은 값을 받은 순간 깨졌다. 요약마다 다른 기간을 준다.\n\n재시도 루프로 덮지 않았다. 이 실패는 동기화 잡의 버그처럼 보이지만 픽스처 버그다.\n\n## 검증\n\n- gradle test 240 passed, 0 failed (신규 5건)\n- EmbeddingSyncServiceTest 를 --rerun-tasks 로 3회 반복해 flake 재현 없음 확인\n- docker compose config --quiet 통과 (EC2 에서)\n- compose 에서 변수를 지우면 테스트가 실패하는 것을 실제로 확인\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "75cfb2c2ee9065f0ed8104ac7b3280b935be2302"
+    ],
+    "short_id": "89d3b4f5",
+    "title": "[BE](infra) S15P11E102-218 임베딩 스위치가 컨테이너에 도달하지 않았다 — 후속 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/89d3b4f598c6c858f0dfd7d0665b8bc8aff6d31c"
+  }
+]

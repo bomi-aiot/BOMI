@@ -1,0 +1,78 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-26T22:57:50.000+09:00",
+    "committed_date": "2026-07-26T22:57:50.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-26T22:57:50.000+09:00",
+    "extended_trailers": {},
+    "id": "16f1881133065316a94867d580c9b50022c0dab9",
+    "message": "docs(be): [S15P11E102-130] MQTT 환경변수와 활성화 방법 문서화\n",
+    "parent_ids": [
+      "8c8c10800b8be12e9fcbc450f2dbb0b80809af1d"
+    ],
+    "short_id": "16f18811",
+    "title": "docs(be): [S15P11E102-130] MQTT 환경변수와 활성화 방법 문서화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/16f1881133065316a94867d580c9b50022c0dab9"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-26T22:57:20.000+09:00",
+    "committed_date": "2026-07-26T22:57:20.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-26T22:57:20.000+09:00",
+    "extended_trailers": {},
+    "id": "8c8c10800b8be12e9fcbc450f2dbb0b80809af1d",
+    "message": "test(mqtt): [S15P11E102-130] MQTT 스켈레톤 계약 테스트 추가\n",
+    "parent_ids": [
+      "fe5895ccc2c26d4fd4cf96f3c8d01be236898dff"
+    ],
+    "short_id": "8c8c1080",
+    "title": "test(mqtt): [S15P11E102-130] MQTT 스켈레톤 계약 테스트 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8c8c10800b8be12e9fcbc450f2dbb0b80809af1d"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-26T22:56:50.000+09:00",
+    "committed_date": "2026-07-26T22:56:50.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-26T22:56:50.000+09:00",
+    "extended_trailers": {},
+    "id": "fe5895ccc2c26d4fd4cf96f3c8d01be236898dff",
+    "message": "feat(mqtt): [S15P11E102-130] 구독 디스패처와 Robot 명령 발행 포트 추가\n",
+    "parent_ids": [
+      "dd1dd75739020e2106e1b3132923651cec292111"
+    ],
+    "short_id": "fe5895cc",
+    "title": "feat(mqtt): [S15P11E102-130] 구독 디스패처와 Robot 명령 발행 포트 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fe5895ccc2c26d4fd4cf96f3c8d01be236898dff"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-26T22:56:21.000+09:00",
+    "committed_date": "2026-07-26T22:56:21.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-26T22:56:21.000+09:00",
+    "extended_trailers": {},
+    "id": "dd1dd75739020e2106e1b3132923651cec292111",
+    "message": "feat(mqtt): [S15P11E102-130] MQTT 연결 및 채널 구성\n",
+    "parent_ids": [
+      "7c01366394859939a1eb86f41e6236dfb1df70c9"
+    ],
+    "short_id": "dd1dd757",
+    "title": "feat(mqtt): [S15P11E102-130] MQTT 연결 및 채널 구성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dd1dd75739020e2106e1b3132923651cec292111"
+  }
+]

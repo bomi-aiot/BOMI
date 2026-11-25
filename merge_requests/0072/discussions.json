@@ -1,0 +1,207 @@
+[
+  {
+    "id": "41fb9042f2ad43fd488c83a96e11f5bd2f5a6c27",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "requested review from @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T16:29:06.113+09:00",
+        "id": 2683307,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909603,
+        "noteable_iid": 72,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T16:29:06.119+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "b5a1e8629cd57e097f07516876ff56b010adc5cd",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "assigned to @sherry107",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T16:29:08.691+09:00",
+        "id": 2683310,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909603,
+        "noteable_iid": 72,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T16:29:08.718+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "5dcc9c3b0257e87375667940130a787e27219c35",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit 3b95838d83c45db129b3cd3235f9ab9359ff313d",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T16:35:33.700+09:00",
+        "id": 2683361,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909603,
+        "noteable_iid": 72,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T16:35:33.713+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f7b552cc4113cb90a1576370cb4575f68fa7a0aa",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "보미인데요",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-27T16:35:45.960+09:00",
+        "id": 2683364,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909603,
+        "noteable_iid": 72,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "89e98cfe1e488ff3bb0746a63266f324a23adc82",
+          "head_sha": "baa6af82e4be2fc463594824b92f75a120a50d62",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_0_37",
+              "new_line": 37,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_0_37",
+              "new_line": 37,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 37,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "14dd119f04928f2874680b683a44aec888ca5420"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": false,
+        "resolved_at": null,
+        "resolved_by": null,
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-27T16:35:45.960+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": false
+  },
+  {
+    "id": "e03a5b56b689d79b285b384c5fb173448a91f7eb",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "left review comments",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T16:35:46.183+09:00",
+        "id": 2683365,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909603,
+        "noteable_iid": 72,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T16:35:46.186+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

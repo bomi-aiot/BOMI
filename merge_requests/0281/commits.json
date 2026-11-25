@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-09T00:58:56.000+09:00",
+    "committed_date": "2026-08-09T00:58:56.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-09T00:58:56.000+09:00",
+    "extended_trailers": {},
+    "id": "f6ef094060e9a6a9bea5c38f5e127a5acbae0e56",
+    "message": "chore: 현관 음성 인식 기본 설정 조정\n",
+    "parent_ids": [
+      "f49aab89371da42d9af7f98e63d1e358f9b5decd"
+    ],
+    "short_id": "f6ef0940",
+    "title": "chore: 현관 음성 인식 기본 설정 조정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f6ef094060e9a6a9bea5c38f5e127a5acbae0e56"
+  }
+]

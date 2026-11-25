@@ -1,0 +1,105 @@
+{
+  "base_commit_sha": "f8126812ac0f065004f9283bec7920e42f072245",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-03T11:23:19.000+09:00",
+      "committed_date": "2026-08-03T11:23:19.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-03T11:23:19.000+09:00",
+      "extended_trailers": {},
+      "id": "f9d9a346cd7fdf108bbc2622a714bed432151223",
+      "message": "[BE](infra) S15P11E102-218 가드를 한 단계 깊게 — 변수를 검증하는 대신 없앤다\n\n/simplify 리뷰 4개(재사용·단순화·효율·고도)를 돌린 결과를 반영한다. 직전 커밋의\n가드는 동작했지만 한 단계 얕았고, 지적 중 여섯 개를 고쳤다.\n\n## 1. ★ Qdrant 는 이 변수가 애초에 없어야 했다\n\nQDRANT_DATA_DIR 을 검증하는 대신 없앴다. compose 의 named volume\n(bomi-qdrant-storage)으로 바꿨다.\n\n근거는 내가 직접 쓴 주석이었다 — 이 볼륨은 파생 인덱스이고 백업 대상이 아니며\n부기 컬럼으로 전량 재색인된다. 즉 사람이 위치를 알아야 할 운영상의 이유가 없다.\n그것이 named volume 이 맞는 조건이고, 동시에 잘못된 값이 들어올 자리를 없애는\n방법이다.\n\n가드는 '/' 로 시작하는지만 봤다. QDRANT_DATA_DIR=/qdrant(컨테이너 경로)나\npostgres 경로를 복사한 값은 통과하고 조용히 잘못된 저장소를 만든다. 실패의 한\n가지 모양만 잡고 있었다.\n\n배포가 아직 성공하지 않았으므로 마이그레이션 비용이 0이다.\n\nPOSTGRES_DATA_DIR 은 반대다. Postgres 는 권위이고 일일 백업에 알려진 호스트 경로가\n필요하므로 bind mount 로 남고 가드를 유지한다.\n\n## 2. 가드를 initialize_deploy 로 옮겼다 (리뷰 4개가 전부 지목)\n\n두 가지가 고쳐진다.\n\n  - compose config 는 프로젝트 '전체'를 검증한다. 잘못된 경로가 프론트엔드 배포도\n    같은 오류로 죽였다 — Qdrant 와 무관한 스크립트에서. 공용 함수에 두면\n    deploy-common.sh 를 source 하는 모든 스크립트가 덮인다.\n  - deploy-backend.sh 는 set_env_value 로 시크릿 파일을 먼저 고친다. 그 뒤에 검증이\n    실패하면 BACKEND_IMAGE_TAG 가 '빌드된 적 없는 이미지'를 가리킨 채 남고, 다음\n    compose up 이 그것을 읽는다.\n\nCERTBOT_CONF_DIR·CERTBOT_WEBROOT_DIR·JENKINS_HOME_DIR 도 함께 검증한다. 옮기고 나니\n공짜였다. JENKINS_HOME_DIR 은 콜론 양쪽에 쓰여서 잘못된 값이 세 조각으로 쪼개진다.\n\n## 3. ★ 메시지가 파괴적인 조언을 하고 있었다\n\n범용 함수가 Qdrant 전용 안내를 담고 있었다. POSTGRES_DATA_DIR 로 발동하면\n\"예: POSTGRES_DATA_DIR=/home/ubuntu/bomi/data/qdrant\" 를 출력했다. 복사하는 운영자는\n권위 DB 를 파생 인덱스 디렉터리로 지정한다.\n\n파괴적인 조언을 하는 가드는 없는 가드보다 나쁘다. 메시지를 한 줄로 줄이고 변수별\n안내는 env.example 이 갖게 했다.\n\n## 4. require_env 를 뽑았다\n\n[[ -n ]] || deploy_fail \"X is missing\" 이 세 곳에 손으로 적혀 있었고 문구도 셋이\n달랐다. initialize_deploy 의 BOMI_DOMAIN 도 이제 이것을 쓴다.\n\n## 5. 파일 관용구에 맞췄다\n\n이 파일은 || deploy_fail 12개에 if 블록 0개였는데 내가 유일한 if 를 넣었다.\n한 함수 안에서도 한 줄은 ||, 네 줄 뒤는 if 였다. 이제 if 가 0개다.\n\n여러 줄 deploy_fail 도 없앴다. printf '[deploy] ERROR: %s\\n' 이므로 2~4번째 줄은\n접두어를 잃었고, Jenkins 콘솔에서 그 문자열로 필터하면 첫 줄만 보였다.\n\n## 6. 같은 사건을 네 번 서술한 것을 한 번으로\n\ndeploy-common 주석·env.example 주석·deploy-backend 주석·오류 문자열이 같은 이야기를\n반복했고 undefined volume https 인용이 이미 두 곳에서 달랐다. 전체 서술은\nenv.example 이 갖고 나머지는 그것을 가리킨다 (CLAUDE.md §21: 재설명보다 상호 참조).\n\n## 표류를 막는 테스트\n\nComposeEnvironmentPassthroughTest 에 세 건 추가.\n\n  - everyBindMountSourceIsGuarded: compose 의 모든 바인드 소스가 가드되거나 이유가\n    적혀 있어야 한다. 새 bind mount 가 무방비로 들어오는 것을 잡는다\n  - theQdrantStoreDoesNotAskForAHostPath: bind mount 로 되돌리려는 시도를 잡는다\n  - everyUnguardedBindSourceCarriesAReason\n\n작성 중 내 휴리스틱이 걸렸다. 처음에는 줄 단위로 \"- ${\" 를 찾았는데 group_add 의\n- ${DOCKER_GID:?...} 가 볼륨으로 잡혔다. 예외 목록에 숨기지 않고 snakeyaml 로\nservices.*.volumes 만 파싱하도록 고쳤다 — 파서가 이미 있는데 추측할 이유가 없다.\n\n## 검증\n\n- gradle test 243 passed, 0 failed (신규 3건)\n- bash -n scripts/deploy/*.sh 통과\n- QDRANT_DATA_DIR 없이 docker compose config 통과 (EC2). 볼륨이\n  type=volume source=qdrant-storage 로 해석됨을 확인\n- bind mount 로 되돌리면 테스트 2건이 실패하는 것을 확인\n\n## 후속 티켓이 필요한 것\n\ndeploy-mqtt.sh 와 deploy-production.sh 가 deploy-common.sh 를 source 하지 않고\nread_env_value·set_env_value·deploy_fail·verify_container_health 를 복사해 갖고 있다.\n공용 파일에 넣은 가드가 5개 스크립트 중 2개에만 닿는다. compose.mqtt.prod.yml 의\n바인드 마운트 5개(MQTT_DATA_DIR 등)는 커버리지가 0이고, deploy-mqtt.sh 는\nread_env_value 조차 없어서 가드를 부를 수조차 없다.\n\n\"공용에 가드를 넣었다\"가 실제보다 넓게 읽히므로 명시해 둔다. 이 diff 범위 밖이다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "492e6d7c5eccc8d7641825049f9217cf61f3589b"
+      ],
+      "short_id": "f9d9a346",
+      "title": "[BE](infra) S15P11E102-218 가드를 한 단계 깊게 — 변수를 검증하는 대신 없앤다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f9d9a346cd7fdf108bbc2622a714bed432151223"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-03T10:54:03.000+09:00",
+      "committed_date": "2026-08-03T10:54:03.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-03T10:54:03.000+09:00",
+      "extended_trailers": {},
+      "id": "492e6d7c5eccc8d7641825049f9217cf61f3589b",
+      "message": "[BE](infra) S15P11E102-218 QDRANT_DATA_DIR 이 URL 이어도 통과했다 — 배포 변수 검증\n\n## 무엇이 일어났나\n\nbe-main 배포가 이 오류로 실패했다.\n\n    service \"qdrant\" refers to undefined volume https: invalid compose project\n\n원인은 production.env 의 값이었다.\n\n    QDRANT_DATA_DIR=https://<cluster>.eu-central-1-0.aws.cloud.qdrant.io\n\n이 변수는 호스트 디렉터리 경로를 받는다(`- ${QDRANT_DATA_DIR}:/qdrant/storage`).\ncompose 의 볼륨 짧은 문법은 콜론으로 필드를 쪼개므로 \"https://host:/qdrant/storage\" 의\n첫 조각 'https' 가 '이름 있는 볼륨'으로 해석되고, 그런 볼륨이 선언돼 있지 않아서\n프로젝트가 무효가 됐다.\n\n## 왜 이것이 코드의 문제인가\n\n오류 메시지에 QDRANT_DATA_DIR 이 등장하지 않는다. 'https' 라는 볼륨 이름만 나온다.\n값을 넣은 사람도, 로그를 읽는 사람도 원인에 도달할 단서가 없다.\n\n그리고 오해가 자연스럽다. 변수 이름은 '어디에 데이터를 두는가'인데 'Qdrant 가 어디에\n있는가'로 읽힌다. 실제로 그렇게 읽혔고, 다음 사람도 한 번 더 읽을 것이다.\n'Qdrant 가 어디에 있는가'는 compose 가 QDRANT_HOST=qdrant 로 고정해 넘긴다.\n\n## 무엇을 고쳤나\n\n- deploy-common.sh: require_absolute_path 추가. 값이 없거나 절대 경로가 아니면\n  변수 이름과 함께 실패한다. 무엇을 넣어야 하는지, 무엇과 혼동한 것인지 적는다\n- deploy-backend.sh: compose config '전에' POSTGRES_DATA_DIR·QDRANT_DATA_DIR 를 본다.\n  compose 에 맡기면 원인 불명 오류가 나온다\n- production.env.example: 이 변수가 URL 이 아니라는 것과, 실제로 그 실수가 일어났고\n  오류가 어떤 모양이었는지를 적었다\n\n## 검증\n\n실제 서버의 잘못된 값 그대로 세 경우를 확인했다.\n\n  (1) 현재 값(URL)        -> 변수 이름이 들어간 오류, exit 1\n  (2) /home/ubuntu/...    -> 통과\n  (3) 빈 값               -> \"is missing from ...\" , exit 1\n\nbash -n 통과.\n\n## 이 커밋이 배포를 성공시키지는 않는다\n\n값을 고치는 것은 서버 시크릿 수정이고 이 커밋의 범위가 아니다. 이 커밋은 다음 사람이\n같은 실수를 했을 때 '읽을 수 있는 오류'를 받게 한다.\n\n## 함께 결정이 필요한 것\n\n값에 Qdrant Cloud URL 이 들어간 것이 단순 오기인지, 실제로 클라우드를 쓰려는 판단인지\n확인이 필요하다. 후자면 218 의 설계가 달라진다 — 컨테이너를 띄우지 않고, TLS 를 켜고,\n그리고 218 이 Pinecone 을 탈락시킨 이유(어르신 건강·정서 데이터가 외부로 나간다, §9)가\n그대로 적용된다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "f8126812ac0f065004f9283bec7920e42f072245"
+      ],
+      "short_id": "492e6d7c",
+      "title": "[BE](infra) S15P11E102-218 QDRANT_DATA_DIR 이 URL 이어도 통과했다 — 배포 변수 검증",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/492e6d7c5eccc8d7641825049f9217cf61f3589b"
+    }
+  ],
+  "created_at": "2026-08-03T11:34:44.019+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -11,6 +11,7 @@ import java.util.LinkedHashSet;\n import java.util.Map;\n import java.util.Set;\n import java.util.TreeSet;\n+import java.util.List;\n import java.util.regex.Matcher;\n import java.util.regex.Pattern;\n import org.junit.jupiter.api.DisplayName;\n@@ -183,4 +184,133 @@ class ComposeEnvironmentPassthroughTest {\n             \"could not find \" + relative + \" above \" + here\n                 + \"; this test compares application.yml with the deployed compose file\");\n     }\n+    // ─────────────────────────────────────────────────────────────────────────\n+    // 볼륨 바인드 소스가 배포 스크립트의 검증 목록과 어긋나지 않는가\n+    // ─────────────────────────────────────────────────────────────────────────\n+\n+    /**\n+     * 배포 스크립트가 검증하지 않는 바인드 소스. <b>각 줄에 이유가 있어야 한다.</b>\n+     *\n+     * <p>기준은 \"이 값이 {@code production.env} 에서 오는가\"다. Jenkins 가 실행 시점에\n+     * 넣어 주는 값은 배포 스크립트가 env 파일에서 읽을 수 없으므로 검증할 수 없다.</p>\n+     */\n+    private static final Map<String, String> BIND_SOURCES_NOT_GUARDED = Map.of(\n+        \"BOMI_SOURCE_DIR\",\n+        \"production.env 에 없다. Jenkins 가 $WORKSPACE 로 넣어 주고 compose 는 기본값을 쓴다\",\n+        \"BOMI_SECRETS_DIR\",\n+        \"production.env 에 없다. compose 의 기본값(/home/ubuntu/bomi/secrets)을 쓴다\");\n+\n+    @Test\n+    @DisplayName(\"★ compose 의 바인드 소스가 전부 배포 스크립트에서 검증되거나, 이유가 있어야 한다\")\n+    void everyBindMountSourceIsGuarded() throws IOException {\n+        Set<String> sources = bindMountSourceVariables();\n+        Set<String> guarded = guardedVariables();\n+\n+        Set<String> unguarded = new TreeSet<>(sources);\n+        unguarded.removeAll(guarded);\n+        unguarded.removeAll(BIND_SOURCES_NOT_GUARDED.keySet());\n+\n+        assertThat(unguarded)\n+            .as(\"\"\"\n+                compose 가 바인드 마운트의 '왼쪽'에 쓰는 변수인데 배포 스크립트가                 절대 경로인지 확인하지 않는다. 값이 경로가 아니면 compose 는 첫 조각을                 '이름 있는 볼륨'으로 읽고, 오류에 변수 이름이 나오지 않는다                 (실제로 QDRANT_DATA_DIR 에서 겪었다). deploy-common.sh 의                 initialize_deploy 에 require_absolute_path 를 추가하거나, 검증하지                 않는 이유를 BIND_SOURCES_NOT_GUARDED 에 적는다: %s\"\"\", unguarded)\n+            .isEmpty();\n+    }\n+\n+    @Test\n+    @DisplayName(\"검증하지 않기로 한 바인드 소스에는 이유가 적혀 있다\")\n+    void everyUnguardedBindSourceCarriesAReason() {\n+        BIND_SOURCES_NOT_GUARDED.forEach((name, reason) ->\n+            assertThat(reason.length())\n+                .as(\"%s 를 검증하지 않는 이유가 너무 짧다\", name)\n+                .isGreaterThan(20));\n+    }\n+\n+    @Test\n+    @DisplayName(\"★ Qdrant 저장소는 호스트 경로를 받지 않는다 — named volume 이다\")\n+    void theQdrantStoreDoesNotAskForAHostPath() throws IOException {\n+        /*\n+         * ★★ 이 티켓이 겪은 사고의 근본 수정이다. 값을 검증하는 대신 물어보지 않는다.\n+         *\n+         * 되돌아가려는 사람이 있으면 이 테스트가 먼저 실패한다. 그때 읽어야 하는 것:\n+         * 이 볼륨은 파생 인덱스이고 백업 대상이 아니며 부기 컬럼으로 전량 재색인된다.\n+         * 사람이 위치를 알아야 할 운영상의 이유가 없다.\n+         */\n+        assertThat(bindMountSourceVariables())\n+            .as(\"QDRANT_DATA_DIR 이 돌아왔다. 값 검증으로는 '/qdrant'(컨테이너 경로)나 \"\n+                + \"postgres 경로 복사 같은 실수를 잡지 못한다\")\n+            .doesNotContain(\"QDRANT_DATA_DIR\");\n+\n+        assertThat(Files.readString(locate(Path.of(\"infra\", \"compose.prod.yml\"))))\n+            .contains(\"qdrant-storage:/qdrant/storage\");\n+    }\n+\n+    /**\n+     * 바인드 마운트의 '소스' 쪽에 쓰인 {@code ${VAR}} 이름들.\n+     *\n+     * <p>YAML 을 파싱해서 {@code services.*.volumes} 만 본다. 처음에는 줄 단위로\n+     * {@code \"- ${\"} 를 찾았는데 {@code group_add:} 의 {@code - ${DOCKER_GID:?...}} 가\n+     * 걸렸다 — 항목이 콜론을 포함한다는 이유만으로 볼륨처럼 보였다. 파서가 이미\n+     * 있으므로 추측할 이유가 없다.</p>\n+     *\n+     * <p>소스만 본다. {@code JENKINS_HOME_DIR} 은 콜론 양쪽에 쓰이는데, 잘못된 값이\n+     * 문제를 만드는 것은 왼쪽이다.</p>\n+     */\n+    private static Set<String> bindMountSourceVariables() throws IOException {\n+        Path compose = locate(Path.of(\"infra\", \"compose.prod.yml\"));\n+        Set<String> names = new TreeSet<>();\n+\n+        try (InputStream stream = Files.newInputStream(compose)) {\n+            Map<String, Object> root = new Yaml().load(stream);\n+            @SuppressWarnings(\"unchecked\")\n+            Map<String, Object> services = (Map<String, Object>) root.get(\"services\");\n+\n+            for (Object service : services.values()) {\n+                @SuppressWarnings(\"unchecked\")\n+                Object volumes = ((Map<String, Object>) service).get(\"volumes\");\n+                if (!(volumes instanceof List<?> entries)) {\n+                    continue;\n+                }\n+                for (Object entry : entries) {\n+                    if (entry instanceof String mount) {\n+                        addSourceVariable(mount, names);\n+                    }\n+                }\n+            }\n+        }\n+        return names;\n+    }\n+\n+    /**\n+     * 마운트 한 줄의 소스 쪽에서 변수 이름을 뽑는다.\n+     *\n+     * <p>{@code \"${VAR:?msg}:/container/path\"} 의 소스는 닫는 중괄호까지다. 콜론으로\n+     * 그냥 쪼개면 {@code :?} 안의 콜론에서 잘린다.</p>\n+     */\n+    private static void addSourceVariable(String mount, Set<String> names) {\n+        if (!mount.startsWith(\"${\")) {\n+            return;   // 이름 있는 볼륨이거나 상대 경로다. 검증 대상이 아니다.\n+        }\n+        int close = mount.indexOf('}');\n+        if (close < 0) {\n+            return;\n+        }\n+        Matcher matcher = PLACEHOLDER.matcher(mount.substring(0, close + 1));\n+        if (matcher.find()) {\n+            names.add(matcher.group(1));\n+        }\n+    }\n+\n+    /** {@code initialize_deploy} 가 require_absolute_path 로 검증하는 변수들. */\n+    private static Set<String> guardedVariables() throws IOException {\n+        String script = Files.readString(\n+            locate(Path.of(\"scripts\", \"deploy\", \"deploy-common.sh\")), StandardCharsets.UTF_8);\n+\n+        Set<String> guarded = new TreeSet<>();\n+        Matcher matcher = Pattern.compile(\"require_absolute_path\\s+([A-Z_][A-Z0-9_]*)\")\n+            .matcher(script);\n+        while (matcher.find()) {\n+            guarded.add(matcher.group(1));\n+        }\n+        return guarded;\n+    }\n }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/infra/ComposeEnvironmentPassthroughTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/infra/ComposeEnvironmentPassthroughTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -47,7 +47,20 @@ services:\n       # 로그를 조용하게. 기본 INFO 는 검색 한 건마다 한 줄을 남겨 다른 로그를 덮는다.\n       QDRANT__LOG_LEVEL: WARN\n     volumes:\n-      - ${QDRANT_DATA_DIR:?QDRANT_DATA_DIR is required}:/qdrant/storage\n+      # ★ named volume 이다. 호스트 경로를 받지 않는다.\n+      #\n+      #   원래는 ${QDRANT_DATA_DIR} bind mount 였다. 그 값에 Qdrant Cloud URL 이\n+      #   들어간 채로 배포가 돌았고, 볼륨 짧은 문법이 콜론으로 쪼개면서 'https' 를\n+      #   볼륨 이름으로 읽어 \"undefined volume https\" 로 실패했다.\n+      #\n+      #   값을 검증하는 대신 물어보지 않기로 했다. 근거는 바로 위 주석이다 —\n+      #   이 볼륨은 파생 인덱스이고 백업 대상이 아니며 부기 컬럼으로 전량 재색인된다.\n+      #   즉 '사람이 그 위치를 알아야 할 운영상의 이유가 없다'. 그것이 named volume 이\n+      #   맞는 조건이고, 동시에 잘못된 값이 들어올 자리를 없애는 방법이다.\n+      #\n+      #   POSTGRES_DATA_DIR 은 반대다. Postgres 는 권위이고 일일 백업에 알려진 호스트\n+      #   경로가 필요하므로 bind mount 로 남고, 배포 스크립트가 절대 경로인지 검증한다.\n+      - qdrant-storage:/qdrant/storage\n     healthcheck:\n       # /readyz 는 컬렉션 적재까지 끝났는지 본다. /healthz 는 프로세스만 확인한다.\n       #\n@@ -260,6 +273,11 @@ services:\n       - ${CERTBOT_CONF_DIR:?CERTBOT_CONF_DIR is required}:/etc/letsencrypt\n       - ${CERTBOT_WEBROOT_DIR:?CERTBOT_WEBROOT_DIR is required}:/var/www/certbot\n \n+volumes:\n+  # Qdrant 저장소. 위 qdrant 서비스의 주석 참고 — 파생 인덱스라 위치를 물어보지 않는다.\n+  qdrant-storage:\n+    name: bomi-qdrant-storage\n+\n networks:\n   backend-net:\n     name: bomi-backend-net\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -7,11 +7,22 @@ POSTGRES_DATA_DIR=/home/ubuntu/bomi/data/postgres\n \n # 의미 검색 벡터 스토어 (S15P11E102-218).\n #\n-# 백업 대상이 아닙니다. Qdrant 는 파생 인덱스이고 권위는 PostgreSQL 입니다. 이 볼륨을\n-# 통째로 잃어도 memory/conversation_summary 의 embedding_status 부기 컬럼(V5)을 기준으로\n-# 전량 재색인됩니다. 오히려 백업해 두면 낡은 payload 가 되살아나 공개범위가 바뀐 기억을\n-# 노출할 수 있습니다.\n-QDRANT_DATA_DIR=/home/ubuntu/bomi/data/qdrant\n+# QDRANT_DATA_DIR 은 없습니다. 저장소 위치를 묻지 않습니다.\n+#\n+#   전에는 이 자리에 호스트 경로를 받는 변수가 있었습니다. 그 값에 Qdrant Cloud URL 을\n+#   넣은 채로 배포가 돌아 \"undefined volume https\" 로 실패했고, 오류 메시지에 변수\n+#   이름조차 나오지 않았습니다.\n+#\n+#   값을 검증하는 대신 물어보지 않는 쪽을 골랐습니다. 이 볼륨은 파생 인덱스이고\n+#   백업 대상이 아니며, 잃어도 memory/conversation_summary 의 embedding_status\n+#   부기 컬럼(V5)으로 전량 재색인됩니다. 사람이 그 위치를 알아야 할 이유가 없으니\n+#   compose 의 named volume(bomi-qdrant-storage)에 맡깁니다.\n+#\n+#   오히려 백업해 두면 낡은 payload 가 되살아나 공개범위가 바뀐 기억을 노출할 수\n+#   있습니다. 위치를 모르는 것이 이 볼륨에는 장점입니다.\n+#\n+# 'Qdrant 서버가 어디에 있는가'도 묻지 않습니다 — compose 가 QDRANT_HOST=qdrant 로\n+# 고정해 넘깁니다(같은 도커 네트워크의 컨테이너 이름).\n \n # 비워 두면 인증 없이 뜹니다. backend-net 이 internal 이라 외부에서 닿지 않지만,\n # 네트워크 격리 하나에만 기대지 않습니다 — 나중에 누가 컨테이너를 다른 네트워크에\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -18,6 +18,38 @@ read_env_value() {\n   awk -F= -v key=\"$key\" '$1 == key { sub(/^[^=]*=/, \"\"); print; exit }' \"$BOMI_ENV_FILE\"\n }\n \n+# 값이 반드시 있어야 하는 환경변수를 읽는다. 없으면 실패한다.\n+#\n+# 왜 함수로 뽑았는가\n+#   같은 검사가 세 곳에 손으로 적혀 있었다(initialize_deploy 의 BOMI_DOMAIN,\n+#   deploy-production.sh, 그리고 이 티켓이 추가한 것). 메시지 문구도 셋이 달랐다.\n+#   다음 필수 변수를 추가하는 사람이 어느 모양을 베낄지 동전을 던지게 된다.\n+require_env() {\n+  local key=\"$1\" value\n+  value=\"$(read_env_value \"$key\")\"\n+  [[ -n \"$value\" ]] || deploy_fail \"$key is missing from $BOMI_ENV_FILE\"\n+  printf '%s' \"$value\"\n+}\n+\n+# 호스트 경로여야 하는 환경변수를 검증한다. (S15P11E102-218)\n+#\n+# 왜 필요한가\n+#   compose 의 볼륨 짧은 문법은 콜론으로 필드를 쪼갠다. 값이 경로가 아니면 첫 조각이\n+#   '이름 있는 볼륨'으로 해석되고, 오류에 변수 이름이 등장하지 않는다. 실제로 한 번\n+#   겪었다 — 경위와 각 변수에 무엇을 넣어야 하는지는 infra/production.env.example 에\n+#   있다. 여기서 다시 설명하지 않는다(CLAUDE.md §21: 재설명보다 상호 참조).\n+#\n+# 메시지를 변수별로 특화하지 않는다\n+#   전에는 이 함수가 Qdrant 전용 안내를 담고 있었다. POSTGRES_DATA_DIR 로 발동하면\n+#   \"예: POSTGRES_DATA_DIR=<qdrant 경로>\" 를 출력했고, 그것을 복사하는 운영자는\n+#   권위 DB 를 파생 인덱스 디렉터리로 지정한다. 파괴적인 조언을 하는 가드는 없는\n+#   가드보다 나쁘다. 변수별 안내는 env.example 이 갖는다.\n+require_absolute_path() {\n+  local key=\"$1\" value\n+  value=\"$(require_env \"$key\")\"\n+  [[ \"$value\" == /* ]] || deploy_fail     \"$key must be an absolute host path, not '$value' — see infra/production.env.example\"\n+}\n+\n set_env_value() {\n   local key=\"$1\" value=\"$2\" temporary_file\n   temporary_file=\"$(mktemp \"${BOMI_ENV_FILE}.tmp.XXXXXX\")\"\n@@ -51,8 +83,25 @@ initialize_deploy() {\n   BOMI_COMPOSE_FILE=\"$BOMI_SOURCE_DIR/infra/compose.prod.yml\"\n   [[ -r \"$BOMI_COMPOSE_FILE\" ]] || deploy_fail \"Compose file not readable: $BOMI_COMPOSE_FILE\"\n   GIT_SHA=\"$(git rev-parse --short=12 HEAD)\"\n-  BOMI_DOMAIN=\"$(read_env_value BOMI_DOMAIN)\"\n-  [[ -n \"$BOMI_DOMAIN\" ]] || deploy_fail 'BOMI_DOMAIN is missing'\n+  BOMI_DOMAIN=\"$(require_env BOMI_DOMAIN)\"\n+\n+  # 경로 변수를 여기서 본다. 부수효과보다 먼저다.\n+  #\n+  # 왜 배포 스크립트가 아니라 여기인가\n+  #   (1) compose config 는 프로젝트 '전체'를 검증한다. 그래서 잘못된 QDRANT 경로가\n+  #       프론트엔드 배포도 같은 오류로 죽인다 — Qdrant 와 무관한 스크립트에서.\n+  #       공용 함수에 두면 deploy-common.sh 를 source 하는 모든 스크립트가 덮인다.\n+  #   (2) deploy-backend.sh 는 set_env_value 로 시크릿 파일을 먼저 고친다. 그 뒤에\n+  #       검증이 실패하면 BACKEND_IMAGE_TAG 가 '빌드된 적 없는 이미지'를 가리킨 채\n+  #       남고, 다음 compose up 이 그것을 읽는다.\n+  #\n+  # 목록이 손으로 관리된다는 것이 이 방식의 약점이다. compose 에 새 bind mount 가\n+  # 추가되면 여기도 늘어야 하고, 그 표류는 ComposeEnvironmentPassthroughTest 의\n+  # everyBindMountSourceIsGuarded 가 잡는다.\n+  require_absolute_path POSTGRES_DATA_DIR\n+  require_absolute_path JENKINS_HOME_DIR\n+  require_absolute_path CERTBOT_CONF_DIR\n+  require_absolute_path CERTBOT_WEBROOT_DIR\n }\n \n verify_container_health() {\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-common.sh",
+      "old_path": "scripts/deploy/deploy-common.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "f9d9a346cd7fdf108bbc2622a714bed432151223",
+  "id": 2119798,
+  "merge_request_id": 918719,
+  "patch_id_sha": "7f1bc38283dff87ba4465dfaad408fe93bb254af",
+  "real_size": "4",
+  "start_commit_sha": "f8126812ac0f065004f9283bec7920e42f072245",
+  "state": "collected"
+}

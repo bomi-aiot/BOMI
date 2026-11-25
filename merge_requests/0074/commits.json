@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T16:52:22.000+09:00",
+    "committed_date": "2026-07-27T16:52:22.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T16:52:22.000+09:00",
+    "extended_trailers": {},
+    "id": "3ec2032de7e0691a510e11fd5b57540702488c45",
+    "message": "[BE](docs) S15P11E102-146 MQTT 로봇-백엔드 메시지 계약서 작성\n",
+    "parent_ids": [
+      "70184034c4a3e34b7a37b17ae3f69e6762ecb2e5"
+    ],
+    "short_id": "3ec2032d",
+    "title": "[BE](docs) S15P11E102-146 MQTT 로봇-백엔드 메시지 계약서 작성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3ec2032de7e0691a510e11fd5b57540702488c45"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T16:52:12.000+09:00",
+    "committed_date": "2026-07-27T16:52:12.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T16:52:12.000+09:00",
+    "extended_trailers": {},
+    "id": "70184034c4a3e34b7a37b17ae3f69e6762ecb2e5",
+    "message": "[BE](docs) S15P11E102-146 MQTT 계약 친절 설명판 추가\n",
+    "parent_ids": [
+      "a9c86b1cbee2a6601e30eadfc30549af81e34199"
+    ],
+    "short_id": "70184034",
+    "title": "[BE](docs) S15P11E102-146 MQTT 계약 친절 설명판 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/70184034c4a3e34b7a37b17ae3f69e6762ecb2e5"
+  }
+]

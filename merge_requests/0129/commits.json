@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T15:00:47.000+09:00",
+    "committed_date": "2026-08-02T15:00:47.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T15:00:47.000+09:00",
+    "extended_trailers": {},
+    "id": "7b70d4a6858bd5fb26f550339febaa51ef48e2c6",
+    "message": "Merge branch 'fe/feat/S15P11E102-224-care-records-connect' into 'fe-develop'\n\n[FE] S15P11E102-224 나머지 화면 실서버 연동 (일정·복약·기억)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!123",
+    "parent_ids": [
+      "47fa8495e7e9edfe8472311a0738760b7d22f721",
+      "fdc1f46b51d541bb167f89cb00266d58f5e2ff78"
+    ],
+    "short_id": "7b70d4a6",
+    "title": "Merge branch 'fe/feat/S15P11E102-224-care-records-connect' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7b70d4a6858bd5fb26f550339febaa51ef48e2c6"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T15:00:47.000+09:00",
+    "committed_date": "2026-08-02T15:00:47.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T15:00:47.000+09:00",
+    "extended_trailers": {},
+    "id": "fdc1f46b51d541bb167f89cb00266d58f5e2ff78",
+    "message": "[FE] S15P11E102-224 나머지 화면 실서버 연동 (일정·복약·기억)\n",
+    "parent_ids": [
+      "47fa8495e7e9edfe8472311a0738760b7d22f721"
+    ],
+    "short_id": "fdc1f46b",
+    "title": "[FE] S15P11E102-224 나머지 화면 실서버 연동 (일정·복약·기억)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fdc1f46b51d541bb167f89cb00266d58f5e2ff78"
+  }
+]

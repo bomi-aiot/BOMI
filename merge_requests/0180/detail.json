@@ -1,0 +1,142 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "11",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T16:28:33.756+09:00",
+  "description": "## 📌 작업 내용\n\n백엔드에서 MQTT로 전달한 현관 이동 명령을 ROS 2 Nav2의 실제 주행 기능과 연결했습니다.\n\n백엔드가 다음 명령을 발행하면 bridge 패키지가 명령을 수신하고, `ENTRANCE` 목적지를 웨이포인트 좌표로 변환하여 Nav2에 전달합니다.\n\n`{\n  \"type\": \"NAVIGATE\",\n  \"payload\": {\n    \"target\": \"ENTRANCE\"\n  }\n}\n`\n\n실제 환경에서 백엔드와 로봇 간 MQTT 통신을 확인했으며, 로봇이 현관 위치까지 이동한 뒤 `ARRIVED` 결과를 발행하는 전체 흐름을 검증했습니다.\n\n`백엔드 MQTT 명령 발행\n→ bridge 명령 수신 및 검증\n→ ENTRANCE 웨이포인트 조회\n→ Nav2 NavigateToPose 목표 전송\n→ 로봇 현관 이동\n→ ARRIVED 결과 발행\n`\n\n## 🔍 주요 변경 사항\n\n* 실제 Nav2 주행을 수행하는 `Nav2RobotDriver` 구현\n* MQTT의 `ENTRANCE` 목적지를 `room_waypoints.yaml`의 `entrance` 좌표와 연결\n* 웨이포인트의 x, y, yaw 값을 이용한 `PoseStamped` 목표 생성\n* Nav2 `NavigateToPose` 액션 목표 전송 및 결과 처리\n* 주행 성공 시 `ARRIVED`, 실패 시 `FAILED` 결과 반환\n* 목표 거부, 액션 서버 미준비, 타임아웃 및 예외 처리\n* 진행 중인 Nav2 목표 취소 처리\n* 기존 `MockRobotDriver` 유지\n* 실행 환경에 따라 Mock/Nav2 드라이버를 선택할 수 있도록 구성\n* 백엔드 MQTT 통신 및 현관 이동 검증 내용을 README에 추가\n* 실제 실행 방법과 운영 시 주의사항 문서화\n\n## 🧪 테스트 내용\n\n* bridge 및 관련 패키지 빌드 확인\n  * [ ] 기존 테스트 정상 동작 확인\n  * [ ] `ENTRANCE` 목적지의 웨이포인트 좌표 조회 확인\n  * [ ] Nav2 `NavigateToPose` 목표 전송 확인\n  * [ ] 백엔드 MQTT 명령 수신 확인\n  * [ ] 백엔드와 로봇 간 MQTT 통신 확인\n  * [ ] 실제 로봇의 현관 이동 확인\n  * [ ] 목표 도착 후 `ARRIVED` 결과 발행 확인\n  * [ ] README의 실행 방법을 기준으로 통합 실행 확인\n\n### 실제 검증 흐름\n\n`백엔드에서 NAVIGATE / ENTRANCE 명령 발행`\\\n`→ MQTT 브로커를 통해 bridge가 명령 수신`\\\n`→ room_waypoints.yaml에서 entrance 좌표 조회`\\\n`→ Nav2에 NavigateToPose 목표 전송`\\\n`→ 로봇이 현관 위치까지 이동`\\\n`→ bridge가 ARRIVED 결과 발행`\\\n`→ 백엔드에서 결과 수신`\n\n## ✅ 리뷰 요청 사항\n\n다음 내용을 중점적으로 확인 부탁드립니다.\n\n* `Nav2RobotDriver`의 역할과 기존 bridge 구조의 분리가 적절한지\n* 비동기 Nav2 액션과 동기 드라이버 인터페이스의 연결 방식\n* ROS 2 노드, executor 및 실행 스레드 구성\n* Nav2 목표 성공·실패·거부 결과 처리\n* 주행 타임아웃 및 목표 취소 처리\n* 반복 명령 실행 시 이전 목표 상태가 남을 가능성\n* Mock/Nav2 드라이버 선택 방식\n* `room_waypoints.yaml` 로딩 및 패키지 설치 경로\n* README의 백엔드 연동 및 실행 방법이 실제 구현과 일치하는지\n\n## 📝 참고 사항\n\n* 백엔드 MQTT 명령부터 실제 현관 이동 및 `ARRIVED` 결과 수신까지 통합 테스트를 완료했습니다.\n* 기존 MQTT 명령 계약과 bridge의 핵심 명령 처리 흐름은 유지했습니다.\n* 현관 좌표는 Python 코드에 별도로 하드코딩하지 않고 `room_waypoints.yaml`을 사용합니다.\n* 테스트 및 Nav2가 없는 환경에서는 기존 `MockRobotDriver`를 사용할 수 있습니다.\n* MQTT 이동 명령을 사용할 때는 `nav2_waypoint_patrol` 노드가 동시에 다른 목표를 전송하지 않도록 실행 환경을 분리해야 합니다.\n\n## 변경 범위\n\n이번 MR에는 다음 범위만 포함합니다.\n\n* MQTT 현관 이동 명령의 실제 Nav2 연동\n* 목적지 이름과 웨이포인트 좌표 연결\n* 실제 주행 결과 반환\n* Mock/Nav2 드라이버 선택\n* 관련 테스트 및 실행 설정\n* 백엔드 MQTT 통신 검증 README 문서화\n\n다음 항목은 이번 MR 범위에 포함하지 않습니다.\n\n* 순찰 명령과 백엔드 명령의 자동 우선순위 제어\n* 복수 주행 명령 큐 관리\n* Nav2 전체 파라미터 튜닝\n* `DEFAULT` 목적지의 신규 정책 결정\n* Codex 검증에서 확인한 비차단 개선 사항",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "62f9cf305b0ae77e642ad92fa919089b6f592ba9",
+    "head_sha": "761a5b8b1228b12dbfab2f72f00f412819fadeaf",
+    "start_sha": "e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 921466,
+  "iid": 180,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "1ace7063205b18f544bb4222a64b7c406bf39bc7",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T17:00:25.247+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-04T16:28:38.289+09:00",
+  "project_id": 1373900,
+  "reference": "!180",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!180",
+    "relative": "!180",
+    "short": "!180"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "761a5b8b1228b12dbfab2f72f00f412819fadeaf",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-276-entrance-nav2-driver",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "dc547b6cc0c181f92ad5477edc746902a4bd8b35",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 8
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "ROBOT [S15P11E102-276] 백엔드 MQTT 명령 기반 현관 이동 기능 구현",
+  "updated_at": "2026-08-04T17:00:25.462+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/180",
+  "work_in_progress": false
+}

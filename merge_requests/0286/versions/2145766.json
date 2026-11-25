@@ -1,0 +1,13 @@
+{
+  "base_commit_sha": "ee16ca76d5ebd2706ba1580e121358d858372d8b",
+  "commits": [],
+  "created_at": "2026-08-09T04:00:46.009+09:00",
+  "diffs": [],
+  "head_commit_sha": "ee16ca76d5ebd2706ba1580e121358d858372d8b",
+  "id": 2145766,
+  "merge_request_id": 927687,
+  "patch_id_sha": null,
+  "real_size": null,
+  "start_commit_sha": "d1edae075c2ca6ce03c256fe46c2fc40f70c5fe9",
+  "state": "empty"
+}

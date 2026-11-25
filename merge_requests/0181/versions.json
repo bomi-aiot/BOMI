@@ -1,0 +1,13 @@
+[
+  {
+    "base_commit_sha": "3807f68dc13363cc1e4943ac6e477926ea72da5b",
+    "created_at": "2026-08-04T17:32:33.418+09:00",
+    "head_commit_sha": "23fcd908c9c646edc8e030d224259392e9a4e867",
+    "id": 2128709,
+    "merge_request_id": 921658,
+    "patch_id_sha": "9d50b37dcddcaf2c140d84cb693dcd7f6f7a7e2a",
+    "real_size": "12",
+    "start_commit_sha": "3807f68dc13363cc1e4943ac6e477926ea72da5b",
+    "state": "collected"
+  }
+]

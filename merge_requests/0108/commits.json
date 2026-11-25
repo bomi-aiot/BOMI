@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-31T17:19:36.000+09:00",
+    "committed_date": "2026-07-31T17:19:36.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-31T17:19:36.000+09:00",
+    "extended_trailers": {},
+    "id": "3c3616997ad85b2cd38c0901f436ee53465aa79b",
+    "message": "[BE](db) S15P11E102-201 로봇 런타임용 스키마 보강\n\n능동 발화 게이트와 침묵 사다리가 읽어야 하는 컬럼을 추가한다.\n기존 12개 테이블에 삭제·변경은 없고 전부 추가다. V1 은 수정하지 않았다.\n\n## Flyway V파일\n\n- V2 app_user(quiet hours, 거주 좌표), robot(occupancy_status,\n     occupancy_observed_at, door_node_heartbeat_at),\n     conversation_message(trigger_type, priority), care_record(notification_tier)\n- V3 occupancy_event  현관 이벤트 원장 + (senior_id, occurred_at) 인덱스\n- V4 daily_activity_metric  일간 지표 + UNIQUE(senior_id, metric_date)\n- V5 임베딩 동기화 부기 컬럼 + 재색인용 부분 인덱스\n\n## 착수 전 결정 2건 해소\n\n1. memory.visibility 의 T4 -> 기존 PRIVATE 로 확정. 스키마 변경 없음.\n   컬럼정의서가 PRIVATE 를 '시니어 전용'으로 정의하므로 의미가 이미 정통하다.\n   새 값을 만들면 PRIVATE 와 경계가 모호해져 오히려 위험하다.\n   같은 이유로 NotificationTier 에 T4 를 일부러 두지 않았다. T4 는 알림이\n   생기지 않는 상태이므로, 상수가 있으면 \"T4 를 보낸다\"는 코드를 유혹한다.\n\n2. 임베딩 차원 -> pgvector 로는 불가능. S15P11E102-218 로 분리.\n   Upstage 는 4096차원이고 pgvector 인덱스 상한은 vector 2000 / halfvec 4000\n   이다. halfvec 으로도 인덱스를 만들 수 없어 남는 건 순차 스캔뿐이다.\n   한국어 품질 때문에 모델을 포기할 수 없으므로 외부 벡터 스토어로 옮긴다.\n   이 티켓에서는 CREATE EXTENSION vector 와 embedding 컬럼을 제외하고,\n   대신 재색인 단서가 되는 부기 컬럼을 남긴다.\n\n## 설계 결정\n\n- quiet hours 는 jsonb 가 아니라 time 컬럼. 매 능동 틱에서 읽고 시각 비교에\n  쓴다. NOT NULL DEFAULT 22:00~07:00 — NULL 은 '조용한 시간대 없음'이 되어\n  새벽에 떠들어도 된다는 뜻이다. 돌봄 기기의 안전한 기본값은 창이 있는 쪽이다.\n- robot.occupancy_status 기본값은 UNKNOWN. HOME 으로 가정하면 빈 집에\n  침묵 사다리가 돌아 보호자에게 오탐이 간다.\n- daily_activity_metric 의 모든 지표는 NULL 허용. 모르는 것과 0은 다르다.\n  측정 못 한 수면을 0으로 저장하면 T2 가 \"한숨도 못 잤다\"고 보고하고,\n  그런 오탐이 쌓이면 보호자가 알림을 안 읽어 진짜 응급을 놓친다.\n- conversation_message.trigger_type 은 NULL 허용. 이전 행들은 경로를 알 수\n  없고 전부 USER 로 채우면 ROBOT 행까지 거짓 분류된다.\n- occupancy_event.direction 은 NULL 허용. 하트비트 끊김과 발화 기반 HOME\n  확정은 문을 통과한 사건이 아니다. source 로 구분한다.\n- rest_state 컬럼은 추가하지 않았다. care_record(REST_OBSERVATION) +\n  robot.current_mode(REST_GUARD)로 이미 처리된다.\n\n## 완료 조건 실측\n\nFlywayMigrationValidationTest 를 추가해 완료 조건을 주장하는 대신 실행한다.\n빈 PostgreSQL 에서 V1~V5 를 순차 실행하고 Hibernate validate 를 통과시킨다.\n\n이 환경에 Docker·psql·sudo 가 모두 없어 flyway-guide §4 의 수동 절차를 쓸 수\n없었다. io.zonky.test:embedded-postgres(Docker 불필요, 실제 PG 바이너리)를\n테스트 의존성으로 추가했다. H2 슬라이스는 Hibernate 가 만든 스키마를\nHibernate 로 검증하는 자기참조라 마이그레이션 불일치를 원리적으로 잡지 못한다.\n이제 CI 에서 매번 검증된다. 의존성이 부담이면 리뷰에서 되돌린다.\n\n검증\n- 마이그레이션 테스트 3/3 통과 (skipped 0)\n- 백엔드 전체 88 tests, 0 failures\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "3448003171a8c2c886518d8faf75b87268f6ee4c"
+    ],
+    "short_id": "3c361699",
+    "title": "[BE](db) S15P11E102-201 로봇 런타임용 스키마 보강",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3c3616997ad85b2cd38c0901f436ee53465aa79b"
+  }
+]

@@ -1,101 +1,52 @@
-# BOMI
+# GitLab MR 원본 기록 아카이브
 
-BOMI는 사용자의 일상에 지속적으로 개입해 대화·행동·안전 데이터를 축적하고, 이상 징후 발생 시 현장으로 이동해 대응하는 AIoT 기반 개인 종합 돌봄 로봇 프로젝트입니다.
+원본: `lab.ssafy.com/s15-webmobile3-sub1/S15P11E102` (프로젝트 ID 1373900)
+대상: `github.com/bomi-aiot/BOMI`
 
-## 1차 목표
+이 브랜치(`archive/gitlab-migration`)는 코드 브랜치와 이력을 공유하지 않는 고아 브랜치다.
+원본 코드 브랜치에는 아무 파일도 추가하지 않았다.
 
-첫 시연은 **현관 센서 감지 → 로봇 현관 이동 → 맞춤 인사 → STT/TTS 대화 → 대화·귀가 기록 → 보호자 대시보드 확인** 흐름을 끝까지 연결하는 데 집중합니다. 준비되지 않은 센서·로봇·AI 기능은 Mock으로 대체할 수 있습니다.
+## 구성
 
-## 기술 스택
+| 경로 | 내용 |
+|---|---|
+| `merge_requests/NNNN/list.json` | MR 목록 API 응답 항목 |
+| `merge_requests/NNNN/detail.json` | MR 상세 API 응답 |
+| `merge_requests/NNNN/discussions.json` | 모든 discussion·note (시스템 기록·스레드 답글 포함) |
+| `merge_requests/NNNN/versions.json`, `versions/<id>.json` | diff 버전 목록과 버전별 상세 diff |
+| `merge_requests/NNNN/approvals.json` | 승인 내역 |
+| `merge_requests/NNNN/award_emoji.json`, `note_award_emoji/<note_id>.json` | MR·note 반응 |
+| `merge_requests/NNNN/commits.json` | MR 커밋 목록 |
+| `merge_requests/NNNN/status.json` | 엔드포인트별 수집 결과(HTTP 코드·건수·페이지) |
+| `uploads/<secret>/<file>` | MR 본문·댓글이 참조한 첨부파일 |
+| `meta/uploads.json` | 첨부 원본 경로 → 로컬 파일·SHA-256·크기·참조 위치 |
+| `meta/sha_inventory.json` | MR이 참조한 모든 커밋 SHA와 참조 위치·복구 경로 |
+| `meta/branch_plan.json` | MR별 원본 base/start/head/merge SHA ↔ 이관 브랜치·PR 재현 방식 |
+| `meta/source_refs.json` | 원본 브랜치·태그 SHA, 이관 전 GitHub 브랜치 SHA |
+| `meta/pr_map.json` | 원본 MR 번호 → GitHub PR 번호·URL (PR 생성 후 추가) |
 
-| 영역 | 기술 |
-| --- | --- |
-| Frontend | React, Vite, JavaScript, npm |
-| Backend | Spring Boot, Java 17, Gradle, JPA, WebSocket, MQTT |
-| Database / Broker | PostgreSQL 17, pgvector, Eclipse Mosquitto 2 |
-| Robot | Ubuntu 22.04, ROS 2 Humble, Python 3.10, Nav2, SLAM Toolbox |
-| Hardware | Jetson Orin Nano, Raspberry Pi 5, LiDAR, Camera, IMU |
+## 이관 방식
 
-## 모노레포 구조
+- 각 MR은 `chore(infra)/gitlab-mr-NNN-base` ← `chore(infra)/gitlab-mr-NNN-head` 로 GitHub PR을 만들었다.
+  head는 원본 diff head SHA, base는 원본 `start_sha`(merge-base가 원본 `base_sha`와 일치함을 확인).
+- 일반 병합 MR: PR 생성 후 base 브랜치를 원본 `merge_commit_sha`로 fast-forward해 GitHub가 Merged로 인식하게 했다.
+  원본 병합 커밋을 그대로 쓴다.
+- squash 병합 MR: 원본 merge commit이 원본 head를 포함하지 않으므로, **트리는 원본 merge commit과 같고
+  부모가 [원본 merge commit, 원본 head]인 이관 전용 커밋**(작성자 `gitlab-migration`)을 만들어 base를
+  fast-forward했다. 파일 내용 차이는 없다. `branch_plan.json`의 `synthetic_merge_commit` 참고.
+- 병합 없이 닫힌 MR: PR 생성 후 닫았다.
+- 원본 diff가 비어 있던 MR(!2·!274·!286)은 원본 head와 같은 트리의 이관용 빈 커밋을 head로 썼다(`placeholder_commit`).
+- GitLab이 큰 diff를 잘라 저장한 MR은 저장된 파일이 재현 diff에 모두 포함되는지 확인했다(`gitlab_diff_truncated`).
+- 브랜치에서 닿지 않는 과거 커밋(이전 diff 버전 head, 삭제된 브랜치, 코드 댓글 위치)은 GitLab에서 SHA로 직접
+  가져와 이 브랜치 커밋의 추가 부모로 연결해 GitHub에서 도달 가능하게 했다. 원본 SHA는 재작성하지 않았다.
 
-```text
-frontend/   보호자용 React 대시보드
-backend/    Spring Boot 중앙 백엔드
-robot/      ROS 2 워크스페이스와 로봇 제어 설정
-iot/        Raspberry Pi, Jetson, 센서, MQTT 코드
-docs/       아키텍처, API, MQTT, 시나리오, DB, 하드웨어 문서
-infra/      Docker, Mosquitto, Jenkins, Nginx 설정
-scripts/    개발 환경 설정·실행·배포 보조 도구
-.github/    PR 및 Issue 템플릿
-```
+## GitHub 표시상 차이
 
-## 빠른 시작
-
-### 1. 환경변수
-
-```bash
-cp .env.example .env
-```
-
-`.env`의 `change-me` 값을 로컬 개발용 값으로 변경합니다. PowerShell에서는 `Copy-Item .env.example .env`를 사용합니다.
-
-### 2. PostgreSQL + pgvector와 Mosquitto
-
-```bash
-docker compose up -d
-docker compose ps
-```
-
-- PostgreSQL: `127.0.0.1:5432`
-- MQTT: `localhost:1883`
-- MQTT WebSocket: `localhost:9001`
-
-종료는 `docker compose down`, 데이터까지 제거하려는 경우에만 `docker compose down -v`를 사용합니다.
-
-### 3. Frontend
-
-```bash
-cd frontend
-cp .env.example .env
-npm install
-npm run dev
-```
-
-기본 주소는 `http://localhost:5173`이며 프로덕션 빌드는 `npm run build`입니다.
-
-### 4. Backend
-
-Docker 서비스가 준비된 뒤 실행합니다.
-
-```bash
-cd backend
-./gradlew bootRun
-```
-
-Windows에서는 `gradlew.bat bootRun`을 사용합니다. 상태 확인은 `GET http://localhost:8080/api/health`입니다.
-
-### 5. Robot / IoT
-
-Robot은 Ubuntu 22.04 및 ROS 2 Humble 환경에서 `robot/README.md`를 따릅니다. IoT Python 의존성은 대상 장치에서 `pip install -r iot/requirements.txt`로 설치합니다.
-
-## 디렉터리 책임
-
-- Backend는 전체 이벤트·시나리오·기록·상태·알림을 중앙 관리합니다.
-- 장애물 회피, Nav2 경로 추종, 영상·음성 스트리밍은 지연을 줄이기 위해 로봇/AI 내부에서 처리하고 결과 이벤트만 백엔드로 보냅니다.
-- Frontend는 REST 조회와 WebSocket 실시간 상태 표시를 담당합니다.
-- IoT는 센서 데이터를 정규화하고 MQTT 이벤트로 발행합니다.
-
-## 브랜치 전략
-
-- `main`: 시연·배포 가능한 안정 버전, PR로만 병합
-- `develop`: 기능 통합 브랜치
-- `feat/*`: 기능별 작업 브랜치(예: `feat/be-door-event`)
-
-## 민감정보 관리
-
-실제 비밀번호, API Key, MQTT 인증정보, SSH 개인키, 장치 네트워크 설정은 커밋하지 않습니다. `.env`, `application-local.yml`, `application-secret.yml`, 실제 `config/*.yaml`은 `.gitignore` 대상이며 저장소에는 `.env.example` 및 `*.example.yaml`만 둡니다. Mosquitto의 익명 접속 설정은 로컬 개발 전용입니다.
-
-## 현재 구현 범위
-
-- 포함: 초기 React 화면, 백엔드 Health API, PostgreSQL/pgvector/Mosquitto Compose, 환경변수 기반 설정, ROS 2/IoT 디렉터리, 핵심 문서와 GitHub 템플릿
-- 미포함: 실제 센서 제어, MQTT 구독·발행 비즈니스 흐름, DB 도메인 모델, 로봇 자율주행, STT/TTS, AI 대화, WebSocket 화면 연동, 운영 보안·배포 설정
+- PR 작성자·생성 시각은 이관 계정·이관 시점이다. 원래 작성자·시각·리뷰어·승인은 PR 본문과 JSON에 보존했다.
+  GitHub 네이티브 리뷰·승인으로 옮긴 것이 아니다.
+- 리뷰 댓글은 PR 본문의 접이식 영역에 원래 작성자·시각과 함께 옮겼다(note ID 마커 포함). 코드 줄 댓글도
+  본문에 파일·줄·SHA를 표기했으며, GitHub의 인라인 리뷰 댓글은 아니다.
+- 표시용 본문에서는 GitHub 알림·오링크를 막기 위해 `@멘션`과 `#번호` 앞에 폭 없는 공백을 넣었다. 원문은 JSON에 그대로 있다.
+- squash 병합 PR의 GitHub merge commit은 위의 이관 전용 커밋이다. 원본 SHA는 PR 본문 표에 있다.
+- GitHub `main`은 이관 전부터 GitHub에서 추가된 README 커밋을 포함하고 있어 그대로 두었다. 원본 GitLab `main`
+  (`ba9f943`)은 GitHub `main`의 조상이다.

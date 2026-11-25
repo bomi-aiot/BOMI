@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-01T17:19:43.000+09:00",
+    "committed_date": "2026-08-01T17:19:43.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-01T17:19:43.000+09:00",
+    "extended_trailers": {},
+    "id": "002112b00fafe71596894ea5195f847cd65642a8",
+    "message": "Merge be-develop into S15P11E102-203-be-문맥-api\n\n221(가디언 API)이 같은 리포지토리 3개에 조회 메서드를 추가하면서 충돌했다.\n시그니처가 겹치는 것은 없어서 양쪽을 모두 살렸다.\n\n- MemoryRepository            findTop5...(221) + findRetrievable(203)\n- CareRecordRepository        findBySeniorId 계열 3개(221) + ...RecordTypeIn(203)\n- ConversationSummaryRepository  findTop5...(221) + 현재 요약·후보 조회(203)\n\nMemoryRepository 에 주석을 하나 덧붙였다. 221 의 대시보드 조회는 lifecycle 만\n거르고 visibility 를 적용하지 않으므로, 프롬프트 문맥을 만드는 데 쓰면 안 된다.\n두 메서드가 나란히 있으면 헷갈리기 쉬운 지점이다.\n\n검증\n- compileJava 통과\n- 백엔드 전체 106 tests, 0 failures (221 코드와 203 코드가 공존)\n",
+    "parent_ids": [
+      "ac64a047c82907b47b26c2f5181d414f47aa5945",
+      "7aaaade00c8745514d36d51c0018058cdf99e2bc"
+    ],
+    "short_id": "002112b0",
+    "title": "Merge be-develop into S15P11E102-203-be-문맥-api",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/002112b00fafe71596894ea5195f847cd65642a8"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-01T14:13:06.000+09:00",
+    "committed_date": "2026-08-01T14:13:06.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-01T14:13:06.000+09:00",
+    "extended_trailers": {},
+    "id": "ac64a047c82907b47b26c2f5181d414f47aa5945",
+    "message": "[BE](api) S15P11E102-203 대화 문맥 조립 API\n\nmvp-erd.md §9 의 문맥 조립 레시피를 엔드포인트 하나로 노출한다.\n로봇이 벡터 검색을 직접 하지 않게 하는 이음새다. 이쪽이 사실과 검색의 권위,\n로봇이 타이밍과 전달의 권위다.\n\n## 엔드포인트\n\nPOST /api/v1/seniors/{seniorId}/conversation-context\n\n읽기인데 POST 인 이유는 프라이버시다. 요청에 어르신의 발화가 들어간다.\n건강·개인 발화를 URL 에 실으면 액세스 로그·프록시·메트릭에 기본으로 남는다.\n잃는 것은 HTTP 캐싱인데, 매 메시지마다 답이 바뀌므로 어차피 못 쓴다.\n\n한 번의 호출로 6종을 돌려주는 이유는 지연이다. 음성 턴 예산이 약 2초인데\n6번 왕복은 들어가지 않는다.\n\n## 선필터가 이 티켓의 핵심\n\nMemoryRepository.findRetrievable 이 ERD §4 의 선필터 그 자체다. 성능 최적화가\n아니라 프라이버시·정확성 통제다.\n\n- senior_id            두 어르신의 기억을 절대 섞지 않는다\n- lifecycle=ACTIVE     SUPERSEDED 는 '바뀐 사실'이다. 노출하면 로봇이 더 이상\n                       사실이 아닌 것을 말한다\n- verification!=REJECTED  거부된 추출은 틀린 것이고, 흔히 ASR 오인식이 원인이다.\n                       프롬프트에 절대 닿아서는 안 되는 재료다\n- visibility           요청자가 누구인지에 달렸다\n\n가시성 결정: 보호자 지정이 없으면 로봇이 어르신에게 말하려는 문맥이므로\nPRIVATE 까지 쓴다. PRIVATE 가 시니어 전용 값이고, 그것이 T4('우리 둘만의 얘기')를\n실재하게 만든다. 보호자는 ACTIVE 관계를 통해서만, 그리고 더 적게 본다.\nSECONDARY 는 PRIMARY 전용 공유를 보지 못한다. 관계가 없으면 빈 목록이 아니라\n거절이다 — 빈 목록은 \"공유된 게 없다\"로 읽혀 권한 버그를 숨긴다.\n\n## 재정렬\n\n유사도 × 중요도 × 최근성. 곱셈인 이유는 모든 축에서 최소한 괜찮아야 하기\n때문이다. 더하면 아주 오래됐지만 아주 중요한 기억이 어르신이 무슨 말을 했든\n매 턴 상위를 차지한다.\n\n## 벡터 스토어가 아직 없다는 사실을 숨기지 않는다\n\n의미 검색은 Qdrant(218) 대기 중이다. 그래서 MemorySemanticSearch 포트를 두고\n기본 구현이 미가용을 보고한다. 그동안 순위는 키워드 겹침 × 중요도 × 최근성으로\n매기는데, 이는 ERD 가 명시한 혼합(\"keywords 정확 일치와 embedding 의미 검색을\n혼합\")의 비벡터 절반이다. 검색은 계속 동작하고, 다만 얕다.\n\n응답의 availability 가 이 사실을 실어 보낸다. '관련 기억 없음'과 '검색 자체가\n불가능'은 둘 다 빈 배열로 보이지만 요구되는 행동이 반대다. 전자는 모른다고\n말해야 하고, 후자는 과거에 대해 단정적으로 말하지 않아야 한다.\n\n문서 코퍼스도 같은 이유로 포트만 두었다(CLAUDE.md §24 미결).\n\n## 그 밖의 결정\n\n- 프로필·복약·일정·회피 주제는 정확 조회만. \"혈압약\"과 \"혈당약\"은 임베딩상\n  거의 동일해서 엉뚱한 값이 나오고, 복약에서 그건 위험한 답이다\n- 회피 목록은 conversation_preferences 에서 결정적으로 읽는다. 확률적 회상은\n  용납되지 않는다 — 돌아가신 배우자를 살아있는 것처럼 꺼내는 것이 최악의 실패다\n- top-k 는 범위 밖이면 거절이 아니라 clamp. 로봇이 부하에서 스스로 낮추는 것이\n  설계된 성능 저하 경로이므로 400 이면 저하가 실패한 턴이 된다\n- 오늘 상태는 app_user.time_zone 기준 로컬 날짜로 조회한다. UTC 로 계산하면\n  자정 근처 활동이 엉뚱한 날로 넘어간다\n- 돌봄 기록 동의는 카테고리별로 확인한다. 복약 알림에 동의한 것이 일정을\n  읽어줘도 된다는 뜻은 아니다\n- 임계치는 전부 ContextAssemblyProperties 로 뺐다. 함수 본문에 박지 않는다\n\n## docs 프로파일 수정 (같은 PR 에 포함한 이유)\n\napplication-docs.yml 이 DataSource·JPA 자동설정을 제외하고 있었다. 컨트롤러가\n/api/health 하나일 때는 문제가 없었지만, 문서화되는 엔드포인트는 결국 서비스를\n쓰고 서비스는 리포지토리를 쓴다. 그래서 새 컨트롤러마다 이 프로파일이\n\"No qualifying bean of type ...Repository\" 로 깨진다.\n\n이 프로파일의 목적은 API 문서가 유효함을 증명하는 것이지 앱에 영속 계층이\n없음을 주장하는 것이 아니므로, 인메모리 H2 로 전체 컨텍스트를 띄우게 바꿨다.\napplication-datajpa.yml 이 이미 쓰는 방식과 같다.\n\n## 알아둘 함정 하나\n\n포트의 기본 구현에 @ConditionalOnMissingBean 을 쓰지 않았다. 이 애노테이션은\n자동설정 안에서만 예측 가능하게 동작하고, 스캔되는 @Component 에 붙이면 빈이\n아예 안 만들어질 수 있다(실제로 처음에 그렇게 깨졌다). 218 의 실제 구현은\n@Primary 를 달거나 이 클래스를 지우면 된다.\n\n검증\n- 신규 테스트 18건, 실제 PostgreSQL 에서 통과 (embedded-postgres, 201 에서 도입)\n- 백엔드 전체 106 tests, 0 failures\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "5d59e70155a2d35dcbe5097a3754cf3443629791"
+    ],
+    "short_id": "ac64a047",
+    "title": "[BE](api) S15P11E102-203 대화 문맥 조립 API",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ac64a047c82907b47b26c2f5181d414f47aa5945"
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-22T21:36:50.429+09:00",
+  "description": "## 📌 작업 내용\n\n- 1차 MVP 범위의 물리 ERD를 설계하고 데이터베이스 문서를 작성했습니다.\n- 귀가 환영 시나리오를 기준으로 MQTT, OpenAPI 및 데이터 저장 규칙을 일관되게 정비했습니다.\n\n## 🔍 주요 변경 사항\n\n- PostgreSQL 및 pgvector 기반 8개 핵심 테이블의 컬럼, 관계, 제약조건, 인덱스 설계\n- 사용자·가구·로봇·인물·시나리오·이벤트·명령·AI 결과 데이터 모델 정의\n- 내부 식별자는 UUID, 외부 이벤트 및 요청 식별자는 불투명 문자열로 구분\n- 귀가 환영 시나리오의 상태 전이, 멱등성, JSONB 저장 및 데이터 정합성 규칙 명시\n- MQTT 토픽 규약과 Vision/Voice AI OpenAPI의 `scenarioId` 형식 및 예시 정비\n- 데이터베이스 문서 README에 MVP ERD 문서 진입점 추가\n\n## 🧪 테스트 내용\n\n- [x] 로컬 문서 및 계약 정합성 검사 완료\n- [x] OpenAPI YAML 3개 파일 파싱 확인\n- [x] Mermaid ERD 및 다이어그램 파싱 확인\n- [ ] 기존 기능 정상 동작 확인\n- [ ] 빌드 성공 확인\n\n## 📷 스크린샷\n\n<!-- 화면 변경 사항이 없어 첨부하지 않았습니다. -->\n\n## ✅ 리뷰 요청 사항\n\n- 8개 테이블의 책임 분리와 테이블 간 관계가 MVP 범위에 적절한지 확인 부탁드립니다.\n- 내부 UUID와 외부 이벤트·요청 ID의 식별자 정책이 서비스 간 연동에 적합한지 확인 부탁드립니다.\n- 시나리오 상태 전이, 멱등성 제약 및 부분 유니크 인덱스 설계를 중점적으로 검토 부탁드립니다.\n- MQTT 및 OpenAPI 계약과 ERD의 필드 의미가 일관되는지 확인 부탁드립니다.\n\n## 📝 참고 사항\n\n- 이번 MR은 설계 문서와 정적 API 계약을 정비하는 작업입니다.\n- JPA Entity, Flyway DDL 및 실제 애플리케이션 코드는 포함하지 않았습니다.\n- 런타임 코드 변경이 없어 애플리케이션 빌드와 기능 테스트는 수행하지 않았습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 907402,
+  "iid": 40,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::common",
+    "type::docs"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "d45dc447b0c6bc43edeadd3120e9df7348846f45",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-23T12:43:27.125+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-22T21:36:52.132+09:00",
+  "project_id": 1373900,
+  "reference": "!40",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!40",
+    "relative": "!40",
+    "short": "!40"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "e3aba3a92f72380919c76260a702990c25a619b1",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-84-db-erd-구조-결정-및-작성",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "a09957edae1dfd90ff9abfed07c004e7a0ae41b4",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 5
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[DB](erd) S15P11E102-84 1차 ERD 및 연계 계약 정비",
+  "updated_at": "2026-07-23T12:43:27.444+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/40",
+  "work_in_progress": false
+}

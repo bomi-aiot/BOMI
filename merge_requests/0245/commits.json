@@ -1,0 +1,552 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T11:25:35.000+09:00",
+    "committed_date": "2026-08-06T11:25:35.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T11:25:35.000+09:00",
+    "extended_trailers": {},
+    "id": "a8623ab3b807268a74789cb0d54d56e65be7721e",
+    "message": "Merge fe-main into main for code integration\n",
+    "parent_ids": [
+      "3e34bc82645b0f4244bc230d7d25e20762d924d1",
+      "3ed50007b4cd4056c77534dc72783cf9118fa0dd"
+    ],
+    "short_id": "a8623ab3",
+    "title": "Merge fe-main into main for code integration",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a8623ab3b807268a74789cb0d54d56e65be7721e"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-06T09:13:19.000+09:00",
+    "committed_date": "2026-08-06T09:13:19.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-06T09:13:19.000+09:00",
+    "extended_trailers": {},
+    "id": "3ed50007b4cd4056c77534dc72783cf9118fa0dd",
+    "message": "Merge branch 'fe-develop' into 'fe-main'\n\ncdci\n\nSee merge request s15-webmobile3-sub1/S15P11E102!236",
+    "parent_ids": [
+      "9c4e17bbf2d0c58459ea332692236c0bac42f07b",
+      "daea5f1e322dd56f6d4077f0daf4c7a150d73d5a"
+    ],
+    "short_id": "3ed50007",
+    "title": "Merge branch 'fe-develop' into 'fe-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3ed50007b4cd4056c77534dc72783cf9118fa0dd"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-06T08:43:19.000+09:00",
+    "committed_date": "2026-08-06T08:43:19.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-06T08:43:19.000+09:00",
+    "extended_trailers": {},
+    "id": "daea5f1e322dd56f6d4077f0daf4c7a150d73d5a",
+    "message": "Merge branch 'fe/feat/S15P11E102-339-dashboard-ui' into 'fe-develop'\n\nfeat: 보호자 웹 IA와 안전한 대시보드 전면 개편\n\nSee merge request s15-webmobile3-sub1/S15P11E102!233",
+    "parent_ids": [
+      "99157dda61e28f2c253de832425e831313caf1c1",
+      "ebb70cd09d171a2cef60f92f620e7d7b1b37b819"
+    ],
+    "short_id": "daea5f1e",
+    "title": "Merge branch 'fe/feat/S15P11E102-339-dashboard-ui' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/daea5f1e322dd56f6d4077f0daf4c7a150d73d5a"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-06T08:41:17.000+09:00",
+    "committed_date": "2026-08-06T08:41:17.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-06T08:41:17.000+09:00",
+    "extended_trailers": {},
+    "id": "ebb70cd09d171a2cef60f92f620e7d7b1b37b819",
+    "message": "feat: 보호자 웹 IA와 안전한 대시보드 전면 개편\n",
+    "parent_ids": [
+      "99157dda61e28f2c253de832425e831313caf1c1"
+    ],
+    "short_id": "ebb70cd0",
+    "title": "feat: 보호자 웹 IA와 안전한 대시보드 전면 개편",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ebb70cd09d171a2cef60f92f620e7d7b1b37b819"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T23:15:46.000+09:00",
+    "committed_date": "2026-08-02T23:15:46.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T23:15:46.000+09:00",
+    "extended_trailers": {},
+    "id": "9c4e17bbf2d0c58459ea332692236c0bac42f07b",
+    "message": "Merge branch 'fe-develop' into 'fe-main'\n\ncdci를 위한 머지\n\nSee merge request s15-webmobile3-sub1/S15P11E102!147",
+    "parent_ids": [
+      "5ab281f3c6a89a1f50fd332c3bbe4ac1858af250",
+      "99157dda61e28f2c253de832425e831313caf1c1"
+    ],
+    "short_id": "9c4e17bb",
+    "title": "Merge branch 'fe-develop' into 'fe-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9c4e17bbf2d0c58459ea332692236c0bac42f07b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T23:15:07.000+09:00",
+    "committed_date": "2026-08-02T23:15:07.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T23:15:07.000+09:00",
+    "extended_trailers": {},
+    "id": "99157dda61e28f2c253de832425e831313caf1c1",
+    "message": "Merge branch 'fe/feat/S15P11E102-229-ui-cleanup' into 'fe-develop'\n\nrefactor: 미구현·목업 기능 UI 숨김 (사이드바·대화정보 읽기전용·복약 토글)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!144",
+    "parent_ids": [
+      "85ae0c85489fdf5dcf68a0b9f0e65c9e712c08c0",
+      "450b05df1d9db145d8cc67d436b2d17c1de62d09"
+    ],
+    "short_id": "99157dda",
+    "title": "Merge branch 'fe/feat/S15P11E102-229-ui-cleanup' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/99157dda61e28f2c253de832425e831313caf1c1"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T23:15:07.000+09:00",
+    "committed_date": "2026-08-02T23:15:07.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T23:15:07.000+09:00",
+    "extended_trailers": {},
+    "id": "450b05df1d9db145d8cc67d436b2d17c1de62d09",
+    "message": "refactor: 미구현·목업 기능 UI 숨김 (사이드바·대화정보 읽기전용·복약 토글)\n",
+    "parent_ids": [
+      "85ae0c85489fdf5dcf68a0b9f0e65c9e712c08c0"
+    ],
+    "short_id": "450b05df",
+    "title": "refactor: 미구현·목업 기능 UI 숨김 (사이드바·대화정보 읽기전용·복약 토글)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/450b05df1d9db145d8cc67d436b2d17c1de62d09"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T23:00:23.000+09:00",
+    "committed_date": "2026-08-02T23:00:23.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T23:00:23.000+09:00",
+    "extended_trailers": {},
+    "id": "5ab281f3c6a89a1f50fd332c3bbe4ac1858af250",
+    "message": "Merge branch 'fe-develop' into 'fe-main'\n\n[FE](feat) S15P11E102-87 보호자용 어르신 관리 대시보드 MVP 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!142",
+    "parent_ids": [
+      "95f0d82e6199579c9cb0ffe99f46f3d3dc0b06e5",
+      "85ae0c85489fdf5dcf68a0b9f0e65c9e712c08c0"
+    ],
+    "short_id": "5ab281f3",
+    "title": "Merge branch 'fe-develop' into 'fe-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5ab281f3c6a89a1f50fd332c3bbe4ac1858af250"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T22:58:57.000+09:00",
+    "committed_date": "2026-08-02T22:58:57.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T22:58:57.000+09:00",
+    "extended_trailers": {},
+    "id": "85ae0c85489fdf5dcf68a0b9f0e65c9e712c08c0",
+    "message": "Merge branch 'fe/feat/S15P11E102-229-ui-cleanup' into 'fe-develop'\n\n[FE] S15P11E102-229 미구현·목업 UI 정리 + 어르신 프로필·대화정보 실연동\n\nSee merge request s15-webmobile3-sub1/S15P11E102!139",
+    "parent_ids": [
+      "7b70d4a6858bd5fb26f550339febaa51ef48e2c6",
+      "b57035c6d47d2d3304aa85644ebe7e92779f138e"
+    ],
+    "short_id": "85ae0c85",
+    "title": "Merge branch 'fe/feat/S15P11E102-229-ui-cleanup' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/85ae0c85489fdf5dcf68a0b9f0e65c9e712c08c0"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T22:58:56.000+09:00",
+    "committed_date": "2026-08-02T22:58:56.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T22:58:56.000+09:00",
+    "extended_trailers": {},
+    "id": "b57035c6d47d2d3304aa85644ebe7e92779f138e",
+    "message": "[FE] S15P11E102-229 미구현·목업 UI 정리 + 어르신 프로필·대화정보 실연동\n",
+    "parent_ids": [
+      "7b70d4a6858bd5fb26f550339febaa51ef48e2c6"
+    ],
+    "short_id": "b57035c6",
+    "title": "[FE] S15P11E102-229 미구현·목업 UI 정리 + 어르신 프로필·대화정보 실연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b57035c6d47d2d3304aa85644ebe7e92779f138e"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T15:01:52.000+09:00",
+    "committed_date": "2026-08-02T15:01:52.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T15:01:52.000+09:00",
+    "extended_trailers": {},
+    "id": "95f0d82e6199579c9cb0ffe99f46f3d3dc0b06e5",
+    "message": "Merge branch 'fe-develop' into 'fe-main'\n\n[FE] S15P11E102-224 나머지 화면 실서버 연동 배포\n\nSee merge request s15-webmobile3-sub1/S15P11E102!129",
+    "parent_ids": [
+      "3177624fa320e6a36542f98327e0644eeec61426",
+      "7b70d4a6858bd5fb26f550339febaa51ef48e2c6"
+    ],
+    "short_id": "95f0d82e",
+    "title": "Merge branch 'fe-develop' into 'fe-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/95f0d82e6199579c9cb0ffe99f46f3d3dc0b06e5"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T15:00:47.000+09:00",
+    "committed_date": "2026-08-02T15:00:47.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T15:00:47.000+09:00",
+    "extended_trailers": {},
+    "id": "7b70d4a6858bd5fb26f550339febaa51ef48e2c6",
+    "message": "Merge branch 'fe/feat/S15P11E102-224-care-records-connect' into 'fe-develop'\n\n[FE] S15P11E102-224 나머지 화면 실서버 연동 (일정·복약·기억)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!123",
+    "parent_ids": [
+      "47fa8495e7e9edfe8472311a0738760b7d22f721",
+      "fdc1f46b51d541bb167f89cb00266d58f5e2ff78"
+    ],
+    "short_id": "7b70d4a6",
+    "title": "Merge branch 'fe/feat/S15P11E102-224-care-records-connect' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7b70d4a6858bd5fb26f550339febaa51ef48e2c6"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T15:00:47.000+09:00",
+    "committed_date": "2026-08-02T15:00:47.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T15:00:47.000+09:00",
+    "extended_trailers": {},
+    "id": "fdc1f46b51d541bb167f89cb00266d58f5e2ff78",
+    "message": "[FE] S15P11E102-224 나머지 화면 실서버 연동 (일정·복약·기억)\n",
+    "parent_ids": [
+      "47fa8495e7e9edfe8472311a0738760b7d22f721"
+    ],
+    "short_id": "fdc1f46b",
+    "title": "[FE] S15P11E102-224 나머지 화면 실서버 연동 (일정·복약·기억)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fdc1f46b51d541bb167f89cb00266d58f5e2ff78"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-01T17:06:36.000+09:00",
+    "committed_date": "2026-08-01T17:06:36.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-01T17:06:36.000+09:00",
+    "extended_trailers": {},
+    "id": "3177624fa320e6a36542f98327e0644eeec61426",
+    "message": "Merge branch 'fe-develop' into 'fe-main'\n\n[FE Release] P0 화면 실서버 연동 배포 (S15P11E102-219)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!116",
+    "parent_ids": [
+      "4ae968a3245424d8b67126ce53f7ef8f5b1dc67b",
+      "47fa8495e7e9edfe8472311a0738760b7d22f721"
+    ],
+    "short_id": "3177624f",
+    "title": "Merge branch 'fe-develop' into 'fe-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3177624fa320e6a36542f98327e0644eeec61426"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-01T17:05:39.000+09:00",
+    "committed_date": "2026-08-01T17:05:39.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-01T17:05:39.000+09:00",
+    "extended_trailers": {},
+    "id": "47fa8495e7e9edfe8472311a0738760b7d22f721",
+    "message": "Merge branch 'fe/feat/S15P11E102-219-p0-mock-escape' into 'fe-develop'\n\n[FE] S15P11E102-219 P0 화면 mock 탈출 + 실서버 연동\n\nSee merge request s15-webmobile3-sub1/S15P11E102!115",
+    "parent_ids": [
+      "6f46ea90a0083d733636d66ef639fb9e29e9ce4c",
+      "233fab16529bb8571f9b7ac5bdc914e22b2355ca"
+    ],
+    "short_id": "47fa8495",
+    "title": "Merge branch 'fe/feat/S15P11E102-219-p0-mock-escape' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/47fa8495e7e9edfe8472311a0738760b7d22f721"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-01T17:05:39.000+09:00",
+    "committed_date": "2026-08-01T17:05:39.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-01T17:05:39.000+09:00",
+    "extended_trailers": {},
+    "id": "233fab16529bb8571f9b7ac5bdc914e22b2355ca",
+    "message": "[FE] S15P11E102-219 P0 화면 mock 탈출 + 실서버 연동\n",
+    "parent_ids": [
+      "6f46ea90a0083d733636d66ef639fb9e29e9ce4c"
+    ],
+    "short_id": "233fab16",
+    "title": "[FE] S15P11E102-219 P0 화면 mock 탈출 + 실서버 연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/233fab16529bb8571f9b7ac5bdc914e22b2355ca"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-23T15:36:06.000+09:00",
+    "committed_date": "2026-07-23T15:36:06.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-23T15:36:06.000+09:00",
+    "extended_trailers": {},
+    "id": "4ae968a3245424d8b67126ce53f7ef8f5b1dc67b",
+    "message": "Merge branch 'fe-develop' into 'fe-main'\n\n[FE](보호자 대시보드) S15P11E102-87 어르신 관리 대시보드 MVP 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!48",
+    "parent_ids": [
+      "846666c713dd7c7119811f7e29e8a0008f0783eb",
+      "6f46ea90a0083d733636d66ef639fb9e29e9ce4c"
+    ],
+    "short_id": "4ae968a3",
+    "title": "Merge branch 'fe-develop' into 'fe-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4ae968a3245424d8b67126ce53f7ef8f5b1dc67b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-23T15:35:42.000+09:00",
+    "committed_date": "2026-07-23T15:35:42.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-23T15:35:42.000+09:00",
+    "extended_trailers": {},
+    "id": "6f46ea90a0083d733636d66ef639fb9e29e9ce4c",
+    "message": "Merge branch 'fe/feat/S15P11E102-87-guardian-dashboard-mvp' into 'fe-develop'\n\n[FE](브랜치 동기화) S15P11E102-87 fe-main 운영 배포 이력 동기화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!49",
+    "parent_ids": [
+      "384e3bb66a733657ad8a1746dc4b0cf2393ba113",
+      "bedf41d1c046b323a07e9a7458eb37d1ffea388f"
+    ],
+    "short_id": "6f46ea90",
+    "title": "Merge branch 'fe/feat/S15P11E102-87-guardian-dashboard-mvp' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6f46ea90a0083d733636d66ef639fb9e29e9ce4c"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-23T15:29:59.000+09:00",
+    "committed_date": "2026-07-23T15:29:59.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-23T15:29:59.000+09:00",
+    "extended_trailers": {},
+    "id": "384e3bb66a733657ad8a1746dc4b0cf2393ba113",
+    "message": "Merge branch 'fe/feat/S15P11E102-87-guardian-dashboard-mvp' into 'fe-develop'\n\n[FE](브랜치 동기화) S15P11E102-87 fe-main 운영 배포 이력 동기화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!47",
+    "parent_ids": [
+      "2ee952758376864f63d519a6d1a31b88d747518b",
+      "4433bb7c1f3341c73dd136da3f212d3f2aca77d5"
+    ],
+    "short_id": "384e3bb6",
+    "title": "Merge branch 'fe/feat/S15P11E102-87-guardian-dashboard-mvp' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/384e3bb66a733657ad8a1746dc4b0cf2393ba113"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-23T15:29:59.000+09:00",
+    "committed_date": "2026-07-23T15:29:59.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-23T15:29:59.000+09:00",
+    "extended_trailers": {},
+    "id": "4433bb7c1f3341c73dd136da3f212d3f2aca77d5",
+    "message": "[FE](브랜치 동기화) S15P11E102-87 fe-main 운영 배포 이력 동기화\n",
+    "parent_ids": [
+      "2ee952758376864f63d519a6d1a31b88d747518b"
+    ],
+    "short_id": "4433bb7c",
+    "title": "[FE](브랜치 동기화) S15P11E102-87 fe-main 운영 배포 이력 동기화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4433bb7c1f3341c73dd136da3f212d3f2aca77d5"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-23T15:22:42.000+09:00",
+    "committed_date": "2026-07-23T15:22:42.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-23T15:22:42.000+09:00",
+    "extended_trailers": {},
+    "id": "bedf41d1c046b323a07e9a7458eb37d1ffea388f",
+    "message": "chore(fe): fe-main 운영 배포 이력 동기화\n",
+    "parent_ids": [
+      "2ee952758376864f63d519a6d1a31b88d747518b",
+      "846666c713dd7c7119811f7e29e8a0008f0783eb"
+    ],
+    "short_id": "bedf41d1",
+    "title": "chore(fe): fe-main 운영 배포 이력 동기화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bedf41d1c046b323a07e9a7458eb37d1ffea388f"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-23T15:04:20.000+09:00",
+    "committed_date": "2026-07-23T15:04:20.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-23T15:04:20.000+09:00",
+    "extended_trailers": {},
+    "id": "2ee952758376864f63d519a6d1a31b88d747518b",
+    "message": "Merge branch 'fe/feat/S15P11E102-87-guardian-dashboard-mvp' into 'fe-develop'\n\nfeat: 보호자용 어르신 관리 대시보드 MVP 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!45",
+    "parent_ids": [
+      "42a395645687fb73a75befa372e7a6534aa4e151",
+      "3a0908ee398f4691147d149a3ead414a5a72a791"
+    ],
+    "short_id": "2ee95275",
+    "title": "Merge branch 'fe/feat/S15P11E102-87-guardian-dashboard-mvp' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2ee952758376864f63d519a6d1a31b88d747518b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-23T14:54:39.000+09:00",
+    "committed_date": "2026-07-23T14:54:39.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-23T14:54:39.000+09:00",
+    "extended_trailers": {},
+    "id": "3a0908ee398f4691147d149a3ead414a5a72a791",
+    "message": "feat: 보호자용 어르신 관리 대시보드 MVP 구현\n",
+    "parent_ids": [
+      "42a395645687fb73a75befa372e7a6534aa4e151"
+    ],
+    "short_id": "3a0908ee",
+    "title": "feat: 보호자용 어르신 관리 대시보드 MVP 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3a0908ee398f4691147d149a3ead414a5a72a791"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-20T23:37:32.000+09:00",
+    "committed_date": "2026-07-20T23:37:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-20T23:37:32.000+09:00",
+    "extended_trailers": {},
+    "id": "846666c713dd7c7119811f7e29e8a0008f0783eb",
+    "message": "Merge branch 'fe-develop' into 'fe-main'\n\n[S15P11E102-61] Frontend 운영 자동 배포 Pipeline 적용\n\nSee merge request s15-webmobile3-sub1/S15P11E102!15",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+      "10fed4d2f58fe1eef4350a0fdb7e5e0753cff1ae"
+    ],
+    "short_id": "846666c7",
+    "title": "Merge branch 'fe-develop' into 'fe-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/846666c713dd7c7119811f7e29e8a0008f0783eb"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-20T23:37:32.000+09:00",
+    "committed_date": "2026-07-20T23:37:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-20T23:37:32.000+09:00",
+    "extended_trailers": {},
+    "id": "10fed4d2f58fe1eef4350a0fdb7e5e0753cff1ae",
+    "message": "[S15P11E102-61] Frontend 운영 자동 배포 Pipeline 적용\n",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+    ],
+    "short_id": "10fed4d2",
+    "title": "[S15P11E102-61] Frontend 운영 자동 배포 Pipeline 적용",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/10fed4d2f58fe1eef4350a0fdb7e5e0753cff1ae"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-20T17:16:31.000+09:00",
+    "committed_date": "2026-07-20T17:16:31.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-20T17:16:31.000+09:00",
+    "extended_trailers": {},
+    "id": "42a395645687fb73a75befa372e7a6534aa4e151",
+    "message": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'fe-develop'\n\n[S15P11E102-61] Frontend 운영 배포 Pipeline 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!11",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+      "17706defd6cb5761607022fe68d567dfa21786b5"
+    ],
+    "short_id": "42a39564",
+    "title": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/42a395645687fb73a75befa372e7a6534aa4e151"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T16:59:57.000+09:00",
+    "committed_date": "2026-07-20T16:59:57.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T16:59:57.000+09:00",
+    "extended_trailers": {},
+    "id": "17706defd6cb5761607022fe68d567dfa21786b5",
+    "message": "fix(infra): [S15P11E102-61] Robot 검증 캐시 경로 분리\n",
+    "parent_ids": [
+      "c62d3f6ee77f4226b67e01e093b0b88bd23d3018"
+    ],
+    "short_id": "17706def",
+    "title": "fix(infra): [S15P11E102-61] Robot 검증 캐시 경로 분리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/17706defd6cb5761607022fe68d567dfa21786b5"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T16:57:29.000+09:00",
+    "committed_date": "2026-07-20T16:57:29.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T16:57:29.000+09:00",
+    "extended_trailers": {},
+    "id": "c62d3f6ee77f4226b67e01e093b0b88bd23d3018",
+    "message": "feat(infra): [S15P11E102-61] 영역별 Jenkins Pipeline 분리\n",
+    "parent_ids": [
+      "8e48acf22aef73753f3aff593fb85b254fdd9ed6"
+    ],
+    "short_id": "c62d3f6e",
+    "title": "feat(infra): [S15P11E102-61] 영역별 Jenkins Pipeline 분리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c62d3f6ee77f4226b67e01e093b0b88bd23d3018"
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-06T04:00:12.755+09:00",
+  "description": "## 📌 작업 내용\n\n- LangGraph 기반 대화에서 세션 상태, 지역 문맥, 기억 프라이버시, RAG 실행 결과가 실제 대화 턴과 최종 프롬프트까지 이어지도록 정리했습니다.\n- 단순 의존성 여부가 아니라 런타임 호출 순서와 E2E 연결을 기준으로 현재 구조를 감사하고 설계·검증 문서를 최신화했습니다.\n- 실제 backend HTTP client를 사용하는 교차 모듈 RAG E2E 드라이버를 추가했습니다.\n\n## 🔍 주요 변경 사항\n\n- 세션 FSM과 발화 수명을 명시해 barge-in, 재큐된 나머지 발화, 정상 종료 후 새 웨이크워드 시작을 구분했습니다.\n- 지역 문맥 슬롯과 정정 우선순위를 추가해 “거기”, 후속 날씨·의료 질문이 실제 조회 위치로 이어지게 했습니다.\n- 프로필의 대화 선호·만성 통증·주소 폴백을 프롬프트에 반영하고, “기억하지 마” 요청이 봉인·대기 기억 삭제로 연결되게 했습니다.\n- LangGraph 순서를 `classify_intent → context_read`로 정렬해 정보 질문에서 `includeDocuments=true`가 backend 요청 전에 결정되게 했습니다.\n- backend의 `availability`와 요청별 `retrieval`을 구분해 semantic/document 요청·성공·폴백 사유·hit·단계별 지연을 state, 로그, 프롬프트까지 보존했습니다.\n- 8GB 장치에서 732MB·6초대 cold start가 측정된 SentenceTransformer 라우터를 런타임에서 제거하고, 평가 도구로만 남겼습니다.\n- 실제 `BackendContextClient`, `BackendConversationClient`, `BackendFactClient`를 호출하는 교차 E2E 드라이버를 추가했습니다.\n- 현재 상태 감사, 목표 아키텍처, 구현 계획, 운영 검증 문서를 코드와 맞췄습니다.\n\n## 🧪 테스트 내용\n\n- [x] 로컬 테스트 완료 — `python -m pytest -m \"not integration and not manual\" -q`: **712 passed**\n- [x] 정적 검사 완료 — `python -m ruff check src tests evals`: **All checks passed**\n- [x] backend 연계 검증 — BE 통합 테스트에서 AI HTTP → Spring → PostgreSQL/Qdrant → 프롬프트 → 다음 턴 회상 **1 passed**\n- [x] 기존 대화·안전·기억·날씨/의료 조회 회귀 포함 전체 무료 테스트 통과\n- [ ] 실제 생성 LLM·TTS·현장 마이크/스피커·MQTT E2E는 미실행\n- [ ] 실제 Upstage API 호출은 승인·비밀값·과금 경계로 미실행\n\n## 📷 스크린샷\n\n- UI 변경이 없어 해당 없음\n\n## ✅ 리뷰 요청 사항\n\n- `classify_intent → context_read` 순서 변경이 기존 체크포인트와 반응형 턴에서 안전한지 확인 부탁드립니다.\n- 문맥 슬롯의 수명·정정 우선순위와 기억 삭제 요청이 장기 기억을 과도하게 유지하지 않는지 확인 부탁드립니다.\n- retrieval 실패 시 모델이 과거 사실을 모두 검색한 것처럼 단정하지 않도록 프롬프트 경고가 충분한지 확인 부탁드립니다.\n- BE의 요청별 retrieval 계약과 함께 검토 부탁드립니다.\n\n## 📝 참고 사항\n\n- 대상 브랜치: `ai-develop`\n- LangGraph는 기본 대화 런타임에서 실제 사용되며, LangChain은 직접 의존성·import·호출 경로가 없어 이번 범위에서 도입하지 않았습니다.\n- RAG는 LangChain 체인이 아니라 `LangGraph → backend HTTP → PostgreSQL 권위 후보 → Qdrant 재정렬/키워드 폴백 → 프롬프트` 구조입니다.\n- 의미 검색은 기본 비활성화이며, 문서 코퍼스와 키워드 폴백은 임베딩 없이도 동작합니다.\n- paired BE 변경: `work-be-rag-hardening → be-develop`",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 924020,
+  "iid": 227,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "b84d3133b4c4ffad5564f1680a949ea4bfde566d",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-06T04:01:06.033+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-06T04:00:17.284+09:00",
+  "project_id": 1373900,
+  "reference": "!227",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!227",
+    "relative": "!227",
+    "short": "!227"
+  },
+  "reviewers": [],
+  "sha": "1a1938f3fb66ca03dc4e6cb9dbb9e69bb2288077",
+  "should_remove_source_branch": true,
+  "source_branch": "ai/natural-conversation-wip",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "92fb0c154305d50dcab26dcfcaa1c2399c9d26cc",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 4,
+    "count": 6
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](대화·RAG) 자연스러운 연속 대화와 검색 근거 E2E 연결",
+  "updated_at": "2026-08-06T04:02:33.746+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/227",
+  "work_in_progress": false
+}

@@ -1,0 +1,90 @@
+{
+  "base_commit_sha": "728e05184fd000d7df653c22b9db7be3b109aaf3",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-04T11:29:10.000+09:00",
+      "committed_date": "2026-08-04T11:29:10.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-04T11:29:10.000+09:00",
+      "extended_trailers": {},
+      "id": "c193c6efca238f44b5c8896f0ccde84655dd9e7c",
+      "message": "[IoT] fix: 문 PIR 이벤트 타입을 백엔드 계약에 맞게 수정\n",
+      "parent_ids": [
+        "0515135b292e7db94e913026bf232113d77daad3"
+      ],
+      "short_id": "c193c6ef",
+      "title": "[IoT] fix: 문 PIR 이벤트 타입을 백엔드 계약에 맞게 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c193c6efca238f44b5c8896f0ccde84655dd9e7c"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "givesilverstick",
+      "authored_date": "2026-08-03T23:16:53.000+09:00",
+      "committed_date": "2026-08-03T23:16:53.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "givesilverstick",
+      "created_at": "2026-08-03T23:16:53.000+09:00",
+      "extended_trailers": {},
+      "id": "0515135b292e7db94e913026bf232113d77daad3",
+      "message": "[IoT] test: MQTT 게이트웨이 설정 검사 및 Smoke Test 추가\n",
+      "parent_ids": [
+        "dab1bd8dde16c9749ff47baf649d4573f00674e3"
+      ],
+      "short_id": "0515135b",
+      "title": "[IoT] test: MQTT 게이트웨이 설정 검사 및 Smoke Test 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0515135b292e7db94e913026bf232113d77daad3"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "givesilverstick",
+      "authored_date": "2026-08-03T23:00:01.000+09:00",
+      "committed_date": "2026-08-03T23:00:01.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "givesilverstick",
+      "created_at": "2026-08-03T23:00:01.000+09:00",
+      "extended_trailers": {},
+      "id": "dab1bd8dde16c9749ff47baf649d4573f00674e3",
+      "message": "[IoT] feat: EC2 MQTT Broker Bridge 설정 추가\n",
+      "parent_ids": [
+        "fb8b91c42f1f806bb74448283f7008d6f9129f39"
+      ],
+      "short_id": "dab1bd8d",
+      "title": "[IoT] feat: EC2 MQTT Broker Bridge 설정 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dab1bd8dde16c9749ff47baf649d4573f00674e3"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "givesilverstick",
+      "authored_date": "2026-08-03T22:56:30.000+09:00",
+      "committed_date": "2026-08-03T22:56:30.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "givesilverstick",
+      "created_at": "2026-08-03T22:56:30.000+09:00",
+      "extended_trailers": {},
+      "id": "fb8b91c42f1f806bb74448283f7008d6f9129f39",
+      "message": "[IoT] feat: MQTT 번역기 Docker 실행 환경 추가\n",
+      "parent_ids": [
+        "728e05184fd000d7df653c22b9db7be3b109aaf3"
+      ],
+      "short_id": "fb8b91c4",
+      "title": "[IoT] feat: MQTT 번역기 Docker 실행 환경 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fb8b91c42f1f806bb74448283f7008d6f9129f39"
+    }
+  ],
+  "created_at": "2026-08-04T11:29:15.919+09:00",
+  "diffs": [],
+  "head_commit_sha": "c193c6efca238f44b5c8896f0ccde84655dd9e7c",
+  "id": 2125521,
+  "merge_request_id": 920106,
+  "patch_id_sha": "9cfa60ead3d0b118d977515959eb218f02c4d6db",
+  "real_size": "18",
+  "start_commit_sha": "728e05184fd000d7df653c22b9db7be3b109aaf3",
+  "state": "without_files"
+}

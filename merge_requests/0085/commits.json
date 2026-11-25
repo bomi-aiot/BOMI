@@ -1,0 +1,119 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-28T23:10:36.000+09:00",
+    "committed_date": "2026-07-28T23:10:36.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-28T23:10:36.000+09:00",
+    "extended_trailers": {},
+    "id": "bd6dcba1e1d8410851e0b6eb11a86dad7ffe113d",
+    "message": "Merge branch 'infra/feat/S15P11E102-131-enable-backend-mqtt' into 'be-develop'\n\n[INFRA](MQTT) S15P11E102-131 백엔드 MQTT 브로커 연결 활성화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!84",
+    "parent_ids": [
+      "467a0abf6c450f7d7a2b4601b9c286493f35ef82",
+      "39ee464737940b176bd635a95ea6a969bfb8a082"
+    ],
+    "short_id": "bd6dcba1",
+    "title": "Merge branch 'infra/feat/S15P11E102-131-enable-backend-mqtt' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bd6dcba1e1d8410851e0b6eb11a86dad7ffe113d"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-28T23:10:36.000+09:00",
+    "committed_date": "2026-07-28T23:10:36.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-28T23:10:36.000+09:00",
+    "extended_trailers": {},
+    "id": "39ee464737940b176bd635a95ea6a969bfb8a082",
+    "message": "[INFRA](MQTT) S15P11E102-131 백엔드 MQTT 브로커 연결 활성화\n",
+    "parent_ids": [
+      "467a0abf6c450f7d7a2b4601b9c286493f35ef82"
+    ],
+    "short_id": "39ee4647",
+    "title": "[INFRA](MQTT) S15P11E102-131 백엔드 MQTT 브로커 연결 활성화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/39ee464737940b176bd635a95ea6a969bfb8a082"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-07-28T12:05:20.000+09:00",
+    "committed_date": "2026-07-28T12:05:20.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-07-28T12:05:20.000+09:00",
+    "extended_trailers": {},
+    "id": "467a0abf6c450f7d7a2b4601b9c286493f35ef82",
+    "message": "Merge branch 'S15P11E102-150-be-의료정보-raw데이터-저장용-임시-테이블-3-가지-생성' into 'be-develop'\n\n[BE](DB) S15P11E102-150 의료정보 raw 데이터 별도 DB 적재 스크립트 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!81",
+    "parent_ids": [
+      "96c15eed16996de6a8896122c23b99f2cbbca3a0",
+      "6222031f2b5845bc5cc8bfdc56ec1f765bf42af6"
+    ],
+    "short_id": "467a0abf",
+    "title": "Merge branch 'S15P11E102-150-be-의료정보-raw데이터-저장용-임시-테이블-3-가지-생성' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/467a0abf6c450f7d7a2b4601b9c286493f35ef82"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-07-28T12:05:20.000+09:00",
+    "committed_date": "2026-07-28T12:05:20.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-07-28T12:05:20.000+09:00",
+    "extended_trailers": {},
+    "id": "6222031f2b5845bc5cc8bfdc56ec1f765bf42af6",
+    "message": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 별도 DB 적재 스크립트 추가\n",
+    "parent_ids": [
+      "96c15eed16996de6a8896122c23b99f2cbbca3a0"
+    ],
+    "short_id": "6222031f",
+    "title": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 별도 DB 적재 스크립트 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6222031f2b5845bc5cc8bfdc56ec1f765bf42af6"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-28T11:45:17.000+09:00",
+    "committed_date": "2026-07-28T11:45:17.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-28T11:45:17.000+09:00",
+    "extended_trailers": {},
+    "id": "96c15eed16996de6a8896122c23b99f2cbbca3a0",
+    "message": "Merge branch 'be/chore/S15P11E102-160-flyway-migration' into 'be-develop'\n\n[BE](docs) S15P11E102-160 Flyway 마이그레이션 가이드 문서 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!80",
+    "parent_ids": [
+      "4187a2e2932c59da659927a5d748eaf07c568cc5",
+      "05e9b5b3aec4c444994a90011c75a1a6d7070776"
+    ],
+    "short_id": "96c15eed",
+    "title": "Merge branch 'be/chore/S15P11E102-160-flyway-migration' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/96c15eed16996de6a8896122c23b99f2cbbca3a0"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-28T11:41:12.000+09:00",
+    "committed_date": "2026-07-28T11:41:12.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-28T11:41:12.000+09:00",
+    "extended_trailers": {},
+    "id": "05e9b5b3aec4c444994a90011c75a1a6d7070776",
+    "message": "[BE](docs) S15P11E102-160 Flyway 마이그레이션 가이드 문서 추가\n",
+    "parent_ids": [
+      "98b2139cd231a4ccbe9e5e1211cf45119476fe0d"
+    ],
+    "short_id": "05e9b5b3",
+    "title": "[BE](docs) S15P11E102-160 Flyway 마이그레이션 가이드 문서 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/05e9b5b3aec4c444994a90011c75a1a6d7070776"
+  }
+]

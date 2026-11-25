@@ -1,0 +1,154 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T04:45:53.000+09:00",
+    "committed_date": "2026-08-10T04:45:53.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T04:45:53.000+09:00",
+    "extended_trailers": {},
+    "id": "5d00e1da8ac36680702df7cdfb2f24893e5ec677",
+    "message": "[BE](schema) 김순자 프로필의 빈 칸을 채운다 — 소비처가 조용히 빈손으로 돌고 있었다\n\nV2·V9·V11·V17 로 늘어난 app_user 의 nullable 컬럼 8개를 seed 가 채우지 않아\n김순자 행에서 전부 NULL 이었다. 예외도 경고도 없이 각 소비처가 빈손으로 돈다 —\n나이 줄 누락(computeAge), 날씨 지역 폴백 무효화(weather.extract_city), 루틴\n베이스라인 없음, 병원 안내 출처 없음.\n\nseed-kim-sunja.sql 은 대상 테이블이 하나라도 비어 있지 않으면 통째로 중단하므로,\n이미 김순자 가구가 들어 있는 시연·리허설 DB 에서는 영원히 실행되지 않는다. 그래서\n차이만 메우는 backfill-kim-sunja-profile.sql 을 함께 둔다. UPDATE 대상은 김순자\nUUID 한 행뿐이고 COALESCE 로 감싸 빈 칸만 채우므로 두 번 돌려도 결과가 같다.\n\n값은 김순자 본인의 사실이 아니라 \"모르는 채로 두는 것보다 나은 개발용 기본값\"이다.\n실측·문진 값이 생기면 이 파일을 고쳐 쓴다.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "6ab47b0307966781c8e765564a74e82374c76573"
+    ],
+    "short_id": "5d00e1da",
+    "title": "[BE](schema) 김순자 프로필의 빈 칸을 채운다 — 소비처가 조용히 빈손으로 돌고 있었다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5d00e1da8ac36680702df7cdfb2f24893e5ec677"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T04:45:38.000+09:00",
+    "committed_date": "2026-08-10T04:45:38.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T04:45:38.000+09:00",
+    "extended_trailers": {},
+    "id": "6ab47b0307966781c8e765564a74e82374c76573",
+    "message": "[AI](memory) S15P11E102-392 약속 startsAt 요일 검산 (+393 추출 큐 재시도·포기)\n\n392 — 모델의 산수를 코드가 채점한다\n\n약속의 startsAt 은 로봇 코드가 계산하지 않는다. 추출 프롬프트가 모델에게 기준\n시각을 주고 \"다음 주 화요일\"을 절대 시각으로 직접 계산하게 하고, 로봇은 그 결과를\n재포맷 없이 보내며, 서버의 FactMaterializer 가 그것을 care_record.occurred_at 에\n그대로 넣는다.\n\n그 계산이 비결정적이다. 2026-08-10(월) 운영 DB 실측에서 같은 대화의 같은\n\"다음 주 화요일\"이 8/18(화)과 8/19(수)로 갈렸다. 검증은 \"읽히는 모양인가 / 과거인가\n/ 1년을 넘는가\" 셋뿐이라 하루 밀린 값이 전부 통과한다. APPOINTMENT 는 사람 확인\n없이 자동 반영되는 유일한 CARE_RECORD 이고, care_record 에는 created_at 조차 없어\n나중에 대조할 기준도 없다.\n\n발화 원문에 요일이 하나로 지목돼 있으면, 모델이 준 날짜를 그 요일의 가장 가까운\n발생일로 옮긴다. 가장 가까운 발생일은 7일 주기의 성질상 항상 ±3일 안이므로 이\n규칙은 주를 건너뛸 수 없다 — 주는 모델이 정하고 요일만 코드가 고친다.\n\n세 가지 판단을 함께 담았다.\n  * 채점 기준은 모델이 만든 content 가 아니라 발화 원문이다. content 로 대조하면\n    같은 모델의 답을 같은 모델의 답으로 채점하게 된다.\n  * 판단할 수 없으면 개입하지 않는다 — 요일이 없거나, 둘 이상이거나, 원문을 모를 때.\n  * 검산은 과거·먼 미래 판정 뒤에 둔다. 먼저 옮기면 \"지난 화요일에 갔다 왔어\"의\n    과거 날짜가 스냅으로 미래에 올라타 되살아난다.\n\n393 — 추출 큐 재시도·포기 (별도 세션 작업)\n\n같은 시점에 진행된 393 이 fact_client·ticks 와 그 테스트를 함께 건드려 파일 단위로\n분리되지 않는다. 둘 다 AI 라인(robot/ai_chat/**)이므로 커밋 규율(한 커밋 = 한 라인)은\n지켜지며, 라인 브랜치로의 cherry-pick 도 이 커밋 하나로 끝난다.\n\nruff 통과, pytest 895건 통과.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "d774de21fdffb2fab9d9e1ca5fbf015aff8f5861"
+    ],
+    "short_id": "6ab47b03",
+    "title": "[AI](memory) S15P11E102-392 약속 startsAt 요일 검산 (+393 추출 큐 재시도·포기)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6ab47b0307966781c8e765564a74e82374c76573"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T04:45:14.000+09:00",
+    "committed_date": "2026-08-10T04:45:14.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T04:45:14.000+09:00",
+    "extended_trailers": {},
+    "id": "d774de21fdffb2fab9d9e1ca5fbf015aff8f5861",
+    "message": "[AI](test) 코드를 못 따라간 테스트·문서를 복구한다 — push 게이트를 되살린다\n\npre-push 게이트(ruff + pytest)가 빨간 상태여서 이 브랜치는 push 가 막혀 있었다.\n원인 네 가지는 전부 제품 버그가 아니라 테스트·문서가 코드 변경을 못 따라간 것이다.\n\n웨이크워드 (test_backend_conversation_loop)\n    9e5521e 가 두 테스트의 InterruptibleWake(wakes=) 값을 서로 맞바꿔 넣었다.\n    \"진짜 보미야가 한 번 온다\"를 전제하는 쪽이 wakes=0 이 되어, 첫 wait_for_wake\n    가 곧장 KeyboardInterrupt 를 던지고 루프가 웨이크워드 발행에 닿지도 못했다.\n\n가디언 채널 (test_guardian_channel)\n    가짜 LLM 이 \"8월 2일이에요.\"를 돌려주는데, 그 사이 추가된\n    output.strip_unasked_current_time 이 묻지도 않은 날짜를 통째로 걷어내\n    final_utterance 가 빈 문자열이 됐다. 이 테스트가 보는 것은 '적재가 실패해도\n    대답하는가'이지 날짜 필터가 아니다 — 필터 검증은 output 쪽 테스트의 몫이다.\n\n.env.example (test_project_contract)\n    코드가 읽는데 문서에 없던 5개(SEARCH_AZIMUTH_WINDOW_SEC·INTERVAL_SEC·\n    MIN_AGREEMENT, BEAM_DIRECTION_LEFT_DEG·RIGHT_DEG)를 실제 기본값과 함께 채웠다.\n\n방향 탐색 (test_search_signal)\n    테스트 대역이 옛 API(read_direction_deg)에 머물러 있었다. 그 사이\n    search_signal.py 는 apply_direction_beams·read_speaker_direction_deg 로\n    옮겨갔는데 테스트는 따라가지 않았다. 대역을 현재 API 로 올리고, 백그라운드\n    샘플러의 스레드 타이밍에 기대지 않도록 표본을 직접 채워 결정적으로 만들었다.\n\nruff 2건은 공백 한 줄과 import 순서였다(동작 변화 없음).\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "45fb0ec5a6ff61db884a6249fbc1df1e4c9c11ec"
+    ],
+    "short_id": "d774de21",
+    "title": "[AI](test) 코드를 못 따라간 테스트·문서를 복구한다 — push 게이트를 되살린다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d774de21fdffb2fab9d9e1ca5fbf015aff8f5861"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T02:46:51.000+09:00",
+    "committed_date": "2026-08-10T02:46:51.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T02:46:51.000+09:00",
+    "extended_trailers": {},
+    "id": "45fb0ec5a6ff61db884a6249fbc1df1e4c9c11ec",
+    "message": "[BE] db-viewer 를 젠킨스 배포 경로에 편입\n\ndb-viewer 는 deploy-production.sh 에만 들어 있었고, 실제로 도는 젠킨스 잡\n(bomi-be-production → ci/Jenkinsfile.integration → deploy-backend.sh)에는 없었다.\n\n지금은 호스트에 bomi-db-viewer:local 이미지가 남아 있어 배포가 통과하지만,\n깨끗한 호스트에서는 nginx 의 depends_on(db-viewer: service_healthy)을 만족시킬\n이미지가 없어 배포 전체가 멈춘다. 이미지 태그도 GIT_SHA 로 고정되지 않아\n\"배포된 것이 어느 커밋인지\" 추적이 끊긴다.\n\n빌드·기동·health·401 확인을 operator-console 과 같은 수준으로 맞춘다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "e86cd5d3c886893c9211df41cd50c027e90ef48b"
+    ],
+    "short_id": "45fb0ec5",
+    "title": "[BE] db-viewer 를 젠킨스 배포 경로에 편입",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/45fb0ec5a6ff61db884a6249fbc1df1e4c9c11ec"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T02:36:57.000+09:00",
+    "committed_date": "2026-08-10T02:36:57.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T02:36:57.000+09:00",
+    "extended_trailers": {},
+    "id": "e86cd5d3c886893c9211df41cd50c027e90ef48b",
+    "message": "[BE] (시연 임시) 대화 기억을 보호자에게 공개 - 시연 후 revert\n",
+    "parent_ids": [
+      "8c891d1f7c07b76a36da8fdc96160297f3a55d4b"
+    ],
+    "short_id": "e86cd5d3",
+    "title": "[BE] (시연 임시) 대화 기억을 보호자에게 공개 - 시연 후 revert",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e86cd5d3c886893c9211df41cd50c027e90ef48b"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T02:30:59.000+09:00",
+    "committed_date": "2026-08-10T02:30:59.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T02:30:59.000+09:00",
+    "extended_trailers": {},
+    "id": "8c891d1f7c07b76a36da8fdc96160297f3a55d4b",
+    "message": "[AI] 추출 flush 주기를 600초에서 60초로\n\n실측이 기존 전제(\"어제 이야기가 오늘 기억이 되어도 된다\")를 깼다. 대화 중 큐\n유입이 1.22행/분인데(2026-08-09 두 세션: 18행/14.4분, 41행/33.6분) 배출은\n배치 5행/600초 = 0.5행/분이다. 유입이 2.4배라 큐가 단조 증가하고 세션이 끝나면\n그대로 남는다 — 실제로 49행이 갇힌 채 memory 로 한 건도 가지 못했다.\n'늦게 기억됨'이 아니라 '영영 기억 안 됨'이었다.\n\n60초면 배출 5행/분으로 유입을 앞선다. 총 LLM 호출 수는 늘지 않는다 — 배치 5는\n상한이지 고정비가 아니고 대기 행이 있는 만큼만 부른다.\n\nCONTRACT_TICK_INTERVAL_SEC(온보딩·재질의 600초)은 건드리지 않는다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "cc2e0e5e1d25aeae2311f96952555211bb151fb4"
+    ],
+    "short_id": "8c891d1f",
+    "title": "[AI] 추출 flush 주기를 600초에서 60초로",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8c891d1f7c07b76a36da8fdc96160297f3a55d4b"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T00:26:20.000+09:00",
+    "committed_date": "2026-08-10T00:26:20.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T00:26:20.000+09:00",
+    "extended_trailers": {},
+    "id": "cc2e0e5e1d25aeae2311f96952555211bb151fb4",
+    "message": "[BE] DB 뷰어에 리허설 리셋 버튼 추가\n\n① 시나리오 상태 리셋 — scripts/dev/reset-demo.sql 과 같은 네 문장. 행은 지우지 않는다.\n② 테스트 잔여 삭제 — 미리보기로 행 수를 보여준 뒤에만 삭제 버튼이 나타나는 2단계 확인.\n\n이 DB 에는 FK 가 하나도 없어(실측) 삭제가 연쇄되지도 차단되지도 않는다. 그래서\n부모·자식(conversation·message·summary)을 목록에서 직접 짝지어 지우고, 보호 테이블\n목록을 임포트 시점에 검사한다. 어르신 기억(memory·fact_candidate)과 복약 시드\n(care_record 의 MEDICATION*)는 삭제 대상에서 제외 — 지우면 시연이 불가능해진다.\n\n읽기 전용은 기본값으로 남기고 리셋 호출에만 writable=True 로 연다.\n\n같은 SQL 이 reset-demo.sql 과 여기 두 곳에 있는 것은 도커 빌드 컨텍스트 제약 때문이다.\n복붙은 반드시 갈라지므로 테스트가 두 곳을 대조한다 — 정본을 고치면 테스트가 먼저 깨진다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "f825fef8a4ac458a1c15a28467357e873e5799b5"
+    ],
+    "short_id": "cc2e0e5e",
+    "title": "[BE] DB 뷰어에 리허설 리셋 버튼 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/cc2e0e5e1d25aeae2311f96952555211bb151fb4"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-09T23:24:21.000+09:00",
+    "committed_date": "2026-08-09T23:46:58.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-09T23:46:58.000+09:00",
+    "extended_trailers": {},
+    "id": "f825fef8a4ac458a1c15a28467357e873e5799b5",
+    "message": "[BE] DB 실시간 뷰어 추가 (/db-viewer)\n\n모든 테이블의 모든 컬럼을 가로 스크롤 없이 한 화면에 펼쳐 보는 Streamlit 도구.\ninformation_schema 를 매 새로고침마다 읽으므로 마이그레이션으로 테이블이 늘어도\n앱을 고칠 필요가 없다. 연결은 default_transaction_read_only 로 읽기 전용 고정.\n\noperator-console 과 같은 배선을 따른다 — nginx basic auth + 루프백 전용,\nbackend-net 으로 Postgres 직결(백엔드 API 로는 전체 스키마를 볼 수 없다).\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "041a3f624c88da888786e00d4387b9f33db78a3d"
+    ],
+    "short_id": "f825fef8",
+    "title": "[BE] DB 실시간 뷰어 추가 (/db-viewer)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f825fef8a4ac458a1c15a28467357e873e5799b5"
+  }
+]

@@ -1,0 +1,183 @@
+{
+  "base_commit_sha": "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-04T15:02:24.000+09:00",
+      "committed_date": "2026-08-04T15:02:24.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-04T15:02:24.000+09:00",
+      "extended_trailers": {},
+      "id": "b0ce9177af63bb31c4ca8db5f197219a4a9ec3d6",
+      "message": "[IoT](Raspberry-Pi) refactor: 온습도 센서 source ID에서 일련번호 제거\n",
+      "parent_ids": [
+        "4060abd27a690893ae7d993928e75c8d6e5a4cd5"
+      ],
+      "short_id": "b0ce9177",
+      "title": "[IoT](Raspberry-Pi) refactor: 온습도 센서 source ID에서 일련번호 제거",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b0ce9177af63bb31c4ca8db5f197219a4a9ec3d6"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-04T12:28:13.000+09:00",
+      "committed_date": "2026-08-04T12:28:13.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-04T12:28:13.000+09:00",
+      "extended_trailers": {},
+      "id": "4060abd27a690893ae7d993928e75c8d6e5a4cd5",
+      "message": "[IoT](Raspberry Pi) feat: DHT11 온습도 MQTT 이벤트 발행기 추가\n",
+      "parent_ids": [
+        "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5"
+      ],
+      "short_id": "4060abd2",
+      "title": "[IoT](Raspberry Pi) feat: DHT11 온습도 MQTT 이벤트 발행기 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4060abd27a690893ae7d993928e75c8d6e5a4cd5"
+    }
+  ],
+  "created_at": "2026-08-04T15:02:30.149+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,16 @@\n+[Unit]\n+Description=Bomi DHT11 ambient MQTT publisher\n+After=network-online.target docker.service\n+Wants=network-online.target\n+\n+[Service]\n+Type=simple\n+User=pi\n+WorkingDirectory=/opt/bomi/iot/raspberry-pi/translator\n+EnvironmentFile=/opt/bomi/iot/raspberry-pi/translator/config/dht11.env\n+ExecStart=/opt/bomi/iot/.venv/bin/python dht11_main.py\n+Restart=on-failure\n+RestartSec=5\n+\n+[Install]\n+WantedBy=multi-user.target\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "iot/raspberry-pi/translator/config/bomi-dht11.service",
+      "old_path": "iot/raspberry-pi/translator/config/bomi-dht11.service",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -37,8 +37,8 @@ sensors:\n     #   ※ PRESENCE_DETECTED는 방향 판정 결과용 예약어라 직접 발행하지 않는다.\n \n   # 온습도 센서를 붙일 때 예시 (선택)\n-  # - friendly_name: living-room-ambient-01\n-  #   source_id: living-room-ambient-01\n+  # - friendly_name: living-room-ambient\n+  #   source_id: living-room-ambient\n   #   kind: ambient\n   #   location: LIVING_ROOM\n   #   # temperature/humidity -> type=AMBIENT_ENVIRONMENT_OBSERVED\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "iot/raspberry-pi/translator/config/device.example.yaml",
+      "old_path": "iot/raspberry-pi/translator/config/device.example.yaml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,9 @@\n+# DHT11 OUT은 물리 핀 7번(BCM GPIO4)에 고정되어 있다.\n+SENSOR_ID=living-room-ambient\n+LOCATION=LIVING_ROOM\n+READ_INTERVAL_SECONDS=30\n+MQTT_HOST=localhost\n+MQTT_PORT=1883\n+MQTT_QOS=1\n+# MQTT_USERNAME=\n+# MQTT_PASSWORD=\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "iot/raspberry-pi/translator/config/dht11.env.example",
+      "old_path": "iot/raspberry-pi/translator/config/dht11.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,50 @@\n+import json\n+from datetime import datetime, timezone\n+\n+from ambient_publisher import AmbientPublisher\n+\n+\n+def _now() -> datetime:\n+    return datetime(2026, 8, 4, 12, 0, tzinfo=timezone.utc)\n+\n+\n+def test_valid_observation_publishes_contract_event() -> None:\n+    published = []\n+    publisher = AmbientPublisher(\n+        \"living-room-ambient\",\n+        \"LIVING_ROOM\",\n+        lambda topic, payload: published.append((topic, payload)),\n+        now=_now,\n+    )\n+\n+    assert publisher.publish_observation(26, 58) is True\n+    assert len(published) == 1\n+    topic, raw = published[0]\n+    event = json.loads(raw)\n+    assert topic == \"bomi/v1/iot/living-room-ambient/events\"\n+    assert event[\"type\"] == \"AMBIENT_ENVIRONMENT_OBSERVED\"\n+    assert event[\"sourceId\"] == \"living-room-ambient\"\n+    assert event[\"occurredAt\"] == \"2026-08-04T12:00:00+00:00\"\n+    assert event[\"payload\"] == {\n+        \"location\": \"LIVING_ROOM\",\n+        \"temperature\": 26.0,\n+        \"humidity\": 58.0,\n+    }\n+\n+\n+def test_invalid_observations_are_not_published() -> None:\n+    published = []\n+    publisher = AmbientPublisher(\"ambient-01\", \"LIVING_ROOM\", lambda *args: published.append(args))\n+\n+    for temperature, humidity in [\n+        (float(\"nan\"), 50),\n+        (25, float(\"inf\")),\n+        (-1, 50),\n+        (51, 50),\n+        (25, 19),\n+        (25, 91),\n+        (True, 50),\n+    ]:\n+        assert publisher.publish_observation(temperature, humidity) is False\n+\n+    assert published == []\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "iot/raspberry-pi/translator/tests/test_ambient_publisher.py",
+      "old_path": "iot/raspberry-pi/translator/tests/test_ambient_publisher.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -20,6 +20,14 @@ def test_iot_events_topic_rejects_unsafe_id() -> None:\n         contract.iot_events_topic(\"bad id/with space\")\n \n \n+def test_ambient_payload_uses_contract_field_names() -> None:\n+    assert contract.ambient_payload(\"LIVING_ROOM\", 26.0, 58.0) == {\n+        \"location\": \"LIVING_ROOM\",\n+        \"temperature\": 26.0,\n+        \"humidity\": 58.0,\n+    }\n+\n+\n def test_build_event_has_required_envelope_fields() -> None:\n     event = contract.build_event(\n         \"door-sensor-01\",\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "iot/raspberry-pi/translator/tests/test_contract.py",
+      "old_path": "iot/raspberry-pi/translator/tests/test_contract.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,60 @@\n+\"\"\"온습도 측정값을 백엔드 MQTT 계약 이벤트로 발행하는 코어.\"\"\"\n+\n+from __future__ import annotations\n+\n+import json\n+import math\n+from datetime import datetime\n+from typing import Callable\n+\n+import contract\n+\n+PublishFn = Callable[[str, str], None]\n+\n+\n+class AmbientPublisher:\n+    \"\"\"검증된 DHT 측정값을 ``AMBIENT_ENVIRONMENT_OBSERVED``로 변환한다.\"\"\"\n+\n+    def __init__(\n+        self,\n+        source_id: str,\n+        location: str,\n+        publish: PublishFn,\n+        *,\n+        prefix: str = contract.DEFAULT_PREFIX,\n+        now: Callable[[], datetime] | None = None,\n+    ) -> None:\n+        self._source_id = source_id\n+        self._location = location\n+        self._publish = publish\n+        self._prefix = prefix\n+        self._now = now\n+\n+    def publish_observation(self, temperature: float, humidity: float) -> bool:\n+        \"\"\"정상 범위의 측정값만 발행하고 발행 여부를 반환한다.\n+\n+        DHT11 데이터시트 범위인 0~50°C, 20~90% RH를 적용한다.\n+        \"\"\"\n+        if not self._valid_number(temperature) or not self._valid_number(humidity):\n+            return False\n+        if not 0 <= temperature <= 50 or not 20 <= humidity <= 90:\n+            return False\n+\n+        payload = contract.ambient_payload(\n+            self._location,\n+            round(float(temperature), 1),\n+            round(float(humidity), 1),\n+        )\n+        event = contract.build_event(\n+            self._source_id,\n+            contract.TYPE_AMBIENT_ENVIRONMENT_OBSERVED,\n+            payload,\n+            now=self._now,\n+        )\n+        topic = contract.iot_events_topic(self._source_id, self._prefix)\n+        self._publish(topic, json.dumps(event, ensure_ascii=False))\n+        return True\n+\n+    @staticmethod\n+    def _valid_number(value: object) -> bool:\n+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "iot/raspberry-pi/translator/ambient_publisher.py",
+      "old_path": "iot/raspberry-pi/translator/ambient_publisher.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -36,6 +36,8 @@ TYPE_AMBIENT_ENVIRONMENT_OBSERVED = \"AMBIENT_ENVIRONMENT_OBSERVED\"\n \n # --- payload 필드/값 ---\n LOCATION_KEY = \"location\"\n+TEMPERATURE_KEY = \"temperature\"\n+HUMIDITY_KEY = \"humidity\"\n \n # 백엔드 토픽/식별자 안전 규칙: [A-Za-z0-9._-] 1~64자\n _SAFE_ID = re.compile(r\"[A-Za-z0-9._-]{1,64}\")\n@@ -90,6 +92,17 @@ def location_payload(location: str) -> dict[str, Any]:\n     return {LOCATION_KEY: location}\n \n \n+def ambient_payload(\n+    location: str, temperature: float, humidity: float\n+) -> dict[str, Any]:\n+    \"\"\"온습도 이벤트 payload를 만든다. 단위는 °C와 % RH다.\"\"\"\n+    return {\n+        LOCATION_KEY: location,\n+        TEMPERATURE_KEY: temperature,\n+        HUMIDITY_KEY: humidity,\n+    }\n+\n+\n def _require_safe_id(value: str, field: str) -> None:\n     if not isinstance(value, str) or not _SAFE_ID.fullmatch(value):\n         raise ValueError(\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "iot/raspberry-pi/translator/contract.py",
+      "old_path": "iot/raspberry-pi/translator/contract.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,83 @@\n+\"\"\"GPIO4에 연결된 DHT11 값을 읽어 로컬 MQTT 브로커에 발행한다.\"\"\"\n+\n+from __future__ import annotations\n+\n+import logging\n+import os\n+import signal\n+import time\n+\n+import paho.mqtt.client as mqtt\n+\n+from ambient_publisher import AmbientPublisher\n+\n+logging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(levelname)s %(message)s\")\n+logger = logging.getLogger(\"iot.dht11\")\n+\n+\n+def env_int(name: str, default: int) -> int:\n+    value = int(os.environ.get(name, default))\n+    if value <= 0:\n+        raise ValueError(f\"{name}은 1 이상이어야 합니다\")\n+    return value\n+\n+\n+def main() -> None:\n+    # board.D4는 BCM GPIO4, 즉 Raspberry Pi 물리 핀 7번이다.\n+    import adafruit_dht\n+    import board\n+\n+    host = os.environ.get(\"MQTT_HOST\", \"localhost\")\n+    port = env_int(\"MQTT_PORT\", 1883)\n+    qos = int(os.environ.get(\"MQTT_QOS\", \"1\"))\n+    interval = env_int(\"READ_INTERVAL_SECONDS\", 30)\n+    source_id = os.environ.get(\"SENSOR_ID\", \"living-room-ambient\")\n+    location = os.environ.get(\"LOCATION\", \"LIVING_ROOM\")\n+\n+    client = mqtt.Client(\n+        protocol=mqtt.MQTTv311,\n+        callback_api_version=mqtt.CallbackAPIVersion.VERSION2,\n+    )\n+    username = os.environ.get(\"MQTT_USERNAME\")\n+    if username:\n+        client.username_pw_set(username, os.environ.get(\"MQTT_PASSWORD\"))\n+    client.reconnect_delay_set(min_delay=1, max_delay=30)\n+    client.connect(host, port)\n+    client.loop_start()\n+\n+    publisher = AmbientPublisher(\n+        source_id,\n+        location,\n+        lambda topic, payload: client.publish(topic, payload, qos=qos, retain=False),\n+    )\n+    sensor = adafruit_dht.DHT11(board.D4, use_pulseio=False)\n+    running = True\n+\n+    def stop(_signum, _frame) -> None:\n+        nonlocal running\n+        running = False\n+\n+    signal.signal(signal.SIGTERM, stop)\n+    signal.signal(signal.SIGINT, stop)\n+    logger.info(\"DHT11 수집기 시작: GPIO4, sensorId=%s, interval=%ss\", source_id, interval)\n+\n+    try:\n+        while running:\n+            try:\n+                emitted = publisher.publish_observation(sensor.temperature, sensor.humidity)\n+                if emitted:\n+                    logger.info(\"온습도 이벤트 발행 완료\")\n+                else:\n+                    logger.warning(\"DHT11 측정값이 허용 범위를 벗어나 발행하지 않음\")\n+            except RuntimeError as exc:\n+                # DHT 계열의 일시적인 checksum/timing 오류는 다음 주기에 재시도한다.\n+                logger.warning(\"DHT11 읽기 실패, 다음 주기에 재시도: %s\", exc)\n+            time.sleep(interval)\n+    finally:\n+        sensor.exit()\n+        client.loop_stop()\n+        client.disconnect()\n+\n+\n+if __name__ == \"__main__\":\n+    main()\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "iot/raspberry-pi/translator/dht11_main.py",
+      "old_path": "iot/raspberry-pi/translator/dht11_main.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,2 @@\n+-r requirements.txt\n+adafruit-circuitpython-dht>=4,<5\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "iot/raspberry-pi/translator/requirements-dht11.txt",
+      "old_path": "iot/raspberry-pi/translator/requirements-dht11.txt",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -23,6 +23,64 @@ Raspberry Pi에서 동작하는 IoT 게이트웨이 구성 영역이다. 현재\n - retained 메시지는 상태만 갱신하고 발행하지 않는다(재시작 오발행 방지).\n - `PRESENCE_DETECTED`는 방향 판정 결과용 예약어이므로 센서에서 직접 발행하지 않는다.\n \n+## DHT11 온습도 이벤트\n+\n+DHT11은 Zigbee 장치가 아니므로 Zigbee2MQTT 번역기를 거치지 않는다. Pi 호스트의\n+`dht11_main.py`가 BCM GPIO4(물리 핀 7번)를 읽고 같은 Mosquitto 브로커의\n+`bomi/v1/iot/<sensorId>/events`로 계약 이벤트를 직접 발행한다.\n+\n+| DHT11 | Raspberry Pi 5 |\n+| --- | --- |\n+| `+` | 물리 핀 1번 (3.3V) |\n+| `OUT` | 물리 핀 7번 (BCM GPIO4) |\n+| `-` | 물리 핀 9번 (GND) |\n+\n+단품 센서라면 `OUT`과 3.3V 사이에 4.7~10kΩ 풀업 저항을 연결한다. 모듈형 제품은\n+보통 저항이 내장되어 있다.\n+\n+발행 계약은 다음과 같다. `temperature` 단위는 °C, `humidity` 단위는 % RH다.\n+\n+```json\n+{\n+  \"type\": \"AMBIENT_ENVIRONMENT_OBSERVED\",\n+  \"sourceId\": \"living-room-ambient\",\n+  \"payload\": {\n+    \"location\": \"LIVING_ROOM\",\n+    \"temperature\": 26.0,\n+    \"humidity\": 58.0\n+  }\n+}\n+```\n+\n+기본 정책은 30초마다 측정, DHT11 허용 범위(0~50°C, 20~90% RH) 밖의 값과 읽기\n+실패는 미발행, MQTT QoS 1, retain false다. 이 이벤트 자체가 매번 로봇 행동을\n+유발하지 않도록 Backend는 최신 관측값을 저장하고 안부 시나리오 요청 때 사용한다.\n+\n+Pi 호스트에서 실행한다.\n+\n+```bash\n+cd /opt/bomi/iot\n+python3 -m venv .venv\n+.venv/bin/pip install -r raspberry-pi/translator/requirements-dht11.txt\n+cp raspberry-pi/translator/config/dht11.env.example \\\n+  raspberry-pi/translator/config/dht11.env\n+set -a\n+. raspberry-pi/translator/config/dht11.env\n+set +a\n+.venv/bin/python raspberry-pi/translator/dht11_main.py\n+```\n+\n+부팅 시 자동 실행하려면 `config/bomi-dht11.service`의 사용자와 `/opt/bomi/iot`\n+경로를 실제 배포 경로에 맞춘 후 systemd에 등록한다. GPIO 타이밍과 권한 문제를\n+피하기 위해 DHT11 수집기는 컨테이너보다 Pi 호스트 서비스 실행을 권장한다.\n+\n+발행 확인:\n+\n+```bash\n+docker exec -it zigbee-mqtt \\\n+  mosquitto_sub -h localhost -t 'bomi/v1/iot/+/events' -v\n+```\n+\n ## 실행\n \n ```bash\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "iot/raspberry-pi/README.md",
+      "old_path": "iot/raspberry-pi/README.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "b0ce9177af63bb31c4ca8db5f197219a4a9ec3d6",
+  "id": 2127258,
+  "merge_request_id": 921032,
+  "patch_id_sha": "1b23aae4ae90617d3f50c7c821d5959fffe9a73f",
+  "real_size": "10",
+  "start_commit_sha": "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5",
+  "state": "collected"
+}

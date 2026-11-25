@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-26T14:51:47.000+09:00",
+    "committed_date": "2026-07-26T14:51:47.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-26T14:51:47.000+09:00",
+    "extended_trailers": {},
+    "id": "fa42a5c849d151425a082c48f61c5d67adea73b3",
+    "message": "feat(ai): [S15P11E102-118] 사용자 객체 탐지 기능 구현\n",
+    "parent_ids": [
+      "86dce1fc0dfea3e64bca8dab9fb49e0119dacc40"
+    ],
+    "short_id": "fa42a5c8",
+    "title": "feat(ai): [S15P11E102-118] 사용자 객체 탐지 기능 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fa42a5c849d151425a082c48f61c5d67adea73b3"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-26T14:33:44.000+09:00",
+    "committed_date": "2026-07-26T14:33:44.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-26T14:33:44.000+09:00",
+    "extended_trailers": {},
+    "id": "86dce1fc0dfea3e64bca8dab9fb49e0119dacc40",
+    "message": "docs(ai): [S15P11E102-118] AGENT.md 일부 수정\n",
+    "parent_ids": [
+      "53b3de99b6faa9f057226449e8873d7ce4dc9166"
+    ],
+    "short_id": "86dce1fc",
+    "title": "docs(ai): [S15P11E102-118] AGENT.md 일부 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/86dce1fc0dfea3e64bca8dab9fb49e0119dacc40"
+  }
+]

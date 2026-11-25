@@ -1,0 +1,72 @@
+[
+  {
+    "id": "df057dd60b2ba85cd97f5caaa3a83ff93aca2cc5",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-03T11:45:11.082+09:00",
+        "id": 2712013,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 918731,
+        "noteable_iid": 157,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-03T11:45:11.091+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "9e957f07f93482a4426510ecb0f2982c99238a56",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit 18fecb2ec15aadcc6e75a530cd78944e0ab8a6ef",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-03T11:46:01.340+09:00",
+        "id": 2712015,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 918731,
+        "noteable_iid": 157,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-03T11:46:01.347+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

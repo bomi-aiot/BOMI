@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-30T11:21:09.000+09:00",
+    "committed_date": "2026-07-30T11:21:09.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-30T11:21:09.000+09:00",
+    "extended_trailers": {},
+    "id": "0acdaf806d49bd2781c70d2fdd44a9f313e3379f",
+    "message": "refactor: AI Chat 패키지 및 설정 체계 정비\n",
+    "parent_ids": [
+      "00c52ea8cc85c3626f9f002c1d05488dc71f954e"
+    ],
+    "short_id": "0acdaf80",
+    "title": "refactor: AI Chat 패키지 및 설정 체계 정비",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0acdaf806d49bd2781c70d2fdd44a9f313e3379f"
+  }
+]

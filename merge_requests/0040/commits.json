@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-22T20:29:21.000+09:00",
+    "committed_date": "2026-07-22T20:29:21.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-22T20:29:21.000+09:00",
+    "extended_trailers": {},
+    "id": "e3aba3a92f72380919c76260a702990c25a619b1",
+    "message": "docs(common): [S15P11E102-84] BOMI 1차 물리 ERD 및 연계 계약 정비\n",
+    "parent_ids": [
+      "85b371ae203bccef9649bd4901f1262f41277b54"
+    ],
+    "short_id": "e3aba3a9",
+    "title": "docs(common): [S15P11E102-84] BOMI 1차 물리 ERD 및 연계 계약 정비",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e3aba3a92f72380919c76260a702990c25a619b1"
+  }
+]

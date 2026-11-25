@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-26T21:31:00.000+09:00",
+    "committed_date": "2026-07-26T21:31:00.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-26T21:31:00.000+09:00",
+    "extended_trailers": {},
+    "id": "88db2fbdd7de1b569b5b62075dbb61bd10513d04",
+    "message": "feat(be): JPA ddl-auto update로 변경해 엔티티 스키마 자동 반영\n",
+    "parent_ids": [
+      "87d2a8f01c66e14ee67748da9b1caa863bf458ec"
+    ],
+    "short_id": "88db2fbd",
+    "title": "feat(be): JPA ddl-auto update로 변경해 엔티티 스키마 자동 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/88db2fbdd7de1b569b5b62075dbb61bd10513d04"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-26T20:37:47.000+09:00",
+    "committed_date": "2026-07-26T20:37:47.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-26T20:37:47.000+09:00",
+    "extended_trailers": {},
+    "id": "87d2a8f01c66e14ee67748da9b1caa863bf458ec",
+    "message": "feat(be): Conversation 제외 코어 도메인 JPA 엔티티 최초 구현\n",
+    "parent_ids": [
+      "286bd958a7119ffec14d444148045faef44d9077"
+    ],
+    "short_id": "87d2a8f0",
+    "title": "feat(be): Conversation 제외 코어 도메인 JPA 엔티티 최초 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/87d2a8f01c66e14ee67748da9b1caa863bf458ec"
+  }
+]

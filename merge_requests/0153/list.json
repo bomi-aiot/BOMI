@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-03T10:37:38.612+09:00",
+  "description": "## **📌 작업 내용**\n\n**218에서 빠뜨렸습니다.** `application.yml` 은 `${EMBEDDING_ENABLED:false}` 를 읽는데, `compose.prod.yml` 의 backend 서비스가 그 변수를 넘기지 않았습니다.\n\nDocker는 호스트 환경변수를 컨테이너로 흘려보내지 않습니다. `environment:` 에 명시하지 않은 변수는 **컨테이너 안에 존재하지 않습니다.** 그래서 `production.env` 에 `EMBEDDING_ENABLED=true` 를 적어도 아무 일도 일어나지 않고, Spring은 기본값 `false` 를 그대로 읽습니다.\n\n즉 `UPSTAGE_API_KEY` 를 넣고 배포해도 **의미 검색이 켜지지 않습니다.** 218 MR에 제가 적은 \"4번 시크릿 추가 → 5번 `EMBEDDING_ENABLED=true`\" 순서가 실행 불가능했습니다.\n\n**이 실패가 위험한 이유:** 아무것도 깨지지 않습니다. 예외도 경고도 없습니다. 운영자는 env를 고쳤고, 배포는 성공했고, 기능은 꺼져 있습니다. 유일한 단서는 기동 로그의 `embedding OFF` 한 줄이고, 그것을 찾으려면 이미 뭔가 이상하다는 것을 알고 있어야 합니다.\n\n## **🔍 주요 변경 사항**\n\n| **파일** | **내용** |\n|--------|--------|\n| `infra/compose.prod.yml` | `EMBEDDING_ENABLED`, `EMBEDDING_SYNC_ENABLED`, `EMBEDDING_SYNC_BATCH_SIZE`, `QDRANT_USE_TLS` 를 backend에 넘깁니다 |\n| `infra/production.env.example` | **키만 넣으면 켜지지 않는다는 사실**과 세 스위치를 적었습니다 |\n| `scripts/deploy/deploy-backend.sh` | `bomi-qdrant` 건강 확인 추가 |\n| `ComposeEnvironmentPassthroughTest` | **신설.** 두 파일 대조 |\n| `build.gradle` | compose를 test 태스크의 입력으로 선언 |\n| `EmbeddingSyncServiceTest` | flake 수정 (아래 참고) |\n\n## **🧪 테스트 내용**\n\n* `./gradlew test` → **240 passed, 0 failed** (신규 5건)\n* `docker compose config --quiet` → EC2에서 통과\n* **compose에서 변수를 지우면 테스트가 실제로 실패하는 것을 확인** (2건 FAILED)\n* `EmbeddingSyncServiceTest` 를 `--rerun-tasks` 로 3회 반복 → flake 재현 없음\n\n## **📷 스크린샷**\n\n화면 변경 없습니다.\n\n## **✅ 리뷰 요청 사항**\n\n**1. ★★ 테스트를 작성하면서 두 가지를 실제로 겪었습니다**\n\n**첫째** — 처음 쓴 \"안 넘기는 이유\"가 `\"위와 같다\"`(5자)여서 **테스트가 스스로를 걸렀습니다.** 게으른 이유는 다음 사람이 판단을 이어받을 수 없어서, 20자 미만이면 실패하게 해 뒀습니다.\n\n**둘째, 더 심각한 것** — compose에서 `EMBEDDING_ENABLED` 를 지우고 돌렸는데 `BUILD SUCCESSFUL in 1s` 가 나왔습니다. **통과한 것이 아니라 실행되지 않은 것입니다.** compose는 모듈 밖 파일이라 Gradle이 입력으로 보지 않고, test 태스크가 `UP-TO-DATE` 로 판정됩니다.\n\n`build.gradle` 에 `inputs.files` 로 선언해 고쳤고, 선언 후 다시 지워서 실패하는 것을 확인했습니다.\n\nCI는 매번 새로 받으니 잡히지만 로컬에서는 조용히 넘어갑니다. **고친 사람이 초록을 보고 넘어가는 것이, 이 테스트가 막으려던 실패와 정확히 같은 모양입니다.**\n\n**2. 넘기지 않기로 한 변수들의 판단 기준**\n\n기준은 하나입니다 — **운영 중에 값을 바꿔서 동작을 바꿀 일이 있는가.** 있으면 넘기고, 없으면 넘기지 않고 이유를 적습니다. `QDRANT_DIMENSIONS`·`UPSTAGE_*_MODEL` 은 바꾸면 전량 재색인이므로 env로 뒤집을 대상이 아니라고 봤습니다. `EMBEDDING_SYNC_BATCH_SIZE` 는 **지출 상한**이라 재배포 없이 줄일 수 있어야 한다고 판단해 넘겼습니다.\n\n**3. 함께 고친 flake**\n\n`EmbeddingSyncServiceTest.memoriesAndSummariesShareOneCap` 이 이 브랜치에서 실패했습니다. 218에서 넣은 픽스처 문제입니다 — `conversation_summary` 는 `(senior_id, summary_type, period_started_at, period_ended_at)` 유일 제약이 있는데 세 요약에 전부 `now()` 를 썼습니다. 연속 `now()` 호출이 보통 미세하게 달라서 통과했고, 두 호출이 같은 값을 받은 순간 깨졌습니다.\n\n**재시도 루프로 덮지 않았습니다.** 이 실패는 동기화 잡의 버그처럼 보이지만 픽스처 버그입니다.\n\n## **📝 참고 사항**\n\n**앞서 드린 배포 순서를 정정합니다.** `ai-develop` ← `be-develop` 머지는 필요하지 않습니다 — `EMBEDDING_ENABLED` 는 백엔드 환경변수이고, 백엔드는 `be-main` 에서 배포됩니다(`ci/Jenkinsfile.backend` 6행 `stage('Checkout be-main')`). 218의 로봇 쪽 변경은 문서 2개뿐이고 실행 코드가 0줄입니다.\n\n로봇의 `llm/router.py` 에도 embedding이 있지만 그건 Upstage가 아니라 로컬 SentenceTransformer(`jhgan/ko-sroberta-multitask`)입니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 918540,
+  "iid": 153,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "f8126812ac0f065004f9283bec7920e42f072245",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-03T10:37:57.820+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-03T10:37:39.637+09:00",
+  "project_id": 1373900,
+  "reference": "!153",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!153",
+    "relative": "!153",
+    "short": "!153"
+  },
+  "reviewers": [],
+  "sha": "89d3b4f598c6c858f0dfd7d0665b8bc8aff6d31c",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-218-be-임베딩-환경변수-누락",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "228034ced30db59b6b493f3071700cf41e3ca5a4",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](infra) S15P11E102-218 임베딩 스위치가 컨테이너에 도달하지 않았다 — 후속 수정",
+  "updated_at": "2026-08-03T10:37:57.997+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/153",
+  "work_in_progress": false
+}

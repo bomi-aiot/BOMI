@@ -1,0 +1,60 @@
+[
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-07-22T15:34:02.000+09:00",
+    "committed_date": "2026-07-22T15:34:02.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-07-22T15:34:02.000+09:00",
+    "extended_trailers": {},
+    "id": "f7a55c4bdc15dc9b3701647aa59e6b2431d5f537",
+    "message": "feat: [S15P11E102-55] turtlesim 조이스틱 수동 제어 추가\n",
+    "parent_ids": [
+      "bd45aacd6f50a6b3afe6db830f301dffd133c7d9"
+    ],
+    "short_id": "f7a55c4b",
+    "title": "feat: [S15P11E102-55] turtlesim 조이스틱 수동 제어 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f7a55c4bdc15dc9b3701647aa59e6b2431d5f537"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-07-21T12:26:39.000+09:00",
+    "committed_date": "2026-07-21T12:26:39.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-07-21T12:26:39.000+09:00",
+    "extended_trailers": {},
+    "id": "bd45aacd6f50a6b3afe6db830f301dffd133c7d9",
+    "message": "Merge remote-tracking branch 'origin/robot/feat/S15P11E102-42-keyboard-teleop' into robot/feat/S15P11E102-55-manual-control\n",
+    "parent_ids": [
+      "bb93765787057805a92cd8942afb13851c577257",
+      "7a967d3962fe26b41071c6040904161aede67a3e"
+    ],
+    "short_id": "bd45aacd",
+    "title": "Merge remote-tracking branch 'origin/robot/feat/S15P11E102-42-keyboard-teleop' into robot/feat/S15P11E102-55-manual-control",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bd45aacd6f50a6b3afe6db830f301dffd133c7d9"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "givesilverstick",
+    "authored_date": "2026-07-18T19:48:22.000+09:00",
+    "committed_date": "2026-07-20T13:26:57.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-07-20T13:26:57.000+09:00",
+    "extended_trailers": {},
+    "id": "7a967d3962fe26b41071c6040904161aede67a3e",
+    "message": "feat : [S15P11E102-42] 키보드 기반 로봇 원격 주행 제어 구현\n",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+    ],
+    "short_id": "7a967d39",
+    "title": "feat : [S15P11E102-42] 키보드 기반 로봇 원격 주행 제어 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7a967d3962fe26b41071c6040904161aede67a3e"
+  }
+]

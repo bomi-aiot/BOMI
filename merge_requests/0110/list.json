@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-01T14:31:23.866+09:00",
+  "description": "## 작업 내용\n\n`mvp-erd.md` §9 의 문맥 조립 레시피를 엔드포인트 하나로 노출했습니다. 로봇이 벡터 검색을 직접 하지 않게 하는 이음새입니다 — 이쪽이 **사실과 검색의 권위**, 로봇이 **타이밍과 전달의 권위**입니다.\n\n```\nPOST /api/v1/seniors/{seniorId}/conversation-context\n```\n\n한 번의 호출로 6종(프로필·오늘 상태·최근 Raw·요약·장기 기억·동의된 돌봄 기록)을 조립해 돌려줍니다.\n\n### 왜 읽기인데 POST 인가\n\n요청에 **어르신의 발화**가 들어갑니다. 건강·개인 발화를 URL 에 실으면 액세스 로그·프록시·메트릭에 기본으로 남습니다. 잃는 것은 HTTP 캐싱인데, 매 메시지마다 답이 바뀌므로 어차피 쓸 수 없습니다.\n\n한 번의 호출로 6종을 주는 것도 지연 때문입니다. 음성 턴 예산이 약 2초인데 6번 왕복은 들어가지 않습니다.\n\n---\n\n## 리뷰에서 봐주실 것\n\n### 1. 선필터가 이 MR 의 핵심입니다\n\n`MemoryRepository.findRetrievable` 이 ERD §4 의 선필터 그 자체입니다. **성능 최적화가 아니라 프라이버시·정확성 통제**입니다.\n\n| 조건 | 없으면 무슨 일이 생기나 |\n|----|---------------|\n| `senior_id` | 두 어르신의 기억이 섞입니다 |\n| `lifecycle = ACTIVE` | `SUPERSEDED` 는 '바뀐 사실'입니다. 노출하면 로봇이 더 이상 사실이 아닌 것을 말합니다 |\n| `verification != REJECTED` | 거부된 추출은 틀린 것이고 흔히 ASR 오인식이 원인입니다. 프롬프트에 절대 닿으면 안 되는 재료입니다 |\n| `visibility IN (허용)` | 요청자가 누구인지에 달렸습니다 ↓ |\n\n### 2. 가시성 결정 — T4 를 실재하게 만드는 지점\n\n- **보호자 지정 없음** = 로봇이 어르신에게 말하려는 문맥 → `PRIVATE` 까지 사용\n- **PRIMARY 보호자** → `SHARED_WITH_PRIMARY` + `SHARED_WITH_GUARDIANS`\n- **SECONDARY 보호자** → `SHARED_WITH_GUARDIANS` 만\n- **ACTIVE 관계 없음** → **거절**(빈 목록 아님)\n\n`PRIVATE` 가 시니어 전용 값이고(201 에서 확정), 그것이 T4('우리 둘만의 얘기')를 실재하게 만듭니다. 보호자가 `PRIVATE` 를 읽을 수 있으면 어르신은 속을 털어놓지 않게 되고, 그러면 정서 축이 죽습니다.\n\n관계가 없을 때 빈 목록을 주지 않는 이유: 빈 목록은 \"공유된 게 없다\"로 읽혀서 **권한 버그를 숨깁니다.**\n\n### 3. 재정렬은 곱셈입니다\n\n유사도 × 중요도 × 최근성. 더하면 아주 오래됐지만 아주 중요한 기억이, 어르신이 무슨 말을 했든 매 턴 상위를 차지합니다.\n\n### 4. 벡터 스토어가 없다는 사실을 숨기지 않습니다\n\n의미 검색은 Qdrant(218) 대기 중입니다. `MemorySemanticSearch` 포트를 두고 기본 구현이 **미가용을 보고**합니다. 그동안 순위는 키워드 겹침 × 중요도 × 최근성으로 매기는데, 이는 ERD 가 명시한 혼합(\"keywords 정확 일치와 embedding 의미 검색을 혼합\")의 **비벡터 절반**입니다.\n\n응답의 `availability` 가 이 사실을 실어 보냅니다:\n\n> '관련 기억 없음'과 '검색 자체가 불가능'은 둘 다 빈 배열로 보이지만 요구되는 행동이 반대입니다. 전자는 모른다고 말해야 하고, 후자는 과거에 대해 단정적으로 말하지 않아야 합니다.\n\n문서 코퍼스도 같은 이유로 포트만 뒀습니다(CLAUDE.md §24 미결).\n\n### 5. 그 밖의 결정\n\n- **프로필·복약·일정·회피 주제는 정확 조회만.** \"혈압약\"과 \"혈당약\"은 임베딩상 거의 동일해서 엉뚱한 값이 나오고, 복약에서 그건 위험한 답입니다\n- **회피 목록은 결정적으로 읽습니다.** 확률적 회상은 용납되지 않습니다 — 돌아가신 배우자를 살아있는 것처럼 꺼내는 것이 이 시스템 최악의 실패입니다\n- **top-k 는 범위 밖이면 거절이 아니라 clamp.** 로봇이 부하에서 스스로 낮추는 것이 설계된 성능 저하 경로이므로, 400 이면 우아한 저하가 실패한 턴이 됩니다\n- **오늘 상태는 `app_user.time_zone` 기준 로컬 날짜.** UTC 로 계산하면 자정 근처 활동이 엉뚱한 날로 넘어갑니다\n- **돌봄 기록 동의는 카테고리별 확인.** 복약 알림에 동의한 것이 일정을 읽어줘도 된다는 뜻은 아닙니다\n- 임계치는 전부 `ContextAssemblyProperties` 로 뺐습니다\n\n### 6. :warning: `application-docs.yml` 을 같은 PR 에서 고쳤습니다\n\n이 프로파일이 `DataSource`·JPA 자동설정을 제외하고 있었습니다. 컨트롤러가 `/api/health` 하나일 때는 문제가 없었지만, **문서화되는 엔드포인트는 결국 서비스를 쓰고 서비스는 리포지토리를 씁니다.** 그래서 새 컨트롤러가 추가될 때마다 `No qualifying bean of type ...Repository` 로 깨집니다(실제로 이번에 깨졌습니다).\n\n이 프로파일의 목적은 API 문서가 유효함을 증명하는 것이지 앱에 영속 계층이 없음을 주장하는 것이 아니므로, **인메모리 H2 로 전체 컨텍스트를 띄우게** 바꿨습니다. `application-datajpa.yml` 이 이미 쓰는 방식과 같습니다. 이 프로파일은 `OpenApiDocumentationTest` 만 쓰고 CI 에서 참조하지 않는 것을 확인했습니다.\n\n별도 PR 로 뺄 수도 있었지만, 이 MR 없이는 재현되지 않는 문제라 함께 두는 편이 리뷰하기 쉽다고 판단했습니다.\n\n## 변경 범위\n\n- [ ] Frontend\n- [x] Backend\n- [ ] Robot\n- [ ] IoT\n- [ ] Infra / Docs\n\n## 테스트 내용\n\n- [x] 로컬 실행\n- [x] 자동 테스트\n- [ ] 수동 시나리오\n\n```bash\ncd backend\n./gradlew test\n```\n\n### 완료 조건 대조 — 실측 통과\n\n| 완료 조건 | 결과 |\n|-------|----|\n| 단일 호출로 6종이 조립되어 반환 | :white_check_mark: `singleCallAssemblesAllSixKinds` |\n| top-k 파라미터로 3\\~10 조절 가능 | :white_check_mark: `memoryTopKIsHonouredWithinRange`, `outOfRangeTopKIsClampedRatherThanRejected` |\n| 모든 일간 요약·모든 기억을 매번 넣지 않음 | :white_check_mark: `neitherAllSummariesNorAllMemoriesAreAttached`, `recentMessageWindowIsCappedAtTwelve` |\n\n추가로 검증한 것:\n\n- 선필터 — REJECTED·SUPERSEDED 미노출, 타 어르신 기억 미노출\n- 가시성 — `PRIVATE` 는 로봇 전용이고 보호자에게 숨겨짐, 관계 없는 보호자는 거절\n- 동의 게이트 — 카테고리별 확인\n- 가용성 보고 — 미가용이 숨겨지지 않음\n- 재정렬 — 중요도·키워드 일치가 실제로 순위를 바꿈\n\n**신규 테스트 18건이 실제 PostgreSQL 에서 통과**(201 에서 도입한 embedded-postgres 사용). 백엔드 전체 **106 tests, 0 failures**.\n\n## 관련 이슈\n\nS15P11E102-203 (선행: 201 완료) / 후속: 204(로봇 연결), 218(의미 검색)\n\n## 후속 작업 / 아직 구현하지 않은 부분\n\n- **의미 검색이 동작하지 않습니다.** 포트와 미가용 보고만 있고, 실제 벡터 검색은 **218** 입니다. 그때 `@Primary` 구현을 추가하거나 `NoVectorStoreMemorySearch` 를 삭제하면 됩니다\n- **문서 코퍼스가 없습니다.** `includeDocuments=true` 로 요청해도 빈 배열 + 미가용 보고입니다. 코퍼스 출처·청킹이 미결입니다(CLAUDE.md §24)\n- **토큰화가 한국어를 제대로 다루지 못합니다.** 조사 때문에 \"무릎이\"와 \"무릎\"이 매칭되지 않습니다. 의미 검색 대체물로 둔 것이고, 형태소 분석기를 붙이는 대신 218 을 기다리는 편이 맞다고 판단했습니다. 코드 주석에 명시했습니다\n- **인증·인가가 없습니다.** 현재 누구나 호출하면 문맥이 나옵니다. `requesterGuardianId` 도 요청자가 자기 신고하는 값입니다. 프로젝트 전반의 인증 도입 시점에 함께 잠가야 합니다 — 이 엔드포인트만 따로 막는 것은 의미가 없어 범위에 넣지 않았습니다\n- `care_record` 의 관련성 판정이 `record_type` 과 `details` 문자열 겹침입니다. 실사용 데이터를 보고 다듬을 지점입니다\n- 로봇 쪽 `backend_client` 연결은 **204** 입니다. 이 MR 은 서버 측만입니다\n\n## 체크리스트\n\n- [x] 민감정보가 포함되지 않았습니다.\n- [x] 관련 문서를 갱신했습니다. (springdoc 애노테이션으로 엔드포인트 문서화)\n- [x] 영향 범위를 확인했습니다. (기존 88 테스트 회귀 없음 — `application-docs.yml` 수정 포함)\n- [x] 아직 구현되지 않은 부분을 명시했습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917179,
+  "iid": 110,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "931276134e30825943e898127b97b33c31a3d30c",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-01T17:25:40.868+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-01T14:31:25.426+09:00",
+  "project_id": 1373900,
+  "reference": "!110",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!110",
+    "relative": "!110",
+    "short": "!110"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "002112b00fafe71596894ea5195f847cd65642a8",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-203-be-문맥-api",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "eaced4a6fc344c2ca268219be33be9be4cdde9ba",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 7,
+    "count": 12
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](api) S15P11E102-203 대화 문맥 조립 API",
+  "updated_at": "2026-08-01T17:25:41.275+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/110",
+  "work_in_progress": false
+}

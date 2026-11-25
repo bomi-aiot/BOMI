@@ -1,0 +1,230 @@
+{
+  "base_commit_sha": "2e9c6ac5488167132c0847e064ec419582faaf32",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T16:11:51.000+09:00",
+      "committed_date": "2026-08-09T16:11:51.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T16:11:51.000+09:00",
+      "extended_trailers": {},
+      "id": "906888654e1d299fa19764efc7f0d66ddc2716af",
+      "message": "Merge branch 'hotfix/scenario-integration' into 'infra/feat/S15P11E102-386-waypoint-editor-deployment'\n\n# Conflicts:\n#   infra/nginx/conf.d/bomi.conf\n#   robot/tools/waypoint_editor/README.md\n#   robot/tools/waypoint_editor/test/test_deployment.py",
+      "parent_ids": [
+        "54e3e53f0f325235551cb08d4fbaeac8977d5a0c",
+        "2e9c6ac5488167132c0847e064ec419582faaf32"
+      ],
+      "short_id": "90688865",
+      "title": "Merge branch 'hotfix/scenario-integration' into 'infra/feat/S15P11E102-386-waypoint-editor-deployment'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/906888654e1d299fa19764efc7f0d66ddc2716af"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T16:09:35.000+09:00",
+      "committed_date": "2026-08-09T16:09:35.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T16:09:35.000+09:00",
+      "extended_trailers": {},
+      "id": "54e3e53f0f325235551cb08d4fbaeac8977d5a0c",
+      "message": "fix(infra): 웨이포인트 편집기 인증 계정 분리\n",
+      "parent_ids": [
+        "b2aa1e54e14d2918cab26d8cd9540bd535a553c1"
+      ],
+      "short_id": "54e3e53f",
+      "title": "fix(infra): 웨이포인트 편집기 인증 계정 분리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/54e3e53f0f325235551cb08d4fbaeac8977d5a0c"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T16:00:30.000+09:00",
+      "committed_date": "2026-08-09T16:00:30.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T16:00:30.000+09:00",
+      "extended_trailers": {},
+      "id": "b2aa1e54e14d2918cab26d8cd9540bd535a553c1",
+      "message": "feat(infra): 웨이포인트 편집기 운영 배포 구성 추가\n",
+      "parent_ids": [
+        "40eac85f9706c3748c4605df1c8804822e337baa"
+      ],
+      "short_id": "b2aa1e54",
+      "title": "feat(infra): 웨이포인트 편집기 운영 배포 구성 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b2aa1e54e14d2918cab26d8cd9540bd535a553c1"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T15:51:13.000+09:00",
+      "committed_date": "2026-08-09T15:51:13.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T15:51:13.000+09:00",
+      "extended_trailers": {},
+      "id": "40eac85f9706c3748c4605df1c8804822e337baa",
+      "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+      "parent_ids": [
+        "fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680",
+        "beee1616326f142f1c902f08536a11906b363ba5"
+      ],
+      "short_id": "40eac85f",
+      "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/40eac85f9706c3748c4605df1c8804822e337baa"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T15:06:37.000+09:00",
+      "committed_date": "2026-08-09T15:06:37.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T15:06:37.000+09:00",
+      "extended_trailers": {},
+      "id": "fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680",
+      "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+      "parent_ids": [
+        "a350b7365d20685b2d50d323684addd20b26adf3",
+        "96d356369c1e6a3538997d741b38084c5241d490"
+      ],
+      "short_id": "fc3c5685",
+      "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T14:52:10.000+09:00",
+      "committed_date": "2026-08-09T14:52:10.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T14:52:10.000+09:00",
+      "extended_trailers": {},
+      "id": "a350b7365d20685b2d50d323684addd20b26adf3",
+      "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+      "parent_ids": [
+        "48126ed9084a7becdde58421672da7cdf44449e0",
+        "68c110c92725ee95618fb76d0648429a02357eb7"
+      ],
+      "short_id": "a350b736",
+      "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a350b7365d20685b2d50d323684addd20b26adf3"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T07:49:04.000+09:00",
+      "committed_date": "2026-08-09T07:49:04.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T07:49:04.000+09:00",
+      "extended_trailers": {},
+      "id": "48126ed9084a7becdde58421672da7cdf44449e0",
+      "message": "fix(robot): lifecycle 점검 프로세스 고아 오인 방지\n",
+      "parent_ids": [
+        "9111171364ca20549ee4f74d333f1af942fe6252"
+      ],
+      "short_id": "48126ed9",
+      "title": "fix(robot): lifecycle 점검 프로세스 고아 오인 방지",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/48126ed9084a7becdde58421672da7cdf44449e0"
+    }
+  ],
+  "created_at": "2026-08-09T16:11:52.764+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -222,7 +222,7 @@ server {\n \n     location ^~ /waypoint-editor/ {\n         auth_basic \"BOMI Waypoint Editor\";\n-        auth_basic_user_file /etc/nginx/operator-console.htpasswd;\n+        auth_basic_user_file /etc/nginx/waypoint-editor.htpasswd;\n \n         proxy_pass http://waypoint-editor:8501;\n         proxy_http_version 1.1;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/nginx/conf.d/bomi.conf",
+      "old_path": "infra/nginx/conf.d/bomi.conf",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -365,6 +365,7 @@ services:\n       - ${CERTBOT_CONF_DIR:?CERTBOT_CONF_DIR is required}:/etc/letsencrypt:ro\n       - ${CERTBOT_WEBROOT_DIR:?CERTBOT_WEBROOT_DIR is required}:/var/www/certbot:ro\n       - ${NGINX_OPERATOR_CONSOLE_HTPASSWD_FILE:?NGINX_OPERATOR_CONSOLE_HTPASSWD_FILE is required}:/etc/nginx/operator-console.htpasswd:ro\n+      - ${NGINX_WAYPOINT_EDITOR_HTPASSWD_FILE:?NGINX_WAYPOINT_EDITOR_HTPASSWD_FILE is required}:/etc/nginx/waypoint-editor.htpasswd:ro\n       # 가디언웹 채널 단기 접근 제어용 htpasswd 마운트 (S15P11E102-310) — 2026-08-05\n       # 임시 보류. bomi.conf 의 auth_basic 이 주석 처리되어 지금은 이 파일을 읽지\n       # 않는다. htpasswd 파일이 운영 호스트에 아직 없는 상태에서 릴리즈를 진행해야\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -142,6 +142,18 @@ CERTBOT_WEBROOT_DIR=/home/ubuntu/bomi/data/certbot/www\n #   sudo chmod 640 /home/ubuntu/bomi/secrets/operator-console.htpasswd\n NGINX_OPERATOR_CONSOLE_HTPASSWD_FILE=/home/ubuntu/bomi/secrets/operator-console.htpasswd\n \n+# 설치 기사 전용 웨이포인트 편집기 Basic 인증 파일입니다. 운영자 콘솔 계정과\n+# 공유하지 않습니다. 대화형 입력으로 비밀번호가 셸 기록에 남지 않게 생성합니다.\n+#\n+#   docker run --rm -it \\\n+#     -v /home/ubuntu/bomi/secrets:/secrets \\\n+#     httpd:2.4-alpine \\\n+#     htpasswd -cB /secrets/waypoint-editor.htpasswd bomi-installer\n+#   NGINX_GID=\"$(docker run --rm nginx:1.30.4-alpine id -g nginx)\"\n+#   sudo chown root:\"$NGINX_GID\" /home/ubuntu/bomi/secrets/waypoint-editor.htpasswd\n+#   sudo chmod 640 /home/ubuntu/bomi/secrets/waypoint-editor.htpasswd\n+NGINX_WAYPOINT_EDITOR_HTPASSWD_FILE=/home/ubuntu/bomi/secrets/waypoint-editor.htpasswd\n+\n JENKINS_HOME_DIR=/home/ubuntu/bomi/data/jenkins\n # Run `stat -c '%g' /var/run/docker.sock` on the EC2 server.\n DOCKER_GID=replace-with-docker-socket-group-id\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -20,9 +20,14 @@ def test_compose_runs_read_only_authenticated_editor() -> None:\n \n     compose = (REPOSITORY_ROOT / \"infra/compose.prod.yml\").read_text(encoding=\"utf-8\")\n     nginx = (REPOSITORY_ROOT / \"infra/nginx/conf.d/bomi.conf\").read_text(encoding=\"utf-8\")\n+    location_start = nginx.index(\"location ^~ /waypoint-editor/\")\n+    location_end = nginx.index(\"\\n    }\", location_start)\n+    location = nginx[location_start:location_end]\n \n     assert 'WAYPOINT_EDITOR_ALLOW_SERVER_WRITE: \"false\"' in compose\n     assert \"/waypoint-editor/_stcore/health\" in compose\n     assert \"location ^~ /waypoint-editor/\" in nginx\n-    assert \"auth_basic_user_file /etc/nginx/operator-console.htpasswd\" in nginx\n-    assert \"proxy_pass http://waypoint-editor:8501\" in nginx\n+    assert \"NGINX_WAYPOINT_EDITOR_HTPASSWD_FILE\" in compose\n+    assert \"auth_basic_user_file /etc/nginx/waypoint-editor.htpasswd\" in location\n+    assert \"operator-console.htpasswd\" not in location\n+    assert \"proxy_pass http://waypoint-editor:8501\" in location\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/tools/waypoint_editor/test/test_deployment.py",
+      "old_path": "robot/tools/waypoint_editor/test/test_deployment.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -28,8 +28,7 @@ Windows 브라우저에서 <http://localhost:8501>을 엽니다.\n \n ## 운영 배포\n \n-운영 배포에서는 기존 운영자 대시보드와 같은 Basic 인증을 사용하며 다음 주소로\n-접속합니다.\n+운영 배포에서는 설치 기사 전용 Basic 인증을 사용하며 다음 주소로 접속합니다.\n \n <https://i15e102.p.ssafy.io/waypoint-editor/>\n \n@@ -42,6 +41,25 @@ Docker 이미지는 저장소의 지도와 기본 `room_waypoints.yaml`을 포\n 별도의 포트를 인터넷에 공개하지 않고 Nginx가 Docker 네트워크의\n `waypoint-editor:8501`로 연결합니다.\n \n+최초 배포 전 EC2에서 운영자 콘솔과 별개의 인증 파일을 생성합니다.\n+\n+```bash\n+docker run --rm -it \\\n+  -v /home/ubuntu/bomi/secrets:/secrets \\\n+  httpd:2.4-alpine \\\n+  htpasswd -cB /secrets/waypoint-editor.htpasswd bomi-installer\n+\n+NGINX_GID=\"$(docker run --rm nginx:1.30.4-alpine id -g nginx)\"\n+sudo chown root:\"$NGINX_GID\" /home/ubuntu/bomi/secrets/waypoint-editor.htpasswd\n+sudo chmod 640 /home/ubuntu/bomi/secrets/waypoint-editor.htpasswd\n+```\n+\n+`production.env`에는 파일 경로만 기록합니다.\n+\n+```dotenv\n+NGINX_WAYPOINT_EDITOR_HTPASSWD_FILE=/home/ubuntu/bomi/secrets/waypoint-editor.htpasswd\n+```\n+\n ## 사용 방법\n \n 1. 사이드바에서 `mapping/maps`의 지도 YAML을 선택합니다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/tools/waypoint_editor/README.md",
+      "old_path": "robot/tools/waypoint_editor/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -103,6 +103,7 @@ initialize_deploy() {\n   require_absolute_path CERTBOT_CONF_DIR\n   require_absolute_path CERTBOT_WEBROOT_DIR\n   require_absolute_path NGINX_OPERATOR_CONSOLE_HTPASSWD_FILE\n+  require_absolute_path NGINX_WAYPOINT_EDITOR_HTPASSWD_FILE\n   # 가디언웹 채널 단기 접근 제어용 htpasswd 파일 (S15P11E102-310) — 2026-08-05\n   # 임시 보류. compose.prod.yml 의 바인드 마운트 자체를 주석 처리했으므로 여기서\n   # 검증할 대상이 없다. 되살리는 절차는 infra/README.md, compose.prod.yml 참고.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-common.sh",
+      "old_path": "scripts/deploy/deploy-common.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "906888654e1d299fa19764efc7f0d66ddc2716af",
+  "id": 2146222,
+  "merge_request_id": 927870,
+  "patch_id_sha": "509036ad4f8f899c510a2a33c80f2efdcd0d63a4",
+  "real_size": "6",
+  "start_commit_sha": "2e9c6ac5488167132c0847e064ec419582faaf32",
+  "state": "collected"
+}

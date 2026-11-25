@@ -1,0 +1,93 @@
+{
+  "assignee": null,
+  "assignees": [],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-09T16:24:06.619+09:00",
+  "description": "<!--\nMR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n-->\n## 📌 작업 내용\n\n- 구현한 내용을 작성해주세요.\n\n## 🔍 주요 변경 사항\n\n- 변경 사항 1\n- 변경 사항 2\n\n## 🧪 테스트 내용\n\n- [ ] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [ ] 빌드 성공 확인\n\n## 📷 스크린샷\n\n<!-- 화면 변경이 있다면 첨부해주세요. -->\n\n## ✅ 리뷰 요청 사항\n\n- 중점적으로 확인했으면 하는 부분을 작성해주세요.\n\n## 📝 참고 사항\n\n<!-- 추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요. -->\n\nCloses S15P11E102-387",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 927884,
+  "iid": 296,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::fe"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "5db444cb3d0cb13fdb1ec3b8a866047b3dbefdff",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-09T16:24:19.345+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-09T16:24:07.513+09:00",
+  "project_id": 1373900,
+  "reference": "!296",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!296",
+    "relative": "!296",
+    "short": "!296"
+  },
+  "reviewers": [],
+  "sha": "b4791c73a75d97b29158f211ea57841adb7cca7f",
+  "should_remove_source_branch": true,
+  "source_branch": "fe/feat/S15P11E102-387-installer-map-entry",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "c1dd36e06d1fd9267e0a5f54cd0daaf560a7106b",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[FE] S15P11E102-387 랜딩 페이지에 설치 기사용 지도 설정 진입점 추가",
+  "updated_at": "2026-08-09T16:24:19.491+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/296",
+  "work_in_progress": false
+}

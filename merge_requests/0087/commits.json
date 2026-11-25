@@ -1,0 +1,60 @@
+[
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-29T09:55:14.000+09:00",
+    "committed_date": "2026-07-29T09:55:14.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-29T09:55:14.000+09:00",
+    "extended_trailers": {},
+    "id": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+    "message": "feat(ai) : 병원/약국/의약품 DB 조회 로직 작성 및 미사용 배치 스크립트 삭제\n",
+    "parent_ids": [
+      "8bcd33556e811259a2987d601d7bf6cd14f9302c"
+    ],
+    "short_id": "1c58e8e4",
+    "title": "feat(ai) : 병원/약국/의약품 DB 조회 로직 작성 및 미사용 배치 스크립트 삭제",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1c58e8e491f4520d5f1a20f57cedfbb9e803748c"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-28T12:21:32.000+09:00",
+    "committed_date": "2026-07-28T12:21:32.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-28T12:21:32.000+09:00",
+    "extended_trailers": {},
+    "id": "8bcd33556e811259a2987d601d7bf6cd14f9302c",
+    "message": "Merge branch 'ai-develop' into ai/feat/S15P11E102-147-ai-병원-약국-의약품-데이터-db-조회-코드-수정\n",
+    "parent_ids": [
+      "b733c914bd1c7ab35c85f8bafbfbff86550516fa",
+      "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+    ],
+    "short_id": "8bcd3355",
+    "title": "Merge branch 'ai-develop' into ai/feat/S15P11E102-147-ai-병원-약국-의약품-데이터-db-조회-코드-수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8bcd33556e811259a2987d601d7bf6cd14f9302c"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-28T12:09:08.000+09:00",
+    "committed_date": "2026-07-28T12:09:08.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-28T12:09:08.000+09:00",
+    "extended_trailers": {},
+    "id": "b733c914bd1c7ab35c85f8bafbfbff86550516fa",
+    "message": "feat(ai) : EC2 SSH 터널 경우 DB 접속 작업 중\n",
+    "parent_ids": [
+      "3b95838d83c45db129b3cd3235f9ab9359ff313d"
+    ],
+    "short_id": "b733c914",
+    "title": "feat(ai) : EC2 SSH 터널 경우 DB 접속 작업 중",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b733c914bd1c7ab35c85f8bafbfbff86550516fa"
+  }
+]

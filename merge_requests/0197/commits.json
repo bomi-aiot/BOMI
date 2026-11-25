@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T04:53:47.000+09:00",
+    "committed_date": "2026-08-05T04:53:47.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T04:53:47.000+09:00",
+    "extended_trailers": {},
+    "id": "c0153e63626732e32c8ef258cf29b9780f3b58a9",
+    "message": "[BE](memory) S15P11E102-262 회상 씨앗을 심고 반복·유출 결함을 먼저 닫는다 — 재료가 없던 회상이 이제는 있고, 있어도 새지 않는다\n\nrecencyWeight 가 lastUsedAt 을 가점에 섞어 방금 쓴 기억을 오히려 더 잘\n뽑히게 만들던 결함을 고쳐 usagePenaltyWeight 로 분리하고, selectMemories\n가 markUsed() 를 벌크로 호출하게 했다. DashboardService 의 memory 조회에\nfindRetrievable 과 같은 가시성 필터를 추가해 PRIVATE 기억이 보호자 화면에\n새던 경로를 막았다. 온보딩 질문 세트에 회상 씨앗 4문항(고향·예전 직업·\n좋아하는 음식·노래)을 추가하고 김순자 시드에 대응 데이터를 심었다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9"
+    ],
+    "short_id": "c0153e63",
+    "title": "[BE](memory) S15P11E102-262 회상 씨앗을 심고 반복·유출 결함을 먼저 닫는다 — 재료가 없던 회상이 이제는 있고, 있어도 새지 않는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c0153e63626732e32c8ef258cf29b9780f3b58a9"
+  }
+]

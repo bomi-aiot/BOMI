@@ -1,0 +1,155 @@
+[
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-23T12:33:37.000+09:00",
+    "committed_date": "2026-07-23T12:33:37.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-23T12:33:37.000+09:00",
+    "extended_trailers": {},
+    "id": "8ea38a292f219d7cbce3f5040fc702e69923213f",
+    "message": "fix(ai) : LLM 프롬프트 수정(역할 재할당)\n",
+    "parent_ids": [
+      "7efb87d079899b708ccfa584db6113bc44e9ae61"
+    ],
+    "short_id": "8ea38a29",
+    "title": "fix(ai) : LLM 프롬프트 수정(역할 재할당)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8ea38a292f219d7cbce3f5040fc702e69923213f"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-23T11:29:43.000+09:00",
+    "committed_date": "2026-07-23T11:29:43.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-23T11:29:43.000+09:00",
+    "extended_trailers": {},
+    "id": "7efb87d079899b708ccfa584db6113bc44e9ae61",
+    "message": "feat(ai) : [S15P11E102-82] 로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가\n",
+    "parent_ids": [
+      "a054399c4555999a93fa558fc4d9293ec08f9e36",
+      "e2c875186af5d194d29db907f9d1f91ace08e68d"
+    ],
+    "short_id": "7efb87d0",
+    "title": "feat(ai) : [S15P11E102-82] 로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7efb87d079899b708ccfa584db6113bc44e9ae61"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-23T11:23:11.000+09:00",
+    "committed_date": "2026-07-23T11:23:11.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-23T11:23:11.000+09:00",
+    "extended_trailers": {},
+    "id": "a054399c4555999a93fa558fc4d9293ec08f9e36",
+    "message": "feat(ai) : [S15P11E102-82] 로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가\n",
+    "parent_ids": [
+      "22f79963561db0035b7acfa44fa66720aec8e499"
+    ],
+    "short_id": "a054399c",
+    "title": "feat(ai) : [S15P11E102-82] 로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a054399c4555999a93fa558fc4d9293ec08f9e36"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-22T12:13:20.000+09:00",
+    "committed_date": "2026-07-22T12:13:20.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-22T12:13:20.000+09:00",
+    "extended_trailers": {},
+    "id": "22f79963561db0035b7acfa44fa66720aec8e499",
+    "message": "feat(ai): [S15P11E102-54] STT-LLM-TTS 파이프라인 연결 및 날씨 API 연동\n",
+    "parent_ids": [
+      "6d4594a6ca4cae22a7c5b79547e5ab87267167f3"
+    ],
+    "short_id": "22f79963",
+    "title": "feat(ai): [S15P11E102-54] STT-LLM-TTS 파이프라인 연결 및 날씨 API 연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/22f79963561db0035b7acfa44fa66720aec8e499"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-20T17:54:33.000+09:00",
+    "committed_date": "2026-07-20T17:54:33.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-20T17:54:33.000+09:00",
+    "extended_trailers": {},
+    "id": "6d4594a6ca4cae22a7c5b79547e5ab87267167f3",
+    "message": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경\n",
+    "parent_ids": [
+      "251bb3d03be0a55a9505edaa8d9881c5a2a71b3c"
+    ],
+    "short_id": "6d4594a6",
+    "title": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6d4594a6ca4cae22a7c5b79547e5ab87267167f3"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-20T17:15:48.000+09:00",
+    "committed_date": "2026-07-20T17:15:48.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-20T17:15:48.000+09:00",
+    "extended_trailers": {},
+    "id": "251bb3d03be0a55a9505edaa8d9881c5a2a71b3c",
+    "message": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경\n",
+    "parent_ids": [
+      "5120a7a156a7549c8d14f3db03d545ebca51bb74"
+    ],
+    "short_id": "251bb3d0",
+    "title": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/251bb3d03be0a55a9505edaa8d9881c5a2a71b3c"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-20T17:06:19.000+09:00",
+    "committed_date": "2026-07-20T17:06:19.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-20T17:06:19.000+09:00",
+    "extended_trailers": {},
+    "id": "5120a7a156a7549c8d14f3db03d545ebca51bb74",
+    "message": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경\n",
+    "parent_ids": [
+      "a3c67f6dd515af4941b86aefd6841f90272adc9b"
+    ],
+    "short_id": "5120a7a1",
+    "title": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5120a7a156a7549c8d14f3db03d545ebca51bb74"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-20T16:48:15.000+09:00",
+    "committed_date": "2026-07-20T16:48:15.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-20T16:48:15.000+09:00",
+    "extended_trailers": {},
+    "id": "a3c67f6dd515af4941b86aefd6841f90272adc9b",
+    "message": "feat(ai): [S15P11E102-54] ai_chat 모듈 초기 폴더 구조 생성\n",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+    ],
+    "short_id": "a3c67f6d",
+    "title": "feat(ai): [S15P11E102-54] ai_chat 모듈 초기 폴더 구조 생성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a3c67f6dd515af4941b86aefd6841f90272adc9b"
+  }
+]

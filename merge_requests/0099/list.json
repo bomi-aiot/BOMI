@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T15:51:08.522+09:00",
+  "description": "## 📌 작업 내용\n- IoT 번역기가 발행하는 door_sensor DOOR_OPENED를 특정 어르신(김순자)\n  시나리오로 연결하는 sensor-to-senior 매핑을 추가합니다. 이 매핑이 없으면\n  백엔드가 \"누구네 집인지\" 못 찾아 귀가 시나리오가 시작되지 않습니다.\n\n## 🔍 주요 변경 사항\n- application.yml: bomi.homecoming.sensor-to-senior 추가\n    door_sensor: 10000000-0000-4000-8000-000000000001  (김순자, 시드 기준)\n- 로봇은 시드의 device_id `bomi-AA001`을 그대로 사용(변경 없음)\n\n## 🧪 테스트 내용\n- [x] 로컬 테스트 완료 — application.yml YAML 파싱 및 매핑값 검증\n- [x] 기존 기능 정상 동작 확인 — 기존 bomi.mqtt 블록 영향 없음\n- [x] 빌드 성공 확인 — 설정만 변경(코드 변경 없음)\n\n## ✅ 리뷰 요청 사항\n- 매핑 대상 UUID가 배포 DB의 김순자(seed-kim-sunja.sql)와 일치하는지\n- door_sensor 이름이 IoT 번역기 발행 sourceId와 동일한지\n\n## 📝 참고 사항\n- 실제 왕복(문열림→NAVIGATE 발행) 검증은 중앙 브로커 인프라(S15P11E102-YYY)\n  구축 후 E2E에서 확인 예정.\n- 로봇 device_id(bomi-AA001)를 로봇 팀이 실제로 사용하는지 확인 필요.\n\nCloses S15P11E102-196",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 914560,
+  "iid": 99,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "44e2942adb5f484a6fe9ac8d263999c3b63bbdeb",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T16:35:04.992+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-30T15:51:09.257+09:00",
+  "project_id": 1373900,
+  "reference": "!99",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!99",
+    "relative": "!99",
+    "short": "!99"
+  },
+  "reviewers": [],
+  "sha": "74cfac5f79351c5eecb8774252eeb9ca48dbcf3e",
+  "should_remove_source_branch": true,
+  "source_branch": "be/chore/S15P11E102-196-homecoming-sensor-mapping",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "9361fc23abc740a3b35921f1d5296701f0c026b8",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE] S15P11E102-196 귀가 시나리오 센서-어르신 매핑 추가 (door_sensor→김순자)",
+  "updated_at": "2026-07-30T16:35:05.652+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/99",
+  "work_in_progress": false
+}

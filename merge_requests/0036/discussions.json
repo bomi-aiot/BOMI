@@ -1,0 +1,37 @@
+[
+  {
+    "id": "2521d544156c0a404e8fd81036004da78e1e1612",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T17:33:49.873+09:00",
+        "id": 2675783,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907349,
+        "noteable_iid": 36,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T17:33:49.880+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "28",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-06T21:49:37.315+09:00",
+  "description": "## 무엇\n\n회전할 때마다 지도가 겹쳐 그려지는 문제를 잡고, 실물 공간 지도를 처음 확보했다.\n\n## 원인과 수정\n\n- LiDAR 스캔이 좌우 반전돼 있었다 (`inverted: false`). 회전하면 스캔 속 세상이 odometry와 반대로 돌아 지도가 어긋났다. 자이로 대조 실측: 게인 -0.980 → +1.002\n- 펌웨어가 메인 루프 한 바퀴에 문자 하나만 읽어서, V 명령 전송이 잦으면 USB 버퍼에 쌓여 조작 지연이 누적됐다. 전송(20Hz)과 텔레메트리 읽기(50Hz)를 분리했다\n- 조이스틱 스케일이 커서 대각선 입력이 바퀴 한계에서 잘렸다. 잘리지 않는 값으로 낮췄다\n- 주행 중 드라이버가 각도 범위 402°인 스캔을 섞어 보내는 결함을 확인해, 성한 스캔만 넘기는 `scan_sanitizer` 노드를 추가했다\n- slam_toolbox 실물 설정을 3m 공간 기준으로 재작성했다 (스캔 간격 0.5m/28.6° → 0.1m/5.7°, 각도 탐색 20° → 5°, 루프 탐색 격자 8m → 3m)\n- 스키드 스티어 회전에서 엔코더를 믿을 수 없으므로, 전진은 엔코더 / 회전은 자이로로 EKF 융합한다",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "fabdddd4cba8e0d15f128afd683b53f9edcfd14b",
+    "head_sha": "dea5377f074dc7d30a961971070ca937396a9ab5",
+    "start_sha": "fabdddd4cba8e0d15f128afd683b53f9edcfd14b"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 925539,
+  "iid": 252,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "b82555be35331bf195fba0043ff9d92b7a37042e",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-06T21:53:42.023+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-06T21:49:39.381+09:00",
+  "project_id": 1373900,
+  "reference": "!252",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!252",
+    "relative": "!252",
+    "short": "!252"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "dea5377f074dc7d30a961971070ca937396a9ab5",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-345-imu-odometry-ekf",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "1e22a5d6594a5474de501acec65cb272e1b98e2b",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT](ROS 2) S15P11E102-345 실물 지도 생성 정상화와 IMU 오도메트리 융합",
+  "updated_at": "2026-08-06T21:53:42.246+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/252",
+  "work_in_progress": false
+}

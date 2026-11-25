@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+    "id": 30782,
+    "locked": false,
+    "name": "구윤지",
+    "public_email": null,
+    "state": "active",
+    "username": "koo9609",
+    "web_url": "https://lab.ssafy.com/koo9609"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+      "id": 30782,
+      "locked": false,
+      "name": "구윤지",
+      "public_email": null,
+      "state": "active",
+      "username": "koo9609",
+      "web_url": "https://lab.ssafy.com/koo9609"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+    "id": 30782,
+    "locked": false,
+    "name": "구윤지",
+    "public_email": null,
+    "state": "active",
+    "username": "koo9609",
+    "web_url": "https://lab.ssafy.com/koo9609"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-01T15:03:20.897+09:00",
+  "description": "## :pushpin: 작업 내용\n\n- 비전 결과를 이용해 사용자를 따라가는 ROS2 사용자 추종 기능을 구현했습니다.\n- 비전 명령에 따라 전진, 좌회전, 우회전, 정지 속도를 생성하도록 구성했습니다.\n- 실제 X4 Pro LiDAR의 \\`/scan\\` 정보를 이용해 전방 장애물 감지 시 전진을 차단하도록 구현했습니다\n- 로컬 통합 테스트용 UDP 송신 어댑터를 이용해 실제 AI 결과가 Robot 코드의 `/vision/follow_result` 토픽으로 전달되는 것을 확인했습니다.\n\n## :mag: 주요 변경 사항\n\n- 사용자 추종 상태를 관리하는 \\`follow_state_machine\\` 추가\n- 비전 명령과 LiDAR 정보를 이용해 최종 속도를 계산하는 \\`person_following_controller\\` 추가\n- \\`/vision/follow_result\\`와 \\`/scan\\`을 구독하고 속도 명령을 발행하는 \\`person_follower\\` 노드 추가\n- UDP JSON을 \\`/vision/follow_result\\`로 변환하는 Robot 측 \\`vision_udp_bridge\\` 수신 노드 추가\n- 사용자 추종 설정 파일 및 launch 파일 추가\n- 상태 머신, 제어기 및 ROS2 노드 자동 테스트 추가\n- 실제 카메라·LiDAR·Gazebo 통합 검증 절차를 \\`core/README.md\\`에 작성\n\n## :test_tube: 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [x] `core` 전체 자동 테스트 통과\n- [x] 빌드 성공 확인\n\n## :camera: 스크린샷\n\n`ROS2 기능 작업으로 별도의 UI 변경은 없습니다.`\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 비전 명령이 `Twist` 속도로 올바르게 변환되는지 확인 부탁드립니다.\n- LiDAR 안전 정지가 비전의 전진 명령보다 우선 적용되는지 확인 부탁드립니다.\n- 상태 머신과 추종 제어기의 상태 처리 방식이 적절한지 확인 부탁드립니다.\n- README의 실행 및 검증 절차가 충분한지 확인 부탁드립니다.\n\n## :pencil: 참고 사항\n\n* `vision_udp_bridge.py`는 Robot 저장소에 포함된 UDP 수신 노드입니다.\n* 실제 AI 결과 전송에는 저장소에 포함되지 않은 로컬 통합 테스트용 `bomi_ai_udp_live.py`를 사용했습니다.\n* 따라서 정식 AI 실행 모듈과 Robot 코드의 배포 연동이 완료된 상태는 아닙니다.\n* 실제 카메라와 실제 X4 Pro LiDAR를 사용했지만, 최종 이동은 실제 모터가 아닌 Gazebo 로봇으로 검증했습니다.\n\nCloses S15P11E102-165",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917192,
+  "iid": 111,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "21664f95a6e7442d1ce0d93edaa96fabba7bf622",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+    "id": 30782,
+    "locked": false,
+    "name": "구윤지",
+    "public_email": null,
+    "state": "active",
+    "username": "koo9609",
+    "web_url": "https://lab.ssafy.com/koo9609"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-03T15:19:44.696+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+    "id": 30782,
+    "locked": false,
+    "name": "구윤지",
+    "public_email": null,
+    "state": "active",
+    "username": "koo9609",
+    "web_url": "https://lab.ssafy.com/koo9609"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-01T15:03:22.848+09:00",
+  "project_id": 1373900,
+  "reference": "!111",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!111",
+    "relative": "!111",
+    "short": "!111"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "sha": "920d6aa75d71728d13e1eef6b11af5a1364953f3",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-165-person-following",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "5e08fbc12ea2fde3892203cd028cf68d28ae83cd",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT](ROS 2) S15P11E102-165 비전 기반 사용자 추종 및 LiDAR 안전 정지 구현",
+  "updated_at": "2026-08-03T15:19:45.169+09:00",
+  "upvotes": 0,
+  "user_notes_count": 2,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/111",
+  "work_in_progress": false
+}

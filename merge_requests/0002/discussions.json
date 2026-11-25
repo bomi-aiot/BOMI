@@ -1,0 +1,72 @@
+[
+  {
+    "id": "9bea0dda9f9299a2644ca8c2db134221d6dea248",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "requested review from @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-20T13:50:16.282+09:00",
+        "id": 2672523,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906372,
+        "noteable_iid": 2,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-20T13:50:16.286+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "93abbdb3093402923f811feba1408c04b23c326f",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "assigned to @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-20T13:50:16.302+09:00",
+        "id": 2672524,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 906372,
+        "noteable_iid": 2,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-20T13:50:16.311+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

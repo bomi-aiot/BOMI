@@ -1,0 +1,131 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "43",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-20T17:18:06.752+09:00",
+  "description": "## :pushpin: 작업 내용\n\n- `robot-main` 전용 Jenkins 검증 Pipeline 구성\n- Robot Python 구문 및 의존성 검증\n- ROS 2 패키지 존재 시 Humble 환경에서 colcon build 수행\n- ROS 2 패키지 미구성 시 명확한 skip 메시지 출력\n- Robot 장치 배포 단계 비활성화\n\n## :test_tube: 테스트 내용\n\n- [x] Shell 문법 검증\n- [x] Robot Python 검증 성공\n- [x] 읽기 전용 소스 검증 확인\n- [x] ROS 2 패키지 미구성 시 skip 확인\n- [ ] 실제 ROS 2 패키지 colcon build 검증\n- [ ] `robot-main` Webhook 실행 검증\n\n## :pencil: 참고 사항\n\nJetson/로봇 장치 자동 배포는 이번 작업 범위에 포함하지 않습니다. 실제 ROS 2 패키지가 추가되면 colcon build 단계가 자동으로 실행됩니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+    "head_sha": "17706defd6cb5761607022fe68d567dfa21786b5",
+    "start_sha": "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 906478,
+  "iid": 13,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "bb93765787057805a92cd8942afb13851c577257",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-20T17:18:36.809+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-20T17:18:08.205+09:00",
+  "project_id": 1373900,
+  "reference": "!13",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!13",
+    "relative": "!13",
+    "short": "!13"
+  },
+  "reviewers": [],
+  "sha": "17706defd6cb5761607022fe68d567dfa21786b5",
+  "should_remove_source_branch": true,
+  "source_branch": "infra/feat/S15P11E102-61-domain-pipelines",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 4,
+    "count": 6
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[S15P11E102-61] Robot 빌드 검증 Pipeline 구성",
+  "updated_at": "2026-07-20T17:18:37.075+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/13",
+  "work_in_progress": false
+}

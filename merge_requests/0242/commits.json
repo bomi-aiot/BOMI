@@ -1,0 +1,80 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T11:25:03.000+09:00",
+    "committed_date": "2026-08-06T11:25:03.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T11:25:03.000+09:00",
+    "extended_trailers": {},
+    "id": "313a74b6375b045b215f6dbd72c9f4bda05618c7",
+    "message": "Merge cleaned be-develop into be-main for code integration\n",
+    "parent_ids": [
+      "04453ea2484c8ff546f261a0b18658d85a561af7",
+      "c1c74879611a58af953b648370df7f631f39c535"
+    ],
+    "short_id": "313a74b6",
+    "title": "Merge cleaned be-develop into be-main for code integration",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/313a74b6375b045b215f6dbd72c9f4bda05618c7"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T11:24:34.000+09:00",
+    "committed_date": "2026-08-06T11:24:34.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T11:24:34.000+09:00",
+    "extended_trailers": {},
+    "id": "c1c74879611a58af953b648370df7f631f39c535",
+    "message": "[BE](chore) remove temporary PDF dependencies\n",
+    "parent_ids": [
+      "10d9fc79f54c80948477d53e853076eb1605bab3"
+    ],
+    "short_id": "c1c74879",
+    "title": "[BE](chore) remove temporary PDF dependencies",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c1c74879611a58af953b648370df7f631f39c535"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-06T10:51:47.000+09:00",
+    "committed_date": "2026-08-06T10:51:47.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-06T10:51:47.000+09:00",
+    "extended_trailers": {},
+    "id": "10d9fc79f54c80948477d53e853076eb1605bab3",
+    "message": "Merge branch 'S15P11E102-353-be-온보딩질문' into 'be-develop'\n\n[BE](dialogue) S15P11E102-353 온보딩 질문 세트 전면 재구성 — 초기 필수 데이터가 빠짐없이, 자연스럽게, 2트랙으로\n\nSee merge request s15-webmobile3-sub1/S15P11E102!238",
+    "parent_ids": [
+      "2ad474b69c621f4a17e94b1d4d4698159751256c",
+      "38796e94e7a5ee8e58852686cb47326a74e8057f"
+    ],
+    "short_id": "10d9fc79",
+    "title": "Merge branch 'S15P11E102-353-be-온보딩질문' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/10d9fc79f54c80948477d53e853076eb1605bab3"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-06T10:51:47.000+09:00",
+    "committed_date": "2026-08-06T10:51:47.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-06T10:51:47.000+09:00",
+    "extended_trailers": {},
+    "id": "38796e94e7a5ee8e58852686cb47326a74e8057f",
+    "message": "[BE](dialogue) S15P11E102-353 온보딩 질문 세트 전면 재구성 — 초기 필수 데이터가 빠짐없이, 자연스럽게, 2트랙으로\n",
+    "parent_ids": [
+      "2ad474b69c621f4a17e94b1d4d4698159751256c"
+    ],
+    "short_id": "38796e94",
+    "title": "[BE](dialogue) S15P11E102-353 온보딩 질문 세트 전면 재구성 — 초기 필수 데이터가 빠짐없이, 자연스럽게, 2트랙으로",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/38796e94e7a5ee8e58852686cb47326a74e8057f"
+  }
+]

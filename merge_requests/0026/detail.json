@@ -1,0 +1,142 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "1",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-22T15:01:00.915+09:00",
+  "description": "## 📌 작업 내용\n\n* GitLab에서 신규 MR 생성 시 자동 적용되는 기본 MR 템플릿을 추가했습니다.\n\n## 🔍 주요 변경 사항\n\n* `.gitlab/merge_request_templates/Default.md` 파일을 추가했습니다.\n* MR 제목 작성 규칙과 예시를 안내하도록 구성했습니다.\n* 작업 내용, 주요 변경 사항, 테스트, 스크린샷, 리뷰 요청 및 참고 사항 항목을 추가했습니다.\n\n## 🧪 테스트 내용\n\n* 템플릿 파일 경로 및 파일명 확인\n* Markdown 형식과 체크리스트 표시 확인\n* `main` 병합 후 신규 MR 자동 적용 확인\n\n## 📷 스크린샷\n\n* 문서 템플릿 추가 작업으로 별도 스크린샷은 없습니다.\n\n## ✅ 리뷰 요청 사항\n\n* MR 제목 작성 규칙과 본문 항목이 적합한지 확인 부탁드립니다.\n\n## 📝 참고 사항\n\n* 템플릿이 `main` 브랜치에 병합된 이후 생성되는 신규 MR부터 자동 적용됩니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "b48b3e78c0a67ef690ab0479f09fb7ee85d22fa0",
+    "head_sha": "265d12449c0e95a9c17b2e565d988132532fbb7e",
+    "start_sha": "b48b3e78c0a67ef690ab0479f09fb7ee85d22fa0"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 907123,
+  "iid": 26,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::common",
+    "type::chore"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "bf595b966b0e84293b9ea4e0467d780c3d6fddc0",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-22T15:04:24.564+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-22T15:01:01.772+09:00",
+  "project_id": 1373900,
+  "reference": "!26",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!26",
+    "relative": "!26",
+    "short": "!26"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "265d12449c0e95a9c17b2e565d988132532fbb7e",
+  "should_remove_source_branch": true,
+  "source_branch": "chore/S15P11E102-73-add-mr-template",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "7d147ef287fcba7cd5e5f3775b2b20b258f55d0a",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "main",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[COMMON] S15P11E102-73 MR 기본 템플릿 추가",
+  "updated_at": "2026-07-22T15:04:24.834+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/26",
+  "work_in_progress": false
+}

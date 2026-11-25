@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T17:53:22.403+09:00",
+  "description": "#### 📌 작업 내용\n\n`S15P11E102-212`(자연스러움 회귀 세트)와 `S15P11E102-233`(실기 통합 점검)이 각자 브랜치에 푸시된 채 `ai-develop`에 들어오지 못하고 있었습니다. 그 사이 `218`·`222`·`263`·`296`·`299`가 먼저 머지되면서 같은 파일들(`policy.py`, `graph/gate.py`, `PROGRESS.md` 등)을 건드려, 그대로 MR을 열면 5개 파일·169줄이 충돌하는 상태였습니다.\n\n`git merge` 대신 `git rebase`를 선택했습니다. 실측 결과 리베이스 경로는 `.py` 충돌이 0건이고 문서·설정 충돌만 102줄이었던 반면, 머지 경로는 유일한 코드 충돌로 `graph/gate.py` 12줄을 포함했습니다.\n\n리베이스 도중 `bcdd8af`(233 브랜치에 딸려온 263 정서 핸들러 커밋)와 마주쳤습니다. 같은 내용이 이미 `ai-develop`에 `9fd1dfa`로 머지돼 있어 `--skip`으로 버렸습니다.\n\n#### 🔍 주요 변경 사항\n\n| **커밋** | **내용** | **비고** |\n|--------|--------|--------|\n| 07e31e6 (212) | 자연스러움 회귀 세트 10항목 리플레이 테스트, DEGRADATION_ORDER 실제 구현 | PROGRESS.md 충돌 1건 해소 |\n| 9618465 (233) | FIELD-TEST-233.md 실기 체크리스트 신설 | 문서만, 충돌 없음 |\n| 4f82a43 (233) | 로그 복구 + 체크리스트를 실행 가능하게 정리 | 충돌 없음 |\n| 76453e2 (233) | 실기 점검 준비단계 6건 수정 — USB 마이크 강제, --once 무음, AUDIO_SILENCE_THRESHOLD, conftest 오염, PowerShell 전용 명령 | .env.example 충돌 1건(합집합) |\n| b88e656 (신규) | PROGRESS.md §1 표 갱신, \"304\" 오기 정정 | 이 MR에서 작성 |\n\n#### 🧪 테스트 내용\n\n`venv/Scripts/ruff.exe check src tests   ->  All checks passed!\nvenv/Scripts/pytest.exe -q -m \"not integration and not manual\"  ->  504 passed in 11.44s`\n\n`git log --oneline --grep=\"S15P11E102-263\" origin/ai-develop` 결과가 1건인 것도 확인했습니다(중복 없음).\n\n#### 📷 스크린샷\n\n백엔드·런타임 변경으로 화면 변경이 없습니다.\n\n#### ✅ 리뷰 요청 사항\n\n* .env.example 충돌을 양쪽 블록 합집합으로 풀었습니다 — 순서 배치가 자연스러운지 봐 주십시오.\n* PROGRESS.md §1 의 212·233 행 표현이 이후 문서 정합 티켓(309)과 겹치지 않는지 확인 부탁드립니다.\n* 233 커밋 3개를 스쿼시하지 않고 그대로 유지했습니다 — 되돌릴 단위가 다르다고 판단했습니다.\n\n#### 📝 참고 사항\n\n* 233 커밋이 남긴 미완 3건(AUDIO_SILENCE_THRESHOLD 실측, beam_control.py의 os.getenv 이관, SENIOR_ID 주석 불일치)은 범위 밖입니다.\n* VERIFICATION.md·READING-ORDER.md·CLAUDE.md §20 나머지 정합은 S15P11E102-309 에서 다룹니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 921724,
+  "iid": 182,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "0c6f1d6bf9f695367dadc13a7f8985deabc60eb3",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T17:53:35.250+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-04T17:53:26.070+09:00",
+  "project_id": 1373900,
+  "reference": "!182",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!182",
+    "relative": "!182",
+    "short": "!182"
+  },
+  "reviewers": [],
+  "sha": "b88e65664c68a82bfdfb667a9b66ef795672ffab",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-305-ai-미머지정리",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "6173bd08a2cbfcd49e21ed67327cdea25ec17abb",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](test) S15P11E102-212 자연스러움 회귀 세트와 성능 향상 구현",
+  "updated_at": "2026-08-04T17:53:35.572+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/182",
+  "work_in_progress": false
+}

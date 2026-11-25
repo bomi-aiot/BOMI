@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T07:19:34.000+09:00",
+    "committed_date": "2026-08-06T07:19:34.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T07:19:34.000+09:00",
+    "extended_trailers": {},
+    "id": "c09af0f387329f2cb35a99751a1f99e07f1687e6",
+    "message": "Merge origin/be-develop into S15P11E102-348-be-후보취소 — MR 충돌 해결\n\n347(프로필 주소)이 먼저 머지되어 겹친 파일 정리:\n- 컬럼정의서 Excel: be-develop 버전(347 반영)을 베이스로 348의\n  CANCELLED_BY_SENIOR 코드값 행만 재적용\n- change-history.csv: 347·348 이력 행 둘 다 보존(시간순)\n- CSV 스냅샷 9개 재생성, validate-column-definition.py 재검증 통과(컬럼 254개)\n\n검증: ./gradlew test BUILD SUCCESSFUL (4m11s, 실 PostgreSQL 포함 전체).\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "1db311ebeaa9124352b449d24a652e2d52dd2e00",
+      "5cb4c922413c6b4283d15437594b573f4401422e"
+    ],
+    "short_id": "c09af0f3",
+    "title": "Merge origin/be-develop into S15P11E102-348-be-후보취소 — MR 충돌 해결",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c09af0f387329f2cb35a99751a1f99e07f1687e6"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T04:58:45.000+09:00",
+    "committed_date": "2026-08-06T04:58:45.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T04:58:45.000+09:00",
+    "extended_trailers": {},
+    "id": "1db311ebeaa9124352b449d24a652e2d52dd2e00",
+    "message": "[BE](api) S15P11E102-348 fact_candidate 취소 엔드포인트 — '기억하지 마'의 서버 절반\n\n- FactCandidateStatus.CANCELLED_BY_SENIOR 신설 (REJECTED 와 구분 — 누가 왜 닫았는지가\n  T4 신뢰의 근거. varchar(40)+CHECK 없음이라 DDL 변경 불필요)\n- FactCandidate.cancelBySenior(): 미확정 4단계에서만 전이, CONFIRMED 이후는\n  IllegalStateException (materialize 가드와 같은 관례)\n- POST /api/v1/robot/fact-candidates/cancel — 대화 단위 취소(로봇은 후보 id 를 모름),\n  멱등, 소유권 검증은 인테이크와 동일 규칙, /api/v1/robot/* 라 공유 시크릿 인증 자동\n- 재질의·확인요청·대시보드는 상태 화이트리스트라 자동 제외\n- FactCandidateCancellationServiceTest 8건 (실 PostgreSQL): 대화 단위·타 대화 보존·\n  재질의 제외·CONFIRMED 보존·멱등·소유권\n- 문서: 코드사전 Excel+CSV 재생성, mvp-erd, 검증 스크립트 코드값\n\n./gradlew test BUILD SUCCESSFUL. 로봇 쪽 호출 배선(forget_conversation→이 엔드포인트)은\nAI 라인 후속.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "e21315c8da882510deb28297f67f6addb50c2702"
+    ],
+    "short_id": "1db311eb",
+    "title": "[BE](api) S15P11E102-348 fact_candidate 취소 엔드포인트 — '기억하지 마'의 서버 절반",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1db311ebeaa9124352b449d24a652e2d52dd2e00"
+  }
+]

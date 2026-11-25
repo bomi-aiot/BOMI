@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T14:53:09.000+09:00",
+    "committed_date": "2026-07-27T14:53:09.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T14:53:09.000+09:00",
+    "extended_trailers": {},
+    "id": "3089fee38b0e2411c8f35728ad22c3fb9e981f66",
+    "message": "[BE](MQTT) S15P11E102-138 인바운드 메시지 eventId 멱등 처리 도입\n",
+    "parent_ids": [
+      "6fb3f5039535eda985ccf9722671006647ad1c58"
+    ],
+    "short_id": "3089fee3",
+    "title": "[BE](MQTT) S15P11E102-138 인바운드 메시지 eventId 멱등 처리 도입",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3089fee38b0e2411c8f35728ad22c3fb9e981f66"
+  }
+]

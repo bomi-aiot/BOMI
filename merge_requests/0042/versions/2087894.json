@@ -1,0 +1,72 @@
+{
+  "base_commit_sha": "d45dc447b0c6bc43edeadd3120e9df7348846f45",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-07-23T14:24:50.000+09:00",
+      "committed_date": "2026-07-23T14:24:50.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-07-23T14:24:50.000+09:00",
+      "extended_trailers": {},
+      "id": "e87de627bb8e591df82aeebb86e3061852ccafdc",
+      "message": "merge: develop 브랜치 충돌 해결\n",
+      "parent_ids": [
+        "52dd489eac270373affcec7b72529508fe699c22",
+        "d45dc447b0c6bc43edeadd3120e9df7348846f45"
+      ],
+      "short_id": "e87de627",
+      "title": "merge: develop 브랜치 충돌 해결",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e87de627bb8e591df82aeebb86e3061852ccafdc"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-07-23T12:44:28.000+09:00",
+      "committed_date": "2026-07-23T12:44:28.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-07-23T12:44:28.000+09:00",
+      "extended_trailers": {},
+      "id": "52dd489eac270373affcec7b72529508fe699c22",
+      "message": "docs(common): [S15P11E102-84] 온보딩·휴식·온습도 데이터 설계 반영\n",
+      "parent_ids": [
+        "e3aba3a92f72380919c76260a702990c25a619b1"
+      ],
+      "short_id": "52dd489e",
+      "title": "docs(common): [S15P11E102-84] 온보딩·휴식·온습도 데이터 설계 반영",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/52dd489eac270373affcec7b72529508fe699c22"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-07-22T20:29:21.000+09:00",
+      "committed_date": "2026-07-22T20:29:21.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-07-22T20:29:21.000+09:00",
+      "extended_trailers": {},
+      "id": "e3aba3a92f72380919c76260a702990c25a619b1",
+      "message": "docs(common): [S15P11E102-84] BOMI 1차 물리 ERD 및 연계 계약 정비\n",
+      "parent_ids": [
+        "85b371ae203bccef9649bd4901f1262f41277b54"
+      ],
+      "short_id": "e3aba3a9",
+      "title": "docs(common): [S15P11E102-84] BOMI 1차 물리 ERD 및 연계 계약 정비",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e3aba3a92f72380919c76260a702990c25a619b1"
+    }
+  ],
+  "created_at": "2026-07-23T14:25:04.907+09:00",
+  "diffs": [],
+  "head_commit_sha": "e87de627bb8e591df82aeebb86e3061852ccafdc",
+  "id": 2087894,
+  "merge_request_id": 907730,
+  "patch_id_sha": "86802382b5a654a5e850f69fa01444f826269f21",
+  "real_size": "23",
+  "start_commit_sha": "d45dc447b0c6bc43edeadd3120e9df7348846f45",
+  "state": "without_files"
+}

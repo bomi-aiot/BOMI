@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "강현",
+    "authored_date": "2026-07-20T07:36:08.000+09:00",
+    "committed_date": "2026-07-20T15:50:08.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-07-20T15:50:08.000+09:00",
+    "extended_trailers": {},
+    "id": "882f40e9ee86731ec317d82f62a47884bf97408f",
+    "message": "feat(robot): ROS2 키보드 컨트롤러 추가 및 빌드 산출물 제외\n",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+    ],
+    "short_id": "882f40e9",
+    "title": "feat(robot): ROS2 키보드 컨트롤러 추가 및 빌드 산출물 제외",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/882f40e9ee86731ec317d82f62a47884bf97408f"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T08:28:08.000+09:00",
+    "committed_date": "2026-08-10T08:28:08.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T08:28:08.000+09:00",
+    "extended_trailers": {},
+    "id": "dbd7c991733502900579885246537dc496cf74f8",
+    "message": "fix: compact emergency dashboard layout\n",
+    "parent_ids": [
+      "1a3cc0cbf031c47d5b13e32a5096cbceaf623ccd"
+    ],
+    "short_id": "dbd7c991",
+    "title": "fix: compact emergency dashboard layout",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dbd7c991733502900579885246537dc496cf74f8"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T08:27:52.000+09:00",
+    "committed_date": "2026-08-10T08:27:52.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T08:27:52.000+09:00",
+    "extended_trailers": {},
+    "id": "1a3cc0cbf031c47d5b13e32a5096cbceaf623ccd",
+    "message": "fix: stabilize guardian dashboard alerts\n",
+    "parent_ids": [
+      "832fcde5f687cdecd12aae99a44e33bd7abf4651"
+    ],
+    "short_id": "1a3cc0cb",
+    "title": "fix: stabilize guardian dashboard alerts",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1a3cc0cbf031c47d5b13e32a5096cbceaf623ccd"
+  }
+]

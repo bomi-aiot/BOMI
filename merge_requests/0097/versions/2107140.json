@@ -1,0 +1,99 @@
+{
+  "base_commit_sha": "f7f163a0db0c459e27afaa8daeaa08c763742aaf",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-30T14:53:37.000+09:00",
+      "committed_date": "2026-07-30T14:53:37.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-30T14:53:37.000+09:00",
+      "extended_trailers": {},
+      "id": "7c4d5e953f6c1dc11053d8fa39e5bb65203fb301",
+      "message": "feat(be): 대화 종료→기본 위치 복귀 경로 (CONVERSATION_ENDED) 구현 (S15P11E102-191)\n",
+      "parent_ids": [
+        "f7f163a0db0c459e27afaa8daeaa08c763742aaf"
+      ],
+      "short_id": "7c4d5e95",
+      "title": "feat(be): 대화 종료→기본 위치 복귀 경로 (CONVERSATION_ENDED) 구현 (S15P11E102-191)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7c4d5e953f6c1dc11053d8fa39e5bb65203fb301"
+    }
+  ],
+  "created_at": "2026-07-30T15:08:03.863+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -20,7 +20,7 @@ public class MqttInboundMessageParser {\n         MqttInboundCategory.IOT_EVENT,\n         Set.of(\"DOOR_OPENED\", \"PRESENCE_DETECTED\", \"AMBIENT_ENVIRONMENT_OBSERVED\"),\n         MqttInboundCategory.ROBOT_EVENT,\n-        Set.of(\"ONBOARDING_ANSWER_CAPTURED\"),\n+        Set.of(\"ONBOARDING_ANSWER_CAPTURED\", \"CONVERSATION_ENDED\"),\n         MqttInboundCategory.ROBOT_STATUS,\n         Set.of(\"REST_STATE_CHANGED\", \"NAVIGATION_STATUS\"),\n         MqttInboundCategory.ROBOT_RESULT,\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/mqtt/inbound/MqttInboundMessageParser.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/mqtt/inbound/MqttInboundMessageParser.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -7,6 +7,7 @@ import com.ssafy.bomi.robot.domain.Robot;\n import com.ssafy.bomi.robot.repository.RobotRepository;\n import com.ssafy.bomi.scenario.config.HomecomingProperties;\n import com.ssafy.bomi.scenario.domain.Scenario;\n+import com.ssafy.bomi.scenario.domain.ScenarioStatus;\n import com.ssafy.bomi.scenario.domain.ScenarioType;\n import com.ssafy.bomi.scenario.repository.ScenarioRepository;\n import java.time.Duration;\n@@ -115,6 +116,12 @@ public class HomecomingOrchestrator {\n             log.warn(\"Conversation end for unknown scenario; ignoring: scenarioId={}\", scenarioId);\n             return;\n         }\n+        if (scenario.getFinalStatus() != ScenarioStatus.CONVERSING) {\n+            // Late or duplicate signal (or wrong state): stay idempotent, do not re-drive.\n+            log.warn(\"Conversation end ignored for scenario in status {}: scenarioId={}\",\n+                scenario.getFinalStatus(), scenario.getId());\n+            return;\n+        }\n         Robot robot = requireRobot(scenario.getRobotId());\n         scenario.decideReturn();\n         scenario.returnToDefault();\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/HomecomingOrchestrator.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/HomecomingOrchestrator.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,45 @@\n+package com.ssafy.bomi.scenario.inbound;\n+\n+import com.ssafy.bomi.mqtt.inbound.MqttInboundMessage;\n+import com.ssafy.bomi.mqtt.inbound.MqttMessageHandler;\n+import com.ssafy.bomi.mqtt.topic.MqttInboundCategory;\n+import com.ssafy.bomi.scenario.application.HomecomingContract;\n+import com.ssafy.bomi.scenario.application.HomecomingOrchestrator;\n+import java.util.UUID;\n+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;\n+import org.springframework.stereotype.Component;\n+\n+/**\n+ * Inbound adapter for a conversation-ended robot event: sends the robot back to\n+ * its default position and finishes the scenario.\n+ *\n+ * <p>The voice/dialogue side (via the robot MQTT bridge) publishes this on the\n+ * robot {@code events} topic once the greeting conversation is over. The\n+ * scenario is identified by the {@code scenarioId} echoed in the payload (see\n+ * {@link HomecomingContract#readScenarioId}). This is the seam that replaces the\n+ * MVP logging stub so the homecoming happy path can complete end to end.</p>\n+ */\n+@Component\n+@ConditionalOnProperty(prefix = \"bomi.mqtt\", name = \"enabled\", havingValue = \"true\")\n+public class ConversationEndedHandler implements MqttMessageHandler {\n+\n+    private static final String TYPE_CONVERSATION_ENDED = \"CONVERSATION_ENDED\";\n+\n+    private final HomecomingOrchestrator orchestrator;\n+\n+    public ConversationEndedHandler(HomecomingOrchestrator orchestrator) {\n+        this.orchestrator = orchestrator;\n+    }\n+\n+    @Override\n+    public boolean supports(MqttInboundMessage message) {\n+        return message.category() == MqttInboundCategory.ROBOT_EVENT\n+            && TYPE_CONVERSATION_ENDED.equals(message.type());\n+    }\n+\n+    @Override\n+    public void handle(MqttInboundMessage message) {\n+        UUID scenarioId = HomecomingContract.readScenarioId(message.body());\n+        orchestrator.onConversationEnded(scenarioId);\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/inbound/ConversationEndedHandler.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/inbound/ConversationEndedHandler.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -28,6 +28,7 @@ import com.ssafy.bomi.scenario.application.HomecomingOrchestrator;\n import com.ssafy.bomi.scenario.config.HomecomingProperties;\n import com.ssafy.bomi.scenario.domain.Scenario;\n import com.ssafy.bomi.scenario.domain.ScenarioStatus;\n+import com.ssafy.bomi.scenario.inbound.ConversationEndedHandler;\n import com.ssafy.bomi.scenario.inbound.DoorOpenedHandler;\n import com.ssafy.bomi.scenario.inbound.NavigationResultHandler;\n import com.ssafy.bomi.scenario.repository.ScenarioRepository;\n@@ -100,6 +101,7 @@ class HomecomingE2eTest {\n         List<MqttMessageHandler> handlers = List.of(\n             new DoorOpenedHandler(orchestrator),\n             new NavigationResultHandler(orchestrator),\n+            new ConversationEndedHandler(orchestrator),\n             new RestStateChangedHandler(observationService),\n             new AmbientObservedHandler(observationService),\n             new NavigationStatusHandler());\n@@ -130,8 +132,8 @@ class HomecomingE2eTest {\n         assertThat(gateway.startedScenarioIds).containsExactly(scenarioId);\n         assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.CONVERSING);\n \n-        // 3) Conversation ends (out-of-band, voice side) → NAVIGATE(default).\n-        orchestrator.onConversationEnded(scenarioId);\n+        // 3) Voice side publishes CONVERSATION_ENDED → NAVIGATE(default).\n+        dispatcher.dispatch(conversationEnded(\"conv-1\", scenarioId));\n         sync();\n \n         RobotCommand navHome = publisher.commands.get(2);\n@@ -158,6 +160,41 @@ class HomecomingE2eTest {\n         assertThat(publisher.commands).hasSize(1);\n     }\n \n+    @Test\n+    void conversationEndedIgnoredWhenNotConversing() {\n+        // Door opened → scenario is MOVING_TO_ENTRANCE, not CONVERSING yet.\n+        dispatcher.dispatch(doorOpened(\"door-1\"));\n+        sync();\n+        UUID scenarioId = publisher.commands.get(0).scenarioId();\n+\n+        // A CONVERSATION_ENDED arriving now must be ignored by the status guard.\n+        dispatcher.dispatch(conversationEnded(\"conv-early\", scenarioId));\n+        sync();\n+\n+        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.MOVING_TO_ENTRANCE);\n+        assertThat(publisher.commands).hasSize(1); // still only NAVIGATE(ENTRANCE)\n+    }\n+\n+    @Test\n+    void lateConversationEndedIgnoredAfterReturnStarted() {\n+        dispatcher.dispatch(doorOpened(\"door-1\"));\n+        sync();\n+        UUID scenarioId = publisher.commands.get(0).scenarioId();\n+        dispatcher.dispatch(navigationResult(\"nav-1\", scenarioId));\n+        sync();\n+        dispatcher.dispatch(conversationEnded(\"conv-1\", scenarioId)); // → NAVIGATE(default)\n+        sync();\n+        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.RETURNING_TO_DEFAULT);\n+        assertThat(publisher.commands).hasSize(3);\n+\n+        // A late CONVERSATION_ENDED with a NEW eventId passes idempotency but the\n+        // status guard ignores it (no longer CONVERSING): no extra command.\n+        dispatcher.dispatch(conversationEnded(\"conv-2\", scenarioId));\n+        sync();\n+        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.RETURNING_TO_DEFAULT);\n+        assertThat(publisher.commands).hasSize(3);\n+    }\n+\n     @Test\n     void restStateChangeRecordsObservationAndEntersRestGuard() {\n         dispatcher.dispatch(restState(\"rest-1\", \"RESTING\"));\n@@ -201,6 +238,12 @@ class HomecomingE2eTest {\n         return message(MqttInboundCategory.ROBOT_RESULT, \"NAVIGATION_RESULT\", DEVICE_ID, eventId, body);\n     }\n \n+    private MqttInboundMessage conversationEnded(String eventId, UUID scenarioId) {\n+        ObjectNode body = objectMapper.createObjectNode();\n+        body.putObject(\"payload\").put(\"scenarioId\", scenarioId.toString());\n+        return message(MqttInboundCategory.ROBOT_EVENT, \"CONVERSATION_ENDED\", DEVICE_ID, eventId, body);\n+    }\n+\n     private MqttInboundMessage restState(String eventId, String state) {\n         ObjectNode body = objectMapper.createObjectNode();\n         body.putObject(\"payload\").put(\"restState\", state);\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/e2e/HomecomingE2eTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/e2e/HomecomingE2eTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -392,6 +392,32 @@ Backend는 토픽/메시지 `robotId`가 세션의 `robot_id`와 일치하고 \n \n 전체 STT, 원본·인코딩 음성, 토큰, 전체 프롬프트·모델 응답은 MQTT에 포함하지 않습니다. 실제 답변 텍스트는 `sourceConversationId`와 `sourceMessageId`로 `conversation_message`에서 찾습니다. 민감정보이거나 누락·모호·낮은 인식 신뢰도가 있는 값은 `fact_candidate`로 보내고 최종 확인된 `confirmed_value`만 업무 원본에 반영합니다.\n \n+### `CONVERSATION_ENDED`\n+\n+귀가 환영 시나리오의 인사·대화가 끝났을 때, 음성·대화 도메인(Robot MQTT Bridge 경유)이 발행합니다. Backend는 이 이벤트를 받아 로봇을 기본 위치로 복귀시키고(NAVIGATE `DEFAULT_POSITION`) 시나리오를 마무리합니다. 이 이벤트가 없으면 시나리오가 `CONVERSING`에서 멈춥니다.\n+\n+```json\n+{\n+  \"eventId\": \"01K0CONVEND7F5M2N1Q9R6S3T8V\",\n+  \"type\": \"CONVERSATION_ENDED\",\n+  \"occurredAt\": \"2026-07-21T10:31:40+09:00\",\n+  \"robotId\": \"7a4a4cf6-6c8e-4f69-b55b-2a9b94d86c40\",\n+  \"payload\": {\n+    \"scenarioId\": \"6fd94c8c-3903-4a01-a82d-819e0c8edb12\"\n+  }\n+}\n+```\n+\n+| 필드 | 필수 | 설명 |\n+| --- | --- | --- |\n+| `eventId` | 예 | 대화 종료 이벤트의 멱등 키 |\n+| `robotId` | 예 | 토픽의 `{robotId}`와 동일 |\n+| `type` | 예 | `CONVERSATION_ENDED` 고정 |\n+| `occurredAt` | 예 | 대화 종료 확정 시각 |\n+| `payload.scenarioId` | 예 | 이 대화가 속한 시나리오 ID(Backend가 명령에 실어 보낸 값을 그대로 echo) |\n+\n+Backend는 `scenarioId`로 시나리오를 찾아 `CONVERSING` 상태일 때만 복귀를 진행합니다. 이미 복귀 중이거나 종료된 시나리오, 알 수 없는 `scenarioId`, 중복 `eventId`는 무시합니다(멱등). 대화 내용·음성·전체 프롬프트는 이 이벤트에 포함하지 않습니다.\n+\n ## 9. Robot 최종 결과\n \n ### `NAVIGATION_RESULT`\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/mqtt/topic-convention.md",
+      "old_path": "docs/mqtt/topic-convention.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "7c4d5e953f6c1dc11053d8fa39e5bb65203fb301",
+  "id": 2107140,
+  "merge_request_id": 914404,
+  "patch_id_sha": "330d9fb32d3a3aa1967c661e38495401da072a39",
+  "real_size": "5",
+  "start_commit_sha": "f7f163a0db0c459e27afaa8daeaa08c763742aaf",
+  "state": "collected"
+}

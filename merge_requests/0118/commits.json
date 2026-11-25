@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-01T18:21:01.000+09:00",
+    "committed_date": "2026-08-01T18:21:01.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-01T18:21:01.000+09:00",
+    "extended_trailers": {},
+    "id": "bb2224c353d54530bfee96262e2a5520b2dbcdaa",
+    "message": "[AI](audio) S15P11E102-205 에코 억제 및 barge-in 양보 처리\n\n로봇이 자기 목소리에 멈추는 문제를 먼저 잡고, 어르신이 끼어들면 양보한다.\n\n## 산출물\n\n- audio/echo_guard  재생 상태로 \"이 입력을 믿어도 되는가\" 판정\n- audio/playback    문장 단위 비블로킹 재생, 취소, 진행 상황 추적\n- audio/vad         VAD 경계 + 에코 인지 래퍼 (실물 모델은 실기에서)\n- graph/output      재생 핸들과 발화 메타데이터 보관\n- graph/ingress     취소, 잔여분 재큐, critical 예외\n\n## 에코는 두 겹으로 막는다\n\n1. 재생 직후 ECHO_GUARD_SEC 동안 입력을 아예 버린다\n2. 재생 중에는 VAD 임계치를 올린다 — 막지는 않는다\n\n2번이 핵심이다. \"재생 중에는 듣지 않는다\"가 아니라 \"재생 중에는 더 크게 말해야\n들린다\"이다. 완전히 막으면 barge-in 이 원리적으로 불가능해지고, 청력이 떨어진\n어르신은 로봇이 말하는 중인 줄 모르고 말을 시작한다.\n\n## 진행 상황의 권위를 재생 핸들로 고정했다\n\nspeaking/spoken_prefix 는 주인이 둘이고, CLAUDE.md 가 \"시스템에서 동기화 버그가\n가장 나기 쉬운 지점\"이라고 못박은 곳이다. 경계를 이렇게 정했다.\n\n  재생 핸들(SpeechPlayback) = 진행 상황의 권위\n  ConvState                 = 그 순간의 스냅샷\n\nbarge-in 이 나면 note_interaction 은 state 가 아니라 핸들에게 몇 문장까지 말했는지\n묻는다. state 는 그래프 실행 시점 값이라 이미 낡았을 수 있고, 낡은 값을 믿으면\n이미 말한 문장을 다시 말한다.\n\n합성이 실패한 문장은 '말했다'로 세지 않는다. 세면 재큐에서 그 문장이 조용히 사라진다.\n\n## critical 프로브는 재개하지 않는다\n\n생존 확인 중 끼어들면 끼어든 것 자체가 답이다. 나머지를 일부러 버리고 사다리만\n리셋한다. 재개하면 방금 대답한 사람에게 \"괜찮으세요?\"를 다시 묻는 로봇이 된다.\n\n## 실기 검증은 남아 있다  <- 의도적으로 미룸\n\n임계치 두 개(ECHO_GUARD_SEC, ECHO_VAD_THRESHOLD_MULTIPLIER)는 추정치다.\n스피커 음량과 마이크 거리를 두고 측정해야 정해진다. Silero VAD 와 openWakeWord\n실물도 붙이지 않았다 — 오디오 장치 없이 쓴 연동 코드는 검증할 수 없고, 검증되지\n않은 오디오 코드는 실기에서 어차피 다시 쓰게 된다.\n\n대신 그 경계 '위'의 판단 로직은 전부 하드웨어 없이 검증했다. 남은 항목은\ndocs/hardware/audio-echo-bargein-verification.md 에 체크리스트로 남겼고,\npolicy.py 상수와 audio/vad.py 주석에도 실기 필요를 명시했다.\n\n★ 이 문서의 항목이 끝나기 전에 능동 발화(206)를 실기에서 테스트하면 안 된다.\n  에코를 안 잡은 상태에서는 모든 버그 리포트가 실제로는 에코다.\n\n## ai-develop 에 있던 실패 4건도 고쳤다\n\n내 변경 없이도 실패하는 것을 워크트리로 확인했다. 214(오디오 입력·빔 고정 안정화)가\n의도적으로 바꾼 기본값을 테스트가 따라가지 못한 것이다.\n\n- audio_input_device 기본값 None -> \"reSpeaker\"  (USB 인덱스가 재부팅마다 바뀌어서)\n- audio_channels 기본값 1 -> 2                   (ReSpeaker 는 마이크 배열)\n- 캡처 경로가 with + 콜백 방식으로 바뀜          (테스트 대역은 옛 start/read 프로토콜)\n\n테스트를 새 동작에 맞췄다. 캡처 수명주기 테스트는 의도(\"실패해도 자원이 해제된다\")를\n유지하면서 컨텍스트 매니저 기준으로 다시 썼다.\n\n검증\n- pytest 228 passed (신규 20건 + ai-develop 빨간 4건 해소), ruff All checks passed\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "9dad1586ebd4b1dc080517ff8fbfbb437bbd4af9"
+    ],
+    "short_id": "bb2224c3",
+    "title": "[AI](audio) S15P11E102-205 에코 억제 및 barge-in 양보 처리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bb2224c353d54530bfee96262e2a5520b2dbcdaa"
+  }
+]

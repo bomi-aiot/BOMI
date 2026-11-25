@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-02T15:46:50.210+09:00",
+  "description": "## **작업 내용**\n\n**209 작업 중 압축 워크스루가 잡은 결함 하나를 고칩니다.** 227 본 작업은 이미 머지됐고(`5af0c2b`), 이 MR은 그 후속 수정 커밋 하나입니다.\n\n`backend/src/main/java/com/ssafy/bomi/onboarding/domain/OnboardingAnswer.java        +34backend/src/main/java/com/ssafy/bomi/onboarding/application/RobotOnboardingService.java  +4 -3backend/src/test/java/com/ssafy/bomi/onboarding/RobotOnboardingServiceTest.java     +66`\n\n---\n\n## **무엇이 문제였나**\n\n계약이 **한 필드씩 되묻는** 이상, 재답변은 본질적으로 '부분'입니다.\n\n어르신이 \"혈압약\"이라고 답하면 서버는 `dose`와 `doseUnit`을 다시 묻습니다. 다음 턴에 로봇이 보내는 것은 `{\"dose\": 1, \"doseUnit\": \"정\"}` 뿐입니다.\n\n`submitAnswer`가 `answerValue`를 통째로 **덮어써서** 방금 들은 약 이름이 사라지고, 서버가 그것을 다시 물었습니다. 209 워크스루에서 끝나지 않는 순환이 실제로 보였습니다.\n\n`로봇  : 현재 드시는 약의 이름과 한 번에 드시는 양, 단위를 알려 주세요.어르신: 혈압약 먹어요로봇  : 한 번에 몇 알 드세요?어르신: 한 알이요로봇  : (약 이름이 사라져 다시 묻는다)     ← 순환`\n\n## **왜 여기가 고칠 자리인가**\n\n**재질의 경로(`RobotClarificationService`)는 이미 병합하고 있었습니다.** 온보딩 경로만 덮어쓰는 비대칭이었습니다.\n\n> 같은 계약에 답하는 로봇이 **어느 엔드포인트를 거쳤느냐에 따라 다르게 동작해서는 안 됩니다.**\n\n로봇에서 누적하는 방법도 있었지만, 그러면 계약 상태가 다시 클라이언트로 새어 나갑니다. 227의 설계 판단(상태 기계는 서버가 가진다)과 어긋나고, 로봇이 재부팅하면 누적이 사라집니다. **서버가 누적하는 것이 맞습니다.**\n\n## **빈 값은 덮어쓰지 않습니다**\n\n`if (value != null && !value.toString().isBlank()) {    merged.put(field, value);}`\n\n빈 문자열은 어르신이 알아들을 만한 말을 하지 않았을 때 도착합니다. 그것이 이미 아는 값을 지우면 **못 알아들은 한 턴이 데이터 손실**이 됩니다.\n\n## **후보의 제안값도 같은 값을 봅니다**\n\n`upsertCandidate`가 병합된 값을 받도록 함께 고쳤습니다. 안 그러면 최종 확인 단계에서 어르신에게 **반쪽짜리 값을 복창**하게 됩니다(\"1, 정. 이렇게 맞을까요?\").\n\n---\n\n## **변경 범위**\n\n* 미완료Frontend\n* 완료Backend\n* 미완료Robot\n* 미완료IoT\n* 미완료Infra / Docs\n\n## **테스트 내용**\n\n* 완료로컬 실행\n* 완료자동 테스트 (실제 PostgreSQL)\n* 미완료수동 시나리오\n\n`cd backend && ./gradlew test`\n\n신규 테스트 3건:\n\n| **테스트** | **고정하는 것** |\n|---------|------------|\n| `answeringOneFieldAtATimeAccumulatesInsteadOfOverwriting` | 한 필드씩 답해도 이전 필드가 남는다 |\n| `aBlankReAnswerDoesNotEraseWhatWasAlreadyKnown` | 못 알아들은 턴이 데이터 손실이 되지 않는다 |\n| `theCandidateSeesTheAccumulatedValueToo` | 반쪽짜리 값을 복창하지 않는다 |\n\n**결과: 141 tests, 0 failures** (기존 138 + 신규 3)\n\n## **관련 이슈**\n\nS15P11E102-227 (본 작업은 `5af0c2b` 로 머지 완료) / 연결: S15P11E102-209 (이 결함을 발견한 곳)\n\n## **🔴 참고**\n\n* **브랜치를 `be-develop` 위로 rebase했습니다.** 227 본 작업 머지 후 224 작업들이 쌓여 8커밋 뒤처져 있었고 `RobotOnboardingService.java`에서 충돌이 났습니다. 지금은 이 수정 커밋 하나만 담고 있습니다\n* **224가 제 `build.gradle` 변경을 이미 보완해 놨습니다.** Dockerfile이 `docs`를 컨테이너로 복사하도록 고쳐져 있어(`COPY docs /docs`), 질문 세트를 클래스패스로 가져오는 경로가 Docker 빌드에서도 동작합니다. 별도 조치 불필요합니다\n* 227의 미구현 항목(`memory`/`care_record` 최종 반영, PRIMARY 협의, 인증)은 그대로입니다\n\n## **체크리스트**\n\n* 완료민감정보가 포함되지 않았습니다.\n* 완료영향 범위를 확인했습니다. (138 → 141, 회귀 없음)\n* 완료아직 구현되지 않은 부분을 명시했습니다.\n\n---\n\n## **211 진행에 영향**\n\n211-be 브랜치를 옛 227 브랜치 위에 만들어 뒀는데, 227이 이미 머지됐으므로 **`be-develop` 위로 다시 잡아야 합니다.** 지금 V6 마이그레이션과 엔티티 필드까지 WIP 커밋으로 저장해 둔 상태이고, 정리한 뒤 이어가겠습니다. 224가 `CareRecord`·`CareRecordRepository`를 건드렸으므로 211의 집계 쿼리와 겹치는지도 함께 확인하겠습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917771,
+  "iid": 134,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "c69397f627f9487c926d36937092823669c8f42c",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-02T15:48:54.085+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-02T15:46:51.256+09:00",
+  "project_id": 1373900,
+  "reference": "!134",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!134",
+    "relative": "!134",
+    "short": "!134"
+  },
+  "reviewers": [],
+  "sha": "a937aea0d8fe05e430ad26020495c3fb1dcb6fa1",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-227-be-온보딩-재질의-api",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "bdcb8f64494f7969e648a16901bd716b781fb29e",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](api) S15P11E102-227 로봇용 온보딩 세션·재질의 계약 API",
+  "updated_at": "2026-08-02T15:48:54.413+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/134",
+  "work_in_progress": false
+}

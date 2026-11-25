@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T16:36:27.000+09:00",
+    "committed_date": "2026-07-27T16:36:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T16:36:27.000+09:00",
+    "extended_trailers": {},
+    "id": "a09cf0bf318fef8be1b1838f68f37f130c4bd152",
+    "message": "[BE](test) S15P11E102-142 귀가 시나리오 Mock E2E 통합 테스트\n",
+    "parent_ids": [
+      "64ffbadaf1065b58bca610bee217dc18f7972a4a"
+    ],
+    "short_id": "a09cf0bf",
+    "title": "[BE](test) S15P11E102-142 귀가 시나리오 Mock E2E 통합 테스트",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a09cf0bf318fef8be1b1838f68f37f130c4bd152"
+  }
+]

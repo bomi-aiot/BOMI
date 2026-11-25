@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "10",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T12:54:02.091+09:00",
+  "description": "<!--\nMR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n-->\n\n## 📌 작업 내용\n\n- 노트북과 Jetson에서 공통으로 사용할 PortAudio 기반 녹음·재생 백엔드를 구현했습니다.\n- 환경설정으로 노트북/로봇 모드와 입력·출력 장치, 샘플레이트, 채널, 무음 감지 조건을 선택할 수 있게 했습니다.\n- 로봇 모드에서는 입력·출력 장치가 누락되면 오디오 의존성 로딩 전에 시작을 차단합니다.\n\n## 🔍 주요 변경 사항\n\n- SoundDeviceAudioInput·SoundDeviceAudioOutput에 장치 전달과 스트림 수명주기 처리를 통합했습니다.\n- LaptopMicInput·LaptopSpeakerOutput과 RobotAudioInput·RobotAudioOutput을 공통 백엔드의 얇은 어댑터로 구성했습니다.\n- AUDIO_MODE, 장치 선택자 및 녹음 조건을 중앙 설정과 .env.example에 추가하고 CLI 조립부에서 모드별 어댑터를 선택합니다.\n- 장치 인덱스 0/장치명 처리, 모드 선택, 설정 전달, 시작·읽기·재생 실패 시 자원 해제를 자동 테스트합니다.\n\n## 🧪 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [x] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인\n\n검증 결과:\n- pytest -m \"not integration and not manual\" -q: 122 passed\n- ruff check src tests: 통과\n- Python AST: 49 files 통과\n- editable 설치 및 package import: 통과\n- CLI 도움말 및 로봇 장치 누락 fail-fast: 통과\n\n## 📷 스크린샷\n\n<!-- 화면 변경이 있다면 첨부해주세요. -->\n\n- 화면 변경 없음\n\n## ✅ 리뷰 요청 사항\n\n- 로봇 모드에서 장치를 명시하도록 한 fail-closed 정책과 노트북 기본 장치 호환성을 중점 확인 부탁드립니다.\n- 공통 sounddevice 백엔드로 이동한 녹음·재생 및 예외 시 자원 해제 흐름을 확인 부탁드립니다.\n\n## 📝 참고 사항\n\n<!-- 추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요. -->\n\n- 저장소에 실제 Jetson 마이크·스피커 모델과 PortAudio/ALSA 식별자가 확정돼 있지 않아 장치명을 임의로 고정하지 않았습니다.\n- 실제 Jetson 검증은 Ubuntu 22.04 대상 장치에서 PortAudio/ALSA 설치 후 입력·출력 장치 선택자를 확인해 별도로 수행해야 합니다.\n- ROS·MQTT·백엔드 및 robot/ai_chat 외부 파일은 변경하지 않았습니다.\n\nCloses S15P11E102-185",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "f6db34f44c97505f982d6f31bac72799a0d141b3",
+    "head_sha": "9d71caf48226c9cc29614a766ba6e5d3dd2d01bf",
+    "start_sha": "f6db34f44c97505f982d6f31bac72799a0d141b3"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 913935,
+  "iid": 94,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "b78a9c88dfa917fab4a9d97e4830805bf4c2ee9f",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T12:54:52.935+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-30T12:54:03.264+09:00",
+  "project_id": 1373900,
+  "reference": "!94",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!94",
+    "relative": "!94",
+    "short": "!94"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "sha": "9d71caf48226c9cc29614a766ba6e5d3dd2d01bf",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-185-ai-chat-로봇-오디오-어댑터-구현",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "2b092b44240686949cd91889bdaf6b65cdb8bc51",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](AI Chat) S15P11E102-185 로봇 오디오 어댑터 구현",
+  "updated_at": "2026-07-30T12:54:53.104+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/94",
+  "work_in_progress": false
+}

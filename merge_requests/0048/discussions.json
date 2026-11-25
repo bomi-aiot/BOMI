@@ -1,0 +1,107 @@
+[
+  {
+    "id": "7df4f82bf0bcbed17aa4699630c8d6daf2da4f6e",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "assigned to @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T15:31:46.807+09:00",
+        "id": 2677313,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907854,
+        "noteable_iid": 48,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T15:31:46.814+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "deec992983e15e6823d9ae1fa60f12f24f02debc",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "added 4 commits\n\n<ul><li>384e3bb6...846666c7 - 2 commits from branch <code>fe-main</code></li><li>bedf41d1 - chore(fe): fe-main 운영 배포 이력 동기화</li><li>6f46ea90 - Merge branch &#39;fe/feat/S15P11E102-87-guardian-dashboard-mvp&#39; into &#39;fe-develop&#39;</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/48/diffs?diff_id=2088159&start_sha=384e3bb66a733657ad8a1746dc4b0cf2393ba113)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T15:35:43.564+09:00",
+        "id": 2677325,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907854,
+        "noteable_iid": 48,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T15:35:43.568+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f391879a04ef8edd8e2bb1f0c01cf2797f86cd07",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit 4ae968a3245424d8b67126ce53f7ef8f5b1dc67b",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-23T15:36:07.605+09:00",
+        "id": 2677326,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907854,
+        "noteable_iid": 48,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-23T15:36:07.611+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

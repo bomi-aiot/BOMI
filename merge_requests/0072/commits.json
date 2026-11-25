@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-27T16:22:59.000+09:00",
+    "committed_date": "2026-07-27T16:22:59.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-27T16:22:59.000+09:00",
+    "extended_trailers": {},
+    "id": "baa6af82e4be2fc463594824b92f75a120a50d62",
+    "message": "feat(ai) : 병원/약국/의약품 DB 배치 저장 로직 추가\n",
+    "parent_ids": [
+      "ee712836d81fe507173f32c6c55f994f8b1b695d"
+    ],
+    "short_id": "baa6af82",
+    "title": "feat(ai) : 병원/약국/의약품 DB 배치 저장 로직 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/baa6af82e4be2fc463594824b92f75a120a50d62"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-07-27T10:22:29.000+09:00",
+    "committed_date": "2026-07-27T10:22:29.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-07-27T10:22:29.000+09:00",
+    "extended_trailers": {},
+    "id": "ee712836d81fe507173f32c6c55f994f8b1b695d",
+    "message": "feat(ai) : 병원/약국/DUR(노인주의, 병용금기) 공공데이터 API 연동\n",
+    "parent_ids": [
+      "89e98cfe1e488ff3bb0746a63266f324a23adc82"
+    ],
+    "short_id": "ee712836",
+    "title": "feat(ai) : 병원/약국/DUR(노인주의, 병용금기) 공공데이터 API 연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ee712836d81fe507173f32c6c55f994f8b1b695d"
+  }
+]

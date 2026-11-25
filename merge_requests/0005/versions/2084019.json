@@ -1,0 +1,150 @@
+{
+  "base_commit_sha": "259edd639e151d77cf828d6e60a6a5a52774f14e",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T15:14:21.000+09:00",
+      "committed_date": "2026-07-20T15:14:21.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T15:14:21.000+09:00",
+      "extended_trailers": {},
+      "id": "e7e53cbc264246c40752b9118d29430da718107c",
+      "message": "docs: [S15P11E102-57] 인증서 자동 갱신 절차 기록\n",
+      "parent_ids": [
+        "66c29d686a4af3f9d8c336385a7e9ab6fed692e2"
+      ],
+      "short_id": "e7e53cbc",
+      "title": "docs: [S15P11E102-57] 인증서 자동 갱신 절차 기록",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e7e53cbc264246c40752b9118d29430da718107c"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T15:07:58.000+09:00",
+      "committed_date": "2026-07-20T15:07:58.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T15:07:58.000+09:00",
+      "extended_trailers": {},
+      "id": "66c29d686a4af3f9d8c336385a7e9ab6fed692e2",
+      "message": "fix: [S15P11E102-57] Nginx 응답 정보 노출 최소화\n",
+      "parent_ids": [
+        "0f0020cb7b5e275134f028f3f0b97152b12b8bd6"
+      ],
+      "short_id": "66c29d68",
+      "title": "fix: [S15P11E102-57] Nginx 응답 정보 노출 최소화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/66c29d686a4af3f9d8c336385a7e9ab6fed692e2"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T14:55:28.000+09:00",
+      "committed_date": "2026-07-20T14:55:28.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T14:55:28.000+09:00",
+      "extended_trailers": {},
+      "id": "0f0020cb7b5e275134f028f3f0b97152b12b8bd6",
+      "message": "feat: [S15P11E102-57] Nginx reverse proxy 및 HTTPS 구성\n",
+      "parent_ids": [
+        "259edd639e151d77cf828d6e60a6a5a52774f14e"
+      ],
+      "short_id": "0f0020cb",
+      "title": "feat: [S15P11E102-57] Nginx reverse proxy 및 HTTPS 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0f0020cb7b5e275134f028f3f0b97152b12b8bd6"
+    }
+  ],
+  "created_at": "2026-07-20T15:15:35.359+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,85 @@\n+map $http_upgrade $connection_upgrade {\n+    default upgrade;\n+    ''      close;\n+}\n+\n+server_tokens off;\n+\n+limit_req_zone $binary_remote_addr zone=api_limit:10m rate=20r/s;\n+\n+upstream bomi_backend {\n+    server backend:8080;\n+    keepalive 32;\n+}\n+\n+server {\n+    listen 80;\n+    listen [::]:80;\n+    server_name i15e102.p.ssafy.io;\n+\n+    location = /nginx-health {\n+        access_log off;\n+        default_type text/plain;\n+        return 200 'ok';\n+    }\n+\n+    location ^~ /.well-known/acme-challenge/ {\n+        root /var/www/certbot;\n+        default_type text/plain;\n+    }\n+\n+    location / {\n+        return 301 https://i15e102.p.ssafy.io$request_uri;\n+    }\n+}\n+\n+server {\n+    listen 443 ssl;\n+    listen [::]:443 ssl;\n+    http2 on;\n+    server_name i15e102.p.ssafy.io;\n+\n+    ssl_certificate /etc/letsencrypt/live/i15e102.p.ssafy.io/fullchain.pem;\n+    ssl_certificate_key /etc/letsencrypt/live/i15e102.p.ssafy.io/privkey.pem;\n+    ssl_protocols TLSv1.2 TLSv1.3;\n+    ssl_session_cache shared:SSL:10m;\n+    ssl_session_timeout 1d;\n+    ssl_session_tickets off;\n+\n+    client_max_body_size 20m;\n+\n+    add_header Strict-Transport-Security \"max-age=31536000\" always;\n+    add_header X-Content-Type-Options \"nosniff\" always;\n+    add_header X-Frame-Options \"DENY\" always;\n+    add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;\n+\n+    location = /nginx-health {\n+        access_log off;\n+        default_type text/plain;\n+        return 200 'ok';\n+    }\n+\n+    location ^~ /actuator {\n+        return 404;\n+    }\n+\n+    location /api/ {\n+        limit_req zone=api_limit burst=40 nodelay;\n+\n+        proxy_pass http://bomi_backend;\n+        proxy_http_version 1.1;\n+        proxy_set_header Host $host;\n+        proxy_set_header X-Real-IP $remote_addr;\n+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n+        proxy_set_header X-Forwarded-Proto $scheme;\n+        proxy_set_header Upgrade $http_upgrade;\n+        proxy_set_header Connection $connection_upgrade;\n+        proxy_connect_timeout 5s;\n+        proxy_send_timeout 60s;\n+        proxy_read_timeout 60s;\n+    }\n+\n+    location / {\n+        return 404;\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "infra/nginx/conf.d/bomi.conf",
+      "old_path": "infra/nginx/conf.d/bomi.conf",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,22 @@\n+server {\n+    listen 80 default_server;\n+    listen [::]:80 default_server;\n+    server_name i15e102.p.ssafy.io;\n+    server_tokens off;\n+\n+    location = /nginx-health {\n+        access_log off;\n+        default_type text/plain;\n+        return 200 'ok';\n+    }\n+\n+    location ^~ /.well-known/acme-challenge/ {\n+        root /var/www/certbot;\n+        default_type text/plain;\n+    }\n+\n+    location / {\n+        default_type text/plain;\n+        return 200 'BOMI HTTPS bootstrap';\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "infra/nginx/bootstrap.conf",
+      "old_path": "infra/nginx/bootstrap.conf",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -268,6 +268,157 @@ docker compose \\\n \n Backend만 재시작해도 PostgreSQL 컨테이너와 데이터에는 영향을 주지 않습니다.\n \n+## Nginx 및 HTTPS 운영\n+\n+외부 HTTP/HTTPS 요청은 Nginx만 수신합니다. `/api/` 요청은 `bomi-proxy-net`을\n+통해 Backend로 전달하고 `/actuator`는 외부에서 차단합니다. Backend의 8080은\n+계속 호스트에 공개하지 않습니다.\n+\n+- 도메인: `i15e102.p.ssafy.io`\n+- Nginx 이미지: `nginx:1.30.4-alpine`\n+- Certbot 이미지: `certbot/certbot:v5.7.0`\n+- 인증서: `/home/ubuntu/bomi/data/certbot/conf`\n+- ACME webroot: `/home/ubuntu/bomi/data/certbot/www`\n+\n+### 1. 사전 확인\n+\n+도메인의 A 레코드와 EC2의 공인 IP가 일치해야 하며 외부에서 80과 443 포트에\n+접근할 수 있어야 합니다.\n+\n+```bash\n+getent ahostsv4 i15e102.p.ssafy.io\n+curl -4 --max-time 10 https://checkip.amazonaws.com\n+sudo ss -lntp | grep -E ':(80|443) ' || true\n+```\n+\n+UFW에 HTTP를 허용합니다. HTTPS는 기존 규칙이 있더라도 함께 확인합니다.\n+\n+```bash\n+sudo ufw allow 80/tcp\n+sudo ufw allow 443/tcp\n+sudo ufw status numbered\n+```\n+\n+### 2. 인증서 디렉터리와 환경변수\n+\n+```bash\n+sudo install -d -o ubuntu -g ubuntu -m 700 /home/ubuntu/bomi/data/certbot/conf\n+sudo install -d -o ubuntu -g ubuntu -m 755 /home/ubuntu/bomi/data/certbot/www\n+```\n+\n+`/home/ubuntu/bomi/secrets/production.env`에 다음 값을 추가합니다.\n+\n+```dotenv\n+BOMI_DOMAIN=i15e102.p.ssafy.io\n+LETSENCRYPT_EMAIL=<팀에서 관리하는 실제 이메일>\n+CERTBOT_CONF_DIR=/home/ubuntu/bomi/data/certbot/conf\n+CERTBOT_WEBROOT_DIR=/home/ubuntu/bomi/data/certbot/www\n+```\n+\n+### 3. 최초 인증서 발급\n+\n+인증서가 없으면 HTTPS Nginx가 시작될 수 없습니다. 먼저 임시 HTTP Nginx를\n+실행하여 ACME challenge 경로를 제공합니다.\n+\n+```bash\n+cd /home/ubuntu/bomi/deploy/source\n+\n+docker compose \\\n+  --profile tools \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  up -d nginx-bootstrap\n+\n+curl --fail http://localhost/nginx-health\n+```\n+\n+환경파일에서 도메인과 이메일을 읽어 인증서를 발급합니다.\n+\n+```bash\n+BOMI_DOMAIN=$(awk -F= '$1 == \"BOMI_DOMAIN\" { print $2 }' /home/ubuntu/bomi/secrets/production.env)\n+BOMI_LETSENCRYPT_EMAIL=$(awk -F= '$1 == \"LETSENCRYPT_EMAIL\" { print $2 }' /home/ubuntu/bomi/secrets/production.env)\n+\n+docker compose \\\n+  --profile tools \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  run --rm certbot certonly \\\n+  --webroot --webroot-path /var/www/certbot \\\n+  --domain \"$BOMI_DOMAIN\" \\\n+  --email \"$BOMI_LETSENCRYPT_EMAIL\" \\\n+  --agree-tos --no-eff-email --non-interactive\n+```\n+\n+발급에 성공하면 임시 Nginx를 제거합니다.\n+\n+```bash\n+docker compose \\\n+  --profile tools \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  rm -sf nginx-bootstrap\n+```\n+\n+### 4. HTTPS Nginx 시작 및 검증\n+\n+```bash\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  up -d --wait --wait-timeout 60 nginx\n+\n+curl -I http://i15e102.p.ssafy.io/api/health\n+curl --fail --silent --show-error https://i15e102.p.ssafy.io/api/health\n+curl -I https://i15e102.p.ssafy.io/actuator/health\n+```\n+\n+정상 기준은 HTTP 요청의 HTTPS 리다이렉트, `/api/health`의 `UP` 응답,\n+`/actuator/health`의 404 응답입니다.\n+\n+Backend 포트가 계속 비공개인지 함께 확인합니다.\n+\n+```bash\n+docker port bomi-backend\n+sudo ss -lntp | grep ':8080' || echo 'OK: Backend is not published on the host'\n+```\n+\n+### 5. 인증서 갱신\n+\n+갱신 테스트:\n+\n+```bash\n+cd /home/ubuntu/bomi/deploy/source\n+docker compose \\\n+  --profile tools \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  run --rm certbot renew \\\n+  --webroot --webroot-path /var/www/certbot \\\n+  --dry-run\n+```\n+\n+운영 갱신 스크립트는 `scripts/deploy/renew-certificates.sh`입니다. 실행 권한을\n+부여하고 cron 또는 systemd timer로 하루 한 번 실행합니다. Certbot은 갱신 시점이\n+아니면 인증서를 변경하지 않습니다.\n+\n+```bash\n+chmod 750 scripts/deploy/renew-certificates.sh\n+scripts/deploy/renew-certificates.sh\n+```\n+\n+운영 EC2는 UTC 기준 매일 03:17(한국 시간 12:17)에 갱신 여부를 확인합니다.\n+\n+```bash\n+(\n+  crontab -l 2>/dev/null | grep -v 'renew-certificates.sh'\n+  echo '17 3 * * * /home/ubuntu/bomi/deploy/source/scripts/deploy/renew-certificates.sh >> /home/ubuntu/bomi/logs/certbot-renew.log 2>&1'\n+) | crontab -\n+\n+crontab -l\n+```\n+\n+갱신 로그는 `/home/ubuntu/bomi/logs/certbot-renew.log`에서 확인합니다.\n+\n ## Mosquitto 주의사항\n \n 현재 Mosquitto 설정은 로컬 개발 편의를 위해 익명 접속을 허용합니다. 운영 환경에\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/README.md",
+      "old_path": "infra/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -58,8 +58,65 @@ services:\n     stop_grace_period: 30s\n     networks:\n       - backend-net\n+      - proxy-net\n+\n+  nginx:\n+    image: nginx:1.30.4-alpine\n+    container_name: bomi-nginx\n+    restart: unless-stopped\n+    depends_on:\n+      backend:\n+        condition: service_healthy\n+    ports:\n+      - \"80:80\"\n+      - \"443:443\"\n+    volumes:\n+      - ./nginx/conf.d:/etc/nginx/conf.d:ro\n+      - ${CERTBOT_CONF_DIR:?CERTBOT_CONF_DIR is required}:/etc/letsencrypt:ro\n+      - ${CERTBOT_WEBROOT_DIR:?CERTBOT_WEBROOT_DIR is required}:/var/www/certbot:ro\n+    healthcheck:\n+      test: [\"CMD\", \"wget\", \"--quiet\", \"--spider\", \"http://localhost/nginx-health\"]\n+      interval: 10s\n+      timeout: 5s\n+      retries: 10\n+      start_period: 10s\n+    read_only: true\n+    tmpfs:\n+      - /var/cache/nginx:size=32m,mode=0755\n+      - /var/run:size=1m,mode=0755\n+    security_opt:\n+      - no-new-privileges:true\n+    networks:\n+      - proxy-net\n+\n+  nginx-bootstrap:\n+    image: nginx:1.30.4-alpine\n+    container_name: bomi-nginx-bootstrap\n+    profiles:\n+      - tools\n+    ports:\n+      - \"80:80\"\n+    volumes:\n+      - ./nginx/bootstrap.conf:/etc/nginx/conf.d/default.conf:ro\n+      - ${CERTBOT_WEBROOT_DIR:?CERTBOT_WEBROOT_DIR is required}:/var/www/certbot:ro\n+    read_only: true\n+    tmpfs:\n+      - /var/cache/nginx:size=16m,mode=0755\n+      - /var/run:size=1m,mode=0755\n+    security_opt:\n+      - no-new-privileges:true\n+\n+  certbot:\n+    image: certbot/certbot:v5.7.0\n+    profiles:\n+      - tools\n+    volumes:\n+      - ${CERTBOT_CONF_DIR:?CERTBOT_CONF_DIR is required}:/etc/letsencrypt\n+      - ${CERTBOT_WEBROOT_DIR:?CERTBOT_WEBROOT_DIR is required}:/var/www/certbot\n \n networks:\n   backend-net:\n     name: bomi-backend-net\n     internal: true\n+  proxy-net:\n+    name: bomi-proxy-net\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -7,3 +7,8 @@ POSTGRES_DATA_DIR=/home/ubuntu/bomi/data/postgres\n \n # Use a Git commit SHA or release identifier in deployed environments.\n BACKEND_IMAGE_TAG=local\n+\n+BOMI_DOMAIN=i15e102.p.ssafy.io\n+LETSENCRYPT_EMAIL=replace-with-team-email@example.com\n+CERTBOT_CONF_DIR=/home/ubuntu/bomi/data/certbot/conf\n+CERTBOT_WEBROOT_DIR=/home/ubuntu/bomi/data/certbot/www\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,21 @@\n+#!/usr/bin/env bash\n+set -euo pipefail\n+\n+BOMI_SOURCE_DIR=/home/ubuntu/bomi/deploy/source\n+BOMI_ENV_FILE=/home/ubuntu/bomi/secrets/production.env\n+BOMI_COMPOSE_FILE=\"$BOMI_SOURCE_DIR/infra/compose.prod.yml\"\n+\n+cd \"$BOMI_SOURCE_DIR\"\n+\n+docker compose \\\n+  --profile tools \\\n+  --env-file \"$BOMI_ENV_FILE\" \\\n+  -f \"$BOMI_COMPOSE_FILE\" \\\n+  run --rm certbot renew \\\n+  --webroot --webroot-path /var/www/certbot \\\n+  --quiet\n+\n+docker compose \\\n+  --env-file \"$BOMI_ENV_FILE\" \\\n+  -f \"$BOMI_COMPOSE_FILE\" \\\n+  exec -T nginx nginx -s reload\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "scripts/deploy/renew-certificates.sh",
+      "old_path": "scripts/deploy/renew-certificates.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "e7e53cbc264246c40752b9118d29430da718107c",
+  "id": 2084019,
+  "merge_request_id": 906414,
+  "patch_id_sha": "cc9c00bcebff6ed7547568ce338c4d3ce271dda4",
+  "real_size": "6",
+  "start_commit_sha": "259edd639e151d77cf828d6e60a6a5a52774f14e",
+  "state": "collected"
+}

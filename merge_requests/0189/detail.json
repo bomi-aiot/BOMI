@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "9",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T21:06:06.547+09:00",
+  "description": "## 📌 작업 내용\n\n218 티켓에서 만든 Qdrant 컬렉션 생성(`ensureCollections()`)이 `EmbeddingSyncScheduler.prepare()` 안에만 있었고, 그 빈 전체가 `bomi.embedding.sync-enabled=true` 일 때만 존재한다는 것을 발견했습니다. `production.env.example`은 시연 중 `EMBEDDING_SYNC_ENABLED=false`로 두라고 권장하는데, 이는 컬렉션이 이미 존재한다는 것을 전제로 합니다. 신선한 배포나 Qdrant 볼륨을 비운 뒤 이 권장값 그대로 기동하면 컬렉션을 만드는 경로가 아예 없었습니다. 그 상태에서 첫 실제 질의가 존재하지 않는 컬렉션에 upsert를 시도하다 실패하고, `QdrantVectorStore`의 `markUnreachable`이 재시작 전까지 의미 검색을 래치해 꺼 버립니다 — 예외는 남지 않고 답변만 조용히 얕아집니다.\n\n검색(`bomi.qdrant.host` 설정 여부)과 백그라운드 재색인(`sync-enabled`)은 서로 다른 결정이라고 판단했습니다. 검색이 켜져 있다면 재색인 잡이 도는지와 무관하게 컬렉션은 있어야 합니다. 그래서 컬렉션 생성 호출을 `EmbeddingSyncScheduler`에서 떼어, 별도의 `ApplicationReadyEvent` 리스너(`VectorStoreStartupInitializer`)로 옮기고, 조건을 `QdrantProperties.isConfigured()`(즉 `QDRANT_HOST` 설정 여부)로 바꿨습니다. 기존 설계 판단 — 빈 생성 중 네트워크 호출을 `@PostConstruct`가 아니라 `ApplicationReadyEvent`에서 한다는 것 — 은 그대로 유지했습니다.\n\n추가로 `EmbeddingProperties`에 기동 시 검증을 넣었습니다. passage 모델과 query 모델을 같게 설정해도 예외 없이 검색 품질만 조용히 나빠지는 문제가 있어, `@PostConstruct`에서 둘이 같으면 error 로그 한 줄을 남기도록 했습니다.\n\n마지막으로 `.env.example`(루트·backend) 두 곳에 관련 4개 변수를 꺼진 기본값과 한 줄 주석으로 추가했고, `infra/production.env.example`의 `EMBEDDING_SYNC_ENABLED` 주석에 \"최초 1회는 sync를 켠 채 기동해 백로그 색인을 끝낸 뒤에만 꺼야 한다\"는 절차와 색인 소요 시간 계산식을 명시했습니다.\n\n**참고**: `docs/carebot/PROGRESS.md` §2.4·§6 갱신은 이번 커밋에 포함하지 않았습니다. `git log --all`로 확인한 결과 이 파일은 `be-develop` 라인에 존재하지 않고 `[AI]` 커밋에서만 만들어지고 수정되어 왔습니다. CLAUDE.md §25에 따라 이 worktree에서는 만들지 않았습니다.\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 |\n| --- | --- |\n| `vector/application/VectorStoreStartupInitializer.java` (신규) | `ApplicationReadyEvent`에서 `vectorStore.ensureCollections()`를 호출. `QdrantProperties.isConfigured()`가 유일한 조건이며, `sync-enabled`와 무관합니다. |\n| `embedding/application/EmbeddingSyncScheduler.java` | `prepare()`에서 `ensureCollections()` 호출을 제거하고, 더는 쓰이지 않는 `VectorStore` 필드·생성자 인자·import를 제거. `markStaleAfterModelChange()`는 유지 — 이 잡이 실제로 돌 때만 의미가 있는 동작이라 sync 스위치와 함께 있는 것이 맞다고 판단했습니다. |\n| `embedding/config/EmbeddingProperties.java` | `@PostConstruct void validateModelPairing()` 추가. passage/query 모델이 같으면 error 로그. `enabled` 여부와 무관하게 항상 검증합니다(설정 정합성 검사이고 네트워크 호출이 없어 비용이 없습니다). |\n| `.env.example`, `backend/.env.example` | `EMBEDDING_ENABLED`, `EMBEDDING_SYNC_ENABLED`, `QDRANT_HOST`, `UPSTAGE_API_KEY` 4개를 꺼진 기본값과 주석으로 추가 |\n| `infra/production.env.example` | 최초 배포 절차와 색인 소요 시간 계산식(⌈밀린 행 수 / 30⌉ × 5분) 추가 |\n| `VectorStoreStartupInitializerTest.java` (신규) | 단위 테스트. 대역 `VectorStore`로 호스트 설정 여부에 따른 호출 여부만 확인. Qdrant 불필요. |\n| `EmbeddingPropertiesTest.java` (신규) | 단위 테스트. Logback `ListAppender`로 모델이 같을 때 error 로그가 정확히 1줄 남는지 확인. |\n| `VectorStoreStartupInitializerIntegrationTest.java` (신규) | `@Tag(\"integration\")`. 실 서버 필요, `QDRANT_HOST` 없으면 abort. |\n\n## 🧪 테스트 내용\n\n```\ncd backend\n./gradlew test\n```\n\n```\nBUILD SUCCESSFUL in 4m 6s\n5 actionable tasks: 1 executed, 4 up-to-date\n```\n\nJUnit XML 집계: **273 passed, 0 failed, 0 errors, 0 skipped** (신규 단위 테스트 4개 포함).\n\n`VectorStoreStartupInitializerIntegrationTest`(`@Tag(\"integration\")`, 신규 2건)는 기본 `./gradlew test`에서 제외되며 실제 Qdrant가 필요합니다 — 218의 기존 통합 테스트와 같은 격리 방식입니다. 이번 작업에서는 로컬 Qdrant 컨테이너로 직접 실행해 검증하지 않았고, 아래 「참고 사항」에 UNVERIFIED로 남깁니다.\n\n## 📷 스크린샷\n\n백엔드 설정·런타임 변경으로 화면 변경이 없습니다.\n\n## ✅ 리뷰 요청 사항\n\n- `VectorStoreStartupInitializer`의 조건을 `@ConditionalOnProperty`가 아니라 메서드 안의 `if (!qdrantProperties.isConfigured())`로 판단하도록 짰습니다. `bomi.qdrant.host`가 `${QDRANT_HOST:}`로 항상 빈 문자열 기본값을 갖기 때문에, `@ConditionalOnProperty`를 썼다면 호스트가 비어 있어도 \"속성이 존재한다\"고 판단해 빈이 만들어질 위험이 있다고 봤습니다. 이 판단이 맞는지, 더 Spring다운 방법이 있는지 봐주시면 좋겠습니다.\n- `EmbeddingSyncScheduler.prepare()`에 `markStaleAfterModelChange()`만 남긴 것 — 컬렉션 생성과 달리 이 동작은 sync 잡이 실제로 도는 경우에만 의미가 있다고 판단해 분리하지 않았습니다. 이 경계가 맞는지 확인 부탁드립니다.\n- `docs/carebot/PROGRESS.md` 갱신을 이번 MR에서 뺀 판단(브랜치 라인 불일치)이 맞는지 봐주시면 좋겠습니다.\n\n## 📝 참고 사항\n\n- `VectorStoreStartupInitializerIntegrationTest`는 실제 Qdrant 서버가 필요해 이번 세션에서 직접 실행 검증하지 않았습니다(**UNVERIFIED**). 로직은 218의 기존 통합 테스트와 동일한 패턴을 따랐고 컴파일은 확인했습니다.\n- `UPSTAGE_API_KEY`의 실제 운영 키를 EC2 시크릿에 넣을지는 과금 판단이라 이 티켓 범위 밖입니다. 코드와 절차만 준비했고, 키 등록은 별도로 결정해 주셔야 합니다.\n- `docs/carebot/PROGRESS.md` §2.4·§6 갱신은 이 MR에 없습니다. 그 문서가 `be-develop` 라인에 없어 CLAUDE.md §25에 따라 이 브랜치에서 만들지 않았습니다 — 필요하시면 ai-develop 라인에서 반영을 부탁드립니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427",
+    "head_sha": "50c4e6306311a9171f075f0eb18b4b881129b89f",
+    "start_sha": "3807f68dc13363cc1e4943ac6e477926ea72da5b"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 921885,
+  "iid": 189,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "4e8b0f655cb797a05174ab4c99b55172d14b82bb",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T21:23:45.999+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-04T21:06:07.778+09:00",
+  "project_id": 1373900,
+  "reference": "!189",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!189",
+    "relative": "!189",
+    "short": "!189"
+  },
+  "reviewers": [],
+  "sha": "50c4e6306311a9171f075f0eb18b4b881129b89f",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-308-be-의미검색스위치",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "6c704d21ef860e94d2277a61f7c7139c15cc933f",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](infra) S15P11E102-308 의미 검색 컬렉션 생성을 동기화 스위치에서 분리한다 — 빈 검색보다 나쁜 것은 조용히 빈 검색인 상태다",
+  "updated_at": "2026-08-06T04:05:02.302+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/189",
+  "work_in_progress": false
+}

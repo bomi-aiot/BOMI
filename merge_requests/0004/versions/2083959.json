@@ -1,0 +1,112 @@
+{
+  "base_commit_sha": "91670dfe77a058b55f628901fed21a19bcaf5f8c",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-20T14:09:18.000+09:00",
+      "committed_date": "2026-07-20T14:09:18.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-20T14:09:18.000+09:00",
+      "extended_trailers": {},
+      "id": "627a8d7eb3263ee42527709350318cd3f916ba23",
+      "message": "feat: [S15P11E102-56] Backend Docker 컨테이너 구성\n",
+      "parent_ids": [
+        "91670dfe77a058b55f628901fed21a19bcaf5f8c"
+      ],
+      "short_id": "627a8d7e",
+      "title": "feat: [S15P11E102-56] Backend Docker 컨테이너 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/627a8d7eb3263ee42527709350318cd3f916ba23"
+    }
+  ],
+  "created_at": "2026-07-20T14:42:03.557+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,9 @@\n+.gradle\n+.idea\n+build\n+out\n+*.iml\n+*.log\n+.env\n+README.md\n+gradlew.bat\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/.dockerignore",
+      "old_path": "backend/.dockerignore",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,28 @@\n+FROM eclipse-temurin:17-jdk-jammy AS builder\n+\n+WORKDIR /workspace\n+\n+COPY gradlew settings.gradle build.gradle ./\n+COPY gradle ./gradle\n+RUN chmod +x gradlew && ./gradlew dependencies --no-daemon\n+\n+COPY src ./src\n+RUN ./gradlew bootJar --no-daemon \\\n+    && find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-plain.jar' \\\n+       -exec cp '{}' build/libs/app.jar \\;\n+\n+FROM eclipse-temurin:17-jre-jammy\n+\n+RUN apt-get update \\\n+    && apt-get install --no-install-recommends -y curl \\\n+    && rm -rf /var/lib/apt/lists/* \\\n+    && groupadd --gid 10001 bomi \\\n+    && useradd --uid 10001 --gid bomi --no-create-home --shell /usr/sbin/nologin bomi\n+\n+WORKDIR /app\n+COPY --from=builder --chown=bomi:bomi /workspace/build/libs/app.jar /app/app.jar\n+\n+USER bomi\n+EXPOSE 8080\n+\n+ENTRYPOINT [\"java\", \"-jar\", \"/app/app.jar\"]\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/Dockerfile",
+      "old_path": "backend/Dockerfile",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -8,3 +8,21 @@ Java 17 / Spring Boot / Gradle 기반 중앙 백엔드입니다.\n 4. `GET http://localhost:8080/api/health`로 상태를 확인합니다.\n \n MQTT 라이브러리와 접속 환경변수의 기반만 포함하며 실제 구독·발행 흐름은 후속 구현 대상입니다.\n+\n+## Docker 이미지\n+\n+운영 이미지는 `backend/Dockerfile`의 멀티스테이지 빌드를 사용합니다.\n+\n+- 빌드: Eclipse Temurin Java 17 JDK + Gradle Wrapper\n+- 실행: Eclipse Temurin Java 17 JRE\n+- 실행 사용자: UID/GID 10001의 비-root 사용자 `bomi`\n+- Health check: `GET /actuator/health`\n+- 컨테이너 포트: 8080\n+\n+저장소 루트에서 이미지를 빌드할 수 있습니다.\n+\n+```bash\n+docker build -t bomi-backend:local backend\n+```\n+\n+운영 환경에서는 8080을 호스트에 직접 공개하지 않고 Nginx와 Docker 내부 네트워크로 연결합니다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/README.md",
+      "old_path": "backend/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -179,6 +179,95 @@ pg_restore --list /home/ubuntu/bomi/backup/<backup-file>.dump | head\n \n PostgreSQL 메이저 버전 변경은 단순 컨테이너 교체가 아니라 데이터 마이그레이션 작업으로 취급합니다.\n \n+## Backend 컨테이너 운영\n+\n+Backend는 PostgreSQL과 동일한 `bomi-backend-net`에 연결하며 DB 서비스 이름\n+`postgres`를 사용합니다. 8080 포트는 호스트에 공개하지 않습니다.\n+\n+### 1. 이미지 빌드\n+\n+배포할 커밋 SHA를 이미지 태그로 사용하는 것을 권장합니다.\n+\n+```bash\n+cd /home/ubuntu/bomi/deploy/source\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  build --pull backend\n+```\n+\n+`production.env`의 `BACKEND_IMAGE_TAG`에는 배포할 커밋 SHA나 릴리스 식별자를\n+기록합니다. 태그 값을 바꾼 뒤 빌드해야 해당 이름으로 이미지가 생성됩니다.\n+\n+### 2. Backend 시작\n+\n+```bash\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  up -d --wait --wait-timeout 120 backend\n+```\n+\n+PostgreSQL이 healthy 상태가 된 이후 Backend가 시작됩니다.\n+\n+### 3. 상태 및 DB 연결 확인\n+\n+```bash\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  ps postgres backend\n+\n+docker inspect \\\n+  --format='Status={{.State.Status}} Health={{.State.Health.Status}} RestartCount={{.RestartCount}}' \\\n+  bomi-backend\n+\n+docker logs --tail=100 bomi-backend\n+```\n+\n+Actuator health 응답은 Backend 컨테이너 내부에서 확인합니다.\n+\n+```bash\n+docker exec bomi-backend \\\n+  curl --fail --silent --show-error http://localhost:8080/actuator/health\n+```\n+\n+응답의 전체 상태가 `UP`이어야 합니다. Spring Boot Actuator의 전체 health에는\n+DataSource 상태가 반영됩니다.\n+\n+호스트 포트가 공개되지 않았는지 확인합니다.\n+\n+```bash\n+docker port bomi-backend\n+sudo ss -lntp | grep ':8080' || echo 'OK: Backend is not published on the host'\n+```\n+\n+### 4. 리소스 및 보안 설정\n+\n+- 메모리 제한: 1GB\n+- CPU 제한: 1.5 CPU\n+- 파일시스템: 읽기 전용\n+- 임시 파일: 64MB `/tmp` tmpfs\n+- 실행 사용자: 비-root `bomi`\n+- 추가 권한 획득: 금지\n+- 정상 종료 대기: 30초\n+\n+### 5. 로그와 재시작\n+\n+```bash\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  logs --tail=100 backend\n+\n+docker compose \\\n+  --env-file /home/ubuntu/bomi/secrets/production.env \\\n+  -f infra/compose.prod.yml \\\n+  restart backend\n+```\n+\n+Backend만 재시작해도 PostgreSQL 컨테이너와 데이터에는 영향을 주지 않습니다.\n+\n ## Mosquitto 주의사항\n \n 현재 Mosquitto 설정은 로컬 개발 편의를 위해 익명 접속을 허용합니다. 운영 환경에\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/README.md",
+      "old_path": "infra/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -21,6 +21,44 @@ services:\n     networks:\n       - backend-net\n \n+  backend:\n+    build:\n+      context: ../backend\n+      dockerfile: Dockerfile\n+    image: bomi-backend:${BACKEND_IMAGE_TAG:-local}\n+    container_name: bomi-backend\n+    restart: unless-stopped\n+    depends_on:\n+      postgres:\n+        condition: service_healthy\n+    environment:\n+      BACKEND_PORT: 8080\n+      POSTGRES_HOST: postgres\n+      POSTGRES_PORT: 5432\n+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}\n+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}\n+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}\n+      JAVA_TOOL_OPTIONS: >-\n+        -XX:MaxRAMPercentage=75.0\n+        -XX:+ExitOnOutOfMemoryError\n+        -Duser.timezone=UTC\n+    healthcheck:\n+      test: [\"CMD\", \"curl\", \"--fail\", \"--silent\", \"--show-error\", \"http://localhost:8080/actuator/health\"]\n+      interval: 10s\n+      timeout: 5s\n+      retries: 10\n+      start_period: 30s\n+    mem_limit: 1g\n+    cpus: 1.5\n+    read_only: true\n+    tmpfs:\n+      - /tmp:size=64m,mode=1777\n+    security_opt:\n+      - no-new-privileges:true\n+    stop_grace_period: 30s\n+    networks:\n+      - backend-net\n+\n networks:\n   backend-net:\n     name: bomi-backend-net\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -4,3 +4,6 @@ POSTGRES_DB=bomi\n POSTGRES_USER=bomi\n POSTGRES_PASSWORD=replace-with-a-long-random-password\n POSTGRES_DATA_DIR=/home/ubuntu/bomi/data/postgres\n+\n+# Use a Git commit SHA or release identifier in deployed environments.\n+BACKEND_IMAGE_TAG=local\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "627a8d7eb3263ee42527709350318cd3f916ba23",
+  "id": 2083959,
+  "merge_request_id": 906394,
+  "patch_id_sha": "223679672fe93dffcc9748ef4bbda954beeb2e03",
+  "real_size": "6",
+  "start_commit_sha": "91670dfe77a058b55f628901fed21a19bcaf5f8c",
+  "state": "collected"
+}

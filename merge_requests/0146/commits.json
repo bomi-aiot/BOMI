@@ -1,0 +1,80 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T23:14:06.000+09:00",
+    "committed_date": "2026-08-02T23:14:06.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T23:14:06.000+09:00",
+    "extended_trailers": {},
+    "id": "df9a4e5cf06242671249c73f0041095da0636c5f",
+    "message": "Merge branch 'be/feat/S15P11E102-229-elder-profile-api' into 'be-develop'\n\nfeat: 어르신 프로필 조회 API 구현 (GET /api/v1/elders/profile)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!145",
+    "parent_ids": [
+      "958fed0c5f8cb34e2e2632b567a6ad73d54c166b",
+      "9f94b0e49574410544dfa2362c2dacd79270c1d8"
+    ],
+    "short_id": "df9a4e5c",
+    "title": "Merge branch 'be/feat/S15P11E102-229-elder-profile-api' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/df9a4e5cf06242671249c73f0041095da0636c5f"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-02T23:14:06.000+09:00",
+    "committed_date": "2026-08-02T23:14:06.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-02T23:14:06.000+09:00",
+    "extended_trailers": {},
+    "id": "9f94b0e49574410544dfa2362c2dacd79270c1d8",
+    "message": "feat: 어르신 프로필 조회 API 구현 (GET /api/v1/elders/profile)\n",
+    "parent_ids": [
+      "958fed0c5f8cb34e2e2632b567a6ad73d54c166b"
+    ],
+    "short_id": "9f94b0e4",
+    "title": "feat: 어르신 프로필 조회 API 구현 (GET /api/v1/elders/profile)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9f94b0e49574410544dfa2362c2dacd79270c1d8"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-02T23:08:54.000+09:00",
+    "committed_date": "2026-08-02T23:08:54.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-02T23:08:54.000+09:00",
+    "extended_trailers": {},
+    "id": "958fed0c5f8cb34e2e2632b567a6ad73d54c166b",
+    "message": "Merge branch 'S15P11E102-230-be-돌봄기록-발생시각' into 'be-develop'\n\n[BE](schema) S15P11E102-230 care_record 발생 시각 컬럼 — 시계열 질의를 가능하게 한다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!143",
+    "parent_ids": [
+      "451a693283279d83c29a3ba917b96ecccd5add17",
+      "2b96701c97e69f07363c9ab86cab7858c4bf335a"
+    ],
+    "short_id": "958fed0c",
+    "title": "Merge branch 'S15P11E102-230-be-돌봄기록-발생시각' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/958fed0c5f8cb34e2e2632b567a6ad73d54c166b"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-02T23:08:54.000+09:00",
+    "committed_date": "2026-08-02T23:08:54.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-02T23:08:54.000+09:00",
+    "extended_trailers": {},
+    "id": "2b96701c97e69f07363c9ab86cab7858c4bf335a",
+    "message": "[BE](schema) S15P11E102-230 care_record 발생 시각 컬럼 — 시계열 질의를 가능하게 한다\n",
+    "parent_ids": [
+      "451a693283279d83c29a3ba917b96ecccd5add17"
+    ],
+    "short_id": "2b96701c",
+    "title": "[BE](schema) S15P11E102-230 care_record 발생 시각 컬럼 — 시계열 질의를 가능하게 한다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2b96701c97e69f07363c9ab86cab7858c4bf335a"
+  }
+]

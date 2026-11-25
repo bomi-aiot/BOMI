@@ -1,0 +1,321 @@
+[
+  {
+    "id": "78fc15b9cea283e30ebdf5887705a2c7e7f1da45",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "requested review from @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T15:01:18.837+09:00",
+        "id": 2680034,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908677,
+        "noteable_iid": 51,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T15:01:18.840+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ee97644a615bb3ba98f4000c81f5a618556f5876",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "assigned to @dyftjr0860",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T15:01:18.896+09:00",
+        "id": 2680035,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908677,
+        "noteable_iid": 51,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T15:01:18.907+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "a94afcf588ea9fb422d98572dd12fdc79d7af778",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "<p>changed title from <code class=\"idiff\">[AI](AI Vision) S15P11E102-11<span class=\"idiff left right deletion\">8</span> 사용자 객체 탐지 기능 구현</code> to <code class=\"idiff\">[AI](AI Vision) S15P11E102-11<span class=\"idiff left right addition\">9</span> 사용자 객체 탐지 기능 구현</code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T15:02:37.282+09:00",
+        "id": 2680038,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908677,
+        "noteable_iid": 51,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T15:02:37.286+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "990a43c0462aaef6535952127bbe212f5ede604d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "실수로 지라번호를 스토리 번호가 아니라 에픽 번호를 넣었습니다. 다음부터는 지라에서 직접 브랜치를 만들겠습니다.",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T15:06:23.261+09:00",
+        "id": 2680043,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908677,
+        "noteable_iid": 51,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-26T15:19:04.506+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ed30e532795ed80031effeccb38638af47881e09",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "생성자에서 except Exception으로 모든 예외를 처리하고 있어, ultralytics 미설치와 모델 로딩 실패 등 서로 다른 원인이 동일한 오류로 감춰질 수 있습니다. 최소한 ImportError와 모델 로딩 예외는 구분하여 처리하는 것이 좋습니다.\n\n치명적인 오류는 아니기에 당장 수정할 필요는 없습니다",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-26T19:29:16.467+09:00",
+        "id": 2680304,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908677,
+        "noteable_iid": 51,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "53b3de99b6faa9f057226449e8873d7ce4dc9166",
+          "head_sha": "fa42a5c849d151425a082c48f61c5d67adea73b3",
+          "line_range": {
+            "end": {
+              "line_code": "1e2efadfb05c0bf7258786fc47ba412626ff732a_0_131",
+              "new_line": 131,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "1e2efadfb05c0bf7258786fc47ba412626ff732a_0_131",
+              "new_line": 131,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 131,
+          "new_path": "robot/ai_vision/src/bomi_vision/adapters/detection.py",
+          "old_line": null,
+          "old_path": "robot/ai_vision/src/bomi_vision/adapters/detection.py",
+          "position_type": "text",
+          "start_sha": "53b3de99b6faa9f057226449e8873d7ce4dc9166"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-26T19:31:07.949+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-26T19:31:07.949+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "da7f4738282b7854f46a02ce2863f0ef053db8d4",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T19:29:16.744+09:00",
+        "id": 2680305,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908677,
+        "noteable_iid": 51,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T19:29:16.756+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d3b557367eab7a755408f0de09513f26de885472",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "resolved all threads",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T19:31:07.967+09:00",
+        "id": 2680307,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908677,
+        "noteable_iid": 51,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T19:31:07.970+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "eb3de1c78dcc2daf1f1233070599767d22ead82d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "mentioned in commit 89e98cfe1e488ff3bb0746a63266f324a23adc82",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T19:31:12.650+09:00",
+        "id": 2680308,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908677,
+        "noteable_iid": 51,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T19:31:12.656+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "21",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-31T17:22:54.390+09:00",
+  "description": "**작업 내용**\n\n능동 발화 게이트와 침묵 사다리가 읽어야 하는 컬럼을 추가했습니다. **기존 12개 테이블에 삭제·변경은 없고 전부 추가이며, `V1__init.sql`은 수정하지 않았습니다.**\n\n### **Flyway V파일 4개**\n\n| **파일** | **내용** |\n|--------|--------|\n| `V2__add_robot_runtime_columns.sql` | `app_user`(quiet hours, 거주 좌표), `robot`(`occupancy_status`, `occupancy_observed_at`, `door_node_heartbeat_at`), `conversation_message`(`trigger_type`, `priority`), `care_record`(`notification_tier`) |\n| `V3__create_occupancy_event.sql` | 현관 이벤트 원장 + `(senior_id, occurred_at)` 인덱스 |\n| `V4__create_daily_activity_metric.sql` | 일간 활동 지표 + `UNIQUE(senior_id, metric_date)` |\n| `V5__add_embedding_sync_columns.sql` | 임베딩 동기화 부기 컬럼 + 재색인용 부분 인덱스 |\n\n### **엔티티·enum**\n\n* **갱신**: `AppUser`, `Robot`, `ConversationMessage`, `CareRecord`, `Memory`, `ConversationSummary`\n* **신규 엔티티**: `OccupancyEvent`, `DailyActivityMetric`\n* **신규 enum**: `OccupancyStatus`, `OccupancyDirection`, `OccupancyEventSource`, `MessageTriggerType`, `MessagePriority`, `NotificationTier`, `EmbeddingStatus`\n\n---\n\n## **착수 전 결정 2건 — 해소했습니다**\n\n### **1. `memory.visibility` 의 T4 → 기존 `PRIVATE` 로 확정. 스키마 변경 없음**\n\n컬럼정의서(`snapshots/columns.csv`)의 정의:\n\n> memory.visibility에는 **시니어 전용**·PRIMARY·전체 보호자 공유를 구분하는 값을 저장한다.\n\n코드값은 `PRIVATE` / `SHARED_WITH_PRIMARY` / `SHARED_WITH_GUARDIANS` 이고, `PRIVATE` = 시니어 전용 = T4(로봇만 알고 보호자에게 절대 안 감)입니다. 의미가 이미 정통하므로 값을 추가하지 않았습니다. `ROBOT_ONLY` 같은 값을 새로 만들면 `PRIVATE`와 경계가 모호해져 오히려 위험합니다.\n\n같은 이유로 **`NotificationTier` enum 에 T4 를 일부러 두지 않았습니다.** T4는 '절대 보내지 않음'이라 알림 레코드 자체가 생기지 않습니다. T4 상수가 있으면 \"T4를 보낸다\"는 코드를 유혹합니다.\n\n### **2. 임베딩 차원 → pgvector 로는 불가능. S15P11E102-218 로 분리**\n\n| **타입** | **저장 상한** | **HNSW/ivfflat 인덱스 상한** |\n|--------|-----------|-------------------------|\n| `vector` | 16,000 | **2,000** |\n| `halfvec` | 16,000 | **4,000** |\n\nUpstage `solar-embedding-1-large`(query/passage)는 **4096차원**입니다. `halfvec`으로도 인덱스를 만들 수 없고 남는 건 인덱스 없는 순차 스캔뿐입니다. 한국어 품질 때문에 모델을 포기할 수 없다는 판단이라 의미 검색을 외부 벡터 스토어(Qdrant)로 옮깁니다.\n\n**이 MR 에서 `CREATE EXTENSION vector` 와 embedding 컬럼을 제외**했고, 대신 **동기화 부기 컬럼**을 남겼습니다.\n\n`embedding_status`(PENDING/SYNCED/STALE/FAILED) / `embedding_synced_at` / `embedding_model`\n\n벡터 스토어는 파생 인덱스이고 Postgres 가 권위입니다. 유실·모델 변경 시 무엇을 재색인할지 알 단서가 이 세 컬럼뿐입니다. 없으면 복구가 \"전체 재색인\"밖에 없고 부분 실패를 감지할 수도 없습니다. 특히 `embedding_model`이 중요한데, 모델이 바뀌면 벡터 공간이 달라져 유사도가 무의미해지고 **이 실패는 예외 없이 '검색 품질 하락'으로만 조용히 나타납니다.**\n\n---\n\n## **리뷰에서 봐주실 설계 결정**\n\n* **quiet hours 는 `conversation_preferences`(jsonb) 가 아니라 별도 `time` 컬럼.** 매 능동 틱에서 읽고 시각 비교에 씁니다. jsonb 안이면 조회마다 추출·형변환이 붙고 타입이 보장되지 않습니다. `NOT NULL DEFAULT 22:00~07:00` — NULL 은 \"조용한 시간대 없음\" = 새벽 3시에도 떠들어도 된다는 뜻이 되므로, 돌봄 기기의 안전한 기본값은 '창이 있다' 쪽입니다. **자정을 넘는 창(22:00\\~07:00)이 정상이라 `start > end` 처리가 필수**입니다 — naive 한 비교는 가장 중요한 시간대에서 틀립니다.\n* **`robot.occupancy_status` 기본값은 `HOME` 이 아니라 `UNKNOWN`.** 현관 노드로부터 아직 아무 소식도 못 들은 상태에서 HOME 이라고 가정하면 빈 집에 침묵 사다리가 돌아 보호자에게 오탐이 갑니다.\n* **`daily_activity_metric` 의 모든 지표는 NULL 허용. 모르는 것과 0은 다릅니다.** 측정 못 한 수면을 0으로 저장하면 T2 추세가 보호자에게 \"한숨도 못 잤다\"고 보고합니다. 그런 오탐이 쌓이면 보호자가 알림을 안 읽게 되고, 그때부터 진짜 응급을 놓칩니다. 복약 이행도 비율이 아니라 분자·분모(`taken`/`scheduled`)로 저장해 0/0 을 만들지 않습니다.\n* **`conversation_message.trigger_type` 은 NULL 허용.** 마이그레이션 이전 행들은 경로를 알 수 없고, 전부 `USER` 로 채우면 ROBOT 행까지 거짓 분류됩니다. 모르는 것은 NULL 로 두는 편이 정직합니다. 이후 쓰기는 `reactive()` / `proactive()` 팩토리로 반드시 채웁니다.\n* **`occupancy_event.direction` 은 NULL 허용.** 하트비트 끊김과 발화 기반 HOME 확정은 문을 통과한 사건이 아닙니다. `source`(DOOR_SENSOR/SPEECH/HEARTBEAT_TIMEOUT)로 구분합니다.\n* **`occurred_at`(Jetson 도착 시각)과 `reported_at`(Pi 자체 시각)을 분리.** 배터리 백업 RTC 가 없는 Pi 는 잘못된 시계로 부팅할 수 있고, 틀린 문 타임스탬프는 루틴 베이스라인과 TTL 계산을 동시에 오염시킵니다. Pi 시각은 참고용입니다.\n* **`rest_state` 컬럼은 추가하지 않았습니다.** `care_record`(REST_OBSERVATION) + `robot.current_mode`(REST_GUARD)로 `observation/` 패키지에서 이미 처리되고 있어 중복이 됩니다.\n* **`notification_tier` 는 `details`(jsonb) 안이 아니라 컬럼.** \"아직 못 보낸 T1 이 있는가\"는 안전 질의입니다.\n\n## **변경 범위**\n\n* 미완료Frontend\n* 완료Backend\n* 미완료Robot\n* 미완료IoT\n* 미완료Infra / Docs\n\n## **테스트 내용**\n\n* 완료로컬 실행\n* 완료자동 테스트\n* 미완료수동 시나리오\n\n`cd backend./gradlew test`\n\n### **완료 조건 대조 — 실측 통과**\n\n| **완료 조건** | **결과** |\n|-----------|--------|\n| 빈 PostgreSQL 에서 V1\\~신규 V파일 순차 실행 후 Hibernate `validate` 통과 | ✅ **자동 테스트로 검증** |\n| 적용된 마이그레이션 수정 없이 새 V파일로만 추가 | ✅ V1 무수정 |\n\n`FlywayMigrationValidationTest` 를 추가해 **완료 조건을 손으로 주장하는 대신 실행**하게 했습니다.\n\n* `flyway_schema_history` 가 `1,2,3,4,5` 를 success 로 기록하고 컨텍스트가 정상 기동함을 검증\n* 안전상 NOT NULL 이어야 하는 컬럼(`quiet_hours_*`, `occupancy_status`, `embedding_status`)과 '모르는 것'을 표현해야 하는 nullable 컬럼(`door_node_heartbeat_at`, `sleep_minutes`)을 각각 확인\n* `vector` 확장과 embedding 컬럼이 **없음**을 확인 (218 로 이동했으므로)\n\n**결과: 마이그레이션 테스트 3/3 통과(skipped 0), 백엔드 전체 88 tests / 0 failures.**\n\n### **⚠️ 검증 방식 — 리뷰에서 판단 부탁드립니다**\n\n작업 환경에 Docker·psql·sudo 가 모두 없어서 `docs/database/flyway-guide.md` §4 의 WSL+Docker 수동 절차를 쓸 수 없었습니다. 그래서 **`io.zonky.test:embedded-postgres` 를 테스트 의존성으로 추가**했습니다 (Docker 불필요, 실제 PostgreSQL 바이너리를 띄웁니다).\n\n부수 효과가 오히려 이득이라고 판단했습니다:\n\n* 지금까지 이 완료 조건은 **사람이 Docker 를 띄워 눈으로 로그를 확인하는 수동 절차**였습니다\n* H2 슬라이스 테스트(`@ActiveProfiles(\"datajpa\")`)는 Hibernate 가 만든 스키마를 Hibernate 로 검증하는 **자기참조**라, 마이그레이션과 엔티티의 불일치를 원리적으로 잡지 못합니다. flyway-guide 도 \"H2 테스트만으론 배열/JSONB/타입 차이를 못 잡음\"이라고 적고 있습니다\n* 이제 CI 에서 매번 자동 검증됩니다\n\n의존성 추가가 부담이라면 되돌리겠습니다.\n\n## **관련 이슈**\n\nS15P11E102-201 / 후속: S15P11E102-218 (이 티켓이 선행)\n\n## **후속 작업 / 아직 하지 않은 부분**\n\n* **`docs/database/mvp-erd.md` 와 컬럼정의서 xlsx 는 이 MR 에서 갱신하지 않았습니다.** ERD 의 `MEMORY.VECTOR embedding` / `CONVERSATION_SUMMARY.VECTOR embedding` 행은 pgvector 를 쓰지 않게 되어 수정 대상인데, 벡터 스토어 결정과 함께 묶는 편이 일관되므로 **218 에서 처리**합니다. 신규 컬럼·테이블의 컬럼정의서 반영도 함께 필요합니다\n* `conversation_message` 는 ERD 가 명시한 인덱스(`(conversation_id, sequence_no)`, `(conversation_id, occurred_at)`, `(occurred_at)`)가 V1 에 없습니다. 이번 변경과 무관한 기존 상태라 건드리지 않았고, §17.8(최근 표현 조회)·T2 발화량 집계의 실측 후 별도 티켓이 적절해 보입니다\n* 새 컬럼을 실제로 채우는 로직(게이트가 quiet hours 를 읽고, 현관 이벤트를 적재하고, 일간 지표를 집계)은 각각 206·208·211 티켓입니다. 이 MR 은 스키마와 도메인 모델까지입니다\n\n## **체크리스트**\n\n* 완료민감정보가 포함되지 않았습니다.\n* 완료관련 문서를 갱신했습니다. — 단 ERD·컬럼정의서는 위 사유로 218 로 미뤘습니다 (`ConversationSummary` 의 낡은 pgvector Javadoc 은 이 MR 에서 정정했습니다)\n* 완료영향 범위를 확인했습니다. (기존 88 테스트 회귀 없음, V1 무수정)\n* 완료아직 구현되지 않은 부분을 명시했습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "3448003171a8c2c886518d8faf75b87268f6ee4c",
+    "head_sha": "3c3616997ad85b2cd38c0901f436ee53465aa79b",
+    "start_sha": "3448003171a8c2c886518d8faf75b87268f6ee4c"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 916866,
+  "iid": 108,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "5d59e70155a2d35dcbe5097a3754cf3443629791",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-01T13:54:07.722+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-31T17:22:56.685+09:00",
+  "project_id": 1373900,
+  "reference": "!108",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!108",
+    "relative": "!108",
+    "short": "!108"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "3c3616997ad85b2cd38c0901f436ee53465aa79b",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-201-be-스키마-pgvector",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "edc8066de39a4e57c647fcb57442b7d219c25aac",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](db) S15P11E102-201 로봇 런타임용 스키마 보강",
+  "updated_at": "2026-08-01T14:03:11.492+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/108",
+  "work_in_progress": false
+}

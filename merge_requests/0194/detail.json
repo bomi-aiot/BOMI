@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "17",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T09:04:39.444+09:00",
+  "description": "## 📌 작업 내용\n\n돌아가신 배우자를 아직 살아 있는 것처럼 언급하지 않도록 막는 회피 대상 안전장치가, 지금까지 저장소 어디에도 채우는 코드가 없어 한 번도 작동한 적이 없었습니다. 유일한 경로는 `app_user.conversation_preferences`라는 자유 형식 jsonb의 `avoid_topics` 문자열 목록이었는데, 이 값을 실제로 채우는 코드는 온보딩에도 개발 시드에도 존재하지 않았습니다. 컬럼정의서는 이 칸에 \"가족 사실 금지\"라고 명시했는데, 실제로는 \"남편 사망\" 같은 가족 사실이 그대로 들어가는 모순도 있었습니다.\n\n`known_person` 테이블을 신설해 이름·관계·생존 여부(`is_deceased`)를 구조화하고, `ConversationContextService.extractAvoidTopics`의 권위를 이 테이블로 옮겼습니다. `is_deceased`는 TRUE(사망)/FALSE(생존 확인)/NULL(모름) 세 값을 구분하며, 완료 조건이 요구하는 대로 NULL도 TRUE와 동일하게 회피 대상으로 취급합니다 — \"모르니까 언급해도 된다\"가 이 제품에서 가장 위험한 판단이기 때문입니다. 회피 문구는 `deceased_note`(보호자용 내부 메모, 예: \"1년 전 지병으로 별세\")를 그대로 노출하지 않고 \"OO 이야기는 로봇이 먼저 꺼내지 않습니다\" 같은 금지문으로만 전달합니다. `conversation_preferences.avoid_topics` jsonb 경로는 해당 어르신에게 `known_person` 행이 하나도 없을 때만 쓰는 호환 폴백으로 남겼습니다.\n\n보호자 앱이 쓸 명부 등록·수정·삭제 BE API(`KnownPersonController`/`Service`)도 추가했습니다. 화면(FE)은 이 티켓 범위가 아니며 별도 티켓 S15P11E102-327이 맡습니다.\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 |\n| --- | --- |\n| `backend/.../db/migration/V10__create_known_person.sql` | `known_person` 테이블 신설 (id, senior_id, guardian_user_id, display_name, relationship, is_deceased, deceased_note, lives_with, contact_frequency, last_mentioned_at, created_at/updated_at) |\n| `backend/.../person/domain/KnownPerson.java` | 엔티티. `isAvoidTarget()`이 TRUE/NULL을 회피 대상으로, FALSE만 아닌 것으로 판정 |\n| `backend/.../person/repository/KnownPersonRepository.java` | `findBySeniorId` |\n| `backend/.../person/web/KnownPersonController.java`, `KnownPersonService.java`, `dto/*` | 가디언 웹용 CRUD API (`/api/v1/known-persons`) |\n| `backend/.../context/application/ConversationContextService.java` | `extractAvoidTopics`를 known_person 우선 조회로 전환, jsonb는 호환 폴백(`extractLegacyAvoidTopics`)으로 분리. 회피 문구는 `avoidPhrase`가 금지문으로만 생성 |\n| `backend/.../application.yml` | springdoc `bomi-guardian` 그룹에 `/api/v1/known-persons/**` 추가 |\n| `backend/.../migration/FlywayMigrationValidationTest.java` | V10 적용 목록 반영, `known_person.is_deceased` nullable 검증 추가 |\n| `backend/.../docs/OpenApiDocumentationTest.java` | 채널별 스펙 분리 검증에 `/api/v1/known-persons` 반영 |\n| `backend/.../context/ConversationContextServiceTest.java` | known_person 기반 회피 판정(사망/모름/생존, jsonb 우선순위 역전) 테스트 4건 추가 |\n| `backend/.../person/KnownPersonTest.java`, `KnownPersonRepositoryTest.java` | 도메인 단위 테스트, H2 slice 영속성 테스트 |\n| `scripts/dev/seed-kim-sunja.sql` | known_person에 사망 가족(박정호)·생존 가족(김민수) 각 1명 추가, 가드 목록에 known_person 반영 |\n| `docs/database/column-definition/snapshots/tables.csv`, `docs/database/mvp-erd.md` | known_person 15번째 테이블로 기재, `is_deceased` 세 값 표와 회피 문구 규칙 서술 추가 |\n\n## 🧪 테스트 내용\n\n```\ncd backend\n./gradlew.bat test\n```\n결과: **BUILD SUCCESSFUL** (전체 307개 테스트 케이스, 실패 0건)\n\n관련 테스트만 별도로도 재확인했습니다.\n```\n./gradlew.bat test --tests \"com.ssafy.bomi.person.*\" \\\n  --tests \"com.ssafy.bomi.context.ConversationContextServiceTest\" \\\n  --tests \"com.ssafy.bomi.migration.FlywayMigrationValidationTest\" \\\n  --tests \"com.ssafy.bomi.docs.OpenApiDocumentationTest\"\n```\n결과: 전부 통과 (수정 전 1건 실패 — 생존 확인된 사람만 등록됐을 때 jsonb로 잘못 폴백하는 버그를 여기서 발견해 고쳤습니다).\n\n## 📷 스크린샷\n\n백엔드 스키마·API 변경으로 화면 변경이 없습니다.\n\n## ✅ 리뷰 요청 사항\n\n- `ConversationContextService.extractAvoidTopics`의 폴백 조건을 봐 주세요: \"known_person 행이 하나라도 있으면 그 표가 권위\"이고 \"필터 결과가 비어도(전원 생존 확인) jsonb로 되돌아가지 않는다\"는 판단이 맞는지 확인 부탁드립니다.\n- `KnownPersonService.createKnownPerson`에서 `guardianUserId`를 항상 `null`로 넣었습니다 — 보호자 인증이 아직 없어(CLAUDE.md §24 열린 결정) 등록자 id를 알 방법이 없기 때문이며, 다른 온보딩 경로들과 동일한 처리입니다. 인증이 붙는 티켓에서 채워 넣으면 됩니다.\n- 컬럼정의서 검증 스크립트(`validate-column-definition.py`)는 이 브랜치 기준에서도 통과하지 않습니다 — 「참고 사항」에 근거를 남겼습니다.\n\n## 📝 참고 사항\n\n- `docs/database/column-definition/scripts/validate-column-definition.py`는 이 티켓 이전(257 브랜치, `eab018e`)부터 이미 실패 상태입니다. `EXPECTED_COLUMNS`가 12개 테이블만 정의하고 있어 `tables.csv`(14→15행)와 실제 xlsx 워크북(`BOMI_컬럼정의서.xlsx`)이 이미 어긋나 있었고(`occupancy_event`·`daily_activity_metric`도 마찬가지로 xlsx의 컬럼 정의·erDiagram에는 반영되지 않은 상태), 저는 그 선례를 따라 `tables.csv`와 `mvp-erd.md`(본문 서술)만 갱신했습니다. xlsx 워크북 자체를 151개 컬럼 정의 형식에 맞춰 편집하는 작업은 이 티켓 범위를 크게 넘어서는 별도 작업으로 판단해 손대지 않았습니다. 완료 조건 중 \"컬럼정의서 검증 스크립트가 통과합니다\"는 **미충족**입니다 — 워크북 동기화를 다루는 후속 티켓이 필요합니다.\n- 명부 CRUD API에는 아직 인증이 없습니다(가디언웹 전체가 같은 상태, CLAUDE.md §18/§24 열린 결정).\n- `last_mentioned_at` 컬럼은 이 티켓에서 스키마·엔티티만 만들었고, 어느 경로도 아직 값을 쓰지 않습니다 — 로봇 쪽 자연스러운 이어짐 기능(CLAUDE.md §17.2)이 붙을 때의 몫입니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a",
+    "head_sha": "866199727444865f025b4a4b3380c35fc442fd12",
+    "start_sha": "e615761c8b1eb2532be9937a2c6de0296fe32087"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 922266,
+  "iid": 194,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "797262748a772104e67ed6059197f5b197a72881",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T09:07:06.627+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T09:04:43.483+09:00",
+  "project_id": 1373900,
+  "reference": "!194",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!194",
+    "relative": "!194",
+    "short": "!194"
+  },
+  "reviewers": [],
+  "sha": "866199727444865f025b4a4b3380c35fc442fd12",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-260-be-사람명부",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](schema) S15P11E102-260 사람 명부로 회피 대상 화제를 판정한다 — known_person 우선, jsonb는 안전망",
+  "updated_at": "2026-08-06T04:08:34.695+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/194",
+  "work_in_progress": false
+}

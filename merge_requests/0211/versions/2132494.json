@@ -1,0 +1,60 @@
+{
+  "base_commit_sha": "e12af0e8c38eb921476a3353824047a88c6f541d",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T13:39:51.000+09:00",
+      "committed_date": "2026-08-05T13:39:51.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T13:39:51.000+09:00",
+      "extended_trailers": {},
+      "id": "fa0ebaf86de92c0992f8850fc5c3d54eff4f40c1",
+      "message": "[BE](infra) S15P11E102-329 Flyway V9 버전 충돌을 고친다 — 빈 DB에서 기동 자체가 안 되고 있었다\n\n329 가 V9__add_ai_conversation_runtime.sql 을 커밋했는데, 259 가 이미 V9(app_user.\nbirth_date)를 쓰고 있었다. Flyway 는 같은 버전 번호 두 개를 만나면 마이그레이션을\n찾는 단계에서 즉시 예외를 던진다.\n\n    FlywayException: Found more than one migration with version 9\n\n실행해서 확인한 실제 증상: FlywayMigrationValidationTest 의 세 테스트 전부가 context\nloading 단계에서 죽는다(BeanCreationException). 개별 assertion 이 실패하는 게 아니라\n스프링 컨텍스트 자체가 안 뜬다 — 즉 이 버전으로는 빈 PostgreSQL 에서 백엔드가 아예\n기동하지 못한다.\n\n259 의 V9(03:16 커밋)가 329 의 V9(10:55 커밋)보다 먼저다. 그리고 329 가 커밋된 시점에\n이미 V13 까지 순서대로 존재했으므로, 329 가 다음 빈 번호를 확인하지 않고 V9 를 다시\n쓴 것이다. 고치는 쪽은 329 — V14 로 옮긴다.\n\n## 덤으로 드러난 두 번째 회귀\n\n329 의 커밋 diff 를 보다가 FlywayMigrationValidationTest 의 버전 목록 assertion 이\n\"1\"..\"13\" 이던 것을 \"1\"..\"8\" 로 되돌린 것을 발견했다. 아마 리베이스 실수로 보인다.\nV9 충돌로 이 테스트 클래스 전체가 context loading 단계에서 죽어 있었기 때문에, 이\nassertion 자체가 한 번도 실행되지 않아 이 회귀도 함께 조용히 묻혀 있었다. \"1\"..\"14\"\n로 정정했다.\n\n## 검증\n\n    수정 전: FlywayMigrationValidationTest 3개 전부 FAILED\n             (FlywayException: Found more than one migration with version 9)\n    수정 후: BUILD SUCCESSFUL (해당 클래스)\n    전체 스위트: 406 tests, 0 failures, 0 errors, 0 skipped\n\n## 참고\n\nCLAUDE.md §19(Flyway 규칙: 적용된 파일 수정 금지, 새 버전 파일 추가) / 선행 커밋:\nS15P11E102-259(bb3dfd1 이전), S15P11E102-329(bb3dfd1) / S15P11E102-233 실기 점검\nMR 리뷰 중 발견 — 이 티켓 자체를 배포 전에 반드시 봐야 한다\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "e12af0e8c38eb921476a3353824047a88c6f541d"
+      ],
+      "short_id": "fa0ebaf8",
+      "title": "[BE](infra) S15P11E102-329 Flyway V9 버전 충돌을 고친다 — 빈 DB에서 기동 자체가 안 되고 있었다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fa0ebaf86de92c0992f8850fc5c3d54eff4f40c1"
+    }
+  ],
+  "created_at": "2026-08-05T13:43:19.463+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,51 @@\n+-- AI 대화 요청을 이동 전에 보존하고, MQTT 시작/종료 이벤트를 DB 행과 연결한다.\n+--\n+-- 왜 V14 인가 (S15P11E102-333 에서 정정)\n+--   원래 이 파일은 V9 로 커밋됐다. 그런데 S15P11E102-259 가 이미 V9(app_user.birth_date)\n+--   를 쓰고 있어서 Flyway 가 기동 시점에 \"Found more than one migration with version 9\"\n+--   로 실패했다 — 빈 데이터베이스가 아예 안 뜨는 상태였다. 259 의 V9 는 이 파일보다\n+--   먼저 커밋됐고(03:16 vs 10:55), 그 시점에 이미 V13 까지 순서대로 있었으므로 이\n+--   파일이 번호를 잘못 골랐다. 다음 빈 번호인 V14 로 옮긴다.\n+\n+ALTER TABLE scenario\n+    ADD COLUMN conversation_request jsonb,\n+    ADD COLUMN active_navigation_command_id varchar(64),\n+    ADD COLUMN active_navigation_target varchar(30);\n+\n+ALTER TABLE scenario\n+    ADD CONSTRAINT ck_scenario_conversation_request_object\n+    CHECK (conversation_request IS NULL OR jsonb_typeof(conversation_request) = 'object'),\n+    ADD CONSTRAINT ck_scenario_active_navigation_pair\n+    CHECK ((active_navigation_command_id IS NULL) = (active_navigation_target IS NULL)),\n+    ADD CONSTRAINT ck_scenario_active_navigation_target\n+    CHECK (active_navigation_target IS NULL\n+        OR active_navigation_target IN ('LIVING_ROOM', 'ENTRANCE', 'DEFAULT')),\n+    ADD CONSTRAINT uq_scenario_active_navigation_command\n+    UNIQUE (active_navigation_command_id);\n+\n+ALTER TABLE conversation\n+    ADD COLUMN start_command_id varchar(64),\n+    ADD COLUMN ai_started_at timestamptz,\n+    ADD COLUMN end_outcome varchar(30),\n+    ADD COLUMN reason_code varchar(100);\n+\n+-- 이번 시나리오 계약은 하나의 scenario와 하나의 conversation만 연결한다.\n+ALTER TABLE conversation\n+    ADD CONSTRAINT uq_conversation_scenario UNIQUE (scenario_id),\n+    ADD CONSTRAINT uq_conversation_start_command UNIQUE (start_command_id);\n+\n+-- 10초 시작 대기와 5분 전체 대화 제한을 매 tick마다 전체 테이블 스캔하지 않게 한다.\n+CREATE INDEX ix_conversation_pending_ai_start\n+    ON conversation (started_at)\n+    WHERE status = 'OPEN' AND start_command_id IS NOT NULL AND ai_started_at IS NULL;\n+\n+CREATE INDEX ix_conversation_active_ai\n+    ON conversation (ai_started_at)\n+    WHERE status = 'OPEN' AND start_command_id IS NOT NULL AND ai_started_at IS NOT NULL;\n+\n+COMMENT ON COLUMN scenario.conversation_request IS\n+    '이동 전에 확정한 AI 대화 intent, 첫 문장, triggerContext JSON';\n+COMMENT ON COLUMN conversation.started_at IS\n+    '일반 대화 시작 시각 또는 시나리오 START_CONVERSATION 요청 시각';\n+COMMENT ON COLUMN conversation.ai_started_at IS\n+    'AI가 CONVERSATION_STARTED로 수락을 확인한 시각';\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/resources/db/migration/V14__add_ai_conversation_runtime.sql",
+      "old_path": "backend/src/main/resources/db/migration/V14__add_ai_conversation_runtime.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -98,9 +98,15 @@ class FlywayMigrationValidationTest {\n             }\n         }\n \n-        // V1 부터 이 티켓의 V5 까지가 순서대로 적용되어야 한다. 새 V 파일을 추가하면\n-        // 이 목록도 함께 늘려서, 파일만 만들고 검증을 잊는 일이 없게 한다.\n-        assertThat(applied).containsExactly(\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\");\n+        // V1 부터 지금까지 나온 모든 V 파일이 순서대로 적용되어야 한다. 새 V 파일을\n+        // 추가하면 이 목록도 함께 늘려서, 파일만 만들고 검증을 잊는 일이 없게 한다.\n+        //\n+        // S15P11E102-333 에서 \"1\"..\"13\" 이던 이 목록이 \"1\"..\"8\" 로 되돌아가 있던 것을\n+        // 발견했다(329 커밋 diff 참고). V9 버전 충돌로 이 테스트 클래스 전체가 컨텍스트\n+        // 로딩 단계에서 죽어 있었기 때문에, 이 assertion 자체가 실행된 적이 없어서\n+        // 회귀가 드러나지 않았다.\n+        assertThat(applied).containsExactly(\n+            \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"11\", \"12\", \"13\", \"14\");\n     }\n \n     /**\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/migration/FlywayMigrationValidationTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/migration/FlywayMigrationValidationTest.java",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "fa0ebaf86de92c0992f8850fc5c3d54eff4f40c1",
+  "id": 2132494,
+  "merge_request_id": 922924,
+  "patch_id_sha": "90bf1239eee7d41b3d625be06e25e2cef9eb14d4",
+  "real_size": "2",
+  "start_commit_sha": "e12af0e8c38eb921476a3353824047a88c6f541d",
+  "state": "collected"
+}

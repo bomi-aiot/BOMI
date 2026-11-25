@@ -1,0 +1,34 @@
+{
+  "branches": {
+    "ai-develop": "d27c38fd95b40ead967380bbf6c0d00c9896d8b2",
+    "ai-main": "3a687f088b5549970e50b313b347b6aec9aca419",
+    "be-develop": "fc75e0c1cf77bbbbb7b87e8f769180c1f6efd275",
+    "be-main": "f6ca7fa484fa0ff74496e238cc35f7fcc68967a9",
+    "fe-develop": "0fa4a1d1983bd99b07b6cb7573487f548b6e070a",
+    "fe-main": "5913175dd6cde9f6804a5f0fab5c199331f8029f",
+    "main": "ba9f94302953de001f94d7a552c1b8fc30cb9fd5",
+    "past-main": "2634d143247f9a431073004da0a847fce4af28bb",
+    "robot-develop": "5bafad7974834506b57b6903d1919effe933017d",
+    "robot-main": "c054bd1b4a27f22821239d67a6462156721fc420"
+  },
+  "default_branch": "main",
+  "github_before_migration": {
+    "heads/ai-develop": "d27c38fd95b40ead967380bbf6c0d00c9896d8b2",
+    "heads/ai-main": "3a687f088b5549970e50b313b347b6aec9aca419",
+    "heads/be-develop": "fc75e0c1cf77bbbbb7b87e8f769180c1f6efd275",
+    "heads/be-main": "f6ca7fa484fa0ff74496e238cc35f7fcc68967a9",
+    "heads/fe-develop": "0fa4a1d1983bd99b07b6cb7573487f548b6e070a",
+    "heads/fe-main": "5913175dd6cde9f6804a5f0fab5c199331f8029f",
+    "heads/main": "e2cc778e5ec40e2defd5631386638cb445bc0773",
+    "heads/past-main": "2634d143247f9a431073004da0a847fce4af28bb",
+    "heads/robot-develop": "5bafad7974834506b57b6903d1919effe933017d",
+    "heads/robot-main": "c054bd1b4a27f22821239d67a6462156721fc420",
+    "heads/sync/gitlab-to-github": "ba1ad28d114b853f5752318d4703e2ac4ffd33f4"
+  },
+  "gitlab_project": "s15-webmobile3-sub1/S15P11E102 (id 1373900)",
+  "other_refs": {
+    "1/head": "15c53a56cc6ee70ce8109b1e3bd84d08f3a82c29",
+    "2/head": "e8c1f3f7adf7955114c61dd5d894cd4f01c98371"
+  },
+  "tags": {}
+}

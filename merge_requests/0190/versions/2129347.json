@@ -1,0 +1,125 @@
+{
+  "base_commit_sha": "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T13:43:10.000+09:00",
+      "committed_date": "2026-08-04T13:43:10.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T13:43:10.000+09:00",
+      "extended_trailers": {},
+      "id": "a408562f0693da0c0c19d5740233e01c588a9ee3",
+      "message": "[BE](infra) S15P11E102-310 가디언 채널과 Swagger 쓰기 노출을 막는다 — 무인증 DELETE 한 번으로 복약 스케줄이 지워지던 문을 닫는다\n\n- springdoc supported-submit-methods 를 GET 하나로 제한한다. Try it out 의\n  실행(Execute) 버튼이 쓰기 메서드에서 사라지고, 오퍼레이션 문서 자체는\n  그대로 남는다.\n- nginx 에 /api/v1/{guardian,memories,care-records,confirmation-requests,elders}\n  전용 location 을 추가해 auth_basic 을 건다. 로봇 채널(robot/seniors)은\n  기존 캐치올을 그대로 타며 307 의 별도 메커니즘을 따른다.\n- htpasswd 파일은 저장소에 두지 않고 compose.prod.yml 이 필수 환경변수로\n  마운트한다. deploy-common.sh 에 절대경로 검증을 추가해\n  ComposeEnvironmentPassthroughTest 의 가드를 통과시킨다.\n- infra/README.md 에 생성·마운트 확인·curl 검증 절차를 남긴다. 세션/로그인\n  기반의 진짜 가디언 인증은 범위 밖이며 이번 변경은 단기 완화다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427"
+      ],
+      "short_id": "a408562f",
+      "title": "[BE](infra) S15P11E102-310 가디언 채널과 Swagger 쓰기 노출을 막는다 — 무인증 DELETE 한 번으로 복약 스케줄이 지워지던 문을 닫는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a408562f0693da0c0c19d5740233e01c588a9ee3"
+    }
+  ],
+  "created_at": "2026-08-04T21:06:54.832+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -51,19 +51,21 @@ springdoc:\n     enabled: true\n     path: /swagger-ui.html\n     disable-swagger-default-url: true\n-    # Try it out 을 켠다. 계약만 있던 시절에는 실수로 연동 API 를 때리지 않도록\n-    # 비워 두었지만(S15P11E102-63), 이제 로봇·가디언웹 채널은 실제로 동작하므로\n-    # 브라우저에서 바로 호출해 보는 편이 낫다.\n+    # Try it out 은 읽기(GET)만 허용한다 (S15P11E102-310).\n     #\n-    # 주의: 이 서비스에는 인증이 없다. 배포 Swagger 에서 쓰기 메서드까지 열리므로\n-    # 문서 주소를 아는 사람은 운영 데이터를 바꿀 수 있다. 발표 기간 한정으로\n-    # 감수한 결정이며, 외부 공개가 길어지면 문서 경로 인증을 먼저 붙여야 한다.\n+    # 이 서비스에는 인증이 없다(가디언웹 채널은 nginx 단기 완화만 걸려 있고,\n+    # 로봇 채널은 별도 티켓 307 에서 공유 비밀로 막는다). 예전에는 쓰기 메서드까지\n+    # 전부 열어 뒀는데(S15P11E102-63 에서 계약 검토용으로 켠 뒤 그대로 방치),\n+    # 그 상태에서는 배포 문서 주소를 아는 사람이 DELETE 버튼 하나로 어르신의\n+    # 복약 스케줄(`CareRecordController#deleteMedication`)을 지울 수 있었다.\n+    #\n+    # supportedSubmitMethods 는 springdoc 설정이 아니라 swagger-ui 자체의 표준\n+    # 옵션이다(springdoc 은 이 값을 그대로 swagger-ui 초기화 스크립트에 넘긴다).\n+    # 여기 없는 메서드는 오퍼레이션이 계속 문서에 나열되고 스키마도 그대로\n+    # 보이지만 \"Try it out\" 버튼이 없어 브라우저에서 실행할 수 없다 — 문서로서의\n+    # 가치는 유지하고 파괴적 실행만 막는다.\n     supported-submit-methods:\n       - get\n-      - post\n-      - put\n-      - patch\n-      - delete\n     # group-configs 의 세 그룹은 springdoc 이 display-name 으로 자동 등록한다.\n     # 여기에 다시 적으면 드롭다운에 같은 항목이 두 번 뜬다. 정적 YAML 만 적는다.\n     urls:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/resources/application.yml",
+      "old_path": "backend/src/main/resources/application.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -83,10 +83,13 @@ class OpenApiDocumentationTest {\n             .andExpect(jsonPath(\"$.urls.length()\")\n                 .value(org.hamcrest.Matchers.greaterThanOrEqualTo(SPECS.size() + 1)))\n             .andExpect(jsonPath(\"$['urls.primaryName']\").value(PRIMARY_GROUP_NAME))\n-            // Try it out 이 켜져 있어야 한다. 빈 배열이면 버튼이 사라진다.\n+            // Try it out 은 읽기(GET)만 허용된다 (S15P11E102-310). 완전히 빈 배열이면\n+            // GET 조차 실행할 수 없어 문서의 실용성이 죽고, post/put/delete 가 섞여\n+            // 있으면 배포 Swagger 에서 그대로 쓰기 API 를 실행할 수 있다 — 정확히\n+            // [\"get\"] 하나여야 두 실패를 동시에 막는다.\n             .andExpect(jsonPath(\"$.supportedSubmitMethods\").isNotEmpty())\n             .andExpect(jsonPath(\"$.supportedSubmitMethods\",\n-                org.hamcrest.Matchers.hasItems(\"get\", \"post\")))\n+                org.hamcrest.Matchers.contains(\"get\")))\n             .andReturn()\n             .getResponse()\n             .getContentAsString();\n@@ -154,6 +157,48 @@ class OpenApiDocumentationTest {\n         assertThat(guardian).doesNotContain(\"/api/v1/robot/\");\n     }\n \n+    /**\n+     * S15P11E102-310 — Try it out 의 파괴적 동작(DELETE·PUT 실행)이 응답 \"본문\"에서\n+     * 사라졌는지 확인한다.\n+     *\n+     * <p>왜 상태 코드가 아니라 본문을 보는가 (CLAUDE.md §26) — 상태 코드만 보면\n+     * \"200 이니까 됐다\"고 오판하기 쉽다. supportedSubmitMethods 배열 안에 post·put·\n+     * patch·delete 가 하나라도 남아 있으면 swagger-ui 는 해당 메서드의 오퍼레이션에\n+     * \"Try it out\" / \"Execute\" 버튼을 그대로 그린다.</p>\n+     *\n+     * <p>동시에 문서로서의 가치는 유지돼야 한다 — DELETE·PUT 오퍼레이션 자체가\n+     * 스펙에서 사라지면 안 된다. 그래서 실제로 DELETE 메서드를 갖고 있는\n+     * {@code CareRecordController#deleteMedication}(어르신 복약 스케줄 삭제)이\n+     * bomi-guardian 스펙에 여전히 문서화돼 있는지도 함께 확인한다.</p>\n+     */\n+    @Test\n+    void swaggerTryItOutAllowsOnlyGetAndDocumentationStaysIntact() throws Exception {\n+        String config = mockMvc.perform(get(\"/v3/api-docs/swagger-config\"))\n+            .andExpect(status().isOk())\n+            .andReturn().getResponse().getContentAsString();\n+\n+        List<String> submitMethods = com.jayway.jsonpath.JsonPath.read(config, \"$.supportedSubmitMethods\");\n+        assertThat(submitMethods)\n+            .as(\"Try it out 허용 메서드 — 본문(supportedSubmitMethods), 상태 코드가 아니다\")\n+            .containsExactly(\"get\");\n+        assertThat(submitMethods).doesNotContain(\"post\", \"put\", \"patch\", \"delete\");\n+\n+        // 문서 값 자체는 유지된다: 복약 삭제 DELETE 오퍼레이션이 여전히 나열된다.\n+        String guardian = mockMvc.perform(get(\"/v3/api-docs/bomi-guardian\"))\n+            .andExpect(status().isOk())\n+            .andReturn().getResponse().getContentAsString();\n+\n+        Map<String, Object> medicationPath = com.jayway.jsonpath.JsonPath.read(\n+            guardian, \"$.paths['/api/v1/care-records/medications/{id}']\"\n+        );\n+        assertThat(medicationPath)\n+            .as(\"복약 스케줄 삭제(DELETE) 오퍼레이션이 문서에서 사라지면 안 된다\")\n+            .containsKey(\"delete\");\n+        assertThat(medicationPath)\n+            .as(\"복약 스케줄 수정(PUT) 오퍼레이션이 문서에서 사라지면 안 된다\")\n+            .containsKey(\"put\");\n+    }\n+\n     /**\n      * 새 컨트롤러가 태그 없이 들어오면 여기서 막힌다.\n      *\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/docs/OpenApiDocumentationTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/docs/OpenApiDocumentationTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -106,6 +106,42 @@ server {\n         proxy_read_timeout 30s;\n     }\n \n+    # 가디언웹 채널 단기 접근 제어 (S15P11E102-310).\n+    #\n+    # 왜 여기서 막는가 — 가디언웹은 브라우저에서 직접 호출하는 SPA이므로 로봇 채널처럼\n+    # 공유 비밀(307)을 번들에 넣을 수 없다(브라우저 번들에 박힌 비밀은 비밀이 아니다).\n+    # 그렇다고 무인증으로 둘 수도 없다 — 이 다섯 접두어는 어르신의 기억(memories),\n+    # 돌봄기록·복약(care-records), 확인대기 사실(confirmation-requests), 프로필(elders),\n+    # 대시보드(guardian) 를 반환하거나 수정한다. backend/CLAUDE.md §2 의 채널 표와\n+    # springdoc bomi-guardian 그룹(application.yml)에 나열된 접두어와 정확히 같다.\n+    #\n+    # 이번 티켓 범위는 여기까지다 — 진짜 가디언 로그인·세션은 범위 밖이고(완료 조건에\n+    # 명시), 이건 그 전까지 무인증 공개를 막는 단기 완화(auth_basic)다. htpasswd 파일은\n+    # 저장소에 커밋하지 않고 compose.prod.yml 이 볼륨으로 마운트한다(운영 호스트 경로는\n+    # infra/production.env.example, 생성 절차는 infra/README.md 참고).\n+    #\n+    # ★ 로봇 채널(/api/v1/robot/**, /api/v1/seniors/**)은 이 블록과 무관하다. 아래\n+    #   location /api/ 캐치올을 그대로 타고, 인증은 307 이 애플리케이션 레이어에서\n+    #   별도로 붙인다 — 서로 다른 메커니즘이라 여기서 섞지 않는다.\n+    location ~ ^/api/v1/(?:guardian|memories|care-records|confirmation-requests|elders)(?:/.*)?$ {\n+        auth_basic \"BOMI Guardian API\";\n+        auth_basic_user_file /etc/nginx/guardian.htpasswd;\n+\n+        limit_req zone=api_limit burst=40 nodelay;\n+\n+        proxy_pass http://bomi_backend;\n+        proxy_http_version 1.1;\n+        proxy_set_header Host $host;\n+        proxy_set_header X-Real-IP $remote_addr;\n+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n+        proxy_set_header X-Forwarded-Proto $scheme;\n+        proxy_set_header Upgrade $http_upgrade;\n+        proxy_set_header Connection $connection_upgrade;\n+        proxy_connect_timeout 5s;\n+        proxy_send_timeout 60s;\n+        proxy_read_timeout 60s;\n+    }\n+\n     location /api/ {\n         limit_req zone=api_limit burst=40 nodelay;\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/nginx/conf.d/bomi.conf",
+      "old_path": "infra/nginx/conf.d/bomi.conf",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -450,6 +450,86 @@ crontab -l\n \n 갱신 로그는 `/home/ubuntu/bomi/logs/certbot-renew.log`에서 확인합니다.\n \n+## 가디언 API 접근 제어 (S15P11E102-310)\n+\n+`/api/v1/guardian`, `/memories`, `/care-records`, `/confirmation-requests`, `/elders` 다섯\n+접두어는 어르신의 기억·돌봄기록·복약 스케줄을 반환하거나 수정합니다. 가디언웹은\n+브라우저에서 직접 호출하는 SPA라서 로봇 채널(S15P11E102-307)처럼 공유 비밀을 번들에\n+넣을 수 없습니다 — 브라우저 번들 안의 비밀은 비밀이 아니기 때문입니다.\n+\n+**이번 티켓의 범위는 단기 완화까지입니다.** `infra/nginx/conf.d/bomi.conf`가 위 다섯\n+접두어만 별도 `location`으로 쪼개 `auth_basic`을 겁니다. 세션·로그인 같은 진짜 인증은\n+범위 밖이며 언제 넣을지는 이 티켓에서 결정하지 않습니다. 로봇 채널(`/api/v1/robot/**`,\n+`/api/v1/seniors/**`)은 이 변경과 무관하게 기존 `location /api/` 캐치올을 그대로 타고,\n+그쪽 인증은 307이 애플리케이션 레이어에서 별도로 붙입니다 — 두 메커니즘을 섞지 않습니다.\n+\n+### 1. htpasswd 파일 생성 (최초 1회, 이후 자격 증명 변경 시 재실행)\n+\n+htpasswd 파일 자체(해시된 자격 증명)는 저장소에 커밋하지 않습니다. EC2에서 직접\n+생성해 `production.env`가 가리키는 경로에 둡니다.\n+\n+```bash\n+sudo install -d -o ubuntu -g ubuntu -m 700 /home/ubuntu/bomi/secrets\n+docker run --rm httpd:2.4-alpine htpasswd -Bbn <가디언용 아이디> '<가디언용 비밀번호>' \\\n+  > /home/ubuntu/bomi/secrets/guardian.htpasswd\n+chmod 600 /home/ubuntu/bomi/secrets/guardian.htpasswd\n+```\n+\n+`production.env`에 다음 값이 있어야 합니다(예제는 `production.env.example` 참고).\n+\n+```dotenv\n+NGINX_GUARDIAN_HTPASSWD_FILE=/home/ubuntu/bomi/secrets/guardian.htpasswd\n+```\n+\n+이 값이 없으면 `compose.prod.yml`의 `${NGINX_GUARDIAN_HTPASSWD_FILE:?...}`가 compose를\n+바로 실패시킵니다 — nginx가 무인증으로 조용히 뜨는 것보다 배포가 막히는 편이\n+안전하다는 판단입니다.\n+\n+### 2. 실행 중인 컨테이너가 이 설정을 실제로 마운트했는지 확인 (CLAUDE.md §26)\n+\n+설정 파일을 고쳤다는 사실과 그 설정이 실제로 반영됐다는 사실은 다릅니다. 배포 후\n+반드시 컨테이너 내부에서 확인합니다.\n+\n+```bash\n+# compose.prod.yml 의 nginx 서비스가 ./nginx/conf.d 를 :ro 로 마운트하는 볼륨과\n+# guardian.htpasswd 마운트가 실제로 붙었는지 확인합니다.\n+docker inspect bomi-nginx --format '{{ range .Mounts }}{{ .Source }} -> {{ .Destination }} ({{ .Mode }}){{ \"\\n\" }}{{ end }}'\n+\n+# 컨테이너 안의 파일 내용이 저장소의 bomi.conf 와 같은지 직접 비교합니다.\n+docker exec bomi-nginx cat /etc/nginx/conf.d/bomi.conf | diff - infra/nginx/conf.d/bomi.conf \\\n+  && echo \"OK: 컨테이너가 마운트한 설정이 저장소 파일과 같다\"\n+\n+# guardian.htpasswd 도 마운트됐는지(내용 출력 없이 존재만) 확인합니다.\n+docker exec bomi-nginx test -f /etc/nginx/guardian.htpasswd && echo \"OK: htpasswd mounted\"\n+```\n+\n+### 3. 문법 검사와 실제 접근 차단 확인 (본문 기준, 상태 코드만으로 판단하지 않음)\n+\n+```bash\n+docker exec bomi-nginx nginx -t\n+```\n+\n+가디언 경로는 자격 증명 없이 401을, 자격 증명이 있으면 정상 응답을 반환해야 합니다.\n+로봇 채널은 이 변경으로 동작이 바뀌지 않아야 합니다.\n+\n+```bash\n+# 무인증 — 401 이어야 한다 (guardian.htpasswd 를 만들기 전이면 nginx 자체가 안 뜬다).\n+curl -i https://i15e102.p.ssafy.io/api/v1/care-records/medications | head -1\n+\n+# 자격 증명 포함 — 상태 코드가 아니라 본문으로 확인한다. SPA 폴백이 200 에 index.html\n+# 을 실어 보내 배포 성공으로 오인된 사고가 이 팀에 실제로 있었다(CLAUDE.md §26).\n+curl -su '<가디언용 아이디>:<가디언용 비밀번호>' \\\n+  https://i15e102.p.ssafy.io/api/v1/care-records/medications\n+\n+# 로봇 채널은 영향받지 않아야 한다 — 이 요청은 401 이 아니라 로봇 채널 자체의\n+# 인증 규칙(307)을 따른다.\n+curl -i https://i15e102.p.ssafy.io/api/v1/robot/conversation-events | head -1\n+\n+# Swagger 문서에서 DELETE/PUT Try it out 버튼이 사라졌는지는 응답 본문으로 본다.\n+curl -s https://i15e102.p.ssafy.io/v3/api-docs/swagger-config | grep -o '\"supportedSubmitMethods\":\\[[^]]*\\]'\n+# -> \"supportedSubmitMethods\":[\"get\"] 이어야 한다.\n+```\n+\n ## Mosquitto 주의사항\n \n `docker/mosquitto/config/mosquitto.conf`는 로컬 개발용 설정입니다. 운영 배포는\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/README.md",
+      "old_path": "infra/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -240,6 +240,11 @@ services:\n       - ./nginx/conf.d:/etc/nginx/conf.d:ro\n       - ${CERTBOT_CONF_DIR:?CERTBOT_CONF_DIR is required}:/etc/letsencrypt:ro\n       - ${CERTBOT_WEBROOT_DIR:?CERTBOT_WEBROOT_DIR is required}:/var/www/certbot:ro\n+      # 가디언웹 채널 단기 접근 제어용 htpasswd (S15P11E102-310). bomi.conf 의\n+      # auth_basic_user_file 이 이 경로를 읽는다. 파일 내용(해시된 자격 증명)은\n+      # 저장소에 커밋하지 않는다 — POSTGRES_PASSWORD 와 달리 이 값은 아예 git 에\n+      # 들어오지 않고, 운영 호스트에서 직접 생성한다(생성 절차는 infra/README.md).\n+      - ${NGINX_GUARDIAN_HTPASSWD_FILE:?NGINX_GUARDIAN_HTPASSWD_FILE is required}:/etc/nginx/guardian.htpasswd:ro\n     healthcheck:\n       test: [\"CMD\", \"wget\", \"--quiet\", \"--spider\", \"http://localhost/nginx-health\"]\n       interval: 10s\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -65,3 +65,23 @@ CERTBOT_WEBROOT_DIR=/home/ubuntu/bomi/data/certbot/www\n JENKINS_HOME_DIR=/home/ubuntu/bomi/data/jenkins\n # Run `stat -c '%g' /var/run/docker.sock` on the EC2 server.\n DOCKER_GID=replace-with-docker-socket-group-id\n+\n+# 가디언웹 채널 단기 접근 제어 (S15P11E102-310).\n+#\n+# /api/v1/guardian, /memories, /care-records, /confirmation-requests, /elders 는\n+# 어르신의 기억·돌봄기록·복약 스케줄을 반환하거나 수정한다. 브라우저 SPA 라\n+# 로봇 채널(307)처럼 공유 비밀을 넣을 수 없어, 세션·로그인이 붙기 전까지는\n+# nginx auth_basic 으로 막는다. 진짜 인증(세션/로그인)은 이 티켓 범위 밖이다.\n+#\n+# 이 변수는 htpasswd \"파일의 경로\"만 가리킨다. 파일 자체(해시된 자격 증명)는\n+# 절대 이 저장소나 production.env 에 값으로 넣지 않는다 — EC2 에서 직접 생성한다.\n+#\n+#   sudo install -d -o ubuntu -g ubuntu -m 700 /home/ubuntu/bomi/secrets\n+#   docker run --rm httpd:2.4-alpine htpasswd -Bbn <guardian용 아이디> '<guardian용 비밀번호>' \\\n+#     > /home/ubuntu/bomi/secrets/guardian.htpasswd\n+#   chmod 600 /home/ubuntu/bomi/secrets/guardian.htpasswd\n+#\n+# 이 값이 비어 있으면 compose 가 nginx 를 아예 기동하지 않는다(다른 필수 경로\n+# 변수들과 같은 ${VAR:?...} 문법) — 무인증으로 열린 채 조용히 뜨는 것보다\n+# 배포가 막히는 편이 안전하다는 판단이다.\n+NGINX_GUARDIAN_HTPASSWD_FILE=/home/ubuntu/bomi/secrets/guardian.htpasswd\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -102,6 +102,10 @@ initialize_deploy() {\n   require_absolute_path JENKINS_HOME_DIR\n   require_absolute_path CERTBOT_CONF_DIR\n   require_absolute_path CERTBOT_WEBROOT_DIR\n+  # 가디언웹 채널 단기 접근 제어용 htpasswd 파일 (S15P11E102-310). 값이 경로가\n+  # 아니면 compose 가 첫 조각을 '이름 있는 볼륨'으로 읽어 오류에 변수 이름이\n+  # 나오지 않는다 — QDRANT_DATA_DIR 에서 겪은 것과 같은 실패 모양이다.\n+  require_absolute_path NGINX_GUARDIAN_HTPASSWD_FILE\n }\n \n verify_container_health() {\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-common.sh",
+      "old_path": "scripts/deploy/deploy-common.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "a408562f0693da0c0c19d5740233e01c588a9ee3",
+  "id": 2129347,
+  "merge_request_id": 921886,
+  "patch_id_sha": "77653804708fe9f794766639258276973f6c4d80",
+  "real_size": "7",
+  "start_commit_sha": "3807f68dc13363cc1e4943ac6e477926ea72da5b",
+  "state": "collected"
+}

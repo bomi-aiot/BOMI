@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-03T12:25:43.000+09:00",
+    "committed_date": "2026-08-03T12:25:43.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-03T12:25:43.000+09:00",
+    "extended_trailers": {},
+    "id": "5431c0482046a84c4ed1069b604ac98e0efbbabe",
+    "message": "fix: reload nginx after backend deploy so conf.d changes take effect\n",
+    "parent_ids": [
+      "52945224e0be4c6f511c42d2be7b066a85fe021d"
+    ],
+    "short_id": "5431c048",
+    "title": "fix: reload nginx after backend deploy so conf.d changes take effect",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5431c0482046a84c4ed1069b604ac98e0efbbabe"
+  }
+]

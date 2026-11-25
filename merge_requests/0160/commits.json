@@ -1,0 +1,98 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-03T16:35:06.000+09:00",
+    "committed_date": "2026-08-03T16:35:06.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-03T16:35:06.000+09:00",
+    "extended_trailers": {},
+    "id": "00c4079e14b7a67d168536cd07d4f41680e1b879",
+    "message": "docs(robot): [S15P11E102-270] 사용자 추종 토픽 설명 정정\n",
+    "parent_ids": [
+      "fed6a7ecb13849151223e4fec2047227ffe65041"
+    ],
+    "short_id": "00c4079e",
+    "title": "docs(robot): [S15P11E102-270] 사용자 추종 토픽 설명 정정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/00c4079e14b7a67d168536cd07d4f41680e1b879"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-03T16:25:01.000+09:00",
+    "committed_date": "2026-08-03T16:25:01.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-03T16:25:01.000+09:00",
+    "extended_trailers": {},
+    "id": "fed6a7ecb13849151223e4fec2047227ffe65041",
+    "message": "docs(robot): [S15P11E102-270] 사용자 추종 기능 문서 반영\n",
+    "parent_ids": [
+      "b36d57394f5018c1d81d45e2cb8d5d3c6a52b30e"
+    ],
+    "short_id": "fed6a7ec",
+    "title": "docs(robot): [S15P11E102-270] 사용자 추종 기능 문서 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fed6a7ecb13849151223e4fec2047227ffe65041"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-03T16:15:14.000+09:00",
+    "committed_date": "2026-08-03T16:15:14.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-03T16:15:14.000+09:00",
+    "extended_trailers": {},
+    "id": "b36d57394f5018c1d81d45e2cb8d5d3c6a52b30e",
+    "message": "Merge remote-tracking branch 'origin/robot-develop' into robot/docs/S15P11E102-270-readme-restructure\n",
+    "parent_ids": [
+      "54b8422ec8309b569ef05d68723cc5c1b07c07da",
+      "21664f95a6e7442d1ce0d93edaa96fabba7bf622"
+    ],
+    "short_id": "b36d5739",
+    "title": "Merge remote-tracking branch 'origin/robot-develop' into robot/docs/S15P11E102-270-readme-restructure",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b36d57394f5018c1d81d45e2cb8d5d3c6a52b30e"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-03T16:11:09.000+09:00",
+    "committed_date": "2026-08-03T16:11:09.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-03T16:11:09.000+09:00",
+    "extended_trailers": {},
+    "id": "54b8422ec8309b569ef05d68723cc5c1b07c07da",
+    "message": "docs(robot): [S15P11E102-270] 차동구동 하드웨어 조립 완료 반영\n",
+    "parent_ids": [
+      "a89cf31e709f6df0f17c3cc7120bc0ff51a565e4"
+    ],
+    "short_id": "54b8422e",
+    "title": "docs(robot): [S15P11E102-270] 차동구동 하드웨어 조립 완료 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/54b8422ec8309b569ef05d68723cc5c1b07c07da"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-03T12:37:35.000+09:00",
+    "committed_date": "2026-08-03T12:37:35.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-03T12:37:35.000+09:00",
+    "extended_trailers": {},
+    "id": "a89cf31e709f6df0f17c3cc7120bc0ff51a565e4",
+    "message": "docs(robot): [S15P11E102-270] README 구조 정리 및 절차 문서 분리\n",
+    "parent_ids": [
+      "6b0471d6360f2898827c78efd47815a3663b31ed"
+    ],
+    "short_id": "a89cf31e",
+    "title": "docs(robot): [S15P11E102-270] README 구조 정리 및 절차 문서 분리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a89cf31e709f6df0f17c3cc7120bc0ff51a565e4"
+  }
+]

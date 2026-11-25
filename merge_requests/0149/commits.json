@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-03T03:45:55.000+09:00",
+    "committed_date": "2026-08-03T03:45:55.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-03T03:45:55.000+09:00",
+    "extended_trailers": {},
+    "id": "7097edabad2c04b6d7dc4e4981dcfc1e2957fcb5",
+    "message": "[AI](docs) S15P11E102-218 CLAUDE.md·PROGRESS 를 벡터 스토어 결정에 맞춘다\n\n## 왜 이 커밋이 BE 브랜치와 갈라져 있나\n\n218 의 구현은 전부 backend/ 와 infra/ 이고 be-develop 에 있다. 그런데 CLAUDE.md 와\ndocs/carebot/ 은 ai-develop 에만 있는 파일이다. 한 브랜치에서 둘을 같이 고치면 없는\n파일을 새로 만들게 되므로 라인을 나눴다.\n\n## 무엇을 고쳤나\n\nCLAUDE.md 여섯 곳. 전부 pgvector 를 전제로 쓰여 있었다.\n\n- §3 용어: \"Runs in Postgres via pgvector\" → Qdrant. 4096 vs 인덱스 상한을 함께 적었다\n- §5 소유권: \"PostgreSQL + pgvector\" → \"PostgreSQL (no pgvector), Qdrant\"\n- §8 pull 표: memory 의 `embedding` 컬럼 언급 제거\n- §8 신설: 벡터 스토어가 파생 인덱스라는 규칙 한 덩이. 검색 순서가 프라이버시\n  경계라는 것, hit 는 순위만 바꾸고 행을 추가하지 못한다는 것, Qdrant 볼륨을\n  백업하지 않는 이유, query/passage 를 섞으면 조용히 나빠진다는 것, 과금 상한\n- §19: \"Decide now\" 두 항목을 종결로 바꿨다. **CREATE EXTENSION vector 마이그레이션을\n  추가하지 말라**고 명시했다 — 다음 사람이 친절하게 다시 켜는 것을 막는 것이 이\n  문서의 일이다\n- §24: 미결 항목 \"Embedding model dimension vs pgvector index limit\" 종료\n\ndocs/carebot/PROGRESS.md\n\n- 218·230 상태를 완료로. 230 은 be-develop 에 머지됐다\n- §2.4 를 \"동작하지 않습니다\" → \"만들어졌으나 기본값이 꺼져 있습니다\" 로 정정.\n  과금 때문에 명시적으로 켜야 하고, 배포 시 UPSTAGE_API_KEY 가 필요하다(EC2 시크릿에\n  현재 없다)\n- §3.1 에 종결 상태와 핵심 설계(권위 재검증) 추가\n- 문서 반영 현황: mvp-erd·flyway-guide·vector-fields.csv 는 반영, 컬럼정의서 xlsx 는\n  여전히 미반영이라는 사실을 그대로 남겼다\n\n## 검증\n\n문서만 바꿨다. 코드·테스트 변경 없음.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "6528ba1a8fdf4ea4d04020021c6f7bf9c9f74f16"
+    ],
+    "short_id": "7097edab",
+    "title": "[AI](docs) S15P11E102-218 CLAUDE.md·PROGRESS 를 벡터 스토어 결정에 맞춘다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7097edabad2c04b6d7dc4e4981dcfc1e2957fcb5"
+  }
+]

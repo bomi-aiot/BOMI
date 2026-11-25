@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T15:08:03.534+09:00",
+  "description": "## 📌 작업 내용\n- 귀가 시나리오가 CONVERSING에서 멈추던 문제 해결. 음성 도메인이 발행하는\n  CONVERSATION_ENDED(MQTT robot events)를 받아 로봇을 기본 위치로 복귀시키고\n  시나리오를 완료합니다.\n\n## 🔍 주요 변경 사항\n- MqttInboundMessageParser: ROBOT_EVENT 허용 타입에 CONVERSATION_ENDED 추가\n- ConversationEndedHandler(신규): 이벤트 수신 → onConversationEnded 호출\n- HomecomingOrchestrator: onConversationEnded에 CONVERSING 상태 가드 추가\n  (중복·늦은 신호에 멱등)\n- docs/mqtt/topic-convention.md: CONVERSATION_ENDED 계약 항목 추가\n\n## 🧪 테스트 내용\n- [x] 로컬 테스트 완료 — HomecomingE2eTest 통과\n  (해피패스 CONVERSING→COMPLETED, 잘못된상태 무시, 늦은신호 무시)\n- [x] 기존 기능 정상 동작 확인 — E2E 손호출을 실제 메시지 디스패치로 교체\n- [x] 빌드 성공 확인 — gradlew test BUILD SUCCESSFUL\n\n## ✅ 리뷰 요청 사항\n- CONVERSATION_ENDED를 ROBOT_EVENT(events 토픽)로 둔 설계가 적절한지\n- onConversationEnded 상태 가드(멱등) 처리가 충분한지\n\n## 📝 참고 사항\n- 발행 주체(음성/대화 AI + 로봇 브릿지)의 CONVERSATION_ENDED publish 구현은\n  별도 트랙(로봇/AI). 백엔드는 수신 계약만 완비.\n\nCloses S15P11E102-191",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 914404,
+  "iid": 97,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "543d7b9ec6bd40fb10761d152f7dcb639b20b37d",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T15:09:20.055+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-30T15:08:04.502+09:00",
+  "project_id": 1373900,
+  "reference": "!97",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!97",
+    "relative": "!97",
+    "short": "!97"
+  },
+  "reviewers": [],
+  "sha": "7c4d5e953f6c1dc11053d8fa39e5bb65203fb301",
+  "should_remove_source_branch": true,
+  "source_branch": "be/feat/S15P11E102-191-conversation-end-return",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "cfba0b4c5de1964399ee01d3f6356e7497bcca93",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE] S15P11E102-191 대화 종료 → 기본 위치 복귀 경로(CONVERSATION_ENDED) 구현",
+  "updated_at": "2026-07-30T15:09:20.314+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/97",
+  "work_in_progress": false
+}

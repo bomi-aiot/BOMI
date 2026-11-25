@@ -1,0 +1,227 @@
+{
+  "base_commit_sha": "3ff44e3710d78b2dd93fb144637adf39bc0217cc",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-08T06:18:15.000+09:00",
+      "committed_date": "2026-08-08T06:19:49.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-08T06:19:49.000+09:00",
+      "extended_trailers": {},
+      "id": "ae931be5b105d65ae93237609930e5587b022cbb",
+      "message": "fix(robot): AI 대화 명령 만료 시각 파싱 오류 수정\n",
+      "parent_ids": [
+        "d6bd7ce23a93737521a3c2ed6e9d709b713de79f"
+      ],
+      "short_id": "ae931be5",
+      "title": "fix(robot): AI 대화 명령 만료 시각 파싱 오류 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ae931be5b105d65ae93237609930e5587b022cbb"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-08T06:14:15.000+09:00",
+      "committed_date": "2026-08-08T06:14:15.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-08T06:14:15.000+09:00",
+      "extended_trailers": {},
+      "id": "d6bd7ce23a93737521a3c2ed6e9d709b713de79f",
+      "message": "fix(robot): AI 대화 명령 만료 시각 파싱 오류 수정\n",
+      "parent_ids": [
+        "7af4f85832ec54a675d203f873cc3b2169e6fa75"
+      ],
+      "short_id": "d6bd7ce2",
+      "title": "fix(robot): AI 대화 명령 만료 시각 파싱 오류 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d6bd7ce23a93737521a3c2ed6e9d709b713de79f"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-08T04:39:04.000+09:00",
+      "committed_date": "2026-08-08T04:39:04.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-08T04:39:04.000+09:00",
+      "extended_trailers": {},
+      "id": "7af4f85832ec54a675d203f873cc3b2169e6fa75",
+      "message": "fix: 지도 새롭게 생성, AI 명령 받은 시각 정규화\n",
+      "parent_ids": [
+        "89a48d501301943a3c7c7bcd2ce4a1683563d87f"
+      ],
+      "short_id": "7af4f858",
+      "title": "fix: 지도 새롭게 생성, AI 명령 받은 시각 정규화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7af4f85832ec54a675d203f873cc3b2169e6fa75"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-08T03:28:44.000+09:00",
+      "committed_date": "2026-08-08T03:28:44.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-08T03:28:44.000+09:00",
+      "extended_trailers": {},
+      "id": "89a48d501301943a3c7c7bcd2ce4a1683563d87f",
+      "message": "fix: waypoint 수정\n",
+      "parent_ids": [
+        "fe1b996181bce4161c4cc0e0e1ba721b2b097cc6"
+      ],
+      "short_id": "89a48d50",
+      "title": "fix: waypoint 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/89a48d501301943a3c7c7bcd2ce4a1683563d87f"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-08T03:26:51.000+09:00",
+      "committed_date": "2026-08-08T03:26:51.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-08T03:26:51.000+09:00",
+      "extended_trailers": {},
+      "id": "fe1b996181bce4161c4cc0e0e1ba721b2b097cc6",
+      "message": "feat(robot): 현관 이동 후 음성 대화 통합 실행 스크립트 추가\n",
+      "parent_ids": [
+        "3ff44e3710d78b2dd93fb144637adf39bc0217cc"
+      ],
+      "short_id": "fe1b9961",
+      "title": "feat(robot): 현관 이동 후 음성 대화 통합 실행 스크립트 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fe1b996181bce4161c4cc0e0e1ba721b2b097cc6"
+    }
+  ],
+  "created_at": "2026-08-08T16:53:57.383+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -34,6 +34,7 @@ from __future__ import annotations\n \n import json\n import logging\n+import re\n import uuid\n from collections.abc import Mapping\n from dataclasses import dataclass, field\n@@ -295,8 +296,18 @@ def _require_text(body: Mapping[str, Any], field_name: str) -> str:\n \n def _parse_iso_datetime(value: str) -> datetime | None:\n     \"\"\"ISO-8601 문자열을 tz-aware datetime 으로. 실패하면 None.\"\"\"\n+    # 백엔드는 UTC를 RFC 3339의 `Z` 접미사로 보낸다. Python 3.11에서는\n+    # fromisoformat이 Z를 받지만 Jetson의 Python 3.10은 받지 않아 None으로\n+    # 떨어졌고, 유효한 START_CONVERSATION을 전부 만료로 오판했다.\n+    normalized = value[:-1] + \"+00:00\" if value.endswith((\"Z\", \"z\")) else value\n+    # Java Instant는 나노초 9자리를 출력할 수 있지만 Python 3.10 datetime은\n+    # 마이크로초 6자리까지만 안전하게 받는다. 정밀도 차이는 TTL 판정에 의미가\n+    # 없으므로 뒤 3자리를 버린다.\n+    normalized = re.sub(\n+        r\"(\\.\\d{6})\\d+(?=[+-]\\d{2}:\\d{2}$)\", r\"\\1\", normalized\n+    )\n     try:\n-        parsed = datetime.fromisoformat(value)\n+        parsed = datetime.fromisoformat(normalized)\n     except (TypeError, ValueError):\n         return None\n     if parsed.tzinfo is None:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/contracts/ai_commands.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/contracts/ai_commands.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -149,6 +149,26 @@ def test_command_expired_false_before_deadline():\n     assert contract.command_expired(command, now=before_deadline) is False\n \n \n+def test_command_expired_accepts_backend_utc_z_timestamp():\n+    \"\"\"Python 3.10에서도 백엔드의 나노초 RFC 3339 `Z` 시각을 파싱한다.\"\"\"\n+    command = contract.parse_start_conversation(\n+        start_conversation_json(\n+            occurredAt=\"2026-08-07T19:31:14.100115958Z\",\n+            expiresAt=\"2026-08-07T19:31:24.100115958Z\",\n+        )\n+    )\n+    before_deadline = 1_786_131_074.0  # 2026-08-07T19:31:14Z\n+\n+    assert contract.command_expired(command, now=before_deadline) is False\n+\n+\n+def test_parse_backend_timestamp_truncates_nanoseconds_to_microseconds():\n+    parsed = contract._parse_iso_datetime(\"2026-08-07T19:31:24.100115958Z\")\n+\n+    assert parsed is not None\n+    assert parsed.isoformat() == \"2026-08-07T19:31:24.100115+00:00\"\n+\n+\n # ── contracts/ai_commands.py: 응답 봉투 ──────────────────────────────────────\n \n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/tests/test_ai_commands.py",
+      "old_path": "robot/ai_chat/tests/test_ai_commands.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -90,7 +90,7 @@ cd robot\\ai_chat\n py -3.10 -m venv venv\n .\\venv\\Scripts\\Activate.ps1\n python -m pip install --upgrade pip\n-python -m pip install -e \".[dev]\"\n+python -m pip install -e \".[dev,mqtt]\"\n Copy-Item .env.example .env\n ```\n \n@@ -103,7 +103,7 @@ sudo apt-get install -y python3.10-venv libportaudio2\n python3.10 -m venv venv\n source venv/bin/activate\n python -m pip install --upgrade pip\n-python -m pip install -e \".[dev]\"\n+python -m pip install -e \".[dev,mqtt]\"\n cp .env.example .env\n ```\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/README.md",
+      "old_path": "robot/ai_chat/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -58,6 +58,26 @@ bash robot/scripts/run-entrance-mqtt.sh\n 웨이포인트를 저장한 뒤 다시 빌드할 필요는 없습니다. 종료할 때는 `Ctrl+C`를\n 누르면 관련 주행 프로세스와 모터 명령을 정리합니다.\n \n+현관 도착 후 백엔드의 `START_CONVERSATION` 명령을 받아 실제 음성 대화까지\n+시험하려면 AI Chat의 `venv`와 `.env`를 준비한 뒤 통합 스크립트를 실행합니다.\n+\n+```bash\n+cd ~/bomi/robot/ai_chat\n+source venv/bin/activate\n+python -m pip install -e '.[mqtt]'\n+deactivate\n+```\n+\n+```bash\n+cd ~/bomi\n+export MQTT_PASSWORD='<bomi-jetson 비밀번호>'\n+bash robot/scripts/run-homecoming-voice.sh\n+```\n+\n+이 스크립트는 AI Chat 설정과 오디오 구성을 먼저 검사하고, Nav2와 AI Chat을\n+기동한 다음 MQTT 주행 브리지를 실행합니다. AI Chat의 상세 로그는\n+`/tmp/bomi_ai_chat.log`에 기록됩니다.\n+\n 다른 waypoint 파일을 사용하려면 다음처럼 파라미터를 넘깁니다.\n \n ```bash\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/docs/waypoint-patrol.md",
+      "old_path": "robot/docs/waypoint-patrol.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,61 +1,16 @@\n waypoints:\n-  # LIVING_ROOM(보미야 호출·복약 알림·온습도 안부의 목적지)이 가리키는 지점이다.\n-  # bridge/waypoint_lookup.py 가 LIVING_ROOM -> sofa 로 매핑한다.\n-  #\n-  # 2026-08-07 bomi_real_18 지도의 **출발 지점**과 같은 좌표로 맞췄다.\n-  # 그렇게 정한 이유는 두 가지다.\n-  #   1. 좌표계가 다른 옛 지도에서 온 값을 물려받으면 지도 밖 좌표가 된다.\n-  #      실제로 옛 좌표(0.178, 1.722)가 그래서 지도 범위를 벗어나 있었고,\n-  #      LIVING_ROOM 을 쓰는 세 시나리오가 전부 \"지도 밖\" 으로 실패할\n-  #      상태였다.\n-  #   2. 출발 지점은 로봇이 실제로 서 있던 자리라 도달 가능성이 이미\n-  #      실측으로 증명된 유일한 지점이다.\n-  #\n-  # 재매핑하면 무효가 된다. bomi_map.sh 가 출발 좌표를 기록할 때 이 값도\n-  # 함께 갱신하므로, 정상 절차를 따르면 어긋나지 않는다.\n-  - name: sofa\n-    x: 0.4577\n-    y: -0.0709\n-    yaw: 1.4805\n-\n-  # 2026-08-07 22:27 bomi_real_18 지도에서 실측(강의장). 로봇을 현관 앞에\n-  # 세우고 slam_toolbox의 map->base_link TF를 읽었다. 좌표계는\n-  # bomi_real_18 기준이므로 재매핑하면 무효가 된다.\n-  #\n-  # 자이로 영점 보정(config/pico_driver.yaml의 gyro_bias_samples) 이후의\n-  # 지도다. 보정 전에는 정지 상태에서도 자이로가 초당 1.56° 흘러 회전마다\n-  # 방이 겹쳐 쌓였고, 그 지도에서 뽑은 좌표는 전부 못 쓴다.\n-  - name: entrance\n-    x: -0.9615\n-    y: -1.3571\n-    yaw: -1.5569\n-\n-  # 옛 지도 좌표계에서 온 값이고 bomi_map.sh 의 갱신 대상이 아니다. 어떤\n-  # 코드도 이 이름을 쓰지 않으므로(bridge 의 목적지 매핑에 없다) 그대로\n-  # 두지만, 실측 좌표가 아니라는 뜻이다 — 쓰려면 먼저 다시 재야 한다.\n-  - name: window\n-    x: -0.665\n-    y: 0.012\n-    yaw: 3.14\n-\n-  # DEFAULT(대기 위치 복귀)가 가리키는 지점이다. bridge의\n-  # contract.TARGET_DEFAULT 가 이 이름으로 매핑된다\n-  # (robot/ros2_ws/src/bridge/bridge/waypoint_lookup.py).\n-  #\n-  # 2026-08-07 부터 sofa 와 마찬가지로 **출발 지점**과 같은 좌표를 쓴다.\n-  # 예전에는 지도 원점(0, 0, 0)으로 절차적으로 정의했는데, 그 방식은\n-  # \"재매핑할 때 로봇을 충전소에 도킹한 채로 SLAM 을 시작한다\"는 전제에\n-  # 기대고 있었다. 실제 절차는 그렇지 않고(로봇을 방 가운데 두고 시작한다),\n-  # 그래서 원점은 아무 의미 없는 지점이 된다.\n-  #\n-  # 출발 지점은 로봇이 실제로 서 있던 자리라 도달 가능성이 실측으로\n-  # 증명돼 있고, 시연에서 대화가 끝난 뒤 돌아갈 대기 자리로도 맞다.\n-  # bomi_map.sh 가 출발 좌표를 기록할 때 함께 갱신한다.\n-  - name: charging\n-    x: 0.4577\n-    y: -0.0709\n-    yaw: 1.4805\n-\n+- name: sofa\n+  x: -0.062\n+  y: 0.103\n+  yaw: 3.224\n+- name: charging\n+  x: -0.062\n+  y: 0.103\n+  yaw: 3.224\n+- name: entrance\n+  x: 0.49\n+  y: 0.047\n+  yaw: -1.195\n loop: true\n waypoint_delay_sec: 5.0\n loop_delay_sec: 30.0\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/config/room_waypoints.yaml",
+      "old_path": "robot/ros2_ws/src/core/config/room_waypoints.yaml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -106,3 +106,19 @@ bomi_navigation_start() {\n     fi\n     echo \"[4/4] Nav2 준비 완료\"\n }\n+\n+bomi_run_mqtt_bridge() {\n+    : \"${MQTT_PASSWORD:?먼저 MQTT_PASSWORD 환경변수를 설정하세요.}\"\n+\n+    ros2 run bridge mqtt_bridge --ros-args \\\n+        -p driver_type:=nav2 \\\n+        -p robot_id:=\"${ROBOT_ID:-bomi-AA001}\" \\\n+        -p broker_host:=\"${MQTT_BROKER_HOST:-i15e102.p.ssafy.io}\" \\\n+        -p broker_port:=\"${MQTT_BROKER_PORT:-8883}\" \\\n+        -p use_tls:=true \\\n+        -p ca_certs:=\"${MQTT_CA_CERTS:-/etc/ssl/certs/ca-certificates.crt}\" \\\n+        -p username:=\"${MQTT_USERNAME:-bomi-jetson}\" \\\n+        -p password:=\"$MQTT_PASSWORD\" \\\n+        -p waypoint_file:=\"$BOMI_WAYPOINTS\" \\\n+        -p approach_enabled:=false\n+}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/scripts/lib/navigation_runtime.sh",
+      "old_path": "robot/scripts/lib/navigation_runtime.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -127,7 +127,7 @@ text = open(path, encoding=\"utf-8\").read()\n block = (\"  # 실측 좌표. 재매핑하면 지도 좌표계가 바뀌어 무효가 된다.\\n\"\n          \"  - name: entrance\\n    x: %s\\n    y: %s\\n    yaw: %s\\n\" % (x, y, yaw))\n updated = re.sub(\n-    r\"(?:  #[^\\n]*\\n)*  - name: entrance\\n(?:    \\w+: [-0-9.]+\\n)+\",\n+    r\"(?:[ ]*#[^\\n]*\\n)*[ ]*- name: entrance\\n(?:[ ]+\\w+: [-0-9.]+\\n)+\",\n     block, text, count=1)\n if updated == text:\n     print(\"  ❌ room_waypoints.yaml 의 entrance 항목을 찾지 못했습니다\")\n@@ -188,7 +188,8 @@ for name, purpose in TARGETS.items():\n     # 앞에 붙은 주석 줄까지 함께 갈아끼운다. 남겨두면 옛 근거가 새 좌표\n     # 위에 붙어 다음 사람이 잘못된 설명을 읽는다.\n     updated = re.sub(\n-        r\"(?:  #[^\\n]*\\n)*  - name: \" + name + r\"\\n(?:    \\w+: [-0-9.]+\\n)+\",\n+        r\"(?:[ ]*#[^\\n]*\\n)*[ ]*- name: \" + name\n+        + r\"\\n(?:[ ]+\\w+: [-0-9.]+\\n)+\",\n         block,\n         text,\n         count=1,\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/scripts/bomi_map.sh",
+      "old_path": "robot/scripts/bomi_map.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -18,14 +18,4 @@ echo \"문 센서 MQTT 자동 이동 대기 중 (종료: Ctrl+C)\"\n # launch 파일에서 name:=mqtt_bridge 전역 remap을 사용하면 이 프로세스가 내부에서\n # 만드는 nav2_robot_driver까지 같은 이름으로 바뀐다. 직접 실행해 두 노드 이름과\n # rosout publisher를 분리한다.\n-ros2 run bridge mqtt_bridge --ros-args \\\n-    -p driver_type:=nav2 \\\n-    -p robot_id:=\"${ROBOT_ID:-bomi-AA001}\" \\\n-    -p broker_host:=\"${MQTT_BROKER_HOST:-i15e102.p.ssafy.io}\" \\\n-    -p broker_port:=\"${MQTT_BROKER_PORT:-8883}\" \\\n-    -p use_tls:=true \\\n-    -p ca_certs:=\"${MQTT_CA_CERTS:-/etc/ssl/certs/ca-certificates.crt}\" \\\n-    -p username:=\"${MQTT_USERNAME:-bomi-jetson}\" \\\n-    -p password:=\"$MQTT_PASSWORD\" \\\n-    -p waypoint_file:=\"$BOMI_WAYPOINTS\" \\\n-    -p approach_enabled:=false\n+bomi_run_mqtt_bridge\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/scripts/run-entrance-mqtt.sh",
+      "old_path": "robot/scripts/run-entrance-mqtt.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,79 @@\n+#!/usr/bin/env bash\n+# 문 센서 현관 이동부터 백엔드 START_CONVERSATION 음성 대화까지 함께 실행한다.\n+\n+set -euo pipefail\n+\n+HERE=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\n+# shellcheck source=lib/navigation_runtime.sh\n+source \"$HERE/lib/navigation_runtime.sh\"\n+\n+: \"${MQTT_PASSWORD:?먼저 MQTT_PASSWORD 환경변수를 설정하세요.}\"\n+\n+AI_CHAT_DIR=$(cd \"$HERE/../ai_chat\" && pwd)\n+AI_CHAT_PYTHON=${AI_CHAT_PYTHON:-$AI_CHAT_DIR/venv/bin/python}\n+AI_CHAT_ENV_FILE=${AI_CHAT_ENV_FILE:-$AI_CHAT_DIR/.env}\n+AI_CHAT_LOG=${AI_CHAT_LOG:-/tmp/bomi_ai_chat.log}\n+AI_CHAT_PID=\"\"\n+\n+homecoming_finish() {\n+    if [ -n \"$AI_CHAT_PID\" ]; then\n+        kill -INT \"$AI_CHAT_PID\" 2>/dev/null || true\n+        for _ in 1 2 3 4 5; do\n+            kill -0 \"$AI_CHAT_PID\" 2>/dev/null || break\n+            sleep 1\n+        done\n+        kill -TERM \"$AI_CHAT_PID\" 2>/dev/null || true\n+        wait \"$AI_CHAT_PID\" 2>/dev/null || true\n+    fi\n+    bomi_navigation_finish\n+}\n+\n+trap 'echo; echo \"종료하며 음성 대화와 로봇을 정지합니다.\"; homecoming_finish' EXIT\n+trap 'exit 130' INT TERM HUP\n+\n+if [ ! -x \"$AI_CHAT_PYTHON\" ]; then\n+    echo \"AI Chat 가상환경이 없습니다: $AI_CHAT_PYTHON\" >&2\n+    echo \"robot/ai_chat/README.md의 Jetson 설치 절차를 먼저 실행하세요.\" >&2\n+    exit 1\n+fi\n+if [ ! -f \"$AI_CHAT_ENV_FILE\" ]; then\n+    echo \"AI Chat 환경설정 파일이 없습니다: $AI_CHAT_ENV_FILE\" >&2\n+    echo \"robot/ai_chat/.env.example을 복사하고 API 키와 오디오 장치를 설정하세요.\" >&2\n+    exit 1\n+fi\n+\n+# dotenv는 이미 존재하는 환경변수를 덮지 않는다. 현관 시나리오 통합 시험에\n+# 반드시 필요한 MQTT 값만 현재 실행 환경에서 명시하고, API·오디오 값은 .env가\n+# 소유하게 한다.\n+export AI_CHAT_ENV_FILE\n+export MQTT_ENABLED=true\n+export MQTT_BROKER_URL=\"${MQTT_BROKER_URL:-mqtts://i15e102.p.ssafy.io:8883}\"\n+export MQTT_USERNAME=\"${MQTT_USERNAME:-bomi-jetson}\"\n+export ROBOT_DEVICE_ID=\"${ROBOT_DEVICE_ID:-bomi-AA001}\"\n+\n+echo \"[사전 검사] AI Chat 설정과 오디오 구성 확인\"\n+(\n+    cd \"$AI_CHAT_DIR\"\n+    \"$AI_CHAT_PYTHON\" -c \\\n+        'import paho.mqtt.client; from bomi_ai_chat.config import get_settings; s=get_settings(); s.validate_conversation(); s.validate_mqtt(); print(\"AI Chat 설정 및 MQTT 의존성 OK\")'\n+)\n+\n+bomi_navigation_start\n+\n+echo \"[AI] 음성 대화 런타임 시작: 로그 $AI_CHAT_LOG\"\n+(\n+    cd \"$AI_CHAT_DIR\"\n+    exec \"$AI_CHAT_PYTHON\" -m bomi_ai_chat -v\n+) >\"$AI_CHAT_LOG\" 2>&1 &\n+AI_CHAT_PID=$!\n+\n+sleep 5\n+if ! kill -0 \"$AI_CHAT_PID\" 2>/dev/null; then\n+    echo \"AI Chat이 시작 직후 종료됐습니다:\" >&2\n+    tail -80 \"$AI_CHAT_LOG\" >&2 || true\n+    exit 1\n+fi\n+\n+echo \"현관 이동 및 음성 대화 대기 중 (종료: Ctrl+C)\"\n+echo \"AI 로그 확인: tail -f $AI_CHAT_LOG\"\n+bomi_run_mqtt_bridge\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/scripts/run-homecoming-voice.sh",
+      "old_path": "robot/scripts/run-homecoming-voice.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "ae931be5b105d65ae93237609930e5587b022cbb",
+  "id": 2144732,
+  "merge_request_id": 927300,
+  "patch_id_sha": "f390a040e86e83568f91eb14a8d4a8b99f4fd343",
+  "real_size": "9",
+  "start_commit_sha": "3ff44e3710d78b2dd93fb144637adf39bc0217cc",
+  "state": "collected"
+}

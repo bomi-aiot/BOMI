@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T14:09:18.000+09:00",
+    "committed_date": "2026-07-20T14:09:18.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T14:09:18.000+09:00",
+    "extended_trailers": {},
+    "id": "627a8d7eb3263ee42527709350318cd3f916ba23",
+    "message": "feat: [S15P11E102-56] Backend Docker 컨테이너 구성\n",
+    "parent_ids": [
+      "91670dfe77a058b55f628901fed21a19bcaf5f8c"
+    ],
+    "short_id": "627a8d7e",
+    "title": "feat: [S15P11E102-56] Backend Docker 컨테이너 구성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/627a8d7eb3263ee42527709350318cd3f916ba23"
+  }
+]

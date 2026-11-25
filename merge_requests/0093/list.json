@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T12:31:19.152+09:00",
+  "description": "## 📌 작업 내용\n\n- 단발 실행과 반복 대화를 모두 지원하고, 한 단계의 실패가 전체 프로세스를 종료하지 않도록 대화 파이프라인을 개선했습니다.\n- 응답 텍스트·실패 단계·음성 재생 여부·처리시간을 결과로 보존하고 오디오 예외 경로의 장치 해제를 보장했습니다.\n\n## 🔍 주요 변경 사항\n\n- `ConversationResult`로 사용자 입력, 응답 텍스트, 실패 단계, 재생 여부, 처리시간을 반환하고 로그에 남깁니다.\n- 캡처·STT·라우팅·날씨·의료·LLM 실패를 단계별 고정 사용자 문구로 변환하며, 빈 STT 결과는 라우팅이나 LLM 호출 없이 다시 말해달라고 안내합니다.\n- TTS 또는 스피커 재생이 실패해도 생성된 텍스트를 먼저 출력하고 결과 객체에 보존합니다.\n- 기본 반복 실행 `run()`과 단발 실행 `--once`를 추가하고, 실패한 차례 뒤에도 다음 입력을 받을 수 있게 했습니다.\n- 임베딩 기반 의료 라우터를 실제 판별 시점까지 지연 로딩해 CLI 도움말과 설정 검증이 무거운 런타임에 의존하지 않게 했습니다.\n- 마이크 시작·읽기·중지 예외에도 스트림을 닫고, 스피커 재생 성공·실패 모두에서 `sd.stop()`을 호출합니다.\n- 파이프라인, CLI, 오디오 수명주기 회귀 테스트를 추가했습니다.\n\n## 🧪 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [x] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인\n- `python -m pytest`: 106 passed\n- `python -m ruff check .`: passed\n- AST parse: 59 files passed\n- `pip install -e . --no-deps --no-build-isolation` 및 editable import: passed\n- `python -m bomi_ai_chat --help`: passed\n- 필수 설정 누락 `--once` 진입점 fail-fast: passed\n\n## 📷 스크린샷\n\n- UI 변경 없음\n\n## ✅ 리뷰 요청 사항\n\n- 각 단계의 예외가 사용자용 문구로 변환되고 반복 루프가 다음 차례로 복구되는지 확인 부탁드립니다.\n- 단발 실행 실패 시 종료 코드 1, 성공 시 0을 반환하는 동작이 운영 방식에 적합한지 확인 부탁드립니다.\n- 마이크 시작·읽기 실패와 스피커 재생 실패에서 자원 해제가 보장되는지 확인 부탁드립니다.\n\n## 📝 참고 사항\n\n- 변경 범위는 `robot/ai_chat` 내부이며 backend, DB schema, ROS, MQTT는 변경하지 않았습니다.\n- 실제 RTZR, Gemini, Typecast, 기상청, EC2 PostgreSQL, 마이크·스피커는 실행하지 않았습니다.\n- 기본 실행은 Ctrl+C까지 반복하며, 기존 단발 동작은 `--once`로 사용할 수 있습니다.\n- 장치·sample rate·무음 기준 설정화와 `RobotAudioInput/Output` 구현은 후속 S15P11E102-185 범위입니다.\n- README 및 운영 절차 정리는 S15P11E102-186 범위입니다.\n\nCloses S15P11E102-184",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 913873,
+  "iid": 93,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "f6db34f44c97505f982d6f31bac72799a0d141b3",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T12:41:43.492+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-30T12:31:20.540+09:00",
+  "project_id": 1373900,
+  "reference": "!93",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!93",
+    "relative": "!93",
+    "short": "!93"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "sha": "a083a0476b53897ea2e250e7958a4aa03b69f8cc",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-184-ai-chat-대화-파이프라인-및-오디오-자원-개선",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "be83511d06f800b11a074a4582b7ee2efcf2234b",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](AI Chat) S15P11E102-184 대화 파이프라인 및 오디오 자원 개선",
+  "updated_at": "2026-07-30T12:41:43.730+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/93",
+  "work_in_progress": false
+}

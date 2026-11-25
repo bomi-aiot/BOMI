@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-01T16:24:49.000+09:00",
+    "committed_date": "2026-08-01T16:24:49.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-01T16:24:49.000+09:00",
+    "extended_trailers": {},
+    "id": "c2e58511a4dd41d16fddfe31d3472133601f8105",
+    "message": "feat: 확인요청 API 구현 (목록/처리/되돌리기)\n\n- GET /api/v1/confirmation-requests 대기 목록\n- POST /{id}/resolve CONFIRM/EDIT/REJECT/REASK + materialize(memory/care_record)\n- POST /{id}/undo 생성물 롤백 + 상태 복원(인메모리 스냅샷)\n\nS15P11E102-221\n",
+    "parent_ids": [
+      "dac071fee5e8ade49cba12be0864a5874043043d"
+    ],
+    "short_id": "c2e58511",
+    "title": "feat: 확인요청 API 구현 (목록/처리/되돌리기)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c2e58511a4dd41d16fddfe31d3472133601f8105"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-01T16:06:50.000+09:00",
+    "committed_date": "2026-08-01T16:06:50.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-01T16:06:50.000+09:00",
+    "extended_trailers": {},
+    "id": "dac071fee5e8ade49cba12be0864a5874043043d",
+    "message": "feat: 가디언 대시보드 API 구현 (GET /api/v1/guardian/dashboard)\n\n- 로봇/일정/복약/확인요청/최근기억 집계 서비스\n- fact/web 공유 계층(FactCandidateDto/문구생성/매퍼)\n- 리포지토리 조회 메서드 추가\n\nS15P11E102-221\n",
+    "parent_ids": [
+      "5d59e70155a2d35dcbe5097a3754cf3443629791"
+    ],
+    "short_id": "dac071fe",
+    "title": "feat: 가디언 대시보드 API 구현 (GET /api/v1/guardian/dashboard)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dac071fee5e8ade49cba12be0864a5874043043d"
+  }
+]

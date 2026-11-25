@@ -1,0 +1,52 @@
+{
+  "base_commit_sha": "106b715a2964fa66a29d9aa5f11c7e2778257369",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T16:39:09.000+09:00",
+      "committed_date": "2026-08-04T17:19:45.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T17:19:45.000+09:00",
+      "extended_trailers": {},
+      "id": "5fda069d09c3b75ee02bf98b801c49f34a8e7be3",
+      "message": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번\n\nclassify_intent는 \"근처 병원 어디야\", \"오늘 서울 날씨 어때\"를 이미 info로\n정확히 분류하지만, handle_info는 조회 능력이 없어 근거 없는 생성 한 번으로\n끝났다. medical_flow.handle_medical_query를 handle_info 안에서 그대로 부르면\n핸들러가 직접 I/O를 하게 되어 §23을 깨고, 생성 호출 예산(§16)도 흔들린다.\n\n조회를 context_read로 올리고 결과를 ctx[\"documents\"]에 담아, 이미 info\n인텐트에서 \"참고 자료\"로 렌더하는 prompts/builder.py 슬롯을 그대로 쓴다.\nhandle_info는 여전히 _generate() 한 번만 부르는 얇은 핸들러로 남는다.\n\n반응형 턴은 context_read 시점에 아직 intent가 없어(classify_intent가 다음\n노드), 정서·일정 표지만 먼저 거르고 의료 힌트 표지(병원·약국·진료과·상비약\n브랜드명)가 있을 때만 라우터를 부르는 사전 판정을 별도로 둔다. 이 판정 결과는\nstate[\"is_medical_query\"]에 남겨 classify_intent가 재사용하게 하고,\ncontext_read 자신은 그 값을 '읽지' 않는다 — 매 턴 가장 먼저 도는 노드라 그\n시점의 값은 지난 턴이 남긴 낡은 값이기 때문이다.\n\n도시 추출은 pipeline.py(legacy)에서 weather/client.py로 옮겨 두 경로가\n같은 구현을 공유한다. 조회 실패(API 에러 등)는 지어내지 말고 확인이 어렵다고\n답하거나 되물으라는 지시를 \"참고 자료\"로 남긴다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "8219ba8452cb3797f4f62b19d6c566ebca7bfd5e"
+      ],
+      "short_id": "5fda069d",
+      "title": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5fda069d09c3b75ee02bf98b801c49f34a8e7be3"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T16:38:45.000+09:00",
+      "committed_date": "2026-08-04T16:38:45.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T16:38:45.000+09:00",
+      "extended_trailers": {},
+      "id": "8219ba8452cb3797f4f62b19d6c566ebca7bfd5e",
+      "message": "[AI](test) S15P11E102-319 오디오 대역의 capture 시그니처를 맞춘다 — 전체 스위트 무한 대기를 막는다\n\nbootstrap.py(298)가 capture(onset_timeout_seconds=...)로 호출하도록 바뀐 뒤,\ntest_bootstrap.py의 ScriptedAudioIn/내부 대역은 그 인자를 받지 않아 매 호출이\nTypeError로 죽었다. 파이프라인이 그 실패를 삼키고 루프를 계속 돌아\n전체 테스트 스위트가 무한 대기에 빠졌다(299가 고친 것과 같은 결함 패턴).\n311 작업 중 회귀 스위트를 돌리다 발견했으며, 311의 범위와는 무관하다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "106b715a2964fa66a29d9aa5f11c7e2778257369"
+      ],
+      "short_id": "8219ba84",
+      "title": "[AI](test) S15P11E102-319 오디오 대역의 capture 시그니처를 맞춘다 — 전체 스위트 무한 대기를 막는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8219ba8452cb3797f4f62b19d6c566ebca7bfd5e"
+    }
+  ],
+  "created_at": "2026-08-04T21:04:59.411+09:00",
+  "diffs": [],
+  "head_commit_sha": "5fda069d09c3b75ee02bf98b801c49f34a8e7be3",
+  "id": 2129336,
+  "merge_request_id": 921883,
+  "patch_id_sha": "3a44ff16d10a27abfbc0cc5b6e4270d58e386fca",
+  "real_size": "9",
+  "start_commit_sha": "3d5532a34284f8cd95dce4977182f9224bdbbb41",
+  "state": "without_files"
+}

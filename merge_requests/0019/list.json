@@ -1,0 +1,93 @@
+{
+  "assignee": null,
+  "assignees": [],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-21T15:12:11.352+09:00",
+  "description": "배포 서버에서 Swagger 문서를 확인할 수 있도록 application.yml을 수정했습니다.\n\nCloses S15P11E102-63",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 906727,
+  "iid": 19,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::be"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "b48b3e78c0a67ef690ab0479f09fb7ee85d22fa0",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-21T15:12:16.543+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-21T15:12:14.510+09:00",
+  "project_id": 1373900,
+  "reference": "!19",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!19",
+    "relative": "!19",
+    "short": "!19"
+  },
+  "reviewers": [],
+  "sha": "5391dfe9df33e0d9c99a546b94ef9a7ff318a81d",
+  "should_remove_source_branch": true,
+  "source_branch": "be/docs/S15P11E102-63-homecoming-contracts",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "6f0a70e7a30c465c3ce94888cc74bab197affabb",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "main",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE] S15P11E102-63 Swagger 연동을 위한 application.yml 수정",
+  "updated_at": "2026-07-21T15:12:21.017+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/19",
+  "work_in_progress": false
+}

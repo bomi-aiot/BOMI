@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "1",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T14:03:57.484+09:00",
+  "description": "## 📌 작업 내용\n\n**be-develop 의 백엔드 테스트가 지금도 전부 빨간 상태입니다. 이 MR 이 그 마지막 한 조각을 치웁니다.**\n\n`S15P11E102-333` 이 `V9__add_ai_conversation_runtime.sql` 을 `V14` 로 옮기는 수정을 했는데, **새 파일을 추가만 하고 원래 V9 파일을 삭제하지 않았습니다.** 그래서 지금 저장소에는 세 파일이 있습니다.\n\n```\nV9__add_ai_conversation_runtime.sql     ← 지워졌어야 할 원본\nV9__add_app_user_birth_date.sql         ← 259 의 것\nV14__add_ai_conversation_runtime.sql    ← 333 이 새로 만든 것\n```\n\nV9 를 여전히 두 파일이 점유하므로 Flyway 는 계속 기동을 거부합니다 — `Found more than one migration with version 9`. 스프링 컨텍스트가 안 떠서 통합 테스트가 전부 실패합니다.\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 |\n| --- | --- |\n| `V9__add_ai_conversation_runtime.sql` | **삭제** (44줄 제거, 그 외 변경 없음) |\n\n내용은 `V14__add_ai_conversation_runtime.sql` 에 그대로 살아 있습니다 — 333 이 \"왜 V14 인가\"를 설명하는 주석까지 붙여 두었습니다. 이 MR 은 남은 중복본만 치웁니다.\n\n`FlywayMigrationValidationTest` 의 기대 목록(`\"1\"~\"14\"`)도 333 이 이미 복구해 두었으므로 건드리지 않습니다.\n\n## 🧪 테스트 내용\n\n```\ncd backend\n./gradlew.bat test\nBUILD SUCCESSFUL in 4m 1s\n```\n\nXML 리포트 집계: **406 tests, 0 failures, 0 errors, 0 skipped**\n\n수정 전(현재 be-develop): `401 tests, 130 failures` — 전부 `Failed to load ApplicationContext` → `Found more than one migration with version 9`.\n\n## 📷 스크린샷\n\n해당 없음 (마이그레이션 중복 파일 삭제).\n\n## ✅ 리뷰 요청 사항\n\n- **S15P11E102-333 담당자 확인 부탁드립니다.** 의도가 \"V9 → V14 로 이동\"이었다면 이 삭제가 그 작업의 마무리입니다. 혹시 원본을 의도적으로 남기신 것이라면 알려주세요.\n- 로컬/개발 DB 에 V9 를 이미 적용해 두신 분이 있다면 `flyway repair` 가 필요할 수 있습니다.\n\n## 📝 참고 사항\n\n- **이 MR 이 be-develop 대상 다른 MR 보다 먼저 머지되어야 합니다.** 그전까지는 어떤 MR 도 CI 가 초록이 될 수 없습니다.\n- 후속: `S15P11E102-253-be-상위동의`(!213) 가 이 브랜치 위에 쌓여 있습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "7ddf5bd3b9c05825438a075b73a1380d489e1490",
+    "head_sha": "28f74a1eb29e003f52fd38dd536518a96f0a7f0a",
+    "start_sha": "7ddf5bd3b9c05825438a075b73a1380d489e1490"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 922990,
+  "iid": 212,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "3366d8e525546312a8bf73ca7109c904ef851ced",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T14:20:46.305+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T14:03:58.328+09:00",
+  "project_id": 1373900,
+  "reference": "!212",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!212",
+    "relative": "!212",
+    "short": "!212"
+  },
+  "reviewers": [],
+  "sha": "28f74a1eb29e003f52fd38dd536518a96f0a7f0a",
+  "should_remove_source_branch": false,
+  "source_branch": "S15P11E102-330-be-마이그레이션번호충돌",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](schema) S15P11E102-330 V9 중복본을 마저 지운다 — 333 이 V14 를 만들었지만 원본을 남겨 뒀다",
+  "updated_at": "2026-08-06T04:03:54.778+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/212",
+  "work_in_progress": false
+}

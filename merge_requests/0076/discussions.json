@@ -1,0 +1,609 @@
+[
+  {
+    "id": "308c9434a355a00e16903a25e848a97be923c084",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "requested review from @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T10:37:25.870+09:00",
+        "id": 2684722,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T10:37:25.874+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "304f8be3f09792e51f4bc5d8680ee9aab7cfd87d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "assigned to @dyftjr0860",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T10:37:25.893+09:00",
+        "id": 2684723,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T10:37:25.918+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "315bedfbce8aeeb2c3e742c9e22ffed5543e01d8",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T10:38:56.556+09:00",
+        "id": 2684738,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T10:38:56.559+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "18053c11fe7c0604c6134f5b4ed3d5991612e0c2",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "added 1 commit\n\n<ul><li>e183db48 - fix(robot): [S15P11E102-144] LiDAR 설정 파일 Git 추적 예외 추가</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/76/diffs?diff_id=2095217&start_sha=c0dd679bea5c813e941914b42a2d1d986eeb05af)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T11:35:57.207+09:00",
+        "id": 2685132,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T11:35:57.211+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "2d0bfbaa3e1c2c36e7a94cbe5a9ed1de98d827c6",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "지금 포트가 /dev/ttyUSB0으로 고정돼 있는데요, 이건 나중에 재현 어려운 문제로 이어질 수 있어서 짚어둡니다.\n\n리눅스는 USB 시리얼 장치를 꽂힌 순서대로 ttyUSB0, ttyUSB1... 이렇게 번호를 붙입니다. 즉 이 이름은 장치 고유값이 아니라 그때그때 바뀔 수 있는 임시 이름이에요. 지금은 LiDAR만 꽂혀 있어서 항상 ttyUSB0으로 잡히지만, 앞으로 로봇에 다른 USB 시리얼 장치(모터 컨트롤러, 추가 센서 등)를 붙이고 그게 부팅 시 LiDAR보다 먼저 인식되면, LiDAR가 ttyUSB1로 밀려서 드라이버가 못 붙습니다. 게다가 이 순서는 부팅마다 바뀔 수 있어서 \"어제는 됐는데 오늘은 안 됨\" 같은 디버깅하기 까다로운 증상으로 나타나요.\n\n해결책은 udev 룰로 LiDAR의 고유 ID(VID:PID)를 기준으로 항상 같은 이름(/dev/ydlidar)을 붙여주는 겁니다. 그러면 USB를 어떤 순서로 꽂든 그 이름은 항상 LiDAR만 가리켜요.\n\n당장 급한 문제는 아니라서(지금은 LiDAR 단독이라 잘 동작함) 우선순위는 낮지만, 어차피 팀원별로 드라이버를 직접 설치하는 구조니까 이미 관련 내용 알아보면 나중에 다들 편해질 거 같습니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-28T12:13:51.986+09:00",
+        "id": 2685246,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "aafbce3a141908963e5554767a2f2f6228bc5590",
+          "head_sha": "ff269bbdeafc84c62cd4ecbeb0d9f970466975dd",
+          "line_range": {
+            "end": {
+              "line_code": "14d55c4028256ee3c047d37c934629692019383f_0_3",
+              "new_line": 3,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "14d55c4028256ee3c047d37c934629692019383f_0_3",
+              "new_line": 3,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 19,
+          "new_path": "robot/ros2_ws/src/bomi_lidar/config/x4_pro.yaml",
+          "old_line": null,
+          "old_path": "robot/ros2_ws/src/bomi_lidar/config/x4_pro.yaml",
+          "position_type": "text",
+          "start_sha": "aafbce3a141908963e5554767a2f2f6228bc5590"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-28T15:10:05.514+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-28T15:10:05.514+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "f6982897765dc1b6e84c43f8d30c94f26135b1e2",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "전부 0은 임시라고 주석에 명시했으니 OK. 실측 후 그 값만 바꾸면됩니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-28T12:13:52.245+09:00",
+        "id": 2685247,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "aafbce3a141908963e5554767a2f2f6228bc5590",
+          "head_sha": "ff269bbdeafc84c62cd4ecbeb0d9f970466975dd",
+          "line_range": {
+            "end": {
+              "line_code": "5d4e5f10c776d9793b6e0c1727a47faa0254b84d_0_35",
+              "new_line": 35,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "5d4e5f10c776d9793b6e0c1727a47faa0254b84d_0_35",
+              "new_line": 35,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 62,
+          "new_path": "robot/ros2_ws/src/bomi_lidar/launch/x4_pro.launch.py",
+          "old_line": null,
+          "old_path": "robot/ros2_ws/src/bomi_lidar/launch/x4_pro.launch.py",
+          "position_type": "text",
+          "start_sha": "aafbce3a141908963e5554767a2f2f6228bc5590"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-28T15:10:21.869+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-28T15:10:21.869+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "7010a5c0987d7586a3a92e015c919ac64470bd79",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "`baudrate: 128000`, `sample_rate: 5`, `range_max: 12.0` 같은 값들이 \"왜 이 값인지\"가 코드만 보면 안 보여요. yaml 상단에 `# X4-PRO 데이터시트 기준 (128000 고정)` 같은 짧은 주석이나, 노션 링크를 달아두면 나중에 값 바꿀 때 판단 근거가 됩니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-28T12:13:52.360+09:00",
+        "id": 2685248,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "aafbce3a141908963e5554767a2f2f6228bc5590",
+          "head_sha": "ff269bbdeafc84c62cd4ecbeb0d9f970466975dd",
+          "line_range": {
+            "end": {
+              "line_code": "14d55c4028256ee3c047d37c934629692019383f_0_6",
+              "new_line": 6,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "14d55c4028256ee3c047d37c934629692019383f_0_6",
+              "new_line": 6,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 22,
+          "new_path": "robot/ros2_ws/src/bomi_lidar/config/x4_pro.yaml",
+          "old_line": null,
+          "old_path": "robot/ros2_ws/src/bomi_lidar/config/x4_pro.yaml",
+          "position_type": "text",
+          "start_sha": "aafbce3a141908963e5554767a2f2f6228bc5590"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-28T15:10:06.915+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-28T15:10:06.915+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "c8c0b600bc0415603f1fc7d4ddc65b945533dac5",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T12:14:04.583+09:00",
+        "id": 2685249,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T12:14:04.753+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "1b145c3faf57a36208f2fafe62c39a0b1e6948f7",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "added 1 commit\n\n<ul><li>31876450 - fix(robot): [S15P11E102-144] 빈 RViz 디렉터리 설치 대상 제외</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/76/diffs?diff_id=2095309&start_sha=e183db48c4be874f912175f39f654b26713f10a1)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T12:15:38.589+09:00",
+        "id": 2685253,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T12:15:38.596+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "0cd5d8b30d37d6a714e2f54303a66fe521ae80f3",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "added 1 commit\n\n<ul><li>ff269bbd - fix(robot): [S15P11E102-144] LiDAR 포트 설정 변경 가능하도록 개선</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/76/diffs?diff_id=2095646&start_sha=318764500f822291a69ecbdb2e5f206c3f980aca)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T13:24:25.243+09:00",
+        "id": 2685635,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T13:24:25.246+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "3745d8d3761d8a318398b7861b948b35517562d6",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "확인했습니다",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T15:09:46.638+09:00",
+        "id": 2686517,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-28T15:09:46.638+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "7f88eb4d2b96c1d69485eca36d84f7d77c8e0445",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T15:09:46.797+09:00",
+        "id": 2686518,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T15:09:46.809+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "50c8eb56a0ccd7b13eb345a9a3a236cd54b96668",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "resolved all threads",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T15:10:21.890+09:00",
+        "id": 2686529,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T15:10:21.894+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "74e722e3016b7c15cf459c487e944a6403632880",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "mentioned in commit 6e963d359cf5d534dc5e9482af96c75fd0d46563",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T15:10:25.794+09:00",
+        "id": 2686530,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 910056,
+        "noteable_iid": 76,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T15:10:25.805+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

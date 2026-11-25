@@ -1,0 +1,20 @@
+{
+  "approved": true,
+  "approved_by": [
+    {
+      "approved_at": "2026-07-23T12:23:05.885+09:00",
+      "user": {
+        "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+        "id": 30856,
+        "locked": false,
+        "name": "강현",
+        "public_email": null,
+        "state": "active",
+        "username": "khyeon.dev",
+        "web_url": "https://lab.ssafy.com/khyeon.dev"
+      }
+    }
+  ],
+  "user_can_approve": true,
+  "user_has_approved": false
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-07-23T14:43:54.000+09:00",
+    "committed_date": "2026-07-23T14:43:54.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-07-23T14:43:54.000+09:00",
+    "extended_trailers": {},
+    "id": "fd33fba253ab208bf47febbd8714e1668ae1a323",
+    "message": "docs(robot): [S15P11E102-77] README에 turtlesim 키보드 제어 방법 정리\n",
+    "parent_ids": [
+      "7d49acd37328911e08ad8f7c9331f4d6e0aad406"
+    ],
+    "short_id": "fd33fba2",
+    "title": "docs(robot): [S15P11E102-77] README에 turtlesim 키보드 제어 방법 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fd33fba253ab208bf47febbd8714e1668ae1a323"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-07-23T14:26:09.000+09:00",
+    "committed_date": "2026-07-23T14:26:09.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-07-23T14:26:09.000+09:00",
+    "extended_trailers": {},
+    "id": "7d49acd37328911e08ad8f7c9331f4d6e0aad406",
+    "message": "docs(robot): [S15P11E102-77] 로봇 작업 및 하드웨어 제어 지침 추가\n",
+    "parent_ids": [
+      "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1"
+    ],
+    "short_id": "7d49acd3",
+    "title": "docs(robot): [S15P11E102-77] 로봇 작업 및 하드웨어 제어 지침 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7d49acd37328911e08ad8f7c9331f4d6e0aad406"
+  }
+]

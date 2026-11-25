@@ -1,0 +1,90 @@
+{
+  "base_commit_sha": "2ed15ff096077fd0c50f23201dda0623a8577549",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T08:21:50.000+09:00",
+      "committed_date": "2026-08-05T08:21:50.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T08:21:50.000+09:00",
+      "extended_trailers": {},
+      "id": "bb78be8d93de7a048f27d3230690a6019423cf0f",
+      "message": "[BE](jobs) S15P11E102-254 대화 요약 생성 — 대화를 끝맺고, 요약을 써서, 다음 대화에 되먹인다\n\n대화가 언제 끝났는지 서버가 판단하지 않아 모든 대화가 영원히 OPEN으로 남고,\nconversation_summary 테이블은 자리만 있고 채우는 코드가 없던 문제를 닫는다.\n\n- ConversationLifecycleService: 유휴시간(기본 30분) 기준으로 대화 경계를 판단한다.\n  openOrContinue는 매 턴, closeIdleConversations는 스윕이 부른다. 발화 유무로\n  COMPLETED/CANCELLED를 가르고, 재종료 호출은 첫 판정을 덮어쓰지 않는다.\n- POST /api/v1/robot/conversation-events/{id}/end: 로봇이 이미 내린 종료 판단을\n  서버에 반영하는 새 엔드포인트.\n- ConversationSummaryService + com.ssafy.bomi.llm 패키지(GeminiTextGenerator):\n  백엔드 최초의 생성형 LLM 클라이언트로 닫힌 대화를 요약한다. UpstageEmbeddingClient/\n  EmbeddingProperties와 같은 관례(기본 꺼짐, 빈 apiKey면 비활성, 실행당 처리 상한,\n  기동 시 상태 로그, LLM 호출은 트랜잭션 밖)를 따른다. LLM 실패는 개별 대화만\n  건너뛰고 배치를 막지 않으며, 대화의 닫힘 상태는 건드리지 않는다.\n- conversation.sealed (V12): \"우리끼리 얘기\"로 봉인된 대화는 요약 대상에서 제외한다\n  (CLAUDE.md §9 T4). ConversationContextService.assemble은 보호자 요청에 원문\n  발화·요약을 절대 싣지 않는다. DashboardService에서 요약 노출을 제거한다.\n- SchedulingConfig 기반 위에 ConversationLifecycleSweeper/ConversationSummaryScheduler\n  두 스케줄만 얹는다 — 새 스케줄링 인프라는 만들지 않는다.\n- application.yml/compose.prod.yml/.env.example에 bomi.llm·\n  bomi.conversation-lifecycle 환경변수 배선을 추가한다(S15P11E102-218이 겪은\n  \"키만 넘기고 ENABLED를 안 넘겨 조용히 꺼진 채로 뜨는\" 실패를\n  ComposeEnvironmentPassthroughTest로 미리 막는다).\n- 테스트: ConversationLifecycleServiceTest, ConversationSummaryServiceTest,\n  RobotConversationControllerTest, LlmPropertiesTest, GeminiTextGeneratorTest 신설.\n  ConversationContextServiceTest에 보호자 원문 비노출 검증을 추가.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "94ccb88058ad40bb26c8abaa05b0805aa9924c6a"
+      ],
+      "short_id": "bb78be8d",
+      "title": "[BE](jobs) S15P11E102-254 대화 요약 생성 — 대화를 끝맺고, 요약을 써서, 다음 대화에 되먹인다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bb78be8d93de7a048f27d3230690a6019423cf0f"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T05:09:03.000+09:00",
+      "committed_date": "2026-08-05T05:09:03.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T05:09:03.000+09:00",
+      "extended_trailers": {},
+      "id": "94ccb88058ad40bb26c8abaa05b0805aa9924c6a",
+      "message": "[BE](memory) S15P11E102-255 대화 사실 후보 제출 엔드포인트를 만든다 — 자유 대화가 기억으로 남는 첫 통로\n\n로봇이 자유 대화에서 추출한 사실을 fact_candidate 큐에 쌓는 POST\n/api/v1/robot/fact-candidates 를 추가한다. 기존\nFactCandidate.fromConversationMessage 팩토리를 재사용하고,\nconversationId 가 요청한 seniorId 것이 맞는지, sourceMessageId 가 그\nconversationId 에 속하는지 검증해 다른 어르신의 발화가 섞여 들어가는\n것을 막는다. 위험도 분류·동의 확인·중복 억제는 이 티켓의 다른 절반\n(자동 저장/확인 대기 분기) 몫으로 남겨둔다.\n",
+      "parent_ids": [
+        "c0153e63626732e32c8ef258cf29b9780f3b58a9"
+      ],
+      "short_id": "94ccb880",
+      "title": "[BE](memory) S15P11E102-255 대화 사실 후보 제출 엔드포인트를 만든다 — 자유 대화가 기억으로 남는 첫 통로",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/94ccb88058ad40bb26c8abaa05b0805aa9924c6a"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T04:53:47.000+09:00",
+      "committed_date": "2026-08-05T04:53:47.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T04:53:47.000+09:00",
+      "extended_trailers": {},
+      "id": "c0153e63626732e32c8ef258cf29b9780f3b58a9",
+      "message": "[BE](memory) S15P11E102-262 회상 씨앗을 심고 반복·유출 결함을 먼저 닫는다 — 재료가 없던 회상이 이제는 있고, 있어도 새지 않는다\n\nrecencyWeight 가 lastUsedAt 을 가점에 섞어 방금 쓴 기억을 오히려 더 잘\n뽑히게 만들던 결함을 고쳐 usagePenaltyWeight 로 분리하고, selectMemories\n가 markUsed() 를 벌크로 호출하게 했다. DashboardService 의 memory 조회에\nfindRetrievable 과 같은 가시성 필터를 추가해 PRIVATE 기억이 보호자 화면에\n새던 경로를 막았다. 온보딩 질문 세트에 회상 씨앗 4문항(고향·예전 직업·\n좋아하는 음식·노래)을 추가하고 김순자 시드에 대응 데이터를 심었다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9"
+      ],
+      "short_id": "c0153e63",
+      "title": "[BE](memory) S15P11E102-262 회상 씨앗을 심고 반복·유출 결함을 먼저 닫는다 — 재료가 없던 회상이 이제는 있고, 있어도 새지 않는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c0153e63626732e32c8ef258cf29b9780f3b58a9"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T04:22:17.000+09:00",
+      "committed_date": "2026-08-05T04:22:17.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T04:22:17.000+09:00",
+      "extended_trailers": {},
+      "id": "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9",
+      "message": "[BE](api) S15P11E102-258 온보딩·재질의 확정 답변을 memory·care_record 로 실체화한다 — 확인됐다는 표시만 남기고 값이 증발하던 결함을 닫는다\n\nconfirmAndMaterialize 로직을 FactMaterializer 공용 컴포넌트로 추출해 가디언웹·\n온보딩·재질의 세 경로가 모두 같은 곳에서 memory/care_record 행을 쓰고\ncandidate.materialize(savedRowId) 까지 연결하도록 통일한다. care_record\n분기에서 attachSources 호출이 빠져 source_candidate_id 가 채워지지 않던\n결함도 함께 고친다 — 이 값이 비면 같은 candidate 가 두 번 실체화되어도\nUNIQUE 제약이 막아주지 못한다.\n",
+      "parent_ids": [
+        "2ed15ff096077fd0c50f23201dda0623a8577549"
+      ],
+      "short_id": "17ba6b61",
+      "title": "[BE](api) S15P11E102-258 온보딩·재질의 확정 답변을 memory·care_record 로 실체화한다 — 확인됐다는 표시만 남기고 값이 증발하던 결함을 닫는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/17ba6b6121cfc83e7c5e451da98ef6f418ade3a9"
+    }
+  ],
+  "created_at": "2026-08-05T09:07:18.996+09:00",
+  "diffs": [],
+  "head_commit_sha": "bb78be8d93de7a048f27d3230690a6019423cf0f",
+  "id": 2130504,
+  "merge_request_id": 922271,
+  "patch_id_sha": "09b801d25f7257c6ca3ce80ae581a3263a8a9a1b",
+  "real_size": "51",
+  "start_commit_sha": "34721888ec12bc323a06e0e87cc7a9e94a60d222",
+  "state": "without_files"
+}

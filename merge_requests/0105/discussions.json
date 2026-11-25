@@ -1,0 +1,177 @@
+[
+  {
+    "id": "4d6d69708e5a72f72ab3656a21e5a1cf70412e94",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "requested review from @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T14:26:55.826+09:00",
+        "id": 2703939,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916326,
+        "noteable_iid": 105,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T14:26:55.831+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e9c8d8ab9613a00d9932c2bd0ad96c02b91f031a",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "assigned to @sherry107",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T14:26:55.845+09:00",
+        "id": 2703940,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916326,
+        "noteable_iid": 105,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T14:26:55.853+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "c15cf9ddcc2c0f7fbf532f3ebfb5cd707e530c92",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "added 1 commit\n\n<ul><li>9ad5d2f1 - feat(ai): 4mic beamforming + weather intent + medical examples (ported to bomi_ai_chat)</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/105/diffs?diff_id=2112728&start_sha=304bb87c1b658d801548455c8fabc9985f3e9f48)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T14:32:22.782+09:00",
+        "id": 2703994,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916326,
+        "noteable_iid": 105,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T14:32:22.805+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "4f847785909ee7a6a90db9519f240308c05ff446",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "added 15 commits\n\n<ul><li>9ad5d2f1...e96a7015 - 14 commits from branch <code>ai-develop</code></li><li>06512544 - feat(ai): 4mic beamforming + weather intent + medical examples (ported to bomi_ai_chat)</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/105/diffs?diff_id=2112782&start_sha=9ad5d2f18ce19cff3cb34c3b3a15daaf2b0cf87e)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T14:36:55.790+09:00",
+        "id": 2704049,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916326,
+        "noteable_iid": 105,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T14:36:55.793+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f453a63190c2c3511757af78f66d65dfe3fe2654",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "mentioned in commit 7e94b06ebebb5a5edc5981165dd57527d0838cdc",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T14:37:08.189+09:00",
+        "id": 2704052,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916326,
+        "noteable_iid": 105,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T14:37:08.194+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-10T04:13:12.246+09:00",
+  "description": "\n## :pushpin: 작업 내용\n\n2026-08-09\\~10 실기 리허설에서 나온 문제들을 모아서 고쳤습니다.\n\n* 문을 열기 49초 전에 감지된 \"보미야\"로 로봇이 전방위 회전 탐색을 돌아 오작동으로 보였습니다. 현관 이벤트 전의 웨이크워드는 오검출로 보고 막습니다.\n* 좌표 이동이 계획 경로에서 빗겨 나갔습니다. `pico_driver` 가 좌우 바퀴 속도를 **각각 따로** 잘라내고 있어서, 잘리는 순간 좌우 비율이 바뀌고 곡률이 명령과 달라진 것이 원인이었습니다. 주행 28초 동안 259회 잘렸습니다.\n* 현관 접근이 무뚝뚝해서 좌우로 기울며 다가가도록 경유점을 넣었고, LCD 를 표정 대신 상태 문구·진행 표시로 바꿨습니다.\n\n## :mag: 주요 변경 사항\n\n* 변경 사항 1\n* 변경 사항 2\n\n## :test_tube: 테스트 내용\n\n* 로컬 테스트 완료\n* 기존 기능 정상 동작 확인\n* 빌드 성공 확인\n\n## :camera: 스크린샷\n\n화면 변경이 있다면 첨부해주세요.\n\n## :white_check_mark: 리뷰 요청 사항\n\n* 중점적으로 확인했으면 하는 부분을 작성해주세요.\n\n## :pencil: 참고 사항\n\n추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.\n\nCloses S15P11E102-390",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 928373,
+  "iid": 303,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "cab6e4979e1e10b7a3e78ea3b20dd747df508305",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-10T04:13:20.313+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-10T04:13:17.003+09:00",
+  "project_id": 1373900,
+  "reference": "!303",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!303",
+    "relative": "!303",
+    "short": "!303"
+  },
+  "reviewers": [],
+  "sha": "9d6eafb3f89256865c9571ed2d5e7814ab8736ec",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-390-wakeword-gate-until-door",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "a770c34f3d223ab2d8d9cdbb8be9ff081d7c851a",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT] S15P11E102-390 현관 시연 대본 마무리 — 웨이크워드 게이트·LCD·지그재그·좌표 이동 정확도",
+  "updated_at": "2026-08-10T04:13:20.512+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/303",
+  "work_in_progress": false
+}

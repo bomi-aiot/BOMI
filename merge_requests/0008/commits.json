@@ -1,0 +1,97 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T16:24:36.000+09:00",
+    "committed_date": "2026-07-20T16:24:36.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T16:24:36.000+09:00",
+    "extended_trailers": {},
+    "id": "1f9601343ee3b63f8afe942651d497a5517df13c",
+    "message": "fix: [S15P11E102-60] Jenkins secrets 디렉터리 마운트\n",
+    "parent_ids": [
+      "7cfd330e6ed74ba66a038a74c4faa826594a2696"
+    ],
+    "short_id": "1f960134",
+    "title": "fix: [S15P11E102-60] Jenkins secrets 디렉터리 마운트",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1f9601343ee3b63f8afe942651d497a5517df13c"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T16:20:23.000+09:00",
+    "committed_date": "2026-07-20T16:20:23.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T16:20:23.000+09:00",
+    "extended_trailers": {},
+    "id": "7cfd330e6ed74ba66a038a74c4faa826594a2696",
+    "message": "fix: [S15P11E102-60] Jenkins 실행 노드 명시\n",
+    "parent_ids": [
+      "10c340ddde77f19589bbcac4d7004453bf6a4e9c"
+    ],
+    "short_id": "7cfd330e",
+    "title": "fix: [S15P11E102-60] Jenkins 실행 노드 명시",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7cfd330e6ed74ba66a038a74c4faa826594a2696"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T15:57:32.000+09:00",
+    "committed_date": "2026-07-20T15:57:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T15:57:32.000+09:00",
+    "extended_trailers": {},
+    "id": "10c340ddde77f19589bbcac4d7004453bf6a4e9c",
+    "message": "feat: [S15P11E102-60] Jenkins 배포 Pipeline 추가\n",
+    "parent_ids": [
+      "ef2407cb12c6cf9fb0d84382c7d1ab6d935d4d94"
+    ],
+    "short_id": "10c340dd",
+    "title": "feat: [S15P11E102-60] Jenkins 배포 Pipeline 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/10c340ddde77f19589bbcac4d7004453bf6a4e9c"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T15:50:24.000+09:00",
+    "committed_date": "2026-07-20T15:50:24.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T15:50:24.000+09:00",
+    "extended_trailers": {},
+    "id": "ef2407cb12c6cf9fb0d84382c7d1ab6d935d4d94",
+    "message": "fix: [S15P11E102-60] Jenkins 작업 공간 제한 제거\n",
+    "parent_ids": [
+      "a82b3acfdb9b1ec7d310f02f3b807ac938044787"
+    ],
+    "short_id": "ef2407cb",
+    "title": "fix: [S15P11E102-60] Jenkins 작업 공간 제한 제거",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ef2407cb12c6cf9fb0d84382c7d1ab6d935d4d94"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T15:44:21.000+09:00",
+    "committed_date": "2026-07-20T15:44:21.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T15:44:21.000+09:00",
+    "extended_trailers": {},
+    "id": "a82b3acfdb9b1ec7d310f02f3b807ac938044787",
+    "message": "feat: [S15P11E102-60] Jenkins 운영 컨테이너 구성\n",
+    "parent_ids": [
+      "d3c5d41006191fe3465cd022c389c97e7c872adb"
+    ],
+    "short_id": "a82b3acf",
+    "title": "feat: [S15P11E102-60] Jenkins 운영 컨테이너 구성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a82b3acfdb9b1ec7d310f02f3b807ac938044787"
+  }
+]

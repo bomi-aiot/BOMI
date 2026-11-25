@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-02T14:25:36.758+09:00",
+  "description": "MR 링크:\n\n`https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/new?merge_request%5Bsource_branch%5D=S15P11E102-208-ai-%ED%98%84%EA%B4%80-%EC%9E%AC%EC%8B%A4`\n\nSource: `S15P11E102-208-ai-현관-재실` → Target: `ai-develop`\n\n아래부터 MR 본문입니다.\n\n---\n\n## **작업 내용**\n\n**백엔드 주도**로 재정의한 뒤 구현했습니다. 로봇은 방향을 판정하지 않고, 문에 무슨 일이 있었다는 **사실만** 반영합니다.\n\n`Pi (SNZB-04P 접점 + SNZB-03P 모션)    → Jetson (시각 정규화, 보수적 UNKNOWN, 전달)        → Backend (방향 판정, 확정 재실, 인사 결정)   ← 226 신설`\n\n| **모듈** | **변경** |\n|--------|--------|\n| `contracts/door.py` | **신규** — 봉투 검증, 시각 정규화 |\n| `door/occupancy.py` | **신규** — 재실 규칙, `away_since` 유지 |\n| `door/intake.py` | **신규** — 하트비트, 문 개폐, 백엔드 전달 |\n| `door/mqtt.py` | **신규** — 브로커 구독 (기본 비활성, paho 선택 의존) |\n| `backend_client/door_client.py` | **신규** — 이벤트 전달 |\n| `graph/ingress.py` | `door_event` 재작성 + `backend_command` 신설 |\n| `graph/handlers.py` | `handle_greeting` 구현 (얇게) |\n| `jobs/ticks.py` | `door_watch_tick` 구현 |\n| `localstore/{schema,runtime}.py` | 컬럼 2개 + 알림 중복 방지 |\n| `config.py`, `.env.example` | MQTT 설정 6종 |\n\n---\n\n## **리뷰에서 꼭 봐주실 것**\n\n### **1. 🔴 207의 침묵 사다리가 실기에서 한 번도 돌지 않을 상태였습니다**\n\n`silence_tick`은 그래프를 거치지 않고 `runtime_state`를 읽습니다. 그런데 `note_interaction`은 **LangGraph checkpoint에만** 썼습니다.\n\n`runtime_state.last_user_interaction_at  →  기본값 0, 아무도 쓰지 않음silence_tick:  if last_interaction <= 0.0: return   ← 매번 여기서 되돌아감`\n\n즉 **어르신이 하루 종일 대화해도 사다리 시계가 시작되지 않습니다.** 테스트는 `runtime_store`에 값을 직접 넣어주기 때문에 272건 전부 통과했습니다.\n\n`note_interaction` · `door_event` · `memory_write`가 이제 내구 저장소에도 씁니다. 회귀 테스트 `test_note_interaction_persists_the_survival_signal`로 고정했습니다.\n\n> **저장소가 두 개이고 수명이 다릅니다.** 안전 감시가 읽는 쪽은 항상 `runtime_state`입니다. 새 노드를 만들 때 \"이 값을 틱이 읽는가\"를 먼저 물어야 합니다. `CONCEPTS.md §6.1`에 적었습니다.\n\n### **2. `door_event`가 인사를 제안하지 않습니다 — 이번 재정의의 핵심**\n\n초안에서는 이 노드가 인사를 제안하고 로봇의 4게이트가 심판했습니다. 이제 판정은 백엔드입니다.\n\n**게이트를 거치게 하면 안 되는 이유**: 백엔드가 보낸 인사가 로봇의 쿨다운에 조용히 삼켜지는데, 백엔드는 자기가 보낸 인사가 나갔다고 기록합니다. 어르신만 아무 말도 듣지 못합니다.\n\n`test_door_event_does_not_propose_a_greeting`과 `test_door_event_is_a_terminal_path`로 못박았습니다. 누가 `door_event → proactive_gate` 엣지를 되살리면 테스트가 깨집니다.\n\n로봇의 4게이트는 여전히 **'로봇이 스스로 시작하는' 발화 전부**를 심판합니다 — 일정 알림, 침묵 프로브, 재질의.\n\n### **3. 방향을 모를 때 UNKNOWN이 정직한 답입니다**\n\n`문이 열렸다. HOME 으로?  → 어르신이 나갔는데 빈 집에 사다리가 돈다             AWAY 로?    → 집에 있는 사람의 안전 감시가 꺼진다             UNKNOWN     → 정직하다. §10 이 '보수적 가동'으로 읽는다`\n\n**HOME이었어도 문이 열리면 UNKNOWN으로 내립니다.** 옛 HOME을 유지하는 것은 \"모른다\"를 \"집에 있다\"로 바꿔 말하는 것입니다.\n\n센서 토픽에 `direction`이 실려 와도 **쓰지 않습니다**(로그만 남깁니다). 믿기 시작하면 방향 판정이 로봇에도 생긴 것입니다.\n\n방향 없이도 로봇이 판정하는 것 셋: **발화 → HOME**, **하트비트 끊김 → UNKNOWN**, **문 방치 → T2**(접점 센서가 열림/닫힘을 직접 보고하므로 정확합니다).\n\n### **4. \"발화가 센서를 이긴다\"를 시각 비교로 표현했습니다**\n\n어르신이 t+60에 말했는데, 백엔드가 t+0의 외출을 t+105에 판정해 보냅니다. 도착 순서대로 적용하면 **말하고 있는 사람이 AWAY가 되고 사다리가 정지합니다.**\n\n→ `observed_at`이 저장된 값보다 앞서는 관측은 버립니다. `test_speech_beats_a_stale_backend_occupancy`.\n\n`away_since`를 따로 둔 이유도 같은 종류입니다. `occupancy_observed_at`은 재관측 시 갱신되므로, 그것으로 부재 시간을 재면 **미귀가 알림이 영원히 나가지 않습니다.**\n\n### **5. 하트비트가 끊기면 보호자에게도 알립니다**\n\n강등만 하고 조용히 있으면 '조용한 실패'를 UNKNOWN이라는 이름으로 바꿔 부른 것에 지나지 않습니다. 기기 문제이므로 T2입니다.\n\n**한 번도 하트비트가 없으면 알리지 않습니다** — \"미설치\"와 \"죽었다\"를 구분할 수 없어서입니다. 대신 프로세스당 한 번 경고를 남깁니다.\n\n### **6. 중복 방지가 없으면 이 틱은 스팸입니다**\n\n`door_watch_tick`은 60초마다 돌고 \"부재 6시간 초과\"는 그 뒤로 계속 참입니다. `alert_key`에 **상태가 시작된 시각**을 넣습니다(날짜를 넣으면 다시 나가도 그날은 못 알립니다).\n\n### **7. 어떤 메시지든 하트비트로 인정합니다**\n\n`HEARTBEAT` 타입만 인정하면, 문은 부지런히 열리는데 하트비트 발행만 죽은 라즈베리파이에서 재실이 UNKNOWN으로 강등됩니다. 살아있는 증거를 무시하는 셈입니다.\n\n### **8. 로컬 스키마에 뒤늦게 컬럼을 더했습니다**\n\n`CREATE TABLE IF NOT EXISTS`는 **이미 있는 표에 컬럼을 더해주지 않습니다.** 이미 돌고 있던 로봇의 DB는 새 컬럼 없이 남고 `SELECT *`로 읽는 쪽이 죽습니다. `PRAGMA table_info` 확인 + `ALTER TABLE ADD COLUMN` 멱등 마이그레이션을 `schema.py`에 명시했습니다.\n\n---\n\n## **변경 범위**\n\n* 미완료Frontend\n* 미완료Backend\n* 완료Robot\n* 미완료IoT\n* 완료Infra / Docs\n\n## **테스트 내용**\n\n* 완료로컬 실행\n* 완료자동 테스트\n* 미완료수동 시나리오 — 실기 미검증\n\n`cd robot/ai_chat && python -m pytest -m \"not integration and not manual\" && python -m ruff check src tests`\n\n### **완료 조건 대조 — 실측 통과**\n\n| **완료 조건** | **결과** |\n|-----------|--------|\n| 문 이벤트 → 재실 즉시 반영, 게이트 미경유 | ✅ |\n| 방향을 만들지 않음 | ✅ 센서 토픽 `direction`도 미신뢰 |\n| 낡은 관측이 새 발화를 덮지 않음 | ✅ |\n| 하트비트 중단 → UNKNOWN + T2 | ✅ |\n| Pi 시각이 틀려도 도착 시각으로 정규화 | ✅ 어긋남 경고 |\n| 문 방치·야간 외출·미귀가 적재, 반복 없음 | ✅ |\n| 미귀가 T2 → T1 두 단계 | ✅ |\n| 전달 실패가 로컬 감시를 멈추지 않음 | ✅ |\n| `door_event`가 인사를 제안하지 않음 | ✅ 테스트로 고정 |\n| 백엔드 명령이 게이트를 건너뜀 | ✅ 테스트로 고정 |\n\n**결과: pytest 316 passed(신규 44건), ruff All checks passed.**\n\n압축 시계 수동 확인:\n\n`문 열림          → UNKNOWN, door_open_since 설정Pi 시계 1970년   → 어긋남 1785542410s 경고, 도착 시각 사용문 닫힘          → door_open_since 해제백엔드 AWAY 확정 → away_since 기록  +6h  T2 {\"reason\":\"long_absence\",\"away_sec\":21600}  +12h T1 {\"reason\":\"not_returned\",\"away_sec\":43200}귀가 발화        → HOME, away_since 해제낡은 AWAY 도착   → 적용된 필드 {} (무시됨)하트비트 끊김    → UNKNOWN + T2 door_node_offline5틱 더          → 추가 알림 0건`\n\n## **관련 이슈**\n\nS15P11E102-208 / **후속**: 226(백엔드 방향 판정·인사 결정) / 연결: 211(외출 추세)\n\n## **🔴 후속 작업 / 아직 구현하지 않은 부분**\n\n### **인사가 아직 한 번도 나가지 않습니다**\n\n로봇 쪽 수신 경로(`backend_command`)는 만들었지만 **판정하는 쪽(226)이 없습니다.** 208이 '완료'인데도 어르신은 현관에서 아무 말도 듣지 못합니다. 서버에 `POST /api/v1/seniors/{id}/door-events` 엔드포인트도 아직 없어서 전달은 매번 실패하고 경고만 남습니다(로컬 감시는 정상 동작).\n\n### **인사 명령의 마감 시간 검사가 없습니다**\n\n`backend_command`가 도착한 명령을 무조건 말합니다. 백엔드가 45초를 지켜 보내는 것을 전제하는데, **로봇 쪽에도 방어가 있어야 합니다** — 없으면 큐가 밀린 브로커 하나 때문에 빈 현관에 \"어서오세요\"가 나갑니다.\n\n### **그 외**\n\n* **실기 미검증.** 205·206·207과 같은 사유. MQTT 브로커·라즈베리파이·실제 센서 중 어느 것도 확인하지 않았습니다\n* **모션 이벤트와 방향 필드가 계약에 없습니다.** 현행 배포는 `DOOR_OPENED` 하나뿐이라 백엔드가 방향을 만들 수 없습니다 → CLAUDE.md §24, 226\n* **미귀가·야간 배회는 백엔드가 AWAY를 확정해 준 뒤에만 감지됩니다.** 외출 순간에 네트워크가 끊겨 있으면 occupancy는 UNKNOWN에 머물러 감지하지 못합니다 — 대신 오탐도 내지 않습니다. 일단 AWAY가 확정되면 그 뒤로는 네트워크 없이 계속 셉니다\n* **문 이벤트 전달 실패는 재시도하지 않습니다.** 의도된 결정입니다(인사 TTL 45초). 잃는 것은 외출 추세 데이터 한 점이고 그 추세는 백엔드 몫입니다. **보호자 알림 outbox에 섞지 마십시오** — 알림이 아닙니다\n* **루틴 베이스라인은 여전히 없습니다.** 208이 이벤트를 쌓기 시작하면 그 위에 올릴 수 있습니다\n\n## **체크리스트**\n\n* 완료민감정보가 포함되지 않았습니다.\n* 완료관련 문서를 갱신했습니다. (`PROGRESS.md` §2.6·§2.7·§3.5·§3.6, `CONCEPTS.md` §5.1·§6.1·§6.2, `READING-ORDER.md` §2.1, `VERIFICATION.md` §2.7)\n* 완료영향 범위를 확인했습니다. (272 → 316, 회귀 없음)\n* 완료아직 구현되지 않은 부분을 명시했습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917704,
+  "iid": 122,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "d420863d75414d3c9688f6aa4d166203083198a2",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-02T14:25:42.831+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-02T14:25:40.072+09:00",
+  "project_id": 1373900,
+  "reference": "!122",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!122",
+    "relative": "!122",
+    "short": "!122"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "5d5e8a787a2b0108a31dbfa68d0f9d36291790fc",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-208-ai-현관-재실",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "97fd29b7095ae1a172bb507111b3cfdc13f1c89f",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI] S15P11E102-208 현관 이벤트 연동 및 재실 상태 관리",
+  "updated_at": "2026-08-02T14:25:43.218+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/122",
+  "work_in_progress": false
+}

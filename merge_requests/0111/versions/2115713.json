@@ -1,0 +1,91 @@
+{
+  "base_commit_sha": "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65",
+  "commits": [
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "kooyunji",
+      "authored_date": "2026-08-01T18:16:39.000+09:00",
+      "committed_date": "2026-08-01T18:16:39.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "kooyunji",
+      "created_at": "2026-08-01T18:16:39.000+09:00",
+      "extended_trailers": {},
+      "id": "d898089c8fbce8ce5c91ea46cf76841fec1dc823",
+      "message": "docs: 사용자 추종 통합 테스트 실행 방법 보완\n",
+      "parent_ids": [
+        "24e7518f818b543b3e4ccadf7d31b27f89e6a305"
+      ],
+      "short_id": "d898089c",
+      "title": "docs: 사용자 추종 통합 테스트 실행 방법 보완",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d898089c8fbce8ce5c91ea46cf76841fec1dc823"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "kooyunji",
+      "authored_date": "2026-08-01T14:29:13.000+09:00",
+      "committed_date": "2026-08-01T14:39:42.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "kooyunji",
+      "created_at": "2026-08-01T14:39:42.000+09:00",
+      "extended_trailers": {},
+      "id": "24e7518f818b543b3e4ccadf7d31b27f89e6a305",
+      "message": "docs: AI 비전 연동 사용자 추종 실행 및 검증 방법 추가\n",
+      "parent_ids": [
+        "b366a8c675726e4188ba49454fe688c7dc2dc1ff"
+      ],
+      "short_id": "24e7518f",
+      "title": "docs: AI 비전 연동 사용자 추종 실행 및 검증 방법 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/24e7518f818b543b3e4ccadf7d31b27f89e6a305"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "kooyunji",
+      "authored_date": "2026-07-30T12:36:07.000+09:00",
+      "committed_date": "2026-07-30T12:36:07.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "kooyunji",
+      "created_at": "2026-07-30T12:36:07.000+09:00",
+      "extended_trailers": {},
+      "id": "b366a8c675726e4188ba49454fe688c7dc2dc1ff",
+      "message": "merge: robot-develop 최신 라이다 및 주행 코드 통합\n",
+      "parent_ids": [
+        "17ceaaa53cf6a8611866275ec94da651601c2c26",
+        "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+      ],
+      "short_id": "b366a8c6",
+      "title": "merge: robot-develop 최신 라이다 및 주행 코드 통합",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b366a8c675726e4188ba49454fe688c7dc2dc1ff"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "kooyunji",
+      "authored_date": "2026-07-30T12:09:18.000+09:00",
+      "committed_date": "2026-07-30T12:09:18.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "kooyunji",
+      "created_at": "2026-07-30T12:09:18.000+09:00",
+      "extended_trailers": {},
+      "id": "17ceaaa53cf6a8611866275ec94da651601c2c26",
+      "message": "feat: 비전 기반 사용자 추종 및 라이다 안전 정지 구현\n",
+      "parent_ids": [
+        "6e963d359cf5d534dc5e9482af96c75fd0d46563"
+      ],
+      "short_id": "17ceaaa5",
+      "title": "feat: 비전 기반 사용자 추종 및 라이다 안전 정지 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/17ceaaa53cf6a8611866275ec94da651601c2c26"
+    }
+  ],
+  "created_at": "2026-08-01T18:17:05.430+09:00",
+  "diffs": [],
+  "head_commit_sha": "d898089c8fbce8ce5c91ea46cf76841fec1dc823",
+  "id": 2115713,
+  "merge_request_id": 917192,
+  "patch_id_sha": "8320c98c84260e0866c92900f51148d118df6f0b",
+  "real_size": "16",
+  "start_commit_sha": "e211a2b162937eabd04696a8502d91fc58453ddc",
+  "state": "without_files"
+}

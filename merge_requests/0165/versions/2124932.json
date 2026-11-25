@@ -1,0 +1,151 @@
+{
+  "base_commit_sha": "b57303a10c4edf857ee372b480a38395fa3b3afa",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-04T10:17:16.000+09:00",
+      "committed_date": "2026-08-04T10:17:16.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-04T10:17:16.000+09:00",
+      "extended_trailers": {},
+      "id": "76fc5dc96efe227f96f97d6e745b9af2fce13b80",
+      "message": "feat: medication reminder scheduler with slot-key idempotency\n",
+      "parent_ids": [
+        "b57303a10c4edf857ee372b480a38395fa3b3afa"
+      ],
+      "short_id": "76fc5dc9",
+      "title": "feat: medication reminder scheduler with slot-key idempotency",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/76fc5dc96efe227f96f97d6e745b9af2fce13b80"
+    }
+  ],
+  "created_at": "2026-08-04T10:18:37.935+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -18,6 +18,9 @@ public interface CareRecordRepository extends JpaRepository<CareRecord, UUID> {\n     // 복약 자식 스케줄 조회 (S15P11E102-224).\n     List<CareRecord> findByParentRecordId(UUID parentRecordId);\n \n+    // 복약 알림 스케줄러의 폴링 대상: 전 어르신의 ACTIVE 복약 스케줄 (시나리오 ②).\n+    List<CareRecord> findByRecordTypeAndStatus(String recordType, CareRecordStatus status);\n+\n     List<CareRecord> findBySeniorIdAndStatus(UUID seniorId, CareRecordStatus status);\n \n     List<CareRecord> findBySeniorIdAndRecordTypeAndStatus(\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/care/repository/CareRecordRepository.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/care/repository/CareRecordRepository.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,26 @@\n+package com.ssafy.bomi.config;\n+\n+import java.time.Clock;\n+import org.springframework.context.annotation.Bean;\n+import org.springframework.context.annotation.Configuration;\n+import org.springframework.scheduling.annotation.EnableScheduling;\n+\n+/**\n+ * 스프링 내장 스케줄러 활성화 (S15P11E102 시나리오 ②).\n+ *\n+ * <p>이 프로젝트 최초의 {@code @Scheduled} 사용이다. 시간 트리거가 필요한 작업\n+ * (복약 알림, 추후 시나리오 타임아웃 워치독)은 모두 이 스위치에 기댄다.</p>\n+ */\n+@Configuration\n+@EnableScheduling\n+public class SchedulingConfig {\n+\n+    /**\n+     * 시각 판단이 필요한 빈은 {@code now()}를 직접 부르지 말고 이 Clock 을 주입받는다.\n+     * 테스트에서 시계를 고정할 수 있어야 \"아침 8시 알림\"을 8시까지 기다리지 않고 검증한다.\n+     */\n+    @Bean\n+    public Clock clock() {\n+        return Clock.systemDefaultZone();\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/config/SchedulingConfig.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/config/SchedulingConfig.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,247 @@\n+package com.ssafy.bomi.scenario.application;\n+\n+import com.ssafy.bomi.care.domain.CareRecord;\n+import com.ssafy.bomi.care.domain.CareRecordStatus;\n+import com.ssafy.bomi.care.repository.CareRecordRepository;\n+import com.ssafy.bomi.mqtt.outbound.RobotCommand;\n+import com.ssafy.bomi.mqtt.outbound.RobotCommandPublisher;\n+import com.ssafy.bomi.mqtt.outbound.RobotCommandType;\n+import com.ssafy.bomi.robot.domain.Robot;\n+import com.ssafy.bomi.robot.repository.RobotRepository;\n+import com.ssafy.bomi.scenario.config.MedicationReminderProperties;\n+import com.ssafy.bomi.scenario.domain.Scenario;\n+import com.ssafy.bomi.scenario.domain.ScenarioType;\n+import com.ssafy.bomi.scenario.repository.ScenarioRepository;\n+import java.time.Clock;\n+import java.time.Duration;\n+import java.time.LocalDate;\n+import java.time.LocalTime;\n+import java.time.OffsetDateTime;\n+import java.time.ZoneId;\n+import java.time.ZonedDateTime;\n+import java.time.format.DateTimeParseException;\n+import java.util.List;\n+import java.util.Map;\n+import java.util.UUID;\n+import org.slf4j.Logger;\n+import org.slf4j.LoggerFactory;\n+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;\n+import org.springframework.scheduling.annotation.Scheduled;\n+import org.springframework.stereotype.Component;\n+import org.springframework.transaction.annotation.Transactional;\n+\n+/**\n+ * 복약 알림 당번 (시나리오 ②): 1분마다 깨어나 \"지금 알려야 할 약이 있나\"를 묻는다.\n+ *\n+ * <p>이 시나리오만 트리거가 센서가 아닌 시간이다. 알람을 슬롯별로 예약하는 대신\n+ * 매분 폴링하는 이유: 예약은 메모리에 살아서 재시작·수정·삭제마다 재조정이 필요하지만,\n+ * 폴링은 매번 DB 의 최신 상태를 새로 보므로 그 문제들이 통째로 없다. 폴링 비용은\n+ * 인덱스 조회 한 번이다.</p>\n+ *\n+ * <p>세 가지 안전장치:</p>\n+ * <ul>\n+ *   <li><b>슬롯 키</b> — {@code med-{스케줄ID}-{날짜}-{시각}} 을 시나리오의\n+ *       {@code external_event_id} 에 저장한다. 시나리오 생성 자체가 알림 이력이 되어\n+ *       백엔드가 재시작해도 같은 슬롯을 두 번 알리지 못한다.</li>\n+ *   <li><b>알림 창</b> — [예정-lead분, 예정+유예분] 밖이면 침묵. 창 안에서 문지기에게\n+ *       막히면 이번 틱은 포기하고 다음 틱(1분 뒤)이 자연스럽게 재시도한다.</li>\n+ *   <li><b>문지기</b> — {@link ScenarioStartGuard} 활성 검사만 쓴다(쿨다운 ZERO).\n+ *       중복 방지는 슬롯 키가 이미 완전하게 하고, 쿨다운을 걸면 \"아침약 완료 30분 안에\n+ *       점심약 도래\" 같은 정상 케이스를 막는다.</li>\n+ * </ul>\n+ *\n+ * <p>시작 이후(도착→대화→복귀→완료)는 기존 시나리오 처리 로직이 타입 무관으로 끌고\n+ * 간다 — {@link WellnessCheckOrchestrator}와 같은 원리.</p>\n+ */\n+@Component\n+@ConditionalOnProperty(prefix = \"bomi.mqtt\", name = \"enabled\", havingValue = \"true\")\n+public class MedicationReminderScheduler {\n+\n+    private static final Logger log = LoggerFactory.getLogger(MedicationReminderScheduler.class);\n+    private static final Duration COMMAND_TTL = Duration.ofMinutes(2);\n+    private static final String RECORD_MEDICATION_SCHEDULE = \"MEDICATION_SCHEDULE\";\n+    private static final ZoneId DEFAULT_ZONE = ZoneId.of(\"Asia/Seoul\");\n+\n+    private final CareRecordRepository careRecordRepository;\n+    private final ScenarioRepository scenarioRepository;\n+    private final RobotRepository robotRepository;\n+    private final RobotCommandPublisher commandPublisher;\n+    private final ScenarioStartGuard startGuard;\n+    private final MedicationReminderProperties properties;\n+    private final Clock clock;\n+\n+    public MedicationReminderScheduler(\n+        CareRecordRepository careRecordRepository,\n+        ScenarioRepository scenarioRepository,\n+        RobotRepository robotRepository,\n+        RobotCommandPublisher commandPublisher,\n+        ScenarioStartGuard startGuard,\n+        MedicationReminderProperties properties,\n+        Clock clock\n+    ) {\n+        this.careRecordRepository = careRecordRepository;\n+        this.scenarioRepository = scenarioRepository;\n+        this.robotRepository = robotRepository;\n+        this.commandPublisher = commandPublisher;\n+        this.startGuard = startGuard;\n+        this.properties = properties;\n+        this.clock = clock;\n+    }\n+\n+    /** 1분 주기 틱. 예외가 새어 나가면 다음 틱이 조용히 죽으므로 전체를 감싼다. */\n+    @Scheduled(fixedDelay = 60_000)\n+    @Transactional\n+    public void tick() {\n+        try {\n+            List<CareRecord> schedules = careRecordRepository\n+                .findByRecordTypeAndStatus(RECORD_MEDICATION_SCHEDULE, CareRecordStatus.ACTIVE);\n+            for (CareRecord schedule : schedules) {\n+                remindIfDue(schedule);\n+            }\n+        } catch (RuntimeException ex) {\n+            // 틱 하나의 실패가 스케줄링 자체를 멈추면 안 된다. 기록하고 다음 틱에 맡긴다.\n+            log.error(\"Medication reminder tick failed; will retry next tick\", ex);\n+        }\n+    }\n+\n+    private void remindIfDue(CareRecord schedule) {\n+        if (!reminderEnabledOnParent(schedule)) {\n+            return;\n+        }\n+\n+        Map<String, Object> details = schedule.getDetails();\n+        ZoneId zone = zoneOf(details);\n+        ZonedDateTime now = ZonedDateTime.now(clock).withZoneSameInstant(zone);\n+        long leadMinutes = longValue(details.get(\"reminderLeadMinutes\"), 0);\n+\n+        for (String timeText : localTimes(details)) {\n+            LocalTime slotTime = parseTimeOrNull(timeText);\n+            if (slotTime == null) {\n+                log.warn(\"Unparseable medication time; skipping slot: scheduleId={}, time={}\",\n+                    schedule.getId(), timeText);\n+                continue;\n+            }\n+            // 오늘 날짜의 슬롯만 본다. 자정을 걸치는 창(예: 00:05 약의 lead 10분)은\n+            // 창의 앞부분이 잘리는 정도로 단순화한다 — 폴링이 매분이라 실사용 영향 없음.\n+            LocalDate today = now.toLocalDate();\n+            ZonedDateTime slot = today.atTime(slotTime).atZone(zone);\n+            ZonedDateTime windowStart = slot.minusMinutes(leadMinutes);\n+            ZonedDateTime windowEnd = slot.plusMinutes(properties.getGraceMinutes());\n+            if (now.isBefore(windowStart) || !now.isBefore(windowEnd)) {\n+                continue;\n+            }\n+\n+            String slotKey = \"med-%s-%s-%s\".formatted(schedule.getId(), today, slotTime);\n+            if (scenarioRepository.existsByScenarioTypeAndExternalEventId(\n+                    ScenarioType.MEDICATION_REMINDER, slotKey)) {\n+                continue; // 오늘 이 슬롯은 이미 알렸다 (재시작에도 안전한 DB 판정)\n+            }\n+            startReminder(schedule, slotKey);\n+        }\n+    }\n+\n+    private void startReminder(CareRecord schedule, String slotKey) {\n+        UUID seniorId = schedule.getSeniorId();\n+        var blocked = startGuard.check(seniorId, ScenarioType.MEDICATION_REMINDER, Duration.ZERO);\n+        if (blocked.isPresent()) {\n+            // 창이 열려 있는 동안 다음 틱이 재시도한다. 큐가 필요 없는 이유.\n+            log.info(\"Medication reminder deferred ({}): seniorId={}, slot={}\",\n+                blocked.get(), seniorId, slotKey);\n+            return;\n+        }\n+        Robot robot = robotRepository.findBySeniorId(seniorId).orElse(null);\n+        if (robot == null) {\n+            log.warn(\"No robot assigned to senior; dropping medication reminder: seniorId={}\", seniorId);\n+            return;\n+        }\n+\n+        Scenario scenario = Scenario.create(\n+            seniorId, robot.getId(), ScenarioType.MEDICATION_REMINDER, slotKey);\n+        scenario.beginMovingToEntrance(); // \"시나리오 목적지로 이동 중\"의 범용 의미\n+        scenarioRepository.save(scenario);\n+        robot.changeMode(RobotModePolicy.forScenario(scenario.getFinalStatus()));\n+        robotRepository.save(robot);\n+\n+        publish(scenario.getId(), robot, RobotCommandType.NAVIGATE,\n+            Map.of(HomecomingContract.NAV_TARGET_KEY, HomecomingContract.TARGET_LIVING_ROOM));\n+        publish(scenario.getId(), robot, RobotCommandType.SPEAK,\n+            Map.of(HomecomingContract.SPEAK_TEXT_KEY, speakText(schedule)));\n+\n+        log.info(\"Medication reminder started: scenarioId={}, seniorId={}, slot={}\",\n+            scenario.getId(), seniorId, slotKey);\n+    }\n+\n+    // --- 데이터 해석 헬퍼 (details 는 스키마가 강제되지 않는 jsonb 라 방어적으로) ----\n+\n+    /** reminderEnabled 는 부모 MEDICATION 기록에 있다. 부모가 없거나 비활성이면 알리지 않는다. */\n+    private boolean reminderEnabledOnParent(CareRecord schedule) {\n+        UUID parentId = schedule.getParentRecordId();\n+        if (parentId == null) {\n+            return false;\n+        }\n+        CareRecord parent = careRecordRepository.findById(parentId).orElse(null);\n+        if (parent == null || parent.getStatus() != CareRecordStatus.ACTIVE) {\n+            return false;\n+        }\n+        Object enabled = parent.getDetails().get(\"reminderEnabled\");\n+        return Boolean.TRUE.equals(enabled) || \"true\".equalsIgnoreCase(String.valueOf(enabled));\n+    }\n+\n+    private List<String> localTimes(Map<String, Object> details) {\n+        Object value = details.get(\"localTimes\");\n+        if (value instanceof List<?> list) {\n+            return list.stream().map(String::valueOf).toList();\n+        }\n+        return List.of();\n+    }\n+\n+    private ZoneId zoneOf(Map<String, Object> details) {\n+        Object tz = details.get(\"timeZone\");\n+        if (tz instanceof String text && !text.isBlank()) {\n+            try {\n+                return ZoneId.of(text);\n+            } catch (RuntimeException ignored) {\n+                // 잘못된 타임존은 기본값으로 — 알림을 통째로 잃는 것보다 낫다.\n+            }\n+        }\n+        return DEFAULT_ZONE;\n+    }\n+\n+    private LocalTime parseTimeOrNull(String text) {\n+        try {\n+            return LocalTime.parse(text);\n+        } catch (DateTimeParseException ex) {\n+            return null;\n+        }\n+    }\n+\n+    private long longValue(Object value, long fallback) {\n+        if (value instanceof Number number) {\n+            return number.longValue();\n+        }\n+        if (value instanceof String text) {\n+            try {\n+                return Long.parseLong(text.trim());\n+            } catch (NumberFormatException ignored) {\n+                // fall through\n+            }\n+        }\n+        return fallback;\n+    }\n+\n+    private String speakText(CareRecord schedule) {\n+        Object name = schedule.getDetails().get(\"medicationName\");\n+        String medication = (name instanceof String text && !text.isBlank()) ? text : \"약\";\n+        return \"어르신, %s 드실 시간이에요.\".formatted(medication);\n+    }\n+\n+    private void publish(UUID scenarioId, Robot robot, RobotCommandType type, Map<String, Object> payload) {\n+        if (robot.getDeviceId() == null) {\n+            throw new IllegalStateException(\"Robot has no deviceId; cannot address command: \" + robot.getId());\n+        }\n+        OffsetDateTime now = OffsetDateTime.now(clock);\n+        commandPublisher.publish(new RobotCommand(\n+            UUID.randomUUID().toString(), scenarioId, robot.getDeviceId(),\n+            type, now, now.plus(COMMAND_TTL), payload));\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/MedicationReminderScheduler.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/MedicationReminderScheduler.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,27 @@\n+package com.ssafy.bomi.scenario.config;\n+\n+import org.springframework.boot.context.properties.ConfigurationProperties;\n+import org.springframework.stereotype.Component;\n+\n+/**\n+ * 복약 알림(MEDICATION_REMINDER) 설정 (prefix {@code bomi.medication-reminder}).\n+ *\n+ * <p>알림 창 = [예정 시각 - reminderLeadMinutes(기록별), 예정 시각 + graceMinutes(공통)].\n+ * 창이 닫힌 슬롯은 조용히 지나간다 — 한참 지난 약을 뒤늦게 알리는 것은 알림이 아니라\n+ * 혼란이다. 놓친 복약의 추적은 알림이 아닌 복약 확인(MEDICATION_TAKEN) 축의 일이다.</p>\n+ */\n+@Component\n+@ConfigurationProperties(prefix = \"bomi.medication-reminder\")\n+public class MedicationReminderProperties {\n+\n+    /** 예정 시각 이후 이 시간(분)까지는 아직 알릴 가치가 있다고 본다. */\n+    private long graceMinutes = 15;\n+\n+    public long getGraceMinutes() {\n+        return graceMinutes;\n+    }\n+\n+    public void setGraceMinutes(long graceMinutes) {\n+        this.graceMinutes = graceMinutes;\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/config/MedicationReminderProperties.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/config/MedicationReminderProperties.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -19,6 +19,13 @@ public enum ScenarioType {\n      * (MOVING_TO_ENTRANCE 는 \"시나리오 목적지로 이동 중\"의 범용 의미로 쓴다).\n      */\n     WELLNESS_CHECK,\n+    /**\n+     * 복약 알림 — 복약 스케줄 시각 도달 시 어르신에게 이동해 알림 발화.\n+     * 트리거는 센서가 아닌 백엔드 스케줄러. 상태 경로는 공유 선형 경로를 쓴다.\n+     * external_event_id 에 슬롯 키(med-{스케줄ID}-{날짜}-{시각})를 저장해\n+     * \"같은 슬롯 하루 1회\"의 멱등 장부로 삼는다.\n+     */\n+    MEDICATION_REMINDER,\n     /** 낙상 대응 — value reserved; flow not implemented yet. */\n     FALL_RESPONSE,\n     /** 수동 상호작용 — value reserved; flow not implemented yet. */\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/ScenarioType.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/ScenarioType.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -29,4 +29,12 @@ public interface ScenarioRepository extends JpaRepository<Scenario, UUID> {\n      */\n     boolean existsBySeniorIdAndScenarioTypeAndFinalStatusAndUpdatedAtAfter(\n         UUID seniorId, ScenarioType scenarioType, ScenarioStatus finalStatus, OffsetDateTime after);\n+\n+    /**\n+     * 이 타입의 시나리오가 주어진 외부 이벤트 키로 이미 만들어진 적이 있는가.\n+     *\n+     * <p>복약 알림의 \"같은 슬롯 하루 1회\" 판정에 쓴다. 슬롯 키가 곧 알림 이력이므로\n+     * 별도 테이블 없이 재시작에도 안전하다 (키 형식은 {@code ScenarioType} 참고).</p>\n+     */\n+    boolean existsByScenarioTypeAndExternalEventId(ScenarioType scenarioType, String externalEventId);\n }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/repository/ScenarioRepository.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/repository/ScenarioRepository.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -91,6 +91,11 @@ bomi:\n     # 값은 seed-kim-sunja.sql 기준 김순자 UUID.\n     ambient-sensor-to-senior:\n       ambient-sensor-01: 10000000-0000-4000-8000-000000000001\n+  medication-reminder:\n+    # 복약 알림 창의 뒤쪽 유예(분): 예정 시각 + 이 값까지는 알릴 가치가 있다고 본다.\n+    # 창을 넘긴 슬롯은 침묵한다 — 한참 지난 약을 뒤늦게 알리는 것은 혼란이다.\n+    # 앞쪽(미리 알림)은 기록별 reminderLeadMinutes 가 담당한다.\n+    grace-minutes: ${MEDICATION_GRACE_MINUTES:15}\n   wellness:\n     # 온습도 안부 확인(WELLNESS_CHECK) 임계값. 이 값 이상이면 로봇이 이동해\n     # 안부를 묻는다. 시연 연출(드라이기 등)로 유발 가능한 수준이 기본값.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/resources/application.yml",
+      "old_path": "backend/src/main/resources/application.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,188 @@\n+package com.ssafy.bomi.scenario.application;\n+\n+import static org.assertj.core.api.Assertions.assertThat;\n+import static org.mockito.ArgumentMatchers.any;\n+import static org.mockito.ArgumentMatchers.anyCollection;\n+import static org.mockito.ArgumentMatchers.eq;\n+import static org.mockito.Mockito.mock;\n+import static org.mockito.Mockito.never;\n+import static org.mockito.Mockito.times;\n+import static org.mockito.Mockito.verify;\n+import static org.mockito.Mockito.verifyNoInteractions;\n+import static org.mockito.Mockito.when;\n+\n+import com.ssafy.bomi.care.domain.CareRecord;\n+import com.ssafy.bomi.care.domain.CareRecordStatus;\n+import com.ssafy.bomi.care.repository.CareRecordRepository;\n+import com.ssafy.bomi.mqtt.outbound.RobotCommand;\n+import com.ssafy.bomi.mqtt.outbound.RobotCommandPublisher;\n+import com.ssafy.bomi.mqtt.outbound.RobotCommandType;\n+import com.ssafy.bomi.robot.domain.Robot;\n+import com.ssafy.bomi.robot.repository.RobotRepository;\n+import com.ssafy.bomi.scenario.config.MedicationReminderProperties;\n+import com.ssafy.bomi.scenario.domain.Scenario;\n+import com.ssafy.bomi.scenario.domain.ScenarioType;\n+import com.ssafy.bomi.scenario.repository.ScenarioRepository;\n+import java.time.Clock;\n+import java.time.ZoneId;\n+import java.time.ZonedDateTime;\n+import java.util.HashMap;\n+import java.util.List;\n+import java.util.Map;\n+import java.util.Optional;\n+import java.util.UUID;\n+import org.junit.jupiter.api.Test;\n+import org.mockito.ArgumentCaptor;\n+import org.springframework.test.util.ReflectionTestUtils;\n+\n+/**\n+ * 복약 알림 당번 검증. 시계를 고정해 \"아침 8시\"를 기다리지 않고 판정만 시험한다.\n+ * 시나리오: 혈압약, 매일 08:00, lead 10분, 유예 15분 → 알림 창 = 07:50 ~ 08:15.\n+ */\n+class MedicationReminderSchedulerTest {\n+\n+    private static final ZoneId KST = ZoneId.of(\"Asia/Seoul\");\n+\n+    private final CareRecordRepository careRecordRepository = mock(CareRecordRepository.class);\n+    private final ScenarioRepository scenarioRepository = mock(ScenarioRepository.class);\n+    private final RobotRepository robotRepository = mock(RobotRepository.class);\n+    private final RobotCommandPublisher commandPublisher = mock(RobotCommandPublisher.class);\n+    private final MedicationReminderProperties properties = new MedicationReminderProperties();\n+\n+    private final UUID seniorId = UUID.randomUUID();\n+    private final UUID medicationId = UUID.randomUUID();\n+    private final UUID scheduleId = UUID.randomUUID();\n+    private final UUID robotUuid = UUID.randomUUID();\n+\n+    private MedicationReminderScheduler schedulerAt(String isoLocalDateTime) {\n+        Clock fixed = Clock.fixed(\n+            ZonedDateTime.of(java.time.LocalDateTime.parse(isoLocalDateTime), KST).toInstant(), KST);\n+        MedicationReminderScheduler scheduler = new MedicationReminderScheduler(\n+            careRecordRepository, scenarioRepository, robotRepository, commandPublisher,\n+            new ScenarioStartGuard(scenarioRepository), properties, fixed);\n+\n+        when(scenarioRepository.save(any(Scenario.class))).thenAnswer(invocation -> {\n+            Scenario s = invocation.getArgument(0);\n+            if (s.getId() == null) {\n+                ReflectionTestUtils.setField(s, \"id\", UUID.randomUUID());\n+            }\n+            return s;\n+        });\n+        return scheduler;\n+    }\n+\n+    /** 혈압약(부모, reminderEnabled) + 매일 08:00 스케줄(자식, lead 10분) 시드. */\n+    private void seedMedication(boolean reminderEnabled) {\n+        Map<String, Object> medDetails = new HashMap<>();\n+        medDetails.put(\"medicationName\", \"혈압약\");\n+        medDetails.put(\"reminderEnabled\", reminderEnabled);\n+        CareRecord medication = CareRecord.create(seniorId, \"MEDICATION\", medDetails);\n+        ReflectionTestUtils.setField(medication, \"id\", medicationId);\n+\n+        Map<String, Object> schedDetails = new HashMap<>();\n+        schedDetails.put(\"medicationName\", \"혈압약\");\n+        schedDetails.put(\"localTimes\", List.of(\"08:00\"));\n+        schedDetails.put(\"timeZone\", \"Asia/Seoul\");\n+        schedDetails.put(\"reminderLeadMinutes\", 10);\n+        CareRecord schedule = CareRecord.create(seniorId, \"MEDICATION_SCHEDULE\", schedDetails);\n+        ReflectionTestUtils.setField(schedule, \"id\", scheduleId);\n+        schedule.assignParent(medicationId);\n+\n+        when(careRecordRepository.findByRecordTypeAndStatus(\"MEDICATION_SCHEDULE\", CareRecordStatus.ACTIVE))\n+            .thenReturn(List.of(schedule));\n+        when(careRecordRepository.findById(medicationId)).thenReturn(Optional.of(medication));\n+\n+        Robot robot = Robot.create(seniorId, \"robot-01\");\n+        ReflectionTestUtils.setField(robot, \"id\", robotUuid);\n+        when(robotRepository.findBySeniorId(seniorId)).thenReturn(Optional.of(robot));\n+    }\n+\n+    @Test\n+    void insideWindowStartsScenarioWithNavigateAndSpeak() {\n+        seedMedication(true);\n+\n+        schedulerAt(\"2026-08-05T07:55:00\").tick(); // 창(07:50~08:15) 안\n+\n+        ArgumentCaptor<Scenario> scenarioCaptor = ArgumentCaptor.forClass(Scenario.class);\n+        verify(scenarioRepository).save(scenarioCaptor.capture());\n+        assertThat(scenarioCaptor.getValue().getScenarioType()).isEqualTo(ScenarioType.MEDICATION_REMINDER);\n+        assertThat(scenarioCaptor.getValue().getExternalEventId())\n+            .isEqualTo(\"med-%s-2026-08-05-08:00\".formatted(scheduleId));\n+\n+        ArgumentCaptor<RobotCommand> commandCaptor = ArgumentCaptor.forClass(RobotCommand.class);\n+        verify(commandPublisher, times(2)).publish(commandCaptor.capture());\n+        RobotCommand navigate = commandCaptor.getAllValues().get(0);\n+        assertThat(navigate.type()).isEqualTo(RobotCommandType.NAVIGATE);\n+        assertThat(navigate.payload()).containsEntry(\"target\", \"LIVING_ROOM\");\n+        RobotCommand speak = commandCaptor.getAllValues().get(1);\n+        assertThat(speak.type()).isEqualTo(RobotCommandType.SPEAK);\n+        assertThat((String) speak.payload().get(\"text\")).contains(\"혈압약\");\n+    }\n+\n+    @Test\n+    void beforeWindowStaysSilent() {\n+        seedMedication(true);\n+\n+        schedulerAt(\"2026-08-05T07:49:00\").tick(); // lead 10분 → 창은 07:50부터\n+\n+        verify(scenarioRepository, never()).save(any());\n+        verifyNoInteractions(commandPublisher);\n+    }\n+\n+    @Test\n+    void afterGraceStaysSilent() {\n+        seedMedication(true);\n+\n+        schedulerAt(\"2026-08-05T08:16:00\").tick(); // 유예 15분 → 창은 08:15 미만까지\n+\n+        verify(scenarioRepository, never()).save(any());\n+        verifyNoInteractions(commandPublisher);\n+    }\n+\n+    @Test\n+    void alreadyRemindedSlotIsSkipped() {\n+        // 재시작 안전성의 핵심: 판정이 메모리가 아니라 DB(슬롯 키)다.\n+        seedMedication(true);\n+        when(scenarioRepository.existsByScenarioTypeAndExternalEventId(\n+            eq(ScenarioType.MEDICATION_REMINDER), any())).thenReturn(true);\n+\n+        schedulerAt(\"2026-08-05T07:55:00\").tick();\n+\n+        verify(scenarioRepository, never()).save(any());\n+        verifyNoInteractions(commandPublisher);\n+    }\n+\n+    @Test\n+    void reminderDisabledOnParentStaysSilent() {\n+        seedMedication(false);\n+\n+        schedulerAt(\"2026-08-05T07:55:00\").tick();\n+\n+        verify(scenarioRepository, never()).save(any());\n+        verifyNoInteractions(commandPublisher);\n+    }\n+\n+    @Test\n+    void activeScenarioDefersToNextTick() {\n+        // 창 안이지만 다른 시나리오 진행 중 → 이번 틱 포기 (다음 틱이 재시도)\n+        seedMedication(true);\n+        when(scenarioRepository.existsBySeniorIdAndFinalStatusIn(eq(seniorId), anyCollection()))\n+            .thenReturn(true);\n+\n+        schedulerAt(\"2026-08-05T07:55:00\").tick();\n+\n+        verify(scenarioRepository, never()).save(any());\n+        verifyNoInteractions(commandPublisher);\n+    }\n+\n+    @Test\n+    void missingRobotIsDroppedWithoutThrowing() {\n+        seedMedication(true);\n+        when(robotRepository.findBySeniorId(seniorId)).thenReturn(Optional.empty());\n+\n+        schedulerAt(\"2026-08-05T07:55:00\").tick(); // must not throw\n+\n+        verify(scenarioRepository, never()).save(any());\n+        verifyNoInteractions(commandPublisher);\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/scenario/application/MedicationReminderSchedulerTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/scenario/application/MedicationReminderSchedulerTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -121,6 +121,8 @@ services:\n       WELLNESS_TEMP_THRESHOLD: ${WELLNESS_TEMP_THRESHOLD:-30.0}\n       WELLNESS_HUMIDITY_THRESHOLD: ${WELLNESS_HUMIDITY_THRESHOLD:-80.0}\n       WELLNESS_COOLDOWN_MINUTES: ${WELLNESS_COOLDOWN_MINUTES:-30}\n+      # 복약 알림 유예(분). 시연 리허설에서 재배포 없이 조정 가능해야 한다.\n+      MEDICATION_GRACE_MINUTES: ${MEDICATION_GRACE_MINUTES:-15}\n       # 의미 검색 (S15P11E102-218). gRPC 포트다 — 공식 Java 클라이언트가 gRPC 를 쓴다.\n       QDRANT_HOST: qdrant\n       QDRANT_GRPC_PORT: 6334\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "76fc5dc96efe227f96f97d6e745b9af2fce13b80",
+  "id": 2124932,
+  "merge_request_id": 920430,
+  "patch_id_sha": "5b8ff47bf6fe057febe23ed6f8cb6caa16c1bde6",
+  "real_size": "9",
+  "start_commit_sha": "b57303a10c4edf857ee372b480a38395fa3b3afa",
+  "state": "collected"
+}

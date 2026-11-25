@@ -1,0 +1,33 @@
+{
+  "base_commit_sha": "e21315c8da882510deb28297f67f6addb50c2702",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T04:58:45.000+09:00",
+      "committed_date": "2026-08-06T04:58:45.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T04:58:45.000+09:00",
+      "extended_trailers": {},
+      "id": "1db311ebeaa9124352b449d24a652e2d52dd2e00",
+      "message": "[BE](api) S15P11E102-348 fact_candidate 취소 엔드포인트 — '기억하지 마'의 서버 절반\n\n- FactCandidateStatus.CANCELLED_BY_SENIOR 신설 (REJECTED 와 구분 — 누가 왜 닫았는지가\n  T4 신뢰의 근거. varchar(40)+CHECK 없음이라 DDL 변경 불필요)\n- FactCandidate.cancelBySenior(): 미확정 4단계에서만 전이, CONFIRMED 이후는\n  IllegalStateException (materialize 가드와 같은 관례)\n- POST /api/v1/robot/fact-candidates/cancel — 대화 단위 취소(로봇은 후보 id 를 모름),\n  멱등, 소유권 검증은 인테이크와 동일 규칙, /api/v1/robot/* 라 공유 시크릿 인증 자동\n- 재질의·확인요청·대시보드는 상태 화이트리스트라 자동 제외\n- FactCandidateCancellationServiceTest 8건 (실 PostgreSQL): 대화 단위·타 대화 보존·\n  재질의 제외·CONFIRMED 보존·멱등·소유권\n- 문서: 코드사전 Excel+CSV 재생성, mvp-erd, 검증 스크립트 코드값\n\n./gradlew test BUILD SUCCESSFUL. 로봇 쪽 호출 배선(forget_conversation→이 엔드포인트)은\nAI 라인 후속.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "e21315c8da882510deb28297f67f6addb50c2702"
+      ],
+      "short_id": "1db311eb",
+      "title": "[BE](api) S15P11E102-348 fact_candidate 취소 엔드포인트 — '기억하지 마'의 서버 절반",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1db311ebeaa9124352b449d24a652e2d52dd2e00"
+    }
+  ],
+  "created_at": "2026-08-06T07:11:41.797+09:00",
+  "diffs": [],
+  "head_commit_sha": "1db311ebeaa9124352b449d24a652e2d52dd2e00",
+  "id": 2135651,
+  "merge_request_id": 924030,
+  "patch_id_sha": "7c7100f608b37224902e5c63551eb6d495b5d1e3",
+  "real_size": "15",
+  "start_commit_sha": "5cb4c922413c6b4283d15437594b573f4401422e",
+  "state": "without_files"
+}

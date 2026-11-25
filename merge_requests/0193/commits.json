@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T03:16:14.000+09:00",
+    "committed_date": "2026-08-05T03:16:14.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T03:16:14.000+09:00",
+    "extended_trailers": {},
+    "id": "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a",
+    "message": "[BE](schema) S15P11E102-259 생년월일과 질환을 대화 문맥에 싣는다 — 프롬프트가 찾던 두 칸을 서버가 채운다\n\nrecord_type 이름표 오타부터 고친다: ConversationContextService 만\n\"CONDITION\"·\"SCHEDULE\" 이라는 존재하지 않는 값을 찾고 있었다(실제 값은\nHEALTH_CONDITION·PERSONAL_SCHEDULE). record_type 이 raw String 이라 컴파일러가\n막지 못했고 결과가 항상 0건이라 오류도 없었다.\n\nV9 마이그레이션으로 app_user.birth_date(nullable) 를 추가하고, 나이는 저장하지\n않고 조회 시점에 계산한다. ConversationContextResponse.SeniorProfile 에 age·\nconditions 를 추가했다 — conditions 는 동의된 HEALTH_CONDITION care_record 를\n정확 조회로 싣는다(CLAUDE.md §8, 벡터 검색 아님). 생년월일이 없으면 age 는\nnull 이고 오류는 나지 않는다.\n\n온보딩 질문 세트에 BIRTH_DATE(개인화 동의 게이트, 비민감, PREFERRED_NAME 과\n같은 모양)를 추가하고 OnboardingMaterializer 에 분기를 더했다.\nvalidate-column-definition.py 의 required_codes 와 컬럼정의서 CSV 스냅샷\n(257 이 만든 columns.csv)에도 이번 스키마 변경분을 반영했다.\nFlywayMigrationValidationTest 의 기대 버전 목록에 \"9\" 를 추가했다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "eab018e55b6b9451d7e08db3eb10136caf8ecbe9"
+    ],
+    "short_id": "5a8c1e6a",
+    "title": "[BE](schema) S15P11E102-259 생년월일과 질환을 대화 문맥에 싣는다 — 프롬프트가 찾던 두 칸을 서버가 채운다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-08-06T20:44:44.000+09:00",
+    "committed_date": "2026-08-06T20:44:44.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-08-06T20:44:44.000+09:00",
+    "extended_trailers": {},
+    "id": "86a8bc2bff01a4488557f31a109f7912d62071e1",
+    "message": "[hotfix] 충돌 해결\n",
+    "parent_ids": [
+      "2a48df2c4675a3339b0a7adb8862e2429015b84d",
+      "5a7039b545baed73b24c4491f3991148d42d2c4c"
+    ],
+    "short_id": "86a8bc2b",
+    "title": "[hotfix] 충돌 해결",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/86a8bc2bff01a4488557f31a109f7912d62071e1"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-08-06T14:21:29.000+09:00",
+    "committed_date": "2026-08-06T14:21:29.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-08-06T14:21:29.000+09:00",
+    "extended_trailers": {},
+    "id": "2a48df2c4675a3339b0a7adb8862e2429015b84d",
+    "message": "feat(robot): [S15P11E102-358] MQTT 명령 기반 전진 통신 테스트 구현\n",
+    "parent_ids": [
+      "5bafad7974834506b57b6903d1919effe933017d"
+    ],
+    "short_id": "2a48df2c",
+    "title": "feat(robot): [S15P11E102-358] MQTT 명령 기반 전진 통신 테스트 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2a48df2c4675a3339b0a7adb8862e2429015b84d"
+  }
+]

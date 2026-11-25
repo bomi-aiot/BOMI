@@ -1,0 +1,98 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T02:53:38.000+09:00",
+    "committed_date": "2026-08-08T02:53:38.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T02:53:38.000+09:00",
+    "extended_trailers": {},
+    "id": "d8872dfdb2c489f44585f46960a5152b3adf2f79",
+    "message": "fix: 중복 노드 경고 - ros2 run 방식으로 수정\n",
+    "parent_ids": [
+      "9449a0e6ad41202fe5bada1178300672bc0095a4"
+    ],
+    "short_id": "d8872dfd",
+    "title": "fix: 중복 노드 경고 - ros2 run 방식으로 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d8872dfdb2c489f44585f46960a5152b3adf2f79"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T02:46:18.000+09:00",
+    "committed_date": "2026-08-08T02:46:18.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T02:46:18.000+09:00",
+    "extended_trailers": {},
+    "id": "9449a0e6ad41202fe5bada1178300672bc0095a4",
+    "message": "fix: 기존 ROS 프로세스 없을 때 pkill 반환값 오류로 처리하는 문제 해결\n",
+    "parent_ids": [
+      "d55b9411efd96bd5ebe01a9251ee5ae8accfc915"
+    ],
+    "short_id": "9449a0e6",
+    "title": "fix: 기존 ROS 프로세스 없을 때 pkill 반환값 오류로 처리하는 문제 해결",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9449a0e6ad41202fe5bada1178300672bc0095a4"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T02:43:04.000+09:00",
+    "committed_date": "2026-08-08T02:43:04.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T02:43:04.000+09:00",
+    "extended_trailers": {},
+    "id": "d55b9411efd96bd5ebe01a9251ee5ae8accfc915",
+    "message": "fix:  ROS2 환경 파일과 스크립트 설정 충돌 오류 해결\n",
+    "parent_ids": [
+      "2877c55e16b99de9ed8f9225e94de348830804ce"
+    ],
+    "short_id": "d55b9411",
+    "title": "fix:  ROS2 환경 파일과 스크립트 설정 충돌 오류 해결",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d55b9411efd96bd5ebe01a9251ee5ae8accfc915"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T02:42:11.000+09:00",
+    "committed_date": "2026-08-08T02:42:11.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T02:42:11.000+09:00",
+    "extended_trailers": {},
+    "id": "2877c55e16b99de9ed8f9225e94de348830804ce",
+    "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into robot/feat/S15P11E102-373-navigation-run-scripts\n",
+    "parent_ids": [
+      "98642faefc9aa7b0ac2bb3ecdea1a21cd418628f",
+      "b2fff820c1865f2a6c326863f7bcde8a792bbd2c"
+    ],
+    "short_id": "2877c55e",
+    "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into robot/feat/S15P11E102-373-navigation-run-scripts",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2877c55e16b99de9ed8f9225e94de348830804ce"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T02:37:44.000+09:00",
+    "committed_date": "2026-08-08T02:37:44.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T02:37:44.000+09:00",
+    "extended_trailers": {},
+    "id": "98642faefc9aa7b0ac2bb3ecdea1a21cd418628f",
+    "message": "feat(robot): 현관 센서 자동주행 및 순찰 실행 스크립트 추가\n",
+    "parent_ids": [
+      "6dc3b0e5a3d78cd21f2ba924328aa96806d4a1a0"
+    ],
+    "short_id": "98642fae",
+    "title": "feat(robot): 현관 센서 자동주행 및 순찰 실행 스크립트 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/98642faefc9aa7b0ac2bb3ecdea1a21cd418628f"
+  }
+]

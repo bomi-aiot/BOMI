@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-05T16:15:53.000+09:00",
+    "committed_date": "2026-08-05T16:15:53.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-05T16:15:53.000+09:00",
+    "extended_trailers": {},
+    "id": "8e61a6cda9bb04c5be16f89d6c24fee6d7eb1b68",
+    "message": "feat: S15P11E102-335 보미야 호출 백엔드 시나리오 구현\n",
+    "parent_ids": [
+      "de4fdafdb9597fa5d72a61beda305d08d9bcf413"
+    ],
+    "short_id": "8e61a6cd",
+    "title": "feat: S15P11E102-335 보미야 호출 백엔드 시나리오 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8e61a6cda9bb04c5be16f89d6c24fee6d7eb1b68"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-05T16:14:57.000+09:00",
+    "committed_date": "2026-08-05T16:14:57.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-05T16:14:57.000+09:00",
+    "extended_trailers": {},
+    "id": "de4fdafdb9597fa5d72a61beda305d08d9bcf413",
+    "message": "feat: S15P11E102-335 보미야 호출 백엔드 시나리오 구현\n",
+    "parent_ids": [
+      "2b4d7170492030adcec48511e3303071fd7ee0af"
+    ],
+    "short_id": "de4fdafd",
+    "title": "feat: S15P11E102-335 보미야 호출 백엔드 시나리오 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/de4fdafdb9597fa5d72a61beda305d08d9bcf413"
+  }
+]

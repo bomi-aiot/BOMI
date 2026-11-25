@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-01T17:05:39.000+09:00",
+    "committed_date": "2026-08-01T17:05:39.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-01T17:05:39.000+09:00",
+    "extended_trailers": {},
+    "id": "47fa8495e7e9edfe8472311a0738760b7d22f721",
+    "message": "Merge branch 'fe/feat/S15P11E102-219-p0-mock-escape' into 'fe-develop'\n\n[FE] S15P11E102-219 P0 화면 mock 탈출 + 실서버 연동\n\nSee merge request s15-webmobile3-sub1/S15P11E102!115",
+    "parent_ids": [
+      "6f46ea90a0083d733636d66ef639fb9e29e9ce4c",
+      "233fab16529bb8571f9b7ac5bdc914e22b2355ca"
+    ],
+    "short_id": "47fa8495",
+    "title": "Merge branch 'fe/feat/S15P11E102-219-p0-mock-escape' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/47fa8495e7e9edfe8472311a0738760b7d22f721"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-01T17:05:39.000+09:00",
+    "committed_date": "2026-08-01T17:05:39.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-01T17:05:39.000+09:00",
+    "extended_trailers": {},
+    "id": "233fab16529bb8571f9b7ac5bdc914e22b2355ca",
+    "message": "[FE] S15P11E102-219 P0 화면 mock 탈출 + 실서버 연동\n",
+    "parent_ids": [
+      "6f46ea90a0083d733636d66ef639fb9e29e9ce4c"
+    ],
+    "short_id": "233fab16",
+    "title": "[FE] S15P11E102-219 P0 화면 mock 탈출 + 실서버 연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/233fab16529bb8571f9b7ac5bdc914e22b2355ca"
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-02T14:34:30.817+09:00",
+  "description": "## 📌 작업 내용\n- 일정·복약·기억 화면을 목업에서 실서버로 연동했습니다. 프로필은 스키마 부재로 목업 유지합니다.\n\n## 🔍 주요 변경 사항\n- 매퍼 추가: schedule / medication / memory (BE 필드 → FE 타입 변환)\n- HttpBomiService 오버라이드\n  - 조회: getSchedules / getMedications / getMedicationResponses / getConversationPreferences\n  - 쓰기: 복약 등록·수정·삭제·상태토글·알림토글, 일정 등록·수정\n- http.ts: httpPut/httpDelete 추가\n- getInitialData 번들에 실데이터 포함\n\n## 🧪 테스트 내용\n- [x] 로컬 테스트 완료 (tsc --noEmit)\n- [x] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인\n\n## 📷 스크린샷\n<!-- 배포 후 첨부 예정 -->\n\n## ✅ 리뷰 요청 사항\n- 복약 dosage 조합(`dose`+`doseUnit`)·기억 title/isEnabled 파생 로직\n- 쓰기 응답을 기존 매퍼로 재변환하는 흐름\n\n## 📝 참고 사항\n- 기억 title/isEnabled는 memory 테이블에 컬럼이 없어 FE에서 파생\n- 상세 갭 분석: bomi-schema-ui-gap.md\n\nCloses S15P11E102-224",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917706,
+  "iid": 123,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "7b70d4a6858bd5fb26f550339febaa51ef48e2c6",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-02T15:00:48.001+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-02T14:34:34.091+09:00",
+  "project_id": 1373900,
+  "reference": "!123",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!123",
+    "relative": "!123",
+    "short": "!123"
+  },
+  "reviewers": [],
+  "sha": "382e08a18db7ee49944fa0be37dd5c70740745ba",
+  "should_remove_source_branch": true,
+  "source_branch": "fe/feat/S15P11E102-224-care-records-connect",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "fdc1f46b51d541bb167f89cb00266d58f5e2ff78",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "fe-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[FE] S15P11E102-224 나머지 화면 실서버 연동 (일정·복약·기억)",
+  "updated_at": "2026-08-02T15:00:48.272+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/123",
+  "work_in_progress": false
+}

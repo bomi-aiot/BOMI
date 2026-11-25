@@ -1,0 +1,107 @@
+[
+  {
+    "id": "a2c47690ca093556c5925d7f04924778da2ca58c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "changed target branch from `main` to `be-develop`",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T16:23:18.369+09:00",
+        "id": 2683276,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909592,
+        "noteable_iid": 71,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T16:23:18.374+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "3e12ebd70ea74e2dff07181a5d5de35b25854d0a",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "added 1 commit\n\n<ul><li>de7e7c06 - [BE](observation) S15P11E102-141 로봇 상태·환경 관찰 반영 및 모드 동반 전이</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/71/diffs?diff_id=2093447&start_sha=c5ba25a6c558524ccfb4383d124ea96fb9e27d64)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T16:24:51.697+09:00",
+        "id": 2683284,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909592,
+        "noteable_iid": 71,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T16:24:51.701+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "a96c2307b4fecaf84c01508533845f28e15c089c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit 64ffbadaf1065b58bca610bee217dc18f7972a4a",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T16:25:05.971+09:00",
+        "id": 2683287,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909592,
+        "noteable_iid": 71,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T16:25:05.980+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "base_commit_sha": "52c872279780b35880d12ea048fdf11098fdb7f7",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-08T01:32:18.000+09:00",
+      "committed_date": "2026-08-08T01:32:18.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-08T01:32:18.000+09:00",
+      "extended_trailers": {},
+      "id": "993a507c6acf0e316feb5e380ae70f347630a71f",
+      "message": "[INFRA] 운영자 로봇 제어 콘솔 자동 배포 구성\n",
+      "parent_ids": [
+        "52c872279780b35880d12ea048fdf11098fdb7f7"
+      ],
+      "short_id": "993a507c",
+      "title": "[INFRA] 운영자 로봇 제어 콘솔 자동 배포 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/993a507c6acf0e316feb5e380ae70f347630a71f"
+    }
+  ],
+  "created_at": "2026-08-08T01:34:21.700+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,6 @@\n+.venv\n+__pycache__\n+*.py[cod]\n+tests\n+README.md\n+.git\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/tools/operator_console/.dockerignore",
+      "old_path": "backend/tools/operator_console/.dockerignore",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -3,8 +3,10 @@ FROM python:3.12-slim\n WORKDIR /app\n COPY requirements.txt .\n RUN pip install --no-cache-dir -r requirements.txt\n-COPY app.py api_client.py ./\n-COPY .streamlit ./.streamlit\n+RUN useradd --create-home --uid 10001 operator-console\n+COPY --chown=operator-console:operator-console app.py api_client.py ./\n+COPY --chown=operator-console:operator-console .streamlit ./.streamlit\n \n EXPOSE 8501\n+USER operator-console\n CMD [\"streamlit\", \"run\", \"app.py\", \"--server.address=0.0.0.0\", \"--server.port=8501\"]\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/tools/operator_console/Dockerfile",
+      "old_path": "backend/tools/operator_console/Dockerfile",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -4,9 +4,34 @@\n 이용해 Robot 상태를 확인하고, 멈춘 내비게이션 Scenario를 취소한 뒤 실제 정지를\n 확인하여 Robot mode를 `IDLE`로 복구한다.\n \n-## 실행\n+## 운영 배포\n \n-EC2에서 Backend 컨테이너의 운영 Secret을 현재 셸로 읽고 콘솔을 실행한다. Secret\n+`operator-console`은 `infra/compose.prod.yml`에 포함되며\n+`hotfix/scenario-integration` 배포 시 Backend와 함께 이미지가 빌드되고 재시작된다.\n+EC2 재부팅 뒤에도 `restart: unless-stopped` 정책으로 자동 시작된다.\n+\n+최초 자동 배포 전에 기존에 터미널이나 tmux에서 수동 실행한 Streamlit을 종료한다.\n+수동 프로세스가 `127.0.0.1:8501`을 계속 사용하면 컨테이너가 포트를 바인딩하지\n+못해 배포가 실패한다.\n+\n+```bash\n+docker ps --filter name=bomi-operator-console\n+docker inspect bomi-operator-console \\\n+  --format '{{if .State.Health}}{{.State.Health.Status}}{{end}}'\n+```\n+\n+서비스는 EC2의 `127.0.0.1:8501`에만 공개된다. 운영자 PC에서 SSH 터널을 연다.\n+\n+```bash\n+ssh -N -L 8501:127.0.0.1:8501 <EC2 SSH Host 별칭>\n+```\n+\n+브라우저에서 `http://localhost:8501`을 연다. EC2 보안 그룹에 8501 포트를 공개하지\n+않는다.\n+\n+## 로컬 수동 실행\n+\n+개발 중에는 Backend 컨테이너의 운영 Secret을 현재 셸로 읽고 콘솔을 실행한다. Secret\n 값 자체를 화면이나 로그에 출력하지 않는다.\n \n ```bash\n@@ -22,15 +47,6 @@ test -n \"$OPERATOR_SHARED_SECRET\"\n streamlit run app.py\n ```\n \n-기본 설정은 `127.0.0.1:8501`에만 바인딩된다. 운영자 PC에서 SSH 터널을 연다.\n-\n-```bash\n-ssh -L 8501:127.0.0.1:8501 ubuntu@i15e102.p.ssafy.io\n-```\n-\n-브라우저에서 `http://localhost:8501`을 연다. EC2 보안 그룹에 8501 포트를 공개하지\n-않는다.\n-\n ## 안전 절차\n \n 1. 화면에서 Robot mode와 활성 Scenario를 확인한다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/tools/operator_console/README.md",
+      "old_path": "backend/tools/operator_console/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -160,14 +160,16 @@ pipeline {\n         // BACKEND_IMAGE_TAG 를 셸 환경으로 넘겨 새 SHA 태그로만 빌드한다. Compose 의\n         // 변수 우선순위는 셸 환경 > --env-file 이므로 production.env 는 읽기만 하고\n         // 쓰지 않으며, 지금 돌고 있는 이미지의 태그도 덮어쓰지 않는다.\n-        stage('Build Backend') {\n+        stage('Build Backend and Operator Console') {\n             steps {\n                 sh '''set -eu\n-                    BACKEND_IMAGE_TAG=\"$BOMI_GIT_SHA\" docker compose \\\n+                    BACKEND_IMAGE_TAG=\"$BOMI_GIT_SHA\" \\\n+                    OPERATOR_CONSOLE_IMAGE_TAG=\"$BOMI_GIT_SHA\" docker compose \\\n                       --env-file \"$BOMI_ENV_FILE\" \\\n                       -f \"$BOMI_COMPOSE_FILE\" \\\n-                      build backend\n-                    docker image inspect \"bomi-backend:$BOMI_GIT_SHA\" >/dev/null'''\n+                      build backend operator-console\n+                    docker image inspect \"bomi-backend:$BOMI_GIT_SHA\" >/dev/null\n+                    docker image inspect \"bomi-operator-console:$BOMI_GIT_SHA\" >/dev/null'''\n             }\n         }\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "ci/Jenkinsfile.integration",
+      "old_path": "ci/Jenkinsfile.integration",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -211,6 +211,45 @@ services:\n       - proxy-net\n       - bomi-mqtt-net\n \n+  operator-console:\n+    build:\n+      context: ../backend/tools/operator_console\n+      dockerfile: Dockerfile\n+    image: bomi-operator-console:${OPERATOR_CONSOLE_IMAGE_TAG:-local}\n+    container_name: bomi-operator-console\n+    restart: unless-stopped\n+    depends_on:\n+      backend:\n+        condition: service_healthy\n+    environment:\n+      BOMI_BACKEND_URL: http://backend:8080\n+      OPERATOR_SHARED_SECRET: ${OPERATOR_SHARED_SECRET:?OPERATOR_SHARED_SECRET is required}\n+      PYTHONDONTWRITEBYTECODE: \"1\"\n+      HOME: /tmp\n+    ports:\n+      - \"127.0.0.1:8501:8501\"\n+    healthcheck:\n+      test:\n+        - CMD\n+        - python\n+        - -c\n+        - >-\n+          import urllib.request;\n+          urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2).read()\n+      interval: 10s\n+      timeout: 5s\n+      retries: 10\n+      start_period: 20s\n+    mem_limit: 256m\n+    cpus: 0.5\n+    read_only: true\n+    tmpfs:\n+      - /tmp:size=32m,mode=1777\n+    security_opt:\n+      - no-new-privileges:true\n+    networks:\n+      - backend-net\n+\n   frontend:\n     build:\n       context: ../frontend\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -122,6 +122,7 @@ OPERATOR_ID=\n \n # Use a Git commit SHA or release identifier in deployed environments.\n BACKEND_IMAGE_TAG=local\n+OPERATOR_CONSOLE_IMAGE_TAG=local\n FRONTEND_IMAGE_TAG=local\n \n BOMI_DOMAIN=i15e102.p.ssafy.io\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -10,16 +10,18 @@ initialize_deploy\n verify_release_commit \"$BOMI_RELEASE_BRANCH\"\n deploy_log \"Deploying Backend commit $GIT_SHA from $BOMI_RELEASE_BRANCH\"\n set_env_value BACKEND_IMAGE_TAG \"$GIT_SHA\"\n+set_env_value OPERATOR_CONSOLE_IMAGE_TAG \"$GIT_SHA\"\n compose config --quiet\n compose up -d --wait --wait-timeout 60 postgres\n-compose build backend\n-compose up -d --wait --wait-timeout 120 backend\n+compose build backend operator-console\n+compose up -d --wait --wait-timeout 120 backend operator-console\n verify_container_health bomi-postgres\n # Qdrant 는 backend 의 depends_on 으로 함께 뜬다(compose up 이 의존성을 시작한다).\n # 그래도 여기서 따로 확인한다 — 확인하지 않으면 Qdrant 가 불건강할 때 \"backend 가\n # healthy 가 되지 않았다\"로만 실패하고, 원인이 색인 서버라는 사실이 로그에 없다.\n verify_container_health bomi-qdrant\n verify_container_health bomi-backend\n+verify_container_health bomi-operator-console\n # 공용 Nginx 가 마운트하는 conf.d 는 이 워크스페이스의 것이다(compose.prod.yml).\n # 방금 checkout 으로 파일이 바뀌었을 수 있으니 여기서 반영한다. Frontend 배포에는\n # 넣지 않는다 — nginx 는 fe 워크스페이스를 마운트하지 않으므로 리로드할 이유가 없다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-backend.sh",
+      "old_path": "scripts/deploy/deploy-backend.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -65,6 +65,7 @@ readonly BOMI_DOMAIN=\"$(read_env_value BOMI_DOMAIN)\"\n log \"Starting deployment for Git commit $GIT_SHA\"\n log 'Updating Backend and Frontend image tags'\n set_env_value BACKEND_IMAGE_TAG \"$GIT_SHA\"\n+set_env_value OPERATOR_CONSOLE_IMAGE_TAG \"$GIT_SHA\"\n set_env_value FRONTEND_IMAGE_TAG \"$GIT_SHA\"\n \n log 'Validating Docker Compose configuration'\n@@ -73,18 +74,18 @@ compose config --quiet\n log 'Ensuring PostgreSQL is healthy'\n compose up -d --wait --wait-timeout 60 postgres\n \n-log 'Building Backend and Frontend images'\n-compose build backend frontend\n+log 'Building Backend, Operator Console and Frontend images'\n+compose build backend operator-console frontend\n \n log 'Starting application containers'\n-compose up -d --wait --wait-timeout 120 backend frontend\n+compose up -d --wait --wait-timeout 120 backend operator-console frontend\n \n log 'Recreating public Nginx with the current configuration'\n compose up -d --force-recreate --wait --wait-timeout 60 nginx\n \n log 'Verifying container health'\n-compose ps postgres backend frontend nginx\n-for container in bomi-postgres bomi-backend bomi-frontend bomi-nginx; do\n+compose ps postgres backend operator-console frontend nginx\n+for container in bomi-postgres bomi-backend bomi-operator-console bomi-frontend bomi-nginx; do\n   health=\"$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' \"$container\")\"\n   [[ \"$health\" == 'healthy' ]] || fail \"$container is not healthy (state: $health)\"\n done\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-production.sh",
+      "old_path": "scripts/deploy/deploy-production.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "993a507c6acf0e316feb5e380ae70f347630a71f",
+  "id": 2144250,
+  "merge_request_id": 927122,
+  "patch_id_sha": "adec4bc49f5a1c952cac2f6ba7071fe7919dabf6",
+  "real_size": "8",
+  "start_commit_sha": "b498d3b010ebd2c10eb579ce31a3afcaefb235b9",
+  "state": "collected"
+}

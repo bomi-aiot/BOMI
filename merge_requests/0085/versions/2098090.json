@@ -1,0 +1,249 @@
+{
+  "base_commit_sha": "4187a2e2932c59da659927a5d748eaf07c568cc5",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-28T23:10:36.000+09:00",
+      "committed_date": "2026-07-28T23:10:36.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-28T23:10:36.000+09:00",
+      "extended_trailers": {},
+      "id": "bd6dcba1e1d8410851e0b6eb11a86dad7ffe113d",
+      "message": "Merge branch 'infra/feat/S15P11E102-131-enable-backend-mqtt' into 'be-develop'\n\n[INFRA](MQTT) S15P11E102-131 백엔드 MQTT 브로커 연결 활성화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!84",
+      "parent_ids": [
+        "467a0abf6c450f7d7a2b4601b9c286493f35ef82",
+        "39ee464737940b176bd635a95ea6a969bfb8a082"
+      ],
+      "short_id": "bd6dcba1",
+      "title": "Merge branch 'infra/feat/S15P11E102-131-enable-backend-mqtt' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bd6dcba1e1d8410851e0b6eb11a86dad7ffe113d"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-28T23:10:36.000+09:00",
+      "committed_date": "2026-07-28T23:10:36.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-28T23:10:36.000+09:00",
+      "extended_trailers": {},
+      "id": "39ee464737940b176bd635a95ea6a969bfb8a082",
+      "message": "[INFRA](MQTT) S15P11E102-131 백엔드 MQTT 브로커 연결 활성화\n",
+      "parent_ids": [
+        "467a0abf6c450f7d7a2b4601b9c286493f35ef82"
+      ],
+      "short_id": "39ee4647",
+      "title": "[INFRA](MQTT) S15P11E102-131 백엔드 MQTT 브로커 연결 활성화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/39ee464737940b176bd635a95ea6a969bfb8a082"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-28T12:05:20.000+09:00",
+      "committed_date": "2026-07-28T12:05:20.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-28T12:05:20.000+09:00",
+      "extended_trailers": {},
+      "id": "467a0abf6c450f7d7a2b4601b9c286493f35ef82",
+      "message": "Merge branch 'S15P11E102-150-be-의료정보-raw데이터-저장용-임시-테이블-3-가지-생성' into 'be-develop'\n\n[BE](DB) S15P11E102-150 의료정보 raw 데이터 별도 DB 적재 스크립트 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!81",
+      "parent_ids": [
+        "96c15eed16996de6a8896122c23b99f2cbbca3a0",
+        "6222031f2b5845bc5cc8bfdc56ec1f765bf42af6"
+      ],
+      "short_id": "467a0abf",
+      "title": "Merge branch 'S15P11E102-150-be-의료정보-raw데이터-저장용-임시-테이블-3-가지-생성' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/467a0abf6c450f7d7a2b4601b9c286493f35ef82"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-28T12:05:20.000+09:00",
+      "committed_date": "2026-07-28T12:05:20.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-28T12:05:20.000+09:00",
+      "extended_trailers": {},
+      "id": "6222031f2b5845bc5cc8bfdc56ec1f765bf42af6",
+      "message": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 별도 DB 적재 스크립트 추가\n",
+      "parent_ids": [
+        "96c15eed16996de6a8896122c23b99f2cbbca3a0"
+      ],
+      "short_id": "6222031f",
+      "title": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 별도 DB 적재 스크립트 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6222031f2b5845bc5cc8bfdc56ec1f765bf42af6"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-28T11:45:17.000+09:00",
+      "committed_date": "2026-07-28T11:45:17.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-28T11:45:17.000+09:00",
+      "extended_trailers": {},
+      "id": "96c15eed16996de6a8896122c23b99f2cbbca3a0",
+      "message": "Merge branch 'be/chore/S15P11E102-160-flyway-migration' into 'be-develop'\n\n[BE](docs) S15P11E102-160 Flyway 마이그레이션 가이드 문서 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!80",
+      "parent_ids": [
+        "4187a2e2932c59da659927a5d748eaf07c568cc5",
+        "05e9b5b3aec4c444994a90011c75a1a6d7070776"
+      ],
+      "short_id": "96c15eed",
+      "title": "Merge branch 'be/chore/S15P11E102-160-flyway-migration' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/96c15eed16996de6a8896122c23b99f2cbbca3a0"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-28T11:41:12.000+09:00",
+      "committed_date": "2026-07-28T11:41:12.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-28T11:41:12.000+09:00",
+      "extended_trailers": {},
+      "id": "05e9b5b3aec4c444994a90011c75a1a6d7070776",
+      "message": "[BE](docs) S15P11E102-160 Flyway 마이그레이션 가이드 문서 추가\n",
+      "parent_ids": [
+        "98b2139cd231a4ccbe9e5e1211cf45119476fe0d"
+      ],
+      "short_id": "05e9b5b3",
+      "title": "[BE](docs) S15P11E102-160 Flyway 마이그레이션 가이드 문서 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/05e9b5b3aec4c444994a90011c75a1a6d7070776"
+    }
+  ],
+  "created_at": "2026-07-28T23:11:54.809+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,145 @@\n+# Flyway 마이그레이션 가이드 (백엔드 스키마 관리)\n+\n+> 대상: 백엔드 개발자 누구나. \"엔티티 바꿨는데 DB는 어떻게 반영돼?\"에 답하는 문서.\n+> 관련 설정: `build.gradle`(flyway 의존성), `application.yml`(ddl-auto=validate, flyway), `src/main/resources/db/migration/`\n+\n+---\n+\n+## 0. 한 줄 요약\n+\n+이제 DB 스키마는 **Flyway가 SQL 파일로 만들고**, **Hibernate는 `validate`로 \"엔티티와 맞나\" 검사만** 합니다. 엔티티를 바꾸면 **마이그레이션 SQL 파일(V2, V3...)을 함께 추가**해야 합니다.\n+\n+## 1. 왜 바꿨나 — JPA 자동반영 vs Flyway\n+\n+DB엔 실제 테이블이 있어야 하고, 누군가 `CREATE TABLE` 같은 DDL을 실행해줘야 합니다. 그 \"누가 어떻게\"의 차이입니다.\n+\n+| | JPA `ddl-auto=update` (이전) | Flyway + `validate` (현재) |\n+| --- | --- | --- |\n+| 스키마 만드는 주체 | Hibernate가 엔티티 보고 자동 | 개발자가 쓴 SQL 파일 |\n+| SQL 파일 | 없음 | `V1__init.sql`, `V2__...` 로 관리 |\n+| 변경 이력 | 없음 | `flyway_schema_history` 장부 + PR |\n+| 타입변경·삭제·데이터이관 | 못 함(더하기만) | 가능 |\n+| 리뷰/롤백 | 어려움 | 코드처럼 리뷰 가능 |\n+| Hibernate 역할 | 몰래 스키마 변경 | 검사만(validate) |\n+\n+`ddl-auto=update`는 편하지만 불투명하고 위험(운영 안티패턴)해서, 스키마가 작은 초기에 Flyway로 전환했습니다.\n+\n+## 2. 현재 구성 (역할 분담)\n+\n+- **Flyway = 짓는 사람**: `db/migration/V*.sql`을 순서대로 실행해 스키마 생성. `flyway_schema_history` 테이블에 \"어디까지 실행했는지\" 기록하고, 새 버전만 1회씩 적용.\n+- **Hibernate = 준공검사관**: `spring.jpa.hibernate.ddl-auto: validate` — 스키마를 바꾸지 않고 \"엔티티 ↔ DB가 일치하나\"만 확인. 안 맞으면 **앱이 아예 안 뜸**(안전장치).\n+\n+관련 설정 요약:\n+\n+```yaml\n+# application.yml (운영/기본)\n+spring:\n+  jpa:\n+    hibernate:\n+      ddl-auto: validate\n+  flyway:\n+    enabled: true\n+    baseline-on-migrate: false   # 빈 DB 전제\n+```\n+\n+```yaml\n+# application-datajpa.yml (H2 슬라이스 테스트)\n+spring:\n+  flyway:\n+    enabled: false               # 테스트는 H2 + Hibernate create-drop 유지\n+```\n+\n+> 테스트(H2)에서는 Flyway를 끕니다. V*.sql은 PostgreSQL 문법이라 H2에서 돌리면 깨지기 때문.\n+\n+## 3. 스키마를 바꾸는 법 (핵심 워크플로우)\n+\n+엔티티를 바꾸면 **새 마이그레이션 파일을 추가**합니다.\n+\n+### 규칙\n+\n+1. **이미 적용된 마이그레이션은 절대 수정 금지.** (`V1__init.sql` 등) Flyway가 체크섬으로 기억하므로, 바꾸면 배포 시 에러.\n+2. 변경은 **다음 번호 파일을 새로 추가**해서 delta만 작성. (`V2__...`, `V3__...`)\n+3. **엔티티 변경과 마이그레이션을 같은 PR**에 담는다.\n+4. 파일명 규약: `V{번호}__{설명}.sql` (밑줄 **2개**). 번호는 순증가.\n+\n+### 예시 — 로봇에 nickname 컬럼 추가\n+\n+1) 엔티티 수정:\n+\n+```java\n+@Column(name = \"nickname\", length = 50)\n+private String nickname;\n+```\n+\n+2) 새 파일 `src/main/resources/db/migration/V2__add_robot_nickname.sql`:\n+\n+```sql\n+ALTER TABLE robot ADD COLUMN nickname varchar(50);\n+```\n+\n+3) 둘을 함께 커밋 → 배포 시 Flyway가 V2 실행 → Hibernate validate 통과.\n+\n+> 안전장치: 엔티티만 바꾸고 마이그레이션을 깜빡하면, 배포 때 `validate`가 \"그 컬럼 DB에 없다\"며 앱을 안 띄웁니다. 조용히 어긋나는 사고를 막아줍니다.\n+\n+## 4. 로컬에서 검증하는 법 (배포 전 리허설)\n+\n+새 마이그레이션이 엔티티와 맞는지 **실제 PostgreSQL**에 한 번 띄워 확인합니다. (H2 테스트만으론 배열/JSONB/타입 차이를 못 잡음)\n+\n+빈 Postgres 준비 (Docker; SSAFY에서 Docker Desktop이 막히면 WSL2 안에서 Docker 엔진 사용):\n+\n+```bash\n+# WSL 우분투 (repo는 /mnt/c/BOMI)\n+sudo service docker start\n+cd /mnt/c/BOMI\n+sudo docker compose down -v          # 빈 상태 보장\n+sudo docker compose up -d postgres\n+```\n+\n+앱 실행 (윈도우 Git Bash):\n+\n+```bash\n+cd /c/BOMI/backend\n+./gradlew bootRun\n+```\n+\n+로그 확인:\n+\n+- ✅ `Migrating schema \"public\" to version \"N - ...\"` → `Started BomiBackendApplication` → validate 통과.\n+- ❌ `Schema-validation: ...` → 마이그레이션과 엔티티 불일치. 해당 컬럼 수정.\n+\n+확인 후 `Ctrl+C`.\n+\n+## 5. 배포 시 주의 (첫 Flyway 배포)\n+\n+- Flyway V1은 **빈 스키마**에서 실행되어야 합니다. 과거 `ddl-auto=update`로 만들어진 구 테이블이 남아 있으면 `CREATE TABLE`이 충돌합니다.\n+- 첫 배포 전, 대상 DB가 비어 있지 않으면 비우고 시작:\n+\n+  ```sql\n+  DROP SCHEMA public CASCADE;\n+  CREATE SCHEMA public;\n+  GRANT ALL ON SCHEMA public TO bomi;\n+  GRANT ALL ON SCHEMA public TO public;\n+  ```\n+\n+- 순서: **DB 비우기 → 곧바로 배포** (구 update 앱이 재기동으로 테이블을 재생성하지 못하게).\n+- 데이터를 보존해야 하는데 스키마가 이미 있는 경우엔 `baseline-on-migrate: true`가 필요하지만, 구 스키마가 현행 엔티티와 다르면 validate가 깨질 수 있어 권장하지 않습니다(초기엔 비우고 시작이 깔끔).\n+- **두 번째 배포부터는** 그냥 머지만 하면 Flyway가 새 V파일만 자동 적용합니다.\n+\n+## 6. 파일 위치·네이밍\n+\n+```\n+backend/src/main/resources/db/migration/\n+  V1__init.sql              # 초기 전체 스키마\n+  V2__add_robot_nickname.sql\n+  V3__...\n+```\n+\n+- 접두사 `V`, 버전 숫자, 구분자 `__`(밑줄 2개), 설명(공백은 `_`).\n+- 한 파일 = 하나의 논리적 변경 권장.\n+\n+## 7. 자주 하는 질문\n+\n+- **Q. 엔티티 바꿀 때마다 SQL도 써야 해요?**  네. 대신 기존 파일은 두고 새 V파일만 추가.\n+- **Q. V1을 잘못 썼으면?**  아직 어디에도 적용 전이면 고쳐도 되지만, 공유/배포된 DB에 한 번이라도 적용됐으면 수정 말고 V2로 바로잡기.\n+- **Q. embedding(VECTOR)/pgvector는?**  현재 엔티티가 미매핑이라 V1에서 제외. 도입 시 별도 V파일에서 `CREATE EXTENSION vector;` + 컬럼 추가.\n+- **Q. 큰 변경의 DDL 초안을 자동으로 얻고 싶다.**  Hibernate 스키마 생성 스크립트로 초안을 뽑아 참고할 수 있음(팀에 문의).\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "docs/database/flyway-guide.md",
+      "old_path": "docs/database/flyway-guide.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,6 +1,7 @@\n # Spring Boot: receive IoT/robot events and publish robot commands.\n user bomi-backend\n topic read bomi/v1/iot/+/events\n+topic read bomi/v1/robot/+/events\n topic write bomi/v1/robot/+/commands\n topic read bomi/v1/robot/+/status\n topic read bomi/v1/robot/+/results\n@@ -9,9 +10,10 @@ topic read bomi/v1/robot/+/results\n user bomi-iot-gateway\n topic write bomi/v1/iot/+/events\n \n-# Jetson/Robot MQTT bridge: consume commands and publish status/results.\n+# Jetson/Robot MQTT bridge: consume commands and publish events/status/results.\n user bomi-jetson\n topic read bomi/v1/robot/+/commands\n+topic write bomi/v1/robot/+/events\n topic write bomi/v1/robot/+/status\n topic write bomi/v1/robot/+/results\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/docker/mosquitto/production/acl",
+      "old_path": "infra/docker/mosquitto/production/acl",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -42,6 +42,11 @@ services:\n         -XX:MaxRAMPercentage=75.0\n         -XX:+ExitOnOutOfMemoryError\n         -Duser.timezone=UTC\n+      MQTT_ENABLED: \"true\"\n+      MQTT_BROKER_URL: tcp://mosquitto:1883\n+      MQTT_CLIENT_ID_PREFIX: bomi-backend-prod\n+      MQTT_USERNAME: ${MQTT_USERNAME:?MQTT_USERNAME is required}\n+      MQTT_PASSWORD: ${MQTT_PASSWORD:?MQTT_PASSWORD is required}\n     healthcheck:\n       test: [\"CMD\", \"curl\", \"--fail\", \"--silent\", \"--show-error\", \"http://localhost:8080/actuator/health\"]\n       interval: 10s\n@@ -59,6 +64,7 @@ services:\n     networks:\n       - backend-net\n       - proxy-net\n+      - bomi-mqtt-net\n \n   frontend:\n     build:\n@@ -180,3 +186,6 @@ networks:\n     internal: true\n   proxy-net:\n     name: bomi-proxy-net\n+  bomi-mqtt-net:\n+    external: true\n+    name: bomi-mqtt-net\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,35 @@\n+#!/usr/bin/env bash\n+set -euo pipefail\n+\n+container_name=\"bomi-postgres\"\n+target_database=\"${PUBLIC_HEALTH_DB_NAME:-public_health_temp}\"\n+\n+if [[ ! \"$target_database\" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then\n+  echo \"Invalid database name: $target_database\" >&2\n+  exit 1\n+fi\n+\n+postgres_user=\"$(docker exec \"$container_name\" printenv POSTGRES_USER)\"\n+\n+if [[ -z \"$postgres_user\" ]]; then\n+  echo \"POSTGRES_USER is not set in $container_name\" >&2\n+  exit 1\n+fi\n+\n+database_exists=\"$(\n+  docker exec \"$container_name\" \\\n+    psql -U \"$postgres_user\" -d postgres -tAc \\\n+    \"SELECT 1 FROM pg_database WHERE datname = '$target_database'\"\n+)\"\n+\n+if [[ \"$database_exists\" == \"1\" ]]; then\n+  echo \"Target database already exists: $target_database\" >&2\n+  exit 1\n+fi\n+\n+docker exec \"$container_name\" \\\n+  createdb -U \"$postgres_user\" -O \"$postgres_user\" \"$target_database\"\n+\n+docker exec \"$container_name\" \\\n+  psql -U \"$postgres_user\" -d \"$target_database\" -Atc \\\n+  \"SELECT current_database(), current_user\"\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "scripts/data-import/public-health/00_create_database.sh",
+      "old_path": "scripts/data-import/public-health/00_create_database.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -4,8 +4,14 @@ BEGIN;\n \n DO $$\n BEGIN\n-    IF to_regnamespace('public_data_raw') IS NOT NULL THEN\n-        RAISE EXCEPTION 'Target schema public_data_raw already exists; refusing to overwrite it';\n+    IF current_database() = 'bomi' THEN\n+        RAISE EXCEPTION 'Refusing to create public-health staging tables in the bomi database';\n+    END IF;\n+\n+    IF to_regclass('public.hospital') IS NOT NULL\n+        OR to_regclass('public.drug_permit') IS NOT NULL\n+        OR to_regclass('public.pharmacy') IS NOT NULL THEN\n+        RAISE EXCEPTION 'One or more target tables already exist in the public schema';\n     END IF;\n \n     IF to_regnamespace('public_data_raw_load_20260727') IS NOT NULL THEN\n@@ -17,7 +23,7 @@ $$;\n CREATE SCHEMA public_data_raw_load_20260727;\n \n COMMENT ON SCHEMA public_data_raw_load_20260727 IS\n-    'One-time staging schema for 2026-07-27 hospital, drug permit, and pharmacy public data import';\n+    'One-time staging schema before promotion into the public schema';\n \n CREATE TABLE public_data_raw_load_20260727.hospital (\n     addr text,\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/data-import/public-health/01_create_stage.sql",
+      "old_path": "scripts/data-import/public-health/01_create_stage.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -8,8 +8,14 @@ DECLARE\n     drug_permit_count bigint;\n     pharmacy_count bigint;\n BEGIN\n-    IF to_regnamespace('public_data_raw') IS NOT NULL THEN\n-        RAISE EXCEPTION 'Target schema public_data_raw already exists; refusing to overwrite it';\n+    IF current_database() = 'bomi' THEN\n+        RAISE EXCEPTION 'Refusing to promote public-health tables in the bomi database';\n+    END IF;\n+\n+    IF to_regclass('public.hospital') IS NOT NULL\n+        OR to_regclass('public.drug_permit') IS NOT NULL\n+        OR to_regclass('public.pharmacy') IS NOT NULL THEN\n+        RAISE EXCEPTION 'One or more target tables already exist in the public schema';\n     END IF;\n \n     IF to_regnamespace('public_data_raw_load_20260727') IS NULL THEN\n@@ -48,11 +54,19 @@ CREATE INDEX drug_permit_item_seq_idx\n CREATE INDEX pharmacy_ykiho_idx\n     ON public_data_raw_load_20260727.pharmacy (ykiho);\n \n-ALTER SCHEMA public_data_raw_load_20260727\n-    RENAME TO public_data_raw;\n+ALTER TABLE public_data_raw_load_20260727.hospital\n+    SET SCHEMA public;\n+\n+ALTER TABLE public_data_raw_load_20260727.drug_permit\n+    SET SCHEMA public;\n+\n+ALTER TABLE public_data_raw_load_20260727.pharmacy\n+    SET SCHEMA public;\n+\n+DROP SCHEMA public_data_raw_load_20260727;\n \n COMMIT;\n \n-ANALYZE public_data_raw.hospital;\n-ANALYZE public_data_raw.drug_permit;\n-ANALYZE public_data_raw.pharmacy;\n+ANALYZE public.hospital;\n+ANALYZE public.drug_permit;\n+ANALYZE public.pharmacy;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/data-import/public-health/02_promote.sql",
+      "old_path": "scripts/data-import/public-health/02_promote.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,13 +1,21 @@\n \\set ON_ERROR_STOP on\n \\pset pager off\n \n+SELECT current_database() AS database_name, current_schema() AS default_schema;\n+\n+SELECT schemaname, tablename\n+FROM pg_tables\n+WHERE schemaname = 'public'\n+  AND tablename IN ('hospital', 'drug_permit', 'pharmacy')\n+ORDER BY tablename;\n+\n SELECT dataset, actual_rows, expected_rows, actual_rows = expected_rows AS matches\n FROM (\n     SELECT\n         'hospital'::text AS dataset,\n         count(*) AS actual_rows,\n         79777::bigint AS expected_rows\n-    FROM public_data_raw.hospital\n+    FROM public.hospital\n \n     UNION ALL\n \n@@ -15,7 +23,7 @@ FROM (\n         'drug_permit',\n         count(*),\n         42952::bigint\n-    FROM public_data_raw.drug_permit\n+    FROM public.drug_permit\n \n     UNION ALL\n \n@@ -23,28 +31,28 @@ FROM (\n         'pharmacy',\n         count(*),\n         25759::bigint\n-    FROM public_data_raw.pharmacy\n+    FROM public.pharmacy\n ) counts\n ORDER BY dataset;\n \n SELECT ykiho, yadm_nm, cl_cd, post_no\n-FROM public_data_raw.hospital\n+FROM public.hospital\n WHERE cl_cd = '01'\n ORDER BY ykiho\n LIMIT 3;\n \n SELECT ykiho, yadm_nm, post_no\n-FROM public_data_raw.pharmacy\n+FROM public.pharmacy\n WHERE post_no LIKE '0%'\n ORDER BY ykiho\n LIMIT 3;\n \n SELECT item_seq, item_name, item_permit_date, bizrno\n-FROM public_data_raw.drug_permit\n+FROM public.drug_permit\n ORDER BY item_seq\n LIMIT 3;\n \n SELECT\n-    (SELECT count(*) FROM public_data_raw.hospital WHERE ykiho IS NULL OR ykiho = '') AS hospital_blank_ykiho,\n-    (SELECT count(*) FROM public_data_raw.pharmacy WHERE ykiho IS NULL OR ykiho = '') AS pharmacy_blank_ykiho,\n-    (SELECT count(*) FROM public_data_raw.drug_permit WHERE item_seq IS NULL OR item_seq = '') AS drug_blank_item_seq;\n+    (SELECT count(*) FROM public.hospital WHERE ykiho IS NULL OR ykiho = '') AS hospital_blank_ykiho,\n+    (SELECT count(*) FROM public.pharmacy WHERE ykiho IS NULL OR ykiho = '') AS pharmacy_blank_ykiho,\n+    (SELECT count(*) FROM public.drug_permit WHERE item_seq IS NULL OR item_seq = '') AS drug_blank_item_seq;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/data-import/public-health/03_verify.sql",
+      "old_path": "scripts/data-import/public-health/03_verify.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,33 +2,58 @@\n set -euo pipefail\n \n import_dir=\"/home/ubuntu/bomi/import/public-health-20260727\"\n+container_name=\"bomi-postgres\"\n+target_database=\"${PUBLIC_HEALTH_DB_NAME:-public_health_temp}\"\n \n if [[ \"$(realpath -- \"$import_dir\")\" != \"/home/ubuntu/bomi/import/public-health-20260727\" ]]; then\n   echo \"Unexpected import directory: $import_dir\" >&2\n   exit 1\n fi\n \n-docker exec -i bomi-postgres \\\n-  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+if [[ ! \"$target_database\" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then\n+  echo \"Invalid database name: $target_database\" >&2\n+  exit 1\n+fi\n+\n+postgres_user=\"$(docker exec \"$container_name\" printenv POSTGRES_USER)\"\n+\n+if [[ -z \"$postgres_user\" ]]; then\n+  echo \"POSTGRES_USER is not set in $container_name\" >&2\n+  exit 1\n+fi\n+\n+database_exists=\"$(\n+  docker exec \"$container_name\" \\\n+    psql -U \"$postgres_user\" -d postgres -tAc \\\n+    \"SELECT 1 FROM pg_database WHERE datname = '$target_database'\"\n+)\"\n+\n+if [[ \"$database_exists\" != \"1\" ]]; then\n+  echo \"Target database does not exist: $target_database\" >&2\n+  exit 1\n+fi\n+\n+docker exec -i \"$container_name\" \\\n+  psql -v ON_ERROR_STOP=1 -U \"$postgres_user\" -d \"$target_database\" \\\n   < \"$import_dir/01_create_stage.sql\"\n \n-docker exec -i bomi-postgres \\\n-  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+docker exec -i \"$container_name\" \\\n+  psql -v ON_ERROR_STOP=1 -U \"$postgres_user\" -d \"$target_database\" \\\n   -c \"\\copy public_data_raw_load_20260727.hospital FROM STDIN WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')\" \\\n   < \"$import_dir/hospital.csv\"\n \n-docker exec -i bomi-postgres \\\n-  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+docker exec -i \"$container_name\" \\\n+  psql -v ON_ERROR_STOP=1 -U \"$postgres_user\" -d \"$target_database\" \\\n   -c \"\\copy public_data_raw_load_20260727.drug_permit FROM STDIN WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')\" \\\n   < \"$import_dir/drug_permit.csv\"\n \n-docker exec -i bomi-postgres \\\n-  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+docker exec -i \"$container_name\" \\\n+  psql -v ON_ERROR_STOP=1 -U \"$postgres_user\" -d \"$target_database\" \\\n   -c \"\\copy public_data_raw_load_20260727.pharmacy FROM STDIN WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')\" \\\n   < \"$import_dir/pharmacy.csv\"\n \n-docker exec bomi-postgres \\\n-  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+docker exec \"$container_name\" \\\n+  psql -v ON_ERROR_STOP=1 -U \"$postgres_user\" -d \"$target_database\" \\\n   -c \"\n     SELECT 'hospital' AS dataset, count(*) AS actual_rows, 79777 AS expected_rows\n     FROM public_data_raw_load_20260727.hospital\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/data-import/public-health/04_load_stage.sh",
+      "old_path": "scripts/data-import/public-health/04_load_stage.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,19 +1,36 @@\n # Public health data one-time import\n \n This runbook imports the 2026-07-27 hospital, drug permit, and pharmacy\n-spreadsheets into an isolated PostgreSQL schema without uploading the source\n-XLSX files to EC2.\n+spreadsheets into the `public` schema of a separate PostgreSQL database named\n+`public_health_temp`.\n+\n+The BOMI application database remains `bomi`; these scripts never change the\n+Backend `POSTGRES_DB` setting.\n \n ## Safety boundary\n \n-- Source XLSX files are read only and stay on the local machine.\n-- EC2 receives three generated UTF-8 CSV files and these SQL scripts only.\n-- PostgreSQL is backed up before schema creation.\n-- Data is loaded into `public_data_raw_load_20260727` first.\n+- Source XLSX files are read only and are not uploaded to EC2 or committed.\n+- EC2 receives three generated UTF-8 CSV files and the import scripts only.\n+- PostgreSQL is backed up before database creation.\n+- `00_create_database.sh` refuses to overwrite an existing database.\n+- Data is loaded into `public_data_raw_load_20260727` inside the target\n+  database first.\n - `02_promote.sql` refuses promotion unless all three row counts match.\n-- An existing `public_data_raw` schema is never overwritten.\n+- Existing `public.hospital`, `public.drug_permit`, or `public.pharmacy`\n+  tables are never overwritten.\n - EC2 import files are removed only after final verification succeeds.\n \n+## Final database structure\n+\n+```text\n+database: public_health_temp\n+schema: public\n+tables:\n+  - hospital\n+  - drug_permit\n+  - pharmacy\n+```\n+\n ## Expected source shape\n \n | Dataset | Source columns | Data rows |\n@@ -31,5 +48,37 @@ and `YYYYMMDD` source values are not changed during the raw import.\n /home/ubuntu/bomi/import/public-health-20260727/\n ```\n \n-After successful verification, remove only the seven known temporary files and\n-then remove the empty directory.\n+## Execution order\n+\n+Run these commands on EC2 after the CSV and script files are present in the\n+temporary path.\n+\n+```bash\n+bash /home/ubuntu/bomi/import/public-health-20260727/00_create_database.sh\n+\n+bash /home/ubuntu/bomi/import/public-health-20260727/04_load_stage.sh\n+\n+postgres_user=\"$(docker exec bomi-postgres printenv POSTGRES_USER)\"\n+\n+docker exec -i bomi-postgres \\\n+  psql -v ON_ERROR_STOP=1 \\\n+  -U \"$postgres_user\" \\\n+  -d public_health_temp \\\n+  < /home/ubuntu/bomi/import/public-health-20260727/02_promote.sql\n+\n+docker exec -i bomi-postgres \\\n+  psql -v ON_ERROR_STOP=1 \\\n+  -U \"$postgres_user\" \\\n+  -d public_health_temp \\\n+  < /home/ubuntu/bomi/import/public-health-20260727/03_verify.sql\n+```\n+\n+The database name can be overridden for an isolated verification run:\n+\n+```bash\n+PUBLIC_HEALTH_DB_NAME=public_health_script_test \\\n+  bash /home/ubuntu/bomi/import/public-health-20260727/00_create_database.sh\n+```\n+\n+After successful verification, remove only the eight known temporary files\n+and then remove the empty import directory.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/data-import/public-health/README.md",
+      "old_path": "scripts/data-import/public-health/README.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "bd6dcba1e1d8410851e0b6eb11a86dad7ffe113d",
+  "id": 2098090,
+  "merge_request_id": 911176,
+  "patch_id_sha": "9bcb367a0e6957f7e8e58787e9c4ce76adb67957",
+  "real_size": "9",
+  "start_commit_sha": "a6c750daf3247bdeeb3c78bf1ee6291634e8e15c",
+  "state": "collected"
+}

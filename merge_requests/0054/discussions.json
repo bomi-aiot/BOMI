@@ -1,0 +1,632 @@
+[
+  {
+    "id": "a991c02e9685d04250f1b5aba4c6ac2a45212b7c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "assigned to @gcodms56",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T20:54:20.850+09:00",
+        "id": 2680385,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T20:54:21.095+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f054c94705f5678ba839711e60ed63dbf04d5ec0",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 1 commit\n\n<ul><li>89359e6d - Gazebo 시뮬레이션 환경 구현</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/54/diffs?diff_id=2090763&start_sha=8745ea32d5a899acb1b8ef880009cd6023c355a8)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T21:28:18.436+09:00",
+        "id": 2680417,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T21:28:18.440+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "6021a5333ed54081a3365fa811ff6ed164ff69ed",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 1 commit\n\n<ul><li>16c7254c - feat: Gazebo 로봇 모델 생성 및 배치 구현</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/54/diffs?diff_id=2090775&start_sha=89359e6d9df6ec87dc98a875823f3e8bd53fa21a)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T21:35:08.471+09:00",
+        "id": 2680428,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T21:35:08.475+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "2495b6a989ee888438e9c57161b6b87e864f0ce0",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T21:49:49.920+09:00",
+        "id": 2680471,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T21:49:49.923+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f6a0ca951bf9838c7a66ad7db10bf906784ee766",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T21:53:40.416+09:00",
+        "id": 2680472,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T21:53:40.419+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "79506cde919022edd6d9d405c31b4b69f0ddbecc",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T21:54:36.838+09:00",
+        "id": 2680475,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T21:54:36.841+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d327caf2b5dd8a9302a0b6c2c3f73b159c80e64b",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 1 commit\n\n<ul><li>4e688344 - feat: Gazebo 차동구동 로봇 주행 구현</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/54/diffs?diff_id=2090795&start_sha=16c7254c5f9ac3c62f63f3c16727f27dfd5e15ab)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T21:55:54.553+09:00",
+        "id": 2680476,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T21:55:54.556+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "52cbe49e30b14814e3a686bf6dd8cc8065351d4f",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 1 commit\n\n<ul><li>8c5b9ad3 - feat: Gazebo LiDAR 및 Odometry 연동 구현</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/54/diffs?diff_id=2090810&start_sha=4e68834423c681a746482cab963c43f65bb09467)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T22:22:16.750+09:00",
+        "id": 2680501,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T22:22:16.754+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ea6b49bd274b25d3087de829c656ef687fac2b9e",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T23:16:31.503+09:00",
+        "id": 2680559,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T23:16:31.506+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "fb576f0540aaae46d371a63563acb7417d55dfc8",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 1 commit\n\n<ul><li>e0a80180 - feat: SLAM Toolbox 기반 지도 생성 기능 구현</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/54/diffs?diff_id=2090852&start_sha=8c5b9ad3dac0c5694e4767522b016d11b9f28918)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T23:17:14.034+09:00",
+        "id": 2680560,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T23:17:14.040+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "13da31d9668f183893f726fdfb8ec8135e20bbd0",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 3 commits\n\n<ul><li>6e230c84 - feat: SLAM 테스트 지도 저장 및 맵 파일 추가</li><li>ca298f1c - feat: Gazebo SLAM 통합 실행 환경 구현</li><li>6c87ee9c - feat: Gazebo SLAM 통합 실행 및 RViz 자동화 구현</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/54/diffs?diff_id=2090884&start_sha=e0a80180726774caa95ea667c3a3e331e49e749a)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-26T23:46:52.338+09:00",
+        "id": 2680595,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-26T23:46:52.342+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "66a8acfd9b0abea4abf022d122178642f65c4b26",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 1 commit\n\n<ul><li>1cbccf73 - fix: SLAM Toolbox 설정 파일 누락 추가</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/54/diffs?diff_id=2090896&start_sha=6c87ee9c24d18a5f48bb51a2d498ad3b33d72f2d)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T00:07:21.454+09:00",
+        "id": 2680616,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T00:07:21.484+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "c9ddcd79f85d39250ed965579c98545ae5c5284d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 1 commit\n\n<ul><li>e2ef8f9d - docs: README.md 작성 - Gazebo SLAM 지도 생성 시뮬레이션 관련</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/54/diffs?diff_id=2090898&start_sha=1cbccf7340be01f9269594c0ae745c27220db1cb)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T00:14:16.150+09:00",
+        "id": 2680619,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T00:14:16.154+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "8032a25fea5fe86065d47975ffcb44ebd58fa7f9",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "<p>changed title from <code class=\"idiff\"><span class=\"idiff left right deletion\">feat : SLAM simulation 패키지 골격 생성</span></code> to <code class=\"idiff\"><span class=\"idiff left right addition\">[ROBOT](ROS 2) S15P11E102-126 Gazebo SLAM 지도 생성 시뮬레이션 구현</span></code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T00:18:36.996+09:00",
+        "id": 2680620,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T00:18:37.000+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "dfeb72fe00299bf63d9a64b6f6a5836f110a9e32",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T00:18:37.034+09:00",
+        "id": 2680621,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T00:18:37.037+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "922facb93b1d6a3693af1271df9eae9d741a867c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "requested review from @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T00:18:37.067+09:00",
+        "id": 2680622,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T00:18:37.070+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e58d6513d13d656cbaf5e833d5f5b2d090416755",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "requested review from @koo9609 and removed review request for @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T14:43:00.088+09:00",
+        "id": 2682416,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T14:43:00.091+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "665358555a556b3b0860de2a84cbcb2db324b409",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "mentioned in commit aafbce3a141908963e5554767a2f2f6228bc5590",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T14:46:47.089+09:00",
+        "id": 2682440,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 908759,
+        "noteable_iid": 54,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T14:46:47.104+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

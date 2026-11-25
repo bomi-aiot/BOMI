@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-27T11:39:44.000+09:00",
+    "committed_date": "2026-07-27T11:39:44.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-27T11:39:44.000+09:00",
+    "extended_trailers": {},
+    "id": "feae14a34c808ad530a857eeec3d6a844d266b82",
+    "message": "feat(ai): [S15P11E102-136] 사용자 위치 기반 추종 희망 명령 생성\n",
+    "parent_ids": [
+      "c82b476773f7383bdf603450159c6421abd57e16"
+    ],
+    "short_id": "feae14a3",
+    "title": "feat(ai): [S15P11E102-136] 사용자 위치 기반 추종 희망 명령 생성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/feae14a34c808ad530a857eeec3d6a844d266b82"
+  }
+]

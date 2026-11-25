@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-22T17:15:08.000+09:00",
+    "committed_date": "2026-07-22T17:15:08.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-22T17:15:08.000+09:00",
+    "extended_trailers": {},
+    "id": "228fe8dcc21c2a7d446c3d5fd74f4b654de42939",
+    "message": "fix(infra): [S15P11E102-72] Jenkins 변경 감지 커밋 전달\n",
+    "parent_ids": [
+      "e7359dd7a0e11748749c235b79ce5ce51434fffb"
+    ],
+    "short_id": "228fe8dc",
+    "title": "fix(infra): [S15P11E102-72] Jenkins 변경 감지 커밋 전달",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/228fe8dcc21c2a7d446c3d5fd74f4b654de42939"
+  }
+]

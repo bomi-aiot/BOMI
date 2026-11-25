@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T17:11:54.000+09:00",
+    "committed_date": "2026-08-08T17:11:54.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T17:11:54.000+09:00",
+    "extended_trailers": {},
+    "id": "dd94d396c594148dfd8e05f36cf72500e2b7ae1b",
+    "message": "feat: 운영자 활성 시나리오 강제 종료 기능 개선\n",
+    "parent_ids": [
+      "6681c8302d58861b5ae132c8265a0768f56e7c4e"
+    ],
+    "short_id": "dd94d396",
+    "title": "feat: 운영자 활성 시나리오 강제 종료 기능 개선",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dd94d396c594148dfd8e05f36cf72500e2b7ae1b"
+  }
+]

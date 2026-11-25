@@ -1,0 +1,99 @@
+{
+  "base_commit_sha": "d369cb25b4e42698ea6204d9458e95bc36f4ece7",
+  "commits": [
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-08-04T12:08:19.000+09:00",
+      "committed_date": "2026-08-04T12:08:19.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-08-04T12:08:19.000+09:00",
+      "extended_trailers": {},
+      "id": "52b0374371e5f02990ddc1b9e700e8237aceb78b",
+      "message": "feat(ai): 웨이크워드 대화를 그래프 런타임에 연결(기억 유지)\n",
+      "parent_ids": [
+        "d369cb25b4e42698ea6204d9458e95bc36f4ece7"
+      ],
+      "short_id": "52b03743",
+      "title": "feat(ai): 웨이크워드 대화를 그래프 런타임에 연결(기억 유지)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/52b0374371e5f02990ddc1b9e700e8237aceb78b"
+    }
+  ],
+  "created_at": "2026-08-04T12:12:51.394+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -46,6 +46,41 @@ def _resolve_input_device(device: AudioDevice) -> AudioDevice:\n     return matches[0][0]\n \n \n+def _resolve_output_device(device: AudioDevice) -> AudioDevice:\n+    \"\"\"device가 '이름(문자열)'이면 그 이름을 포함하는 '출력' 장치를 찾아 인덱스로 바꾼다.\n+\n+    _resolve_input_device 의 출력판. USB를 다시 꽂아 인덱스가 바뀌어도 매번 이름으로\n+    다시 찾으므로 항상 올바른 스피커를 잡는다. 정수 인덱스나 None이면 그대로 둔다.\n+\n+    핵심은 max_output_channels > 0 인 장치만 후보로 본다는 것이다. 같은 이름이 입력·\n+    출력 양쪽으로 잡히는 장치(예: reSpeaker)에서, 이 필터가 없으면 출력이 0채널인\n+    입력 항목을 골라 \"Invalid number of channels\" 로 재생이 실패한다.\n+\n+    같은 이름이 여러 호스트 API(MME/DirectSound/WASAPI/WDM-KS)로 잡히면 'MME'를\n+    우선한다(Windows 기본 출력 경로로 무난). 없으면 첫 출력 매칭을 쓴다.\n+    \"\"\"\n+    if not isinstance(device, str):\n+        return device\n+\n+    name_hint = device.lower()\n+    matches = []\n+    for idx, dev in enumerate(sd.query_devices()):\n+        if dev[\"max_output_channels\"] > 0 and name_hint in dev[\"name\"].lower():\n+            hostapi = sd.query_hostapis(dev[\"hostapi\"])[\"name\"]\n+            matches.append((idx, hostapi))\n+\n+    if not matches:\n+        raise RuntimeError(\n+            f\"이름에 '{device}'가 들어간 출력 장치를 찾을 수 없습니다. \"\n+            \"tests/list_audio_devices.py로 장치 이름을 확인하세요.\"\n+        )\n+\n+    for idx, hostapi in matches:\n+        if \"mme\" in hostapi.lower():\n+            return idx\n+    return matches[0][0]\n+\n+\n def _resample_int16(mono: np.ndarray, orig_sr: int, target_sr: int) -> np.ndarray:\n     \"\"\"선형 보간으로 모노 int16 신호의 샘플레이트를 변환한다.\n \n@@ -227,8 +262,12 @@ class SoundDeviceAudioOutput(AudioOutput):\n             if channels > 1:\n                 data = data.reshape(-1, channels)\n \n+        # 이름으로 지정한 경우 현재 인덱스로 변환(재연결로 번호가 바뀌어도 자동 대응).\n+        # 입력 캡처가 _resolve_input_device 로 하는 것과 대칭이다.\n+        device = _resolve_output_device(self.device)\n+\n         try:\n-            sd.play(data, samplerate=sample_rate, device=self.device)\n+            sd.play(data, samplerate=sample_rate, device=device)\n             sd.wait()\n         finally:\n             sd.stop()\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/audio_io/sounddevice_backend.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/audio_io/sounddevice_backend.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -247,69 +247,169 @@ def run_conversation_loop(\n     settings: Settings | None = None,\n     *,\n     max_turns: int | None = None,\n+    wake=None,\n+    audio_out=None,\n ) -> int:\n-    \"\"\"캡처 -> STT -> 그래프 를 반복한다.\n+    \"\"\"캡처 -> STT -> 그래프 를 반복한다. (웨이크워드가 있으면 대화 단위로 묶는다.)\n \n     ★ 옛 ConversationPipeline 과 무엇이 다른가\n         저쪽은 LLM 을 직접 부르고 응답을 바로 재생한다. 여기는 그래프에 태운다 —\n         그래서 트리아지가 생성보다 위에 있고, 능동 발화가 게이트를 거치고, 모든\n-        출력이 정제기를 통과한다.\n+        출력이 정제기를 통과한다. 기억(context_read/memory_write)도 run_user_turn 안이다.\n+\n+    웨이크워드 (wake 가 주어지면)\n+        매 발화가 아니라 '대화 단위'로 동작한다: \"보미야\"를 기다렸다가, \"저를\n+        부르셨나요?\"로 먼저 응답하고, 그 대화 안에서는 재호출 없이 여러 발화를 이어\n+        처리한다. 15초 무응답 또는 마무리 언급이면 대화를 끝내고 다시 \"보미야\"를\n+        기다린다. wake 가 None 이면 예전처럼 매 발화를 그냥 처리한다(팀원 기본 동작).\n+\n+    호출 응답은 왜 audio_out 으로 직접 재생하나\n+        그래프의 응답 출력(emit)은 barge-in 위해 논블로킹이다. \"저를 부르셨나요?\"를\n+        그걸로 내보내면 인사와 녹음이 겹친다. 그래서 audio_out.play 로 '블로킹' 재생해\n+        인사가 끝난 뒤에 듣기 시작한다.\n \n     누가 호출하는가\n         main.py. 테스트는 max_turns 로 횟수를 묶는다.\n \n-    반환값\n-        처리한 턴 수.\n-\n     주의사항\n         - 한 턴의 실패가 루프를 죽이지 않는다. run_user_turn 이 이미 예외를 삼키지만,\n-          캡처와 STT 는 그 밖이라 여기서 감싼다. 로봇이 멈추면 어르신은 고장 난\n-          기계 앞에 남는다.\n-        - 재생 완료를 기다리지 않는다. 기다리면 barge-in 이 원리적으로 불가능해진다\n-          (CLAUDE.md §13).\n+          캡처와 STT 는 그 밖이라 여기서 감싼다.\n+        - 대화 턴 응답 재생은 기다리지 않는다(barge-in 유지). 다만 그로 인해 다음\n+          리슨이 로봇 목소리를 잡는 에코 겹침은 실기에서 EchoGuard 를 캡처에 연결해\n+          다룬다(현재는 미연결 — docs/hardware 확인 항목).\n     \"\"\"\n     from bomi_ai_chat.graph.turn import run_user_turn\n     from bomi_ai_chat.stt.client import STTClient\n \n     settings = settings or get_settings()\n     stt = STTClient(settings)\n+\n+    # 호출 응답(\"저를 부르셨나요?\") 재생용 TTS. 웨이크워드 + 출력이 있을 때만 만든다.\n+    tts = None\n+    if wake is not None and audio_out is not None:\n+        from bomi_ai_chat.tts.client import TTSClient\n+        tts = TTSClient(settings)\n+\n     turns = 0\n     logger.info(\"conversation loop started (graph path)\")\n \n     while max_turns is None or turns < max_turns:\n         try:\n-            text, duration = _listen(audio_in, stt)\n+            if wake is not None:\n+                # \"보미야\" 대기. 대기 중 Ctrl+C = 프로그램 종료(아래 except 로 나감).\n+                wake.wait_for_wake()\n+                _speak_ack(tts, audio_out)          # \"저를 부르셨나요?\" (블로킹)\n+                turns = _run_graph_conversation(runtime, audio_in, stt, turns, max_turns)\n+            else:\n+                # 웨이크워드 없음(팀원 기본): 매 발화를 그냥 처리한다.\n+                text, duration, _ = _listen(audio_in, stt)\n+                if not text:\n+                    continue\n+                run_user_turn(\n+                    runtime.app, runtime.senior_id, text, duration_sec=duration\n+                )\n+                turns += 1\n         except KeyboardInterrupt:\n             logger.info(\"conversation loop stopped by user after %d turns\", turns)\n             break\n         except Exception:  # noqa: BLE001 - 한 번의 수음 실패가 루프를 죽이면 안 된다\n-            logger.exception(\"could not capture or transcribe; waiting for the next turn\")\n+            logger.exception(\"turn failed; continuing\")\n             continue\n \n+    return turns\n+\n+\n+def _speak_ack(tts, audio_out) -> None:\n+    \"\"\"호출 응답(\"저를 부르셨나요?\")을 블로킹으로 재생한다(없으면 조용히 넘어감).\n+\n+    실패해도 대화를 막지 않는다 — 인사는 곁가지다. 재생이 블로킹이므로 이 함수가\n+    끝난 뒤에 녹음이 시작된다.\n+    \"\"\"\n+    if tts is None or audio_out is None:\n+        return\n+    from bomi_ai_chat import conversation_control\n+\n+    try:\n+        audio_out.play(tts.synthesize(conversation_control.WAKE_ACK_MESSAGE))\n+    except Exception:  # noqa: BLE001 - 호출 응답 실패가 대화를 막으면 안 된다\n+        logger.exception(\"failed to speak wake ack\")\n+\n+\n+def _run_graph_conversation(runtime, audio_in, stt, turns: int, max_turns) -> int:\n+    \"\"\"'보미야'로 시작된 하나의 대화를 여러 발화로 이어간다(그래프 경로).\n+\n+    종료 (세 가지)\n+        1) 무응답: 단일 15초 리슨(_listen 의 onset 타임아웃)으로 발화 시작을 기다린다.\n+           없으면 로봇은 아무 말도 하지 않고 조용히 대화를 끝낸다.\n+        2) 마무리 언급: is_farewell 이면 그 발화를 그래프로 처리(응답)한 뒤 끝낸다.\n+        3) Ctrl+C: 대화만 끝내고 바깥 루프가 다시 \"보미야\"를 기다린다(프로그램 종료 아님).\n+\n+    각 발화는 run_user_turn 으로 그래프에 태운다 -> context_read(기억 조회) +\n+    memory_write(대화 저장)가 여기서 돈다.\n+    \"\"\"\n+    from bomi_ai_chat import conversation_control, policy\n+    from bomi_ai_chat.graph.turn import run_user_turn\n+\n+    print(\"[대화 시작] 말씀하세요. ('보미야' 다시 부를 필요 없음)\")\n+    while max_turns is None or turns < max_turns:\n+        try:\n+            text, duration, no_speech = _listen(\n+                audio_in, stt,\n+                onset_timeout_seconds=policy.CONVERSATION_IDLE_TIMEOUT_SEC,\n+            )\n+        except KeyboardInterrupt:\n+            print(\"[대화 종료] 다시 '보미야'로 부르면 새 대화를 시작합니다.\")\n+            break\n+\n+        if no_speech:\n+            logger.info(\n+                \"conversation ended: no speech within %ss\",\n+                policy.CONVERSATION_IDLE_TIMEOUT_SEC,\n+            )\n+            print(\"[대화 종료] 무응답으로 종료. 다시 '보미야'로 부르면 새 대화.\")\n+            break\n+\n         if not text:\n-            # 조용한 구간이거나 인식되지 않았다. 되묻지 않는다 — 아무 말도 안 한\n-            # 사람에게 \"네?\"라고 하는 로봇은 성가시다.\n+            # 발화는 있었으나 못 알아들었다. 되묻지 않고 다음 리슨으로 넘어간다.\n             continue\n \n         run_user_turn(runtime.app, runtime.senior_id, text, duration_sec=duration)\n         turns += 1\n \n+        if conversation_control.is_farewell(text):\n+            logger.info(\"conversation ended: farewell detected\")\n+            print(\"[대화 종료] 마무리 언급 감지. 다시 '보미야'로 부르면 새 대화.\")\n+            break\n+\n     return turns\n \n \n-def _listen(audio_in, stt) -> tuple[str, float]:\n-    \"\"\"한 번 수음해서 텍스트와 길이를 돌려준다.\n+def _listen(\n+    audio_in, stt, onset_timeout_seconds: float | None = None\n+) -> tuple[str, float, bool]:\n+    \"\"\"한 번 수음해서 (텍스트, 길이, 무응답여부)를 돌려준다.\n \n     길이를 함께 돌려주는 이유\n         맞장구(\"응\")와 진짜 끼어들기를 구분하는 데 필요하다. 텍스트만으로는\n         부족하다 — \"네\"는 질문에 대한 진짜 대답일 수도 있다 (CLAUDE.md §13).\n+\n+    onset_timeout_seconds (단일 리슨)\n+        값을 주면 capture 가 '발화 시작'을 그 시간까지 기다린다. 그 안에 아무 말도\n+        없으면 capture 가 빈 바이트를 주고, 여기서 no_speech=True 로 알린다. 대화\n+        세션의 '무응답 종료'가 이걸 쓴다. None 이면 기존 동작(첫 순간부터 녹음).\n+\n+    반환값\n+        (text, duration, no_speech)\n+        - no_speech=True : onset 타임아웃 동안 발화 자체가 없었다(무응답).\n+        - text=\"\" & no_speech=False : 발화는 있었으나 STT 가 못 알아들었다.\n     \"\"\"\n     from bomi_ai_chat.clock import clock\n \n     started = clock.now()\n-    audio = audio_in.capture()\n+    audio = audio_in.capture(onset_timeout_seconds=onset_timeout_seconds)\n     if not isinstance(audio, bytes) or not audio:\n-        return \"\", 0.0\n+        # capture 가 빈 바이트 -> onset 모드면 '무응답', 일반 모드면 그냥 빈 수음.\n+        return \"\", 0.0, onset_timeout_seconds is not None\n \n     text = (stt.transcribe(audio) or \"\").strip()\n-    return text, max(0.0, clock.now() - started)\n+    return text, max(0.0, clock.now() - started), False\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/bootstrap.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/bootstrap.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,41 @@\n+# robot/ai_chat/src/bomi_ai_chat/conversation_control.py\n+\"\"\"대화 세션 제어의 공용 도우미 — 레거시 파이프라인과 그래프 런타임이 함께 쓴다.\n+\n+왜 별도 모듈인가\n+    \"보미야로 대화를 시작하고, 호출에 응답하고, 언제 끝낼지\"를 정하는 규칙은 두 실행\n+    경로(pipeline.py = 레거시, bootstrap.py = 그래프) 모두에 필요하다. 그런데 pipeline.py\n+    를 import 하면 무거운 LLM/STT/TTS 클라이언트까지 딸려온다. 그래서 policy 만 의존하는\n+    가벼운 공용 모듈을 둔다 — 마무리 판정과 호출 응답 문구가 한 곳에서만 정의된다.\n+\n+무엇이 여기 있고 무엇이 없나\n+    여기: '언제 시작/끝낼지'의 규칙(마무리 문구 판정, 호출 응답 텍스트).\n+    여기 없음: 실제 오디오 I/O, LLM 호출, 그래프 실행. 그건 각 경로가 알아서 한다.\n+\n+참고\n+    CLAUDE.md §14 (발화 규칙), §16 (LLM 예산)\n+\"\"\"\n+\n+from __future__ import annotations\n+\n+from bomi_ai_chat import policy\n+\n+# \"보미야\"로 대화가 시작될 때, 녹음 전에 먼저 말하는 호출 응답.\n+# 사용자에게 '지금 들을 준비가 됐다'는 신호를 주고, 잘못 깨웠을 때도 바로 알아챌 수 있게\n+# 한다. 고정 문구이므로 필요하면 미리 합성해 캐싱할 수 있다.\n+WAKE_ACK_MESSAGE = \"네, 말씀하세요.\"\n+\n+\n+def is_farewell(text: str) -> bool:\n+    \"\"\"사용자 발화가 '대화를 그만하겠다'는 뜻인지 부분일치로 판단한다.\n+\n+    무엇을 하는가\n+        발화에서 공백을 없앤 뒤, policy.CONVERSATION_FAREWELL_CUES 의 큐가 하나라도\n+        들어 있으면 True. \"대화는 여기까지만 하자\" -> \"여기까지\" 포함 -> True.\n+\n+    왜 LLM 을 안 쓰나\n+        종료 판정에 생성 LLM 을 또 부르면 턴마다 왕복이 늘어 2초 예산이 무너진다\n+        (CLAUDE.md §16). 값싼 키워드 매칭으로 시작한다. 완벽하지 않으니 실제 녹취를\n+        보고 policy 의 큐 목록을 늘려야 한다.\n+    \"\"\"\n+    normalized = text.replace(\" \", \"\")\n+    return any(cue in normalized for cue in policy.CONVERSATION_FAREWELL_CUES)\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/conversation_control.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/conversation_control.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -50,6 +50,38 @@ def _build_audio_adapters(\n     return LaptopMicInput(settings), LaptopSpeakerOutput(settings)\n \n \n+def _build_wakeword(settings: Settings):\n+    \"\"\"설정이 켜져 있으면 WakeWordDetector 를 만들어 warm-up 까지 하고 돌려준다.\n+\n+    레거시 경로와 그래프 경로가 같은 방식으로 웨이크워드를 붙이도록 공용화한다.\n+    WAKEWORD_ENABLED=false 면 None 을 돌려준다(웨이크워드 없이 동작).\n+\n+    warm-up 을 여기서 하는 이유\n+        첫 \"보미야\" 감지가 느려지지 않게 모델을 미리 로드한다(의도 판정 warm-up 과\n+        같은 이유).\n+    \"\"\"\n+    if not settings.wakeword_enabled:\n+        return None\n+\n+    from bomi_ai_chat import policy\n+    from bomi_ai_chat.audio_io.wakeword import WakeWordDetector\n+\n+    wake = WakeWordDetector(\n+        model_path=settings.wakeword_model_path,\n+        # 마이크 장치/채널은 캡처와 동일하게 맞춘다(같은 ReSpeaker 왼쪽 채널).\n+        device=settings.audio_input_device,\n+        channels=settings.audio_channels,\n+        target_sample_rate=settings.audio_sample_rate,\n+        threshold=policy.WAKEWORD_THRESHOLD,\n+        window=policy.WAKEWORD_WINDOW,\n+        min_hits=policy.WAKEWORD_MIN_HITS,\n+        frame_samples=policy.WAKEWORD_FRAME_SAMPLES,\n+    )\n+    logging.getLogger(\"bomi_ai_chat.main\").info(\"웨이크워드 모델 로딩(warm-up)...\")\n+    wake.warm_up()\n+    return wake\n+\n+\n def main(argv: Sequence[str] | None = None) -> int:\n     args = _build_parser().parse_args(argv)\n     try:\n@@ -93,27 +125,9 @@ def main(argv: Sequence[str] | None = None) -> int:\n \n     pipeline.beam = BeamController()\n \n-    # 웨이크워드('보미야') 감지기. 설정에서 켜져 있을 때만 붙인다. 붙으면 매 턴\n-    # 대화 시작 전에 \"보미야\"를 기다린다(pipeline.run 참고). 노트북 개발 등에서\n-    # WAKEWORD_ENABLED=0 이면 붙이지 않아 상시 청취 없이 곧바로 대화한다.\n-    if settings.wakeword_enabled:\n-        from bomi_ai_chat import policy\n-        from bomi_ai_chat.audio_io.wakeword import WakeWordDetector\n-\n-        pipeline.wake = WakeWordDetector(\n-            model_path=settings.wakeword_model_path,\n-            # 마이크 장치/채널은 캡처와 동일하게 맞춘다(같은 ReSpeaker 왼쪽 채널).\n-            device=settings.audio_input_device,\n-            channels=settings.audio_channels,\n-            target_sample_rate=settings.audio_sample_rate,\n-            threshold=policy.WAKEWORD_THRESHOLD,\n-            window=policy.WAKEWORD_WINDOW,\n-            min_hits=policy.WAKEWORD_MIN_HITS,\n-            frame_samples=policy.WAKEWORD_FRAME_SAMPLES,\n-        )\n-        # 첫 감지가 느려지지 않게 대기 루프 전에 모델을 미리 로드한다(warm-up).\n-        logging.getLogger(\"bomi_ai_chat.main\").info(\"웨이크워드 모델 로딩(warm-up)...\")\n-        pipeline.wake.warm_up()\n+    # 웨이크워드('보미야') 감지기. 설정에서 켜져 있을 때만 붙는다(없으면 None).\n+    # 붙으면 매 대화 시작 전에 \"보미야\"를 기다린다(pipeline.run 참고).\n+    pipeline.wake = _build_wakeword(settings)\n \n     def _semantic_weather(text: str) -> bool:\n         # 무거운 임베딩 라우터는 실제 판정 시점에만 불러온다.\n@@ -156,9 +170,15 @@ def _run_graph_runtime(settings: Settings, audio_in, audio_out, *, once: bool) -\n         settings, audio_out=audio_out, start_background=not once)\n     logger.info(\"conversation runtime ready (senior=%s)\", runtime.senior_id)\n \n+    # 웨이크워드('보미야')를 그래프 경로에도 붙인다 -> 웨이크워드 + 기억이 함께 동작.\n+    # --once(한 턴 점검)에서는 상시 청취가 무의미하므로 붙이지 않는다(레거시 --once 와 동일).\n+    wake = None if once else _build_wakeword(settings)\n+\n     try:\n         turns = bootstrap.run_conversation_loop(\n-            runtime, audio_in, settings, max_turns=1 if once else None)\n+            runtime, audio_in, settings,\n+            max_turns=1 if once else None,\n+            wake=wake, audio_out=audio_out)\n     finally:\n         runtime.shutdown()\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/main.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/main.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -7,7 +7,7 @@ import time\n from collections.abc import Callable\n from dataclasses import dataclass\n \n-from bomi_ai_chat import policy\n+from bomi_ai_chat import conversation_control, policy\n from bomi_ai_chat.audio_io.base import AudioInput, AudioOutput\n from bomi_ai_chat.config import Settings, get_settings\n from bomi_ai_chat.llm.client import LLMClient\n@@ -31,9 +31,9 @@ WEATHER_ERROR_MESSAGE = (\n RESPONSE_ERROR_MESSAGE = (\n     \"답변을 준비하는 중 문제가 생겼어요. 잠시 후 다시 말씀해주세요.\"\n )\n-# \"보미야\" 로 대화가 시작될 때 녹음 전에 먼저 말하는 호출 응답. 사용자에게 '지금\n-# 들을 준비가 됐다'는 신호를 주고, 잘못 깨웠을 때도 바로 알아챌 수 있게 한다.\n-WAKE_ACK_MESSAGE = \"저를 부르셨나요?\"\n+# \"보미야\" 로 대화가 시작될 때 녹음 전에 먼저 말하는 호출 응답. 정의는 공용 모듈에\n+# 두어 그래프 경로(bootstrap.py)와 문구가 갈라지지 않게 한다.\n+WAKE_ACK_MESSAGE = conversation_control.WAKE_ACK_MESSAGE\n LOOP_FAILURE_DELAY_SECONDS = 1.0\n \n \n@@ -436,18 +436,12 @@ class ConversationPipeline:\n \n     @staticmethod\n     def _is_farewell(user_text: str) -> bool:\n-        \"\"\"사용자 발화가 '대화를 그만하겠다'는 뜻인지 부분일치로 판단한다.\n+        \"\"\"사용자 발화가 '대화를 그만하겠다'는 뜻인지 판단한다(공용 로직에 위임).\n \n-        무엇을 하는가\n-            발화에서 공백을 없앤 뒤, policy.CONVERSATION_FAREWELL_CUES 의 큐가 하나라도\n-            들어 있으면 True. \"대화는 여기까지만 하자\" -> \"여기까지\" 포함 -> True.\n-\n-        왜 LLM 을 안 쓰나\n-            종료 판정에 생성 LLM 을 또 부르면 턴마다 왕복이 늘어 2초 예산이 무너진다\n-            (CLAUDE.md §16). 값싼 키워드 매칭으로 시작한다. 큐 목록은 policy 에 있다.\n+        판정 규칙은 conversation_control.is_farewell 에 있다 — 그래프 경로와 같은\n+        정의를 쓰기 위해서다. 이 래퍼는 기존 호출부(self._is_farewell)를 유지한다.\n         \"\"\"\n-        text = user_text.replace(\" \", \"\")\n-        return any(cue in text for cue in policy.CONVERSATION_FAREWELL_CUES)\n+        return conversation_control.is_farewell(user_text)\n \n     def _run_conversation(self, turns: int, max_turns: int | None) -> int:\n         \"\"\"'보미야'로 시작된 하나의 대화를 여러 발화로 이어간다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/pipeline.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/pipeline.py",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "52b0374371e5f02990ddc1b9e700e8237aceb78b",
+  "id": 2125706,
+  "merge_request_id": 920674,
+  "patch_id_sha": "a4ac4b71dfcd62dbee1a15706f753d373f150b36",
+  "real_size": "5",
+  "start_commit_sha": "d369cb25b4e42698ea6204d9458e95bc36f4ece7",
+  "state": "collected"
+}

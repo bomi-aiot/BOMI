@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+      "id": 30876,
+      "locked": false,
+      "name": "조은채",
+      "public_email": null,
+      "state": "active",
+      "username": "gcodms56",
+      "web_url": "https://lab.ssafy.com/gcodms56"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T14:16:47.523+09:00",
+  "description": "## :pushpin: 작업 내용\n\nRaspberry Pi 5의 GPIO4에 연결된 DHT11 센서에서 온도와 습도를 주기적으로 측정하고, Backend MQTT 계약에 맞춰 이벤트를 발행하도록 구현했습니다.\n\n## :mag: 주요 변경 사항\n\n* DHT11 온습도 수집 프로세스 구현\n  * 물리 핀 7번(BCM GPIO4) 사용\n  * 기본 30초 주기 측정\n  * 일시적인 checksum 오류 발생 시 프로세스를 종료하지 않고 다음 주기에 재시도\n* `AMBIENT_ENVIRONMENT_OBSERVED` 이벤트 발행 구현\n  * 토픽: `bomi/v1/iot/living-room-ambient/events`\n  * QoS 1\n  * retain false\n* 온습도 payload 계약 추가\n  * `location`\n  * `temperature` (°C)\n  * `humidity` (% RH)\n* DHT11 유효 측정 범위 검증\n  * 온도: 0\\~50°C\n  * 습도: 20\\~90% RH\n  * 비정상 값은 MQTT에 발행하지 않도록 처리\n* 환경변수를 통한 센서 및 MQTT 설정 지원\n* 재부팅 후 자동 실행을 위한 systemd 서비스 예시 추가\n* Raspberry Pi 배선, 설치 및 실행 방법 문서화\n\n## :test_tube: 테스트 내용\n\n* 전체 단위 테스트: `30 passed`\n* 기존 도어/PIR 센서 이벤트 테스트 정상 통과\n* 실제 Raspberry Pi 5에서 DHT11 측정 확인\n* 실제 Mosquitto Broker 발행 확인\n* Backend MQTT 수신 확인\n\n수신 확인 예시:\n\n`{ \"type\": \"AMBIENT_ENVIRONMENT_OBSERVED\", \"sourceId\": \"living-room-ambient\", \"payload\": { \"location\": \"LIVING_ROOM\", \"temperature\": 26.5, \"humidity\": 46.0 } }`\n\n실제 Broker E2E 자동 테스트 1건은 테스트 환경에 Broker가 없어 제외했으며, Raspberry Pi 실기기에서 MQTT 발행 및 Backend 도착을 별도로 확인했습니다.\n\n## :camera: 스크린샷\n\n![image.png](/uploads/1e6ef5ffb6743f3ffe471c6fea05fd36/image.png){width=744 height=600}\n\n## :white_check_mark: 리뷰 요청 사항\n\n* `AMBIENT_ENVIRONMENT_OBSERVED` payload의 필드명과 단위가 Backend 계약과 일치하는지 확인 부탁드립니다.\n* DHT11 유효 범위와 30초 측정 주기가 적절한지 확인 부탁드립니다.\n* DHT11 수집기를 Docker 컨테이너가 아닌 Raspberry Pi 호스트의 systemd 서비스로 실행하는 구성이 적절한지 확인 부탁드립니다.\n* `living-room-ambient` sensorId가 Backend 센서 매핑에 사용할 ID와 일치하는지 확인 부탁드립니다.\n\n## :pencil: 참고 사항\n\n* DHT11은 Zigbee 장치가 아니므로 기존 Zigbee2MQTT 번역기를 거치지 않고 GPIO 수집기가 로컬 Mosquitto Broker로 계약 이벤트를 직접 발행합니다.\n* DHT11 특성상 간헐적인 checksum 오류가 발생할 수 있으며, 해당 측정 회차만 건너뛰고 다음 주기에 자동 재시도합니다.\n* 온습도 임계값 판단, 쿨다운 및 로봇의 `NAVIGATE → SPEAK` 실행은 Backend에서 처리합니다.\n* Backend에서 `living-room-ambient`을 대상 사용자에게 매핑해야 이벤트가 실제 시나리오 처리로 이어집니다.\n\nCloses S15P11E102-303",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 921032,
+  "iid": 175,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T15:03:21.071+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-04T14:16:49.157+09:00",
+  "project_id": 1373900,
+  "reference": "!175",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!175",
+    "relative": "!175",
+    "short": "!175"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "b0ce9177af63bb31c4ca8db5f197219a4a9ec3d6",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-303-iot-dht11-mqtt",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "e5fb81c7235bd2e8be141234bf9b630e81568332",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[IOT](Raspberry Pi) S15P11E102-303 DHT11 온습도 센서 MQTT 이벤트 발행 구현",
+  "updated_at": "2026-08-04T15:07:54.605+09:00",
+  "upvotes": 0,
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/175",
+  "work_in_progress": false
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "givesilverstick",
+    "authored_date": "2026-08-03T22:03:28.000+09:00",
+    "committed_date": "2026-08-03T22:03:28.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "givesilverstick",
+    "created_at": "2026-08-03T22:03:28.000+09:00",
+    "extended_trailers": {},
+    "id": "728e05184fd000d7df653c22b9db7be3b109aaf3",
+    "message": "[IoT] feat: Zigbee2MQTT 및 Mosquitto 게이트웨이 구성 추가\n",
+    "parent_ids": [
+      "27a67e4dc7262c1570e2230a4acb893d5e781085"
+    ],
+    "short_id": "728e0518",
+    "title": "[IoT] feat: Zigbee2MQTT 및 Mosquitto 게이트웨이 구성 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/728e05184fd000d7df653c22b9db7be3b109aaf3"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "givesilverstick",
+    "authored_date": "2026-08-03T21:40:34.000+09:00",
+    "committed_date": "2026-08-03T21:40:34.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "givesilverstick",
+    "created_at": "2026-08-03T21:40:34.000+09:00",
+    "extended_trailers": {},
+    "id": "27a67e4dc7262c1570e2230a4acb893d5e781085",
+    "message": "[IoT] refactor: Raspberry Pi MQTT 번역기 디렉터리 구조 정리\n",
+    "parent_ids": [
+      "62f9cf305b0ae77e642ad92fa919089b6f592ba9"
+    ],
+    "short_id": "27a67e4d",
+    "title": "[IoT] refactor: Raspberry Pi MQTT 번역기 디렉터리 구조 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/27a67e4dc7262c1570e2230a4acb893d5e781085"
+  }
+]

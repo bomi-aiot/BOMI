@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-30T14:30:06.000+09:00",
+    "committed_date": "2026-07-30T14:30:06.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-30T14:30:06.000+09:00",
+    "extended_trailers": {},
+    "id": "b13d3cfb2e4ac15cea85e514ec454bf0d4959b01",
+    "message": "test(iot): 실브로커 E2E 테스트 추가 및 실제 friendly_name 반영 (S15P11E102-190)\n",
+    "parent_ids": [
+      "12f274c2c94f931cfb73c2cc1dcf4dc1952e2f8f"
+    ],
+    "short_id": "b13d3cfb",
+    "title": "test(iot): 실브로커 E2E 테스트 추가 및 실제 friendly_name 반영 (S15P11E102-190)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b13d3cfb2e4ac15cea85e514ec454bf0d4959b01"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-30T13:36:02.000+09:00",
+    "committed_date": "2026-07-30T13:36:02.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-30T13:36:02.000+09:00",
+    "extended_trailers": {},
+    "id": "12f274c2c94f931cfb73c2cc1dcf4dc1952e2f8f",
+    "message": "feat(iot): Zigbee2MQTT→계약 이벤트 번역기 (S15P11E102-190)\n",
+    "parent_ids": [
+      "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+    ],
+    "short_id": "12f274c2",
+    "title": "feat(iot): Zigbee2MQTT→계약 이벤트 번역기 (S15P11E102-190)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/12f274c2c94f931cfb73c2cc1dcf4dc1952e2f8f"
+  }
+]

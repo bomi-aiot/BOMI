@@ -1,0 +1,185 @@
+{
+  "base_commit_sha": "6748aaf3624846da7603e21b4d6766a0700a140d",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T23:46:47.000+09:00",
+      "committed_date": "2026-07-26T23:46:47.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T23:46:47.000+09:00",
+      "extended_trailers": {},
+      "id": "6c87ee9c24d18a5f48bb51a2d498ad3b33d72f2d",
+      "message": "feat: Gazebo SLAM 통합 실행 및 RViz 자동화 구현\n",
+      "parent_ids": [
+        "ca298f1c810da6f0ee05e0a6d85de7d5c8a588e1"
+      ],
+      "short_id": "6c87ee9c",
+      "title": "feat: Gazebo SLAM 통합 실행 및 RViz 자동화 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6c87ee9c24d18a5f48bb51a2d498ad3b33d72f2d"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T23:32:47.000+09:00",
+      "committed_date": "2026-07-26T23:32:47.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T23:32:47.000+09:00",
+      "extended_trailers": {},
+      "id": "ca298f1c810da6f0ee05e0a6d85de7d5c8a588e1",
+      "message": "feat: Gazebo SLAM 통합 실행 환경 구현\n",
+      "parent_ids": [
+        "6e230c84250b364b5fd1cbb79c6fb43c2552f264"
+      ],
+      "short_id": "ca298f1c",
+      "title": "feat: Gazebo SLAM 통합 실행 환경 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ca298f1c810da6f0ee05e0a6d85de7d5c8a588e1"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T23:28:43.000+09:00",
+      "committed_date": "2026-07-26T23:28:43.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T23:28:43.000+09:00",
+      "extended_trailers": {},
+      "id": "6e230c84250b364b5fd1cbb79c6fb43c2552f264",
+      "message": "feat: SLAM 테스트 지도 저장 및 맵 파일 추가\n",
+      "parent_ids": [
+        "e0a80180726774caa95ea667c3a3e331e49e749a"
+      ],
+      "short_id": "6e230c84",
+      "title": "feat: SLAM 테스트 지도 저장 및 맵 파일 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6e230c84250b364b5fd1cbb79c6fb43c2552f264"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T23:17:09.000+09:00",
+      "committed_date": "2026-07-26T23:17:09.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T23:17:09.000+09:00",
+      "extended_trailers": {},
+      "id": "e0a80180726774caa95ea667c3a3e331e49e749a",
+      "message": "feat: SLAM Toolbox 기반 지도 생성 기능 구현\n",
+      "parent_ids": [
+        "8c5b9ad3dac0c5694e4767522b016d11b9f28918"
+      ],
+      "short_id": "e0a80180",
+      "title": "feat: SLAM Toolbox 기반 지도 생성 기능 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e0a80180726774caa95ea667c3a3e331e49e749a"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T22:22:08.000+09:00",
+      "committed_date": "2026-07-26T22:22:08.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T22:22:08.000+09:00",
+      "extended_trailers": {},
+      "id": "8c5b9ad3dac0c5694e4767522b016d11b9f28918",
+      "message": "feat: Gazebo LiDAR 및 Odometry 연동 구현\n",
+      "parent_ids": [
+        "4e68834423c681a746482cab963c43f65bb09467"
+      ],
+      "short_id": "8c5b9ad3",
+      "title": "feat: Gazebo LiDAR 및 Odometry 연동 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8c5b9ad3dac0c5694e4767522b016d11b9f28918"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T21:55:34.000+09:00",
+      "committed_date": "2026-07-26T21:55:34.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T21:55:34.000+09:00",
+      "extended_trailers": {},
+      "id": "4e68834423c681a746482cab963c43f65bb09467",
+      "message": "feat: Gazebo 차동구동 로봇 주행 구현\n",
+      "parent_ids": [
+        "16c7254c5f9ac3c62f63f3c16727f27dfd5e15ab"
+      ],
+      "short_id": "4e688344",
+      "title": "feat: Gazebo 차동구동 로봇 주행 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4e68834423c681a746482cab963c43f65bb09467"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T21:34:56.000+09:00",
+      "committed_date": "2026-07-26T21:34:56.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T21:34:56.000+09:00",
+      "extended_trailers": {},
+      "id": "16c7254c5f9ac3c62f63f3c16727f27dfd5e15ab",
+      "message": "feat: Gazebo 로봇 모델 생성 및 배치 구현\n",
+      "parent_ids": [
+        "89359e6d9df6ec87dc98a875823f3e8bd53fa21a"
+      ],
+      "short_id": "16c7254c",
+      "title": "feat: Gazebo 로봇 모델 생성 및 배치 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/16c7254c5f9ac3c62f63f3c16727f27dfd5e15ab"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T21:15:57.000+09:00",
+      "committed_date": "2026-07-26T21:15:57.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T21:15:57.000+09:00",
+      "extended_trailers": {},
+      "id": "89359e6d9df6ec87dc98a875823f3e8bd53fa21a",
+      "message": "Gazebo 시뮬레이션 환경 구현\n",
+      "parent_ids": [
+        "8745ea32d5a899acb1b8ef880009cd6023c355a8"
+      ],
+      "short_id": "89359e6d",
+      "title": "Gazebo 시뮬레이션 환경 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/89359e6d9df6ec87dc98a875823f3e8bd53fa21a"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T20:52:34.000+09:00",
+      "committed_date": "2026-07-26T20:52:34.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T20:52:34.000+09:00",
+      "extended_trailers": {},
+      "id": "8745ea32d5a899acb1b8ef880009cd6023c355a8",
+      "message": "feat : SLAM simulation 패키지 골격 생성\n",
+      "parent_ids": [
+        "6748aaf3624846da7603e21b4d6766a0700a140d"
+      ],
+      "short_id": "8745ea32",
+      "title": "feat : SLAM simulation 패키지 골격 생성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8745ea32d5a899acb1b8ef880009cd6023c355a8"
+    }
+  ],
+  "created_at": "2026-07-26T23:46:52.074+09:00",
+  "diffs": [],
+  "head_commit_sha": "6c87ee9c24d18a5f48bb51a2d498ad3b33d72f2d",
+  "id": 2090884,
+  "merge_request_id": 908759,
+  "patch_id_sha": "6d2dfa1b0d574a1e4eb6a1afd04ed20be62f6980",
+  "real_size": "26",
+  "start_commit_sha": "6748aaf3624846da7603e21b4d6766a0700a140d",
+  "state": "without_files"
+}

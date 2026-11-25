@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "14",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-22T16:10:08.865+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n- 운영 Mosquitto Broker Docker Compose 구성\n- MQTTS 및 사용자 인증·ACL 적용\n- MQTT Broker 전용 Jenkins 배포 파이프라인 구성\n- EC2 초기 설정 및 운영 절차 문서화\n\n## :mag: 주요 변경 사항\n\n- Backend와 분리된 `compose.mqtt.prod.yml` 추가\n- 외부 MQTTS 8883 공개 및 내부 MQTT 1883 비공개 구성\n- 사용자별 MQTT Topic 접근 권한 적용\n- Backend와 MQTT 변경 경로를 구분하여 독립 배포\n- 인증서 자동 동기화 및 Mosquitto 무중단 reload 추가\n- 익명 접속 거부와 인증된 발행·구독 smoke test 추가\n\n## 테스트 내용\n\n- [ ] Docker Compose 설정 검증 완료\n- [ ] MQTT 변경 시 MQTT만 배포되는 경로 판정 확인\n- [ ] MQTT 변경 시 Backend 배포가 생략되는 것 확인\n- [ ] 기존 Backend 운영 Compose가 변경되지 않은 것 확인\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 중점적으로 확인했으면 하는 부분을 작성해주세요.\n\n## :pencil: 참고 사항\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\n- 실제 EC2 배포 및 MQTTS 통신 테스트는 MR 병합 후 진행 예정입니다.\n- EC2에서는 `mqtt.env`, Mosquitto 비밀번호 파일 생성 및 보안 그룹 8883 설정이 필요합니다.\n- 자세한 절차는 `scripts/deploy/MQTT_DEPLOYMENT.md`에 작성했습니다.\n- \nCloses S15P11E102-72",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "2d302ca9d9a5a9d11a9a647a15c87a2ee13b22f4",
+    "head_sha": "e279ff3edd92222317d7d6b863d586aeedb8d21e",
+    "start_sha": "4c6230d08aa5c790e679733d7b5b045799bf1a26"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 907235,
+  "iid": 30,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "e7359dd7a0e11748749c235b79ce5ce51434fffb",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-22T16:28:53.082+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-22T16:10:10.601+09:00",
+  "project_id": 1373900,
+  "reference": "!30",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!30",
+    "relative": "!30",
+    "short": "!30"
+  },
+  "reviewers": [],
+  "sha": "e279ff3edd92222317d7d6b863d586aeedb8d21e",
+  "should_remove_source_branch": true,
+  "source_branch": "infra/feat/S15P11E102-72-mqtt-broker",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "e611cc2843a4334d48f465d51118ec8f97d24915",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 4
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[INFRA](MQTT) S15P11E102-72 Mosquitto Broker 운영 배포 및 독립 CI/CD 구성",
+  "updated_at": "2026-07-22T16:28:53.598+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/30",
+  "work_in_progress": false
+}

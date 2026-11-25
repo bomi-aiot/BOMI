@@ -1,0 +1,107 @@
+[
+  {
+    "id": "8bc28f7efee02ad170db9f2edcded3d040786367",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "assigned to @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T23:04:56.097+09:00",
+        "id": 2688272,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911173,
+        "noteable_iid": 84,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T23:04:56.112+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "0111c3d72513dd03b0c88bf2947b1a47dce5cbe3",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "changed target branch from `main` to `be-develop`",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T23:05:08.375+09:00",
+        "id": 2688273,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911173,
+        "noteable_iid": 84,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T23:05:08.378+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d63b93437866809d75c650d415c167b577aa2786",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit bd6dcba1e1d8410851e0b6eb11a86dad7ffe113d",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T23:10:37.025+09:00",
+        "id": 2688281,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911173,
+        "noteable_iid": 84,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T23:10:37.034+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T09:04:41.821+09:00",
+  "description": "## 📌 작업 내용\n\n로봇이 같은 종류의 능동 알림(예: 수분 권유)을 사흘 연속 토씨까지 같게 말하지 않도록, `recent_phrasings` 값을 실제로 채우는 배선을 완성했습니다.\n\n프롬프트 빌더(`prompts/builder.py`)와 `state.py`의 `recent_phrasings` 자리는 이전부터 있었지만, 그 자리를 채우는 코드가 저장소 어디에도 없어 \"표현 반복 피하기\" 섹션이 한 번도 프롬프트에 실린 적이 없었습니다. 이번 작업으로 기록·조회·정리를 전부 배선했습니다.\n\n## 🔍 주요 변경 사항\n\n- **신설** `graph/phrasing.py` — `phrasing_key(origin, intent)` 순수 함수. 식사/수분을 분리하고, 같은 끼니는 같은 키로 묶습니다. 침묵 프로브·T3 동의 질문은 빈 키를 돌려주어 제외합니다.\n- **신설** `localstore/phrasings.py` — `record`/`recent`/`clear`. `localstore/proposals.py` 관례(`runtime_db()` + `schema.init_runtime`, 시각은 `clock.now()`만)를 따랐습니다. 기록할 때마다 보관 기간 만료·개수 상한 초과 행을 함께 정리합니다.\n- **수정** `localstore/schema.py` — `spoken_phrasing` 표 추가.\n- **수정** `graph/build.py` — `memory_write`가 발화 확정 직후 `_record_phrasing`을 호출합니다. `trigger_type in (\"proactive\", \"backend_command\")`일 때만 기록하고, 예외는 삼켜서(로그만 남김) 기록 실패가 발화를 막지 않게 했습니다.\n- **수정** `graph/context.py` — `context_read`가 `_lookup_recent_phrasings`로 조회 결과를 `ctx`와 나란히 반환값에 채웁니다. 같은 `trigger_type` 가드를 씁니다.\n- **수정** `state.py` — `recent_phrasings` 주석을 실제 생산자(`context_read`)·소비자(`handlers._generate`)·다음 턴을 위한 기록자(`memory_write`)로 정정했습니다.\n- **수정** `policy.py` — `RECENT_PHRASING_RETENTION_DAYS`, `RECENT_PHRASING_MAX_ROWS_PER_KEY`, `RECENT_PHRASING_EXCLUDED_ORIGIN_PREFIXES` 추가. 기존 `RECENT_PHRASING_LOOKBACK` 주석에 \"누가 읽는가\"를 보강했습니다.\n- **수정** `tests/test_naturalness_replay.py` — 핸들러를 직접 부르던 우회 헬퍼(`_run_with_phrasings`)를 없애고, `_run_proactive_turn`으로 바꿔 실제 게이트 → `context_read` → 핸들러 → `response_shaper` → `memory_write` 경로를 그대로 태우도록 했습니다.\n- **수정** `tests/scenarios/naturalness_v1.json` — 시나리오 `08-varies-its-phrasing`을 `proactive` 경로로 다시 썼습니다.\n- **신설** `tests/test_phrasing.py` — `phrasing_key` 단위 테스트(식사/수분 분리, 같은 끼니 동일 키, 침묵 프로브·T3 제외)와 `localstore/phrasings.py` 저장소 테스트(보관 기간 만료, 재시작 생존, 개수 상한).\n\n### 왜 `trigger_type` 가드가 핵심인가\n\n`speech_origin`·`intent`는 체크포인트되는 `ConvState` 필드라 reducer가 없습니다(LastValue 채널). 능동 턴이 `\"silence_ladder:1\"`을 남기면, 아무도 지우지 않는 한 바로 다음 반응형 턴에도 그 값이 그대로 남아 있습니다. 그래서 기록·조회 양쪽 모두 `trigger_type in (\"proactive\", \"backend_command\")`를 먼저 확인합니다 — 이 값은 매 턴 `route_ingress`가 명시적으로 세우므로 새지 않습니다.\n\n### 티켓 본문의 정정 사항 반영\n\nT3 동의 질문 제외 이유를 \"id가 붙어 키가 늘어난다\"가 아니라 \"origin 자체가 콜론 뒤에 고정된 한국어 문장이라 다양화 대상이 없다\"로 바로잡아 반영했습니다(`policy.py` 주석 참고). 결과(제외됨)는 접두사 매칭으로 동일합니다.\n\n## 🧪 테스트 내용\n\n```\ncd robot/ai_chat\nvenv/Scripts/pytest.exe -q -m \"not integration and not manual\"\n→ 554 passed in 16.07s\n\nvenv/Scripts/ruff.exe check src tests\n→ All checks passed!\n```\n\n신규 테스트: `tests/test_phrasing.py`(14개), `tests/test_naturalness_replay.py` 시나리오 08 재작성(1개, 실제 그래프 경로).\n\n## 📷 스크린샷\n\n해당 없음 (백엔드 변경 없음, 로봇 내부 배선만).\n\n## ✅ 리뷰 요청 사항\n\n- `policy.RECENT_PHRASING_MAX_ROWS_PER_KEY`(10)와 `RECENT_PHRASING_RETENTION_DAYS`(7) 기본값이 적절한지 — 실기에서 조정 가능한 튜닝 다이얼입니다.\n- `graph/phrasing.phrasing_key`가 greeting/onboarding/clarification 인텐트도 걸러내지 않고 키를 만드는 설계(실제로는 이 핸들러들이 `build_prompt`를 안 써서 무해함)가 괜찮은지 — 별도 필터를 추가할지 여부.\n\n## 📝 참고 사항\n\n- 선행 없음(백엔드·Flyway·환경변수 변경 0). 로봇 코드 안에서 시작해 안에서 끝났습니다.\n- 뒤따르는 정서 핸들러 작업(가족과 나눠도 되는지 다시 묻는 문구)이 같은 \"같은 종류의 알림\" 판단 기준을 쓸 수 있도록, 이 브랜치를 먼저 머지하는 편을 권장합니다(차단은 아님).\n- `docs/carebot/PROGRESS.md` §6에 256 절, §7 갱신 이력에 행을 추가했습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "id": 922272,
+  "iid": 200,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "6072256cc10d43f044edcfd1bbc83f0976cbf2bf",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T09:08:38.249+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-05T09:04:50.417+09:00",
+  "project_id": 1373900,
+  "reference": "!200",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!200",
+    "relative": "!200",
+    "short": "!200"
+  },
+  "reviewers": [],
+  "sha": "91c717f0b940e910fc189074f0e7224a4cbd6bd1",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-256-ai-표현다양성",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](dialogue) S15P11E102-256 같은 알림을 매번 다른 말로 한다 — recent_phrasings 배선을 완성한다",
+  "updated_at": "2026-08-06T04:07:43.547+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/200",
+  "work_in_progress": false
+}

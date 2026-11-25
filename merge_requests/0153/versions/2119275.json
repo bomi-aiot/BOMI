@@ -1,0 +1,112 @@
+{
+  "base_commit_sha": "75cfb2c2ee9065f0ed8104ac7b3280b935be2302",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-03T10:36:28.000+09:00",
+      "committed_date": "2026-08-03T10:36:28.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-03T10:36:28.000+09:00",
+      "extended_trailers": {},
+      "id": "89d3b4f598c6c858f0dfd7d0665b8bc8aff6d31c",
+      "message": "[BE](infra) S15P11E102-218 임베딩 스위치가 컨테이너에 도달하지 않았다 — 후속 수정\n\n## 무엇이 잘못됐나\n\n218 에서 빠뜨렸다. application.yml 은 ${EMBEDDING_ENABLED:false} 를 읽는데\ncompose.prod.yml 의 backend 서비스가 그 변수를 넘기지 않았다.\n\nDocker 는 호스트 환경변수를 컨테이너로 흘려보내지 않는다. environment 에 명시하지\n않은 변수는 컨테이너 안에 존재하지 않는다. 그래서 production.env 에\nEMBEDDING_ENABLED=true 를 적어도 아무 일도 일어나지 않고, Spring 은 기본값 false 를\n그대로 읽는다.\n\n즉 UPSTAGE_API_KEY 를 넣고 배포해도 **의미 검색이 켜지지 않는다.** 218 MR 에 적은\n\"4번 시크릿 추가 -> 5번 EMBEDDING_ENABLED=true\" 순서가 실행 불가능했다.\n\n이 실패가 위험한 이유: 아무것도 깨지지 않는다. 예외도 경고도 없다. 운영자는 env 를\n고쳤고 배포는 성공했고 기능은 꺼져 있다. 유일한 단서는 기동 로그의 \"embedding OFF\"\n한 줄이고, 그것을 찾으려면 이미 뭔가 이상하다는 것을 알고 있어야 한다.\n\n## 무엇을 고쳤나\n\n- compose.prod.yml: EMBEDDING_ENABLED, EMBEDDING_SYNC_ENABLED,\n  EMBEDDING_SYNC_BATCH_SIZE, QDRANT_USE_TLS 를 backend 에 넘긴다\n- production.env.example: 키만 넣으면 켜지지 않는다는 사실과 세 스위치를 적었다\n- deploy-backend.sh: bomi-qdrant 건강 확인을 명시했다. 없으면 Qdrant 가 불건강할 때\n  \"backend 가 healthy 가 되지 않았다\"로만 실패하고 원인이 로그에 남지 않는다\n\n## 같은 실패를 다시 잡는 테스트\n\nComposeEnvironmentPassthroughTest 신설. application.yml 의 ${VAR} 을 전부 뽑아\ncompose 의 backend environment 와 대조한다. 넘기지 않는 변수는 이유를 적어야 하고,\n그 이유가 20자 미만이면 실패한다.\n\n판단 기준은 하나다 — 운영 중에 값을 바꿔서 동작을 바꿀 일이 있는가. 있으면 넘긴다.\n없으면(차원·모델명처럼 바꾸려면 재색인이 필요하면) 넘기지 않고 그 사실을 적는다.\n\n**★ 이 테스트를 작성하면서 두 가지를 실제로 겪었다.**\n\n첫째, 처음 쓴 이유가 \"위와 같다\"(5자)여서 테스트가 스스로를 걸렀다. 게으른 이유는\n다음 사람이 판단을 이어받을 수 없다.\n\n둘째, 더 심각한 것 — compose 에서 EMBEDDING_ENABLED 를 지우고 돌렸는데\n\"BUILD SUCCESSFUL in 1s\" 가 나왔다. 통과한 것이 아니라 **실행되지 않은 것이다.**\ncompose 는 모듈 밖 파일이라 Gradle 이 입력으로 보지 않고, test 태스크가 UP-TO-DATE\n로 판정된다. build.gradle 에 inputs.files 로 선언해 고쳤다. --rerun-tasks 로\n실패하는 것을 확인한 뒤, 선언 후에도 다시 확인했다(2건 실패).\n\nCI 는 매번 새로 받으니 잡히지만 로컬에서는 조용히 넘어간다. 고친 사람이 초록을\n보고 넘어가는 것이, 이 테스트가 막으려던 실패와 정확히 같은 모양이다.\n\n## 함께 고친 flake\n\nEmbeddingSyncServiceTest.memoriesAndSummariesShareOneCap 이 이 브랜치에서 실패했다.\n218 에서 넣은 픽스처 문제다 — conversation_summary 는\n(senior_id, summary_type, period_started_at, period_ended_at) 유일 제약이 있는데\n세 요약에 전부 now() 를 썼다. 연속 now() 호출이 보통 미세하게 달라서 통과했고,\n두 호출이 같은 값을 받은 순간 깨졌다. 요약마다 다른 기간을 준다.\n\n재시도 루프로 덮지 않았다. 이 실패는 동기화 잡의 버그처럼 보이지만 픽스처 버그다.\n\n## 검증\n\n- gradle test 240 passed, 0 failed (신규 5건)\n- EmbeddingSyncServiceTest 를 --rerun-tasks 로 3회 반복해 flake 재현 없음 확인\n- docker compose config --quiet 통과 (EC2 에서)\n- compose 에서 변수를 지우면 테스트가 실패하는 것을 실제로 확인\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "75cfb2c2ee9065f0ed8104ac7b3280b935be2302"
+      ],
+      "short_id": "89d3b4f5",
+      "title": "[BE](infra) S15P11E102-218 임베딩 스위치가 컨테이너에 도달하지 않았다 — 후속 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/89d3b4f598c6c858f0dfd7d0665b8bc8aff6d31c"
+    }
+  ],
+  "created_at": "2026-08-03T10:37:38.974+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -305,10 +305,24 @@ class EmbeddingSyncServiceTest {\n         return saved;\n     }\n \n+    /**\n+     * Counter that keeps each summary's period distinct.\n+     *\n+     * <p>{@code conversation_summary} is unique on\n+     * {@code (senior_id, summary_type, period_started_at, period_ended_at)}. Using\n+     * {@code now()} for every summary made three of them collide, and the test passed only\n+     * because consecutive {@code now()} calls usually differ by a fraction of a microsecond.\n+     * It failed the moment two landed on the same value — a flake that looks like a bug in\n+     * the sync job rather than in the fixture.</p>\n+     */\n+    private int summaryCount = 0;\n+\n     private ConversationSummary persistSummary(String content, EmbeddingStatus status) {\n+        // 요약마다 다른 기간을 준다. 같은 기간을 쓰면 유일 제약에 걸린다.\n+        OffsetDateTime periodEnd = OffsetDateTime.now().minusDays(++summaryCount);\n         ConversationSummary summary = ConversationSummary.forConversation(\n             SENIOR, UUID.randomUUID(),\n-            OffsetDateTime.now().minusHours(1), OffsetDateTime.now(), content, 3);\n+            periodEnd.minusHours(1), periodEnd, content, 3);\n         if (status == EmbeddingStatus.SYNCED) {\n             summary.markEmbeddingSynced(MODEL, OffsetDateTime.now());\n         }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/embedding/EmbeddingSyncServiceTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/embedding/EmbeddingSyncServiceTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,186 @@\n+package com.ssafy.bomi.infra;\n+\n+import static org.assertj.core.api.Assertions.assertThat;\n+\n+import java.io.IOException;\n+import java.io.InputStream;\n+import java.nio.charset.StandardCharsets;\n+import java.nio.file.Files;\n+import java.nio.file.Path;\n+import java.util.LinkedHashSet;\n+import java.util.Map;\n+import java.util.Set;\n+import java.util.TreeSet;\n+import java.util.regex.Matcher;\n+import java.util.regex.Pattern;\n+import org.junit.jupiter.api.DisplayName;\n+import org.junit.jupiter.api.Test;\n+import org.yaml.snakeyaml.Yaml;\n+\n+/**\n+ * {@code application.yml} 이 읽는 환경변수를 compose 가 실제로 넘겨주는지 확인한다.\n+ *\n+ * <p><b>왜 이 테스트가 생겼나.</b> S15P11E102-218 에서 실제로 빠뜨렸다.\n+ * {@code application.yml} 은 {@code ${EMBEDDING_ENABLED:false}} 를 읽는데\n+ * {@code compose.prod.yml} 의 backend 서비스가 그 변수를 넘기지 않았다.</p>\n+ *\n+ * <p>Docker 는 호스트 환경변수를 컨테이너로 흘려보내지 않는다. {@code environment:} 에\n+ * 명시하지 않은 변수는 컨테이너 안에 <b>존재하지 않는다.</b> 그래서\n+ * {@code production.env} 에 {@code EMBEDDING_ENABLED=true} 를 적어도 아무 일도 일어나지\n+ * 않고, Spring 은 기본값 {@code false} 를 그대로 읽는다.</p>\n+ *\n+ * <p><b>이 실패가 위험한 이유:</b> 아무것도 깨지지 않는다. 예외도, 경고도 없다. 운영자는\n+ * env 파일을 고쳤고, 배포는 성공했고, 기능은 꺼져 있다. 유일한 단서는 기동 로그의\n+ * \"embedding OFF\" 한 줄이며, 그것을 찾으려면 이미 무언가 이상하다는 것을 알고 있어야\n+ * 한다.</p>\n+ *\n+ * <p>같은 모양의 실패가 다시 나지 않게 두 파일을 대조한다. 새 {@code ${VAR}} 을 넣는\n+ * 사람은 compose 에도 넣거나, 넣지 않는 이유를 아래 목록에 적어야 한다.</p>\n+ */\n+@DisplayName(\"compose 가 application.yml 의 환경변수를 실제로 넘기는가\")\n+class ComposeEnvironmentPassthroughTest {\n+\n+    /** {@code ${NAME}}, {@code ${NAME:default}}, {@code ${NAME:?msg}} 를 모두 잡는다. */\n+    private static final Pattern PLACEHOLDER = Pattern.compile(\"\\\\$\\\\{([A-Z_][A-Z0-9_]*)\");\n+\n+    /**\n+     * 일부러 넘기지 않는 변수들. <b>각 줄에 이유가 있어야 한다.</b>\n+     *\n+     * <p>판단 기준은 하나다 — <b>운영 중에 값을 바꿔서 동작을 바꿀 일이 있는가.</b>\n+     * 있으면 넘긴다. 없으면(바꾸려면 재배포나 데이터 재구축이 필요하면) 넘기지 않는다.\n+     * 넘기지 않는 변수를 env 파일에 적어 두면, 적은 사람은 그것이 먹는다고 믿는다.</p>\n+     */\n+    private static final Map<String, String> INTENTIONALLY_NOT_FORWARDED = Map.of(\n+        \"MQTT_BROKER_HOST\",\n+        \"MQTT_BROKER_URL 의 기본값을 조립하는 데만 쓰인다. compose 는 완성된 URL 을 직접 넘긴다\",\n+        \"MQTT_BROKER_PORT\",\n+        \"MQTT_BROKER_HOST 와 함께 기본 URL 을 만드는 조각이다. URL 을 넘기므로 도달할 필요가 없다\",\n+        \"QDRANT_DIMENSIONS\",\n+        \"차원을 바꾸면 컬렉션을 다시 만들어야 하고 전량 재색인이다. env 를 고쳐서 되는 일이 아니다\",\n+        \"EMBEDDING_DIMENSIONS\",\n+        \"모델의 출력 차원이므로 코드 상수에 가깝다. 바꾸려면 컬렉션부터 다시 만들어야 한다\",\n+        \"UPSTAGE_PASSAGE_MODEL\",\n+        \"모델을 바꾸면 기존 벡터 전체가 무효다(벡터 공간이 다르다). 의도된 재배포 작업이다\",\n+        \"UPSTAGE_QUERY_MODEL\",\n+        \"passage 모델과 짝을 유지해야 한다. 한쪽만 바꿀 수 있으면 검색이 조용히 나빠진다\",\n+        \"UPSTAGE_BASE_URL\",\n+        \"API 엔드포인트가 바뀌는 것은 배포 사건이고, 운영 중 전환할 대상이 아니다\",\n+        \"QDRANT_TIMEOUT_MILLIS\",\n+        \"턴 지연 예산(약 2초)에서 나온 값이다. 늘리는 것은 예산을 다시 정하는 판단이다\",\n+        \"EMBEDDING_TIMEOUT_MILLIS\",\n+        \"질의 임베딩이 턴 예산 안에 있다. 이 값을 늘리면 어르신이 더 오래 침묵을 듣는다\",\n+        \"EMBEDDING_SYNC_INTERVAL_MILLIS\",\n+        \"배치 간격이다. 급하면 sync-enabled 를 끄면 되므로 간격만 따로 조정할 이유가 없다\");\n+\n+    @Test\n+    @DisplayName(\"★ application.yml 이 읽는 변수는 compose 가 넘기거나, 안 넘기는 이유가 있어야 한다\")\n+    void everyPlaceholderIsForwardedOrJustified() throws IOException {\n+        Set<String> placeholders = placeholdersIn(applicationYml());\n+        Set<String> forwarded = backendEnvironmentKeys();\n+\n+        Set<String> unexplained = new TreeSet<>(placeholders);\n+        unexplained.removeAll(forwarded);\n+        unexplained.removeAll(INTENTIONALLY_NOT_FORWARDED.keySet());\n+\n+        assertThat(unexplained)\n+            .as(\"\"\"\n+                application.yml 이 읽지만 compose 가 넘기지 않는 변수다. \\\n+                production.env 에 적어도 컨테이너에 도달하지 않고, Spring 은 기본값을 \\\n+                그대로 읽는다. 아무것도 깨지지 않으므로 아무도 알아채지 못한다. \\\n+                compose.prod.yml 의 backend environment 에 추가하거나, 넘기지 않는 \\\n+                이유를 INTENTIONALLY_NOT_FORWARDED 에 적는다: %s\"\"\", unexplained)\n+            .isEmpty();\n+    }\n+\n+    @Test\n+    @DisplayName(\"★ 의미 검색 스위치가 컨테이너에 도달한다 — 218 에서 빠뜨린 것\")\n+    void theSemanticSearchSwitchesActuallyReachTheContainer() throws IOException {\n+        Set<String> forwarded = backendEnvironmentKeys();\n+\n+        assertThat(forwarded)\n+            .as(\"이 셋이 없으면 UPSTAGE_API_KEY 를 넣어도 의미 검색이 켜지지 않는다\")\n+            .contains(\"EMBEDDING_ENABLED\", \"EMBEDDING_SYNC_ENABLED\", \"UPSTAGE_API_KEY\");\n+    }\n+\n+    @Test\n+    @DisplayName(\"과금 상한을 재배포 없이 줄일 수 있다\")\n+    void theSpendingCapIsTunableWithoutARedeploy() throws IOException {\n+        assertThat(backendEnvironmentKeys())\n+            .as(\"임베딩 API 는 과금되고 잔액이 작다. 상한을 줄이려고 재배포해야 하면 늦는다\")\n+            .contains(\"EMBEDDING_SYNC_BATCH_SIZE\");\n+    }\n+\n+    @Test\n+    @DisplayName(\"안 넘기기로 한 변수에는 이유가 적혀 있다\")\n+    void everyExclusionCarriesAReason() {\n+        INTENTIONALLY_NOT_FORWARDED.forEach((name, reason) ->\n+            assertThat(reason.length())\n+                .as(\"%s 를 넘기지 않는 이유가 너무 짧다. 다음 사람이 판단을 이어받을 수 \"\n+                    + \"있게 적는다\", name)\n+                .isGreaterThan(20));\n+    }\n+\n+    @Test\n+    @DisplayName(\"이유 목록에 이미 넘기는 변수가 남아 있지 않다\")\n+    void theExclusionListDoesNotContradictTheComposeFile() throws IOException {\n+        Set<String> forwarded = backendEnvironmentKeys();\n+\n+        Set<String> contradictions = new TreeSet<>(INTENTIONALLY_NOT_FORWARDED.keySet());\n+        contradictions.retainAll(forwarded);\n+\n+        assertThat(contradictions)\n+            .as(\"compose 가 넘기고 있는데 '안 넘긴다'고 적혀 있다. 둘 중 하나가 낡았고, \"\n+                + \"이 상태에서는 목록을 읽는 사람이 잘못된 판단을 한다: %s\", contradictions)\n+            .isEmpty();\n+    }\n+\n+    // ── 파일 읽기 ────────────────────────────────────────────────────────────\n+\n+    private static Set<String> placeholdersIn(String text) {\n+        Set<String> names = new LinkedHashSet<>();\n+        Matcher matcher = PLACEHOLDER.matcher(text);\n+        while (matcher.find()) {\n+            names.add(matcher.group(1));\n+        }\n+        return names;\n+    }\n+\n+    private static String applicationYml() throws IOException {\n+        return Files.readString(\n+            Path.of(\"src\", \"main\", \"resources\", \"application.yml\"), StandardCharsets.UTF_8);\n+    }\n+\n+    /**\n+     * compose 의 backend 서비스가 컨테이너에 넣어 주는 변수 이름들.\n+     *\n+     * <p>compose 파일을 위로 찾아 올라간다. Gradle 의 작업 디렉터리는 {@code backend/}\n+     * 이지만, IDE 에서 실행하면 저장소 루트일 수 있다.</p>\n+     */\n+    private static Set<String> backendEnvironmentKeys() throws IOException {\n+        Path compose = locate(Path.of(\"infra\", \"compose.prod.yml\"));\n+\n+        try (InputStream stream = Files.newInputStream(compose)) {\n+            Map<String, Object> root = new Yaml().load(stream);\n+            @SuppressWarnings(\"unchecked\")\n+            Map<String, Object> services = (Map<String, Object>) root.get(\"services\");\n+            @SuppressWarnings(\"unchecked\")\n+            Map<String, Object> backend = (Map<String, Object>) services.get(\"backend\");\n+            @SuppressWarnings(\"unchecked\")\n+            Map<String, Object> environment = (Map<String, Object>) backend.get(\"environment\");\n+            return new TreeSet<>(environment.keySet());\n+        }\n+    }\n+\n+    private static Path locate(Path relative) {\n+        Path here = Path.of(\"\").toAbsolutePath();\n+        for (Path candidate = here; candidate != null; candidate = candidate.getParent()) {\n+            Path found = candidate.resolve(relative);\n+            if (Files.exists(found)) {\n+                return found;\n+            }\n+        }\n+        throw new IllegalStateException(\n+            \"could not find \" + relative + \" above \" + here\n+                + \"; this test compares application.yml with the deployed compose file\");\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/infra/ComposeEnvironmentPassthroughTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/infra/ComposeEnvironmentPassthroughTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -58,6 +58,22 @@ tasks.named('test') {\n     useJUnitPlatform {\n         excludeTags 'integration', 'billed'\n     }\n+\n+    // ★ 저장소 밖(모듈 밖)의 파일을 읽는 테스트가 있다. Gradle 에 입력으로 알려준다.\n+    //\n+    // 왜 필요한가\n+    //   ComposeEnvironmentPassthroughTest 는 ../infra/compose.prod.yml 을 읽는다. 그런데\n+    //   Gradle 은 backend/ 안의 소스와 리소스만 입력으로 본다. compose 를 고쳐도 test\n+    //   태스크가 UP-TO-DATE 로 판정되어 **아예 돌지 않는다.**\n+    //\n+    //   실제로 겪었다. compose 에서 EMBEDDING_ENABLED 를 지우고 테스트를 돌렸는데\n+    //   \"BUILD SUCCESSFUL in 1s\" 가 나왔다. 통과한 것이 아니라 실행되지 않은 것이다.\n+    //   CI 는 매번 새로 받으니 잡히지만, 로컬에서는 조용히 넘어간다 — 고친 사람이\n+    //   초록을 보고 넘어가는 것이 이 테스트가 막으려던 실패와 같은 모양이다.\n+    inputs.files(\n+        rootProject.file('../infra/compose.prod.yml'),\n+        rootProject.file('../infra/production.env.example'),\n+    ).withPropertyName('deploymentDescriptors').optional()\n }\n \n // Qdrant 를 실제로 띄워 두고 도는 테스트. 임베딩은 결정적 대역이라 과금이 없다.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/build.gradle",
+      "old_path": "backend/build.gradle",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -107,9 +107,26 @@ services:\n       QDRANT_HOST: qdrant\n       QDRANT_GRPC_PORT: 6334\n       QDRANT_API_KEY: ${QDRANT_API_KEY:-}\n+      # 컨테이너 안에서 TLS 를 쓸지. backend-net 은 internal 이라 지금은 false 가 맞다.\n+      # Qdrant 를 그 네트워크 밖으로 옮기는 날에는 코드가 아니라 이 값을 바꾼다.\n+      QDRANT_USE_TLS: ${QDRANT_USE_TLS:-false}\n       # ★ 이 키가 없으면 임베딩을 만들 수 없고, 의미 검색은 꺼진 채로 뜬다(키워드·중요도·\n       #   최근성 랭킹으로 계속 동작한다). 조용히 꺼지지 않고 기동 로그에 남는다.\n       UPSTAGE_API_KEY: ${UPSTAGE_API_KEY:-}\n+      # ★★ 이 두 줄이 없으면 production.env 에 EMBEDDING_ENABLED=true 를 적어도\n+      #    아무 일도 일어나지 않는다. Docker 는 호스트 환경변수를 컨테이너로 흘려보내지\n+      #    않으므로, environment 에 명시하지 않은 변수는 컨테이너에 존재하지 않는다.\n+      #    application.yml 의 ${EMBEDDING_ENABLED:false} 가 기본값을 그대로 읽고\n+      #    의미 검색이 영원히 꺼진 채로 뜬다 — 그리고 그 사실을 알려주는 것은\n+      #    기동 로그의 \"embedding OFF\" 한 줄뿐이다.\n+      #\n+      #    218 에서 실제로 빠뜨렸다. UPSTAGE_API_KEY 만 넘기면 켜진다고 착각했다.\n+      EMBEDDING_ENABLED: ${EMBEDDING_ENABLED:-false}\n+      # 배경 동기화 잡. 켜는 것과 임베딩 자체를 켜는 것은 별개다 — 시연 중에는 질의\n+      # 임베딩만 돌고 백로그를 훑지 않아야 한다.\n+      EMBEDDING_SYNC_ENABLED: ${EMBEDDING_SYNC_ENABLED:-false}\n+      # 한 실행에 과금되는 호출 수의 상한. 잔액이 작으므로 재배포 없이 줄일 수 있어야 한다.\n+      EMBEDDING_SYNC_BATCH_SIZE: ${EMBEDDING_SYNC_BATCH_SIZE:-30}\n     healthcheck:\n       test: [\"CMD\", \"curl\", \"--fail\", \"--silent\", \"--show-error\", \"http://localhost:8080/actuator/health\"]\n       interval: 10s\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -26,6 +26,22 @@ QDRANT_API_KEY=replace-with-a-long-random-token\n # 착각하면 과거에 대해 실제보다 확신 있게 말합니다.\n UPSTAGE_API_KEY=replace-with-upstage-api-key\n \n+# ★ 키만 넣으면 켜지지 않습니다. 이 값도 true 로 바꿔야 합니다.\n+#\n+# 왜 스위치가 따로 있는가\n+#   임베딩은 백엔드에서 유일하게 과금되는 외부 API 이고, 잔액이 프로토타입 시연까지\n+#   감당해야 합니다. 키가 우연히 환경에 들어와 있다고 해서 돈을 쓰기 시작하면 안 됩니다.\n+EMBEDDING_ENABLED=false\n+\n+# 배경 재색인 잡. EMBEDDING_ENABLED 와 별개로 켭니다.\n+#\n+# 시연 중에는 false 로 두십시오. 질의 임베딩(발화 1건당 1회)만 돌고, 백로그를 훑는\n+# 배치가 동시에 돌지 않습니다.\n+EMBEDDING_SYNC_ENABLED=false\n+\n+# 한 실행에 과금되는 호출 수의 상한. 튜닝 값이 아니라 지출 상한입니다.\n+EMBEDDING_SYNC_BATCH_SIZE=30\n+\n # Use a Git commit SHA or release identifier in deployed environments.\n BACKEND_IMAGE_TAG=local\n FRONTEND_IMAGE_TAG=local\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -15,6 +15,10 @@ compose up -d --wait --wait-timeout 60 postgres\n compose build backend\n compose up -d --wait --wait-timeout 120 backend\n verify_container_health bomi-postgres\n+# Qdrant 는 backend 의 depends_on 으로 함께 뜬다(compose up 이 의존성을 시작한다).\n+# 그래도 여기서 따로 확인한다 — 확인하지 않으면 Qdrant 가 불건강할 때 \"backend 가\n+# healthy 가 되지 않았다\"로만 실패하고, 원인이 색인 서버라는 사실이 로그에 없다.\n+verify_container_health bomi-qdrant\n verify_container_health bomi-backend\n curl --fail --silent --show-error --retry 5 --retry-delay 2 \\\n   \"https://$BOMI_DOMAIN/api/health\" >/dev/null\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-backend.sh",
+      "old_path": "scripts/deploy/deploy-backend.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "89d3b4f598c6c858f0dfd7d0665b8bc8aff6d31c",
+  "id": 2119275,
+  "merge_request_id": 918540,
+  "patch_id_sha": "59c7b49f6fb7b40f6f42ca1fca1f69c4cbc400e6",
+  "real_size": "6",
+  "start_commit_sha": "75cfb2c2ee9065f0ed8104ac7b3280b935be2302",
+  "state": "collected"
+}

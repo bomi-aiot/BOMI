@@ -1,0 +1,60 @@
+{
+  "base_commit_sha": "e7359dd7a0e11748749c235b79ce5ce51434fffb",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-22T17:15:08.000+09:00",
+      "committed_date": "2026-07-22T17:15:08.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-22T17:15:08.000+09:00",
+      "extended_trailers": {},
+      "id": "228fe8dcc21c2a7d446c3d5fd74f4b654de42939",
+      "message": "fix(infra): [S15P11E102-72] Jenkins 변경 감지 커밋 전달\n",
+      "parent_ids": [
+        "e7359dd7a0e11748749c235b79ce5ce51434fffb"
+      ],
+      "short_id": "228fe8dc",
+      "title": "fix(infra): [S15P11E102-72] Jenkins 변경 감지 커밋 전달",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/228fe8dcc21c2a7d446c3d5fd74f4b654de42939"
+    }
+  ],
+  "created_at": "2026-07-22T17:17:10.333+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -4,7 +4,16 @@ pipeline {\n     parameters { booleanParam(name: 'FORCE_DEPLOY', defaultValue: false, description: '변경 경로와 관계없이 Backend를 다시 배포합니다.') }\n     environment { BACKEND_DEPLOY_REQUIRED = 'true' }\n     stages {\n-        stage('Checkout be-main') { steps { checkout scm } }\n+        stage('Checkout be-main') {\n+            steps {\n+                script {\n+                    def scmVars = checkout scm\n+                    env.GIT_COMMIT = scmVars.GIT_COMMIT ?: sh(returnStdout: true, script: 'git rev-parse HEAD').trim()\n+                    env.GIT_PREVIOUS_SUCCESSFUL_COMMIT = scmVars.GIT_PREVIOUS_SUCCESSFUL_COMMIT ?: ''\n+                    echo \"SCM checkout: current=${env.GIT_COMMIT}, previousSuccessful=${env.GIT_PREVIOUS_SUCCESSFUL_COMMIT ?: 'none'}\"\n+                }\n+            }\n+        }\n         stage('Validate') { steps { sh 'bash -n scripts/ci/has-changes.sh scripts/deploy/deploy-common.sh scripts/deploy/deploy-backend.sh' } }\n         stage('Detect Backend Changes') {\n             steps {\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "ci/Jenkinsfile.backend",
+      "old_path": "ci/Jenkinsfile.backend",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -4,7 +4,16 @@ pipeline {\n     parameters { booleanParam(name: 'FORCE_DEPLOY', defaultValue: false, description: '변경 경로와 관계없이 MQTT Broker를 다시 배포합니다.') }\n     environment { MQTT_DEPLOY_REQUIRED = 'true' }\n     stages {\n-        stage('Checkout be-main') { steps { checkout scm } }\n+        stage('Checkout be-main') {\n+            steps {\n+                script {\n+                    def scmVars = checkout scm\n+                    env.GIT_COMMIT = scmVars.GIT_COMMIT ?: sh(returnStdout: true, script: 'git rev-parse HEAD').trim()\n+                    env.GIT_PREVIOUS_SUCCESSFUL_COMMIT = scmVars.GIT_PREVIOUS_SUCCESSFUL_COMMIT ?: ''\n+                    echo \"SCM checkout: current=${env.GIT_COMMIT}, previousSuccessful=${env.GIT_PREVIOUS_SUCCESSFUL_COMMIT ?: 'none'}\"\n+                }\n+            }\n+        }\n         stage('Validate') {\n             steps {\n                 sh '''bash -n \\\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "ci/Jenkinsfile.mqtt",
+      "old_path": "ci/Jenkinsfile.mqtt",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "228fe8dcc21c2a7d446c3d5fd74f4b654de42939",
+  "id": 2086653,
+  "merge_request_id": 907322,
+  "patch_id_sha": "b96b22fb5d1b9f5815697625529df8b243167046",
+  "real_size": "2",
+  "start_commit_sha": "e7359dd7a0e11748749c235b79ce5ce51434fffb",
+  "state": "collected"
+}

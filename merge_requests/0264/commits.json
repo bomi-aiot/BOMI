@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-08T01:05:08.000+09:00",
+    "committed_date": "2026-08-08T01:05:08.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-08T01:05:08.000+09:00",
+    "extended_trailers": {},
+    "id": "52c872279780b35880d12ea048fdf11098fdb7f7",
+    "message": "[BE] 운영자용 로봇 제어 콘솔 구현\n",
+    "parent_ids": [
+      "f2accc273bdf27b2dc3c8af0cb1ed1a5ec61f210"
+    ],
+    "short_id": "52c87227",
+    "title": "[BE] 운영자용 로봇 제어 콘솔 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/52c872279780b35880d12ea048fdf11098fdb7f7"
+  }
+]

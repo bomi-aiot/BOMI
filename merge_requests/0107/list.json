@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-31T16:30:20.355+09:00",
+  "description": "## **작업 내용**\n\n돌봄 로봇 대화 런타임의 설계 문서와 코드 뼈대를 레포에 배치하고, 이후 모든 티켓의 검증 기반이 되는 **주입 가능한 시계**를 먼저 도입했습니다. (CLAUDE.md §15, §20, §22 0단계)\n\n### **문서**\n\n* `CLAUDE.md` (레포 루트) — 대화 런타임 권위 문서 (24개 절)\n* `docs/design/care-bot-design.md` — 장문 한글 근거\n* `HANDOFF.md` — 일회성 인계 문서\n\n### **코드 뼈대 `robot/ai_chat/src/bomi_ai_chat/`**\n\n* `clock.py` — 실제 시계를 읽는 유일한 파일\n* `policy.py` — 정책 상수 (우선순위 행렬, 쿨다운, TTL, 침묵 사다리 임계치). `config.py`(환경변수)와 **합치지 않았습니다.** 수명이 다릅니다\n* `state.py` — `ConvState` 스키마 + `SpeechProposal`\n* `graph/` — 배선(build), 진입(ingress), 게이트(gate), 트리아지(triage), 문맥(context), 핸들러(handlers), 출력(output)\n* `jobs/ticks.py` — 침묵 틱, 현관 감시, outbox flush, 일일 요약\n\n> 로직은 **대부분 의도된 스텁**입니다. 이 MR은 구조와 시계만 실제로 동작시킵니다. 미구현 지점은 아래 \"후속 작업\" 참고.\n\n### **주입 시계**\n\n* `llm/client.py`, `weather/client.py`의 `datetime.now()`를 `clock` 경유로 교체\n* `SimClock`에 `time_source` 주입 이음새 추가 → 실제로 10초를 기다리지 않고 배율 정확성을 결정적으로 검증\n* `pyproject.toml`에 `langgraph`, `langgraph-checkpoint-sqlite`, `APScheduler` 추가\n* `README.md`에 SimClock 사용법 / 압축 시계 / aarch64 설치 주의 문서화\n\n### **배치 중 발견해서 고친 것 (리뷰 시 여기를 봐주세요)**\n\n1. **시계 주입이 실제로 동작하지 않았습니다.** 소비자가 `from clock import clock`으로 참조를 _복사_하므로, 전역 이름만 다시 묶는 방식은 이미 import를 끝낸 `gate`/`ingress`/`triage`/`ticks`에 닿지 않았습니다. 테스트가 `SimClock`을 설치하고 통과했다고 믿지만 실제로는 실제 시계가 쓰이는 **조용한 실패**였습니다. 위임 프록시로 교체하고 회귀 테스트를 추가했습니다.\n2. **`build_graph`가 컴파일되지 않았습니다.** `SqliteSaver.from_conn_string()`은 컨텍스트 매니저를 돌려주므로 `compile()`에 그대로 넘기면 `TypeError`입니다. 장시간 실행 프로세스이므로 연결을 직접 소유하도록 바꿨습니다 (`check_same_thread=False` — 재생 스레드와 스케줄러 스레드가 함께 접근합니다).\n3. **CLAUDE.md §20의 경로가 실제 트리와 달랐습니다** (`ai/src/carebot/`). 실제 `robot/ai_chat/src/bomi_ai_chat/`으로 정정했고, 임계치 위치를 `config.py`로 적은 §10·§23도 `policy.py`로 통일했습니다.\n4. **`.agents` 스킬 문서가 CLAUDE.md와 충돌했습니다.** 주석 정책(§21: 초심자를 위한 설명 주석 **필수**)과 스킬 문서(\"lecture-style 주석 금지\")가 정반대였고, LLM 예산(§16)도 상충했습니다. 우선순위를 명시해 CLAUDE.md가 이기도록 통합했습니다.\n\n## **변경 범위**\n\n* 미완료Frontend\n* 미완료Backend\n* 완료Robot\n* 미완료IoT\n* 완료Infra / Docs\n\n## **테스트 내용**\n\n* 완료로컬 실행\n* 완료자동 테스트\n* 미완료수동 시나리오\n\n`cd robot/ai_chatpython -m pytest -m \"not integration and not manual\"   # 137 passed, exit 0python -m ruff check src tests                          # All checks passed, exit 0`\n\n* **pytest 137 passed (exit 0)** — 신규 11건 (`test_clock.py` 6, `test_graph_build.py` 5), 기존 126건 회귀 없음\n* **ruff All checks passed (exit 0)** — 검증 게이트가 실제로 초록입니다\n  * `tests/beam_manual_check.py`, `tests/calibrate_beam.py`의 기존 `E402` 2건도 함께 해소했습니다. 원래는 이 MR 범위 밖이라고 판단해 남겨뒀지만, README가 문서화한 `ruff check src tests`가 `exit 1`인 채로 병합되면 이후 티켓이 \"원래 실패하던 것\"과 \"내가 깨뜨린 것\"을 구분할 수 없어 고쳤습니다\n  * 순서를 바꿔도 안전한 근거: `BeamController`는 import 시점이 아니라 `__init__`에서 `os.getenv`를 읽고, 실제 읽기는 `main()`의 `BeamController()`이므로 `load_dotenv()`가 그보다 앞섭니다. `BEAM_FIX_ENABLED` 강제 ON은 `load_dotenv()` 앞이라는 순서가 의미를 가지므로 그대로 두고 근거를 주석에 남겼습니다\n  * 모듈 로드 후 `BeamController().enabled == True`로 강제 ON 의미 보존을 확인했습니다. 다만 **실제 마이크 동작은 하드웨어가 필요해 확인하지 못했습니다**\n* `pip install -e . --dry-run` 통과 (exit 0) — 추가한 `langgraph`/`langgraph-checkpoint-sqlite`/`APScheduler` 명세가 해석됩니다. 단 이건 x86 기준이며 aarch64 휠 문제를 증명하지 못합니다 (해석 결과에 `torch`가 포함되는데, 이게 정확히 Jetson에서 JetPack 전용 휠이 필요한 패키지입니다)\n\n### **완료 조건 대조**\n\n| **완료 조건** | **결과** |\n|-----------|--------|\n| `grep -r \"time.time()\" src` 결과가 `clock.py` 뿐 | ✅ 충족 |\n| `SimClock(speed=8640)`으로 하루를 10초에 흘리는 테스트 1건 통과 | ✅ 충족 (`test_sim_clock_flows_one_day_in_ten_real_seconds`) |\n| **Jetson 실기에서 `pip install -e .` 통과** | ❌ **미충족 — 장비가 없어 확인하지 못했습니다** |\n\n## **관련 이슈**\n\nS15P11E102-200\n\n## **후속 작업 / 아직 구현하지 않은 부분**\n\n* **Jetson 실기 `pip install -e .` 검증이 남아 있습니다.** 병합 전 또는 직후 실기에서 반드시 확인해야 합니다. `sentence-transformers`(JetPack 전용 torch 휠), `psycopg2-binary`(aarch64 휠), `sounddevice`(libportaudio2)가 위험 지점입니다. README에 확인 방법을 적어두었습니다\n* 의도적으로 `NotImplementedError`로 남긴 4개 함수 — 각 docstring의 \"주의사항\"을 구현 전에 읽어야 합니다\n  * `gate.is_quiet_hours` (자정을 넘는 창 + 로컬 시간 변환)\n  * `jobs.ticks._is_absence_expected` (UNKNOWN을 정상 취급하면 안전 감시가 조용히 꺼집니다)\n  * `triage._is_emergency` (부정·시제)\n  * `triage._is_self_harm` (표현 목록은 **사람이 검토**해야 합니다 — 티켓 210)\n* 나머지 미구현 지점은 `# TODO(모듈명):`으로 표시했고, 어느 모듈이 채울지 적어두었습니다\n* 후속 폴더는 각 티켓에서 생성합니다: `localstore/`(202), `notify/`(202→211), `backend_client/`·`prompts/`(204), `door/`(208)\n\n## **체크리스트**\n\n* 완료민감정보가 포함되지 않았습니다. (`.agents` 포함 전 키 패턴 스캔 완료, `.env`·`venv`·`__pycache__` 미포함)\n* 완료관련 문서를 갱신했습니다. (CLAUDE.md, HANDOFF.md, README.md)\n* 완료영향 범위를 확인했습니다. (기존 `llm`/`stt`/`tts`/`weather`/`db` 모듈은 재구현하지 않고 위임 구조 유지, 기존 테스트 126건 회귀 없음)\n* 완료아직 구현되지 않은 부분을 명시했습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 916708,
+  "iid": 107,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "component::common"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "63a13ebaf1aa964df5735d4c69f2748f5961c2ab",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-31T16:37:40.898+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-31T16:30:24.329+09:00",
+  "project_id": 1373900,
+  "reference": "!107",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!107",
+    "relative": "!107",
+    "short": "!107"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "d9040ff8746a0c5735313853dad4582376215099",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-200-ai-시계-도입",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "bc0e33d586a8b744d2e3abe661655f29e76bc583",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chore) S15P11E102-200 대화 런타임 모듈 구조 재편 및 주입 시계 도입 + Claude.md 와 설계문서 주입",
+  "updated_at": "2026-07-31T16:37:41.165+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/107",
+  "work_in_progress": false
+}

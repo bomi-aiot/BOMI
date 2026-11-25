@@ -1,0 +1,135 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:45:31.000+09:00",
+    "committed_date": "2026-08-10T07:45:31.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T07:45:31.000+09:00",
+    "extended_trailers": {},
+    "id": "ac1f92f76ad7a5e93da80ea09c67f1befcb38ea3",
+    "message": "[AI](fix) 리베이스 후 큐 실패 계약 정합화\n",
+    "parent_ids": [
+      "daf36648cebcdcacd6151249831365da2c93cd84"
+    ],
+    "short_id": "ac1f92f7",
+    "title": "[AI](fix) 리베이스 후 큐 실패 계약 정합화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ac1f92f76ad7a5e93da80ea09c67f1befcb38ea3"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:37:31.000+09:00",
+    "committed_date": "2026-08-10T07:44:15.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T07:44:15.000+09:00",
+    "extended_trailers": {},
+    "id": "daf36648cebcdcacd6151249831365da2c93cd84",
+    "message": "[dev] 프론트엔드 원격 연동 실행 설정 추가\n",
+    "parent_ids": [
+      "fd400fb4710e663c230fff64d82776a4e107f323"
+    ],
+    "short_id": "daf36648",
+    "title": "[dev] 프론트엔드 원격 연동 실행 설정 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/daf36648cebcdcacd6151249831365da2c93cd84"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:37:17.000+09:00",
+    "committed_date": "2026-08-10T07:44:15.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T07:44:15.000+09:00",
+    "extended_trailers": {},
+    "id": "fd400fb4710e663c230fff64d82776a4e107f323",
+    "message": "[ops] 시연 메모리 정리 스크립트 추가\n",
+    "parent_ids": [
+      "44fb57d41124dd37455d8f29bc2a2cdff7a80f16"
+    ],
+    "short_id": "fd400fb4",
+    "title": "[ops] 시연 메모리 정리 스크립트 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fd400fb4710e663c230fff64d82776a4e107f323"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:36:59.000+09:00",
+    "committed_date": "2026-08-10T07:44:15.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T07:44:15.000+09:00",
+    "extended_trailers": {},
+    "id": "44fb57d41124dd37455d8f29bc2a2cdff7a80f16",
+    "message": "[AI] 시나리오 대화 흐름 통합 개선\n",
+    "parent_ids": [
+      "c19b8bc6f9d12a3641fd5dbcc652154549b3e7a9"
+    ],
+    "short_id": "44fb57d4",
+    "title": "[AI] 시나리오 대화 흐름 통합 개선",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/44fb57d41124dd37455d8f29bc2a2cdff7a80f16"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:36:34.000+09:00",
+    "committed_date": "2026-08-10T07:42:39.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T07:42:39.000+09:00",
+    "extended_trailers": {},
+    "id": "c19b8bc6f9d12a3641fd5dbcc652154549b3e7a9",
+    "message": "[BE] 기억 중요도와 일정 중복 방지\n",
+    "parent_ids": [
+      "bdd4e340f3b0aa5e8cc1c8ad78e709250eab27d4"
+    ],
+    "short_id": "c19b8bc6",
+    "title": "[BE] 기억 중요도와 일정 중복 방지",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c19b8bc6f9d12a3641fd5dbcc652154549b3e7a9"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:31:03.000+09:00",
+    "committed_date": "2026-08-10T07:42:11.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T07:42:11.000+09:00",
+    "extended_trailers": {},
+    "id": "bdd4e340f3b0aa5e8cc1c8ad78e709250eab27d4",
+    "message": "[FE] 보호자 화면을 한 장으로 합치고 보호자의 말로 다시 씀\n\n무엇이 문제였나\n  확인 요청 카드가 배지 3개·라벨 4개 아래에 같은 문장을 두 번 적으면서, 정작\n  어르신이 한 말은 한 글자도 보여 주지 않았다. 값 패널이 허용 목록에서 content 를\n  빠뜨려 늘 빈 상자였기 때문이다 — 보호자는 무엇을 확정하는지 모르는 채로 확정\n  버튼을 눌렀다. 화면 넷은 사이드바 뒤에 흩어져 있어 \"오늘 별일 없었나\"를 알려면\n  넷을 차례로 눌러야 했다.\n\n값을 되찾는다\n- 매퍼 허용 목록에 content/note 추가. 로봇이 보내는 키가 그것뿐인데 빠져 있었다.\n- 서버가 만든 문구(title/summary/question/evidence)를 그대로 쓰고 고정 문구는\n  폴백으로만 남긴다. 덮어쓰면 모든 카드가 글자 하나 다르지 않게 보인다 —\n  mappers/dashboard.ts 가 안전 알림에서 이미 한 번 고친 실수다.\n- 값을 한 줄도 못 그리면 빈 상자 대신 그 사실을 문장으로 남긴다.\n\n카드를 보호자의 질문으로 다시 쓴다 (본문 약 180자 → 약 50자)\n- 어르신의 말을 카드에서 가장 큰 글씨로. 시각은 \"오늘 새벽 2시 58분\"\n  (formatSpokenDateTime 신설).\n- 배지 3개 삭제. 위험은 이미 배지가 아니라 확정 버튼의 유무로 전달된다.\n- 버튼 문구를 결과로: \"확인하고 반영하기\" → 종류별 \"남기기 / 일정에 넣기 /\n  기억해 두기 / 확인했어요\". 복약 충돌만 다른 이유는 그 확정이 복약 시간을 바꾸지\n  않기 때문이다.\n- 확인 모달과 메모 칸 제거(복약 충돌 제외). 되돌리기 토스트가 이미 있고, 처리한\n  항목은 곧 목록에서 사라져 아무도 그 메모를 다시 읽지 않았다.\n- 도달 불가 탭 3개와 항상 빈 \"처리 상태\" 드롭다운 제거. 탭은 목록에 실제로 있는\n  종류에서 파생시킨다.\n\n화면 넷을 한 장으로 (GuardianOnePage)\n- 사이드바·모바일 서랍·하단 탭 제거. 넷 다 한 어르신의 오늘을 다른 각도에서 보는\n  것이라 나눌 이유가 화면 구조 말고는 없었다. 기존 주소는 살려 두고 도착지만\n  같은 페이지의 구역으로 바꾼다.\n- 헤더의 \"확인\" 글자를 종 아이콘으로 바꾸고 실제로 눌리게 했다. 예전에는 이미 그\n  화면이면 아무 일도 일어나지 않았다. 부드러운 스크롤은 쓰지 않는다 — 1초 폴링이\n  재렌더하면 애니메이션이 취소돼 제자리에 멈춘다.\n- 헤더에 1차 보호자 이름을 띄운다. 못 받으면 \"보호자 미연결\" 로 사실대로 적는다.\n- 상태 배지(\"알림 조회됨\") 제거 — 개발자가 자기 코드를 설명한 말이었고, 같은 사실을\n  안전 알림 카드가 이미 문장으로 말한다.\n- 문의 안내를 mailto 링크로 만들어 본문 맨 아래로 옮겼다. 문의하라고 적어 두고\n  문의할 방법은 주지 않는 자리였다.\n\n위급 알림을 화면 밖으로 (utils/desktopAlerts.ts)\n- 브라우저 알림 + 경고음(CSP 때문에 음원 없이 WebAudio). 권한은 자동 요청하지\n  않는다 — 반사적 거절 한 번이 위급 알림을 영구히 막는다.\n- 탭이 숨겨져 있어도 폴링을 멈추지 않는다(5초 주기). 이 루프가 위급을 발견하는\n  유일한 경로인데, 정작 알림이 가장 필요한 순간에 꺼져 있었다.\n\n복약 화면\n- 요약 숫자 4개를 한 문장으로: \"오늘 복약 4번 중 0번 확인됐어요.\"\n- 알림이 꺼진 슬롯이 \"복용 예정이에요\"로 뜨던 모순 수정. 스케줄러는 그 슬롯을\n  건너뛰는데 화면은 보미가 물어볼 것처럼 말하고 있었다.\n- \"응답 없음\" 카드가 백엔드가 보내지 않는 NO_RESPONSE 만 세어 늘 0이었다.\n\n검증: tsc --noEmit 클린, vite build 성공, 실서버 데이터로 세 화면 확인.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "4f9a1755ac9691737695bd17c0d00a00afa1fb58"
+    ],
+    "short_id": "bdd4e340",
+    "title": "[FE] 보호자 화면을 한 장으로 합치고 보호자의 말로 다시 씀",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bdd4e340f3b0aa5e8cc1c8ad78e709250eab27d4"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:31:03.000+09:00",
+    "committed_date": "2026-08-10T07:42:11.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T07:42:11.000+09:00",
+    "extended_trailers": {},
+    "id": "4f9a1755ac9691737695bd17c0d00a00afa1fb58",
+    "message": "[BE](fix) 확인 요청·대시보드가 어르신의 말과 위급 알림을 잃던 경로 수정\n\n가디언웹 조사에서 나온 백엔드 결함들을 고친다. 전부 예외도 로그도 남기지 않고\n조용히 정보를 잃던 경로다.\n\n1. 확인 요청 문구가 \"정보 없음\"으로 나가던 문제 (ConfirmationTextFactory)\n   로봇은 건강 발화를 {\"content\": \"...\"} 하나로만 보내는데(ai_chat\n   fact_contract.to_intake_payload) 이 팩토리는 note/title 만 읽었다. 두 값이 항상\n   null 이라 orUnknown 이 그 자리를 \"정보 없음\"으로 채웠고, 보호자는 \"정보 없음 관련\n   관찰이 감지되었습니다\" 라는 — 문법은 멀쩡하고 내용은 하나도 없는 — 문장을 받았다.\n   실서버에 \"숨쉬기가 답답하고 숨이 안 쉬어진다\"는 발화가 정확히 그렇게 걸려 있었다.\n   content 를 읽고, 값이 없으면 없는 값을 문장에 끼워 넣는 대신 문장 자체를 바꾼다.\n\n2. 위급(T1) 알림이 활동 피드 상한에 밀려 사라지던 문제 (DashboardService)\n   기억과 알림을 한 줄로 세워 시간순 5건으로 잘랐다. 위급보다 새로운 기억이 다섯 건만\n   쌓이면 그 알림이 응답에서 통째로 빠지고, 가디언웹은 이 피드 안의 URGENT 만 보므로\n   화면이 \"확인이 필요한 일은 없어요\"로 돌아간다. 한 번 밀려난 알림은 영영 돌아오지\n   않는다. 실서버가 이미 그 상태였다 — 피드 5칸이 전부 기억이었다.\n\n3. 복약 슬롯이 예정 시각 1분 뒤 곧바로 '놓침'이 되던 문제 (DashboardService)\n   로봇의 알림 창은 [예정-lead, 예정+grace) 이고 그 안에서는 아직 여쭤보는 중이다.\n   매일 뜨는 거짓 경고는 진짜 경고까지 같이 죽인다. 숫자를 다시 적지 않고 스케줄러와\n   같은 MedicationReminderProperties 를 읽는다.\n\n4. 대시보드에 1차 보호자를 싣는다 (DashboardResponse.GuardianDto)\n   헤더가 \"보호자\"라는 일반명사만 띄우고 있어 화면이 누구의 시점인지 말한 적이 없었다.\n   알림 수신자를 찾을 때 쓰는 바로 그 관계(CareRelationship PRIMARY/ACTIVE)를 읽는다.\n   연결된 보호자가 없으면 null 이고, 화면은 그 사실을 그대로 말한다.\n\n5. todayIncidentCount 가 pendingConfirmationCount 와 같은 값을 \"오늘 이상 징후\"라는\n   이름으로 내보내고 있었다. 오늘 올라온 보호자 알림 실제 건수로 바꿨다.\n\n6. OperatorRobotRuntime·OperatorScenarioCancellation 컨트롤러의 @Tag description\n   누락으로 OpenApiDocumentationTest 가 빨간 상태였다(backend/CLAUDE.md §1).\n\n검증: fact.* / guardian.* / docs.* 117건 통과.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "d91355f50441aebf2802b59f4c78caa2997d4596"
+    ],
+    "short_id": "4f9a1755",
+    "title": "[BE](fix) 확인 요청·대시보드가 어르신의 말과 위급 알림을 잃던 경로 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4f9a1755ac9691737695bd17c0d00a00afa1fb58"
+  }
+]

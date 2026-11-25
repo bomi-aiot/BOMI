@@ -1,0 +1,136 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-06T02:27:26.000+09:00",
+    "committed_date": "2026-08-06T02:27:26.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-06T02:27:26.000+09:00",
+    "extended_trailers": {},
+    "id": "929b8253e7319f14ce0605336e5316232b769b50",
+    "message": "Merge remote-tracking branch 'origin/robot/feat/S15P11E102-287-joystick-slam-robot-integration' into robot/fix/S15P11E102-343-joystick-slam-build-and-mapping\n",
+    "parent_ids": [
+      "59985035dd4de7f6e0876e4bd33f6f236e80bc21",
+      "57c5876b79cd446403f9f9eaddd70471bc224b7a"
+    ],
+    "short_id": "929b8253",
+    "title": "Merge remote-tracking branch 'origin/robot/feat/S15P11E102-287-joystick-slam-robot-integration' into robot/fix/S15P11E102-343-joystick-slam-build-and-mapping",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/929b8253e7319f14ce0605336e5316232b769b50"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-06T02:13:55.000+09:00",
+    "committed_date": "2026-08-06T02:13:55.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-06T02:13:55.000+09:00",
+    "extended_trailers": {},
+    "id": "59985035dd4de7f6e0876e4bd33f6f236e80bc21",
+    "message": "fix: Pico 제어 명령 주기를 20Hz로 조정\n",
+    "parent_ids": [
+      "e64c6adb548a440e625592032ecb73e376b2e6db"
+    ],
+    "short_id": "59985035",
+    "title": "fix: Pico 제어 명령 주기를 20Hz로 조정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/59985035dd4de7f6e0876e4bd33f6f236e80bc21"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-06T01:13:27.000+09:00",
+    "committed_date": "2026-08-06T01:13:27.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-06T01:13:27.000+09:00",
+    "extended_trailers": {},
+    "id": "57c5876b79cd446403f9f9eaddd70471bc224b7a",
+    "message": "fix(robot): [S15P11E102-287] 조이스틱 속도 스케일을 실측 최대값에 맞춤\n",
+    "parent_ids": [
+      "9ee661d700b413bb2570de5ea7a59f4976f30001"
+    ],
+    "short_id": "57c5876b",
+    "title": "fix(robot): [S15P11E102-287] 조이스틱 속도 스케일을 실측 최대값에 맞춤",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/57c5876b79cd446403f9f9eaddd70471bc224b7a"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-06T00:43:54.000+09:00",
+    "committed_date": "2026-08-06T00:43:54.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-06T00:43:54.000+09:00",
+    "extended_trailers": {},
+    "id": "9ee661d700b413bb2570de5ea7a59f4976f30001",
+    "message": "chore(robot): [S15P11E102-287] colcon 산출물 제외 경로 확장\n",
+    "parent_ids": [
+      "c84754a11ee2582f6bb05ef8abe66b356fe4c830"
+    ],
+    "short_id": "9ee661d7",
+    "title": "chore(robot): [S15P11E102-287] colcon 산출물 제외 경로 확장",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9ee661d700b413bb2570de5ea7a59f4976f30001"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-06T00:35:17.000+09:00",
+    "committed_date": "2026-08-06T00:35:17.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-06T00:35:17.000+09:00",
+    "extended_trailers": {},
+    "id": "c84754a11ee2582f6bb05ef8abe66b356fe4c830",
+    "message": "fix(robot): [S15P11E102-287] SLAM 레이저 범위를 X4-PRO 사양에 맞게 제한\n",
+    "parent_ids": [
+      "0831bcd567c693baf1f794dbe93d5941bf180602"
+    ],
+    "short_id": "c84754a1",
+    "title": "fix(robot): [S15P11E102-287] SLAM 레이저 범위를 X4-PRO 사양에 맞게 제한",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c84754a11ee2582f6bb05ef8abe66b356fe4c830"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "givesilverstick",
+    "authored_date": "2026-08-06T00:21:56.000+09:00",
+    "committed_date": "2026-08-06T00:21:56.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "givesilverstick",
+    "created_at": "2026-08-06T00:21:56.000+09:00",
+    "extended_trailers": {},
+    "id": "e64c6adb548a440e625592032ecb73e376b2e6db",
+    "message": "fix: 조이스틱 SLAM 패키지 순환 의존성 제거 및 LiDAR TF 설정 추가\n",
+    "parent_ids": [
+      "0831bcd567c693baf1f794dbe93d5941bf180602"
+    ],
+    "short_id": "e64c6adb",
+    "title": "fix: 조이스틱 SLAM 패키지 순환 의존성 제거 및 LiDAR TF 설정 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e64c6adb548a440e625592032ecb73e376b2e6db"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-08-05T14:27:49.000+09:00",
+    "committed_date": "2026-08-05T14:27:49.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-08-05T14:27:49.000+09:00",
+    "extended_trailers": {},
+    "id": "0831bcd567c693baf1f794dbe93d5941bf180602",
+    "message": "feat: 실제 로봇 조이스틱 SLAM 통합 실행 추가\n",
+    "parent_ids": [
+      "1ace7063205b18f544bb4222a64b7c406bf39bc7"
+    ],
+    "short_id": "0831bcd5",
+    "title": "feat: 실제 로봇 조이스틱 SLAM 통합 실행 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0831bcd567c693baf1f794dbe93d5941bf180602"
+  }
+]

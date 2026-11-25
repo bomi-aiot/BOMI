@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "51",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T11:36:05.825+09:00",
+  "description": "<!--\nMR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n-->\n\n## 📌 작업 내용\n\n- AI Chat 소스를 `src/bomi_ai_chat` 정식 패키지로 이동하고 내부 import를 통일했습니다.\n- 환경변수 로딩과 필수값 검증을 `Settings`로 중앙화했습니다.\n- 의료 DB 연결을 `direct`와 `ssh` 모드로 명시적으로 분리했습니다.\n\n## 🔍 주요 변경 사항\n\n- `bomi-ai-chat` 콘솔 스크립트와 `python -m bomi_ai_chat` 진입점을 추가했습니다.\n- 실행 전에 RTZR, Gemini, Typecast 필수 설정을 검증하고 누락값을 명확하게 안내합니다.\n- direct 모드는 `DATABASE_URL` 또는 개별 DB 설정을 사용하고, ssh 모드는 SSH 터널 설정까지 검증합니다.\n- 각 클라이언트가 모듈별 `os.getenv` 대신 같은 설정 객체를 사용하도록 변경했습니다.\n- 실제 설정값 없이 패키지·설정·DB 연결 분기를 검증하는 회귀 테스트 15건을 추가했습니다.\n\n## 🧪 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인\n\n- `pytest`: 15 passed\n- `ruff check`: 통과\n- Python AST 구문 검사: 41개 파일 통과\n- editable 설치 및 import smoke test: 통과\n- wheel 빌드 및 패키지 내용 검사: 통과\n\n## 📷 스크린샷\n\n화면 변경이 없어 첨부하지 않았습니다.\n\n## ✅ 리뷰 요청 사항\n\n- `src`에서 `bomi_ai_chat`으로 이동한 패키지 경로와 import 누락 여부를 확인해주세요.\n- direct/ssh DB 설정 검증 경계가 운영 방식에 적합한지 확인해주세요.\n- 후속 티켓들이 새 패키지 경로를 기준으로 진행해도 되는지 확인해주세요.\n\n## 📝 참고 사항\n\n- 실제 RTZR, Gemini, Typecast, 기상청, EC2 PostgreSQL, 마이크·스피커 통합 테스트는 자격증명과 장치가 필요하여 수행하지 않았습니다.\n- 기존 수동 테스트의 collection 부작용과 잘못된 생성자 호출은 S15P11E102-181에서 정리할 예정입니다.\n- 외부 API timeout/retry, 의료 검색 정책, 대화 루프, 로봇 오디오 구현은 각각 후속 티켓 범위입니다.\n- 변경 범위는 `robot/ai_chat` 내부로 제한했습니다.\n\nCloses S15P11E102-180",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "00c52ea8cc85c3626f9f002c1d05488dc71f954e",
+    "head_sha": "0acdaf806d49bd2781c70d2fdd44a9f313e3379f",
+    "start_sha": "00c52ea8cc85c3626f9f002c1d05488dc71f954e"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 913768,
+  "iid": 89,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "386eebbe80f4761cac86e5b60bafda1cc45cd48b",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T11:36:16.600+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-30T11:36:08.320+09:00",
+  "project_id": 1373900,
+  "reference": "!89",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!89",
+    "relative": "!89",
+    "short": "!89"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "0acdaf806d49bd2781c70d2fdd44a9f313e3379f",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-180-ai-chat-패키지-및-설정-체계-정비",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "eccc87ba287372a27db1cbcaa33e924f907cab23",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 2,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](AI Chat) S15P11E102-180 패키지 및 설정 체계 정비",
+  "updated_at": "2026-07-30T11:46:25.723+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/89",
+  "work_in_progress": false
+}

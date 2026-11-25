@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-09T17:43:51.813+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n- 귀가 시나리오(현관 → 대화 → 추종 → 온습도 → 복귀)가 끝난 뒤 \"보미야\" 호출로 로봇이 사용자에게 오는 연속 흐름을 실기로 검증했습니다.\n\n  백엔드 이음매는 정상이었습니다. 귀가 종료 3초 뒤 웨이크워드가 `ACTIVE_SCENARIO_EXISTS` 차단 없이 수용되었습니다. 그러나 로봇이 회전하지 않아 사용자를 찾지 못했습니다.\n\n  원인은 twist_mux 우선순위였습니다. 백엔드 `FOLLOW_START` 가 `person_follower` 를 먼저 켜는데, 아직 사람을 찾지 못한 추종기가 `/cmd_vel_follow` 로 0 을 계속 내보냅니다. 추종(85)이 회전 탐색(80)보다 우선이라 그 0 이 탐색 회전을 덮었습니다. 사람을 찾으러 도는 동작을, 아직 사람을 못 찾은 쪽이 막는 구조였습니다.\n\n  `FOLLOW_START` 없이 UDP 힌트만 보내는 대조 실험에서 회전이 정상 동작한 것으로 원인을 확정했습니다.\n\n## :mag: 주요 변경 사항\n\n| 파일 | 변경 |\n|----|----|\n| `core/config/twist_mux.yaml` | `wake_search` 우선순위 `80` → `90`. 맞바꾼 것(탐색 중 추종기의 LiDAR 긴급 정지가 이기지 않음)을 주석에 남겼습니다. |\n| `robot/scripts/demo-start.sh` | 신규. 시연 준비 7단계를 수행하고 각 단계를 실제 상태로 확인합니다. |\n| `robot/scripts/demo-stop.sh` | 신규. 스택을 정리하고 남은 프로세스를 보고합니다. |\n\n## :test_tube: 테스트 내용\n\n## :test_tube: 테스트 내용\n\n- [ ] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [ ] 빌드 성공 확인\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 중점적으로 확인했으면 하는 부분을 작성해주세요.\n\n## :pencil: 참고 사항\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\nCloses S15P11E102-388",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 927959,
+  "iid": 298,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "dc8994ff5eb35db1930cf40902b177594c398800",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-09T17:43:57.634+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-09T17:43:55.015+09:00",
+  "project_id": 1373900,
+  "reference": "!298",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!298",
+    "relative": "!298",
+    "short": "!298"
+  },
+  "reviewers": [],
+  "sha": "6c769110455dc86c94299b084b0beec08001a299",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-388-homecoming-to-wakeword-chain",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "fe2bf22c5e3a1da93d116b5895fa6d8d5bdab944",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT] S15P11E102-388 귀가 복귀 후 \"보미야\" 호출 연결 — 회전 탐색이 추종에 막히던 문제 수정",
+  "updated_at": "2026-08-09T17:43:57.833+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/298",
+  "work_in_progress": false
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-01T22:13:52.000+09:00",
+    "committed_date": "2026-08-01T22:13:52.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-01T22:13:52.000+09:00",
+    "extended_trailers": {},
+    "id": "5d5e8a787a2b0108a31dbfa68d0f9d36291790fc",
+    "message": "[AI] S15P11E102-208 현관 이벤트 연동 및 재실 상태 관리\n\n백엔드 주도 아키텍처로 재정의하여 구현했다. 로봇은 방향(IN/OUT)을 판정하지\n않고, 문에 무슨 일이 있었다는 사실만 재실 상태에 반영한다. 배웅·환영 인사의\n판정과 문구는 백엔드가 정해 명령으로 내려준다(S15P11E102-226 신설).\n\n로봇이 방향 없이 할 수 있는 유일하게 안전한 판정은 UNKNOWN 이다. HOME 으로\n두면 빈 집을 상대로 침묵 사다리가 돌고, AWAY 로 두면 집에 있는 사람의 안전\n감시가 꺼진다. 침묵 사다리는 UNKNOWN 을 '보수적 가동'으로 읽는다.\n\n신규\n- contracts/door.py  봉투 검증과 시각 정규화. Jetson 도착 시각이 권위이고\n  라즈베리파이가 주장한 시각은 참고용이다. 어긋남이 크면 경고를 남긴다\n- door/occupancy.py  재실 규칙. '발화가 센서를 이긴다'를 observed_at 비교로\n  표현해 낡은 관측이 새 발화를 덮어쓰지 못하게 했다. away_since 유지\n- door/intake.py     하트비트, 문 개폐, 보수적 재실, 백엔드 전달\n- door/mqtt.py       브로커 구독. 기본 비활성, 주소는 설정, paho-mqtt 선택 의존\n- backend_client/door_client.py  이벤트 전달. 재시도하지 않는다(인사 TTL 45초)\n- graph.ingress.backend_command  백엔드 발화 명령 경로. 게이트를 건너뛴다\n\n변경\n- graph.ingress.door_event 가 인사를 제안하지 않고 END 로 끝난다\n- handle_greeting 이 백엔드 문구를 옮기는 얇은 핸들러가 되었다\n- jobs.ticks.door_watch_tick 구현. 하트비트·문 방치·미귀가·야간 배회.\n  중복 방지를 두어 60초마다 같은 알림이 쌓이지 않게 했다\n- runtime_state 에 away_since, door_open_since 추가. 이미 존재하는 표를 위한\n  멱등 ALTER 마이그레이션을 schema.py 에 명시했다\n\n발견해 수정한 결함\n- note_interaction 이 LangGraph checkpoint 에만 써서 runtime_state 의\n  last_user_interaction_at 이 0 에 머물렀다. silence_tick 은 그 값을 읽고\n  가드에서 되돌아가므로, 207 의 침묵 사다리가 실기에서 한 번도 돌지 않을\n  상태였다. 테스트는 값을 직접 넣어주기 때문에 전부 통과했다.\n  note_interaction, door_event, memory_write 가 내구 저장소에도 쓴다\n\n검증\n- pytest 316 passed (신규 44건), ruff All checks passed\n- 압축 시계로 하루를 흘려 문 열림→UNKNOWN, 시계 어긋남 경고, 백엔드 AWAY\n  확정→+6h T2→+12h T1, 귀가 발화→HOME, 낡은 AWAY 무시, 하트비트 끊김→\n  UNKNOWN+T2, 이후 추가 알림 0건을 확인\n\n문서\n- CLAUDE.md §5·§6·§7·§11·§22·§24 (앞선 커밋 범위와 함께)\n- docs/carebot/{PROGRESS,CONCEPTS,READING-ORDER,VERIFICATION}.md\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "6ae99f3dfead484b68cec3e3459428502cf361e7"
+    ],
+    "short_id": "5d5e8a78",
+    "title": "[AI] S15P11E102-208 현관 이벤트 연동 및 재실 상태 관리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5d5e8a787a2b0108a31dbfa68d0f9d36291790fc"
+  }
+]

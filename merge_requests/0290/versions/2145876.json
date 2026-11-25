@@ -1,0 +1,395 @@
+{
+  "base_commit_sha": "d1edae075c2ca6ce03c256fe46c2fc40f70c5fe9",
+  "commits": [
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T10:20:28.000+09:00",
+      "committed_date": "2026-08-09T10:20:28.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T10:20:28.000+09:00",
+      "extended_trailers": {},
+      "id": "1f39a85a41bae8d7bdea8fd9e0eb68d19c2cb10d",
+      "message": "fix(robot): [S15P11E102-376] 백엔드 FOLLOW_START 가 UDP 방향 힌트를 지우던 문제 — 중복 시작 무시\n",
+      "parent_ids": [
+        "2a6aa9beb683b75aa3e3f69cbb721ef18d792b5d"
+      ],
+      "short_id": "1f39a85a",
+      "title": "fix(robot): [S15P11E102-376] 백엔드 FOLLOW_START 가 UDP 방향 힌트를 지우던 문제 — 중복 시작 무시",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1f39a85a41bae8d7bdea8fd9e0eb68d19c2cb10d"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T03:47:34.000+09:00",
+      "committed_date": "2026-08-09T03:47:34.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T03:47:34.000+09:00",
+      "extended_trailers": {},
+      "id": "2a6aa9beb683b75aa3e3f69cbb721ef18d792b5d",
+      "message": "Merge remote-tracking branch 'origin/hotfix/scenario-integration' into robot/test/S15P11E102-376-wake-search-follow-verify\n",
+      "parent_ids": [
+        "519ea682a834d3f06b17c786855f641a7ab0dde5",
+        "d1edae075c2ca6ce03c256fe46c2fc40f70c5fe9"
+      ],
+      "short_id": "2a6aa9be",
+      "title": "Merge remote-tracking branch 'origin/hotfix/scenario-integration' into robot/test/S15P11E102-376-wake-search-follow-verify",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2a6aa9beb683b75aa3e3f69cbb721ef18d792b5d"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T03:46:40.000+09:00",
+      "committed_date": "2026-08-09T03:46:40.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T03:46:40.000+09:00",
+      "extended_trailers": {},
+      "id": "519ea682a834d3f06b17c786855f641a7ab0dde5",
+      "message": "feat(robot): [S15P11E102-376] 보미야 호출 → 방향 탐색 → 접근 → 앞에서 정지 완성\n",
+      "parent_ids": [
+        "c02e94987c5a7cee91d6557ab58d20fc1025206e"
+      ],
+      "short_id": "519ea682",
+      "title": "feat(robot): [S15P11E102-376] 보미야 호출 → 방향 탐색 → 접근 → 앞에서 정지 완성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/519ea682a834d3f06b17c786855f641a7ab0dde5"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T03:46:30.000+09:00",
+      "committed_date": "2026-08-09T03:46:30.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T03:46:30.000+09:00",
+      "extended_trailers": {},
+      "id": "c02e94987c5a7cee91d6557ab58d20fc1025206e",
+      "message": "fix(ai): [S15P11E102-376] 소리 방향을 화자 DoA로 교정 — 레지스터·파싱·고정빔 배치 수정\n",
+      "parent_ids": [
+        "35eae8d37faa73e4cc182f5e43ab77023f7522d0"
+      ],
+      "short_id": "c02e9498",
+      "title": "fix(ai): [S15P11E102-376] 소리 방향을 화자 DoA로 교정 — 레지스터·파싱·고정빔 배치 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c02e94987c5a7cee91d6557ab58d20fc1025206e"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T02:38:07.000+09:00",
+      "committed_date": "2026-08-09T02:38:07.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T02:38:07.000+09:00",
+      "extended_trailers": {},
+      "id": "35eae8d37faa73e4cc182f5e43ab77023f7522d0",
+      "message": "feat(robot): [S15P11E102-376] 보미야 호출 → 사용자 탐색 → 접근 → 앞에서 정지 완성 (GPU 전환, LiDAR 기반 접근, 부드러운 가속)\n",
+      "parent_ids": [
+        "023432223a3077cf10cb8667dda287dab39d0e3f"
+      ],
+      "short_id": "35eae8d3",
+      "title": "feat(robot): [S15P11E102-376] 보미야 호출 → 사용자 탐색 → 접근 → 앞에서 정지 완성 (GPU 전환, LiDAR 기반 접근, 부드러운 가속)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/35eae8d37faa73e4cc182f5e43ab77023f7522d0"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T01:03:43.000+09:00",
+      "committed_date": "2026-08-09T01:03:43.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T01:03:43.000+09:00",
+      "extended_trailers": {},
+      "id": "023432223a3077cf10cb8667dda287dab39d0e3f",
+      "message": "fix(robot): [S15P11E102-376] 카메라 점유 강제 해제·기동 확인 정정, 추종 판단 근거를 INFO로 노출\n",
+      "parent_ids": [
+        "e17d0de994a752f8c54c8d0105d80407dfec4bbd"
+      ],
+      "short_id": "02343222",
+      "title": "fix(robot): [S15P11E102-376] 카메라 점유 강제 해제·기동 확인 정정, 추종 판단 근거를 INFO로 노출",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/023432223a3077cf10cb8667dda287dab39d0e3f"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T00:57:27.000+09:00",
+      "committed_date": "2026-08-09T00:57:27.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T00:57:27.000+09:00",
+      "extended_trailers": {},
+      "id": "e17d0de994a752f8c54c8d0105d80407dfec4bbd",
+      "message": "fix(robot): [S15P11E102-376] 고아 ai_vision 프로세스가 카메라 붙잡던 문제 자동 정리 + 카메라 기동 확인 추가\n",
+      "parent_ids": [
+        "25d5b16713ed9a2c41a2d3b6bee97a3ca0495456"
+      ],
+      "short_id": "e17d0de9",
+      "title": "fix(robot): [S15P11E102-376] 고아 ai_vision 프로세스가 카메라 붙잡던 문제 자동 정리 + 카메라 기동 확인 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e17d0de994a752f8c54c8d0105d80407dfec4bbd"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T00:51:01.000+09:00",
+      "committed_date": "2026-08-09T00:51:01.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T00:51:01.000+09:00",
+      "extended_trailers": {},
+      "id": "25d5b16713ed9a2c41a2d3b6bee97a3ca0495456",
+      "message": "feat(robot): [S15P11E102-376] wake_search 원클릭 실행 스크립트 — 시작 전 자동 정리 + pico 연결 확인 + 로그 고정 경로\n",
+      "parent_ids": [
+        "99cc157ef44247be81eaeab556dd256017b86d9a"
+      ],
+      "short_id": "25d5b167",
+      "title": "feat(robot): [S15P11E102-376] wake_search 원클릭 실행 스크립트 — 시작 전 자동 정리 + pico 연결 확인 + 로그 고정 경로",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/25d5b16713ed9a2c41a2d3b6bee97a3ca0495456"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-09T00:37:31.000+09:00",
+      "committed_date": "2026-08-09T00:37:31.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-09T00:37:31.000+09:00",
+      "extended_trailers": {},
+      "id": "99cc157ef44247be81eaeab556dd256017b86d9a",
+      "message": "fix(robot): [S15P11E102-376] person_follower 좌우 보정 속도 0.5->0.15, 느린 프레임 간격에서 사람 지나쳐 놓치던 문제 완화\n",
+      "parent_ids": [
+        "e76609c4716992511e2f4a26bbb5126fe5c01f5f"
+      ],
+      "short_id": "99cc157e",
+      "title": "fix(robot): [S15P11E102-376] person_follower 좌우 보정 속도 0.5->0.15, 느린 프레임 간격에서 사람 지나쳐 놓치던 문제 완화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/99cc157ef44247be81eaeab556dd256017b86d9a"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T23:47:32.000+09:00",
+      "committed_date": "2026-08-08T23:47:32.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T23:47:32.000+09:00",
+      "extended_trailers": {},
+      "id": "e76609c4716992511e2f4a26bbb5126fe5c01f5f",
+      "message": "[ROBOT](core) 탐색 시작 전 남은 낡은 비전 결과를 사람 발견으로 오인하던 버그 수정\n",
+      "parent_ids": [
+        "e2447ad3c1776a18e3df3533cd2479961fe39fe1"
+      ],
+      "short_id": "e76609c4",
+      "title": "[ROBOT](core) 탐색 시작 전 남은 낡은 비전 결과를 사람 발견으로 오인하던 버그 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e76609c4716992511e2f4a26bbb5126fe5c01f5f"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T23:24:18.000+09:00",
+      "committed_date": "2026-08-08T23:24:18.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T23:24:18.000+09:00",
+      "extended_trailers": {},
+      "id": "e2447ad3c1776a18e3df3533cd2479961fe39fe1",
+      "message": "[ROBOT](core) 좌우 지그재그 1차가 힌트 반대 방향부터 시작하던 버그 수정\n",
+      "parent_ids": [
+        "20049a737c2138d1f721870d0fafa654246039cb"
+      ],
+      "short_id": "e2447ad3",
+      "title": "[ROBOT](core) 좌우 지그재그 1차가 힌트 반대 방향부터 시작하던 버그 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e2447ad3c1776a18e3df3533cd2479961fe39fe1"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T23:18:41.000+09:00",
+      "committed_date": "2026-08-08T23:18:41.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T23:18:41.000+09:00",
+      "extended_trailers": {},
+      "id": "20049a737c2138d1f721870d0fafa654246039cb",
+      "message": "[ROBOT](core) person_follower 타임아웃 1.0->3.0초, YOLO CPU 추론 지연으로 매 프레임마다 확인 후보가 리셋되던 문제 수정\n",
+      "parent_ids": [
+        "e69f68ddef202615503f376447539dd6407b7539"
+      ],
+      "short_id": "20049a73",
+      "title": "[ROBOT](core) person_follower 타임아웃 1.0->3.0초, YOLO CPU 추론 지연으로 매 프레임마다 확인 후보가 리셋되던 문제 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/20049a737c2138d1f721870d0fafa654246039cb"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T23:11:49.000+09:00",
+      "committed_date": "2026-08-08T23:11:49.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T23:11:49.000+09:00",
+      "extended_trailers": {},
+      "id": "e69f68ddef202615503f376447539dd6407b7539",
+      "message": "[ROBOT](core) YOLO CPU 추론 지연(0.75초 실측) 반영해 관찰시간/비전유효시간/탐색상한 상향\n",
+      "parent_ids": [
+        "1505da6ab0a8e25603b456e0cef55ddc225faab4"
+      ],
+      "short_id": "e69f68dd",
+      "title": "[ROBOT](core) YOLO CPU 추론 지연(0.75초 실측) 반영해 관찰시간/비전유효시간/탐색상한 상향",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e69f68ddef202615503f376447539dd6407b7539"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T23:05:17.000+09:00",
+      "committed_date": "2026-08-08T23:05:17.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T23:05:17.000+09:00",
+      "extended_trailers": {},
+      "id": "1505da6ab0a8e25603b456e0cef55ddc225faab4",
+      "message": "[ROBOT](core) 좌우 탐지 1차/2차 스텝 수 기반으로 명확화 + 스텝 회전 감속 분리로 속도 개선\n",
+      "parent_ids": [
+        "db19df71a89f30f39844a26499b662586941a28f"
+      ],
+      "short_id": "1505da6a",
+      "title": "[ROBOT](core) 좌우 탐지 1차/2차 스텝 수 기반으로 명확화 + 스텝 회전 감속 분리로 속도 개선",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1505da6ab0a8e25603b456e0cef55ddc225faab4"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T22:47:06.000+09:00",
+      "committed_date": "2026-08-08T22:47:06.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T22:47:06.000+09:00",
+      "extended_trailers": {},
+      "id": "db19df71a89f30f39844a26499b662586941a28f",
+      "message": "[ROBOT](core) wake_search launch — YOLO 탐지 신뢰도 0.8->0.5, 실기에서 사람 자체를 못 잡던 문제 완화\n",
+      "parent_ids": [
+        "32f02a7a8fa9d98bf22f52091a2354d111a1b4fe"
+      ],
+      "short_id": "db19df71",
+      "title": "[ROBOT](core) wake_search launch — YOLO 탐지 신뢰도 0.8->0.5, 실기에서 사람 자체를 못 잡던 문제 완화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/db19df71a89f30f39844a26499b662586941a28f"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T22:41:32.000+09:00",
+      "committed_date": "2026-08-08T22:41:32.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T22:41:32.000+09:00",
+      "extended_trailers": {},
+      "id": "32f02a7a8fa9d98bf22f52091a2354d111a1b4fe",
+      "message": "[ROBOT](core) 힌트 좌우 지그재그 탐색 추가 — 힌트 방향 무시하고 전체 회전만 하던 문제 수정\n",
+      "parent_ids": [
+        "8b540dee9cc8d520a868bd4aaabd2bac6cc43554"
+      ],
+      "short_id": "32f02a7a",
+      "title": "[ROBOT](core) 힌트 좌우 지그재그 탐색 추가 — 힌트 방향 무시하고 전체 회전만 하던 문제 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/32f02a7a8fa9d98bf22f52091a2354d111a1b4fe"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T22:32:12.000+09:00",
+      "committed_date": "2026-08-08T22:32:12.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T22:32:12.000+09:00",
+      "extended_trailers": {},
+      "id": "8b540dee9cc8d520a868bd4aaabd2bac6cc43554",
+      "message": "[ROBOT](core) wake_search launch — ai_vision/ai_chat stdout 언버퍼드로 로그 순서 보장\n",
+      "parent_ids": [
+        "5cd3a783608f6e59d6339b28b2d07eb97366ea82"
+      ],
+      "short_id": "8b540dee",
+      "title": "[ROBOT](core) wake_search launch — ai_vision/ai_chat stdout 언버퍼드로 로그 순서 보장",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8b540dee9cc8d520a868bd4aaabd2bac6cc43554"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T22:27:10.000+09:00",
+      "committed_date": "2026-08-08T22:27:10.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T22:27:10.000+09:00",
+      "extended_trailers": {},
+      "id": "5cd3a783608f6e59d6339b28b2d07eb97366ea82",
+      "message": "[ROBOT](core) wake_search launch — ai_vision 헤드리스 실행 시 Qt 크래시 방지(--no-window)\n",
+      "parent_ids": [
+        "72ba2e46f65365138e000c7f4ca4538b54b0bbf8"
+      ],
+      "short_id": "5cd3a783",
+      "title": "[ROBOT](core) wake_search launch — ai_vision 헤드리스 실행 시 Qt 크래시 방지(--no-window)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5cd3a783608f6e59d6339b28b2d07eb97366ea82"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T22:22:11.000+09:00",
+      "committed_date": "2026-08-08T22:22:11.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T22:22:11.000+09:00",
+      "extended_trailers": {},
+      "id": "72ba2e46f65365138e000c7f4ca4538b54b0bbf8",
+      "message": "[ROBOT](core) 엉뚱한 사람 락온 후 영구 정지 수정 — 화면중앙 우선선택 + 추종포기 재개\n",
+      "parent_ids": [
+        "8580cc44ca66dd28ffa0e13ad9f0afbf00006eb4"
+      ],
+      "short_id": "72ba2e46",
+      "title": "[ROBOT](core) 엉뚱한 사람 락온 후 영구 정지 수정 — 화면중앙 우선선택 + 추종포기 재개",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/72ba2e46f65365138e000c7f4ca4538b54b0bbf8"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-08T21:18:06.000+09:00",
+      "committed_date": "2026-08-08T21:18:06.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-08T21:18:06.000+09:00",
+      "extended_trailers": {},
+      "id": "8580cc44ca66dd28ffa0e13ad9f0afbf00006eb4",
+      "message": "[ROBOT](core) wake_search 목표 지점 관성 오버슈트 완화 — 감속 구간 확대\n",
+      "parent_ids": [
+        "7971aa1193ce5a7c8c2e901de9ca95ce2dfddc0d"
+      ],
+      "short_id": "8580cc44",
+      "title": "[ROBOT](core) wake_search 목표 지점 관성 오버슈트 완화 — 감속 구간 확대",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8580cc44ca66dd28ffa0e13ad9f0afbf00006eb4"
+    }
+  ],
+  "created_at": "2026-08-09T10:22:06.845+09:00",
+  "diffs": [],
+  "head_commit_sha": "1f39a85a41bae8d7bdea8fd9e0eb68d19c2cb10d",
+  "id": 2145876,
+  "merge_request_id": 927730,
+  "patch_id_sha": "60d7671aee45efcc1f2ed7fdd3818a582bc7b4d8",
+  "real_size": "20",
+  "start_commit_sha": "67cc7b21f1a21f9b79e22aafbff807e87f18945e",
+  "state": "without_files"
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T15:18:47.000+09:00",
+    "committed_date": "2026-08-02T15:18:47.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T15:18:47.000+09:00",
+    "extended_trailers": {},
+    "id": "af010ecd02eb29d12e731b98eb550082a08ed655",
+    "message": "fix: 백엔드 Docker 빌드가 docs/ 를 포함하도록 컨텍스트를 레포 루트로\n\n- 온보딩 질문셋(docs/database/onboarding-question-set-v1.json)이 JAR에 안 들어가\n  기동 실패하던 문제 해결\n- compose backend context ../backend → .. , dockerfile backend/Dockerfile\n- Dockerfile COPY 경로 backend/ 접두 + COPY docs /docs\n\nS15P11E102-224\n",
+    "parent_ids": [
+      "33e83a208c92d1c1cd722c7f54d0e716acd0acb6"
+    ],
+    "short_id": "af010ecd",
+    "title": "fix: 백엔드 Docker 빌드가 docs/ 를 포함하도록 컨텍스트를 레포 루트로",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/af010ecd02eb29d12e731b98eb550082a08ed655"
+  }
+]

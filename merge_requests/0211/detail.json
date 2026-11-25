@@ -1,0 +1,119 @@
+{
+  "assignee": null,
+  "assignees": [],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "2",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T13:43:14.207+09:00",
+  "description": "## 📌 작업 내용\n\nS15P11E102-233(실기 점검) 문서 작업을 검토하다가, 이 브랜치가 만든 `V9__add_ai_conversation_runtime.sql` 이 S15P11E102-259 의 `V9__add_app_user_birth_date.sql` 과 **같은 버전 번호를 쓰고 있는 것**을 발견했습니다.\n\n**빈 PostgreSQL 에서 백엔드가 기동 자체를 못 하는 상태였습니다.** 배포하면 뜨지 않습니다. Jira S15P11E102-329 에 상세 코멘트를 남겼습니다.\n\n## 🔍 주요 변경 사항\n\n**1. 버전 충돌 해소**\n\n`V9__add_ai_conversation_runtime.sql` → `V14__add_ai_conversation_runtime.sql` (다음 빈 번호로 이동, SQL 내용은 그대로)\n\n- 259 의 V9(03:16 커밋)가 이 티켓의 V9(10:55 커밋)보다 먼저입니다.\n- 이 티켓이 커밋된 시점엔 이미 V13 까지 순서대로 있었습니다. 다음 빈 번호를 확인하지 않고 V9 를 다시 쓴 것으로 보입니다.\n- 고치는 쪽을 이 티켓의 파일로 정했습니다 — 이미 적용됐을 수 있는 259 의 V9 를 건드리지 않기 위해서입니다(CLAUDE.md §19).\n\n**2. 덤으로 발견한 두 번째 회귀**\n\n이 브랜치의 커밋(`bb3dfd1`)의 diff 를 보니, `FlywayMigrationValidationTest` 의 버전 목록 assertion 을 `\"1\"..\"13\"` 이던 것에서 `\"1\"..\"8\"` 로 되돌린 변경이 포함돼 있었습니다. 리베이스 과정의 실수로 보입니다.\n\n**V9 충돌로 이 테스트 클래스 전체가 컨텍스트 로딩 단계에서 죽어 있었기 때문에, 이 assertion 자체가 한 번도 실행된 적이 없어서 회귀가 드러나지 않았습니다.** `\"1\"..\"14\"` 로 정정했습니다.\n\n## 🧪 테스트 내용\n\n```\n수정 전: FlywayMigrationValidationTest 3개 전부 FAILED\n         (FlywayException: Found more than one migration with version 9)\n수정 후: BUILD SUCCESSFUL\n전체 스위트: 406 tests, 0 failures, 0 errors, 0 skipped\n```\n\n- [x] `FlywayMigrationValidationTest` 개별 실행 통과 확인\n- [x] 전체 백엔드 테스트 스위트 통과 확인 (실제 PostgreSQL, embedded)\n- [x] 수정 전 상태를 먼저 재현해 실제 예외 메시지를 확보\n\n## 📷 스크린샷\n\n해당 없음 (마이그레이션 파일명·테스트 정정)\n\n## ✅ 리뷰 요청 사항\n\n- V14 로 옮긴 것이 맞는 결정인지 — 259 의 V9 를 옮기는 대신 이 파일을 옮겼습니다\n- 새로 추가된 `scenario`/`conversation` 컬럼과 제약조건이 파일명만 바뀌었을 뿐 원래 의도한 그대로인지\n- **`Closes` 를 일부러 넣지 않았습니다.** 이 MR 은 마이그레이션 충돌만 고쳤고, S15P11E102-329 티켓 전체(시나리오 대화 연동 기능)의 완료 여부는 별도 검토가 필요해서 자동으로 닫히지 않게 했습니다\n\n## 📝 참고 사항\n\nJira S15P11E102-329 에 같은 내용을 코멘트로 먼저 남겼습니다. 이 MR 은 그 코멘트에서 예고한 수정입니다.\n\n이 회귀를 놓치기 쉬웠던 이유를 남깁니다 — **Flyway 버전 충돌은 개별 assertion 을 실패시키는 게 아니라 스프링 컨텍스트 자체를 못 띄웁니다.** 그래서 실패 로그를 봐도 \"무엇이 몇 개 틀렸다\"가 아니라 `BeanCreationException` 스택트레이스만 보이고, 그 안에 진짜 원인(`FlywayException`)이 한 겹 더 들어가 있습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "e12af0e8c38eb921476a3353824047a88c6f541d",
+    "head_sha": "fa0ebaf86de92c0992f8850fc5c3d54eff4f40c1",
+    "start_sha": "e12af0e8c38eb921476a3353824047a88c6f541d"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 922924,
+  "iid": 211,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "7ddf5bd3b9c05825438a075b73a1380d489e1490",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T14:00:32.473+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T13:43:36.722+09:00",
+  "project_id": 1373900,
+  "reference": "!211",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!211",
+    "relative": "!211",
+    "short": "!211"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "sha": "fa0ebaf86de92c0992f8850fc5c3d54eff4f40c1",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-329-be-마이그레이션정합",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "8b78ae062bceed57cbff6a7c2a422938f80b1f7f",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](infra) S15P11E102-329 Flyway V9 버전 충돌을 고칩니다 — 빈 DB에서 기동 자체가 안 되고 있었습니다",
+  "updated_at": "2026-08-06T04:03:45.505+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/211",
+  "work_in_progress": false
+}

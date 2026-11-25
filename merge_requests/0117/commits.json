@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-01T14:50:56.000+09:00",
+    "committed_date": "2026-08-01T14:50:56.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-01T14:50:56.000+09:00",
+    "extended_trailers": {},
+    "id": "ad90c52f8486f4740bfa399f7cb5c6d6356ed42b",
+    "message": "[AI](chat) S15P11E102-204 반응형 대화 1왕복 연결 및 프롬프트 조립 분리\n\n어르신이 말하면 로봇이 대답하는 최소 경로를 그래프로 살린다.\n이후 모든 능동 기능이 이 위에 얹힌다.\n\n## 산출물\n\n- prompts/  템플릿을 '파일'로. build_prompt 는 순수 함수다\n- backend_client/  203 의 문맥 조립 API 호출 + 캐시 폴백\n- localstore/context_cache  마지막으로 성공한 문맥의 로컬 사본\n- graph/context  context_read, classify_intent(로컬 규칙)\n- graph/handlers  handle_info, handle_companion + 공용 _generate\n- graph/output  한국어 문장 분할, response_shaper, 비블로킹 emit\n- graph/turn  STT 텍스트 -> 그래프 -> 재생 시작\n- turn_timer  단계별 지연 실측\n\n## 프롬프트\n\n조립 순서는 CLAUDE.md §16 그대로다. 두 가지가 특히 중요하다.\n\n회피 목록을 '정보'가 아니라 '금지문'으로 넣는다. 사실로 주면 모델이 화제로\n활용하고, 돌아가신 배우자를 살아있는 것처럼 꺼내는 것은 이 시스템 최악의 실패\n중 하나다. 섹션 제목도 '말하지 않을 주제'로 두어 훑어만 봐도 금지임을 알게 했다.\n회피 목록이 있을 때만 맨 끝에 한 번 더 못박는다 — 없는데 상기시키면 모델이\n존재하지 않는 섹션을 찾는다.\n\n출력 제약을 끝에 다시 쓴다. 위에만 있으면 긴 문맥에 묻힌다. 중복이 아니라\n위치가 기능이다.\n\n## LLM 예산: 턴당 생성 호출 1회\n\n_generate 를 핸들러들이 공유한다. 핸들러마다 호출 코드를 복사하면 언젠가 두 번\n부르는 핸들러가 생기고 그 순간 2초 예산이 무너진다. 한 곳에 두면 규칙을 눈으로\n확인할 수 있다.\n\n인텐트 분류는 로컬 규칙이다. 정서 표지를 정보 표지보다 먼저 본다 —\n\"외로운데 오늘 며칠이야\"는 날짜를 알려주는 턴이 아니라 들어야 하는 턴이고,\n정보로 처리하면 사람이 아니라 검색창처럼 반응한다.\n\n스텁 주석의 가정 하나를 정정했다. llm/router.py 는 '로컬' SentenceTransformer\n추론이라 외부 API 왕복이 아니다. 다만 CPU 를 쓰므로 값싼 문자열 검사로 갈리는\n것은 굳이 넘기지 않는다.\n\n## 오프라인\n\n문맥 조회 실패는 턴을 중단시키지 않고 저하시킨다. 캐시로 내려가고, 캐시도 없으면\n빈 문맥으로 간다. 캐시를 쓴 턴은 ctx_is_cached 로 표시되고 그것이 프롬프트의\n'단정 금지' 문구가 된다. 낡은 복약 정보를 단정적으로 말하는 것은 품질 문제가\n아니라 안전 문제다.\n\n## 지연 실측\n\nturn_timer 가 단계별로 재고 policy.TURN_LATENCY_BUDGET_SEC 초과 시 WARNING 이다.\n경과 시간은 clock 이 아니라 time.monotonic 으로 잰다. §15 는 '시각'을 읽을 때의\n규칙이고 여기서 재는 것은 '경과 시간'이다. SimClock(speed=8640)을 끼우면 clock\n기준 경과가 실제의 8640배라 측정이 무의미해진다. http.py, stt/client.py,\npipeline.py 가 같은 이유로 이미 monotonic 을 쓴다.\n\n## 트리아지 스텁을 예외에서 False 로 바꿨다  <- 리뷰 필요\n\n_is_self_harm / _is_emergency 가 NotImplementedError 를 던지고 있어서 반응형\n대화가 원리적으로 성립하지 않았다. 트리아지는 모든 턴의 임계 경로에 있다.\n\n표현 목록은 만들지 않았다. 자해 판별 어휘는 사람이 검토해야 하고(HANDOFF §7),\n즉흥적으로 만든 목록은 미탐과 오탐을 동시에 만든다. 대신 False 를 돌려주되\n프로세스당 한 번 WARNING 으로 \"이 기기는 안전 판정을 하지 못한다\"를 남긴다.\n210 이 끝나기 전에는 실기 배포 불가다.\n\n## 도중에 고친 것\n\n- state.py 에 Optional[str] 을 썼다가 그래프 컴파일이 깨졌다. 이 파일은 이미\n  X | None 문법으로 정리돼 있어 Optional import 가 없다. 주변 코드에 맞췄다.\n- backend_client 의 except 를 Exception 에서 좁혔다. 처음에는 통째로 잡았는데,\n  그러자 호출 인자를 틀린 프로그래밍 오류까지 \"네트워크 실패\"로 둔갑해 캐시로\n  조용히 내려갔다. 버그가 오프라인 동작처럼 보이면 아무도 못 찾는다.\n  실제로 그 상태에서 시그니처 오류 두 개가 숨어 있었고, 좁히자 드러났다.\n- turn_timer 의 `self._started_at or ...` 는 시작 시각 0.0 에서 틀린다.\n  0.0 은 falsy 지만 완벽히 정상인 값이다. is None 으로 바꿨다.\n\n검증\n- pytest 208 passed (신규 49건), ruff All checks passed\n- 그래프를 실제로 컴파일해 한 턴이 문맥 조회 -> 생성 -> 정제 -> 재생까지 도는 것\n  확인. 외부 API 와 오디오 장치는 대역이다\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "539c116c02ca57b3e7072e69e9bac2951fd10021"
+    ],
+    "short_id": "ad90c52f",
+    "title": "[AI](chat) S15P11E102-204 반응형 대화 1왕복 연결 및 프롬프트 조립 분리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ad90c52f8486f4740bfa399f7cb5c6d6356ed42b"
+  }
+]

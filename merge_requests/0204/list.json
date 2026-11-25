@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T09:04:43.337+09:00",
+  "description": "## 📌 작업 내용\n\n`CONTRIBUTING.md`가 규정하는 절차와 실제로 쓰는 절차가 크게 어긋나 있었습니다. 문서는\n단일 `develop` 브랜치, GitHub, Pull Request, `type: 요약` 커밋 형식을 전제했지만\n실제로는 `ai/be/fe/robot` 네 라인이 각자 `<라인>-develop`/`<라인>-main`을 가지고,\n저장소는 GitLab(`lab.ssafy.com`)에서 호스팅되며, Merge Request와\n`[영역](카테고리) S15P11E102-<n> 제목 — 부제` 커밋 형식을 씁니다. 새로 합류하는\n사람과 새 세션의 에이전트가 이 문서를 그대로 믿으면 존재하지 않는 브랜치를 찾다가\n작업이 엉킵니다.\n\n전면 재작성이 아니라 **정정**으로 진행했습니다. 커밋 위생, 리뷰 예절, 체크리스트의\n취지처럼 지금도 유효한 서술은 그대로 두고, 사실과 어긋나는 부분(브랜치 구조, 호스팅,\n커밋 형식, clone 주소)만 고쳤습니다. `CONTRIBUTING.md`(456줄) 중 절반 이상이\n바뀌었습니다.\n\n가장 중요한 추가는 \"한 라인을 체크아웃하면 다른 라인의 소스가 untracked로 보이는\n것이 정상\"이라는 신규 절입니다. 실제로 `be` 라인이 체크아웃된 상태에서 AI 라인 전용\n`robot/ai_chat/`을 고치려던 사고가 있었고, 그 시점에 해당 파이썬 파일들이 작업\n트리에 보이지 않았습니다. 원격에는 있었으니 유실은 아니었지만, 몰랐다면 라인이\n뒤섞였을 것입니다.\n\n브랜치 이름 서식(경로형 `<라인>/<타입>/S15P11E102-<n>-<slug>` vs 한글슬러그형\n`S15P11E102-<n>-<라인>-<슬러그>`)은 라인마다 실제 관행이 다릅니다(전체 머지 이력\n기준 경로형 78건, 슬러그형 49건 — FE·ROBOT·INFRA는 경로형만, AI는 슬러그형 우세\n30:13, BE는 경로형 우세 33:19). 통일하지 않고 이 분포를 있는 그대로 문서화했습니다.\n통일하려면 `.claude/hooks/pre-push-gate.sh`의 라인 파싱과 `ticket` 스킬도 함께\n고쳐야 해서 이 티켓 범위를 벗어납니다.\n\n`.github/PULL_REQUEST_TEMPLATE.md`가 GitLab에서 렌더링되지 않는 죽은 파일이라는\n사실은 문서에 언급만 했고, 실제 이전 여부는 이 티켓 범위 밖으로 남겼습니다.\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 |\n| --- | --- |\n| `CONTRIBUTING.md` | §1(핵심 규칙), §2(브랜치 구조·서식·untracked 신규 절), §3.2(clone 주소), §4.2~4.3(develop 반영·브랜치 생성), §5.2(커밋 형식), §6~9(MR 규칙·mr-body 스킬 연결), §10(AI 라인 실제 게이트 명령 + pre-push-gate.sh 강제 사실), §13~15(잔여 develop 참조) 정정. 문서 머리에 `CLAUDE.md` §25와의 권위 관계 한 줄 추가 |\n| `docs/carebot/PROGRESS.md` | §6에 295 절 신설, §7 갱신 이력에 행 추가 |\n\n코드(`robot/ai_chat/src`, `tests`)는 건드리지 않았습니다.\n\n## 🧪 테스트 내용\n\n순수 문서 변경이지만 저장소 게이트 기준으로 AI 라인 명령을 그대로 돌려 확인했습니다.\n\n```\ncd robot/ai_chat\nvenv/Scripts/ruff.exe check src tests\n  → All checks passed!\n\nvenv/Scripts/pytest.exe -q -m \"not integration and not manual\"\n  → 540 passed in 14.00s\n```\n\n`.claude/hooks/pre-push-gate.sh`는 이번 push에서 `robot/ai_chat/*.py` 변경이 없어\n빠른 통과 경로로 지나갔습니다(문서만 고친 push이므로 게이트 대상이 아님).\n\n## 📷 스크린샷\n\n문서 전용 변경으로 화면 변경이 없습니다.\n\n## ✅ 리뷰 요청 사항\n\n- §2의 브랜치 서식 표(경로형 78건/슬러그형 49건, 라인별 분포)를 통일하지 않고 실측\n  그대로 둔 판단에 동의하시는지 봐주세요. 통일은 `pre-push-gate.sh`와 `ticket` 스킬\n  변경을 동반해 범위가 커진다고 판단했습니다.\n- §6.1에서 `.github/PULL_REQUEST_TEMPLATE.md`를 \"죽은 파일\"로만 언급하고 실제 이전\n  여부(`.gitlab/merge_request_templates/` 신설)는 범위 밖으로 남긴 것이 티켓 지시와\n  맞는지 확인해 주세요.\n- 문서 머리의 `CLAUDE.md` §25 권위 선언 문구가 명확한지 봐주세요.\n\n## 📝 참고 사항\n\n- 코드 변경이 없어 실기(젯슨) 검증 대상 자체가 없습니다.\n- `CONTRIBUTING.md`를 `ai-develop`에만 정정했습니다. 다른 세 라인(`be`/`fe`/\n  `robot-develop`)으로의 전파는 티켓 본문이 명시한 대로 `ci/README.md` 관례에 따라\n  후속 처리로 남겨둡니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "id": 922276,
+  "iid": 204,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "c379155f80b031e56764eb975139627110f20e7c",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T09:24:51.725+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-05T09:04:51.008+09:00",
+  "project_id": 1373900,
+  "reference": "!204",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!204",
+    "relative": "!204",
+    "short": "!204"
+  },
+  "reviewers": [],
+  "sha": "e59cb9349aa7677b1fa2aa4aaa468847a40b2856",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-295-ai-기여문서정합",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](docs) S15P11E102-295 CONTRIBUTING.md를 실제 절차에 맞게 고친다 — 라인 구조·GitLab·MR 서식 정정",
+  "updated_at": "2026-08-06T04:06:11.264+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/204",
+  "work_in_progress": false
+}

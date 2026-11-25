@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-31T16:21:58.000+09:00",
+    "committed_date": "2026-07-31T16:21:58.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-31T16:21:58.000+09:00",
+    "extended_trailers": {},
+    "id": "3f13361a1f26b1a30e7ead2abd72b93d26def339",
+    "message": "feat(ai): [S15P11E102-213] 사용자 추적 상태 머신 및 안전 정지 처리 개선\n",
+    "parent_ids": [
+      "e96a701522fb39c34d833cb36637c0ad2ee49e41"
+    ],
+    "short_id": "3f13361a",
+    "title": "feat(ai): [S15P11E102-213] 사용자 추적 상태 머신 및 안전 정지 처리 개선",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3f13361a1f26b1a30e7ead2abd72b93d26def339"
+  }
+]

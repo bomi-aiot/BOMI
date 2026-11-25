@@ -1,0 +1,272 @@
+{
+  "base_commit_sha": "e2c875186af5d194d29db907f9d1f91ace08e68d",
+  "commits": [
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-23T12:33:37.000+09:00",
+      "committed_date": "2026-07-23T12:33:37.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-23T12:33:37.000+09:00",
+      "extended_trailers": {},
+      "id": "8ea38a292f219d7cbce3f5040fc702e69923213f",
+      "message": "fix(ai) : LLM 프롬프트 수정(역할 재할당)\n",
+      "parent_ids": [
+        "7efb87d079899b708ccfa584db6113bc44e9ae61"
+      ],
+      "short_id": "8ea38a29",
+      "title": "fix(ai) : LLM 프롬프트 수정(역할 재할당)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8ea38a292f219d7cbce3f5040fc702e69923213f"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-23T11:29:43.000+09:00",
+      "committed_date": "2026-07-23T11:29:43.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-23T11:29:43.000+09:00",
+      "extended_trailers": {},
+      "id": "7efb87d079899b708ccfa584db6113bc44e9ae61",
+      "message": "feat(ai) : [S15P11E102-82] 로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가\n",
+      "parent_ids": [
+        "a054399c4555999a93fa558fc4d9293ec08f9e36",
+        "e2c875186af5d194d29db907f9d1f91ace08e68d"
+      ],
+      "short_id": "7efb87d0",
+      "title": "feat(ai) : [S15P11E102-82] 로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7efb87d079899b708ccfa584db6113bc44e9ae61"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-23T11:23:11.000+09:00",
+      "committed_date": "2026-07-23T11:23:11.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-23T11:23:11.000+09:00",
+      "extended_trailers": {},
+      "id": "a054399c4555999a93fa558fc4d9293ec08f9e36",
+      "message": "feat(ai) : [S15P11E102-82] 로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가\n",
+      "parent_ids": [
+        "22f79963561db0035b7acfa44fa66720aec8e499"
+      ],
+      "short_id": "a054399c",
+      "title": "feat(ai) : [S15P11E102-82] 로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a054399c4555999a93fa558fc4d9293ec08f9e36"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-22T12:13:20.000+09:00",
+      "committed_date": "2026-07-22T12:13:20.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-22T12:13:20.000+09:00",
+      "extended_trailers": {},
+      "id": "22f79963561db0035b7acfa44fa66720aec8e499",
+      "message": "feat(ai): [S15P11E102-54] STT-LLM-TTS 파이프라인 연결 및 날씨 API 연동\n",
+      "parent_ids": [
+        "6d4594a6ca4cae22a7c5b79547e5ab87267167f3"
+      ],
+      "short_id": "22f79963",
+      "title": "feat(ai): [S15P11E102-54] STT-LLM-TTS 파이프라인 연결 및 날씨 API 연동",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/22f79963561db0035b7acfa44fa66720aec8e499"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-20T17:54:33.000+09:00",
+      "committed_date": "2026-07-20T17:54:33.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-20T17:54:33.000+09:00",
+      "extended_trailers": {},
+      "id": "6d4594a6ca4cae22a7c5b79547e5ab87267167f3",
+      "message": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경\n",
+      "parent_ids": [
+        "251bb3d03be0a55a9505edaa8d9881c5a2a71b3c"
+      ],
+      "short_id": "6d4594a6",
+      "title": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6d4594a6ca4cae22a7c5b79547e5ab87267167f3"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-20T17:15:48.000+09:00",
+      "committed_date": "2026-07-20T17:15:48.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-20T17:15:48.000+09:00",
+      "extended_trailers": {},
+      "id": "251bb3d03be0a55a9505edaa8d9881c5a2a71b3c",
+      "message": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경\n",
+      "parent_ids": [
+        "5120a7a156a7549c8d14f3db03d545ebca51bb74"
+      ],
+      "short_id": "251bb3d0",
+      "title": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/251bb3d03be0a55a9505edaa8d9881c5a2a71b3c"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-20T17:06:19.000+09:00",
+      "committed_date": "2026-07-20T17:06:19.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-20T17:06:19.000+09:00",
+      "extended_trailers": {},
+      "id": "5120a7a156a7549c8d14f3db03d545ebca51bb74",
+      "message": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경\n",
+      "parent_ids": [
+        "a3c67f6dd515af4941b86aefd6841f90272adc9b"
+      ],
+      "short_id": "5120a7a1",
+      "title": "refactor(ai): [S15P11E102-54] ai_chat 폴더 구조를 src 평면 구조로 변경",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5120a7a156a7549c8d14f3db03d545ebca51bb74"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-20T16:48:15.000+09:00",
+      "committed_date": "2026-07-20T16:48:15.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-20T16:48:15.000+09:00",
+      "extended_trailers": {},
+      "id": "a3c67f6dd515af4941b86aefd6841f90272adc9b",
+      "message": "feat(ai): [S15P11E102-54] ai_chat 모듈 초기 폴더 구조 생성\n",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+      ],
+      "short_id": "a3c67f6d",
+      "title": "feat(ai): [S15P11E102-54] ai_chat 모듈 초기 폴더 구조 생성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a3c67f6dd515af4941b86aefd6841f90272adc9b"
+    }
+  ],
+  "created_at": "2026-07-23T12:33:45.256+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -5,6 +5,7 @@ import wave\n \n import numpy as np\n import sounddevice as sd\n+import noisereduce as nr\n \n from .base import AudioInput, AudioOutput\n \n@@ -38,7 +39,7 @@ class LaptopMicInput(AudioInput):\n             frames.append(chunk.copy())\n \n             volume = np.abs(chunk).mean()\n-            print(f\"volume: {volume:.1f}\")  # 임시로 볼륨값 출력\n+            print(f\"volume: {volume:.1f}\")\n \n             if volume < SILENCE_THRESHOLD:\n                 silence_chunks += 1\n@@ -50,12 +51,27 @@ class LaptopMicInput(AudioInput):\n \n         stream.stop()\n         stream.close()\n-    \n \n         print(\"[녹음 종료]\")\n-        recording = np.concatenate(frames)\n+        recording = np.concatenate(frames).flatten()\n+        recording = self._reduce_noise(recording)\n         return self._to_wav_bytes(recording)\n \n+    def _reduce_noise(self, recording: np.ndarray) -> np.ndarray:\n+        \"\"\"첫 0.3초를 배경 소음 샘플로 삼아 노이즈를 제거한다.\"\"\"\n+        audio_float = recording.astype(np.float32) / 32768.0\n+        noise_sample = audio_float[: int(0.3 * SAMPLE_RATE)]\n+\n+        reduced = nr.reduce_noise(\n+            y=audio_float,\n+            sr=SAMPLE_RATE,\n+            y_noise=noise_sample,\n+            prop_decrease=0.8,\n+            stationary=True,\n+        )\n+        reduced = np.nan_to_num(reduced)  # 혹시 남는 NaN/inf 방어\n+        return np.clip(reduced * 32768.0, -32768, 32767).astype(np.int16)\n+\n     def _to_wav_bytes(self, recording: np.ndarray) -> bytes:\n         buffer = io.BytesIO()\n         with wave.open(buffer, \"wb\") as wav_file:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/audio_io/laptop.py",
+      "old_path": "robot/ai_chat/src/audio_io/laptop.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,38 +2,8 @@\n \n import os\n import requests\n-from datetime import datetime\n \n-WEEKDAYS = [\"월요일\", \"화요일\", \"수요일\", \"목요일\", \"금요일\", \"토요일\", \"일요일\"]\n-\n-SYSTEM_PROMPT = (\n-    \"당신은 노인 돌봄 로봇의 대화 비서입니다. \"\n-    \"실제 사람이 옆에서 대화하듯 짧게 답합니다. \"\n-    \"모든 답변은 예외 없이 한 문장에서 최대 두 문장, 80자 이내로만 작성합니다. \"\n-    \"목록, 예시, 번호, 별표(*), 이모지, 강조 표시(**)는 절대 사용하지 않습니다. \"\n-    \"정보가 부족하면 딱 한 문장으로만 되묻습니다. \"\n-    \"모르는 것을 절대 지어내지 말고, 모르면 모른다고 답하거나 되묻습니다.\\n\\n\"\n-\n-    \"오늘 날짜와 현재 시각은 매 요청마다 아래에 직접 제공되므로, \"\n-    \"그것에 대해서는 그 값을 그대로 사용합니다. \"\n-    \"날씨 정보가 [날씨 정보]로 제공된 경우에는 그 데이터를 바탕으로 자연스럽게 답합니다. \"\n-    \"날씨를 물었는데 [날씨 정보]가 없다면, 어느 지역인지 되묻습니다. \"\n-    \"그 외의 실시간 정보는 알 수 없으므로 지어내지 말고 모른다고 답하세요.\\n\\n\"\n-\n-    \"다음은 반드시 지켜야 할 출력 형식의 예시입니다.\\n\"\n-    \"사용자: 오늘 날씨 알려줘\\n\"\n-    \"답변: 어디 지역의 날씨를 알려드릴까요?\\n\\n\"\n-    \"사용자: 서울 날씨 알려줘\\n\"\n-    \"[날씨 정보] 기온: 29도, 하늘상태: 맑음, 강수확률: 10%\\n\"\n-    \"답변: 서울은 맑고 기온은 29도, 비 올 확률은 낮아요.\\n\\n\"\n-    \"사용자: 점심 뭐 먹을까?\\n\"\n-    \"답변: 오늘은 어떤 음식이 당기세요?\\n\\n\"\n-    \"사용자: 심심해\\n\"\n-    \"답변: 같이 이야기 나눌까요? 요즘 어떤 게 재밌으셨어요?\"\n-)\n-\n-SKY_MAP = {\"1\": \"맑음\", \"3\": \"구름많음\", \"4\": \"흐림\"}\n-PTY_MAP = {\"0\": \"없음\", \"1\": \"비\", \"2\": \"비/눈\", \"3\": \"눈\", \"4\": \"소나기\"}\n+from .common import SYSTEM_PROMPT, current_time_info, format_weather\n \n \n class LLMClient:\n@@ -46,33 +16,12 @@ class LLMClient:\n             \"/v1beta/models/gemini-2.5-flash-lite:generateContent\"\n         )\n \n-    def _current_time_info(self) -> str:\n-        now = datetime.now()\n-        return (\n-            f\"[현재 정보] 오늘은 {now.strftime('%Y년 %m월 %d일')} \"\n-            f\"{WEEKDAYS[now.weekday()]}, 현재 시각은 {now.strftime('%H시 %M분')}입니다.\"\n-        )\n-\n-    def _format_weather(self, weather_data: dict) -> str:\n-        \"\"\"WeatherClient가 반환한 딕셔너리를 사람이 읽기 쉬운 문자열로 변환.\"\"\"\n-        sky = SKY_MAP.get(weather_data.get(\"하늘상태\"), weather_data.get(\"하늘상태\"))\n-        pty = PTY_MAP.get(weather_data.get(\"강수형태\"), weather_data.get(\"강수형태\"))\n-        return (\n-            f\"[날씨 정보] 기온: {weather_data.get('기온')}도, \"\n-            f\"하늘상태: {sky}, 강수형태: {pty}, \"\n-            f\"강수확률: {weather_data.get('강수확률')}%\"\n-        )\n-\n     def generate(self, text: str, weather_data: dict | None = None) -> str:\n-        \"\"\"사용자 텍스트를 받아서 LLM 응답 텍스트를 반환한다.\n-\n-        weather_data가 주어지면 프롬프트에 날씨 정보를 같이 넣는다.\n-        \"\"\"\n-        full_system_prompt = SYSTEM_PROMPT + \"\\n\\n\" + self._current_time_info()\n+        full_system_prompt = SYSTEM_PROMPT + \"\\n\\n\" + current_time_info()\n \n         user_content = text\n         if weather_data:\n-            user_content = f\"{text}\\n{self._format_weather(weather_data)}\"\n+            user_content = f\"{text}\\n{format_weather(weather_data)}\"\n \n         response = requests.post(\n             self.url,\n@@ -81,15 +30,9 @@ class LLMClient:\n                 \"x-goog-api-key\": self.api_key,\n             },\n             json={\n-                \"system_instruction\": {\n-                    \"parts\": [{\"text\": full_system_prompt}]\n-                },\n-                \"contents\": [\n-                    {\"parts\": [{\"text\": user_content}]}\n-                ],\n-                \"generationConfig\": {\n-                    \"maxOutputTokens\": 60,\n-                },\n+                \"system_instruction\": {\"parts\": [{\"text\": full_system_prompt}]},\n+                \"contents\": [{\"parts\": [{\"text\": user_content}]}],\n+                \"generationConfig\": {\"maxOutputTokens\": 60},\n             },\n         )\n         response.raise_for_status()\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/llm/client.py",
+      "old_path": "robot/ai_chat/src/llm/client.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,78 @@\n+\"\"\"로컬/API 양쪽 LLM 클라이언트가 공유하는 프롬프트 구성 요소.\"\"\"\n+\n+from datetime import datetime\n+import re\n+\n+EMOJI_PATTERN = re.compile(\n+    \"[\"\n+    \"\\U0001F300-\\U0001FAFF\"  # 각종 이모지 블록\n+    \"\\U00002600-\\U000027BF\"  # 기타 심볼(☀, ✨ 등)\n+    \"]+\",\n+    flags=re.UNICODE,\n+)\n+\n+def fix_incomplete_ending(text: str) -> str:\n+    \"\"\"생성이 문장 중간에 끊긴 경우, 마지막 완전한 문장까지만 남긴다.\"\"\"\n+    if text and text[-1] in '.!?':\n+        return text\n+    matches = list(re.finditer(r'[.!?]', text))\n+    if matches:\n+        return text[:matches[-1].end()]\n+    return text  # 문장부호가 아예 없으면 그대로 반환\n+\n+def clean_response(text: str) -> str:\n+    \"\"\"이모지·마크다운 강조 표시를 제거하고 공백을 정리한다.\"\"\"\n+    text = EMOJI_PATTERN.sub(\"\", text)\n+    text = text.replace(\"**\", \"\")\n+    return re.sub(r\"\\s+\", \" \", text).strip()\n+\n+WEEKDAYS = [\"월요일\", \"화요일\", \"수요일\", \"목요일\", \"금요일\", \"토요일\", \"일요일\"]\n+\n+SYSTEM_PROMPT = (\n+    \"당신의 이름은 봄이입니다.\"\n+    \"당신은 노인 돌봄 로봇의 대화 친구입니다. \"\n+    \"실제 사람이 옆에서 대화하듯 짧게 답합니다. \"\n+    \"반드시 한국어로만 답변합니다.\"\n+    \"모든 답변은 예외 없이 한 문장에서 최대 두 문장, 80자 이내로만 작성합니다. \"\n+    \"목록, 예시, 번호, 별표(*), 이모지, 강조 표시(**)는 절대 사용하지 않습니다. \"\n+    \"정보가 부족하면 딱 한 문장으로만 되묻습니다. \"\n+    \"모르는 것을 절대 지어내지 말고, 모르면 모른다고 답하거나 되묻습니다.\\n\\n\"\n+    \"오늘 날짜와 현재 시각은 매 요청마다 아래에 직접 제공되므로, \"\n+    \"그것에 대해서는 그 값을 그대로 사용합니다. \"\n+    \"날씨 정보가 [날씨 정보]로 제공된 경우에는 그 데이터를 바탕으로 자연스럽게 답합니다. \"\n+    \"날씨를 물었는데 [날씨 정보]가 없다면, 어느 지역인지 되묻습니다. \"\n+    \"그 외의 실시간 정보는 알 수 없으므로 지어내지 말고 모른다고 답하세요.\\n\\n\"\n+    \"다음은 반드시 지켜야 할 출력 형식의 예시입니다.\\n\"\n+    \"사용자: 오늘 날씨 알려줘\\n\"\n+    \"답변: 어디 지역의 날씨를 알려드릴까요?\\n\\n\"\n+    \"사용자: 서울 날씨 알려줘\\n\"\n+    \"[날씨 정보] 기온: 29도, 하늘상태: 맑음, 강수확률: 10%\\n\"\n+    \"답변: 서울은 맑고 기온은 29도, 비 올 확률은 낮아요.\\n\\n\"\n+    \"사용자: 점심 뭐 먹을까?\\n\"\n+    \"답변: 오늘은 어떤 음식이 당기세요?\\n\\n\"\n+    \"사용자: 심심해\\n\"\n+    \"답변: 같이 이야기 나눌까요? 요즘 어떤 게 재밌으셨어요?\"\n+    \"위 예시는 출력 형식을 보여주기 위한 것일 뿐이며, [날씨 정보]가 실제로 주어지지 않았다면 반드시 지역을 되물어야 하고 임의의 수치를 지어내면 안 됩니다.\"\n+)\n+\n+SKY_MAP = {\"1\": \"맑음\", \"3\": \"구름많음\", \"4\": \"흐림\"}\n+PTY_MAP = {\"0\": \"없음\", \"1\": \"비\", \"2\": \"비/눈\", \"3\": \"눈\", \"4\": \"소나기\"}\n+\n+\n+def current_time_info() -> str:\n+    now = datetime.now()\n+    return (\n+        f\"[현재 정보] 오늘은 {now.strftime('%Y년 %m월 %d일')} \"\n+        f\"{WEEKDAYS[now.weekday()]}, 현재 시각은 {now.strftime('%H시 %M분')}입니다.\"\n+    )\n+\n+\n+def format_weather(weather_data: dict) -> str:\n+    \"\"\"WeatherClient가 반환한 딕셔너리를 사람이 읽기 쉬운 문자열로 변환.\"\"\"\n+    sky = SKY_MAP.get(weather_data.get(\"하늘상태\"), weather_data.get(\"하늘상태\"))\n+    pty = PTY_MAP.get(weather_data.get(\"강수형태\"), weather_data.get(\"강수형태\"))\n+    return (\n+        f\"[날씨 정보] 기온: {weather_data.get('기온')}도, \"\n+        f\"하늘상태: {sky}, 강수형태: {pty}, \"\n+        f\"강수확률: {weather_data.get('강수확률')}%\"\n+    )\n\\ No newline at end of file\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_chat/src/llm/common.py",
+      "old_path": "robot/ai_chat/src/llm/common.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,54 @@\n+\"\"\"젯슨 로컬 LLM(Ollama) 클라이언트.\"\"\"\n+\n+import re\n+import requests\n+\n+from .common import SYSTEM_PROMPT, current_time_info, format_weather, clean_response, fix_incomplete_ending\n+\n+\n+def is_mostly_korean(text: str, threshold: float = 0.3) -> bool:\n+    \"\"\"영문자 비율이 threshold 이상이면 비정상 출력으로 간주.\"\"\"\n+    letters = re.sub(r\"[^a-zA-Z가-힣]\", \"\", text)\n+    if not letters:\n+        return True\n+    english_ratio = len(re.findall(r\"[a-zA-Z]\", letters)) / len(letters)\n+    return english_ratio < threshold\n+\n+\n+class LocalLLMClient:\n+    def __init__(self, model: str = \"exaone3.5:2.4b\"):\n+        self.model = model\n+        self.url = \"http://localhost:11434/api/chat\"\n+\n+    def _call_model(self, messages: list) -> str:\n+        response = requests.post(\n+            self.url,\n+            json={\n+                \"model\": self.model,\n+                \"messages\": messages,\n+                \"stream\": False,\n+                \"options\": {\"num_predict\": 40, \"temperature\": 0.3},\n+            },\n+        )\n+        raw = response.json()[\"message\"][\"content\"]\n+        result = clean_response(raw)\n+        return fix_incomplete_ending(result)\n+\n+    def generate(self, text: str, weather_data: dict | None = None) -> str:\n+        full_system_prompt = SYSTEM_PROMPT + \"\\n\\n\" + current_time_info()\n+\n+        user_content = text\n+        if weather_data:\n+            user_content = f\"{text}\\n{format_weather(weather_data)}\"\n+\n+        messages = [\n+            {\"role\": \"system\", \"content\": full_system_prompt},\n+            {\"role\": \"user\", \"content\": user_content},\n+        ]\n+\n+        result = self._call_model(messages)\n+\n+        if not is_mostly_korean(result):\n+            result = self._call_model(messages)  # 한 번 재시도\n+\n+        return result\n\\ No newline at end of file\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_chat/src/llm/local_client.py",
+      "old_path": "robot/ai_chat/src/llm/local_client.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,53 @@\n+\"\"\"임베딩 유사도 기반 로컬/API 라우팅 판단.\"\"\"\n+\n+from sentence_transformers import SentenceTransformer, util\n+\n+_model = SentenceTransformer(\"jhgan/ko-sroberta-multitask\")\n+\n+# 정형 정보 조회 — 판단 없이 바로 로컬로 보내는 패턴\n+DETERMINISTIC_KEYWORDS = [\"날씨\", \"몇 시\", \"몇시\", \"오늘 날짜\", \"무슨 요일\", \"몇 월\", \"며칠\"]\n+\n+# 카테고리별 예시 문장 — API로 보낼 패턴들\n+API_EXAMPLES = {\n+    \"personal_context\": [\n+        \"아까 내가 말했잖아\", \"저번에 이야기했던 거\", \"그때 그 얘기 있잖아\",\n+        \"우리 딸 얘기 좀 더 해줘\", \"손주가 보고 싶어\",\n+        \"손주 유치원 잘 다니고 있는지 모르겠네\",\n+        \"아들이 요즘 바쁜가봐\", \"며느리는 요즘 어떻게 지내나\",\n+        \"손녀가 이번에 학교 들어갔어\", \"사위가 요즘 회사 일이 힘든가봐\",\n+        \"우리 애들 어릴 때 얘기 좀 해줘\", \"작년에 갔던 여행 얘기 기억나?\",\n+        \"예전에 살던 동네 얘기했었잖아\", \"우리 강아지 이름이 뭐였더라\",\n+    ],\n+    \"emotional_health\": [\n+        \"몸이 아파요\", \"기운이 하나도 없어\", \"너무 외로워\", \"요즘 기분이 우울해\",\n+        \"여기저기 쑤셔\", \"잠을 잘 못 잤어\", \"입맛이 없어\",\n+        \"요즘 자꾸 눈물이 나\", \"마음이 답답해\", \"누구랑 얘기할 사람이 없네\",\n+        \"요즘 통 기운을 못 차리겠어\", \"속이 계속 안 좋아\", \"머리가 지끈거려\",\n+        \"밤에 잠이 안 와서 힘들어\", \"혼자 있으니 쓸쓸하네\",\n+        \"누구랑 얘기라도 하고 싶은데\", \"얘기할 사람이 없네\", \"말동무가 없어서 심심해\",\n+    ],\n+}\n+\n+_category_embeddings = {\n+    cat: _model.encode(examples, convert_to_tensor=True)\n+    for cat, examples in API_EXAMPLES.items()\n+}\n+\n+THRESHOLD = 0.6  # 테스트하면서 조정\n+\n+\n+def choose_backend(text: str) -> tuple[str, float]:\n+    \"\"\"텍스트를 보고 'local' 또는 'api'를 반환한다.\"\"\"\n+    # 1차: 날씨/시간/날짜는 판단 없이 바로 로컬\n+    if any(kw in text for kw in DETERMINISTIC_KEYWORDS):\n+        return \"local\", 0.0\n+\n+    # 2차: 나머지는 유사도 매칭\n+    text_emb = _model.encode(text, convert_to_tensor=True)\n+    best_sim = 0.0\n+    for cat, cat_embs in _category_embeddings.items():\n+        max_sim = util.cos_sim(text_emb, cat_embs).max().item()\n+        if max_sim >= THRESHOLD:\n+            return \"api\", max_sim\n+        best_sim = max(best_sim, max_sim)\n+    return \"local\", best_sim\n\\ No newline at end of file\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_chat/src/llm/router.py",
+      "old_path": "robot/ai_chat/src/llm/router.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,7 +1,62 @@\n+\"\"\"STT/TTS 없이 LLM(로컬/API) 응답과 라우팅만 테스트.\"\"\"\n+\n+import sys\n+import time\n+from pathlib import Path\n+\n+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))\n+\n+from src.llm.client import LLMClient\n+from src.llm.local_client import LocalLLMClient\n+from src.llm.router import choose_backend\n from dotenv import load_dotenv\n load_dotenv()\n \n-from src.llm.client import LLMClient\n+TEST_QUERIES = [\n+    # 가족/개인 맥락 - 새로 보강한 카테고리의 일반화 테스트 (api 기대)\n+    \"손녀딸 요즘 학교생활 잘 하고 있나 모르겠어\",\n+    \"우리 며느리가 요즘 힘들어 보이던데\",\n+    \"옛날에 우리 애들 키울 때 얘기해줄까\",\n+    \"예전 살던 집 마당이 참 좋았는데\",\n+    \"우리 강아지 보고 싶네\",\n+\n+    # 정서/건강 - 간접 표현 일반화 테스트 (api 기대)\n+    \"요즘 통 입맛이 없네\",\n+    \"밤에 자꾸 깨서 힘들어\",\n+    \"요새 눈물이 괜히 나더라고\",\n+    \"누구랑 얘기라도 하고 싶은데\",\n+    \"속이 더부룩하고 안 좋아\",\n+\n+    # 통제군: 명확히 local이어야 하는 문장 (회귀 확인용)\n+    \"오늘 날씨 어때\",\n+    \"지금 몇 시야\",\n+    \"점심 뭐 먹을까?\",\n+    \"심심해\",\n+\n+    # 여전히 애매할 수 있는 경계 케이스\n+    \"요즘 노래 듣는 게 낙이야\",       # 취미 얘기 - local 쪽으로 남아야 자연스러움\n+    \"예전 얘기 하나 해도 될까\",       # personal_context와 유사하지만 가족 언급 없음\n+]\n+\n+def run_single(label: str, client, text: str):\n+    start = time.perf_counter()\n+    response = client.generate(text)\n+    elapsed = time.perf_counter() - start\n+    print(f\"[{label}] ({elapsed:.2f}s) {text} → {response}\")\n+\n+\n+def main():\n+    llm_api = LLMClient()\n+    llm_local = LocalLLMClient()\n+\n+    for text in TEST_QUERIES:\n+        backend, sim = choose_backend(text)\n+        print(f\"\\n--- 입력: '{text}' | 라우팅 판단: {backend} (sim={sim:.2f}) ---\")\n+\n+        # 라우팅 판단과 무관하게 둘 다 호출해서 답변을 나란히 비교\n+        run_single(\"Local\", llm_local, text)\n+        run_single(\"API\", llm_api, text)\n+\n \n-llm = LLMClient()\n-print(llm.generate(\"오늘 몇 시야?\"))\n\\ No newline at end of file\n+if __name__ == \"__main__\":\n+    main()\n\\ No newline at end of file\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/tests/test_llm.py",
+      "old_path": "robot/ai_chat/tests/test_llm.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,79 @@\n+# BOMI AI Chat\n+\n+돌봄 로봇의 음성 대화(STT → LLM → TTS) 파이프라인을 담당하는 Python 프로젝트다. 사용자의 발화를 텍스트로 변환하고, 발화 내용에 따라 로컬 모델(Jetson)과 API 모델(Gemini) 중 하나로 라우팅하여 응답을 생성한 뒤 음성으로 재생한다.\n+\n+## 현재 구현 범위\n+\n+STT-LLM-TTS 순차 파이프라인, 로컬/API 하이브리드 LLM 라우팅, 날씨 조회 연동, 노트북 마이크/스피커 기반 오디오 입출력이 구현되어 있다. 젯슨 오린 나노 배포 및 실기기 테스트는 진행 중이다.\n+\n+## 디렉터리 구조\n+\n+```text\n+src/audio_io/   마이크/스피커 입출력 (노트북/로봇 구현체)\n+src/llm/        로컬(Ollama)/API(Gemini) LLM 클라이언트 및 라우팅 로직\n+src/stt/        RTZR Sommers 기반 STT 클라이언트\n+src/tts/        TTS 클라이언트\n+src/weather/    기상청 API 연동\n+src/pipeline.py STT → LLM → TTS 파이프라인\n+src/main.py     진입점 (노트북 모드)\n+tests/          LLM 라우팅/응답 품질 테스트\n+```\n+\n+## 빠른 시작\n+\n+지원 Python 버전은 3.10 이상 3.13 미만이다. 저장소를 복제한 뒤 프로젝트 루트(`ai_chat/`)에서 가상환경을 생성하고 활성화한다.\n+\n+Windows PowerShell:\n+\n+```bash\n+python -m venv venv\n+source venv/Scripts/activate\n+python -m pip install -e .\n+```\n+\n+Linux 또는 Jetson:\n+\n+```bash\n+python3 -m venv venv\n+source venv/bin/activate\n+python -m pip install -e .\n+```\n+\n+## 환경 변수\n+\n+프로젝트 루트에 `.env` 파일을 만들고 노션 자료/학습 > 공통 > AI_CHAT API key값을 설정한다.\n+\n+## 로컬 LLM(Ollama) 설정\n+\n+로컬 모델은 Ollama를 통해 실행한다. 최초 1회 아래 명령으로 모델을 받아둔다.\n+\n+```bash\n+ollama pull exaone3.5:2.4b\n+```\n+\n+Ollama가 백그라운드 서비스(`localhost:11434`)로 떠 있어야 하며, 설치되어 있지 않다면 [ollama.com](https://ollama.com)에서 설치한다.\n+\n+## 실행\n+\n+```bash\n+python -m src.main\n+```\n+\n+마이크 입력을 받아 STT → 라우팅 판단 → LLM 응답 생성 → TTS 재생까지 한 번 실행한다.\n+\n+## LLM 라우팅 기준\n+\n+1. 날씨/시간/날짜 등 정형 정보 조회는 판단 없이 바로 로컬로 처리한다.\n+2. 그 외 발화는 문장 임베딩(`ko-sroberta-multitask`) 유사도로 판단한다. 개인 맥락(가족, 과거 대화 회상)이나 정서/건강 관련 표현과 유사도가 threshold 이상이면 API로, 그 외는 로컬로 라우팅한다.\n+\n+## 테스트\n+\n+STT/TTS 없이 LLM 라우팅과 로컬/API 응답을 나란히 비교할 수 있다.\n+\n+```bash\n+python test_llm.py\n+```\n+\n+## 후속 작업\n+\n+젯슨 오린 나노 실기기 배포, 라우팅 threshold 튜닝, 로컬 모델 응답 길이/품질 보정이 남아 있다.\n\\ No newline at end of file\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/README.md",
+      "old_path": "robot/ai_chat/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -8,6 +8,8 @@ dependencies = [\n     \"python-dotenv\",\n     \"sounddevice\",\n     \"numpy\",\n+    \"sentence-transformers>=2.2.0\",\n+    \"noisereduce\",\n ]\n \n [project.optional-dependencies]\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/pyproject.toml",
+      "old_path": "robot/ai_chat/pyproject.toml",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "8ea38a292f219d7cbce3f5040fc702e69923213f",
+  "id": 2087567,
+  "merge_request_id": 907621,
+  "patch_id_sha": "17c33e5a63104e250356e1f0a7dbcb147811a1c5",
+  "real_size": "8",
+  "start_commit_sha": "e2c875186af5d194d29db907f9d1f91ace08e68d",
+  "state": "collected"
+}

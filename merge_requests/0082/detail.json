@@ -1,0 +1,142 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "15",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-28T17:12:09.210+09:00",
+  "description": "## :pushpin: 작업 내용\n\n- YDLIDAR X4-PRO의 `/scan` 토픽을 구독해 로봇 전방의 가장 가까운 물체 거리를 계산하는 기능을 구현했습니다.\n- 계산한 전방 거리를 `/bomi/lidar/front_distance` 토픽으로 발행하도록 구성했습니다.\n- ROS 2 Python 패키지 `bomi_obstacle_detection`을 추가했습니다.\n- 실행방법은 [LiDAR 전방 장애물 거리 측정 기능 실행 가이드](https://app.notion.com/p/LiDAR-3ab7b8739cc680129ca4e3af576f1627?source=copy_link)를 참고해주세요.\n\n## :mag: 주요 변경 사항\n\n- `/scan`의 `sensor_msgs/msg/LaserScan` 데이터 구독\n- 기본 전방 범위인 `-30° ~ +30°` 구간의 거리 데이터 추출\n- `0.0`, `NaN`, `inf`, 센서 측정 범위 밖의 값 제외\n- 전방 범위에서 가장 가까운 유효 거리 계산\n- 유효한 거리값이 없을 경우 `NaN` 반환\n- 계산 결과를 `/bomi/lidar/front_distance`에 `Float32` 형식으로 발행\n- 거리 계산 로직을 `distance_calculator.py`로 분리\n- 거리 계산 단위 테스트 추가\n- `front_distance.yaml` 설정 파일 추가\n- `front_distance.launch.py` 실행 파일 추가\n- Launch 및 설정 파일이 빌드 결과에 포함되도록 패키지 설정 수정\n\n## :test_tube: 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [x] 기존 LiDAR `/scan` 토픽 정상 동작 확인\n- [x] 빌드 성공 확인\n- [x] 거리 계산 단위 테스트 통과\n- [x] Flake8 코드 스타일 검사 통과\n- [x] PEP257 문서화 스타일 검사 통과\n- [x] 실제 물체의 거리에 따라 출력값이 변경되는 것을 확인\n- [x] Launch 파일을 통한 노드 실행 확인\n\n## :white_check_mark: 리뷰 요청 사항\n\n* 전방 범위를 `-30° ~ +30°`로 설정한 것이 적절한지 확인 부탁드립니다.\n* 유효하지 않은 LiDAR 거리값을 제외하는 조건이 적절한지 확인 부탁드립니다.\n* `/bomi/lidar/front_distance` 토픽 이름과 `Float32` 메시지 형식이 이후 로봇 제어 기능과 연결하기에 적절한지 확인 부탁드립니다.\n* 거리 계산 로직과 ROS 2 토픽 처리 로직의 분리 구조가 적절한지 확인 부탁드립니다.\n\n## :pencil: 참고 사항\n\n* `/bomi/lidar/front_distance`의 거리 단위는 미터입니다.\n* 예를 들어 `data: 0.5`는 전방의 가장 가까운 물체가 약 50cm 떨어져 있다는 의미입니다.\n* 전방 각도 범위와 토픽 이름은 `config/front_distance.yaml`에서 변경할 수 있습니다.\n* 현재 LiDAR와 로봇 중심의 위치 차이는 반영하지 않았습니다.\n* 실제 로봇에 LiDAR를 장착한 후 장착 위치와 방향에 맞게 각도 및 TF 보정이 필요합니다.\n* 이번 MR에는 장애물 위험 단계 판단, 자동 정지, 모터 제어 및 회피 주행 기능은 포함하지 않았습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "6e963d359cf5d534dc5e9482af96c75fd0d46563",
+    "head_sha": "347b2a21982855f5ca460314cdd4db9b29ad7a75",
+    "start_sha": "6e963d359cf5d534dc5e9482af96c75fd0d46563"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 910909,
+  "iid": 82,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "9037438b78379685829631139bb40085659a06bd",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T11:08:53.345+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-28T17:12:10.915+09:00",
+  "project_id": 1373900,
+  "reference": "!82",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!82",
+    "relative": "!82",
+    "short": "!82"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "347b2a21982855f5ca460314cdd4db9b29ad7a75",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-162-front-obstacle-distance",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "5bf279b204b10e16323fc8f18e15dba87e597eff",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 8,
+    "count": 8
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT] S15P11E102-162 LiDAR 전방 장애물 거리 측정 구현",
+  "updated_at": "2026-07-30T11:08:53.731+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/82",
+  "work_in_progress": false
+}

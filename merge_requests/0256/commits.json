@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-07T12:02:43.000+09:00",
+    "committed_date": "2026-08-07T12:02:43.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-07T12:02:43.000+09:00",
+    "extended_trailers": {},
+    "id": "b8be5af33ac5accda1ec8ddee1b0cfdae589f2c7",
+    "message": "[INFRA](deploy) ENTRANCE_* 환경변수 통과 추가\n",
+    "parent_ids": [
+      "0f9adbcc6287c4fdac4bb19260d0eb6bbaceebe8"
+    ],
+    "short_id": "b8be5af3",
+    "title": "[INFRA](deploy) ENTRANCE_* 환경변수 통과 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b8be5af33ac5accda1ec8ddee1b0cfdae589f2c7"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-07T12:02:34.000+09:00",
+    "committed_date": "2026-08-07T12:02:34.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-07T12:02:34.000+09:00",
+    "extended_trailers": {},
+    "id": "0f9adbcc6287c4fdac4bb19260d0eb6bbaceebe8",
+    "message": "[BE](occupancy) S15P11E102-365 문↔PIR 방향 판정을 MQTT 경로에 배선 — 플래그 뒤\n",
+    "parent_ids": [
+      "31b3596af145513c13f6a581b4e40ec242de705d"
+    ],
+    "short_id": "0f9adbcc",
+    "title": "[BE](occupancy) S15P11E102-365 문↔PIR 방향 판정을 MQTT 경로에 배선 — 플래그 뒤",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0f9adbcc6287c4fdac4bb19260d0eb6bbaceebe8"
+  }
+]

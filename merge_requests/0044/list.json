@@ -1,0 +1,102 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": "2026-07-23T15:00:36.343+09:00",
+  "closed_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "created_at": "2026-07-23T14:57:44.432+09:00",
+  "description": "<!--\nMR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n-->\n## 📌 작업 내용\n\n- 구현한 내용을 작성해주세요.\n\n## 🔍 주요 변경 사항\n\n- 변경 사항 1\n- 변경 사항 2\n\n## 🧪 테스트 내용\n\n- [ ] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [ ] 빌드 성공 확인\n\n## 📷 스크린샷\n\n<!-- 화면 변경이 있다면 첨부해주세요. -->\n\n## ✅ 리뷰 요청 사항\n\n- 중점적으로 확인했으면 하는 부분을 작성해주세요.\n\n## 📝 참고 사항\n\n<!-- 추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요. -->\n\nCloses S15P11E102-87",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 907801,
+  "iid": 44,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": null,
+  "merge_status": "can_be_merged",
+  "merge_user": null,
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": null,
+  "merged_by": null,
+  "milestone": null,
+  "prepared_at": "2026-07-23T14:57:46.963+09:00",
+  "project_id": 1373900,
+  "reference": "!44",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!44",
+    "relative": "!44",
+    "short": "!44"
+  },
+  "reviewers": [],
+  "sha": "3a0908ee398f4691147d149a3ead414a5a72a791",
+  "should_remove_source_branch": null,
+  "source_branch": "fe/feat/S15P11E102-87-guardian-dashboard-mvp",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": null,
+  "squash_on_merge": true,
+  "state": "closed",
+  "target_branch": "fe-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[FE](feat) S15P11E102-87 보호자용 어르신 관리 대시보드 MVP 구현",
+  "updated_at": "2026-07-23T15:00:36.325+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/44",
+  "work_in_progress": false
+}

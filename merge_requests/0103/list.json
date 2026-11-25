@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T16:56:42.394+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n- 젯슨 on 시 로봇 소프트웨어(ROS2노드 + MQTT 브릿지)가 자동 실행되도록 systemd 파일을 작성했습니다.\n\n## :mag: 주요 변경 사항\n\n* `iot/jetson/bomi-robot.service` 추가: 네트워크 연결 후 로봇 소프트웨어를 실행하고, 비정상 종료 시 5초 후 자동 재시작하도록 구성\n  * **`ExecStart`는 의도적으로 비워둠** — 로봇 소프트웨어(ros2_ws 하위 ROS2 노드) 구현이 아직 완료되지 않아, 실행할 launch 파일이 확정되지 않은 상태\n* `iot/jetson/README.md`에 현재 상태 문서화\n\n## :test_tube: 테스트 내용\n\n- [ ] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [ ] 빌드 성공 확인\n\n* `ExecStart`가 비어있어 실제 `systemctl enable`/`start`로는 검증 불가능한 상태입니다. 로봇 소프트웨어 완성 후 실행 검증 예정입니다.\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n* systemd 유닛 파일의 재시작 정책(`Restart=always`, `RestartSec=5`)과 네트워크 의존성(`After`/`Wants=network-online.target`) 설정이 적절한지\n* `WorkingDirectory` 경로(`/home/ssafy/S15P11E102/robot/ros2_ws`)가 실제 배포 환경과 맞는지\n\n## :pencil: 참고 사항\n\n* 로봇 소프트웨어(`bomi_core`, `bomi_communication` 등 ROS2 패키지)가 구현되면 `ExecStart`에 `ros2 launch bomi_core <launch파일명>` 형태의 실제 실행 경로를 채워야 합니다.\n\nCloses S15P11E102-195",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 914799,
+  "iid": 103,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "0074b3be236de34907cf2c91f47b275d12613bf4",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T17:29:41.031+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-30T16:56:43.526+09:00",
+  "project_id": 1373900,
+  "reference": "!103",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!103",
+    "relative": "!103",
+    "short": "!103"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "9a47c3b76bf22058c0e934009c7ccc8ec63f38a1",
+  "should_remove_source_branch": true,
+  "source_branch": "be/feat/S15P11E102-195-be-infra-systemd",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "dcadd48124cd5d307afaff6f775e17df16b658a8",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[be](infra) S15P11E102-195-젯슨 부팅 시 로봇 소프트웨어 자동 실행용 systemd 파일 추가",
+  "updated_at": "2026-07-30T17:29:44.485+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/103",
+  "work_in_progress": false
+}

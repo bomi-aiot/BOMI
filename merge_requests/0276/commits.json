@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-08T20:58:50.000+09:00",
+    "committed_date": "2026-08-08T20:58:50.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-08T20:58:50.000+09:00",
+    "extended_trailers": {},
+    "id": "b724083a3923331b218be8ad5ecc24cbc0fe51ed",
+    "message": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리\n\n네비게이션을 DEMO_NAV_PATHS 로 걸러 복약 관리·보미와 집·확인할 일 3개만 노출한다. 화면이 9개라 리허설 때 어디를 눌러야 하는지 매번 헤맸고, 시연 중 미완성 화면이 실수로 열릴 여지도 있었다. 라우트는 살려두어 주소창 접근은 유지된다(개발 중 확인용).\n\n복약 카드의 출처/수정 줄을 뺀다 — 값이 비어 의미가 없었다. 삭제로 미사용이 된 formatDate import 와 medicationSourceLabel 상수를 함께 지운다(noUnusedLocals 가 켜져 있어 남기면 tsc --noEmit 에서 빌드가 죽는다).\n",
+    "parent_ids": [
+      "f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+    ],
+    "short_id": "b724083a",
+    "title": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b724083a3923331b218be8ad5ecc24cbc0fe51ed"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-08T20:36:42.000+09:00",
+    "committed_date": "2026-08-08T20:36:42.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-08T20:36:42.000+09:00",
+    "extended_trailers": {},
+    "id": "f0aa0f8582524e9d24e571fcdfe0a250599a2987",
+    "message": "...\n",
+    "parent_ids": [
+      "aad8331409ab2ee27e54e0f7cb100e0a27295f99"
+    ],
+    "short_id": "f0aa0f85",
+    "title": "...",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+  }
+]

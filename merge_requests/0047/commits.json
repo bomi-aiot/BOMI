@@ -1,0 +1,61 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-23T15:22:42.000+09:00",
+    "committed_date": "2026-07-23T15:22:42.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-23T15:22:42.000+09:00",
+    "extended_trailers": {},
+    "id": "bedf41d1c046b323a07e9a7458eb37d1ffea388f",
+    "message": "chore(fe): fe-main 운영 배포 이력 동기화\n",
+    "parent_ids": [
+      "2ee952758376864f63d519a6d1a31b88d747518b",
+      "846666c713dd7c7119811f7e29e8a0008f0783eb"
+    ],
+    "short_id": "bedf41d1",
+    "title": "chore(fe): fe-main 운영 배포 이력 동기화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bedf41d1c046b323a07e9a7458eb37d1ffea388f"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-20T23:37:32.000+09:00",
+    "committed_date": "2026-07-20T23:37:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-20T23:37:32.000+09:00",
+    "extended_trailers": {},
+    "id": "846666c713dd7c7119811f7e29e8a0008f0783eb",
+    "message": "Merge branch 'fe-develop' into 'fe-main'\n\n[S15P11E102-61] Frontend 운영 자동 배포 Pipeline 적용\n\nSee merge request s15-webmobile3-sub1/S15P11E102!15",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+      "10fed4d2f58fe1eef4350a0fdb7e5e0753cff1ae"
+    ],
+    "short_id": "846666c7",
+    "title": "Merge branch 'fe-develop' into 'fe-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/846666c713dd7c7119811f7e29e8a0008f0783eb"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-20T23:37:32.000+09:00",
+    "committed_date": "2026-07-20T23:37:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-20T23:37:32.000+09:00",
+    "extended_trailers": {},
+    "id": "10fed4d2f58fe1eef4350a0fdb7e5e0753cff1ae",
+    "message": "[S15P11E102-61] Frontend 운영 자동 배포 Pipeline 적용\n",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+    ],
+    "short_id": "10fed4d2",
+    "title": "[S15P11E102-61] Frontend 운영 자동 배포 Pipeline 적용",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/10fed4d2f58fe1eef4350a0fdb7e5e0753cff1ae"
+  }
+]

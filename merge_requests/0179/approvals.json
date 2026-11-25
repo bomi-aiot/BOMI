@@ -1,0 +1,20 @@
+{
+  "approved": true,
+  "approved_by": [
+    {
+      "approved_at": "2026-08-04T16:31:35.578+09:00",
+      "user": {
+        "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+        "id": 30782,
+        "locked": false,
+        "name": "구윤지",
+        "public_email": null,
+        "state": "active",
+        "username": "koo9609",
+        "web_url": "https://lab.ssafy.com/koo9609"
+      }
+    }
+  ],
+  "user_can_approve": true,
+  "user_has_approved": false
+}

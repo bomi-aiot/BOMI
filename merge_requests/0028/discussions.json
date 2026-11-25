@@ -1,0 +1,107 @@
+[
+  {
+    "id": "14736cc410cd14a09cf67bf30d2531d5bf942c34",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "requested review from @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T15:52:54.986+09:00",
+        "id": 2675322,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907206,
+        "noteable_iid": 28,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T15:52:54.990+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "8e25ff428ad93dc738b889b0a83808ed59dbf40b",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "assigned to @koo9609",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T15:52:55.036+09:00",
+        "id": 2675323,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907206,
+        "noteable_iid": 28,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T15:52:55.061+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "490e06387c1b060880c73e8bfb29b0ca4f788fdc",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "changed target branch from `main` to `robot-develop`",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-22T15:55:20.301+09:00",
+        "id": 2675338,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 907206,
+        "noteable_iid": 28,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-22T15:55:20.305+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

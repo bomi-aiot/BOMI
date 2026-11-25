@@ -1,0 +1,139 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:54:44.000+09:00",
+    "committed_date": "2026-08-10T07:54:44.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T07:54:44.000+09:00",
+    "extended_trailers": {},
+    "id": "9ed8e1522814430fdbd3c92ab2b3afe343417131",
+    "message": "fix: show confirmation request details\n",
+    "parent_ids": [
+      "5913175dd6cde9f6804a5f0fab5c199331f8029f"
+    ],
+    "short_id": "9ed8e152",
+    "title": "fix: show confirmation request details",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9ed8e1522814430fdbd3c92ab2b3afe343417131"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-07T16:17:03.000+09:00",
+    "committed_date": "2026-08-07T16:17:03.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-07T16:17:03.000+09:00",
+    "extended_trailers": {},
+    "id": "5913175dd6cde9f6804a5f0fab5c199331f8029f",
+    "message": "Merge branch 'fe-develop' into 'fe-main'\n\nFe develop\n\nSee merge request s15-webmobile3-sub1/S15P11E102!261",
+    "parent_ids": [
+      "8fa787d7788d330f67e60aa6c06aebb8a4ddb69f",
+      "0fa4a1d1983bd99b07b6cb7573487f548b6e070a"
+    ],
+    "short_id": "5913175d",
+    "title": "Merge branch 'fe-develop' into 'fe-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5913175dd6cde9f6804a5f0fab5c199331f8029f"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-07T16:16:27.000+09:00",
+    "committed_date": "2026-08-07T16:16:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-07T16:16:27.000+09:00",
+    "extended_trailers": {},
+    "id": "0fa4a1d1983bd99b07b6cb7573487f548b6e070a",
+    "message": "Merge branch 'hothix2' into 'fe-develop'\n\nFrontend 실제 db 데이터로 수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!260",
+    "parent_ids": [
+      "cf87fd54303ca0ce292dbe5da957ece7cefc9cf7",
+      "07413a99f9e18e8f4177c290a204aca9bfb32371"
+    ],
+    "short_id": "0fa4a1d1",
+    "title": "Merge branch 'hothix2' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0fa4a1d1983bd99b07b6cb7573487f548b6e070a"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-07T16:16:27.000+09:00",
+    "committed_date": "2026-08-07T16:16:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-07T16:16:27.000+09:00",
+    "extended_trailers": {},
+    "id": "07413a99f9e18e8f4177c290a204aca9bfb32371",
+    "message": "Frontend 실제 db 데이터로 수정\n",
+    "parent_ids": [
+      "cf87fd54303ca0ce292dbe5da957ece7cefc9cf7"
+    ],
+    "short_id": "07413a99",
+    "title": "Frontend 실제 db 데이터로 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/07413a99f9e18e8f4177c290a204aca9bfb32371"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-06T14:58:27.000+09:00",
+    "committed_date": "2026-08-06T14:58:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-06T14:58:27.000+09:00",
+    "extended_trailers": {},
+    "id": "8fa787d7788d330f67e60aa6c06aebb8a4ddb69f",
+    "message": "Merge branch 'fe-develop' into 'fe-main'\n\ncdci\n\nSee merge request s15-webmobile3-sub1/S15P11E102!250",
+    "parent_ids": [
+      "3ed50007b4cd4056c77534dc72783cf9118fa0dd",
+      "cf87fd54303ca0ce292dbe5da957ece7cefc9cf7"
+    ],
+    "short_id": "8fa787d7",
+    "title": "Merge branch 'fe-develop' into 'fe-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8fa787d7788d330f67e60aa6c06aebb8a4ddb69f"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-06T12:22:21.000+09:00",
+    "committed_date": "2026-08-06T12:22:21.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-06T12:22:21.000+09:00",
+    "extended_trailers": {},
+    "id": "cf87fd54303ca0ce292dbe5da957ece7cefc9cf7",
+    "message": "Merge branch 'fe/feat/S15P11E102-356-pink-webgl-landing' into 'fe-develop'\n\n[FE] S15P11E102-356 핑크 WebGL 인터랙티브 랜딩 페이지 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!248",
+    "parent_ids": [
+      "daea5f1e322dd56f6d4077f0daf4c7a150d73d5a",
+      "1ba51733b154a82f64dbd7c3999d9133056f4e5f"
+    ],
+    "short_id": "cf87fd54",
+    "title": "Merge branch 'fe/feat/S15P11E102-356-pink-webgl-landing' into 'fe-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/cf87fd54303ca0ce292dbe5da957ece7cefc9cf7"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-06T12:19:16.000+09:00",
+    "committed_date": "2026-08-06T12:19:16.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-06T12:19:16.000+09:00",
+    "extended_trailers": {},
+    "id": "1ba51733b154a82f64dbd7c3999d9133056f4e5f",
+    "message": "[FE] S15P11E102-356 핑크 WebGL 인터랙티브 랜딩 페이지 구현\n",
+    "parent_ids": [
+      "daea5f1e322dd56f6d4077f0daf4c7a150d73d5a"
+    ],
+    "short_id": "1ba51733",
+    "title": "[FE] S15P11E102-356 핑크 WebGL 인터랙티브 랜딩 페이지 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1ba51733b154a82f64dbd7c3999d9133056f4e5f"
+  }
+]

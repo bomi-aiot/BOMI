@@ -1,0 +1,71 @@
+{
+  "base_commit_sha": "1ace7063205b18f544bb4222a64b7c406bf39bc7",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-06T02:13:55.000+09:00",
+      "committed_date": "2026-08-06T02:13:55.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-06T02:13:55.000+09:00",
+      "extended_trailers": {},
+      "id": "59985035dd4de7f6e0876e4bd33f6f236e80bc21",
+      "message": "fix: Pico 제어 명령 주기를 20Hz로 조정\n",
+      "parent_ids": [
+        "e64c6adb548a440e625592032ecb73e376b2e6db"
+      ],
+      "short_id": "59985035",
+      "title": "fix: Pico 제어 명령 주기를 20Hz로 조정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/59985035dd4de7f6e0876e4bd33f6f236e80bc21"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "givesilverstick",
+      "authored_date": "2026-08-06T00:21:56.000+09:00",
+      "committed_date": "2026-08-06T00:21:56.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "givesilverstick",
+      "created_at": "2026-08-06T00:21:56.000+09:00",
+      "extended_trailers": {},
+      "id": "e64c6adb548a440e625592032ecb73e376b2e6db",
+      "message": "fix: 조이스틱 SLAM 패키지 순환 의존성 제거 및 LiDAR TF 설정 추가\n",
+      "parent_ids": [
+        "0831bcd567c693baf1f794dbe93d5941bf180602"
+      ],
+      "short_id": "e64c6adb",
+      "title": "fix: 조이스틱 SLAM 패키지 순환 의존성 제거 및 LiDAR TF 설정 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e64c6adb548a440e625592032ecb73e376b2e6db"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "kooyunji",
+      "authored_date": "2026-08-05T14:27:49.000+09:00",
+      "committed_date": "2026-08-05T14:27:49.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "kooyunji",
+      "created_at": "2026-08-05T14:27:49.000+09:00",
+      "extended_trailers": {},
+      "id": "0831bcd567c693baf1f794dbe93d5941bf180602",
+      "message": "feat: 실제 로봇 조이스틱 SLAM 통합 실행 추가\n",
+      "parent_ids": [
+        "1ace7063205b18f544bb4222a64b7c406bf39bc7"
+      ],
+      "short_id": "0831bcd5",
+      "title": "feat: 실제 로봇 조이스틱 SLAM 통합 실행 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0831bcd567c693baf1f794dbe93d5941bf180602"
+    }
+  ],
+  "created_at": "2026-08-06T02:18:56.805+09:00",
+  "diffs": [],
+  "head_commit_sha": "59985035dd4de7f6e0876e4bd33f6f236e80bc21",
+  "id": 2135606,
+  "merge_request_id": 924011,
+  "patch_id_sha": "c94b1f95a30b44cb7af25b783aae4b5a6c371e01",
+  "real_size": "9",
+  "start_commit_sha": "1ace7063205b18f544bb4222a64b7c406bf39bc7",
+  "state": "without_files"
+}

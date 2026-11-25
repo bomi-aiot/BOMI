@@ -1,0 +1,125 @@
+{
+  "base_commit_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d",
+  "commits": [
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-07-28T10:37:17.000+09:00",
+      "committed_date": "2026-07-28T10:37:17.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-07-28T10:37:17.000+09:00",
+      "extended_trailers": {},
+      "id": "ea0222d9da8baa2b0f67e256a1f62a96b48b66ae",
+      "message": "refactor(ai) : 로컬/API 하이브리드 라우팅 제거, 단일 API LLM 체제로 전환\n",
+      "parent_ids": [
+        "3b95838d83c45db129b3cd3235f9ab9359ff313d"
+      ],
+      "short_id": "ea0222d9",
+      "title": "refactor(ai) : 로컬/API 하이브리드 라우팅 제거, 단일 API LLM 체제로 전환",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ea0222d9da8baa2b0f67e256a1f62a96b48b66ae"
+    }
+  ],
+  "created_at": "2026-07-28T10:41:46.700+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,9 +1,69 @@\n+# robot/ai_chat/src/llm/client.py\n \"\"\"SSAFY GMS를 경유한 Gemini API 클라이언트.\"\"\"\n \n import os\n+import re\n+from datetime import datetime\n import requests\n \n-from .common import SYSTEM_PROMPT, current_time_info, format_weather\n+EMOJI_PATTERN = re.compile(\n+    \"[\"\n+    \"\\U0001F300-\\U0001FAFF\"  # 각종 이모지 블록\n+    \"\\U00002600-\\U000027BF\"  # 기타 심볼(☀, ✨ 등)\n+    \"]+\",\n+    flags=re.UNICODE,\n+)\n+\n+WEEKDAYS = [\"월요일\", \"화요일\", \"수요일\", \"목요일\", \"금요일\", \"토요일\", \"일요일\"]\n+\n+SYSTEM_PROMPT = (\n+    \"당신의 이름은 보미입니다.\"\n+    \"당신은 노인 돌봄 로봇의 대화 친구입니다. \"\n+    \"실제 사람이 옆에서 대화하듯 짧게 답합니다. \"\n+    \"반드시 한국어로만 답변합니다.\"\n+    \"모든 답변은 예외 없이 한 문장에서 최대 두 문장, 80자 이내로만 작성합니다. \"\n+    \"목록, 예시, 번호, 별표(*), 이모지, 강조 표시(**)는 절대 사용하지 않습니다. \"\n+    \"정보가 부족하면 딱 한 문장으로만 되묻습니다. \"\n+    \"모르는 것을 절대 지어내지 말고, 모르면 모른다고 답하거나 되묻습니다.\\n\\n\"\n+    \"오늘 날짜와 현재 시각은 매 요청마다 아래에 직접 제공되므로, \"\n+    \"그것에 대해서는 그 값을 그대로 사용합니다. \"\n+    \"날씨 정보가 [날씨 정보]로 제공된 경우에는 그 데이터를 바탕으로 자연스럽게 답합니다. \"\n+    \"날씨를 물었는데 [날씨 정보]가 없다면, 어느 지역인지 되묻습니다. \"\n+    \"그 외의 실시간 정보는 알 수 없으므로 지어내지 말고 모른다고 답하세요.\\n\\n\"\n+    \"다음은 반드시 지켜야 할 출력 형식의 예시입니다.\\n\"\n+    \"사용자: 오늘 날씨 알려줘\\n\"\n+    \"답변: 어디 지역의 날씨를 알려드릴까요?\\n\\n\"\n+    \"사용자: 서울 날씨 알려줘\\n\"\n+    \"[날씨 정보] 기온: 29도, 하늘상태: 맑음, 강수확률: 10%\\n\"\n+    \"답변: 서울은 맑고 기온은 29도, 비 올 확률은 낮아요.\\n\\n\"\n+    \"사용자: 점심 뭐 먹을까?\\n\"\n+    \"답변: 오늘은 어떤 음식이 당기세요?\\n\\n\"\n+    \"사용자: 심심해\\n\"\n+    \"답변: 같이 이야기 나눌까요? 요즘 어떤 게 재밌으셨어요?\"\n+    \"위 예시는 출력 형식을 보여주기 위한 것일 뿐이며, [날씨 정보]가 실제로 주어지지 않았다면 반드시 지역을 되물어야 하고 임의의 수치를 지어내면 안 됩니다.\"\n+)\n+\n+SKY_MAP = {\"1\": \"맑음\", \"3\": \"구름많음\", \"4\": \"흐림\"}\n+PTY_MAP = {\"0\": \"없음\", \"1\": \"비\", \"2\": \"비/눈\", \"3\": \"눈\", \"4\": \"소나기\"}\n+\n+\n+def current_time_info() -> str:\n+    now = datetime.now()\n+    return (\n+        f\"[현재 정보] 오늘은 {now.strftime('%Y년 %m월 %d일')} \"\n+        f\"{WEEKDAYS[now.weekday()]}, 현재 시각은 {now.strftime('%H시 %M분')}입니다.\"\n+    )\n+\n+\n+def format_weather(weather_data: dict) -> str:\n+    \"\"\"WeatherClient가 반환한 딕셔너리를 사람이 읽기 쉬운 문자열로 변환.\"\"\"\n+    sky = SKY_MAP.get(weather_data.get(\"하늘상태\"), weather_data.get(\"하늘상태\"))\n+    pty = PTY_MAP.get(weather_data.get(\"강수형태\"), weather_data.get(\"강수형태\"))\n+    return (\n+        f\"[날씨 정보] 기온: {weather_data.get('기온')}도, \"\n+        f\"하늘상태: {sky}, 강수형태: {pty}, \"\n+        f\"강수확률: {weather_data.get('강수확률')}%\"\n+    )\n \n \n class LLMClient:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/llm/client.py",
+      "old_path": "robot/ai_chat/src/llm/client.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "0",
+      "collapsed": false,
+      "deleted_file": true,
+      "diff": "@@ -1,78 +0,0 @@\n-\"\"\"로컬/API 양쪽 LLM 클라이언트가 공유하는 프롬프트 구성 요소.\"\"\"\n-\n-from datetime import datetime\n-import re\n-\n-EMOJI_PATTERN = re.compile(\n-    \"[\"\n-    \"\\U0001F300-\\U0001FAFF\"  # 각종 이모지 블록\n-    \"\\U00002600-\\U000027BF\"  # 기타 심볼(☀, ✨ 등)\n-    \"]+\",\n-    flags=re.UNICODE,\n-)\n-\n-def fix_incomplete_ending(text: str) -> str:\n-    \"\"\"생성이 문장 중간에 끊긴 경우, 마지막 완전한 문장까지만 남긴다.\"\"\"\n-    if text and text[-1] in '.!?':\n-        return text\n-    matches = list(re.finditer(r'[.!?]', text))\n-    if matches:\n-        return text[:matches[-1].end()]\n-    return text  # 문장부호가 아예 없으면 그대로 반환\n-\n-def clean_response(text: str) -> str:\n-    \"\"\"이모지·마크다운 강조 표시를 제거하고 공백을 정리한다.\"\"\"\n-    text = EMOJI_PATTERN.sub(\"\", text)\n-    text = text.replace(\"**\", \"\")\n-    return re.sub(r\"\\s+\", \" \", text).strip()\n-\n-WEEKDAYS = [\"월요일\", \"화요일\", \"수요일\", \"목요일\", \"금요일\", \"토요일\", \"일요일\"]\n-\n-SYSTEM_PROMPT = (\n-    \"당신의 이름은 보미입니다.\"\n-    \"당신은 노인 돌봄 로봇의 대화 친구입니다. \"\n-    \"실제 사람이 옆에서 대화하듯 짧게 답합니다. \"\n-    \"반드시 한국어로만 답변합니다.\"\n-    \"모든 답변은 예외 없이 한 문장에서 최대 두 문장, 80자 이내로만 작성합니다. \"\n-    \"목록, 예시, 번호, 별표(*), 이모지, 강조 표시(**)는 절대 사용하지 않습니다. \"\n-    \"정보가 부족하면 딱 한 문장으로만 되묻습니다. \"\n-    \"모르는 것을 절대 지어내지 말고, 모르면 모른다고 답하거나 되묻습니다.\\n\\n\"\n-    \"오늘 날짜와 현재 시각은 매 요청마다 아래에 직접 제공되므로, \"\n-    \"그것에 대해서는 그 값을 그대로 사용합니다. \"\n-    \"날씨 정보가 [날씨 정보]로 제공된 경우에는 그 데이터를 바탕으로 자연스럽게 답합니다. \"\n-    \"날씨를 물었는데 [날씨 정보]가 없다면, 어느 지역인지 되묻습니다. \"\n-    \"그 외의 실시간 정보는 알 수 없으므로 지어내지 말고 모른다고 답하세요.\\n\\n\"\n-    \"다음은 반드시 지켜야 할 출력 형식의 예시입니다.\\n\"\n-    \"사용자: 오늘 날씨 알려줘\\n\"\n-    \"답변: 어디 지역의 날씨를 알려드릴까요?\\n\\n\"\n-    \"사용자: 서울 날씨 알려줘\\n\"\n-    \"[날씨 정보] 기온: 29도, 하늘상태: 맑음, 강수확률: 10%\\n\"\n-    \"답변: 서울은 맑고 기온은 29도, 비 올 확률은 낮아요.\\n\\n\"\n-    \"사용자: 점심 뭐 먹을까?\\n\"\n-    \"답변: 오늘은 어떤 음식이 당기세요?\\n\\n\"\n-    \"사용자: 심심해\\n\"\n-    \"답변: 같이 이야기 나눌까요? 요즘 어떤 게 재밌으셨어요?\"\n-    \"위 예시는 출력 형식을 보여주기 위한 것일 뿐이며, [날씨 정보]가 실제로 주어지지 않았다면 반드시 지역을 되물어야 하고 임의의 수치를 지어내면 안 됩니다.\"\n-)\n-\n-SKY_MAP = {\"1\": \"맑음\", \"3\": \"구름많음\", \"4\": \"흐림\"}\n-PTY_MAP = {\"0\": \"없음\", \"1\": \"비\", \"2\": \"비/눈\", \"3\": \"눈\", \"4\": \"소나기\"}\n-\n-\n-def current_time_info() -> str:\n-    now = datetime.now()\n-    return (\n-        f\"[현재 정보] 오늘은 {now.strftime('%Y년 %m월 %d일')} \"\n-        f\"{WEEKDAYS[now.weekday()]}, 현재 시각은 {now.strftime('%H시 %M분')}입니다.\"\n-    )\n-\n-\n-def format_weather(weather_data: dict) -> str:\n-    \"\"\"WeatherClient가 반환한 딕셔너리를 사람이 읽기 쉬운 문자열로 변환.\"\"\"\n-    sky = SKY_MAP.get(weather_data.get(\"하늘상태\"), weather_data.get(\"하늘상태\"))\n-    pty = PTY_MAP.get(weather_data.get(\"강수형태\"), weather_data.get(\"강수형태\"))\n-    return (\n-        f\"[날씨 정보] 기온: {weather_data.get('기온')}도, \"\n-        f\"하늘상태: {sky}, 강수형태: {pty}, \"\n-        f\"강수확률: {weather_data.get('강수확률')}%\"\n-    )\n\\ No newline at end of file\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/llm/common.py",
+      "old_path": "robot/ai_chat/src/llm/common.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "0",
+      "collapsed": false,
+      "deleted_file": true,
+      "diff": "@@ -1,54 +0,0 @@\n-\"\"\"젯슨 로컬 LLM(Ollama) 클라이언트.\"\"\"\n-\n-import re\n-import requests\n-\n-from .common import SYSTEM_PROMPT, current_time_info, format_weather, clean_response, fix_incomplete_ending\n-\n-\n-def is_mostly_korean(text: str, threshold: float = 0.3) -> bool:\n-    \"\"\"영문자 비율이 threshold 이상이면 비정상 출력으로 간주.\"\"\"\n-    letters = re.sub(r\"[^a-zA-Z가-힣]\", \"\", text)\n-    if not letters:\n-        return True\n-    english_ratio = len(re.findall(r\"[a-zA-Z]\", letters)) / len(letters)\n-    return english_ratio < threshold\n-\n-\n-class LocalLLMClient:\n-    def __init__(self, model: str = \"exaone3.5:2.4b\"):\n-        self.model = model\n-        self.url = \"http://localhost:11434/api/chat\"\n-\n-    def _call_model(self, messages: list) -> str:\n-        response = requests.post(\n-            self.url,\n-            json={\n-                \"model\": self.model,\n-                \"messages\": messages,\n-                \"stream\": False,\n-                \"options\": {\"num_predict\": 40, \"temperature\": 0.3},\n-            },\n-        )\n-        raw = response.json()[\"message\"][\"content\"]\n-        result = clean_response(raw)\n-        return fix_incomplete_ending(result)\n-\n-    def generate(self, text: str, weather_data: dict | None = None) -> str:\n-        full_system_prompt = SYSTEM_PROMPT + \"\\n\\n\" + current_time_info()\n-\n-        user_content = text\n-        if weather_data:\n-            user_content = f\"{text}\\n{format_weather(weather_data)}\"\n-\n-        messages = [\n-            {\"role\": \"system\", \"content\": full_system_prompt},\n-            {\"role\": \"user\", \"content\": user_content},\n-        ]\n-\n-        result = self._call_model(messages)\n-\n-        if not is_mostly_korean(result):\n-            result = self._call_model(messages)  # 한 번 재시도\n-\n-        return result\n\\ No newline at end of file\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/llm/local_client.py",
+      "old_path": "robot/ai_chat/src/llm/local_client.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -34,7 +34,7 @@ TOOLS = [{\n     ]\n }]\n \n-SYSTEM_PROMPT = \"\"\"너는 노인 돌봄 로봇 '봄이'야.\n+SYSTEM_PROMPT = \"\"\"너는 노인 돌봄 로봇 '보미'야.\n 사용자가 병원/약국을 찾거나 약 정보를 물으면 반드시 제공된 도구를 사용해서 확인한 뒤에만 답변해.\n 도구 없이 추측으로 답하지 마.\"\"\"\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+      "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,61 +1,28 @@\n-\"\"\"임베딩 유사도 기반 로컬/API 라우팅 판단.\"\"\"\n+# robot/ai_chat/src/llm/router.py\n+\"\"\"임베딩 유사도 기반 medical_lookup 판단 (단일 API 체제).\"\"\"\n \n from sentence_transformers import SentenceTransformer, util\n \n _model = SentenceTransformer(\"jhgan/ko-sroberta-multitask\")\n \n-# 정형 정보 조회 — 판단 없이 바로 로컬로 보내는 패턴\n-DETERMINISTIC_KEYWORDS = [\"날씨\", \"몇 시\", \"몇시\", \"오늘 날짜\", \"무슨 요일\", \"몇 월\", \"며칠\"]\n+MEDICAL_EXAMPLES = [\n+    \"타이레놀 먹어도 되나요\", \"이 약 노인이 먹어도 되나\",\n+    \"이 약이랑 저 약 같이 먹어도 되나요\", \"약 같이 먹어도 괜찮은지 봐줘\",\n+    \"혈압약이랑 이거 같이 먹어도 돼?\", \"이 약 먹고 저것도 먹어도 되나\",\n+    \"근처 병원 좀 알려줘\", \"여기서 가까운 병원 어디야\",\n+    \"약국 어디 있어\", \"제일 가까운 약국 알려줘\",\n+    \"동네 병원 좀 찾아줘\", \"병원 위치 좀 알려줄래\",\n+    \"이 약 부작용 있어?\", \"이 약 먹어도 안전한가\",\n+    \"약 처방받은 거 확인 좀 해줘\",\n+]\n \n-# 카테고리별 예시 문장 — API로 보낼 패턴들\n-API_EXAMPLES = {\n-    \"personal_context\": [\n-        \"아까 내가 말했잖아\", \"저번에 이야기했던 거\", \"그때 그 얘기 있잖아\",\n-        \"우리 딸 얘기 좀 더 해줘\", \"손주가 보고 싶어\",\n-        \"손주 유치원 잘 다니고 있는지 모르겠네\",\n-        \"아들이 요즘 바쁜가봐\", \"며느리는 요즘 어떻게 지내나\",\n-        \"손녀가 이번에 학교 들어갔어\", \"사위가 요즘 회사 일이 힘든가봐\",\n-        \"우리 애들 어릴 때 얘기 좀 해줘\", \"작년에 갔던 여행 얘기 기억나?\",\n-        \"예전에 살던 동네 얘기했었잖아\", \"우리 강아지 이름이 뭐였더라\",\n-    ],\n-    \"emotional_health\": [\n-        \"몸이 아파요\", \"기운이 하나도 없어\", \"너무 외로워\", \"요즘 기분이 우울해\",\n-        \"여기저기 쑤셔\", \"잠을 잘 못 잤어\", \"입맛이 없어\",\n-        \"요즘 자꾸 눈물이 나\", \"마음이 답답해\", \"누구랑 얘기할 사람이 없네\",\n-        \"요즘 통 기운을 못 차리겠어\", \"속이 계속 안 좋아\", \"머리가 지끈거려\",\n-        \"밤에 잠이 안 와서 힘들어\", \"혼자 있으니 쓸쓸하네\",\n-        \"누구랑 얘기라도 하고 싶은데\", \"얘기할 사람이 없네\", \"말동무가 없어서 심심해\",\n-    ],\n-    \"medical_lookup\": [\n-        \"타이레놀 먹어도 되나요\", \"이 약 노인이 먹어도 되나\",\n-        \"이 약이랑 저 약 같이 먹어도 되나요\", \"약 같이 먹어도 괜찮은지 봐줘\",\n-        \"혈압약이랑 이거 같이 먹어도 돼?\", \"이 약 먹고 저것도 먹어도 되나\",\n-        \"근처 병원 좀 알려줘\", \"여기서 가까운 병원 어디야\",\n-        \"약국 어디 있어\", \"제일 가까운 약국 알려줘\",\n-        \"동네 병원 좀 찾아줘\", \"병원 위치 좀 알려줄래\",\n-        \"이 약 부작용 있어?\", \"이 약 먹어도 안전한가\",\n-        \"약 처방받은 거 확인 좀 해줘\",\n-    ],\n-}\n+_medical_embeddings = _model.encode(MEDICAL_EXAMPLES, convert_to_tensor=True)\n \n-_category_embeddings = {\n-    cat: _model.encode(examples, convert_to_tensor=True)\n-    for cat, examples in API_EXAMPLES.items()\n-}\n+THRESHOLD = 0.6\n \n-THRESHOLD = 0.6  # 테스트하면서 조정\n-\n-\n-def choose_backend(text: str) -> tuple[str, str | None, float]:\n-    \"\"\"텍스트를 보고 (backend, category, score)를 반환한다.\"\"\"\n-    if any(kw in text for kw in DETERMINISTIC_KEYWORDS):\n-        return \"local\", None, 0.0\n \n+def is_medical_query(text: str) -> bool:\n+    \"\"\"의료(병원/약국/의약품) 관련 질문인지 판단한다.\"\"\"\n     text_emb = _model.encode(text, convert_to_tensor=True)\n-    best_sim = 0.0\n-    for cat, cat_embs in _category_embeddings.items():\n-        max_sim = util.cos_sim(text_emb, cat_embs).max().item()\n-        if max_sim >= THRESHOLD:\n-            return \"api\", cat, max_sim\n-        best_sim = max(best_sim, max_sim)\n-    return \"local\", None, best_sim\n\\ No newline at end of file\n+    max_sim = util.cos_sim(text_emb, _medical_embeddings).max().item()\n+    return max_sim >= THRESHOLD\n\\ No newline at end of file\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/llm/router.py",
+      "old_path": "robot/ai_chat/src/llm/router.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,9 +1,9 @@\n-\"\"\"STT -> 라우팅 -> LLM/API -> TTS 파이프라인.\"\"\"\n+\"\"\"STT -> LLM/API -> TTS 파이프라인 (단일 API LLM 체제).\"\"\"\n \n from src.audio_io.base import AudioInput, AudioOutput\n from src.stt.client import STTClient\n from src.llm.client import LLMClient\n-from src.llm.router import choose_backend\n+from src.llm.router import is_medical_query\n from src.llm.medical_flow import handle_medical_query\n from src.tts.client import TTSClient\n from src.weather.client import WeatherClient, CITY_GRID\n@@ -32,17 +32,9 @@ class ConversationPipeline:\n         text = self.stt.transcribe(audio)\n         print(f\"[STT] 인식된 텍스트: {text}\")\n \n-        backend, category, score = choose_backend(text)\n-        print(f\"[라우팅] backend={backend}, category={category}, score={score:.2f}\")\n-\n-        if backend == \"api\":\n-            if category == \"medical_lookup\":\n-                response = handle_medical_query(text)\n-            else:\n-                # personal_context / emotional_health 전용 핸들러는 아직 미구현.\n-                # 일단 기존 로컬 LLM 호출로 폴백 — 핸들러 생기면 이 분기 교체 필요.\n-                response = self.llm.generate(text, weather_data=None)\n-            print(f\"[API] 응답: {response}\")\n+        if is_medical_query(text):\n+            response = handle_medical_query(text)\n+            print(f\"[의료 API] 응답: {response}\")\n         else:\n             weather_data = None\n             if \"날씨\" in text:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/pipeline.py",
+      "old_path": "robot/ai_chat/src/pipeline.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,4 +1,5 @@\n-\"\"\"STT/TTS 없이 LLM(로컬/API) 응답과 라우팅만 테스트.\"\"\"\n+# robot/ai_chat/tests/test_llm.py\n+\"\"\"STT/TTS 없이 LLM(API) 응답만 테스트.\"\"\"\n \n import sys\n import time\n@@ -7,55 +8,56 @@ from pathlib import Path\n sys.path.insert(0, str(Path(__file__).resolve().parent.parent))\n \n from src.llm.client import LLMClient\n-from src.llm.local_client import LocalLLMClient\n-from src.llm.router import choose_backend\n+from src.llm.router import is_medical_query\n from dotenv import load_dotenv\n load_dotenv()\n \n TEST_QUERIES = [\n-    # 가족/개인 맥락 - 새로 보강한 카테고리의 일반화 테스트 (api 기대)\n+    # 가족/개인 맥락\n     \"손녀딸 요즘 학교생활 잘 하고 있나 모르겠어\",\n     \"우리 며느리가 요즘 힘들어 보이던데\",\n     \"옛날에 우리 애들 키울 때 얘기해줄까\",\n     \"예전 살던 집 마당이 참 좋았는데\",\n     \"우리 강아지 보고 싶네\",\n \n-    # 정서/건강 - 간접 표현 일반화 테스트 (api 기대)\n+    # 정서/건강 - 간접 표현\n     \"요즘 통 입맛이 없네\",\n     \"밤에 자꾸 깨서 힘들어\",\n     \"요새 눈물이 괜히 나더라고\",\n     \"누구랑 얘기라도 하고 싶은데\",\n     \"속이 더부룩하고 안 좋아\",\n \n-    # 통제군: 명확히 local이어야 하는 문장 (회귀 확인용)\n+    # 정형 정보성 질문 (날씨는 pipeline.py에서 별도 처리되므로 여기선 API로 감)\n     \"오늘 날씨 어때\",\n     \"지금 몇 시야\",\n     \"점심 뭐 먹을까?\",\n     \"심심해\",\n \n-    # 여전히 애매할 수 있는 경계 케이스\n-    \"요즘 노래 듣는 게 낙이야\",       # 취미 얘기 - local 쪽으로 남아야 자연스러움\n-    \"예전 얘기 하나 해도 될까\",       # personal_context와 유사하지만 가족 언급 없음\n+    # 의료 관련 - is_medical_query가 True로 잡아야 함\n+    \"타이레놀 먹어도 되나요\",\n+    \"근처 병원 좀 알려줘\",\n ]\n \n-def run_single(label: str, client, text: str):\n+\n+def run_single(client, text: str):\n     start = time.perf_counter()\n     response = client.generate(text)\n     elapsed = time.perf_counter() - start\n-    print(f\"[{label}] ({elapsed:.2f}s) {text} → {response}\")\n+    print(f\"({elapsed:.2f}s) {text} → {response}\")\n \n \n def main():\n     llm_api = LLMClient()\n-    llm_local = LocalLLMClient()\n \n     for text in TEST_QUERIES:\n-        backend, sim = choose_backend(text)\n-        print(f\"\\n--- 입력: '{text}' | 라우팅 판단: {backend} (sim={sim:.2f}) ---\")\n+        medical = is_medical_query(text)\n+        print(f\"\\n--- 입력: '{text}' | medical_lookup 판단: {medical} ---\")\n+\n+        if medical:\n+            print(\"(의료 관련 — medical_flow.handle_medical_query로 처리될 문장, 여기선 스킵)\")\n+            continue\n \n-        # 라우팅 판단과 무관하게 둘 다 호출해서 답변을 나란히 비교\n-        run_single(\"Local\", llm_local, text)\n-        run_single(\"API\", llm_api, text)\n+        run_single(llm_api, text)\n \n \n if __name__ == \"__main__\":\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/tests/test_llm.py",
+      "old_path": "robot/ai_chat/tests/test_llm.py",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "ea0222d9da8baa2b0f67e256a1f62a96b48b66ae",
+  "id": 2094873,
+  "merge_request_id": 910077,
+  "patch_id_sha": "1a6d2ed4be0546b79bc99672a09f1df968d47ca1",
+  "real_size": "7",
+  "start_commit_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d",
+  "state": "collected"
+}

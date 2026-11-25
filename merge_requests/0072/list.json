@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "blocking_discussions_resolved": false,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-27T16:29:05.991+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n* 병원/약국/의약품 공공데이터 API를 조회하여 DB에 조회하고, 필요할 때 DB에서 조회하는 구조를 구현\n\n## :mag: 주요 변경 사항\n\n- \n  * `apis/medical_apis.py`: HIRA 병원정보서비스/약국정보서비스, 식약처 의약품 제품허가정보 API 호출 메서드 구현 (페이징 지원)\n  * `apis/dept_codes.py`: 병원 진료과목 세부코드(46종) 및 사용자 노출용 대분류 매핑 추가\n  * `apis/drug_parser.py`: 의약품 API 응답에서 약 형태(정제/캡슐/주사제 등) 분류 및 용법용량 텍스트 정제 로직 구현\n  * `db/medical_repository.py`: 병원/약국/의약품 DB 조회 함수 구현\n  * `batch/batch_hospital_ingest.py`, `batch/batch_pharmacy_ingest.py`, `batch/batch_medication_ingest.py`: 지역/전체 데이터를 페이지 단위로 조회하여 DB에 저장하는 배치 스크립트 구현 (중복 실행 방지 로직 포함)\n\n## :test_tube: 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [x] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n* `hospitals`/`pharmacies`/`drugs` 테이블 스키마(컬럼명)가 실제 운영 DB 설계와 맞는지 확인 필요\n* 배치 트리거 방식(사용자 지역 정보 입력 시 자동 실행)에 대한 실제 연결 지점 논의 필요\n* 진료과목 대분류(`DEPT_GROUP_MAP`) 그룹핑 기준이 적절한지 검토 필요\n\n## :pencil: 참고 사항\n\n현재 DB는 EC2 서버 접근 제약으로 로컬 PostgreSQL로 테스트했으며, 실제 배포 시 `DATABASE_URL` 환경변수만 교체하면 됩니다.\n\nCloses S15P11E102-124",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 909603,
+  "iid": 72,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "3b95838d83c45db129b3cd3235f9ab9359ff313d",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-27T16:35:33.618+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-27T16:29:15.156+09:00",
+  "project_id": 1373900,
+  "reference": "!72",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!72",
+    "relative": "!72",
+    "short": "!72"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "sha": "baa6af82e4be2fc463594824b92f75a120a50d62",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-124-ai-hira-dur",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "0ba16ddd530be3751725f1a4fd647a1e2592863c",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI] S15P11E102-124 병원/약국/의약품 DB 배치 저장 로직 추가",
+  "updated_at": "2026-07-27T16:35:33.964+09:00",
+  "upvotes": 0,
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/72",
+  "work_in_progress": false
+}

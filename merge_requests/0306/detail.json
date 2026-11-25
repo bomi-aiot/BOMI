@@ -1,0 +1,119 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "411+",
+  "closed_at": "2026-08-12T10:39:20.853+09:00",
+  "closed_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "created_at": "2026-08-10T07:55:05.490+09:00",
+  "description": "ㅣ",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "3ed50007b4cd4056c77534dc72783cf9118fa0dd",
+    "head_sha": "9ed8e1522814430fdbd3c92ab2b3afe343417131",
+    "start_sha": "2634d143247f9a431073004da0a847fce4af28bb"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": true,
+  "head_pipeline": null,
+  "id": 928424,
+  "iid": 306,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": null,
+  "merge_error": null,
+  "merge_status": "cannot_be_merged",
+  "merge_user": null,
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": null,
+  "merged_by": null,
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-10T07:55:06.453+09:00",
+  "project_id": 1373900,
+  "reference": "!306",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!306",
+    "relative": "!306",
+    "short": "!306"
+  },
+  "reviewers": [],
+  "sha": "9ed8e1522814430fdbd3c92ab2b3afe343417131",
+  "should_remove_source_branch": null,
+  "source_branch": "fix/confirmation-requests-visible",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": null,
+  "squash_on_merge": true,
+  "state": "closed",
+  "subscribed": true,
+  "target_branch": "main",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "fix: show confirmation request details",
+  "updated_at": "2026-08-12T10:39:20.828+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/306",
+  "work_in_progress": false
+}

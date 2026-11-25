@@ -1,0 +1,126 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-28T10:37:25.745+09:00",
+  "description": "## :pushpin: 작업 내용\n\n- YDLIDAR X4-PRO를 ROS 2 Humble 환경에 연동했습니다.\n- LiDAR 드라이버와 정적 TF를 함께 실행할 수 있는 `bomi_lidar` 패키지를 구성했습니다.\n- `/scan` 거리 데이터를 RViz에서 확인할 수 있는 실행 환경을 구성했습니다.\n- Lidar 테스트 방법은 https://app.notion.com/p/YDLIDAR-X4-PRO-3ab7b8739cc680b1ab35f1f49099382c?source=copy_link 에 적었습니다.\n\n## :mag: 주요 변경 사항\n\n- X4-PRO 전용 ROS 2 파라미터 파일 추가\n- YDLIDAR 드라이버 실행 launch 파일 추가\n- `base_link → laser_frame` 정적 TF 구성\n- LiDAR 및 TF 통합 실행 명령 추가\n- RViz LiDAR 시각화 설정 구성\n- 외부 YDLIDAR 드라이버 디렉터리 Git 추적 제외\n\n## :test_tube: 테스트 내용\n\n- [x] `bomi_lidar` 패키지 빌드 성공\n- [x] `ros2 launch bomi_lidar x4_pro.launch.py` 실행 확인\n- [x] `/scan` 토픽 수신 확인\n- [x] `/scan` 메시지 타입 `sensor_msgs/msg/LaserScan` 확인\n- [x] 약 11Hz의 스캔 데이터 발행 확인\n- [x] RViz에서 주변 물체 거리 데이터 시각화 확인\n- [ ] Jetson Orin Nano 실제 환경 테스트\n\n## :camera: 스크린샷\n\n- ![image.png](/uploads/8c7fa394638d5089537d66b8d8679086/image.png){width=\"360\" height=\"243\"}\n\n## :white_check_mark: 리뷰 요청 사항\n\n- X4-PRO 파라미터 설정이 장비 사양에 적절한지 확인 부탁드립니다.\n- launch 파일의 LiDAR 드라이버 및 정적 TF 실행 구성을 확인 부탁드립니다.\n- `base_link → laser_frame`의 현재 위치값은 임시값이므로 실제 장착 후 조정이 필요합니다.\n\n## :pencil: 참고 사항\n\n- `ydlidar_ros2_driver`는 외부 저장소이므로 Git에 포함하지 않고 팀원별로 직접 설치합니다.\n- WSL2에서는 `usbipd-win`을 이용해 LiDAR USB 장치를 연결해야 합니다.\n- WSL2의 그래픽 호환 문제로 RViz 실행 시 소프트웨어 렌더링 옵션을 사용할 수 있습니다.\n- 실제 로봇 장착 위치와 높이를 확정한 후 정적 TF 좌표를 수정해야 합니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 910056,
+  "iid": 76,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::chore",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "6e963d359cf5d534dc5e9482af96c75fd0d46563",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-28T15:10:25.784+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-28T10:37:26.738+09:00",
+  "project_id": 1373900,
+  "reference": "!76",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!76",
+    "relative": "!76",
+    "short": "!76"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "ff269bbdeafc84c62cd4ecbeb0d9f970466975dd",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-144-ydlidar-x4-pro",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "eb4bd77b7470fbfb9a1c84b44969149e199d0418",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 6,
+    "count": 7
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "ROBOT S15P11E102-144 YDLIDAR X4-PRO 연동 및 거리 데이터 시각화",
+  "updated_at": "2026-07-28T15:10:26.100+09:00",
+  "upvotes": 0,
+  "user_notes_count": 4,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/76",
+  "work_in_progress": false
+}

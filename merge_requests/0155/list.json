@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-03T11:09:08.904+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n`bomi_navigation_sim.launch.py` 하나로 Gazebo + 저장 지도 + AMCL + Nav2 + RViz를 실행하고, RViz `2D Goal Pose` 또는 `/navigate_to_pose` action으로 목표까지 주행합니다.\n\n- 통합 launch 신규 작성, 초기 위치 `/initialpose` 자동 전달\n- Gazebo 기본 headless, RViz 5 FPS 저부하 설정\n- 테스트 월드에 6 m x 6 m 경계 벽 추가 (AMCL이 위치를 구분하도록)\n- 정상 LiDAR로 지도 재생성 (119x119, 0.05 m)\n\n#### 실행방법\n\n1. 빌드 (처음 한 번, 또는 코드 수정 후)\n\n```\ncd /mnt/c/ssafy/S15P11E102/robot/ros2_ws \n```\n\n```\nsource /opt/ros/humble/setup.bash \n```\n\n```\ncolcon build --symlink-install\n```\n\n2. 실행\n\n```\ncd /mnt/c/ssafy/S15P11E102/robot/ros2_ws \nsource /opt/ros/humble/setup.bash \nsource install/setup.bash \nros2 launch core bomi_navigation_sim.launch.py\n```\n\n## :mag: 주요 변경 사항\n\n- 통합 launch 신규 작성 (bomi_navigation_sim.launch.py) — Gazebo + 저장 지도 + AMCL + Nav2 + RViz를 한 번에 실행, /initialpose 자동 전달\n- 저부하 RViz 설정 추가 (bomi_navigation.rviz) — 5 FPS, 지도·AMCL 입자·전역 경로·footprint만 표시\n- 구동륜 회전축 수정 (model.sdf) — expressed_in=\"**model**\"로 명시, 전진 명령에 후진하던 문제 해결\n- 전복 방지 (model.sdf) — front_caster 추가, 캐스터 마찰 0 / 구동륜 1.0, 관성 이론값 정정, 무게중심 0.04 m 하향\n- 목표 반경 정합성 수정 (nav2_safe_params.yaml) — DWB FollowPath.xy_goal_tolerance 0.25 → 0.10, 로컬 코스트맵 static_layer 추가\n- 스폰 높이 조정 (bomi_sim.launch.py) — 0.2 → 0.01 m, 낙하 충격 제거\n- 테스트 월드에 6 m × 6 m 경계 벽 추가 — AMCL이 위치를 구분할 수 있도록\n- 지도 재생성 (bomi_test_map.\\*) — 정상 LiDAR로 다시 생성 (119×119, 0.05 m)\n- 회귀 테스트 추가 — 모델 물리 조건 6개 검증(test_robot_model_stability.py), 목표 반경 정합성·static_layer 검증\n\n## :test_tube: 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [x] 자동 테스트\n- [x] 수동 시나리오\n\n## :camera: 스크린샷\n\n![image.png](/uploads/f232b9ec5e617b2523ee38ae6c8ac430/image.png){width=900 height=529}\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 파라미터 파일이 TurtleBot3 순찰과 공유됩니다. nav2_safe_params.yaml을 BOMI에 맞게 조정했는데, nav2_patrol_sim.launch.py(TurtleBot3 순찰)도 이 파일을 씁니다. 목표 판정 반경이 0.25 → 0.10으로 좁아져서 순찰이 더 정확히 멈춰야 합니다. TurtleBot3 순찰은 실제로 돌려보지 못했습니다 (Gazebo Classic 필요). 파일을 BOMI 전용으로 분리할지 의견 있으시면 주세요.\n- 로봇 무게중심·관성 값은 시뮬레이션이 안 넘어지도록 정한 값이고, 실측값이 아닙니다. 실제 차체를 측정해야 합니다.\n- 캐스터 이름이 바뀌었습니다. caster → rear_caster, 그리고 front_caster 추가. model.sdf 안에서만 쓰이는 걸 확인했는데, 다른 브랜치에서 쓰고 있으면 알려주세요.\n- 지도 파일 용량이 100 KB → 14 KB로 줄었습니다. 이전 지도는 LiDAR가 고장난 상태(모든 거리를 0.12 m로 반환)에서 만들어져 실제 벽 위치와 달랐습니다. 새로 만든 지도는 벽과 상자 위치가 맞습니다.\n- Gazebo 화면을 띄우는 옵션(headless:=False)과 다른 지도를 쓰는 옵션(map:=)은 실행해보지 않았습니다.\n\n## :pencil: 참고 사항\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\nCloses S15P11E102-228",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 918649,
+  "iid": 155,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "6b0471d6360f2898827c78efd47815a3663b31ed",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-03T11:55:07.425+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-03T11:09:10.569+09:00",
+  "project_id": 1373900,
+  "reference": "!155",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!155",
+    "relative": "!155",
+    "short": "!155"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "sha": "b2c6b8237907437435987a3d4cae3fbbffd1de89",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-228-bomi-amcl-nav2-integration",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "d561ef63d11c199908aeb1df8b8baef95e399d40",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT] (ROS2) S15P11E102-228 BOMI Gazebo 저장 지도 기반 AMCL·Nav2 통합",
+  "updated_at": "2026-08-03T11:55:07.667+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/155",
+  "work_in_progress": false
+}

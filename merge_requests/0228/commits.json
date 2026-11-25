@@ -1,0 +1,173 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T03:38:43.000+09:00",
+    "committed_date": "2026-08-06T03:38:43.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T03:38:43.000+09:00",
+    "extended_trailers": {},
+    "id": "73c704a8b5c3be8c36170c5e2f00d511a4433003",
+    "message": "[BE](docs) 전체 무료 회귀 통과 결과 확정\n",
+    "parent_ids": [
+      "04f0afe862694956c53ad15e74785bc2bfd871ab"
+    ],
+    "short_id": "73c704a8",
+    "title": "[BE](docs) 전체 무료 회귀 통과 결과 확정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/73c704a8b5c3be8c36170c5e2f00d511a4433003"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T03:38:12.000+09:00",
+    "committed_date": "2026-08-06T03:38:12.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T03:38:12.000+09:00",
+    "extended_trailers": {},
+    "id": "04f0afe862694956c53ad15e74785bc2bfd871ab",
+    "message": "[BE](test) 현관 점유 bulk 갱신을 새 문맥에서 검증\n",
+    "parent_ids": [
+      "d2601ad2b9cf7dab28a78a7d1014be0d52ec36ea"
+    ],
+    "short_id": "04f0afe8",
+    "title": "[BE](test) 현관 점유 bulk 갱신을 새 문맥에서 검증",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/04f0afe862694956c53ad15e74785bc2bfd871ab"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T03:27:04.000+09:00",
+    "committed_date": "2026-08-06T03:27:04.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T03:27:04.000+09:00",
+    "extended_trailers": {},
+    "id": "d2601ad2b9cf7dab28a78a7d1014be0d52ec36ea",
+    "message": "[BE](docs) 실제 Qdrant·교차 E2E 근거 반영\n",
+    "parent_ids": [
+      "9084342ed310c10e15cf78eb5d977df7eabc07b8"
+    ],
+    "short_id": "d2601ad2",
+    "title": "[BE](docs) 실제 Qdrant·교차 E2E 근거 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d2601ad2b9cf7dab28a78a7d1014be0d52ec36ea"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T03:12:00.000+09:00",
+    "committed_date": "2026-08-06T03:12:00.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T03:12:00.000+09:00",
+    "extended_trailers": {},
+    "id": "9084342ed310c10e15cf78eb5d977df7eabc07b8",
+    "message": "[BE](test) AI부터 Qdrant 재색인까지 교차 E2E 고정\n",
+    "parent_ids": [
+      "a135a22efa6a4a351f4e0b5ba3ff56a9228276c0"
+    ],
+    "short_id": "9084342e",
+    "title": "[BE](test) AI부터 Qdrant 재색인까지 교차 E2E 고정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9084342ed310c10e15cf78eb5d977df7eabc07b8"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T02:34:50.000+09:00",
+    "committed_date": "2026-08-06T02:51:13.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T02:51:13.000+09:00",
+    "extended_trailers": {},
+    "id": "a135a22efa6a4a351f4e0b5ba3ff56a9228276c0",
+    "message": "[BE](docs) LangGraph·RAG 런타임 감사를 기록\n",
+    "parent_ids": [
+      "b49357a8a8317b7a17b95aa0ab8882816db97a3b"
+    ],
+    "short_id": "a135a22e",
+    "title": "[BE](docs) LangGraph·RAG 런타임 감사를 기록",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a135a22efa6a4a351f4e0b5ba3ff56a9228276c0"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T02:34:41.000+09:00",
+    "committed_date": "2026-08-06T02:34:41.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T02:34:41.000+09:00",
+    "extended_trailers": {},
+    "id": "b49357a8a8317b7a17b95aa0ab8882816db97a3b",
+    "message": "[BE](ops) RAG 활성화·복구 절차를 고정\n",
+    "parent_ids": [
+      "69d6c30cca012e3366a68a8fd7ae616e865ee21a"
+    ],
+    "short_id": "b49357a8",
+    "title": "[BE](ops) RAG 활성화·복구 절차를 고정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b49357a8a8317b7a17b95aa0ab8882816db97a3b"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T02:03:17.000+09:00",
+    "committed_date": "2026-08-06T02:03:17.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T02:03:17.000+09:00",
+    "extended_trailers": {},
+    "id": "69d6c30cca012e3366a68a8fd7ae616e865ee21a",
+    "message": "[BE](obs) RAG 검색·임베딩 상태를 계측\n",
+    "parent_ids": [
+      "b499db8dc515bd09e1ce6a62d0027539d352ef87"
+    ],
+    "short_id": "69d6c30c",
+    "title": "[BE](obs) RAG 검색·임베딩 상태를 계측",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/69d6c30cca012e3366a68a8fd7ae616e865ee21a"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T01:46:41.000+09:00",
+    "committed_date": "2026-08-06T01:46:41.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T01:46:41.000+09:00",
+    "extended_trailers": {},
+    "id": "b499db8dc515bd09e1ce6a62d0027539d352ef87",
+    "message": "[BE](rag) 요청별 검색 상태와 복지 문서 근거를 연결\n",
+    "parent_ids": [
+      "ab343cc2343916b9dfbc5fff3efe05267ee95858"
+    ],
+    "short_id": "b499db8d",
+    "title": "[BE](rag) 요청별 검색 상태와 복지 문서 근거를 연결",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b499db8dc515bd09e1ce6a62d0027539d352ef87"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-06T01:29:46.000+09:00",
+    "committed_date": "2026-08-06T01:29:46.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-06T01:29:46.000+09:00",
+    "extended_trailers": {},
+    "id": "ab343cc2343916b9dfbc5fff3efe05267ee95858",
+    "message": "[BE](rag) Qdrant 저장 결과와 임베딩 상태를 정합화\n",
+    "parent_ids": [
+      "4d548730fd2953a2d94b7bdf89b9a5838491d175"
+    ],
+    "short_id": "ab343cc2",
+    "title": "[BE](rag) Qdrant 저장 결과와 임베딩 상태를 정합화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ab343cc2343916b9dfbc5fff3efe05267ee95858"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-27T09:34:28.000+09:00",
+    "committed_date": "2026-07-27T09:34:28.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-27T09:34:28.000+09:00",
+    "extended_trailers": {},
+    "id": "53a758947f1574902fab6e8f9d5dc1662ace307f",
+    "message": "docs(ai) : [S15P11E102-121] 사용자 위치값 검증 책임 명확화\n",
+    "parent_ids": [
+      "1e88aec63cfd2101b5717dc94ad1244cfcdfa6ef"
+    ],
+    "short_id": "53a75894",
+    "title": "docs(ai) : [S15P11E102-121] 사용자 위치값 검증 책임 명확화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/53a758947f1574902fab6e8f9d5dc1662ace307f"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-26T20:06:59.000+09:00",
+    "committed_date": "2026-07-26T20:06:59.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-26T20:06:59.000+09:00",
+    "extended_trailers": {},
+    "id": "1e88aec63cfd2101b5717dc94ad1244cfcdfa6ef",
+    "message": "feat(ai): [S15P11E102-121] 사용자 위치 계산 및 비전 결과 생성\n",
+    "parent_ids": [
+      "89e98cfe1e488ff3bb0746a63266f324a23adc82"
+    ],
+    "short_id": "1e88aec6",
+    "title": "feat(ai): [S15P11E102-121] 사용자 위치 계산 및 비전 결과 생성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1e88aec63cfd2101b5717dc94ad1244cfcdfa6ef"
+  }
+]

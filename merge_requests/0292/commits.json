@@ -1,0 +1,97 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-09T14:32:29.000+09:00",
+    "committed_date": "2026-08-09T14:32:29.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-09T14:32:29.000+09:00",
+    "extended_trailers": {},
+    "id": "2519644888a0a194e2bdd1a03e428ac84aa27cc8",
+    "message": "[ROBOT] S15P11E102-384 Nav2 준비 확인이 inactive 를 active 로 오판하던 문제\n",
+    "parent_ids": [
+      "e80359f07badb9246d709f4b4da79594a5d09a47"
+    ],
+    "short_id": "25196448",
+    "title": "[ROBOT] S15P11E102-384 Nav2 준비 확인이 inactive 를 active 로 오판하던 문제",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2519644888a0a194e2bdd1a03e428ac84aa27cc8"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-09T14:32:22.000+09:00",
+    "committed_date": "2026-08-09T14:32:22.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-09T14:32:22.000+09:00",
+    "extended_trailers": {},
+    "id": "e80359f07badb9246d709f4b4da79594a5d09a47",
+    "message": "[ROBOT] S15P11E102-384 미지영역 통행 설정 되돌림 — 원인은 지도가 아니라 위치추정\n",
+    "parent_ids": [
+      "29806992976cfc50df16f0d864e07578d9bbd76f"
+    ],
+    "short_id": "e80359f0",
+    "title": "[ROBOT] S15P11E102-384 미지영역 통행 설정 되돌림 — 원인은 지도가 아니라 위치추정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e80359f07badb9246d709f4b4da79594a5d09a47"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-09T13:31:56.000+09:00",
+    "committed_date": "2026-08-09T13:31:56.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-09T13:31:56.000+09:00",
+    "extended_trailers": {},
+    "id": "29806992976cfc50df16f0d864e07578d9bbd76f",
+    "message": "[ROBOT] S15P11E102-384 ai_vision CPU 코어 고정·torch 라이브러리 경로 영구화\n",
+    "parent_ids": [
+      "fc800b092ed2a366a3ac509da643ea14ee8eb754"
+    ],
+    "short_id": "29806992",
+    "title": "[ROBOT] S15P11E102-384 ai_vision CPU 코어 고정·torch 라이브러리 경로 영구화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/29806992976cfc50df16f0d864e07578d9bbd76f"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-09T13:06:36.000+09:00",
+    "committed_date": "2026-08-09T13:06:36.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-09T13:06:36.000+09:00",
+    "extended_trailers": {},
+    "id": "fc800b092ed2a366a3ac509da643ea14ee8eb754",
+    "message": "[ROBOT] S15P11E102-384 복귀 주행 실패 수정 — BackUp 복구·failure_tolerance·미지영역 통행\n",
+    "parent_ids": [
+      "42e197c3ab21fc32aea841904d48ecb68b22fa6f"
+    ],
+    "short_id": "fc800b09",
+    "title": "[ROBOT] S15P11E102-384 복귀 주행 실패 수정 — BackUp 복구·failure_tolerance·미지영역 통행",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fc800b092ed2a366a3ac509da643ea14ee8eb754"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-09T11:28:44.000+09:00",
+    "committed_date": "2026-08-09T11:28:44.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-09T11:28:44.000+09:00",
+    "extended_trailers": {},
+    "id": "42e197c3ab21fc32aea841904d48ecb68b22fa6f",
+    "message": "fix(ai): [S15P11E102-384] 화자 방향 NaN 을 실패로 처리해 로그를 도배하던 문제\n",
+    "parent_ids": [
+      "90d39de26a2d4cf5ce759c3568ebd22771d668c7"
+    ],
+    "short_id": "42e197c3",
+    "title": "fix(ai): [S15P11E102-384] 화자 방향 NaN 을 실패로 처리해 로그를 도배하던 문제",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/42e197c3ab21fc32aea841904d48ecb68b22fa6f"
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "base_commit_sha": "52945224e0be4c6f511c42d2be7b066a85fe021d",
+  "commits": [
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-03T12:30:40.000+09:00",
+      "committed_date": "2026-08-03T12:30:40.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-03T12:30:40.000+09:00",
+      "extended_trailers": {},
+      "id": "45b601053cd790194ac85b1d175da65a5fe47ee4",
+      "message": "Merge branch 'S15P11E102-231-be-nginx-리로드' into 'be-develop'\n\n[BE](infra) 백엔드 배포 후 Nginx 리로드 — conf.d 변경이 반영되지 않던 문제\n\nSee merge request s15-webmobile3-sub1/S15P11E102!158",
+      "parent_ids": [
+        "52945224e0be4c6f511c42d2be7b066a85fe021d",
+        "26f93971cb4c8a7066c087b1d08e80004450da55"
+      ],
+      "short_id": "45b60105",
+      "title": "Merge branch 'S15P11E102-231-be-nginx-리로드' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/45b601053cd790194ac85b1d175da65a5fe47ee4"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-03T12:30:40.000+09:00",
+      "committed_date": "2026-08-03T12:30:40.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-03T12:30:40.000+09:00",
+      "extended_trailers": {},
+      "id": "26f93971cb4c8a7066c087b1d08e80004450da55",
+      "message": "[BE](infra) 백엔드 배포 후 Nginx 리로드 — conf.d 변경이 반영되지 않던 문제\n",
+      "parent_ids": [
+        "52945224e0be4c6f511c42d2be7b066a85fe021d"
+      ],
+      "short_id": "26f93971",
+      "title": "[BE](infra) 백엔드 배포 후 Nginx 리로드 — conf.d 변경이 반영되지 않던 문제",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/26f93971cb4c8a7066c087b1d08e80004450da55"
+    }
+  ],
+  "created_at": "2026-08-03T12:32:01.461+09:00",
+  "diffs": [
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -20,6 +20,10 @@ verify_container_health bomi-postgres\n # healthy 가 되지 않았다\"로만 실패하고, 원인이 색인 서버라는 사실이 로그에 없다.\n verify_container_health bomi-qdrant\n verify_container_health bomi-backend\n+# 공용 Nginx 가 마운트하는 conf.d 는 이 워크스페이스의 것이다(compose.prod.yml).\n+# 방금 checkout 으로 파일이 바뀌었을 수 있으니 여기서 반영한다. Frontend 배포에는\n+# 넣지 않는다 — nginx 는 fe 워크스페이스를 마운트하지 않으므로 리로드할 이유가 없다.\n+reload_nginx_config\n curl --fail --silent --show-error --retry 5 --retry-delay 2 \\\n   \"https://$BOMI_DOMAIN/api/health\" >/dev/null\n deploy_log \"Backend deployment completed successfully: $GIT_SHA\"\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-backend.sh",
+      "old_path": "scripts/deploy/deploy-backend.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -109,3 +109,36 @@ verify_container_health() {\n   health=\"$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' \"$container\")\"\n   [[ \"$health\" == healthy ]] || deploy_fail \"$container is not healthy (state: $health)\"\n }\n+\n+# 공용 Nginx 에 새 설정을 적용한다.\n+#\n+# 왜 필요한가\n+#   nginx 설정은 이미지에 굽지 않고 이 저장소의 infra/nginx/conf.d 를 그대로\n+#   마운트한다(compose.prod.yml). 그래서 배포 때 checkout 만으로 파일은 새것이\n+#   되지만, 실행 중인 nginx 는 시작 시점에 읽은 설정을 계속 쓴다.\n+#\n+#   이게 없으면 무엇이 조용히 깨지는가\n+#   허용 경로를 추가해도 반영되지 않고, 그 경로 요청은 fallback 인 프론트엔드로\n+#   넘어가 200 + SPA HTML 을 돌려준다. 상태 코드만 보면 정상처럼 보여서\n+#   \"배포됐다\"고 오판하기 쉽다. 실제로 그렇게 한 번 놓쳤다.\n+#\n+# 컨테이너를 재생성하지 않는 이유\n+#   reload 는 무중단이고 설정이 잘못돼도 기존 프로세스가 그대로 살아 있다.\n+#   --force-recreate 는 짧게라도 502 를 만든다.\n+reload_nginx_config() {\n+  local container=\"${1:-bomi-nginx}\" running\n+\n+  running=\"$(docker inspect --format '{{.State.Running}}' \"$container\" 2>/dev/null || true)\"\n+  if [[ \"$running\" != true ]]; then\n+    deploy_log \"$container is not running; skipping nginx reload\"\n+    return 0\n+  fi\n+\n+  # 검증을 먼저 한다. 잘못된 설정으로 reload 하면 nginx 는 살아남지만 새 설정이\n+  # 적용되지 않은 채 배포가 성공으로 끝나 버린다.\n+  docker exec \"$container\" nginx -t \\\n+    || deploy_fail \"$container has an invalid configuration; not reloading\"\n+  docker exec \"$container\" nginx -s reload \\\n+    || deploy_fail \"$container failed to reload its configuration\"\n+  deploy_log \"$container reloaded its configuration\"\n+}\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-common.sh",
+      "old_path": "scripts/deploy/deploy-common.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "45b601053cd790194ac85b1d175da65a5fe47ee4",
+  "id": 2120119,
+  "merge_request_id": 918815,
+  "patch_id_sha": "df1bcc25fe60b59c6233b382393d3cad3560de11",
+  "real_size": "2",
+  "start_commit_sha": "18fecb2ec15aadcc6e75a530cd78944e0ab8a6ef",
+  "state": "collected"
+}

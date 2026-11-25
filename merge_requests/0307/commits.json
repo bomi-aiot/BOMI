@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T07:56:59.000+09:00",
+    "committed_date": "2026-08-10T07:57:59.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T07:57:59.000+09:00",
+    "extended_trailers": {},
+    "id": "9b044c1a1b77f44f9ae4b4908a380f4400d4287d",
+    "message": "fix: compact confirmation request card\n",
+    "parent_ids": [
+      "825afdc4f9acb080d71312ac9ac476ca929f02c2"
+    ],
+    "short_id": "9b044c1a",
+    "title": "fix: compact confirmation request card",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9b044c1a1b77f44f9ae4b4908a380f4400d4287d"
+  }
+]

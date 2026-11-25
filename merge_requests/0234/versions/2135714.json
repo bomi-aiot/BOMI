@@ -1,0 +1,33 @@
+{
+  "base_commit_sha": "4d548730fd2953a2d94b7bdf89b9a5838491d175",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-06T08:47:52.000+09:00",
+      "committed_date": "2026-08-06T08:47:52.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-06T08:47:52.000+09:00",
+      "extended_trailers": {},
+      "id": "c79a9b5458c3c25868019f803d86706f25e5d5d3",
+      "message": "feat: S15P11E102-337 로봇 안전 복구와 시나리오 시작 정책 추가\n",
+      "parent_ids": [
+        "4d548730fd2953a2d94b7bdf89b9a5838491d175"
+      ],
+      "short_id": "c79a9b54",
+      "title": "feat: S15P11E102-337 로봇 안전 복구와 시나리오 시작 정책 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c79a9b5458c3c25868019f803d86706f25e5d5d3"
+    }
+  ],
+  "created_at": "2026-08-06T08:49:09.875+09:00",
+  "diffs": [],
+  "head_commit_sha": "c79a9b5458c3c25868019f803d86706f25e5d5d3",
+  "id": 2135714,
+  "merge_request_id": 924048,
+  "patch_id_sha": "8d176a960ece15a2bcb3372ba33c5a609bc665c9",
+  "real_size": "54",
+  "start_commit_sha": "39fd56d5dcdde5c655b49d54b02a767ed200890b",
+  "state": "without_files"
+}

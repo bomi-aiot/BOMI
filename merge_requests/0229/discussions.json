@@ -1,0 +1,142 @@
+[
+  {
+    "id": "5f44b9755241e64a603f81eff8ee9657ec699777",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:32:21.256+09:00",
+        "id": 2729930,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 924023,
+        "noteable_iid": 229,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:32:21.265+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e7ac1a16ab68c5e528f54300f7ec006cb8447bb8",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 5 commits\n\n<ul><li>4d86b71b...d3c38e91 - 4 commits from branch <code>ai-develop</code></li><li>6269f10e - Merge origin/ai-develop into ai/natural-conversation-wip — MR 229 충돌 해결</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/229/diffs?diff_id=2135638&start_sha=4d86b71bb1f630e26ddbfac15310217cedc50845)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:40:21.726+09:00",
+        "id": 2729934,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 924023,
+        "noteable_iid": 229,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:40:21.729+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d438a4ee2fa62067dc29c2017aa662bdc1c017d8",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit f1c1e7c75b2dcd6412f8daec801d982f4c7e4e0d",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:41:35.067+09:00",
+        "id": 2729935,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 924023,
+        "noteable_iid": 229,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:41:35.075+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ec7415a437d883fd1563497c917f240b25c95f6d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "<p>changed title from <code class=\"idiff\">[AI](chat) 자연스러운 대화 <span class=\"idiff left right deletion\">1단계 — 세션 상태 명시화·바지인 상태 수명·나머지 재큐 배선</span></code> to <code class=\"idiff\">[AI](chat) 자연스러운 대화 <span class=\"idiff left right addition\">- 5단계</span></code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:42:36.594+09:00",
+        "id": 2729936,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 924023,
+        "noteable_iid": 229,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:42:36.598+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

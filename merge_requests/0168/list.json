@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T11:07:38.258+09:00",
+  "description": "## **📌 작업 내용**\n\n토큰 한도로 작업을 다른 계정에 인계하기 직전에, **저장소가 스스로를 정확히 설명하는지** 점검했습니다. 두 가지가 걸렸고, 작업 중 세 번째가 드러났습니다.\n\n**하나. 규칙의 사본이 이 머신 하나뿐이었습니다.** `CLAUDE.md §25~§29`(작업 규칙)는 `.claude/skills/` 9개와 `.claude/hooks/` 2개를 표로 명시해 가리킵니다. 그런데 그 대상이 전부 untracked 였고, §25\\~§29 자체도 커밋되지 않은 132줄이었습니다. 개인 메모리에 있던 규칙 네 개를 이번에 저장소를 가리키는 포인터로 바꿨기 때문에, **작업 트리가 사라지면 되살릴 근거가 없는 상태**였습니다.\n\n**둘. `PROGRESS.md` 가 사실이 아닌 것을 적고 있었습니다.** 08-02 이후 커밋 다섯 개가 이 문서를 갱신하지 않고 들어갔습니다. `CLAUDE.md §22a·§26` 이 \"같은 푸시에 갱신한다\"를 완료 조건으로 못박아 둔 것을 다섯 번 연속 빠뜨린 것입니다. 그 결과 §1 표가 233 을 **\"미실시\"** 로 적고 있었는데, 실제로는 실기를 착수해 여섯 건을 찾아 고친 뒤였습니다.\n\n인계받는 세션은 `READING-ORDER.md` 가 시키는 대로 `PROGRESS.md` 를 읽고 거기서 \"233 미실시\"를 사실로 믿습니다. **문서가 없으면 물어보지만, 틀린 문서는 확신을 줍니다.** 이 팀은 230·218·정서 핸들러를 미머지로 착각해 세션 하나와 253 구현 하나를 버린 적이 있습니다. 같은 종류의 사고이고, 다른 점은 이번에 알아챌 사람이 **문서만 읽고 들어오는 새 에이전트**라는 것뿐입니다.\n\n**셋. 작업 중 `ai-develop` 이 빨간 것을 발견했습니다.** 아래 「테스트 내용」과 「참고 사항」에 적었습니다. 이 MR 의 원인이 아니며 `S15P11E102-299` 로 분리했습니다.\n\n## **🔍 주요 변경 사항**\n\n### **S15P11E102-296 — 작업 규칙 자동화 커밋 (`2774237`)**\n\n| **파일** | **변경** | **이유** |\n|--------|--------|--------|\n| `.claude/skills/` 9개, `.claude/hooks/` 2개, `settings.json` | tracked 로 전환 | 문서가 가리키는 대상을 실재하게 만듭니다 |\n| `CLAUDE.md` §25\\~§29 | 커밋 (내용 변경 없음) | 워킹트리에만 있던 132줄입니다 |\n| `.gitignore` | `.claude/settings.local.json` 명시 | 지금까지 **개인 전역 ignore에만** 의존했습니다. 그 설정이 없는 팀원이 `git add .claude` 를 하면 남의 로컬 권한 목록이 조용히 커밋됩니다 |\n| ★ `.gitattributes` (신규) | `*.sh` 를 `eol=lf` 로 고정 | `core.autocrlf=true` 라서 그냥 커밋하면 체크아웃 때 훅이 CRLF 가 됩니다. **젯슨(리눅스)에서 줄 끝의 `\\r` 때문에 죽습니다** |\n| ★ 훅 2개 | `update-index --chmod=+x` 로 `100755` 강제 | `core.fileMode=false` 라서 그냥 add 하면 `100644` 로 들어갑니다 |\n\n★ 는 티켓에 없던 항목이며 작업 중 발견해 함께 고쳤습니다. `.claude/` 전체를 무시하지는 않았습니다 — `skills/` 와 `hooks/` 는 공유 대상입니다.\n\n### **S15P11E102-297 — 인계 전 문서 정합 (`6695d47`)**\n\n| **파일** | **변경** |\n|--------|--------|\n| `docs/carebot/PROGRESS.md` §1 | 233 을 **\"부분 실시(준비단계만, A\\~G 미완)\"** 로, 263 을 **`ai-develop`(머지됨)** 으로, 212 를 **\"푸시됨, 미머지\"** 로 정정하고 296·297 행을 추가했습니다 |\n| `docs/carebot/PROGRESS.md` §1 | 자동 검증 현황을 **브랜치별 표**로 바꿨습니다. 「434건 통과」라는 단일 숫자로는 지금 상태를 적을 수 없습니다 |\n| `docs/carebot/PROGRESS.md` **§2.0 (신설)** | `ai-develop` 테스트 파손을 최상위 위험으로 기록했습니다 → `S15P11E102-299` |\n| `docs/carebot/PROGRESS.md` §2.1 | 제목을 \"한 번도 돌려본 적이 없습니다\" → \"아직 끝까지 돌려보지 못했습니다\"로 바꾸고, **발견 6건**과 **남은 범위**를 표로 적었습니다 |\n| `docs/carebot/PROGRESS.md` 머리 | 갱신 시점을 08-04 로 바꾸고, **이 문서가 한 번 거짓말을 했다는 사실 자체**를 남겼습니다 |\n| `HANDOFF.md` | 맨 위에 경고 블록을 넣고, \"첫 세션에서 이 문서를 먼저 읽게 한다\" 지시에 취소선을 그었습니다 |\n\n`HANDOFF.md` 를 지우지는 않았습니다. §2 의 경로 정정(zip 의 `ai_chat/` 대 실제 `robot/ai_chat/`)처럼 다른 곳에 남아 있지 않은 기록이 있습니다.\n\n`PROGRESS.md` 는 `S15P11E102-218`(Qdrant)과 충돌했고, 218 의 내용을 살리는 방향으로 해결했습니다. 218 이 최신인 행(218·230)은 그대로 두고, 212·233·263 행만 정정했습니다.\n\n## **🧪 테스트 내용**\n\n**이 MR 은 파이썬을 한 줄도 바꾸지 않았습니다.** `git diff origin/ai-develop..HEAD --name-only | grep '\\.py$'` 의 출력이 비어 있습니다.\n\n| **항목** | **명령** | **결과** |\n|--------|--------|--------|\n| lint | `ruff check src tests` | ✅ `All checks passed!` |\n| 테스트 수집 | `pytest --collect-only` | ✅ `454 tests collected in 0.45s` |\n| **전체 테스트** | `pytest -q -m \"not integration and not manual\"` | 🔴 **완주하지 못합니다 (아래 참고)** |\n| 훅 실행 비트 | `git ls-files --stage .claude/hooks` | ✅ `100755` 2건 |\n| 훅 줄바꿈 | `git ls-files --eol .claude/hooks` | ✅ `i/lf w/lf attr/text eol=lf` 2건 |\n| 개인 설정 제외 | `git diff --cached --name-only \\| grep settings.local` | ✅ 출력 없음 |\n| 게이트 base 해석 | 브랜치명에서 라인 도출 | ✅ `derived line = [ai]` → `origin/ai-develop` 로 해석 |\n\n**전체 테스트가 초록이 아닌 이유는 이 MR 이 아닙니다.** `S15P11E102-222` 가 `ai-develop` 에 머지된 뒤 생긴 상태입니다.\n\n`tests/test_pipeline.py  ->  13 failed, 6 passed, 1 deselected in 2.73stests/test_pipeline.py::test_loop_stops_cleanly_on_keyboard_interrupt  ->  무한 대기TypeError: SequenceAudioInput.capture() got an unexpected keyword argument 'onset_timeout_seconds'`\n\n같은 명령이 222 이전 브랜치(`S15P11E102-233-ai-실기-점검`)에서는 `504 passed in 11.49s` 입니다. `S15P11E102-299` 로 등록했습니다.\n\n## **📷 스크린샷**\n\n문서·설정 변경으로 화면 변경이 없습니다.\n\n## **✅ 리뷰 요청 사항**\n\n세 곳만 봐 주시면 됩니다.\n\n1. **`.gitignore` 의 `.claude/settings.local.json` 한 줄입니다.** 이 줄이 없으면 팀원이 자기 로컬 권한 목록을 커밋하게 됩니다. `.claude/` 전체를 무시하는 방향이 아닌 것이 맞는지 확인 부탁드립니다 — `skills/` 와 `hooks/` 는 공유되어야 합니다.\n2. **`PROGRESS.md` §2.1 의 \"부분 실시\" 표현입니다.** \"실기 완료\"로 적으면 반대 방향의 같은 거짓말이 되고, \"미실시\"로 두면 이미 고친 6건이 사라집니다. 233 을 직접 돌려보신 관점에서 표현이 실제 상태와 맞는지 봐주십시오.\n3. **`PROGRESS.md` 의 218 충돌 해결입니다.** 218 이 최신인 행은 살리고 212·233·263 만 고쳤는데, 218 의 Qdrant 서술과 어긋난 곳이 없는지 확인 부탁드립니다.\n\n## **📝 참고 사항**\n\n* **머지 대상은 `ai-develop` 입니다.** 공통 파일(`.claude/`, `CLAUDE.md`, `.gitignore`, `.gitattributes`)을 네 라인에 복제하지 않았습니다. **따라서 `be`·`fe`·`robot` 라인만 체크아웃한 팀원 머신에서는 훅이 아직 발동하지 않습니다.** 복제 여부는 `S15P11E102-295`(CONTRIBUTING.md 정합)에서 브랜치 규칙과 함께 정합니다.\n* **훅은 Claude Code 재시작 후 발동합니다.** `robot/ai_chat/venv` 가 없으면 파이썬을 건드린 push 가 막힙니다. 팀 공지가 필요하며, 전달은 사람이 합니다(티켓 296 §작업 내용 4).\n* **`S15P11E102-299` 를 먼저 처리하는 편이 좋습니다.** 이 MR 이 배포하는 push 훅은 파이썬을 건드린 push 앞에서 `pytest` 를 돌립니다. 299 가 남아 있으면 그 명령이 끝나지 않아, **훅이 300초 타임아웃까지 매달립니다.** 실패 메시지가 아니라 \"그냥 안 끝남\"으로 보여서 팀원이 훅을 꺼버리는 쪽으로 갈 수 있습니다.\n* **훅은 젯슨(aarch64) 실기에서 미검증입니다.** `.gitattributes` 로 CRLF 위험은 제거했지만 실제로 돌려보지는 않았습니다.\n* **티켓 296 §작업 내용 3 은 이미 되어 있었습니다.** `pre-push-gate.sh` 에 `resolve_base()` 가 있어 upstream 없는 첫 push 를 무조건 검사하지 않습니다. 실측으로 확인했고 별도 수정은 하지 않았습니다.\n* **`S15P11E102-212`·`233` 은 이 MR 에 포함되지 않았습니다.** 각자의 브랜치에 있으며, 지금 그대로 MR 을 열면 218·222 와 `PROGRESS.md`·`READING-ORDER.md`·`VERIFICATION.md`·`graph/gate.py` 에서 충돌합니다. 233 브랜치에는 263 중복 커밋(`bcdd8af`)도 있습니다. `PROGRESS.md` 에 경고로 적어 두었습니다.\n* **범위 밖으로 남긴 것**: `backend/bin/` 이 untracked 이며 `.gitignore` 에 없습니다. 빌드 산출물로 보이지만 BE 라인 소관이라 이번에 건드리지 않았습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 920563,
+  "iid": 168,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "207b13bdf34f5d75959e28b525f7aae2a33c7728",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T11:07:59.831+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-04T11:07:43.870+09:00",
+  "project_id": 1373900,
+  "reference": "!168",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!168",
+    "relative": "!168",
+    "short": "!168"
+  },
+  "reviewers": [],
+  "sha": "6695d47beedbd6e7305d6e39a98a9acb67d79a5a",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-296-ai-작업규칙-저장소반영",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "e80e9e5f9aebfb96e062abf8335071976788ec14",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI+BE](infra) S15P11E102-296 작업 규칙 자동화를 저장소에 커밋한다 — 문서가 가리키는 대상을 실재하게 만든다",
+  "updated_at": "2026-08-04T11:08:00.252+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/168",
+  "work_in_progress": false
+}

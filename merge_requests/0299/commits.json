@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-06T10:17:33.000+09:00",
+    "committed_date": "2026-08-06T10:17:33.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-06T10:17:33.000+09:00",
+    "extended_trailers": {},
+    "id": "2c63b60286bea3154c47dce1a722639324cfd1aa",
+    "message": "fix: LCD 표정 앱의 Ctrl+C 종료 처리 개선\n",
+    "parent_ids": [
+      "0cec5ab9a472cd10f4ce969fdf759dc514f0eecf"
+    ],
+    "short_id": "2c63b602",
+    "title": "fix: LCD 표정 앱의 Ctrl+C 종료 처리 개선",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2c63b60286bea3154c47dce1a722639324cfd1aa"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-06T09:27:04.000+09:00",
+    "committed_date": "2026-08-06T09:27:04.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-06T09:27:04.000+09:00",
+    "extended_trailers": {},
+    "id": "0cec5ab9a472cd10f4ce969fdf759dc514f0eecf",
+    "message": "feat: 로봇 상태 및 LCD 표정 연동 구현\n",
+    "parent_ids": [
+      "5bafad7974834506b57b6903d1919effe933017d"
+    ],
+    "short_id": "0cec5ab9",
+    "title": "feat: 로봇 상태 및 LCD 표정 연동 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0cec5ab9a472cd10f4ce969fdf759dc514f0eecf"
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "6df5c0e1dd6ebae3a31eadc95fe1fb2c2996fdcd",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 4 commits\n\n<ul><li>e3d816d9...7ddf5bd3 - 2 commits from branch <code>be-develop</code></li><li>28f74a1e - [BE](schema) S15P11E102-330 V9 중복본을 마저 지운다 — 333 이 V14 를 만들었지만 원본을 남겨 뒀다</li><li>77685205 - [BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/213/diffs?diff_id=2132828&start_sha=e3d816d99616982052599e73b841b757362b2928)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T14:14:35.146+09:00",
+        "id": 2726623,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922991,
+        "noteable_iid": 213,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T14:14:35.150+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ae84ce7b15035df00c5aa9a861c2d0f228d8eebb",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in merge request !212",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T14:15:33.156+09:00",
+        "id": 2726635,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922991,
+        "noteable_iid": 213,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T14:15:33.159+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "db0f94245bd29d94f3cb7abd6d7dcac1170eb49a",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit 856e3cf99b94956ce766caf3ee11d733985acd67",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T14:21:09.796+09:00",
+        "id": 2726713,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922991,
+        "noteable_iid": 213,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T14:21:09.806+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f3fdace757d31213791a9982638e3c0386236400",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:04:03.787+09:00",
+        "id": 2729900,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922991,
+        "noteable_iid": 213,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:04:03.797+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

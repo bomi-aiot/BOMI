@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "31",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T09:04:41.382+09:00",
+  "description": "## 📌 작업 내용\n\n대화가 언제 끝났는지 서버가 판단하지 않아 모든 대화가 영원히 `OPEN` 상태로 남고,\n`conversation_summary` 테이블은 자리만 있고 채우는 코드가 없어 로봇이 지난 대화를\n전혀 기억하지 못하던 문제를 닫습니다(S15P11E102-254).\n\n- 서버가 대화의 시작과 끝을 직접 판단합니다 — 유휴시간(기본 30분)을 넘기면 이전\n  대화를 닫고 새 대화를 엽니다.\n- 로봇이 이미 내린 \"대화가 끝났다\"는 판단을 서버에 알리는 엔드포인트를 신설합니다.\n- 닫힌 대화를 모아 주기적으로 요약을 생성해 저장하고, 다음 대화의 문맥 조립\n  응답에 그 요약이 실제로 실리도록 확인했습니다.\n- 요약은 백엔드에 새로 들이는 생성형 LLM 클라이언트(Gemini, GMS 경유)가 만듭니다.\n  기존 임베딩 클라이언트와 같은 관례(기본 꺼짐, 실행당 처리 상한, 기동 시 상태 로그)를\n  따릅니다.\n- \"우리끼리 얘기\"로 봉인된 대화는 요약 대상에서 제외하고, 보호자 화면·보호자용\n  문맥 조립 응답 어디에도 대화 원문·요약이 노출되지 않도록 막았습니다.\n- 백엔드에 주기 작업(스케줄러) 기반을 처음 도입했고, 이 작업이 그 설정을\n  소유합니다.\n\n## 🔍 주요 변경 사항\n\n**대화 경계**\n- `ConversationLifecycleService` (신규): `openOrContinue`(매 턴), `end`(로봇의\n  종료 통지), `closeIdleConversations`(스윕 안전망) 세 진입점을 제공합니다.\n  발화가 있으면 `COMPLETED`, 없으면 `CANCELLED`로 닫습니다. 이미 닫힌 대화에\n  재종료 요청이 와도 첫 판정을 덮어쓰지 않습니다.\n- `ConversationLifecycleSweeper` (신규): 유휴시간을 넘긴 `OPEN` 대화를 1분마다\n  훑습니다. 기본 켜짐 — 꺼두면 이 티켓이 고치는 문제로 되돌아갑니다.\n- `POST /api/v1/robot/conversation-events/{id}/end` (신설): 종료 사유를\n  `COMPLETED`/`FAILED`/`CANCELLED`로 받고, 봉인 여부(`sealed`)도 함께 반영합니다.\n- `RobotConversationService.record`는 이제 대화 경계 판단을\n  `ConversationLifecycleService`에 위임합니다(예전에는 매 턴 새 대화를 열었습니다).\n\n**요약 생성**\n- `ConversationSummaryService` (신규): 요약이 없는 닫힌 대화를 실행당 상한만큼\n  요약합니다. 읽기 → (트랜잭션 밖) LLM 호출 → 쓰기 세 단계로 나눠, 몇 초짜리\n  생성 호출이 Hikari 커넥션을 오래 붙잡지 않게 했습니다. 개별 대화의 LLM 실패는\n  그 대화만 건너뛰고 배치 전체를 막지 않으며, 대화 자체의 닫힘 상태는 건드리지\n  않습니다.\n- `ConversationSummaryScheduler` (신규): `bomi.llm.enabled=true`일 때만 빈 자체가\n  존재합니다 — 꺼져 있으면 스케줄이 \"돌다가 스킵\"하는 게 아니라 아예 없습니다.\n- `com.ssafy.bomi.llm` 패키지 (신규): `TextGenerator` 포트, `LlmProperties`\n  (`UpstageEmbeddingClient`/`EmbeddingProperties`와 동일한 관례 — 기본 꺼짐, 빈\n  API 키면 비활성, 실행당 처리 상한, 기동 로그), `GeminiTextGenerator`(GMS 경유\n  Gemini, 로봇 `llm/client.py`와 같은 게이트웨이·계정).\n\n**봉인 및 보호자 노출 차단**\n- `Conversation.sealed` 컬럼 신설(V12 마이그레이션). \"우리끼리 얘기\"로 봉인된\n  대화는 원문을 외부 LLM에 보내지 않습니다(CLAUDE.md §9 T4).\n- `ConversationContextService.assemble`은 `requesterGuardianId`가 있으면\n  `recentMessages`/`conversationSummary`/`relevantSummaries`를 전부 빈 값으로\n  돌려줍니다 — memory와 달리 이 두 테이블에는 행 단위 가시성 컬럼이 없어서,\n  \"PRIVATE이 아니면 보여준다\"가 아니라 \"보호자에게는 애초에 원문이 없다\"가\n  기본값이어야 합니다.\n- `DashboardService`에서 `conversation_summary`를 \"최근 알게 된 것\"에서\n  제거했습니다.\n\n**스케줄링 인프라**\n- 이 작업이 처음으로 `@EnableScheduling`을 켰습니다(`SchedulingConfig`, 이미\n  존재). `ConversationLifecycleSweeper`/`ConversationSummaryScheduler`는 그 위에\n  `@Scheduled` 메서드만 얹습니다.\n\n**배포 배선**\n- `application.yml`에 `bomi.llm.*`/`bomi.conversation-lifecycle.*` 블록을\n  추가했습니다. `infra/compose.prod.yml`에 `GEMINI_API_KEY`/`LLM_ENABLED`/\n  `LLM_MAX_CALLS_PER_RUN`/`CONVERSATION_IDLE_TIMEOUT`을 넘기고, 나머지 값은\n  `ComposeEnvironmentPassthroughTest.INTENTIONALLY_NOT_FORWARDED`에 사유를\n  적었습니다 — S15P11E102-218에서 겪은 \"키만 넘기고 ENABLED를 안 넘겨 조용히\n  꺼진 채로 뜨는\" 실패를 이 테스트가 미리 잡아 줬습니다.\n\n## 🧪 테스트 내용\n\n```\nBUILD SUCCESSFUL\n376 tests, 0 failures, 0 errors\n```\n\n신규 테스트:\n- `ConversationLifecycleServiceTest` (18개): `openOrContinue`의 유휴시간 판정,\n  존재하지 않는/다른 어르신 소유 대화 거부, 이미 닫힌 대화 재오픈, `end`의 상태\n  전이·봉인·재종료 멱등성, `closeIdleConversations`의 COMPLETED/CANCELLED 분기와\n  스윕 중복 실행 방지.\n- `ConversationSummaryServiceTest` (8개): LLM 비활성 시 저장소 미접근, 실제 요약\n  생성·저장, 봉인된 대화 제외, 메시지 없는 대화 제외, 실행당 처리 상한, 개별 LLM\n  실패가 배치·대화 상태에 영향 없음, 스윕 재실행 시 중복 생성 없음.\n- `RobotConversationControllerTest` (4개): `/end` 응답 본문 검증, `FAILED` 종료\n  경로, `IllegalArgumentException` → 400, 필수 필드 누락 시 검증 실패.\n- `LlmPropertiesTest` (5개), `GeminiTextGeneratorTest` (7개): 기본값 비활성,\n  요청 조립·헤더·응답 파싱·예외 변환(가짜 HTTP 서버, 과금 없음).\n- `ConversationContextServiceTest`에 보호자 요청이 원문 발화·요약을 전혀 받지\n  않는지 검증하는 테스트 1개 추가.\n- `FlywayMigrationValidationTest`: V12까지 순서대로 적용되는지로 갱신.\n- `ComposeEnvironmentPassthroughTest`: 새 env 변수의 전달/제외 사유를 추가.\n\n## 📷 스크린샷\n\n해당 없음 (백엔드 API·배치 작업 변경).\n\n## ✅ 리뷰 요청 사항\n\n- `Conversation.open()`/`end()`가 아직 `OffsetDateTime.now()`(실제 벽시계)를\n  직접 호출합니다 — `ConversationLifecycleService`만 `Clock`을 주입받고\n  엔티티 자체는 그렇지 않은 기존 코드입니다. 이 PR 범위에서 고치지 않았고, 테스트\n  헬퍼에서는 reflection으로 결정적인 시각을 덮어써 우회했습니다. 별도 정리가\n  필요하면 알려주세요.\n- 이 브랜치는 아직 `be-develop`에 머지되지 않은 선행 티켓들(255, 257, 258, 259,\n  260, 261, 262) 위에 순차적으로 쌓여 있습니다 — 그 커밋들은 각자의 MR에서 이미\n  리뷰 중입니다. 이 MR의 실제 diff는 **마지막 커밋(254) 하나**이니, 그 기준으로\n  봐 주시면 됩니다.\n- `docs/carebot/PROGRESS.md`는 `ai-develop` 라인 전용 문서라 이 브랜치(`be-develop`)\n  워크트리에는 파일 자체가 없어 갱신하지 않았습니다(CLAUDE.md §25).\n\n## 📝 참고 사항\n\n- Jira: S15P11E102-254\n- 선행 티켓: S15P11E102-230(V7, `raw_messages_expires_at`)\n- 후행 티켓: S15P11E102-218(의미 검색이 이 요약 테이블을 색인), S15P11E102-255\n  (사실 추출이 `conversation_id` 참조)\n- 병행 티켓: S15P11E102-253(로봇 쪽 봉인 판정 — `emotion.is_conversation_sealed`를\n  `POST .../end`의 `sealed` 필드로 실어 보내는 경로)",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "94ccb88058ad40bb26c8abaa05b0805aa9924c6a",
+    "head_sha": "bb78be8d93de7a048f27d3230690a6019423cf0f",
+    "start_sha": "77dfb1096be0bf40467d4151c30845d9d44e707e"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 922271,
+  "iid": 199,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "8983399bc23d228b1045a85a0edfb09bdac92023",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T09:08:26.697+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T09:04:47.892+09:00",
+  "project_id": 1373900,
+  "reference": "!199",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!199",
+    "relative": "!199",
+    "short": "!199"
+  },
+  "reviewers": [],
+  "sha": "bb78be8d93de7a048f27d3230690a6019423cf0f",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-254-be-대화요약생성",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](llm) S15P11E102-254 대화 요약을 생성해 다음 대화에 싣는다 — 대화 경계 판정과 Gemini 요약기",
+  "updated_at": "2026-08-06T04:07:51.006+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/199",
+  "work_in_progress": false
+}

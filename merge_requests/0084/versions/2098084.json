@@ -1,0 +1,79 @@
+{
+  "base_commit_sha": "467a0abf6c450f7d7a2b4601b9c286493f35ef82",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-28T22:59:52.000+09:00",
+      "committed_date": "2026-07-28T22:59:52.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-28T22:59:52.000+09:00",
+      "extended_trailers": {},
+      "id": "4bfb93ef79229fec68b33036dde066f3dfb93ff7",
+      "message": "feat(infra): [S15P11E102-131] 백엔드 MQTT 활성화 + robot events ACL 보완\n",
+      "parent_ids": [
+        "928e327349920018e47b777e28241d55450f144b"
+      ],
+      "short_id": "4bfb93ef",
+      "title": "feat(infra): [S15P11E102-131] 백엔드 MQTT 활성화 + robot events ACL 보완",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4bfb93ef79229fec68b33036dde066f3dfb93ff7"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-28T22:55:49.000+09:00",
+      "committed_date": "2026-07-28T22:55:49.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-28T22:55:49.000+09:00",
+      "extended_trailers": {},
+      "id": "928e327349920018e47b777e28241d55450f144b",
+      "message": "feat(infra): [S15P11E102-131] 백엔드 MQTT 활성화 (mqtt-net 연결 + MQTT env 주입)\n",
+      "parent_ids": [
+        "467a0abf6c450f7d7a2b4601b9c286493f35ef82"
+      ],
+      "short_id": "928e3273",
+      "title": "feat(infra): [S15P11E102-131] 백엔드 MQTT 활성화 (mqtt-net 연결 + MQTT env 주입)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/928e327349920018e47b777e28241d55450f144b"
+    }
+  ],
+  "created_at": "2026-07-28T23:05:08.278+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,6 +1,7 @@\n # Spring Boot: receive IoT/robot events and publish robot commands.\n user bomi-backend\n topic read bomi/v1/iot/+/events\n+topic read bomi/v1/robot/+/events\n topic write bomi/v1/robot/+/commands\n topic read bomi/v1/robot/+/status\n topic read bomi/v1/robot/+/results\n@@ -9,9 +10,10 @@ topic read bomi/v1/robot/+/results\n user bomi-iot-gateway\n topic write bomi/v1/iot/+/events\n \n-# Jetson/Robot MQTT bridge: consume commands and publish status/results.\n+# Jetson/Robot MQTT bridge: consume commands and publish events/status/results.\n user bomi-jetson\n topic read bomi/v1/robot/+/commands\n+topic write bomi/v1/robot/+/events\n topic write bomi/v1/robot/+/status\n topic write bomi/v1/robot/+/results\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/docker/mosquitto/production/acl",
+      "old_path": "infra/docker/mosquitto/production/acl",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -42,6 +42,11 @@ services:\n         -XX:MaxRAMPercentage=75.0\n         -XX:+ExitOnOutOfMemoryError\n         -Duser.timezone=UTC\n+      MQTT_ENABLED: \"true\"\n+      MQTT_BROKER_URL: tcp://mosquitto:1883\n+      MQTT_CLIENT_ID_PREFIX: bomi-backend-prod\n+      MQTT_USERNAME: ${MQTT_USERNAME:?MQTT_USERNAME is required}\n+      MQTT_PASSWORD: ${MQTT_PASSWORD:?MQTT_PASSWORD is required}\n     healthcheck:\n       test: [\"CMD\", \"curl\", \"--fail\", \"--silent\", \"--show-error\", \"http://localhost:8080/actuator/health\"]\n       interval: 10s\n@@ -59,6 +64,7 @@ services:\n     networks:\n       - backend-net\n       - proxy-net\n+      - bomi-mqtt-net\n \n   frontend:\n     build:\n@@ -180,3 +186,6 @@ networks:\n     internal: true\n   proxy-net:\n     name: bomi-proxy-net\n+  bomi-mqtt-net:\n+    external: true\n+    name: bomi-mqtt-net\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "4bfb93ef79229fec68b33036dde066f3dfb93ff7",
+  "id": 2098084,
+  "merge_request_id": 911173,
+  "patch_id_sha": "b66d4e4a5a5ee455d5620f45ed2fc9581291a63c",
+  "real_size": "2",
+  "start_commit_sha": "467a0abf6c450f7d7a2b4601b9c286493f35ef82",
+  "state": "collected"
+}

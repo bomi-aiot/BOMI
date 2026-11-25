@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-31T16:17:57.000+09:00",
+    "committed_date": "2026-07-31T16:17:57.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-31T16:17:57.000+09:00",
+    "extended_trailers": {},
+    "id": "d9040ff8746a0c5735313853dad4582376215099",
+    "message": "[AI](chore) S15P11E102-200 ruff E402 해소로 검증 게이트 통과\n\nREADME 가 검증 명령으로 문서화한 `ruff check src tests` 가 E402 2건으로\nexit 1 이었다. 브랜치가 빨간 상태로 남아 있으면 이후 티켓이 \"원래 실패하던\n것\"과 \"내가 깨뜨린 것\"을 구분할 수 없다.\n\n- tests/beam_manual_check.py, tests/calibrate_beam.py 의 지연 import 를\n  상단으로 옮겼다.\n- 순서를 바꿔도 안전한 근거: BeamController 는 import 시점이 아니라\n  __init__ 에서 os.getenv 를 읽는다. 실제 읽기 시점은 main() 의\n  BeamController() 이고, load_dotenv() 는 그보다 앞선다.\n- beam_manual_check.py 의 BEAM_FIX_ENABLED 강제 ON 은 load_dotenv() 앞이라는\n  순서가 의미를 갖는다. 그 순서는 그대로 두고 근거를 주석에 남겼다.\n\n검증\n- ruff check src tests -> All checks passed (exit 0)\n- pytest 137 passed (exit 0)\n- 두 스크립트 모듈 로드 후 BeamController().enabled == True 로 강제 ON 의미\n  보존 확인. 실제 마이크 동작은 하드웨어가 필요해 확인하지 못했다.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "40ef9b5fff43130badfc44c1eab400971600aade"
+    ],
+    "short_id": "d9040ff8",
+    "title": "[AI](chore) S15P11E102-200 ruff E402 해소로 검증 게이트 통과",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d9040ff8746a0c5735313853dad4582376215099"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-31T16:08:56.000+09:00",
+    "committed_date": "2026-07-31T16:08:56.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-31T16:08:56.000+09:00",
+    "extended_trailers": {},
+    "id": "40ef9b5fff43130badfc44c1eab400971600aade",
+    "message": "[AI](chore) S15P11E102-200 대화 런타임 모듈 구조 재편 및 주입 시계 도입\n\n설계 문서와 대화 런타임 뼈대를 레포에 배치하고, 이후 모든 티켓의 검증\n기반이 되는 주입 가능한 시계를 도입한다.\n\n## 문서\n- CLAUDE.md (레포 루트): 대화 런타임 권위 문서\n- docs/design/care-bot-design.md: 장문 한글 근거\n- HANDOFF.md: 일회성 인계\n\n## 코드 뼈대 (robot/ai_chat/src/bomi_ai_chat/)\n- clock.py: 실제 시계를 읽는 유일한 파일\n- policy.py: 정책 상수(우선순위 행렬, 쿨다운, TTL, 사다리 임계치)\n- state.py: ConvState 스키마 + SpeechProposal\n- graph/: 배선, 진입, 게이트, 트리아지, 문맥, 핸들러, 출력\n- jobs/ticks.py: 침묵 틱, 현관 감시, outbox flush, 일일 요약\n  로직은 대부분 스텁이며 후속 티켓에서 채운다.\n\n## 주입 시계\n- llm/client.py, weather/client.py 의 datetime.now() 를 clock 경유로 교체.\n  clock.py 밖에서 time.time()/datetime.now() 호출이 없다.\n- SimClock 에 time_source 주입 이음새 추가. 실제로 10초를 기다리지 않고\n  배율 정확성을 결정적으로 검증한다.\n\n## 배치 중 발견해 고친 것\n- clock 주입이 동작하지 않았다. 소비자가 `from clock import clock` 으로\n  참조를 복사하므로 전역 이름만 다시 묶는 방식은 이미 import 를 끝낸\n  gate/ingress/triage/ticks 에 닿지 않는다. 테스트가 SimClock 을 설치하고\n  통과했다고 믿지만 실제로는 실제 시계가 쓰이는 조용한 실패였다.\n  위임 프록시로 교체하고 회귀 테스트를 추가했다.\n- build_graph 가 컴파일되지 않았다. SqliteSaver.from_conn_string() 은\n  컨텍스트 매니저를 돌려주므로 compile() 에 그대로 넘기면 TypeError 다.\n  연결을 직접 소유하도록 바꿨다(장시간 실행 프로세스이므로).\n- CLAUDE.md §20 의 경로가 실제 트리와 달랐다(ai/src/carebot). 실제\n  robot/ai_chat/src/bomi_ai_chat 으로 정정하고, 임계치 위치를 config.py 로\n  적은 §10·§23 도 policy.py 로 통일했다.\n- .agents 스킬 문서가 CLAUDE.md §21(주석 표준)·§16(LLM 예산)과 충돌했다.\n  우선순위를 명시해 CLAUDE.md 가 이기도록 통합했다.\n\n## 검증\n- pytest 137 passed (신규 11건: 시계 6, 그래프 배선 5)\n- ruff clean (기존 부채 E402 2건 제외, 이번 변경과 무관)\n- Jetson 실기 pip install 은 장비가 없어 확인하지 못했다. 미충족.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "7e94b06ebebb5a5edc5981165dd57527d0838cdc"
+    ],
+    "short_id": "40ef9b5f",
+    "title": "[AI](chore) S15P11E102-200 대화 런타임 모듈 구조 재편 및 주입 시계 도입",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/40ef9b5fff43130badfc44c1eab400971600aade"
+  }
+]

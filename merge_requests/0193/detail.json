@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "12",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T09:04:39.033+09:00",
+  "description": "## 📌 작업 내용\n\n로봇이 어르신의 나이·질환을 모른 채 대화하는 문제를 해결합니다. 원인은 두 가지였습니다.\n\n첫째, `ConversationContextService` 만 `care_record.record_type` 을 `\"CONDITION\"`·`\"SCHEDULE\"` 이라는 존재하지 않는 값으로 찾고 있었습니다. 실제 코드 사전 값은 `HEALTH_CONDITION`·`PERSONAL_SCHEDULE` 이고, 같은 저장소의 `CareRecordQueryService`·`DashboardService`·`GreetingDecider` 는 이미 올바른 값을 쓰고 있었습니다. `record_type` 이 enum 이 아니라 raw String 이라 컴파일러가 오타를 막지 못했고, 결과가 항상 0건이라 오류도 나지 않아 아무도 눈치채지 못한 상태였습니다. 이 부분을 가장 먼저, 별도로 정정했습니다.\n\n둘째, 생년월일을 저장할 자리가 `app_user` 에 아예 없었습니다. V9 마이그레이션으로 `birth_date` 컬럼(nullable)을 추가하고, 나이는 저장하지 않고 대화 문맥을 조립하는 시점에 생년월일로부터 계산하도록 했습니다(생일마다 갱신 배치가 필요한 값을 저장하지 않기 위함입니다). `ConversationContextResponse.SeniorProfile` 에 `age`·`conditions` 두 칸을 추가했고, `conditions` 는 동의된 `HEALTH_CONDITION` 돌봄 기록을 CLAUDE.md §8 의 원칙대로 정확 조회로 싣습니다(벡터 검색 대상이 아닙니다).\n\n로봇 쪽 프롬프트 조립 코드(`prompts/builder.py`)는 이미 `age`·`conditions` 값을 읽고, 값이 없으면 그 줄만 건너뛰는 가드가 있어 이번 MR 의 범위 밖입니다.\n\n마지막으로 온보딩 질문 세트에 `BIRTH_DATE` 질문을 추가하고(`PREFERRED_NAME` 과 같은 모양: 비민감, 개인화 동의 게이트), `OnboardingMaterializer` 에 분기를 더해 확정된 답변이 `app_user.birth_date` 에 실제로 반영되게 했습니다. 컬럼정의서 검증기(`validate-column-definition.py`)의 온보딩 질문 코드 목록도 함께 갱신하지 않으면 검증기가 곧바로 깨지므로 같은 MR 에 포함했습니다.\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 |\n| --- | --- |\n| `backend/.../context/application/ConversationContextService.java` | `HEALTH_RECORD_TYPES`·`SCHEDULE_RECORD_TYPES` 이름표 오타 정정, `computeAge`·`loadConditions`·`conditionLabel` 추가 |\n| `backend/.../context/api/ConversationContextResponse.java` | `SeniorProfile` 에 `age`(Integer, nullable)·`conditions`(List\\<String\\>) 추가 |\n| `backend/.../user/domain/AppUser.java` | `birthDate` 필드·`changeBirthDate()` 추가 |\n| `backend/src/main/resources/db/migration/V9__add_app_user_birth_date.sql` | `app_user.birth_date date`(nullable) 추가 |\n| `backend/.../onboarding/application/OnboardingMaterializer.java` | `\"birth_date\"` 분기(ISO-8601 파싱) 추가 |\n| `backend/.../user/web/dto/ElderProfileDto.java` | 주석만 정정 (생년월일이 이제 app_user 에 있지만 이 DTO 는 아직 노출하지 않음을 명시) |\n| `backend/src/test/.../migration/FlywayMigrationValidationTest.java` | 기대 마이그레이션 버전 목록에 `\"9\"` 추가 |\n| `backend/src/test/.../context/ConversationContextServiceTest.java` | 이름표 회귀 테스트, age/conditions 테스트 3건 추가 |\n| `backend/src/test/.../onboarding/RobotOnboardingServiceTest.java` | BIRTH_DATE 확정 즉시 반영 테스트 추가 |\n| `docs/database/onboarding-question-set-v1.json` | `BIRTH_DATE` 질문 추가 |\n| `docs/database/column-definition/scripts/validate-column-definition.py` | 온보딩 `required_codes` 에 `\"BIRTH_DATE\"` 추가 |\n| `docs/database/column-definition/snapshots/columns.csv` | `app_user.birth_date` 행 추가(257 이 만든 스냅샷에 이번 스키마 변경분 반영) |\n\n## 🧪 테스트 내용\n\n```\ncd backend\n./gradlew.bat test\n```\n결과: **`BUILD SUCCESSFUL`**, JUnit XML 집계 기준 **296 tests, 0 failures, 0 errors, 0 skipped**.\n\n이 티켓과 직접 관련된 세 클래스만 별도로도 실행해 확인했습니다: `ConversationContextServiceTest`, `RobotOnboardingServiceTest`, `FlywayMigrationValidationTest` — 모두 통과(빈 DB 에 V1~V9 순서 적용 및 Hibernate 검증 포함).\n\n온보딩 질문 JSON 은 별도 스크립트로 코드 목록·필수 필드 존재 여부를 재확인했습니다: `['PERSONALIZATION_CONSENT', 'HEALTH_DATA_CONSENT', 'SCHEDULE_CONSENT', 'GUARDIAN_SHARING_CONSENT', 'PREFERRED_NAME', 'BIRTH_DATE', 'DAILY_ROUTINE', 'MEDICATION', 'MEDICATION_SCHEDULE', 'APPOINTMENT', 'PRIMARY_GUARDIAN_CARE_MANAGEMENT_CONSENT']` → `OK`.\n\n## 📷 스크린샷\n\n백엔드·스키마·문서 변경으로 화면 변경이 없습니다.\n\n## ✅ 리뷰 요청 사항\n\n- `conditionLabel()` 에서 `care_record.details` 의 질환 이름 키를 `conditionName` 으로 정한 것은 제 판단입니다. 이 컬럼을 쓰는 다른 코드가 아직 없어 확정된 관례가 없었고, 기존 `details` 예시(`medicationName` 등)와 같은 네이밍 패턴을 따랐습니다. 실제 온보딩·앱 쓰기 경로가 이 키를 쓰는지 확인 부탁드립니다.\n- `validate-column-definition.py` 전체 실행 시 `tables.csv`·`columns.csv`·`vector-fields.csv`·`mvp-erd.md` 관련 실패가 여전히 남아 있습니다. 이는 257 의 커밋 메시지에 이미 \"xlsx 원본은 MR 범위 밖(전용 도구 필요)\"으로 기록된 기존 상태이며, 이번 MR 에서 새로 만든 실패가 아닙니다. `required_codes`(온보딩 질문 코드) 부분만 이번 변경으로 초록입니다.\n\n## 📝 참고 사항\n\n- 실기(로봇/Jetson) 미검증입니다. 서버 로직만 검증했습니다.\n- `validate-column-definition.py` 를 완전히 초록으로 만들려면 `BOMI_컬럼정의서.xlsx` 를 전용 도구로 직접 편집해야 합니다(257 의 결정을 그대로 따름). 이번 MR 은 CSV 스냅샷에 이 티켓의 스키마 변경분만 반영했습니다.\n- `ElderProfileDto`(가디언 앱의 어르신 프로필 API)는 `birth_date` 를 아직 노출하지 않습니다. 필요하면 별도 티켓으로 분리해 주세요.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "eab018e55b6b9451d7e08db3eb10136caf8ecbe9",
+    "head_sha": "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a",
+    "start_sha": "c1505478c7b9515cbb3e9a0aacfb45938eb5cdbc"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 922265,
+  "iid": 193,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "e615761c8b1eb2532be9937a2c6de0296fe32087",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T09:07:00.871+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T09:04:40.914+09:00",
+  "project_id": 1373900,
+  "reference": "!193",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!193",
+    "relative": "!193",
+    "short": "!193"
+  },
+  "reviewers": [],
+  "sha": "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-259-be-나이질환문맥",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](schema) S15P11E102-259 나이와 지병이 대화 문맥에 실리도록 고친다 — record_type 오탈자를 바로잡는다",
+  "updated_at": "2026-08-06T04:08:44.842+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/193",
+  "work_in_progress": false
+}

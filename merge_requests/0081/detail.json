@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "6",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-28T12:03:59.865+09:00",
+  "description": "\n## :pushpin: 작업 내용\n\n- [x] 병원정보, 의약품 제품 허가정보, 약국정보 raw 데이터 적재 구조 추가\n- [x] 별도 PostgreSQL 데이터베이스 `public_health_temp` 생성 스크립트 작성\n- [x] 스테이징 적재 후 `public` 스키마로 전환하는 SQL 작성\n- [x] UTF-8 CSV 일괄 적재 스크립트 작성\n- [x] 행 수, 식별자, 한글 및 앞자리 0 보존 검증 SQL 작성\n- [x] 일회성 적재 절차와 안전 범위 문서화\n\n## :mag: 주요 변경 사항\n\n- 기존 Backend 데이터베이스 `bomi`와 분리된 `public_health_temp` 데이터베이스를 사용합니다.\n- 최종 테이블은 `public_health_temp` 데이터베이스의 `public` 스키마에 생성됩니다.\n  - `public.hospital`: 원본 30개 열\n  - `public.drug_permit`: 원본 21개 열\n  - `public.pharmacy`: 원본 15개 열\n- Backend의 `POSTGRES_DB=bomi` 설정은 변경하지 않습니다.\n- `00_create_database.sh`에서 PostgreSQL 컨테이너의 `POSTGRES_USER`를 조회해 별도 DB를 생성합니다.\n- 대상 DB가 이미 존재하면 DB 생성 작업을 중단합니다.\n- `bomi` 데이터베이스에서 적재 또는 승격 SQL을 실행하면 작업을 중단합니다.\n- 대상 `public` 테이블이나 동일한 스테이징 스키마가 존재하면 덮어쓰지 않고 중단합니다.\n- `public_data_raw_load_20260727` 스테이징 스키마에서 CSV를 적재하고 검증합니다.\n- 기대 행 수가 모두 일치할 때만 테이블을 `public` 스키마로 이동합니다.\n  - 병원: 79,777행\n  - 의약품 제품 허가정보: 42,952행\n  - 약국: 25,759행\n- 승격 완료 후 빈 스테이징 스키마를 삭제합니다.\n- 코드, 우편번호, 기관 식별자, `YYYYMMDD` 값이 변환되지 않도록 원본 열을 `text`로 저장합니다.\n- 조회를 위해 다음 인덱스를 추가합니다.\n  - `hospital.ykiho`\n  - `drug_permit.item_seq`\n  - `pharmacy.ykiho`\n- 적재 후 `ANALYZE`를 실행해 PostgreSQL 통계정보를 갱신합니다.\n- 원본 XLSX와 생성 CSV는 Git에 포함하지 않습니다.\n\n## :test_tube: 테스트 내용\n\n- [x] PostgreSQL 컨테이너 `running/healthy` 확인\n- [x] PostgreSQL 17.10 환경에서 별도 격리 테스트 DB 생성\n- [x] 병원 데이터 `COPY 79777` 확인\n- [x] 의약품 데이터 `COPY 42952` 확인\n- [x] 약국 데이터 `COPY 25759` 확인\n- [x] 실제 테이블 열 수 30개/21개/15개 확인\n- [x] 세 테이블의 기대 행 수와 실제 행 수 일치 확인\n- [x] 최종 테이블이 `public` 스키마에 생성되는 것 확인\n- [x] `ykiho`, `item_seq` 공백 식별자 0건 확인\n- [x] 한글 데이터와 `01`, `02525` 등 앞자리 0 보존 확인\n- [x] 기존 데이터베이스 생성 거부 동작 확인\n- [x] `bomi` 데이터베이스에서 적재 SQL 실행 거부 동작 확인\n- [x] 격리 테스트 DB 및 테스트용 CSV·SQL 파일 삭제 확인\n- [x] 실제 `public_health_temp.public` 테이블의 최종 행 수 재확인\n- [x] PostgreSQL 및 Backend `running/healthy` 확인\n- [x] Backend 재시작 횟수 0회 확인\n- [x] `git diff --check` 통과\n- [x] 커밋 대상 민감정보 검사 통과\n- [ ] Backend Gradle 테스트 미실행\n  - Backend 애플리케이션 코드는 변경하지 않았으며 SQL·운영 스크립트 범위로 검증했습니다.\n\n## :camera: 스크린샷\n\n- 해당 없음\n- UI 변경이 없는 PostgreSQL 적재 SQL 및 운영 스크립트 작업입니다.\n\n## :white_check_mark: 리뷰 요청 사항\n\n- [ ] Backend DB `bomi`와 의료정보 임시 DB `public_health_temp`를 분리한 구성이 적절한지 확인 부탁드립니다.\n- [ ] 별도 DB 내부에서 최종 테이블을 `public` 스키마에 배치하는 구조를 확인 부탁드립니다.\n- [ ] raw 데이터의 모든 원본 열을 `text`로 저장하는 방식이 적절한지 확인 부탁드립니다.\n- [ ] 기대 행 수가 일치해야만 스테이징 테이블을 승격하는 조건을 확인 부탁드립니다.\n- [ ] 기존 DB·스키마·테이블이 존재할 때 덮어쓰지 않고 중단하는 정책을 확인 부탁드립니다.\n- [ ] `bomi` 데이터베이스에서 실행을 거부하는 안전장치를 확인 부탁드립니다.\n- [ ] `ykiho`, `item_seq` 인덱스 구성이 실제 조회 요구에 적합한지 확인 부탁드립니다.\n- [ ] EC2 임시 경로와 적재 완료 후 파일 삭제 절차가 일회성 작업에 적절한지 확인 부탁드립니다.\n\n## :pencil: 참고 사항\n\n- 대상 브랜치: `be-develop`\n- 관련 이슈: `S15P11E102-150`\n- 커밋:\n  - `ef0acff`: 의료정보 raw 데이터 적재 스크립트 최초 추가\n  - `fb05600`: 적재 대상을 별도 DB의 `public` 스키마로 변경\n- 실제 적재 위치:\n  - 데이터베이스: `public_health_temp`\n  - 스키마: `public`\n  - 테이블: `hospital`, `drug_permit`, `pharmacy`\n- 기존 Backend 데이터베이스와 `POSTGRES_DB=bomi` 설정은 변경하지 않았습니다.\n- 원본 XLSX는 EC2에 전송하지 않았으며 Git에도 포함하지 않았습니다.\n- 적재에 사용한 EC2 임시 CSV·SQL 파일은 검증 완료 후 삭제했습니다.\n- Backend 코드, JPA Entity, Flyway Migration 및 API 계약은 변경하지 않았습니다.\n- 기존 미추적 `BOMI_E102_12table_151column_snapshot.json`은 MR에 포함하지 않았습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "ef0acff4552ced501c61b175ccb670b58b02b871",
+    "head_sha": "fb05600ae632f05ea5874059e34b1e559c111621",
+    "start_sha": "96c15eed16996de6a8896122c23b99f2cbbca3a0"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 910206,
+  "iid": 81,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "467a0abf6c450f7d7a2b4601b9c286493f35ef82",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-28T12:05:20.864+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-28T12:04:01.338+09:00",
+  "project_id": 1373900,
+  "reference": "!81",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!81",
+    "relative": "!81",
+    "short": "!81"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "fb05600ae632f05ea5874059e34b1e559c111621",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-150-be-의료정보-raw데이터-저장용-임시-테이블-3-가지-생성",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "6222031f2b5845bc5cc8bfdc56ec1f765bf42af6",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 24,
+    "count": 33
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 별도 DB 적재 스크립트 추가",
+  "updated_at": "2026-07-28T12:05:21.300+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/81",
+  "work_in_progress": false
+}

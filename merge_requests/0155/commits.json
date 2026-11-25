@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-03T10:18:29.000+09:00",
+    "committed_date": "2026-08-03T10:18:29.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-03T10:18:29.000+09:00",
+    "extended_trailers": {},
+    "id": "b2c6b8237907437435987a3d4cae3fbbffd1de89",
+    "message": "feat(robot): [S15P11E102-228] BOMI 주행 중 전복 수정으로 Nav2 목표 도달\n\nGazebo에서 로봇이 주행 중 앞으로 넘어져 기울어진 LiDAR가 바닥을 가짜\n장애물로 인식했고, Nav2가 재계획에 실패해 목표를 중단했다.\n\n로봇 모델\n- 구동륜 joint axis를 expressed_in=\"__model__\"로 명시한다. 바퀴 링크가\n  X축으로 90도 돌아가 있어 표현 좌표계를 생략하면 축이 모델 좌표계의\n  -Y로 해석되고 DiffDrive가 전진 명령에 후진했다.\n- front_caster를 추가해 지지 다각형이 무게중심을 감싸게 한다. 캐스터가\n  뒤쪽에만 있으면 지지 다각형의 앞 경계가 구동륜 축과 같아져 전복\n  임계 감속이 0.22 m/s^2에 불과했다. 앞뒤 캐스터로 13.3 m/s^2가 된다.\n- 캐스터 마찰을 0, 구동륜 마찰을 1.0으로 명시하고 관성을 이론값으로\n  정정하며 무게중심을 0.04 m 낮춘다.\n- 스폰 높이를 0.2 m에서 0.01 m로 낮춰 낙하 충격을 없앤다.\n\nNav2 설정\n- DWB FollowPath의 xy_goal_tolerance를 general_goal_checker와 같은\n  0.10으로 맞춘다. RotateToGoal critic이 자기 반경 안에서 전진을 막아\n  두 반경 사이 구간에서 \"Failed to make progress\"로 중단됐다.\n\n검증\n- 정지, 급가속, 급정지, 후진, 제자리 회전, 선회에서 roll/pitch가 0이다.\n- /scan에 0.5 m 이하 가짜 반사가 없고 원점 주변 코스트맵이 free다.\n- 목표 5곳에 모두 SUCCEEDED로 도달했다.\n- colcon test --packages-select simulation core: 39 tests, 0 failures.\n\nAMCL이 실제 위치보다 최대 0.22 m 뒤처져 보고하는 갱신 지연은 남아 있다.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "1aa60afed953ea8ac0750c1d4a494e47ca1cd475"
+    ],
+    "short_id": "b2c6b823",
+    "title": "feat(robot): [S15P11E102-228] BOMI 주행 중 전복 수정으로 Nav2 목표 도달",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b2c6b8237907437435987a3d4cae3fbbffd1de89"
+  },
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-08-02T17:27:42.000+09:00",
+    "committed_date": "2026-08-02T17:27:42.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-08-02T17:27:42.000+09:00",
+    "extended_trailers": {},
+    "id": "1aa60afed953ea8ac0750c1d4a494e47ca1cd475",
+    "message": "feat(robot): [S15P11E102-228] BOMI 저장 지도 기반 AMCL·Nav2 통합\n",
+    "parent_ids": [
+      "e211a2b162937eabd04696a8502d91fc58453ddc"
+    ],
+    "short_id": "1aa60afe",
+    "title": "feat(robot): [S15P11E102-228] BOMI 저장 지도 기반 AMCL·Nav2 통합",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1aa60afed953ea8ac0750c1d4a494e47ca1cd475"
+  }
+]

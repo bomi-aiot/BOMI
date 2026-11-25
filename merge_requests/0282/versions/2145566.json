@@ -1,0 +1,112 @@
+{
+  "base_commit_sha": "59ac87a690d8a4476f8f1a4194400dc732812c28",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T01:19:12.000+09:00",
+      "committed_date": "2026-08-09T01:19:12.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T01:19:12.000+09:00",
+      "extended_trailers": {},
+      "id": "38d959f6ee2c283ad4c116c9deed02f41d1730a6",
+      "message": "feat(be): 현관 귀가 대화 종료 후 사용자 추종 시작\n",
+      "parent_ids": [
+        "59ac87a690d8a4476f8f1a4194400dc732812c28"
+      ],
+      "short_id": "38d959f6",
+      "title": "feat(be): 현관 귀가 대화 종료 후 사용자 추종 시작",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/38d959f6ee2c283ad4c116c9deed02f41d1730a6"
+    }
+  ],
+  "created_at": "2026-08-09T01:22:33.930+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -32,15 +32,18 @@ public class FollowResultRouter {\n \n     private final ScenarioRepository scenarioRepository;\n     private final WakeWordCallOrchestrator wakeWordCallOrchestrator;\n+    private final HomecomingOrchestrator homecomingOrchestrator;\n     private final WalkOrchestrator walkOrchestrator;\n \n     public FollowResultRouter(\n         ScenarioRepository scenarioRepository,\n         WakeWordCallOrchestrator wakeWordCallOrchestrator,\n+        HomecomingOrchestrator homecomingOrchestrator,\n         WalkOrchestrator walkOrchestrator\n     ) {\n         this.scenarioRepository = scenarioRepository;\n         this.wakeWordCallOrchestrator = wakeWordCallOrchestrator;\n+        this.homecomingOrchestrator = homecomingOrchestrator;\n         this.walkOrchestrator = walkOrchestrator;\n     }\n \n@@ -63,6 +66,12 @@ public class FollowResultRouter {\n                 outcome, resultCode, reasonCode);\n             return;\n         }\n+        if (scenario != null && scenario.getScenarioType() == ScenarioType.HOMECOMING) {\n+            homecomingOrchestrator.onFollowResult(\n+                eventId, scenarioId, sourceRobotId, commandId, occurredAt,\n+                outcome, resultCode, reasonCode);\n+            return;\n+        }\n         walkOrchestrator.onFollowResult(\n             eventId, scenarioId, sourceRobotId, commandId, occurredAt,\n             outcome, resultCode, reasonCode);\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/FollowResultRouter.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/FollowResultRouter.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -248,7 +248,7 @@ public class HomecomingOrchestrator {\n             scenarioId, conversationId);\n     }\n \n-    /** AI reported a terminal result; all results first return the robot to DEFAULT. */\n+    /** AI reported a terminal result; homecoming continues by following the senior. */\n     @Transactional\n     public void onConversationEnded(\n         UUID scenarioId,\n@@ -270,13 +270,55 @@ public class HomecomingOrchestrator {\n         conversationRepository.save(conversation);\n         if (scenario.getFinalStatus() == ScenarioStatus.CHECKING_INTERACTION\n             || scenario.getFinalStatus() == ScenarioStatus.CONVERSING) {\n-            beginReturnToDefault(scenario, robot);\n+            if (scenario.getScenarioType() == ScenarioType.HOMECOMING) {\n+                beginFollowing(scenario, robot);\n+            } else {\n+                beginReturnToDefault(scenario, robot);\n+            }\n         } else {\n             log.warn(\"Conversation ended after scenario left dialogue states: scenarioId={}, status={}\",\n                 scenarioId, scenario.getFinalStatus());\n         }\n     }\n \n+    /** Applies the FOLLOW_START acknowledgement for the post-conversation homecoming flow. */\n+    @Transactional\n+    public void onFollowResult(\n+        String eventId,\n+        UUID scenarioId,\n+        String sourceRobotId,\n+        String commandId,\n+        OffsetDateTime occurredAt,\n+        String outcome,\n+        String resultCode,\n+        String reasonCode\n+    ) {\n+        Scenario scenario = requireScenarioForUpdate(scenarioId);\n+        Robot robot = requireRobot(scenario.getRobotId());\n+        requireMatchingRobot(robot, sourceRobotId);\n+        if (scenario.getFinalStatus() != ScenarioStatus.STARTING_FOLLOW) {\n+            log.info(\"Late FOLLOW_RESULT ignored: scenarioId={}, status={}\",\n+                scenarioId, scenario.getFinalStatus());\n+            return;\n+        }\n+        if (!scenario.getFollowStartCommandId().equals(commandId)) {\n+            throw new MqttContractViolationException(\n+                \"FOLLOW_RESULT commandId does not match HOMECOMING FOLLOW_START\");\n+        }\n+        if (\"SUCCEEDED\".equals(outcome)\n+            && (\"STARTED\".equals(resultCode) || \"UNCHANGED\".equals(resultCode))) {\n+            scenario.confirmHomecomingFollowing(\n+                eventId, commandId, resultCode, reasonCode, occurredAt,\n+                OffsetDateTime.now(clock));\n+        } else if (\"CANCELLED\".equals(outcome)) {\n+            scenario.cancel(resultCode, reasonCode);\n+        } else {\n+            scenario.fail(resultCode, reasonCode);\n+        }\n+        scenarioRepository.save(scenario);\n+        syncRobotMode(robot, scenario);\n+    }\n+\n     /** Called by the 10-second watchdog for a command AI did not acknowledge. */\n     @Transactional\n     public void onConversationStartTimedOut(UUID conversationId) {\n@@ -332,6 +374,28 @@ public class HomecomingOrchestrator {\n         syncRobotMode(robot, scenario);\n     }\n \n+    private void beginFollowing(Scenario scenario, Robot robot) {\n+        if (robot.getCurrentMode() == RobotMode.SAFE_STOP) {\n+            scenario.fail(null, \"SAFETY_STOP\");\n+            scenarioRepository.save(scenario);\n+            return;\n+        }\n+        scenario.decideReturn();\n+        OffsetDateTime now = OffsetDateTime.now(clock);\n+        String commandId = UUID.randomUUID().toString();\n+        scenario.beginHomecomingFollowStart(commandId, now);\n+        scenarioRepository.save(scenario);\n+        commandPublisher.publish(new RobotCommand(\n+            commandId,\n+            scenario.getId(),\n+            robot.getDeviceId(),\n+            RobotCommandType.FOLLOW_START,\n+            now,\n+            now.plus(ROBOT_COMMAND_TTL),\n+            Map.of()));\n+        syncRobotMode(robot, scenario);\n+    }\n+\n     private void finishAfterSuccessfulReturn(Scenario scenario, Robot robot) {\n         Conversation conversation = conversationRepository.findByScenarioId(scenario.getId()).orElse(null);\n         if (conversation == null || conversation.getEndOutcome() == null\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/HomecomingOrchestrator.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/application/HomecomingOrchestrator.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -273,8 +273,20 @@ public class Scenario {\n     /** Stores and starts the WALK FOLLOW_START command lifecycle. */\n     public void beginFollowStart(String commandId, OffsetDateTime requestedAt) {\n         requireWalk();\n+        beginFollowStartCommand(commandId, requestedAt);\n+    }\n+\n+    /** Starts person following after a homecoming conversation has ended. */\n+    public void beginHomecomingFollowStart(String commandId, OffsetDateTime requestedAt) {\n+        if (scenarioType != ScenarioType.HOMECOMING) {\n+            throw new IllegalStateException(\"Homecoming follow requires HOMECOMING: \" + id);\n+        }\n+        beginFollowStartCommand(commandId, requestedAt);\n+    }\n+\n+    private void beginFollowStartCommand(String commandId, OffsetDateTime requestedAt) {\n         if (followStartCommandId != null) {\n-            throw new IllegalStateException(\"WALK already has a FOLLOW_START command: \" + id);\n+            throw new IllegalStateException(\"Scenario already has a FOLLOW_START command: \" + id);\n         }\n         transitionTo(ScenarioStatus.STARTING_FOLLOW);\n         this.followStartCommandId = requireText(commandId, \"commandId\", 64);\n@@ -296,6 +308,30 @@ public class Scenario {\n         this.followingStartedAt = requireNonNull(confirmedAt, \"confirmedAt\");\n     }\n \n+    /** Applies the correlated FOLLOW_START acknowledgement for HOMECOMING. */\n+    public void confirmHomecomingFollowing(\n+        String eventId,\n+        String commandId,\n+        String resultCode,\n+        String reasonCode,\n+        OffsetDateTime resultOccurredAt,\n+        OffsetDateTime confirmedAt\n+    ) {\n+        if (scenarioType != ScenarioType.HOMECOMING) {\n+            throw new IllegalStateException(\"Homecoming follow requires HOMECOMING: \" + id);\n+        }\n+        if (!Objects.equals(commandId, followStartCommandId)) {\n+            throw new IllegalArgumentException(\"FOLLOW_RESULT commandId does not match HOMECOMING start\");\n+        }\n+        transitionTo(ScenarioStatus.FOLLOWING);\n+        this.lastFollowResultEventId = requireText(eventId, \"eventId\", 64);\n+        this.lastFollowCommandId = requireText(commandId, \"commandId\", 64);\n+        this.lastFollowResultCode = normalizeCode(resultCode, \"resultCode\", 50);\n+        this.lastFollowReasonCode = normalizeCode(reasonCode, \"reasonCode\", 100);\n+        this.lastFollowResultAt = requireNonNull(resultOccurredAt, \"resultOccurredAt\");\n+        this.followingStartedAt = requireNonNull(confirmedAt, \"confirmedAt\");\n+    }\n+\n     /**\n      * Records the START acknowledgement that arrives after a STOP was requested. The state stays\n      * STOPPING_FOLLOW; the acknowledgement is only the causal proof needed to publish the\n@@ -443,6 +479,9 @@ public class Scenario {\n         map.get(ScenarioStatus.CHECKING_INTERACTION).add(ScenarioStatus.RETURN_DECISION);\n         putTransition(map, ScenarioStatus.CONVERSING, ScenarioStatus.RETURN_DECISION, terminals);\n         putTransition(map, ScenarioStatus.RETURN_DECISION, ScenarioStatus.RETURNING_TO_DEFAULT, terminals);\n+        map.get(ScenarioStatus.RETURN_DECISION).add(ScenarioStatus.STARTING_FOLLOW);\n+        putTransition(map, ScenarioStatus.STARTING_FOLLOW, ScenarioStatus.FOLLOWING, terminals);\n+        map.put(ScenarioStatus.FOLLOWING, terminals);\n         putTransition(map, ScenarioStatus.RETURNING_TO_DEFAULT, ScenarioStatus.COMPLETED, terminals);\n         // Terminal statuses admit no outgoing transitions.\n         map.put(ScenarioStatus.COMPLETED, Set.of());\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/Scenario.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/scenario/domain/Scenario.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -152,7 +152,8 @@ class HomecomingE2eTest {\n         // E2E 의 범위 밖이라 대역으로 둔다 — 여기 도착하는 결과는 전부\n         // WAKE_WORD_CALL 시나리오다.\n         FollowResultRouter followResultRouter = new FollowResultRouter(\n-            scenarioRepository, wakeWordCallOrchestrator, mock(WalkOrchestrator.class));\n+            scenarioRepository, wakeWordCallOrchestrator, orchestrator,\n+            mock(WalkOrchestrator.class));\n \n         RobotObservationService observationService = new RobotObservationService(\n             robotRepository, careRecordRepository, observationProperties);\n@@ -297,9 +298,11 @@ class HomecomingE2eTest {\n         dispatcher.dispatch(conversationEnded(\n             \"conv-end-1\", scenarioId, conversation.getId(), \"COMPLETED\", null));\n         sync();\n-        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.RETURNING_TO_DEFAULT);\n+        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.STARTING_FOLLOW);\n         assertThat(robotPublisher.commands).hasSize(2);\n-        assertThat(robotPublisher.commands.get(1).payload()).containsEntry(\"target\", \"DEFAULT\");\n+        assertThat(robotPublisher.commands.get(1).type())\n+            .isEqualTo(RobotCommandType.FOLLOW_START);\n+        assertThat(robotPublisher.commands.get(1).payload()).isEmpty();\n \n         // A distinct duplicate event must also be harmless after an app restart lost eventId memory.\n         dispatcher.dispatch(conversationEnded(\n@@ -307,12 +310,12 @@ class HomecomingE2eTest {\n         sync();\n         assertThat(robotPublisher.commands).hasSize(2);\n \n-        RobotCommand returnToDefault = robotPublisher.commands.get(1);\n-        dispatcher.dispatch(navigationResult(\n-            \"nav-2\", scenarioId, returnToDefault.commandId(), \"SUCCEEDED\"));\n+        RobotCommand followStart = robotPublisher.commands.get(1);\n+        dispatcher.dispatch(followResult(\n+            \"follow-1\", scenarioId, followStart.commandId(), \"SUCCEEDED\"));\n         sync();\n-        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.COMPLETED);\n-        assertThat(mode()).isEqualTo(RobotMode.IDLE);\n+        assertThat(status(scenarioId)).isEqualTo(ScenarioStatus.FOLLOWING);\n+        assertThat(mode()).isEqualTo(RobotMode.SCENARIO_ACTIVE);\n         Conversation ended = conversationRepository.findById(conversation.getId()).orElseThrow();\n         assertThat(ended.getStatus()).isEqualTo(ConversationStatus.COMPLETED);\n         assertThat(ended.getEndOutcome()).isEqualTo(ConversationOutcome.COMPLETED);\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/e2e/HomecomingE2eTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/e2e/HomecomingE2eTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -28,9 +28,11 @@ class FollowResultRouterTest {\n     private final ScenarioRepository scenarioRepository = mock(ScenarioRepository.class);\n     private final WakeWordCallOrchestrator wakeWordOrchestrator =\n         mock(WakeWordCallOrchestrator.class);\n+    private final HomecomingOrchestrator homecomingOrchestrator =\n+        mock(HomecomingOrchestrator.class);\n     private final WalkOrchestrator walkOrchestrator = mock(WalkOrchestrator.class);\n     private final FollowResultRouter router = new FollowResultRouter(\n-        scenarioRepository, wakeWordOrchestrator, walkOrchestrator);\n+        scenarioRepository, wakeWordOrchestrator, homecomingOrchestrator, walkOrchestrator);\n \n     @Test\n     void wakeWordFollowResultGoesOnlyToTheWakeWordOrchestrator() {\n@@ -62,6 +64,21 @@ class FollowResultRouterTest {\n         verifyNoInteractions(wakeWordOrchestrator);\n     }\n \n+    @Test\n+    void homecomingFollowResultGoesOnlyToTheHomecomingOrchestrator() {\n+        Scenario scenario = scenario(ScenarioType.HOMECOMING);\n+        when(scenarioRepository.findById(scenario.getId())).thenReturn(Optional.of(scenario));\n+\n+        router.route(\n+            \"evt-home\", scenario.getId(), \"robot-01\", \"cmd-home\", OCCURRED_AT,\n+            \"SUCCEEDED\", \"STARTED\", null);\n+\n+        verify(homecomingOrchestrator).onFollowResult(\n+            \"evt-home\", scenario.getId(), \"robot-01\", \"cmd-home\", OCCURRED_AT,\n+            \"SUCCEEDED\", \"STARTED\", null);\n+        verifyNoInteractions(wakeWordOrchestrator, walkOrchestrator);\n+    }\n+\n     @Test\n     void unknownScenarioKeepsThePreviousBehaviour() {\n         // 라우터를 넣기 전에는 모르는 시나리오도 산책 오케스트레이터가 받아\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/scenario/application/FollowResultRouterTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/scenario/application/FollowResultRouterTest.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -263,7 +263,7 @@ class HomecomingOrchestratorTest {\n     }\n \n     @Test\n-    void endedEventStoresOutcomeAndPublishesDefaultOnlyOnce() {\n+    void endedHomecomingStoresOutcomeAndPublishesFollowStartOnlyOnce() {\n         Scenario scenario = scenarioAt(ScenarioStatus.CONVERSING);\n         Conversation conversation = requestedConversation(scenario, true);\n         when(scenarioRepository.findByIdForUpdate(scenario.getId()))\n@@ -280,9 +280,12 @@ class HomecomingOrchestratorTest {\n             scenario.getId(), conversation.getId(), deviceId,\n             ConversationOutcome.COMPLETED, null, endedAt);\n \n-        assertThat(scenario.getFinalStatus()).isEqualTo(ScenarioStatus.RETURNING_TO_DEFAULT);\n+        assertThat(scenario.getFinalStatus()).isEqualTo(ScenarioStatus.STARTING_FOLLOW);\n         assertThat(conversation.getEndOutcome()).isEqualTo(ConversationOutcome.COMPLETED);\n-        verify(commandPublisher, times(1)).publish(any());\n+        ArgumentCaptor<RobotCommand> commandCaptor = ArgumentCaptor.forClass(RobotCommand.class);\n+        verify(commandPublisher, times(1)).publish(commandCaptor.capture());\n+        assertThat(commandCaptor.getValue().type()).isEqualTo(RobotCommandType.FOLLOW_START);\n+        assertThat(commandCaptor.getValue().payload()).isEmpty();\n     }\n \n     @Test\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/scenario/application/HomecomingOrchestratorTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/scenario/application/HomecomingOrchestratorTest.java",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "38d959f6ee2c283ad4c116c9deed02f41d1730a6",
+  "id": 2145566,
+  "merge_request_id": 927608,
+  "patch_id_sha": "0a23dd11f0609c16e6adf9586afc140786ab0d91",
+  "real_size": "6",
+  "start_commit_sha": "59ac87a690d8a4476f8f1a4194400dc732812c28",
+  "state": "collected"
+}

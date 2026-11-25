@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-04T21:47:08.000+09:00",
+    "committed_date": "2026-08-04T21:48:49.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-04T21:48:49.000+09:00",
+    "extended_trailers": {},
+    "id": "aba082a9ed8122cbce786d3ce14a5fe04e316bf9",
+    "message": "[AI](test) S15P11E102-309 자연스러움 회귀 세트의 대역을 306 계약에 맞춘다 — 세 번째 같은 유형\n\n306 이 record_turn 의 반환을 단일 문자열에서 (conversationId, messageId) 튜플로\n넓혔는데, 212 가 만든 test_naturalness_replay.py 의 NullConversationClient 는\n여전히 문자열 하나를 돌려줬다. build.py._record_turn 의 튜플 언패킹이\nValueError: too many values to unpack 으로 죽고 memory_write 노드가 터지면서,\n자연스러움과 무관한 이유로 회귀 세트 2건이 빨간불이었다.\n\n- test_the_sentence_limit_is_a_policy_dial_not_a_literal\n- test_scenario[09b-emotional-turn-keeps-the-prohibitions]\n\n대역을 계약에 맞춰 고쳤다. 538 passed + 2 failed -> 540 passed.\n\ntests/ 의 record_turn 대역 3개를 전수 확인했고, 나머지 둘\n(test_guardian_channel.py, test_turn_end_to_end.py)은 이미 튜플을 돌려준다.\n\n222(오디오 시그니처)·298(오디오 시그니처)에 이어 세 번째로 같은 유형이라,\nPROGRESS.md §2.0 에 반복 사실과 점검 방법을 기록했다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "d53ae421dd09869057d9ec078374161d55810420"
+    ],
+    "short_id": "aba082a9",
+    "title": "[AI](test) S15P11E102-309 자연스러움 회귀 세트의 대역을 306 계약에 맞춘다 — 세 번째 같은 유형",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aba082a9ed8122cbce786d3ce14a5fe04e316bf9"
+  }
+]

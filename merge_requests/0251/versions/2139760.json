@@ -1,0 +1,105 @@
+{
+  "base_commit_sha": "5bafad7974834506b57b6903d1919effe933017d",
+  "commits": [
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "kooyunji",
+      "authored_date": "2026-08-06T17:50:46.000+09:00",
+      "committed_date": "2026-08-06T17:50:46.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "kooyunji",
+      "created_at": "2026-08-06T17:50:46.000+09:00",
+      "extended_trailers": {},
+      "id": "f8e3a3a0272f47be241308e46e5ad21b15539176",
+      "message": "fix: 실물 사용자 추종 안전거리 설정 반영\n",
+      "parent_ids": [
+        "d5ca3a7ac9c39338f8502f139e2b335c99a3c253"
+      ],
+      "short_id": "f8e3a3a0",
+      "title": "fix: 실물 사용자 추종 안전거리 설정 반영",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f8e3a3a0272f47be241308e46e5ad21b15539176"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "kooyunji",
+      "authored_date": "2026-08-06T10:38:11.000+09:00",
+      "committed_date": "2026-08-06T11:36:40.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "kooyunji",
+      "created_at": "2026-08-06T11:36:40.000+09:00",
+      "extended_trailers": {},
+      "id": "d5ca3a7ac9c39338f8502f139e2b335c99a3c253",
+      "message": "feat: 실제 로봇 사용자 추종 통합 launch 구현\n",
+      "parent_ids": [
+        "5bafad7974834506b57b6903d1919effe933017d"
+      ],
+      "short_id": "d5ca3a7a",
+      "title": "feat: 실제 로봇 사용자 추종 통합 launch 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d5ca3a7ac9c39338f8502f139e2b335c99a3c253"
+    }
+  ],
+  "created_at": "2026-08-06T20:59:04.101+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -17,8 +17,8 @@ person_follower:\n     use_lidar: true\n     require_lidar_before_motion: true\n \n-    person_stop_distance_m: 0.5\n-    person_resume_distance_m: 1.0\n+    person_stop_distance_m: 0.4\n+    person_resume_distance_m: 0.6\n     emergency_stop_distance_m: 0.3\n \n     obstacle_check_half_angle_deg: 20.0\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/config/person_following.yaml",
+      "old_path": "robot/ros2_ws/src/core/config/person_following.yaml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -20,16 +20,28 @@ def generate_launch_description() -> LaunchDescription:\n         \"person_following.yaml\",\n     )\n \n+    input_topic = LaunchConfiguration(\"input_topic\")\n     output_topic = LaunchConfiguration(\"output_topic\")\n+    scan_topic = LaunchConfiguration(\"scan_topic\")\n     use_lidar = LaunchConfiguration(\"use_lidar\")\n \n     return LaunchDescription(\n         [\n+            DeclareLaunchArgument(\n+                \"input_topic\",\n+                default_value=\"/vision/follow_result\",\n+                description=\"비전 추종 결과를 구독할 토픽\",\n+            ),\n             DeclareLaunchArgument(\n                 \"output_topic\",\n                 default_value=\"/cmd_vel_follow\",\n                 description=\"사람 추종 속도 명령을 발행할 토픽\",\n             ),\n+            DeclareLaunchArgument(\n+                \"scan_topic\",\n+                default_value=\"/scan\",\n+                description=\"LiDAR LaserScan을 구독할 토픽\",\n+            ),\n             DeclareLaunchArgument(\n                 \"use_lidar\",\n                 default_value=\"true\",\n@@ -43,7 +55,9 @@ def generate_launch_description() -> LaunchDescription:\n                 parameters=[\n                     parameter_file,\n                     {\n+                        \"input_topic\": input_topic,\n                         \"output_topic\": output_topic,\n+                        \"scan_topic\": scan_topic,\n                         \"use_lidar\": ParameterValue(\n                             use_lidar,\n                             value_type=bool,\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/launch/person_following.launch.py",
+      "old_path": "robot/ros2_ws/src/core/launch/person_following.launch.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,148 @@\n+\"\"\"실제 로봇의 사람 추종 구성 요소를 한 번에 실행한다.\"\"\"\n+\n+import os\n+\n+from ament_index_python.packages import get_package_share_directory\n+from launch import LaunchDescription\n+from launch.actions import (\n+    DeclareLaunchArgument,\n+    IncludeLaunchDescription,\n+)\n+from launch.launch_description_sources import PythonLaunchDescriptionSource\n+from launch.substitutions import LaunchConfiguration\n+from launch_ros.actions import Node\n+from launch_ros.parameter_descriptions import ParameterValue\n+\n+\n+def generate_launch_description() -> LaunchDescription:\n+    \"\"\"UDP 수신, LiDAR, 사람 추종 및 Pico 드라이버를 구성한다.\"\"\"\n+    core_share = get_package_share_directory(\"core\")\n+    lidar_share = get_package_share_directory(\"bomi_lidar\")\n+\n+    udp_bind_host = LaunchConfiguration(\"udp_bind_host\")\n+    udp_bind_port = LaunchConfiguration(\"udp_bind_port\")\n+    vision_topic = LaunchConfiguration(\"vision_topic\")\n+\n+    output_topic = LaunchConfiguration(\"output_topic\")\n+    pico_port = LaunchConfiguration(\"pico_port\")\n+\n+    lidar_port = LaunchConfiguration(\"lidar_port\")\n+    scan_topic = LaunchConfiguration(\"scan_topic\")\n+    base_frame = LaunchConfiguration(\"base_frame\")\n+    laser_frame = LaunchConfiguration(\"laser_frame\")\n+\n+    lidar_launch = IncludeLaunchDescription(\n+        PythonLaunchDescriptionSource(\n+            os.path.join(\n+                lidar_share,\n+                \"launch\",\n+                \"x4_pro.launch.py\",\n+            )\n+        ),\n+        launch_arguments={\n+            \"port\": lidar_port,\n+            \"scan_topic\": scan_topic,\n+            \"base_frame\": base_frame,\n+            \"laser_frame\": laser_frame,\n+        }.items(),\n+    )\n+\n+    pico_launch = IncludeLaunchDescription(\n+        PythonLaunchDescriptionSource(\n+            os.path.join(\n+                core_share,\n+                \"launch\",\n+                \"pico_driver.launch.py\",\n+            )\n+        ),\n+        launch_arguments={\n+            \"serial_port\": pico_port,\n+        }.items(),\n+    )\n+\n+    vision_udp_bridge = Node(\n+        package=\"core\",\n+        executable=\"vision_udp_bridge\",\n+        name=\"vision_udp_bridge\",\n+        output=\"screen\",\n+        parameters=[\n+            {\n+                \"bind_host\": udp_bind_host,\n+                \"bind_port\": ParameterValue(\n+                    udp_bind_port,\n+                    value_type=int,\n+                ),\n+                \"output_topic\": vision_topic,\n+            }\n+        ],\n+    )\n+\n+    person_following_launch = IncludeLaunchDescription(\n+        PythonLaunchDescriptionSource(\n+            os.path.join(\n+                core_share,\n+                \"launch\",\n+                \"person_following.launch.py\",\n+            )\n+        ),\n+        launch_arguments={\n+            \"input_topic\": vision_topic,\n+            \"output_topic\": output_topic,\n+            \"scan_topic\": scan_topic,\n+            \"use_lidar\": \"true\",\n+        }.items(),\n+    )\n+\n+    return LaunchDescription(\n+        [\n+            DeclareLaunchArgument(\n+                \"udp_bind_host\",\n+                default_value=\"0.0.0.0\",\n+                description=\"비전 UDP 패킷을 수신할 주소\",\n+            ),\n+            DeclareLaunchArgument(\n+                \"udp_bind_port\",\n+                default_value=\"5005\",\n+                description=\"비전 UDP 패킷을 수신할 포트\",\n+            ),\n+            DeclareLaunchArgument(\n+                \"vision_topic\",\n+                default_value=\"/vision/follow_result\",\n+                description=\"비전 추종 결과를 발행할 ROS 2 토픽\",\n+            ),\n+            DeclareLaunchArgument(\n+                \"output_topic\",\n+                default_value=\"/cmd_vel\",\n+                description=\"Pico에 전달할 속도 명령 토픽\",\n+            ),\n+            DeclareLaunchArgument(\n+                \"pico_port\",\n+                default_value=\"/dev/ttyACM0\",\n+                description=\"Pico H 시리얼 장치 경로\",\n+            ),\n+            DeclareLaunchArgument(\n+                \"lidar_port\",\n+                default_value=\"/dev/ttyUSB0\",\n+                description=\"YDLIDAR 시리얼 장치 경로\",\n+            ),\n+            DeclareLaunchArgument(\n+                \"scan_topic\",\n+                default_value=\"/scan\",\n+                description=\"LiDAR LaserScan 토픽\",\n+            ),\n+            DeclareLaunchArgument(\n+                \"base_frame\",\n+                default_value=\"base_link\",\n+                description=\"로봇 기준 TF 프레임\",\n+            ),\n+            DeclareLaunchArgument(\n+                \"laser_frame\",\n+                default_value=\"laser_frame\",\n+                description=\"LiDAR TF 프레임\",\n+            ),\n+            lidar_launch,\n+            pico_launch,\n+            vision_udp_bridge,\n+            person_following_launch,\n+        ]\n+    )\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ros2_ws/src/core/launch/person_following_robot.launch.py",
+      "old_path": "robot/ros2_ws/src/core/launch/person_following_robot.launch.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -37,6 +37,7 @@\n   <!-- ROS 2 launch 실행에 필요한 의존성 -->\n   <exec_depend>launch</exec_depend>\n   <exec_depend>launch_ros</exec_depend>\n+  <exec_depend>bomi_lidar</exec_depend>\n \n   <!-- 자율주행 및 설정 파일 처리에 필요한 실행 의존성 -->\n   <exec_depend>python3-yaml</exec_depend>\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ros2_ws/src/core/package.xml",
+      "old_path": "robot/ros2_ws/src/core/package.xml",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "f8e3a3a0272f47be241308e46e5ad21b15539176",
+  "id": 2139760,
+  "merge_request_id": 925481,
+  "patch_id_sha": "7d60b6be6b14fd639c7c3aabdca5054aa8d432d7",
+  "real_size": "4",
+  "start_commit_sha": "2e6ea1938da5625795ef87c2d06361656372a0f4",
+  "state": "collected"
+}

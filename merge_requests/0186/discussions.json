@@ -1,0 +1,177 @@
+[
+  {
+    "id": "15dfa12502e4c39105c65102683803ce2176ae9d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 10 commits\n\n<ul><li>f307295a...3d5532a3 - 6 commits from branch <code>ai-develop</code></li><li>b8a12dd6 - [AI](test) S15P11E102-319 298 낙진을 고친다 — test_bootstrap.py 가 끝나지 않던 것</li><li>852eb0d7 - [AI](infra) S15P11E102-307 로봇 채널 인증 헤더 배선 — 네 클라이언트가 세션 한 곳에서 공유 시크릿을 얹는다</li><li>b31f559a - [AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번</li><li>de87a40a - [AI](docs) S15P11E102-309 검증 문서 4종과 CLAUDE.md §20 을 현재 코드와 맞춘다 — 이미 끝난 일을 안 끝났다고 말하는 문서는 실패보다 나쁘다</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/186/diffs?diff_id=2129440&start_sha=f307295aec998b507d5154ea33abef4f64688dcf)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T21:35:20.131+09:00",
+        "id": 2722889,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921882,
+        "noteable_iid": 186,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T21:35:20.136+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ad10d02a639bd49e408fa49b410b32f1c0bf259c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 6 commits\n\n<ul><li>de87a40a...ca674e0a - 4 commits from branch <code>ai-develop</code></li><li>9be5cf5a - [AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번</li><li>7347cad9 - [AI](docs) S15P11E102-309 검증 문서 4종과 CLAUDE.md §20 을 현재 코드와 맞춘다 — 이미 끝난 일을 안 끝났다고 말하는 문서는 실패보다 나쁘다</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/186/diffs?diff_id=2129459&start_sha=de87a40ac8fc5b17eeb3f7239e60346e61ab613c)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T21:40:37.267+09:00",
+        "id": 2722908,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921882,
+        "noteable_iid": 186,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T21:40:37.467+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "00f1b36e29cecdf6ba94a45c3e678e8059b23289",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit d53ae421dd09869057d9ec078374161d55810420",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T21:43:16.904+09:00",
+        "id": 2722916,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921882,
+        "noteable_iid": 186,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T21:43:16.911+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "7abe0e217ee6b2dec3ed7b6503415e863848c2b6",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in merge request !191",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T21:50:22.302+09:00",
+        "id": 2722928,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921882,
+        "noteable_iid": 186,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T21:50:22.307+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "9d3d6028ba84d70fdcc4b51b5a5f807135fc587c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:09:27.405+09:00",
+        "id": 2729923,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921882,
+        "noteable_iid": 186,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:09:27.411+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "de9a8214638099d10245177667a770baf863fb37",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "added 11 commits\n\n<ul><li>c538dd04...9a72c57d - 10 commits from branch <code>hotfix/scenario-integration</code></li><li>d19186f8 - merge: hotfix/scenario-integration 병합 — 안전 알림 카드 문구와 위급 토스트 감지를 유지한다</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/284/diffs?diff_id=2145621&start_sha=c538dd041cdd23cb919ebb951c962a38a1f4c67d)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-09T01:55:26.516+09:00",
+        "id": 2741562,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 927628,
+        "noteable_iid": 284,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-09T01:55:26.521+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ad8f11e02418fc4fabe4a4946fcd570d4c657f31",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit 8990c98f3df1ef447c7c4146a914de491ffc8370",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-09T01:56:44.234+09:00",
+        "id": 2741572,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 927628,
+        "noteable_iid": 284,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-09T01:56:44.241+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

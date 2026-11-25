@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T14:18:52.000+09:00",
+    "committed_date": "2026-08-02T14:18:52.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T14:18:52.000+09:00",
+    "extended_trailers": {},
+    "id": "382e08a18db7ee49944fa0be37dd5c70740745ba",
+    "message": "feat: 일정·복약 쓰기 실서버 연동 (FE)\n\n- httpPut/httpDelete 추가\n- HttpBomiService에 복약·일정 등록/수정/삭제/토글 오버라이드\n- 응답은 mapMedication/mapSchedule로 변환\n\nS15P11E102-224\n",
+    "parent_ids": [
+      "8289923977800a3b3259222dd6ba7230eb8ea022"
+    ],
+    "short_id": "382e08a1",
+    "title": "feat: 일정·복약 쓰기 실서버 연동 (FE)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/382e08a18db7ee49944fa0be37dd5c70740745ba"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T13:46:37.000+09:00",
+    "committed_date": "2026-08-02T13:46:37.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T13:46:37.000+09:00",
+    "extended_trailers": {},
+    "id": "8289923977800a3b3259222dd6ba7230eb8ea022",
+    "message": "feat: 일정·복약 화면 실서버 연동 (FE)\n\n- schedule/medication 매퍼 추가 (medicationName→name, dose+doseUnit→dosage)\n- HttpBomiService에 getSchedules/getMedications/getMedicationResponses 실호출\n- getInitialData 번들에 일정·복약 실데이터 포함\n\nS15P11E102-224\n",
+    "parent_ids": [
+      "47fa8495e7e9edfe8472311a0738760b7d22f721"
+    ],
+    "short_id": "82899239",
+    "title": "feat: 일정·복약 화면 실서버 연동 (FE)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8289923977800a3b3259222dd6ba7230eb8ea022"
+  }
+]

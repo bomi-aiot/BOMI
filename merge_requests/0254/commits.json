@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-08-07T09:44:39.000+09:00",
+    "committed_date": "2026-08-07T09:44:39.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-08-07T09:44:39.000+09:00",
+    "extended_trailers": {},
+    "id": "5c752b1c9143f9897567b4620770c0a8f240c2a9",
+    "message": "[hotfix] 보미 호출 기능 통합 시도\n",
+    "parent_ids": [
+      "f7425705b486c0ad21f491ce3f6b0635cc526f2b"
+    ],
+    "short_id": "5c752b1c",
+    "title": "[hotfix] 보미 호출 기능 통합 시도",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5c752b1c9143f9897567b4620770c0a8f240c2a9"
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-07T11:48:02.215+09:00",
+  "description": "## 작업 내용\n\n`보미야` 호출 시나리오 구현 후 검증 과정에서 발견된 **결함 6건을 수정**하고, **누락된 파일 1건을 추가**했습니다. 기능 추가는 없습니다.\n\n---\n\n## 🔍 주요 변경 사항\n\n#### 1. 🔴 `wake_search.yaml`이 커밋에서 누락됨\n\n루트 `.gitignore`의 `**/config/*.yaml` 규칙에 막혀 있었습니다. 기존 config YAML들은 이미 추적 중이라 규칙이 적용되지 않아 멀쩡해 보였고, 새 파일만 조용히 빠졌습니다. 이대로면 젯슨에서 파라미터 파일이 없어 런치가 실패합니다.\\\n→ `core/config/.gitignore`에 `!wake_search.yaml` 예외 추가.\n\n#### 2. 🔴 사람을 찾은 뒤에도 약 0.5초 더 회전함\n\n추적 상태로 전환하면서 `/cmd_vel_search` 발행을 멈췄더니, twist_mux가 **마지막 회전 명령을 타임아웃(0.5초)까지 붙잡고** 있었습니다. 발행을 멈추는 것과 정지 명령을 내리는 것은 다릅니다.\\\n→ 전환 시점에 `0.0`을 명시적으로 한 번 발행.\n\n#### 3. 🔴 `FOLLOW_START`를 받아도 실제로는 아무 동작 안 함\n\n`mqtt_bridge.py`의 `_handle_follow_stub`이 이름 그대로 껍데기였습니다. 명령을 받으면 **성공 ACK만 돌려주고** 따라가기를 켜는 코드가 없어, 백엔드 로그만 보면 정상으로 보였습니다.\\\n→ `_handle_follow`로 교체. 실제 훅을 호출하고, 훅이 연결되지 않았으면 `FAILED`/`UNCHANGED`/`INTERNAL_ERROR`를 반환하도록 수정(성공했다고 거짓 보고하지 않게).\n\n#### 4. 재호출 시 이전 소리 방향을 재사용함\n\n사용한 방향 힌트를 비우지 않아, 10초 안에 다시 부르면 **직전 각도로 잘못 회전**했습니다.\\\n→ 사용 즉시 `_hint_deg` / `_hint_stamp_sec` 초기화.\n\n#### 5. 스텝 회전 진행 상황이 로그에 안 찍힘\n\n활성 상태가 바뀔 때만 로깅해서, 40°씩 도는 중간 과정이 보이지 않았습니다. 팀에 배포한 테스트 가이드와도 어긋나는 동작이었습니다.\\\n→ 모든 상태 전이에서 로깅하도록 변경.\n\n#### 6. `HomecomingE2eTest`에 `FollowResultHandler` 미등록\n\n호출 시나리오 E2E 테스트가 무조건 실패하는 상태였습니다.\\\n→ 핸들러 배선 + `followResult()` 헬퍼(STARTED/UNCHANGED) 추가.\n\n#### 7. 빌드가 특정 환경에서 실패 (기존 문제)\n\n* `gradlew`가 CRLF라 Linux/WSL에서 `No such file or directory`로 죽습니다(셔뱅 뒤 `\\r`). → LF 정규화 + `.gitattributes`에 `gradlew text eol=lf` 추가.\n* `build.gradle`에 소스 인코딩 지정이 없어, main 소스 **179개 파일의 한글 주석**이 기본 인코딩 non-UTF-8 환경에서 깨집니다(실측 `illegal.char.for.encoding` 100건). → `options.encoding = 'UTF-8'` 추가.\n\n---\n\n## 🧪 테스트 내용\n\n* ✅ Python 단위 테스트 72건 전부 통과 (회귀 없음)\n* ✅ 2번 수정 확인 — WSL 가상 로봇에서 사람 발견 직후 각속도가 즉시 0으로 떨어지는 것 확인\n* ✅ 4번 수정 확인 — 연속 호출 시 두 번째 호출이 새 방향으로 도는지 확인\n* ⚠️ **백엔드(6·7번)는 컴파일·테스트하지 못했습니다.** 제 환경에 JDK 17이 없고 Maven Central·`services.gradle.org`가 프록시 차단(403)되어 Gradle 실행이 불가능했습니다. `javac`로 문법 오류 0건만 확인한 상태입니다.\n\n---\n\n## 📷 스크린샷\n\n화면 변경 없음.\n\n---\n\n## ✅ 리뷰 요청 사항\n\n1. **`./gradlew test` 실행** — 위 사유로 백엔드 변경분이 한 번도 컴파일되지 않았습니다. 최우선 확인 부탁드립니다.\n2. **1번(gitignore)이 의도된 규칙이었는지** — `**/config/*.yaml`을 무시하는 게 원래 의도라면, 예외를 두는 대신 다른 경로로 옮기는 편이 나을 수 있습니다.\n3. **7번을 이 MR에 포함해도 되는지** — 이번 기능과 무관한 기존 문제입니다. 빌드가 막혀 같이 고쳤는데, 분리를 원하시면 별도 MR로 빼겠습니다.\n\n---\n\n## 📝 참고 사항\n\n* 2·4·5번은 **제가 이번에 작성한 코드의 자체 결함**으로, 재검토 중 발견해 수정했습니다.\n* 3·6·7번은 **이전부터 있던 문제**입니다. 특히 3번은 에러 없이 조용히 실패하는 형태라 로그만으로는 발견되지 않습니다.\n* 7번의 `gradlew` 문제는 Windows에서만 작업하면 드러나지 않습니다. WSL·Linux 사용 팀원에게 공유 부탁드립니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 926147,
+  "iid": 255,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "component::be",
+    "component::robot",
+    "type::bugfix"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "d012fe642e22d88f528f4445f56a72befa53a8e2",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-07T11:49:59.427+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-07T11:48:05.055+09:00",
+  "project_id": 1373900,
+  "reference": "!255",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!255",
+    "relative": "!255",
+    "short": "!255"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "sha": "446c862d32bb86b0d6c8a58712860a64d478e185",
+  "should_remove_source_branch": true,
+  "source_branch": "scenario1_bomi_call",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "446c862d32bb86b0d6c8a58712860a64d478e185",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[fix] 누락된 파일 추가 및 버그 수정",
+  "updated_at": "2026-08-07T11:50:00.933+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/255",
+  "work_in_progress": false
+}

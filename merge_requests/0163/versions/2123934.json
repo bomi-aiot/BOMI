@@ -1,0 +1,52 @@
+{
+  "base_commit_sha": "728e05184fd000d7df653c22b9db7be3b109aaf3",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "givesilverstick",
+      "authored_date": "2026-08-03T23:00:01.000+09:00",
+      "committed_date": "2026-08-03T23:00:01.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "givesilverstick",
+      "created_at": "2026-08-03T23:00:01.000+09:00",
+      "extended_trailers": {},
+      "id": "dab1bd8dde16c9749ff47baf649d4573f00674e3",
+      "message": "[IoT] feat: EC2 MQTT Broker Bridge 설정 추가\n",
+      "parent_ids": [
+        "fb8b91c42f1f806bb74448283f7008d6f9129f39"
+      ],
+      "short_id": "dab1bd8d",
+      "title": "[IoT] feat: EC2 MQTT Broker Bridge 설정 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dab1bd8dde16c9749ff47baf649d4573f00674e3"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "givesilverstick",
+      "authored_date": "2026-08-03T22:56:30.000+09:00",
+      "committed_date": "2026-08-03T22:56:30.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "givesilverstick",
+      "created_at": "2026-08-03T22:56:30.000+09:00",
+      "extended_trailers": {},
+      "id": "fb8b91c42f1f806bb74448283f7008d6f9129f39",
+      "message": "[IoT] feat: MQTT 번역기 Docker 실행 환경 추가\n",
+      "parent_ids": [
+        "728e05184fd000d7df653c22b9db7be3b109aaf3"
+      ],
+      "short_id": "fb8b91c4",
+      "title": "[IoT] feat: MQTT 번역기 Docker 실행 환경 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fb8b91c42f1f806bb74448283f7008d6f9129f39"
+    }
+  ],
+  "created_at": "2026-08-03T23:13:10.743+09:00",
+  "diffs": [],
+  "head_commit_sha": "dab1bd8dde16c9749ff47baf649d4573f00674e3",
+  "id": 2123934,
+  "merge_request_id": 920106,
+  "patch_id_sha": "b941725d3127d71dc949777c2da5bfdbec80de50",
+  "real_size": "10",
+  "start_commit_sha": "728e05184fd000d7df653c22b9db7be3b109aaf3",
+  "state": "without_files"
+}

@@ -1,0 +1,47 @@
+{
+  "base_commit_sha": "3218c72bdd086d2ecb6ddd36b5ed4ea74dfdd3ea",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T17:22:27.000+09:00",
+      "committed_date": "2026-08-08T17:22:27.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T17:22:27.000+09:00",
+      "extended_trailers": {},
+      "id": "c984499638c08d67b52b4ec5b11dc1c6a55a5fd6",
+      "message": "[FE] S15P11E102-XXX 보호자 대시보드 1초 자동 갱신\n\ngetDashboard() 만 1초 주기로 폴링한다. 로봇 모드·실내 온습도·복약 진행·확인 대기 건수가 모두 이 응답 하나에 담기므로 화면 목적은 이것으로 충분하다.\n\nrefresh() 전체는 API 를 9개 호출하므로 1초로 돌리면 nginx limit_req(20r/s, IP 기준)에 탭 3개부터 걸린다. 대시보드 단독은 탭당 1r/s.\n\nisLoading 을 건드리지 않아 로딩 스켈레톤이 깜빡이지 않는다. in-flight 가드로 응답 지연 시 요청이 쌓이지 않게 하고, 탭이 숨겨지면 요청하지 않는다. 폴링 실패는 삼킨다 — 다음 틱에 복구된다.\n",
+      "parent_ids": [
+        "3218c72bdd086d2ecb6ddd36b5ed4ea74dfdd3ea"
+      ],
+      "short_id": "c9844996",
+      "title": "[FE] S15P11E102-XXX 보호자 대시보드 1초 자동 갱신",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c984499638c08d67b52b4ec5b11dc1c6a55a5fd6"
+    }
+  ],
+  "created_at": "2026-08-08T17:33:49.236+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -4,6 +4,7 @@ import {\n   useContext,\n   useEffect,\n   useMemo,\n+  useRef,\n   useState,\n   type ReactNode,\n } from \"react\";\n@@ -103,6 +104,19 @@ interface BomiProviderProps {\n   children: ReactNode;\n }\n \n+/**\n+ * 보호자 화면 자동 갱신 주기(ms).\n+ *\n+ * 왜 대시보드만인가 — 로봇 모드·실내 온습도·복약 진행·확인 대기 건수가 모두\n+ * GET /v1/guardian/dashboard 응답 하나에 담긴다. 나머지(프로필·기억·명부·일정)는\n+ * 사람이 고쳐야 바뀌는 값이라 폴링 대상이 아니다.\n+ *\n+ * 왜 1초인가 — 시연 중 로봇 상태 변화를 즉시 보여야 한다. refresh() 전체는\n+ * API 를 9개 때리므로 1초로 돌리면 nginx limit_req(20r/s, IP 기준)에 탭 3개부터\n+ * 걸린다. getDashboard() 하나만 돌리면 탭당 1r/s 라 여유가 크다.\n+ */\n+const DASHBOARD_POLL_INTERVAL_MS = 1000;\n+\n const messageFromError = (error: unknown): string =>\n   error instanceof Error\n     ? error.message\n@@ -148,12 +162,22 @@ export function BomiProvider({ children }: BomiProviderProps) {\n     [],\n   );\n \n+  // 진행 중인 대시보드 요청이 있는지. 1초 폴링에서 응답이 1초를 넘기면 요청이\n+  // 겹쳐 쌓이고, 그대로 두면 스스로 rate limit 을 때린다.\n+  const dashboardInFlight = useRef(false);\n+\n   const refreshDashboard = useCallback(async () => {\n+    if (dashboardInFlight.current) return;\n+    dashboardInFlight.current = true;\n     try {\n       const nextDashboard = await bomiService.getDashboard();\n       setDashboard(nextDashboard);\n     } catch {\n       // 주 변경은 이미 성공했으므로 파생 요약 갱신 실패를 액션 실패로 되돌리지 않는다.\n+      // 폴링에서도 같은 이유로 삼킨다 — 일시적 실패에 1초마다 에러를 띄우면\n+      // 화면이 더 못 쓰게 된다. 다음 틱에 저절로 복구된다.\n+    } finally {\n+      dashboardInFlight.current = false;\n     }\n   }, []);\n \n@@ -217,6 +241,16 @@ export function BomiProvider({ children }: BomiProviderProps) {\n     void refresh();\n   }, [refresh]);\n \n+  // 대시보드 자동 갱신. isLoading 을 건드리지 않으므로 로딩 스켈레톤이 깜빡이지 않고,\n+  // 화면은 바뀐 값만 조용히 다시 그린다. 탭이 보이지 않을 때는 요청하지 않는다.\n+  useEffect(() => {\n+    const tick = () => {\n+      if (document.visibilityState === \"visible\") void refreshDashboard();\n+    };\n+    const timer = window.setInterval(tick, DASHBOARD_POLL_INTERVAL_MS);\n+    return () => window.clearInterval(timer);\n+  }, [refreshDashboard]);\n+\n   const runAction = useCallback(\n     async <T,>(\n       actionId: string,\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/state/BomiContext.tsx",
+      "old_path": "frontend/src/state/BomiContext.tsx",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "c984499638c08d67b52b4ec5b11dc1c6a55a5fd6",
+  "id": 2144771,
+  "merge_request_id": 927317,
+  "patch_id_sha": "fe1b37ecdc2f2b5ea99d7c25cbdd6039078e745f",
+  "real_size": "1",
+  "start_commit_sha": "3218c72bdd086d2ecb6ddd36b5ed4ea74dfdd3ea",
+  "state": "collected"
+}

@@ -1,0 +1,73 @@
+{
+  "base_commit_sha": "5913175dd6cde9f6804a5f0fab5c199331f8029f",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-10T07:54:44.000+09:00",
+      "committed_date": "2026-08-10T07:54:44.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-10T07:54:44.000+09:00",
+      "extended_trailers": {},
+      "id": "9ed8e1522814430fdbd3c92ab2b3afe343417131",
+      "message": "fix: show confirmation request details\n",
+      "parent_ids": [
+        "5913175dd6cde9f6804a5f0fab5c199331f8029f"
+      ],
+      "short_id": "9ed8e152",
+      "title": "fix: show confirmation request details",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9ed8e1522814430fdbd3c92ab2b3afe343417131"
+    }
+  ],
+  "created_at": "2026-08-10T07:55:05.763+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -105,6 +105,7 @@ const COORDINATION_LABELS: Record<CoordinationStatus, string> = {\n }\n \n const VALUE_KEY_LABELS: Record<string, string> = {\n+  content: '내용',\n   memoryType: '정보 종류',\n   title: '제목',\n   keywords: '키워드',\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/ConfirmationRequestsPage.tsx",
+      "old_path": "frontend/src/pages/ConfirmationRequestsPage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -141,10 +141,11 @@ function normalizeCoordinationStatus(value: string): CoordinationStatus {\n }\n \n const SAFE_VALUE_KEYS: Record<ConfirmationKind, readonly string[]> = {\n-  INTEREST: ['memoryType', 'title', 'keywords'],\n-  SCHEDULE: ['recordType', 'title', 'startsAt'],\n-  HEALTH: ['recordType', 'title', 'statusLevel'],\n+  INTEREST: ['content', 'memoryType', 'title', 'keywords'],\n+  SCHEDULE: ['content', 'recordType', 'title', 'startsAt'],\n+  HEALTH: ['content', 'recordType', 'title', 'statusLevel'],\n   MEDICATION_CONFLICT: [\n+    'content',\n     'medicationName',\n     'localTime',\n     'localTimes',\n@@ -167,7 +168,7 @@ function sanitizeValue(\n   return safeEntries.length > 0 ? Object.fromEntries(safeEntries) : undefined\n }\n \n-function safeCopy(kind: ConfirmationKind): Pick<\n+function fallbackCopy(kind: ConfirmationKind): Pick<\n   ConfirmationRequest,\n   'title' | 'summary' | 'question' | 'evidence'\n > {\n@@ -205,9 +206,23 @@ function safeCopy(kind: ConfirmationKind): Pick<\n \n // --- 전체 매핑 -------------------------------------------------------------\n \n+const preferServerText = (\n+  value: string | null | undefined,\n+  fallback: string,\n+): string => {\n+  const trimmed = typeof value === 'string' ? value.trim() : ''\n+  return trimmed.length > 0 ? trimmed : fallback\n+}\n+\n export function mapFactCandidate(dto: FactCandidateDto): ConfirmationRequest {\n   const kind = deriveConfirmationKind(dto.targetDomain, dto.factType, dto.operation)\n-  const copy = safeCopy(kind)\n+  const fallback = fallbackCopy(kind)\n+  const copy = {\n+    title: preferServerText(dto.title, fallback.title),\n+    summary: preferServerText(dto.summary, fallback.summary),\n+    question: preferServerText(dto.question, fallback.question),\n+    evidence: preferServerText(dto.evidence, fallback.evidence),\n+  }\n   const proposedValue = sanitizeValue(dto.proposedValue, kind) ?? {}\n   const currentValue = sanitizeValue(dto.currentValue, kind)\n   const canResolve = dto.status === 'NEEDS_CONFIRMATION'\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/services/mappers/confirmationRequest.ts",
+      "old_path": "frontend/src/services/mappers/confirmationRequest.ts",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -13,12 +13,28 @@ async function parseJson<T>(res: Response): Promise<T> {\n   return (await res.json()) as T\n }\n \n+const TRANSIENT_GET_STATUSES = new Set([502, 503, 504])\n+const GET_RETRY_DELAYS_MS = [300, 900]\n+\n+const wait = (delayMs: number): Promise<void> =>\n+  new Promise((resolve) => window.setTimeout(resolve, delayMs))\n+\n export async function httpGet<T>(url: string): Promise<T> {\n-  const res = await fetch(url, {\n-    method: 'GET',\n-    headers: { Accept: 'application/json' },\n-  })\n-  return parseJson<T>(res)\n+  for (let attempt = 0; ; attempt += 1) {\n+    const res = await fetch(url, {\n+      method: 'GET',\n+      headers: { Accept: 'application/json' },\n+    })\n+\n+    if (\n+      !TRANSIENT_GET_STATUSES.has(res.status) ||\n+      attempt >= GET_RETRY_DELAYS_MS.length\n+    ) {\n+      return parseJson<T>(res)\n+    }\n+\n+    await wait(GET_RETRY_DELAYS_MS[attempt])\n+  }\n }\n \n export async function httpPost<T>(url: string, body?: unknown): Promise<T> {\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/services/http.ts",
+      "old_path": "frontend/src/services/http.ts",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "9ed8e1522814430fdbd3c92ab2b3afe343417131",
+  "id": 2147601,
+  "merge_request_id": 928424,
+  "patch_id_sha": "0ee5cb6402004b0c425aa01385849bc83d38efea",
+  "real_size": "3",
+  "start_commit_sha": "5913175dd6cde9f6804a5f0fab5c199331f8029f",
+  "state": "collected"
+}

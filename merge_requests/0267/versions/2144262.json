@@ -1,0 +1,47 @@
+{
+  "base_commit_sha": "23dd5bb1ce7dfb67a9cf199cb9c3388944970373",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T01:52:24.000+09:00",
+      "committed_date": "2026-08-08T01:52:24.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T01:52:24.000+09:00",
+      "extended_trailers": {},
+      "id": "a5fc452fff4d9494407127b8f3f400234950e973",
+      "message": "[FE](build) 운영 빌드에서 mock 비활성화\n\nS15P11E102-371. Vite 는 import.meta.env 를 빌드 타임에 정적 치환하므로 런타임 환경변수로는 mock 을 끌 수 없다. Dockerfile ARG 기본값으로 고정한다.\n\nUSE_MOCK_API 는 구현체를 고르고, GUARDIAN_API_AUTH_READY 는 HttpBomiService 의 assertGuardianApiReady() 게이트를 연다. 하나만 뒤집으면 전 화면이 빈다.\n\n롤백: --build-arg VITE_USE_MOCK_API=true\n",
+      "parent_ids": [
+        "23dd5bb1ce7dfb67a9cf199cb9c3388944970373"
+      ],
+      "short_id": "a5fc452f",
+      "title": "[FE](build) 운영 빌드에서 mock 비활성화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a5fc452fff4d9494407127b8f3f400234950e973"
+    }
+  ],
+  "created_at": "2026-08-08T01:52:46.356+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -13,6 +13,29 @@ COPY index.html ./\n COPY tsconfig*.json ./\n COPY vite.config.ts ./\n COPY src ./src\n+\n+# ── 운영 빌드에서 mock 을 끈다 (S15P11E102-371) ────────────────────────────\n+# Vite 는 import.meta.env.VITE_* 를 **빌드 타임에 정적 치환**한다. 컨테이너\n+# 런타임 환경변수로는 절대 바뀌지 않으므로 값을 여기서 굳혀야 한다.\n+#\n+# 플래그가 두 개인 이유 (frontend/src/services/bomiService.ts):\n+#   VITE_USE_MOCK_API            구현체를 고른다. MockBomiService <-> HttpBomiService\n+#   VITE_GUARDIAN_API_AUTH_READY HttpBomiService 안의 assertGuardianApiReady()\n+#                                게이트를 연다. false 면 모든 조회가 throw 한다.\n+# 하나만 뒤집으면 HttpBomiService 를 고르고도 게이트에 막혀 전 화면이 빈다.\n+#\n+# 주의: AUTH_READY=true 는 \"보호자 인증이 준비됐다\"는 뜻이 아니다. 보호자 채널\n+# 인증은 아직 없다(docs/backend-api-todo.md 1번). 단일 어르신 전제(P0)라\n+# 동작할 뿐이며, 인증이 붙기 전까지 이 이름은 사실과 다르다.\n+#\n+# 롤백(예시 데이터로 복귀):\n+#   docker compose build --build-arg VITE_USE_MOCK_API=true \\\n+#     --build-arg VITE_GUARDIAN_API_AUTH_READY=false frontend\n+ARG VITE_USE_MOCK_API=false\n+ARG VITE_GUARDIAN_API_AUTH_READY=true\n+ENV VITE_USE_MOCK_API=$VITE_USE_MOCK_API\n+ENV VITE_GUARDIAN_API_AUTH_READY=$VITE_GUARDIAN_API_AUTH_READY\n+\n RUN npm run build\n \n FROM nginx:1.30.4-alpine\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/Dockerfile",
+      "old_path": "frontend/Dockerfile",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "a5fc452fff4d9494407127b8f3f400234950e973",
+  "id": 2144262,
+  "merge_request_id": 927127,
+  "patch_id_sha": "0583e024f415f9e3d10b2d074201b386445867e7",
+  "real_size": "1",
+  "start_commit_sha": "09200a16219ae0b9cef6ca95023f188477683fb6",
+  "state": "collected"
+}

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "a51d588c9e1043774bbd1cd5bea59b051d6e50a9",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "requested review from @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T16:53:22.815+09:00",
+        "id": 2683462,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909653,
+        "noteable_iid": 74,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T16:53:22.818+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "02b770fd96abad28e1f998615fd530d6fa2c2fb4",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "requested review from @gcodms56 and removed review request for @khyeon.dev",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T16:53:29.101+09:00",
+        "id": 2683463,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909653,
+        "noteable_iid": 74,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T16:53:29.105+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "4aab063168b9da748528a0a249024346ef4d1d7d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "requested review from @khyeon.dev and removed review request for @gcodms56",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-27T16:53:35.315+09:00",
+        "id": 2683464,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909653,
+        "noteable_iid": 74,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-27T16:53:35.318+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "153c0d1a42f1d68d4d265f8a9ba4315b85e83926",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "전체적인 MQTT 계약 구조는 괜찮습니다!\n\n다만 실제 IoT 센서는 백엔드에 직접 MQTT 메시지를 발행하는 구조가 아니라,\n\n`도어/PIR 센서 → Zigbee → Sonoff 동글 → Raspberry Pi(Zigbee2MQTT) → MQTT Broker → Backend`\n\n구조입니다.\n\n따라서 문서의 `IoT → Backend` 표현을 `IoT Gateway(Raspberry Pi) → Backend`로 보완하면 실제 구성과 더 잘 맞을 것 같습니다.\n\n또한 `DOOR_OPENED`, `PRESENCE_DETECTED`는 센서가 직접 발행하는 값이 아니라, Raspberry Pi에서 Zigbee2MQTT의 `contact`, `occupancy` 값을 받아 계약 형식으로 변환하여 발행하는 이벤트라고 명시하면 좋을 것 같습니다.\n\nRaspberry Pi와 Jetson은 동일 네트워크에서 같은 MQTT Broker에 접속할 수 있으므로, 백엔드를 거치지 않고 센서 이벤트를 Jetson이 구독하는 단위 테스트 구조와 백엔드를 통해 시나리오를 제어하는 최종 서비스 구조를 구분해서 적으면 더 명확할 것 같습니다.\n\n추가로 MQTT Broker를 어느 장비 또는 서버에서 운영할지도 논의가 필요해 보입니다.",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T14:48:14.262+09:00",
+        "id": 2686342,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909653,
+        "noteable_iid": 74,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-28T14:48:14.262+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e670834852a203ebf6bcbc65157496a1669202ad",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-28T14:49:46.880+09:00",
+        "id": 2686351,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909653,
+        "noteable_iid": 74,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-28T14:49:46.891+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "93b78a1701e03910164b07cfa69a0bc88e33c336",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "assigned to @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T00:21:31.234+09:00",
+        "id": 2694504,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909653,
+        "noteable_iid": 74,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T00:21:31.244+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "9a53975ca58f7cec1fa90cbee9e19009d285a0be",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "mentioned in commit f7f163a0db0c459e27afaa8daeaa08c763742aaf",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T10:35:08.423+09:00",
+        "id": 2695421,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 909653,
+        "noteable_iid": 74,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T10:35:08.454+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

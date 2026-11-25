@@ -1,0 +1,47 @@
+{
+  "base_commit_sha": "e92998e7eecf1f78e2a22e761f694a8d0a402118",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-27T12:14:26.000+09:00",
+      "committed_date": "2026-07-27T12:20:06.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-27T12:20:06.000+09:00",
+      "extended_trailers": {},
+      "id": "438ab8782a600f6f9cc233d245e280b9c8629949",
+      "message": "[BE](test) S15P11E102-127 OpenAPI 문서 테스트를 백엔드 API 그룹 설정에 맞게 갱신\n",
+      "parent_ids": [
+        "e92998e7eecf1f78e2a22e761f694a8d0a402118"
+      ],
+      "short_id": "438ab878",
+      "title": "[BE](test) S15P11E102-127 OpenAPI 문서 테스트를 백엔드 API 그룹 설정에 맞게 갱신",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/438ab8782a600f6f9cc233d245e280b9c8629949"
+    }
+  ],
+  "created_at": "2026-07-27T12:21:04.388+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -71,13 +71,20 @@ class OpenApiDocumentationTest {\n     void swaggerConfigListsEveryStaticSpec() throws Exception {\n         String config = mockMvc.perform(get(\"/v3/api-docs/swagger-config\"))\n             .andExpect(status().isOk())\n-            .andExpect(jsonPath(\"$.urls.length()\").value(SPECS.size()))\n-            .andExpect(jsonPath(\"$['urls.primaryName']\").value(\"AI Vision Recognition API\"))\n+            // The config also exposes the live backend API group (\"bomi-backend\") as the\n+            // primary document alongside the static specs. The exact url count is a springdoc\n+            // implementation detail (groups may be merged), so assert a lower bound plus the\n+            // concrete presence of every expected entry below rather than an exact size.\n+            .andExpect(jsonPath(\"$.urls.length()\")\n+                .value(org.hamcrest.Matchers.greaterThanOrEqualTo(SPECS.size() + 1)))\n+            .andExpect(jsonPath(\"$['urls.primaryName']\").value(\"BOMI Backend API\"))\n             .andExpect(jsonPath(\"$.supportedSubmitMethods\").isEmpty())\n             .andReturn()\n             .getResponse()\n             .getContentAsString();\n \n+        assertThat(config).contains(\"BOMI Backend API\");\n+        assertThat(config).contains(\"/v3/api-docs/bomi-backend\");\n         for (OpenApiSpec spec : SPECS) {\n             assertThat(config).contains(spec.name());\n             assertThat(config).contains(\"/openapi/\" + spec.fileName());\n@@ -99,8 +106,11 @@ class OpenApiDocumentationTest {\n                 .andExpect(content().string(org.hamcrest.Matchers.containsString(\"openapi: 3.0.3\")));\n         }\n \n-        mockMvc.perform(get(\"/v3/api-docs\"))\n-            .andExpect(status().isNotFound());\n+        // The live backend API group is now generated and served from the application code\n+        // (springdoc.api-docs.enabled=true + group-configs \"bomi-backend\").\n+        mockMvc.perform(get(\"/v3/api-docs/bomi-backend\"))\n+            .andExpect(status().isOk())\n+            .andExpect(content().string(org.hamcrest.Matchers.containsString(\"openapi\")));\n     }\n \n     @Test\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/docs/OpenApiDocumentationTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/docs/OpenApiDocumentationTest.java",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "438ab8782a600f6f9cc233d245e280b9c8629949",
+  "id": 2091780,
+  "merge_request_id": 909084,
+  "patch_id_sha": "e053eaa68336612f6374553c6b34721c7996238d",
+  "real_size": "1",
+  "start_commit_sha": "e92998e7eecf1f78e2a22e761f694a8d0a402118",
+  "state": "collected"
+}

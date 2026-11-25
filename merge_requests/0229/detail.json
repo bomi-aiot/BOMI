@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "9",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-06T04:32:21.119+09:00",
+  "description": "## :pushpin: 작업 내용\n\nS15P11E102-346 의 마무리입니다. 자연스러운 대화 구현이 92fb0c1 로 ai-develop 에 머지된 뒤, 문서가 구현을 따라잡지 못한 지점을 4차원 적대 검증 워크플로(CLAUDE.md 주장 / 감사 원장 / 수치 실행검증 / 낡은 참조 사냥)로 찾아 전부 정정했습니다. WRONG 판정 16건이 나왔고 16건 모두 수정했습니다. 이 브랜치의 코드는 ai-develop 와 트리가 동일하며, 이 MR 의 diff 는 문서 10개 파일뿐입니다.\n\n## :mag: 주요 변경 사항\n\n| 파일 | 변경 |\n|----|----|\n| CLAUDE.md | §1 자연스러운 연속 대화를 기둥과 동급 기준으로 승격, §8 정정·삭제 정책 신설, §13 B1·B2 해소 반영, §17 에 11~~15번 항목 추가(1~~10 번호 불변), §20 임베딩 라우터 서술 2곳 정정(d7ce99a), §23 안티패턴 3건, §24 미결 2건 등재, §30 경계 리셋 귀속 정정 |\n| docs/natural-conversation/ 3종 | 감사에 §0 해소 원장 신설(B1·B2 해소, d7ce99a· 666ae0d 반영, BE 335/337 통합 지점 기록), 계획에 진행 현황 표, 설계에 구현 반영 주석 |\n| docs/carebot/ 4종 | PROGRESS §2.10 해소 반영·§7 이력, VERIFICATION 신규 테스트 43건 실행법, READING-ORDER·TRACE-MAP·FIELD- TEST-233 라우터 서술 갱신 |\n| WIP-RESUME.md | 삭제 (재개 완료) |\n\n## :test_tube: 테스트 내용\n\n- `pytest -m \"not integration and not manual\"` → `712 passed in 19.42s`\n- `ruff check src tests` → `All checks passed!`\n- 신규 테스트 3파일 별도 실행 → `43 passed in 0.93s` (문서에 적은 수치와 실측 일치 확인)\n\n## :camera: 스크린샷\n\n문서 변경으로 화면 변경이 없습니다.\n\n## :white_check_mark: 리뷰 요청 사항\n\n- CLAUDE.md §17 의 11\\~15번 항목이 팀이 합의할 자연스러움 기준으로 적절한지 봐 주십시오.\n- §24 에 새로 등재한 미결 2건(fact_candidate 취소, 웨이크워드 MQTT 발행)의 우선순위 판단을 부탁드립니다.\n\n## :pencil: 참고 사항\n\n- 실기(젯슨) 재검증은 전부 미실시입니다. 로직·문서 정합만 검증했습니다.\n- 관련 티켓: S15P11E102-346 (사후 등록). 후속 티켓: -347(BE 주소), -348(BE 취소), -349(웨이크워드 발행).",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "d3c38e912575a892c0f24abce51f46af947d749f",
+    "head_sha": "6269f10eca51a7ecde4f4c9b8442ce8e0e8537fe",
+    "start_sha": "d3c38e912575a892c0f24abce51f46af947d749f"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 924023,
+  "iid": 229,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "f1c1e7c75b2dcd6412f8daec801d982f4c7e4e0d",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-06T04:41:35.006+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-06T04:32:26.281+09:00",
+  "project_id": 1373900,
+  "reference": "!229",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!229",
+    "relative": "!229",
+    "short": "!229"
+  },
+  "reviewers": [],
+  "sha": "6269f10eca51a7ecde4f4c9b8442ce8e0e8537fe",
+  "should_remove_source_branch": true,
+  "source_branch": "ai/natural-conversation-wip",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "048ffbc563f345d12d10d067ca3825485977be09",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chat) 자연스러운 대화 - 5단계",
+  "updated_at": "2026-08-06T04:42:36.478+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/229",
+  "work_in_progress": false
+}

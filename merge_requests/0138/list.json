@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-02T17:41:40.476+09:00",
+  "description": "### **먼저 말씀드릴 것**\n\n**200\\~211에서 만든 것이 실행 경로에 하나도 연결되어 있지 않았습니다.**\n\n`main.py`가 띄우는 것은 `ConversationPipeline` — 200번 이전부터 있던 옛 입력 루프이고, STT → LLM → TTS를 직접 부릅니다. `build_graph`, `build_scheduler`, `build_door_subscriber`, `BackendGuardianNotifier`를 **아무도 호출하지 않았습니다.**\n\n즉 로봇을 켜면 게이트도, 침묵 사다리도, 현관도, 트리아지도, 온보딩도, 보호자 알림도 전혀 동작하지 않았습니다. 통과한 434건의 테스트는 전부 모듈을 직접 불러서 검증한 것이고, 그 모듈들은 아무도 부르지 않았습니다.\n\n각 티켓 MR에 \"부트스트랩이 아직 호출하지 않습니다\"라고 조각조각 적어 두긴 했습니다. 그런데 그 조각들을 합치면 _런타임 전체가 미연결_이라는 뜻이었고, 그 한 문장은 지금까지 말하지 않았습니다. 늦게 말씀드려 죄송합니다.\n\n### **무엇을 했나**\n\n`bootstrap.py`를 신설했습니다. 새 기능은 없고 전부 **잇기만** 합니다.\n\n| **잇는 것** | **안 이었을 때 무슨 일이** |\n|----------|-------------------|\n| 그래프 컴파일 + checkpointer | 대화가 매 턴 기억을 잃음 |\n| 재생기 주입 (TTS·오디오 출력·에코 가드) | 로봇이 판단은 하지만 소리가 안 남 |\n| 대화 적재 클라이언트 | 백엔드에 대화 기록이 안 쌓임 |\n| 스케줄러 (침묵·현관·일정·계약·outbox) | 능동 발화가 통째로 없음 |\n| 현관 MQTT 구독 | 재실이 영원히 UNKNOWN |\n| `runtime_state` 복원 | 재부팅마다 사다리가 0으로 |\n\n`main.py`가 기본으로 그래프 경로를 띄웁니다. `--legacy` 또는 `USE_GRAPH_RUNTIME=false`로 옛 경로로 되돌릴 수 있습니다 — 실기에서 문제가 나면 즉시 되돌려야 하는데, **그 되돌리기가 코드 수정이면 현장에서 못 합니다.**\n\n### **판단이 필요했던 것들**\n\n**`SENIOR_ID`가 없으면 기동하지 않습니다.**\\\n`thread_id`가 곧 어르신 id이고 모든 로컬 저장소의 키입니다. 임의의 기본값(`\"default\"` 같은)으로 시작하면 그 값으로 상태가 쌓이고, 나중에 진짜 id로 바꾸는 순간 그동안의 사다리와 재실 기록이 통째로 사라집니다. 조용히 시작하는 것보다 요란하게 실패하는 편이 낫다고 봤습니다.\n\n**보호자 채널 기본값을 바꿨습니다.**\\\n`outbox_flush`가 `LoggingGuardianNotifier`를 쓰고 있어서 T1이 **로그로만** 나가고 아무에게도 도달하지 않았습니다. 큐는 정상으로 보이고 보호자는 아무것도 못 받는 — 조용한 실패의 교과서적인 모양입니다. 이제 `BackendGuardianNotifier`가 기본입니다.\n\n**`--once`는 배경 작업을 띄우지 않습니다.**\\\n한 턴만 보려는 실행에 스케줄러가 뜨면, 정리되기 전에 틱이 돌아 제안이 큐에 남습니다. 다음 실행이 그걸 물려받아 \"왜 갑자기 말하지?\"가 됩니다.\n\n**배경 작업이 죽어도 대화는 뜹니다.**\\\n스케줄러가 없으면 능동 발화가 사라질 뿐이고, 브로커가 없으면 현관 신호가 없을 뿐입니다. 둘 다 반응형 대화를 막지 않습니다. 다만 **무엇이 꺼졌는지는 ERROR 로그로 남깁니다** — 조용히 반쪽으로 도는 것이 가장 나쁩니다.\n\n### **구현 중 걸린 것**\n\n`app.update_state()`가 상태만 쓰는 게 아니라 **그래프를 한 번 돌립니다.** 기동하자마자 `trigger_type` 없는 턴이 실행돼 `route_ingress`가 `KeyError`로 죽었습니다. `as_node=\"emit\"`(END로만 이어지는 종단 노드)으로 지정해 실행 없이 상태만 앉힙니다. 주석으로 남겼습니다.\n\n### **검증**\n\n* `pytest` **434 passed** (신규 18건: bootstrap 11, main 그래프 경로 4, 기타 3)\n* `ruff` All checks passed\n* 기존 `test_main.py` 4건은 옛 경로를 검증하던 것이라 `--legacy`를 붙였습니다. 되돌리기 경로가 살아 있다는 것 자체가 검증할 가치가 있습니다.\n\n### **⚠️ 실기 미검증**\n\n**이 티켓은 마이크·스피커·브로커 앞에서 한 번도 돌려보지 않았습니다.** 대역(fake)으로만 맞물려 있던 것들이 진짜로 맞물리는지는 실기에서 처음 드러납니다. 그래서 이 티켓이 **233(실기 통합 점검)의 전제조건**입니다.\n\n특히 확인이 필요한 것:\n\n* 오디오 장치 인덱스가 `robot` 모드에서 맞는지\n* 에코 가드가 실제 스피커 되먹임을 잡는지\n* MQTT 토픽 와일드카드가 실제 Zigbee 발행과 맞는지",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917881,
+  "iid": 138,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "6528ba1a8fdf4ea4d04020021c6f7bf9c9f74f16",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-02T17:41:45.503+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-02T17:41:42.035+09:00",
+  "project_id": 1373900,
+  "reference": "!138",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!138",
+    "relative": "!138",
+    "short": "!138"
+  },
+  "reviewers": [],
+  "sha": "aa2de60e1a9224f02391e1cc840a57cc93fcab5b",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-232-ai-런타임-배선",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "995971abb5cc8518eb382c6713c2270174bd87b6",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](infra) S15P11E102-232 런타임 배선 — 만든 것을 실제로 돌게 하는 작업",
+  "updated_at": "2026-08-02T17:41:45.724+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/138",
+  "work_in_progress": false
+}

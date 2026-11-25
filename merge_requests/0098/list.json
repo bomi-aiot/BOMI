@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T15:29:55.041+09:00",
+  "description": "## 📌 작업 내용\n- NavigationResultHandler가 결과의 성공/실패를 무시하고 무조건 도착 처리하던\n  문제 수정. 로봇이 보내는 payload.status로 분기하여, ARRIVED에만 시나리오를\n  진행하고 FAILED면 시나리오를 중단(로봇 SAFE_STOP)합니다.\n- 계약의 status vs outcome 불일치를 status로 통일(로봇 실제 코드 기준).\n\n## 🔍 주요 변경 사항\n- HomecomingContract: 결과 status 상수(ARRIVED/FAILED) + readResultStatus() 추가\n- NavigationResultHandler: status 분기\n  (ARRIVED→onRobotArrived, FAILED→onNavigationFailed, 누락/알수없음→경고 후 무시)\n- HomecomingOrchestrator: onNavigationFailed() 신규\n  (이미 종료된 시나리오는 무시=멱등, scenario.fail() + 로봇 SAFE_STOP)\n- docs/mqtt/topic-convention.md: 결과 payload 키를 outcome→status로 전면 통일\n  (NAVIGATION/SPEAK/CANCEL_RESULT + §10 검증), 백엔드 판정 규칙 명시\n\n## 🧪 테스트 내용\n- [x] 로컬 테스트 완료 — HomecomingE2eTest / ScenarioMqttHandlersTest 통과\n  - 해피패스(ARRIVED → COMPLETED)\n  - 실패(FAILED → 시나리오 FAILED, 로봇 SAFE_STOP, SPEAK 미발행)\n  - status 누락 결과를 도착으로 오해하지 않고 무시\n  - 종료된 시나리오에 늦은 실패 무시(멱등)\n  - 핸들러 ARRIVED/FAILED 분기\n- [x] 기존 기능 정상 동작 확인 — 기존 도착 픽스처에 status:ARRIVED 반영\n- [x] 빌드 성공 확인 — gradlew test BUILD SUCCESSFUL\n\n## ✅ 리뷰 요청 사항\n- status vs outcome을 status로 통일한 결정(로봇 contract.py 기준)이 적절한지\n- 실패 시 SAFE_STOP 전환 + 멱등(terminal 가드) 처리가 충분한지\n- status 누락/알수없음을 '무시'로 둔 정책(도착 오판 방지)이 적절한지\n\n## 📝 참고 사항\n- 로봇은 결과에 status(ARRIVED/FAILED)를 이미 발행 중이라 로봇 측 변경 없음.\n- reasonCode/message는 선택 진단 정보이며 현재 백엔드는 미사용.\n\nCloses S15P11E102-192",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 914484,
+  "iid": 98,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "4b3755fdc11366f973b78a75535adb6f2b406bee",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T16:34:54.687+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-30T15:29:56.235+09:00",
+  "project_id": 1373900,
+  "reference": "!98",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!98",
+    "relative": "!98",
+    "short": "!98"
+  },
+  "reviewers": [],
+  "sha": "0dd8fa2da22c85ed3d1ed3fc4c3936e3a86b5eb1",
+  "should_remove_source_branch": true,
+  "source_branch": "be/fix/S15P11E102-192-navigation-result-outcome",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "fd6cab5f627bbd2e44bdcb52017cb53149c0677c",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE] S15P11E102-192 NAVIGATION_RESULT status 기반 실패 처리 및 문서 status 통일",
+  "updated_at": "2026-07-30T16:34:55.175+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/98",
+  "work_in_progress": false
+}

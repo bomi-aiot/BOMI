@@ -1,0 +1,128 @@
+{
+  "base_commit_sha": "eab018e55b6b9451d7e08db3eb10136caf8ecbe9",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T05:09:03.000+09:00",
+      "committed_date": "2026-08-05T05:09:03.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T05:09:03.000+09:00",
+      "extended_trailers": {},
+      "id": "94ccb88058ad40bb26c8abaa05b0805aa9924c6a",
+      "message": "[BE](memory) S15P11E102-255 대화 사실 후보 제출 엔드포인트를 만든다 — 자유 대화가 기억으로 남는 첫 통로\n\n로봇이 자유 대화에서 추출한 사실을 fact_candidate 큐에 쌓는 POST\n/api/v1/robot/fact-candidates 를 추가한다. 기존\nFactCandidate.fromConversationMessage 팩토리를 재사용하고,\nconversationId 가 요청한 seniorId 것이 맞는지, sourceMessageId 가 그\nconversationId 에 속하는지 검증해 다른 어르신의 발화가 섞여 들어가는\n것을 막는다. 위험도 분류·동의 확인·중복 억제는 이 티켓의 다른 절반\n(자동 저장/확인 대기 분기) 몫으로 남겨둔다.\n",
+      "parent_ids": [
+        "c0153e63626732e32c8ef258cf29b9780f3b58a9"
+      ],
+      "short_id": "94ccb880",
+      "title": "[BE](memory) S15P11E102-255 대화 사실 후보 제출 엔드포인트를 만든다 — 자유 대화가 기억으로 남는 첫 통로",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/94ccb88058ad40bb26c8abaa05b0805aa9924c6a"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T04:53:47.000+09:00",
+      "committed_date": "2026-08-05T04:53:47.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T04:53:47.000+09:00",
+      "extended_trailers": {},
+      "id": "c0153e63626732e32c8ef258cf29b9780f3b58a9",
+      "message": "[BE](memory) S15P11E102-262 회상 씨앗을 심고 반복·유출 결함을 먼저 닫는다 — 재료가 없던 회상이 이제는 있고, 있어도 새지 않는다\n\nrecencyWeight 가 lastUsedAt 을 가점에 섞어 방금 쓴 기억을 오히려 더 잘\n뽑히게 만들던 결함을 고쳐 usagePenaltyWeight 로 분리하고, selectMemories\n가 markUsed() 를 벌크로 호출하게 했다. DashboardService 의 memory 조회에\nfindRetrievable 과 같은 가시성 필터를 추가해 PRIVATE 기억이 보호자 화면에\n새던 경로를 막았다. 온보딩 질문 세트에 회상 씨앗 4문항(고향·예전 직업·\n좋아하는 음식·노래)을 추가하고 김순자 시드에 대응 데이터를 심었다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9"
+      ],
+      "short_id": "c0153e63",
+      "title": "[BE](memory) S15P11E102-262 회상 씨앗을 심고 반복·유출 결함을 먼저 닫는다 — 재료가 없던 회상이 이제는 있고, 있어도 새지 않는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c0153e63626732e32c8ef258cf29b9780f3b58a9"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T04:22:17.000+09:00",
+      "committed_date": "2026-08-05T04:22:17.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T04:22:17.000+09:00",
+      "extended_trailers": {},
+      "id": "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9",
+      "message": "[BE](api) S15P11E102-258 온보딩·재질의 확정 답변을 memory·care_record 로 실체화한다 — 확인됐다는 표시만 남기고 값이 증발하던 결함을 닫는다\n\nconfirmAndMaterialize 로직을 FactMaterializer 공용 컴포넌트로 추출해 가디언웹·\n온보딩·재질의 세 경로가 모두 같은 곳에서 memory/care_record 행을 쓰고\ncandidate.materialize(savedRowId) 까지 연결하도록 통일한다. care_record\n분기에서 attachSources 호출이 빠져 source_candidate_id 가 채워지지 않던\n결함도 함께 고친다 — 이 값이 비면 같은 candidate 가 두 번 실체화되어도\nUNIQUE 제약이 막아주지 못한다.\n",
+      "parent_ids": [
+        "2ed15ff096077fd0c50f23201dda0623a8577549"
+      ],
+      "short_id": "17ba6b61",
+      "title": "[BE](api) S15P11E102-258 온보딩·재질의 확정 답변을 memory·care_record 로 실체화한다 — 확인됐다는 표시만 남기고 값이 증발하던 결함을 닫는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/17ba6b6121cfc83e7c5e451da98ef6f418ade3a9"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T03:59:29.000+09:00",
+      "committed_date": "2026-08-05T03:59:29.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T03:59:29.000+09:00",
+      "extended_trailers": {},
+      "id": "2ed15ff096077fd0c50f23201dda0623a8577549",
+      "message": "[BE](schema) S15P11E102-261 기상·취침 시각과 만성 통증 부위·단골 병원을 개인값으로 채운다 — 개인차가 있어야 할 값이 전역 상수이거나 없던 문제를 닫는다\n\nV11 마이그레이션으로 app_user.wake_time·sleep_time·chronic_pain_area·\npreferred_hospital(전부 nullable) 을 추가한다. 만성 통증 부위와 단골 병원은\ncare_record 대신 app_user 의 단순 문자열 컬럼으로 둔다 —\nOnboardingMaterializer 가 아직 care_record 쓰기 경로를 갖지 못한 문제\n(S15P11E102-258) 에 걸리지 않고 이 티켓 하나로 끝내기 위해서다.\nchronic_pain_area 는 응급 판정(triage)에 절대 쓰지 않는다는 제약을 컬럼\n주석과 엔티티 문서에 명시했다 — 실제 판정 로직을 읽지 않게 고정하는\n회귀 테스트는 robot/ai_chat(AI 라인) 몫이라 이 브랜치 범위 밖이다.\n\nConversationContextResponse.SeniorProfile 에 네 필드를 추가하고\nbuildProfile() 에서 채운다. 값이 없으면 해당 줄만 조용히 빠지고 오류가\n나지 않는다(CLAUDE.md §8). 온보딩 질문 세트에 WAKE_TIME·SLEEP_TIME\n(PERSONALIZATION_CONSENT 게이트, 비민감)·CHRONIC_PAIN_AREA·\nPREFERRED_HOSPITAL(HEALTH_DATA_CONSENT 게이트, 민감+확인 필수이지만\napp_user 대상이라 확정 즉시 반영) 을 추가하고 OnboardingMaterializer 에\n분기를 더한다. validate-column-definition.py 의 required_codes, 컬럼정의서\nCSV 스냅샷(columns.csv), FlywayMigrationValidationTest 의 기대 버전 목록에\n\"11\" 을 반영한다.\n\n루틴 베이스라인(평소 패턴 학습) 자체는 이 티켓 범위 밖이다 — 컬럼만 채우고\n필터 구현은 남겨 둔다(jobs/ticks.py 의 기존 주석대로).\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "866199727444865f025b4a4b3380c35fc442fd12"
+      ],
+      "short_id": "2ed15ff0",
+      "title": "[BE](schema) S15P11E102-261 기상·취침 시각과 만성 통증 부위·단골 병원을 개인값으로 채운다 — 개인차가 있어야 할 값이 전역 상수이거나 없던 문제를 닫는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2ed15ff096077fd0c50f23201dda0623a8577549"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T03:41:18.000+09:00",
+      "committed_date": "2026-08-05T03:41:18.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T03:41:18.000+09:00",
+      "extended_trailers": {},
+      "id": "866199727444865f025b4a4b3380c35fc442fd12",
+      "message": "[BE](schema) S15P11E102-260 known_person 테이블을 신설한다 — 회피 대상 안전장치를 처음으로 작동시킨다\n\nV10 마이그레이션으로 known_person(이름·관계·is_deceased·동거 여부 등)을 신설하고,\nConversationContextService.extractAvoidTopics 의 권위를 conversation_preferences\njsonb 의 avoid_topics 문자열 목록에서 known_person 조회로 옮긴다. is_deceased 는\nTRUE/FALSE/NULL 세 값을 구분하며 NULL(모름)도 TRUE 와 동일하게 회피 대상으로\n취급한다. jsonb 경로는 known_person 이 전혀 없을 때만 쓰는 호환 폴백으로 남는다.\n\n보호자 앱용 명부 CRUD API(KnownPersonController/Service)를 추가한다 — 화면(FE)은\n별도 티켓(S15P11E102-327)이 맡는다. 김순자 시드에 사망 가족 1명(박정호)·생존\n가족 1명(김민수)을 추가해 \"말하지 않을 주제\" 섹션이 실제로 채워지는 경로를\n만든다. 컬럼정의서 스냅샷(tables.csv, 14→15)과 mvp-erd.md 를 갱신한다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a"
+      ],
+      "short_id": "86619972",
+      "title": "[BE](schema) S15P11E102-260 known_person 테이블을 신설한다 — 회피 대상 안전장치를 처음으로 작동시킨다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/866199727444865f025b4a4b3380c35fc442fd12"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T03:16:14.000+09:00",
+      "committed_date": "2026-08-05T03:16:14.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T03:16:14.000+09:00",
+      "extended_trailers": {},
+      "id": "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a",
+      "message": "[BE](schema) S15P11E102-259 생년월일과 질환을 대화 문맥에 싣는다 — 프롬프트가 찾던 두 칸을 서버가 채운다\n\nrecord_type 이름표 오타부터 고친다: ConversationContextService 만\n\"CONDITION\"·\"SCHEDULE\" 이라는 존재하지 않는 값을 찾고 있었다(실제 값은\nHEALTH_CONDITION·PERSONAL_SCHEDULE). record_type 이 raw String 이라 컴파일러가\n막지 못했고 결과가 항상 0건이라 오류도 없었다.\n\nV9 마이그레이션으로 app_user.birth_date(nullable) 를 추가하고, 나이는 저장하지\n않고 조회 시점에 계산한다. ConversationContextResponse.SeniorProfile 에 age·\nconditions 를 추가했다 — conditions 는 동의된 HEALTH_CONDITION care_record 를\n정확 조회로 싣는다(CLAUDE.md §8, 벡터 검색 아님). 생년월일이 없으면 age 는\nnull 이고 오류는 나지 않는다.\n\n온보딩 질문 세트에 BIRTH_DATE(개인화 동의 게이트, 비민감, PREFERRED_NAME 과\n같은 모양)를 추가하고 OnboardingMaterializer 에 분기를 더했다.\nvalidate-column-definition.py 의 required_codes 와 컬럼정의서 CSV 스냅샷\n(257 이 만든 columns.csv)에도 이번 스키마 변경분을 반영했다.\nFlywayMigrationValidationTest 의 기대 버전 목록에 \"9\" 를 추가했다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "eab018e55b6b9451d7e08db3eb10136caf8ecbe9"
+      ],
+      "short_id": "5a8c1e6a",
+      "title": "[BE](schema) S15P11E102-259 생년월일과 질환을 대화 문맥에 싣는다 — 프롬프트가 찾던 두 칸을 서버가 채운다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a"
+    }
+  ],
+  "created_at": "2026-08-05T09:06:53.658+09:00",
+  "diffs": [],
+  "head_commit_sha": "94ccb88058ad40bb26c8abaa05b0805aa9924c6a",
+  "id": 2130485,
+  "merge_request_id": 922270,
+  "patch_id_sha": "017a1ad20d91cf1c599a444c604ea0a7dcae1e4d",
+  "real_size": "44",
+  "start_commit_sha": "c1505478c7b9515cbb3e9a0aacfb45938eb5cdbc",
+  "state": "without_files"
+}

@@ -1,0 +1,47 @@
+{
+  "base_commit_sha": "7ddf5bd3b9c05825438a075b73a1380d489e1490",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T14:09:33.000+09:00",
+      "committed_date": "2026-08-05T14:09:33.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T14:09:33.000+09:00",
+      "extended_trailers": {},
+      "id": "28f74a1eb29e003f52fd38dd536518a96f0a7f0a",
+      "message": "[BE](schema) S15P11E102-330 V9 중복본을 마저 지운다 — 333 이 V14 를 만들었지만 원본을 남겨 뒀다\n\nS15P11E102-333 이 V9__add_ai_conversation_runtime.sql 을 V14 로 옮기는 수정을 했지만,\n새 파일을 추가만 하고 원래 V9 파일을 삭제하지 않았다. 그래서 지금도 V9 를 두 파일이\n점유한 상태이고, Flyway 는 여전히 \"Found more than one migration with version 9\" 로\n기동을 거부한다 — be-develop 의 백엔드 테스트가 계속 빨갛다.\n\n내용은 V14 에 그대로(설명 주석까지 붙어) 살아 있으므로, 남은 중복본만 지운다.\nFlywayMigrationValidationTest 의 기대 목록은 333 이 이미 1~14 로 복구해 두었다.\n",
+      "parent_ids": [
+        "7ddf5bd3b9c05825438a075b73a1380d489e1490"
+      ],
+      "short_id": "28f74a1e",
+      "title": "[BE](schema) S15P11E102-330 V9 중복본을 마저 지운다 — 333 이 V14 를 만들었지만 원본을 남겨 뒀다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/28f74a1eb29e003f52fd38dd536518a96f0a7f0a"
+    }
+  ],
+  "created_at": "2026-08-05T14:09:37.994+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "0",
+      "collapsed": false,
+      "deleted_file": true,
+      "diff": "@@ -1,44 +0,0 @@\n--- AI 대화 요청을 이동 전에 보존하고, MQTT 시작/종료 이벤트를 DB 행과 연결한다.\n-\n-ALTER TABLE scenario\n-    ADD COLUMN conversation_request jsonb,\n-    ADD COLUMN active_navigation_command_id varchar(64),\n-    ADD COLUMN active_navigation_target varchar(30);\n-\n-ALTER TABLE scenario\n-    ADD CONSTRAINT ck_scenario_conversation_request_object\n-    CHECK (conversation_request IS NULL OR jsonb_typeof(conversation_request) = 'object'),\n-    ADD CONSTRAINT ck_scenario_active_navigation_pair\n-    CHECK ((active_navigation_command_id IS NULL) = (active_navigation_target IS NULL)),\n-    ADD CONSTRAINT ck_scenario_active_navigation_target\n-    CHECK (active_navigation_target IS NULL\n-        OR active_navigation_target IN ('LIVING_ROOM', 'ENTRANCE', 'DEFAULT')),\n-    ADD CONSTRAINT uq_scenario_active_navigation_command\n-    UNIQUE (active_navigation_command_id);\n-\n-ALTER TABLE conversation\n-    ADD COLUMN start_command_id varchar(64),\n-    ADD COLUMN ai_started_at timestamptz,\n-    ADD COLUMN end_outcome varchar(30),\n-    ADD COLUMN reason_code varchar(100);\n-\n--- 이번 시나리오 계약은 하나의 scenario와 하나의 conversation만 연결한다.\n-ALTER TABLE conversation\n-    ADD CONSTRAINT uq_conversation_scenario UNIQUE (scenario_id),\n-    ADD CONSTRAINT uq_conversation_start_command UNIQUE (start_command_id);\n-\n--- 10초 시작 대기와 5분 전체 대화 제한을 매 tick마다 전체 테이블 스캔하지 않게 한다.\n-CREATE INDEX ix_conversation_pending_ai_start\n-    ON conversation (started_at)\n-    WHERE status = 'OPEN' AND start_command_id IS NOT NULL AND ai_started_at IS NULL;\n-\n-CREATE INDEX ix_conversation_active_ai\n-    ON conversation (ai_started_at)\n-    WHERE status = 'OPEN' AND start_command_id IS NOT NULL AND ai_started_at IS NOT NULL;\n-\n-COMMENT ON COLUMN scenario.conversation_request IS\n-    '이동 전에 확정한 AI 대화 intent, 첫 문장, triggerContext JSON';\n-COMMENT ON COLUMN conversation.started_at IS\n-    '일반 대화 시작 시각 또는 시나리오 START_CONVERSATION 요청 시각';\n-COMMENT ON COLUMN conversation.ai_started_at IS\n-    'AI가 CONVERSATION_STARTED로 수락을 확인한 시각';\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/resources/db/migration/V9__add_ai_conversation_runtime.sql",
+      "old_path": "backend/src/main/resources/db/migration/V9__add_ai_conversation_runtime.sql",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "28f74a1eb29e003f52fd38dd536518a96f0a7f0a",
+  "id": 2132770,
+  "merge_request_id": 922990,
+  "patch_id_sha": "94677342cf07b96588adcfeccb6339065a8a5586",
+  "real_size": "1",
+  "start_commit_sha": "7ddf5bd3b9c05825438a075b73a1380d489e1490",
+  "state": "collected"
+}

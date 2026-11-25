@@ -1,0 +1,37 @@
+[
+  {
+    "id": "c13a0d45910c3a87176bfbf38b167c9657c73c3f",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit c3353201d0499e9425a0d1d6c744ea2f1091e722",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-10T07:58:51.729+09:00",
+        "id": 2743875,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 928425,
+        "noteable_iid": 307,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-10T07:58:51.740+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

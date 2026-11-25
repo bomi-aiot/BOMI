@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "8",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T21:04:35.459+09:00",
+  "description": "## 📌 작업 내용\n\n`llm/medical_flow.py`(병원·약국·의약품 function-calling)와 `weather/` 클라이언트가 legacy 경로(`pipeline.py`, `--legacy`)에만 배선되어 있었습니다. `classify_intent`는 \"근처 병원 어디야\", \"오늘 서울 날씨 어때\" 같은 발화를 이미 `info`로 정확히 분류하지만, `handle_info`에는 조회 능력이 없어 근거 없는 생성 한 번으로 끝났습니다 — 그럴듯하지만 지어낸 답이 나갔습니다.\n\n단순 배선이 아니라 두 규칙과 충돌해 설계 판단이 필요했습니다.\n\n- **어느 노드가 조회하는가.** `medical_flow.handle_medical_query`는 자체적으로 Gemini function-calling 왕복을 합니다. 이것을 `handle_info` 안에서 그대로 부르면 핸들러가 직접 I/O를 하게 되어 CLAUDE.md §23을 깹니다. 그래서 조회 자체를 **`context_read`**(`graph/context.py`)로 올렸습니다. 이미 문맥을 조립하는 노드이고, 결과를 `ctx[\"documents\"]`에 담으면 `prompts/builder.py`가 `info` 인텐트에서 이미 \"참고 자료\"로 렌더하는 슬롯을 그대로 씁니다 — 빌더 시그니처를 바꾸지 않았습니다. `handle_info`는 여전히 `_generate()` 한 번만 부르는 얇은 핸들러로 남습니다(§16 생성 호출 1회 예산 유지).\n- **반응형 턴은 이 시점에 아직 `intent`가 없다.** 그래프 순서가 `context_read -> classify_intent`라, 어르신이 먼저 말한 턴은 조회 여부를 정할 때 `classify_intent`의 판정을 빌려 쓸 수 없습니다. `context_read` 안에 정서·일정 표지만 먼저 거르는 사전 판정을 두고, 의료 힌트 표지가 있을 때만 의료 라우터를 부르도록 좁혔습니다. 처음에는 힌트 없이 매 반응형 턴마다 라우터를 불렀는데, 기존 e2e 테스트 문구(\"내 약 뭐야\")가 걸려 실제 모델을 로딩하려다 테스트 스위트가 300초 넘게 멈췄습니다 — 힌트 게이트로 좁혀 해결했고, 힌트에 바른 \"약\"을 넣지 않은 이유도 같습니다.\n- **라우터를 두 번 안 부르게.** `context_read`가 의료 라우터를 부른 결과를 `state[\"is_medical_query\"]`에 남기고, `classify_intent`는 필요하면 그 값을 재사용합니다. `context_read`는 이 값을 스스로 '읽지'는 않습니다 — 이 노드가 매 턴 가장 먼저 돌기 때문에, 이 시점의 값은 지난 턴이 남긴 낡은 값입니다.\n\n도시 추출 로직은 legacy(`pipeline.py`)에서 `weather/client.py`로 옮겨 두 경로가 같은 구현 하나를 공유하도록 했습니다.\n\n조회 실패(기상청 API 에러, Gemini 다운 등)는 예외를 밖으로 던지지 않고, \"지금 확인할 수 없다, 지어내지 말고 솔직히 답하거나 되물어라\"는 지시문을 \"참고 자료\" 문서로 만들어 넣습니다.\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 |\n|---|---|\n| `graph/context.py` | `context_read`가 날씨·의료 조회를 수행해 `ctx[\"documents\"]`에 담음. 의료 힌트 게이트, 조회 실패 처리, 의료 판정 캐시 추가 |\n| `state.py` | `ConvState`에 `is_medical_query` 필드 추가 |\n| `weather/client.py` | `extract_city()` 함수 추가(legacy에서 이관) |\n| `pipeline.py` | `_extract_city`가 `weather/client.extract_city`를 위임 호출(중복 제거) |\n| `tests/test_weather_medical_lookup.py` | 신규. 단위 테스트 9건 |\n| `tests/test_turn_end_to_end.py` | 그래프를 태워 \"참고 자료\" 렌더와 생성 호출 1회를 검증하는 e2e 5건 추가 |\n| `tests/test_weather_client.py` | `extract_city` 단위 테스트 2건 추가 |\n| `docs/carebot/PROGRESS.md` | §1 표에 311 행, §6 상세, §7 갱신 이력 |\n| `tests/test_bootstrap.py` | (범위 밖, 별도 커밋) S15P11E102-319 |\n\n## 🧪 테스트 내용\n\n```\ncd robot/ai_chat\nvenv/Scripts/ruff.exe check src tests\n→ All checks passed!\n\npytest -q -m \"not integration and not manual\"\n→ 470 passed in 16.74s\n```\n\n- `tests/test_weather_medical_lookup.py` — 9 passed (신규, 단위)\n- `tests/test_turn_end_to_end.py` — 12 passed (기존 7 + 신규 5, e2e)\n- `tests/test_weather_client.py` — 5 passed (기존 3 + 신규 2)\n- legacy 경로 관련 전체 — 43 passed, 단독 실행으로 회귀 없음 재확인\n\n완료 조건 대응:\n- 날씨 질문 1턴 생성 호출 1회 → `test_weather_question_makes_exactly_one_generation_call`\n- 프롬프트에 \"참고 자료\" 렌더(그래프 경유) → `test_weather_question_renders_reference_material_in_the_prompt` 외\n- 의료 판정 1턴 1회 → `test_medical_determination_is_reused_by_classify_intent_in_the_same_turn`\n- 조회 실패 시 솔직한 답변 → `test_*_lookup_failure_leads_to_an_honest_reply_not_fabrication`\n- legacy 경로 불변 → 기존 `test_pipeline.py` 전부 통과\n\n## 📷 스크린샷\n\n백엔드·런타임 로직 변경으로 화면 변경이 없습니다.\n\n## ✅ 리뷰 요청 사항\n\n- `context.py`의 `_MEDICAL_HINT_MARKERS`에서 바른 \"약\"을 일부러 뺀 판단(개인 복약 질문과 병원·약국 검색을 구분)이 타당한지 봐주세요. 목록을 넓힐 때는 기존 e2e 테스트 문구와의 충돌(실제 라우터 모델 로딩 유발)을 함께 확인해야 합니다.\n- 의료 질문은 조회 + 응답 생성으로 모델 호출이 총 두 번입니다. §16 \"턴당 생성 호출 1회\"는 생성 호출 기준으로 지켰지만, 조회까지 포함한 전체 지연 예산이 실기에서 괜찮은지는 미검증입니다.\n\n## 📝 참고 사항\n\n- **실기(Jetson) 미검증입니다.** 자동 테스트는 전부 대역입니다.\n- **선행 티켓 252(의료 조회 인자 정합)는 아직 반영되지 않은 상태로 배선했습니다.**\n- **범위 밖 선행 결함을 별도 커밋으로 포함했습니다(S15P11E102-319).**\n- 의료 힌트 표지 목록은 실사용 발화로 넓혀야 하는 튜닝 대상입니다.\n- **306 과 `test_turn_end_to_end.py` 끝부분에서 사소한 추가형 충돌이 있습니다.** 둘 다 파일 끝에 새 테스트 블록을 붙였을 뿐이라, 병합 시 두 블록을 순서 상관없이 이어 붙이면 해결됩니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "ca674e0a1d960c5426b8677cb76bb64158bb4778",
+    "head_sha": "9be5cf5a2c36038b87b5fa550a9def87b3589ec6",
+    "start_sha": "ca674e0a1d960c5426b8677cb76bb64158bb4778"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 921883,
+  "iid": 187,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "5de97c6ab22811b8379063a95e08dcdca3760961",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T21:42:58.795+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-04T21:05:12.471+09:00",
+  "project_id": 1373900,
+  "reference": "!187",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!187",
+    "relative": "!187",
+    "short": "!187"
+  },
+  "reviewers": [],
+  "sha": "9be5cf5a2c36038b87b5fa550a9def87b3589ec6",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-311-ai-날씨의료조회배선",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+  "updated_at": "2026-08-06T04:09:20.287+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/187",
+  "work_in_progress": false
+}

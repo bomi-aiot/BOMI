@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "10",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-07T22:42:53.659+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n## :pushpin: 작업 내용\n\n현관·거실·복귀 좌표를 실측 지도 기준으로 잡고, 젯슨에서 Nav2 실주행으로 도착까지 확인했습니다.\n\n- 매핑·주행 2단계 스크립트(`bomi_map.sh`/`bomi_goto.sh`)로 재매핑 시 좌표가 자동 갱신되게 했습니다 — LIVING_ROOM·DEFAULT 가 옛 좌표계에 남아 세 시나리오가 통째로 실패하던 문제를 막습니다.\n- 주행을 실패로 오판하던 3건(AMCL 확인·대기 교착·종료 코드)과 `robot_radius` 0.30 → 0.20 실측 반영을 함께 포함합니다.\n\n## :mag: 주요 변경 사항\n\n- 변경 사항 1\n- 변경 사항 2\n\n## :test_tube: 테스트 내용\n\n- [ ] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [ ] 빌드 성공 확인\n\n## :camera: 스크린샷\n\n<!--화면 변경이 있다면 첨부해주세요.-->\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 중점적으로 확인했으면 하는 부분을 작성해주세요.\n\n## :pencil: 참고 사항\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\nCloses S15P11E102-359",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "020f70a4c79723aa289a7d8f4de60e3bcc5195a6",
+    "head_sha": "1de2104509b32732ab800a1501913446544bd053",
+    "start_sha": "020f70a4c79723aa289a7d8f4de60e3bcc5195a6"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 927039,
+  "iid": 262,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "ee16ca76d5ebd2706ba1580e121358d858372d8b",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-07T23:11:16.426+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-07T22:42:55.975+09:00",
+  "project_id": 1373900,
+  "reference": "!262",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!262",
+    "relative": "!262",
+    "short": "!262"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+      "id": 30876,
+      "locked": false,
+      "name": "조은채",
+      "public_email": null,
+      "state": "active",
+      "username": "gcodms56",
+      "web_url": "https://lab.ssafy.com/gcodms56"
+    }
+  ],
+  "sha": "1de2104509b32732ab800a1501913446544bd053",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-359-entrance-waypoint-nav2-verify",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "275f2d3a3682941d96df4a9c35f4098a38f3495c",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT] S15P11E102-359 현관 waypoint 실측과 Nav2 실주행 검증",
+  "updated_at": "2026-08-07T23:11:17.062+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/262",
+  "work_in_progress": false
+}

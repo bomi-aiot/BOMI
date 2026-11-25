@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-21T14:43:06.103+09:00",
+  "description": "## 관련 이슈\n\n- Jira: S15P11E102-63\n\n## 작업 목적\n\n귀가 환영 시나리오의 E2E 연동을 시작하기 전에 Backend, IoT, Robot, AI 담당자가 공통으로 사용할 통신 계약과 상태 전이를 정의했습니다.\n\n## 주요 변경사항\n\n- 귀가 환영 시나리오 Happy Path 및 상태 전이 정의\n- 공통 식별자 정의\n  - `eventId`\n  - `scenarioId`\n  - `commandId`\n  - `requestId`\n  - `robotId`\n  - `occurredAt`\n- MQTT 토픽 및 JSON 메시지 계약 정의\n- AI Vision 연동 API 정의\n  - 사람 인식 요청\n  - 사람 감지 결과 Callback\n- 대화·음성 AI 연동 API 정의\n  - 응답 문장 및 음성 생성\n  - 생성된 음성 파일 다운로드\n- 실패·타임아웃·재시도 정책 정의\n- OpenAPI YAML 기반 Swagger UI 설정\n- DB 없이 API 문서를 확인할 수 있는 `docs` 프로필 추가\n\n## 주요 API\n\n- `POST /api/v1/recognitions`\n  - Backend → AI Vision 사람 인식 요청\n- `POST /api/v1/integrations/vision/results`\n  - AI Vision → Backend 사람 감지 결과 전달\n- `POST /api/v1/conversations/generate`\n  - Backend → 대화·음성 AI 응답 생성 요청\n- `GET /api/v1/audio/{audioId}`\n  - Robot → 대화·음성 AI 음성 파일 다운로드\n\n## 문서 위치\n\n- 전체 시나리오: `docs/scenario/homecoming-welcome.md`\n- MQTT 계약: `docs/mqtt/topic-convention.md`\n- API 문서 안내: `docs/api/README.md`\n- OpenAPI YAML: `backend/src/main/resources/static/openapi/`\n\n## Swagger UI 확인 방법\n\n```bash\ncd backend\n./gradlew bootRun --args=\"--spring.profiles.active=docs\"\n```\n\nCloses S15P11E102-63",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 906701,
+  "iid": 18,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::be",
+    "type::docs"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "38a0fac46adc47da43f9e4b16ece47037026c3bc",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-21T14:53:06.578+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-21T14:43:07.810+09:00",
+  "project_id": 1373900,
+  "reference": "!18",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!18",
+    "relative": "!18",
+    "short": "!18"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "a38fc806d7455af630c68f895c010d952a8ae766",
+  "should_remove_source_branch": true,
+  "source_branch": "be/docs/S15P11E102-63-homecoming-contracts",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "b64c70a0fbc784fcd5a92b175c080effde18c8da",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE] S15P11E102-63 귀가 환영 시나리오 통신 계약 및 상태 전이 정의",
+  "updated_at": "2026-07-21T14:53:06.817+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/18",
+  "work_in_progress": false
+}

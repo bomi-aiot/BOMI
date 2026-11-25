@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "17",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T11:57:35.917+09:00",
+  "description": "<!--\nMR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n-->\n\n## 📌 작업 내용\n\n- STT·일반 Gemini·의료 Gemini·Typecast TTS·기상청 호출에 공통 timeout과 제한적 retry 정책을 적용했습니다.\n- 무한 폴링과 불명확한 KeyError 대신 상한이 있는 대기와 예측 가능한 외부 서비스 오류를 사용하도록 변경했습니다.\n- 실제 네트워크 없이 일시 장애·영구 오류·잘못된 응답을 검증하는 회귀 테스트를 추가했습니다.\n\n## 🔍 주요 변경 사항\n\n- 429·502·503과 timeout·connection 오류만 설정된 횟수 안에서 지수 backoff로 재시도합니다.\n- 400·401·403 및 그 밖의 영구 오류는 재시도하지 않고 즉시 실패합니다.\n- HTTP timeout·최대 시도 횟수·backoff 상한과 STT 폴링·토큰 TTL을 중앙 설정 및 `.env.example`에 추가했습니다.\n- 외부 오류의 개발자 진단 정보와 사용자 안내 문구를 `ExternalServiceError`에서 분리했습니다.\n- STT 인증 토큰을 TTL 동안 재사용하고 만료 시 갱신하며, 업로드 응답 ID와 폴링 상태·utterances를 검증합니다.\n- STT 전체 폴링 deadline이 개별 요청 timeout과 retry backoff까지 포함해 초과되지 않도록 제한했습니다.\n- Gemini의 JSON·candidates·content·parts·text, Typecast의 WAV payload, 기상청 resultCode·body·items 구조를 검증합니다.\n- 의료 Gemini도 같은 HTTP 정책을 사용하고 상세 오류는 로그에만 남긴 뒤 고정 사용자 문구를 반환합니다.\n\n## 🧪 테스트 내용\n\n- [x] 로컬 테스트 완료\n- [ ] 기존 기능 정상 동작 확인\n- [x] 빌드 성공 확인\n\n- 기본 및 `not integration and not manual` pytest: 54 passed\n- 저장소 루트에서 `pytest robot/ai_chat`: 54 passed\n- `pytest --collect-only`: 자동 테스트 54건만 수집\n- `ruff check .`: 통과\n- Python AST 구문 검사: 53개 파일 통과\n- editable build/install 및 import smoke test: 통과\n- 누락된 필수 설정으로 모듈 실행 시 외부 모듈 로드 전에 fail-fast: 확인\n- 회귀 범위: Gemini 429·503·401, 공통 502·timeout, STT token cache·deadline, 빈 candidates, 잘못된 JSON/WAV/기상청 응답\n\n## 📷 스크린샷\n\n화면 변경이 없어 첨부하지 않았습니다.\n\n## ✅ 리뷰 요청 사항\n\n- 공통 retry 허용 상태가 429·502·503으로 제한되고 영구 오류가 즉시 실패하는지 확인해주세요.\n- STT 전체 deadline이 요청 timeout과 retry backoff를 모두 포함해 상한을 지키는지 확인해주세요.\n- 각 서비스 응답 검증이 실제 API 계약에 비해 과도하거나 느슨하지 않은지 확인해주세요.\n\n## 📝 참고 사항\n\n- 실제 RTZR, Gemini, Typecast, 기상청 연동은 자격증명과 네트워크가 필요하여 수행하지 않았습니다.\n- 로컬 검증은 Python 3.12에서 수행했으며 Ubuntu 22.04 및 Jetson Python 3.10 실행은 수행하지 않았습니다.\n- 런타임 미사용 `apis/medical_apis.py`의 소유권·retry 정책은 S15P11E102-186에서 정리할 예정입니다.\n- 파이프라인 단계별 사용자 오류 변환은 S15P11E102-184 범위입니다.\n- 의료 도구 인자와 조회 안전 정책은 S15P11E102-183 범위이며 이번 MR에서 변경하지 않았습니다.\n- 변경 범위는 `robot/ai_chat` 내부로 제한했습니다.\n\nCloses S15P11E102-182",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "beb335cbcfbc2daa29c3dfbfe95cf471d6137018",
+    "head_sha": "8180487e75d3fcb56020f6b2d0487029c2659b01",
+    "start_sha": "beb335cbcfbc2daa29c3dfbfe95cf471d6137018"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 913802,
+  "iid": 91,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "1f2a41c63c9784fbc7c7b0d06b076e2e10e62be7",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T11:58:18.578+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-30T11:57:37.573+09:00",
+  "project_id": 1373900,
+  "reference": "!91",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!91",
+    "relative": "!91",
+    "short": "!91"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "8180487e75d3fcb56020f6b2d0487029c2659b01",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-182-ai-chat-stt-llm-tts-날씨-클라이언트-안정화",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "f422d28b4771aa0f0f042742c3c2a7784ed24c5e",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 2,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](AI Chat) S15P11E102-182 STT·LLM·TTS·날씨 클라이언트 안정화",
+  "updated_at": "2026-07-30T11:58:18.870+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/91",
+  "work_in_progress": false
+}

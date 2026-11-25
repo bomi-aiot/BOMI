@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-10T07:40:58.926+09:00",
+  "description": "## 변경 내용\n\n시나리오 통합 과정에서 확인된 AI 대화 품질과 기억 관리 문제를 개선했습니다.\n\n- 기억 유형과 생성 경로에 따라 중요도를 설정하도록 개선\n- 동일한 시간의 일정이 중복 생성되지 않도록 방지\n- 자연스러운 대화 마무리와 작별 표현 처리 보강\n- 회상·이야기 대화용 프롬프트와 반복 방지 정책 추가\n- 날씨·의료·일정 발화의 분류 및 후속 문맥 처리 개선\n- STT 키워드 부스팅과 군더더기 필터 설정 추가\n- 인증 실패와 사실 추출 재시도 처리 보강\n- 시연용 회상 기억 생성 및 중복 일정·특정 화제 정리 SQL 추가\n- 프론트엔드 원격 API 연동 실행 설정 추가\n\n## 변경 이유\n\n시연 데이터에서 다음 문제가 확인됐습니다.\n\n- 자동 추출된 기억의 중요도가 모두 기본값으로 처리돼 최근 STT 오인식이 장기 기억보다 우선됨\n- 같은 약속을 반복해서 말하면 일정이 여러 건 생성돼 유효한 돌봄 기록을 밀어냄\n- 작별·감사 표현 뒤에도 질문이 이어지거나 대화가 부자연스럽게 종료됨\n- 회상 대화의 재료와 이야기 반복 방지 정보가 부족함\n- 날씨 관련 일상 발화가 불필요한 외부 조회로 연결되는 경우가 있음\n\n## 영향\n\n- 중요한 장기 기억과 회상 소재가 문맥에 더 안정적으로 노출됩니다.\n- 중복 일정으로 인한 알림·대시보드·프롬프트 오염을 줄입니다.\n- 대화 종료와 후속 대화가 더 자연스럽게 동작합니다.\n- 운영 스크립트를 통해 기존 시연 데이터도 정리할 수 있습니다.\n\n## 검증\n\n- AI 단위 테스트: `950 passed`\n- 추가 확인 필요:\n  - 테스트 4건 실패\n  - 샌드박스의 로컬 UDP 소켓 제한으로 9건 오류\n  - Ruff import 정렬 오류 2건\n- 백엔드 표적 테스트는 로컬 Java 17 툴체인 부재로 실행하지 못했습니다.\n\n## 커밋\n\n- `[BE] 기억 중요도와 일정 중복 방지`\n- `[AI] 시나리오 대화 흐름 통합 개선`\n- `[ops] 시연 메모리 정리 스크립트 추가`\n- `[dev] 프론트엔드 원격 연동 실행 설정 추가`",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 928421,
+  "iid": 305,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "825afdc4f9acb080d71312ac9ac476ca929f02c2",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-10T07:47:58.135+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-10T07:41:05.908+09:00",
+  "project_id": 1373900,
+  "reference": "!305",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!305",
+    "relative": "!305",
+    "short": "!305"
+  },
+  "reviewers": [],
+  "sha": "ac1f92f76ad7a5e93da80ea09c67f1befcb38ea3",
+  "should_remove_source_branch": true,
+  "source_branch": "hotfix/scenario-integration--ai-soft-closing",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "1badda3475e17ba3094dd4cab521a34ced83e7c9",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](fix) 확인 요청·대시보드가 어르신의 말과 위급 알림을 잃던 경로 수정",
+  "updated_at": "2026-08-10T07:47:58.320+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/305",
+  "work_in_progress": false
+}

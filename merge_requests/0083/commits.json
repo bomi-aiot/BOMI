@@ -1,0 +1,78 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-28T22:34:16.000+09:00",
+    "committed_date": "2026-07-28T22:34:16.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-28T22:34:16.000+09:00",
+    "extended_trailers": {},
+    "id": "20cd8e4dbd516fad4ab3d4c9c1d3722741e63fab",
+    "message": "feat(robot): [S15P11E102-164] 브릿지 러너 TLS(8883) 접속 지원\n",
+    "parent_ids": [
+      "f22dc4c0b78aaf71df4fec84db72cd7952c343a6"
+    ],
+    "short_id": "20cd8e4d",
+    "title": "feat(robot): [S15P11E102-164] 브릿지 러너 TLS(8883) 접속 지원",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/20cd8e4dbd516fad4ab3d4c9c1d3722741e63fab"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-28T22:08:30.000+09:00",
+    "committed_date": "2026-07-28T22:08:30.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-28T22:08:30.000+09:00",
+    "extended_trailers": {},
+    "id": "f22dc4c0b78aaf71df4fec84db72cd7952c343a6",
+    "message": "feat(robot): [S15P11E102-164] status 발행 + ROS2 노드 래핑 + README\n",
+    "parent_ids": [
+      "3b67ae598538bf5c6c8f0dd8d0251ab494fb0059"
+    ],
+    "short_id": "f22dc4c0",
+    "title": "feat(robot): [S15P11E102-164] status 발행 + ROS2 노드 래핑 + README",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f22dc4c0b78aaf71df4fec84db72cd7952c343a6"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-28T17:47:31.000+09:00",
+    "committed_date": "2026-07-28T17:47:31.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-28T17:47:31.000+09:00",
+    "extended_trailers": {},
+    "id": "3b67ae598538bf5c6c8f0dd8d0251ab494fb0059",
+    "message": "feat(robot): [S15P11E102-164] paho 브릿지 러너 + 실제 브로커 E2E 테스트\n",
+    "parent_ids": [
+      "6e58cb18377a9249f3afef32e8bb2a5944f90052"
+    ],
+    "short_id": "3b67ae59",
+    "title": "feat(robot): [S15P11E102-164] paho 브릿지 러너 + 실제 브로커 E2E 테스트",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3b67ae598538bf5c6c8f0dd8d0251ab494fb0059"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-28T17:36:32.000+09:00",
+    "committed_date": "2026-07-28T17:36:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-28T17:36:32.000+09:00",
+    "extended_trailers": {},
+    "id": "6e58cb18377a9249f3afef32e8bb2a5944f90052",
+    "message": "refactor(robot): [S15P11E102-164] Nav2 드라이버 방식 옵션 B 결정, 빈 스텁 제거\n",
+    "parent_ids": [
+      "6e963d359cf5d534dc5e9482af96c75fd0d46563"
+    ],
+    "short_id": "6e58cb18",
+    "title": "refactor(robot): [S15P11E102-164] Nav2 드라이버 방식 옵션 B 결정, 빈 스텁 제거",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6e58cb18377a9249f3afef32e8bb2a5944f90052"
+  }
+]

@@ -1,0 +1,237 @@
+{
+  "base_commit_sha": "85b371ae203bccef9649bd4901f1262f41277b54",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-22T17:32:11.000+09:00",
+      "committed_date": "2026-07-22T17:37:18.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-22T17:37:18.000+09:00",
+      "extended_trailers": {},
+      "id": "e6e035ff0f0e80226042cea81fba02d5dfc923b7",
+      "message": "fix(infra): [S15P11E102-72] Jenkins 배포 조건 반영\n",
+      "parent_ids": [
+        "d58261aacc3139060c176a90d5fb2d32b00039b4"
+      ],
+      "short_id": "e6e035ff",
+      "title": "fix(infra): [S15P11E102-72] Jenkins 배포 조건 반영",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e6e035ff0f0e80226042cea81fba02d5dfc923b7"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-22T17:37:18.000+09:00",
+      "committed_date": "2026-07-22T17:37:18.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-22T17:37:18.000+09:00",
+      "extended_trailers": {},
+      "id": "d58261aacc3139060c176a90d5fb2d32b00039b4",
+      "message": "chore(infra): [S15P11E102-72] be-main 이력 동기화\n",
+      "parent_ids": [
+        "85b371ae203bccef9649bd4901f1262f41277b54",
+        "caeba4b22a6d59693e594cd138b2e7563485258b"
+      ],
+      "short_id": "d58261aa",
+      "title": "chore(infra): [S15P11E102-72] be-main 이력 동기화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d58261aacc3139060c176a90d5fb2d32b00039b4"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-22T17:25:31.000+09:00",
+      "committed_date": "2026-07-22T17:25:31.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-22T17:25:31.000+09:00",
+      "extended_trailers": {},
+      "id": "caeba4b22a6d59693e594cd138b2e7563485258b",
+      "message": "Merge branch 'infra/fix/S15P11E102-72-jenkins-change-detection-release' into 'be-main'\n\n[INFRA](Jenkins) S15P11E102-72 Jenkins 변경 감지 오류 수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!34",
+      "parent_ids": [
+        "098a8275b9b724b63a7566113ec47f7b3ba3ddc8",
+        "9a2d1a8fe04bf1f5cde3bb250a28c0d52720e6c5"
+      ],
+      "short_id": "caeba4b2",
+      "title": "Merge branch 'infra/fix/S15P11E102-72-jenkins-change-detection-release' into 'be-main'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/caeba4b22a6d59693e594cd138b2e7563485258b"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-22T17:25:31.000+09:00",
+      "committed_date": "2026-07-22T17:25:31.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-22T17:25:31.000+09:00",
+      "extended_trailers": {},
+      "id": "9a2d1a8fe04bf1f5cde3bb250a28c0d52720e6c5",
+      "message": "[INFRA](Jenkins) S15P11E102-72 Jenkins 변경 감지 오류 수정\n",
+      "parent_ids": [
+        "098a8275b9b724b63a7566113ec47f7b3ba3ddc8"
+      ],
+      "short_id": "9a2d1a8f",
+      "title": "[INFRA](Jenkins) S15P11E102-72 Jenkins 변경 감지 오류 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9a2d1a8fe04bf1f5cde3bb250a28c0d52720e6c5"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-22T16:31:24.000+09:00",
+      "committed_date": "2026-07-22T16:31:24.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-22T16:31:24.000+09:00",
+      "extended_trailers": {},
+      "id": "098a8275b9b724b63a7566113ec47f7b3ba3ddc8",
+      "message": "Merge branch 'be-develop' into 'be-main'\n\n[INFRA](MQTT) S15P11E102-72 Mosquitto Broker 운영 배포 및 독립 CI/CD 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!31",
+      "parent_ids": [
+        "9bd46d7bc3248afdf5ccb5152e381086482e92fc",
+        "03690925aac492cb3914a14a94b17a8a6b95bd51"
+      ],
+      "short_id": "098a8275",
+      "title": "Merge branch 'be-develop' into 'be-main'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/098a8275b9b724b63a7566113ec47f7b3ba3ddc8"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-22T16:31:24.000+09:00",
+      "committed_date": "2026-07-22T16:31:24.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-22T16:31:24.000+09:00",
+      "extended_trailers": {},
+      "id": "03690925aac492cb3914a14a94b17a8a6b95bd51",
+      "message": "[INFRA](MQTT) S15P11E102-72 Mosquitto Broker 운영 배포 및 독립 CI/CD 구성\n",
+      "parent_ids": [
+        "9bd46d7bc3248afdf5ccb5152e381086482e92fc"
+      ],
+      "short_id": "03690925",
+      "title": "[INFRA](MQTT) S15P11E102-72 Mosquitto Broker 운영 배포 및 독립 CI/CD 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/03690925aac492cb3914a14a94b17a8a6b95bd51"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-21T15:41:48.000+09:00",
+      "committed_date": "2026-07-21T15:41:48.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-21T15:41:48.000+09:00",
+      "extended_trailers": {},
+      "id": "9bd46d7bc3248afdf5ccb5152e381086482e92fc",
+      "message": "Merge branch 'be/chore/S15P11E102-63-sync-be-main' into 'be-main'\n\n충돌 해결 S15P11E102-63 \"Be/chore/ sync be main\"\n\nSee merge request s15-webmobile3-sub1/S15P11E102!22",
+      "parent_ids": [
+        "4e307e50dd3cf7906d1730f8d5be9562e0d25e22",
+        "25ad6e5e5698383ce01382ccd4fe717b3b679225"
+      ],
+      "short_id": "9bd46d7b",
+      "title": "Merge branch 'be/chore/S15P11E102-63-sync-be-main' into 'be-main'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9bd46d7bc3248afdf5ccb5152e381086482e92fc"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-21T15:36:02.000+09:00",
+      "committed_date": "2026-07-21T15:36:02.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-21T15:36:02.000+09:00",
+      "extended_trailers": {},
+      "id": "25ad6e5e5698383ce01382ccd4fe717b3b679225",
+      "message": "chore(be): [S15P11E102-63] be-main 변경 동기화\n",
+      "parent_ids": [
+        "2d302ca9d9a5a9d11a9a647a15c87a2ee13b22f4",
+        "4e307e50dd3cf7906d1730f8d5be9562e0d25e22"
+      ],
+      "short_id": "25ad6e5e",
+      "title": "chore(be): [S15P11E102-63] be-main 변경 동기화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/25ad6e5e5698383ce01382ccd4fe717b3b679225"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T23:34:17.000+09:00",
+      "committed_date": "2026-07-20T23:34:17.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T23:34:17.000+09:00",
+      "extended_trailers": {},
+      "id": "4e307e50dd3cf7906d1730f8d5be9562e0d25e22",
+      "message": "Merge branch 'be-develop' into 'be-main'\n\n[S15P11E102-61] Backend 운영 자동 배포 Pipeline 적용\n\nSee merge request s15-webmobile3-sub1/S15P11E102!14",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+        "2dd1ec3f18ad1dcd582c79bf27d8695cf6d35dd1"
+      ],
+      "short_id": "4e307e50",
+      "title": "Merge branch 'be-develop' into 'be-main'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4e307e50dd3cf7906d1730f8d5be9562e0d25e22"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T23:34:17.000+09:00",
+      "committed_date": "2026-07-20T23:34:17.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T23:34:17.000+09:00",
+      "extended_trailers": {},
+      "id": "2dd1ec3f18ad1dcd582c79bf27d8695cf6d35dd1",
+      "message": "[S15P11E102-61] Backend 운영 자동 배포 Pipeline 적용\n",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+      ],
+      "short_id": "2dd1ec3f",
+      "title": "[S15P11E102-61] Backend 운영 자동 배포 Pipeline 적용",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2dd1ec3f18ad1dcd582c79bf27d8695cf6d35dd1"
+    }
+  ],
+  "created_at": "2026-07-22T17:40:04.552+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,7 +2,6 @@ pipeline {\n     agent { node { label 'built-in'; customWorkspace '/home/ubuntu/bomi/data/jenkins/workspace/bomi-backend-production' } }\n     options { disableConcurrentBuilds(); skipDefaultCheckout(true); timestamps(); timeout(time: 15, unit: 'MINUTES') }\n     parameters { booleanParam(name: 'FORCE_DEPLOY', defaultValue: false, description: '변경 경로와 관계없이 Backend를 다시 배포합니다.') }\n-    environment { BACKEND_DEPLOY_REQUIRED = 'true' }\n     stages {\n         stage('Checkout be-main') {\n             steps {\n@@ -33,11 +32,12 @@ pipeline {\n                     } else {\n                         error(\"Backend change detection failed with status ${status}\")\n                     }\n+                    echo \"Backend deployment required=${env.BACKEND_DEPLOY_REQUIRED}\"\n                 }\n             }\n         }\n         stage('Deploy Backend') {\n-            when { expression { env.BACKEND_DEPLOY_REQUIRED == 'true' } }\n+            when { expression { env.BACKEND_DEPLOY_REQUIRED?.toBoolean() } }\n             steps {\n                 sh '''BOMI_SOURCE_DIR=\"$WORKSPACE\" \\\n                     BOMI_RELEASE_BRANCH=be-main \\\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "ci/Jenkinsfile.backend",
+      "old_path": "ci/Jenkinsfile.backend",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,7 +2,6 @@ pipeline {\n     agent { node { label 'built-in'; customWorkspace '/home/ubuntu/bomi/data/jenkins/workspace/bomi-mqtt-production' } }\n     options { disableConcurrentBuilds(); skipDefaultCheckout(true); timestamps(); timeout(time: 15, unit: 'MINUTES') }\n     parameters { booleanParam(name: 'FORCE_DEPLOY', defaultValue: false, description: '변경 경로와 관계없이 MQTT Broker를 다시 배포합니다.') }\n-    environment { MQTT_DEPLOY_REQUIRED = 'true' }\n     stages {\n         stage('Checkout be-main') {\n             steps {\n@@ -49,11 +48,12 @@ pipeline {\n                     } else {\n                         error(\"MQTT change detection failed with status ${status}\")\n                     }\n+                    echo \"MQTT deployment required=${env.MQTT_DEPLOY_REQUIRED}\"\n                 }\n             }\n         }\n         stage('Deploy MQTT Broker') {\n-            when { expression { env.MQTT_DEPLOY_REQUIRED == 'true' } }\n+            when { expression { env.MQTT_DEPLOY_REQUIRED?.toBoolean() } }\n             steps {\n                 sh '''BOMI_SOURCE_DIR=\"$WORKSPACE\" \\\n                     BOMI_RELEASE_BRANCH=be-main \\\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "ci/Jenkinsfile.mqtt",
+      "old_path": "ci/Jenkinsfile.mqtt",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "e6e035ff0f0e80226042cea81fba02d5dfc923b7",
+  "id": 2086754,
+  "merge_request_id": 907356,
+  "patch_id_sha": "13782b8ca284bf773789bdfbc030e56b33fab027",
+  "real_size": "2",
+  "start_commit_sha": "85b371ae203bccef9649bd4901f1262f41277b54",
+  "state": "collected"
+}

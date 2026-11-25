@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-27T01:45:06.000+09:00",
+    "committed_date": "2026-07-27T01:45:06.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-27T01:45:06.000+09:00",
+    "extended_trailers": {},
+    "id": "a262aced493c1c22e421aa16e190f24a830cafac",
+    "message": "docs(db): [S15P11E102-128] ERD 최종 재정의 및 ERD Cloud 기록\n",
+    "parent_ids": [
+      "7c01366394859939a1eb86f41e6236dfb1df70c9"
+    ],
+    "short_id": "a262aced",
+    "title": "docs(db): [S15P11E102-128] ERD 최종 재정의 및 ERD Cloud 기록",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a262aced493c1c22e421aa16e190f24a830cafac"
+  }
+]

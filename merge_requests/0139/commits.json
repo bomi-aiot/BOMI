@@ -1,0 +1,59 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T17:52:16.000+09:00",
+    "committed_date": "2026-08-02T17:52:16.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T17:52:16.000+09:00",
+    "extended_trailers": {},
+    "id": "31c529409444ace8f5453c814a55d63de2a6b109",
+    "message": "feat: 어르신 프로필 실서버 연동(조회 전용) + 기억 연동 복구 (스코프 B)\n\n- getElderProfile/getConversationPreferences 실호출 + 매퍼\n- ElderProfilePage 조회 전용 축소(app_user 기반 기본정보만)\n- getInitialData에 프로필·대화정보 실데이터 포함\n\nS15P11E102-229\n",
+    "parent_ids": [
+      "611cb01b0de8d56f20f8810b0fc6429bf99c2042"
+    ],
+    "short_id": "31c52940",
+    "title": "feat: 어르신 프로필 실서버 연동(조회 전용) + 기억 연동 복구 (스코프 B)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/31c529409444ace8f5453c814a55d63de2a6b109"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T16:46:46.000+09:00",
+    "committed_date": "2026-08-02T16:46:46.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T16:46:46.000+09:00",
+    "extended_trailers": {},
+    "id": "611cb01b0de8d56f20f8810b0fc6429bf99c2042",
+    "message": "refactor: 미구현·목업 기능 UI 숨김 (스코프 A)\n\n- 사이드바 '운영 관리'(추후 제공)·'건강 기록' 항목 제거\n- 대화 정보 화면 읽기 전용화\n- 건강 기록 탭 제거 → 복약 관리 전용 화면\n- 복약 일시중지 토글 제거, 대시보드 빠른작업 문구 조정\n\nS15P11E102-229\n",
+    "parent_ids": [
+      "7a3c5715c88001fe98fbdd4ba7f1a1430a891597"
+    ],
+    "short_id": "611cb01b",
+    "title": "refactor: 미구현·목업 기능 UI 숨김 (스코프 A)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/611cb01b0de8d56f20f8810b0fc6429bf99c2042"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T16:26:47.000+09:00",
+    "committed_date": "2026-08-02T16:26:47.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T16:26:47.000+09:00",
+    "extended_trailers": {},
+    "id": "7a3c5715c88001fe98fbdd4ba7f1a1430a891597",
+    "message": "refactor: 미구현·목업 기능 UI 숨김 (사이드바·대화정보 읽기전용·복약 토글)\n\n- 사이드바 '운영 관리'(추후 제공) 그룹 제거\n- 대화 정보 화면 읽기 전용화(생성·수정·삭제·토글 제거)\n- 복약 일시중지 토글 숨김\n- 대시보드 빠른작업 문구 조정\n\nS15P11E102-229\n",
+    "parent_ids": [
+      "7b70d4a6858bd5fb26f550339febaa51ef48e2c6"
+    ],
+    "short_id": "7a3c5715",
+    "title": "refactor: 미구현·목업 기능 UI 숨김 (사이드바·대화정보 읽기전용·복약 토글)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7a3c5715c88001fe98fbdd4ba7f1a1430a891597"
+  }
+]

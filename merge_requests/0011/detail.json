@@ -1,0 +1,131 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "43",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-20T17:16:27.607+09:00",
+  "description": "## :pushpin: 작업 내용\n\n- `fe-main` 전용 Jenkins Pipeline 구성\n- Frontend 독립 빌드·배포 스크립트 추가\n- Frontend 컨테이너만 빌드 및 재기동\n- 최신 `fe-main` 커밋이 아닌 경우 배포 차단\n- 외부 HTTPS 웹 페이지 검증 추가\n\n## :test_tube: 테스트 내용\n\n- [x] Shell 문법 검증\n- [x] Docker Compose 설정 검증\n- [x] 기존 Frontend Docker 이미지 빌드 성공\n- [ ] `fe-main` Webhook 실행 검증\n\n## :pencil: 참고 사항\n\nBackend와 PostgreSQL은 다시 빌드하거나 재기동하지 않습니다. GitLab Webhook은 main 브랜치 반영 후 설정합니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+    "head_sha": "17706defd6cb5761607022fe68d567dfa21786b5",
+    "start_sha": "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 906475,
+  "iid": 11,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::fe",
+    "type::feature"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "42a395645687fb73a75befa372e7a6534aa4e151",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-20T17:16:31.980+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-20T17:16:29.899+09:00",
+  "project_id": 1373900,
+  "reference": "!11",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!11",
+    "relative": "!11",
+    "short": "!11"
+  },
+  "reviewers": [],
+  "sha": "17706defd6cb5761607022fe68d567dfa21786b5",
+  "should_remove_source_branch": false,
+  "source_branch": "infra/feat/S15P11E102-61-domain-pipelines",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "fe-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 4
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[S15P11E102-61] Frontend 운영 배포 Pipeline 구성",
+  "updated_at": "2026-07-20T17:16:32.362+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/11",
+  "work_in_progress": false
+}

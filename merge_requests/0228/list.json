@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-06T04:01:26.138+09:00",
+  "description": "## 📌 작업 내용\n\n- backend의 메모리/요약 검색, 문서 RAG, 임베딩 동기화, Qdrant 저장·검색 경로를 실제 런타임 계약 기준으로 정합화했습니다.\n- 기능이 “설정상 가능”한지와 이번 요청에서 “실제로 실행·성공”했는지를 분리해 API·로그·메트릭·health에 노출했습니다.\n- AI Python 프로세스부터 Spring HTTP, PostgreSQL, 공식 Qdrant, 다음 턴 프롬프트까지 잇는 무료 교차 모듈 E2E를 추가했습니다.\n- 활성화·비용 제한·장애 폴백·Qdrant 유실 복구 절차와 런타임 감사 보고서를 문서화했습니다.\n\n## 🔍 주요 변경 사항\n\n- Qdrant 쓰기 결과를 `STORED`, `UNAVAILABLE`, `RETRYABLE_FAILURE`, `DIMENSION_MISMATCH`로 구분하고, 실제 저장 성공 뒤에만 DB 행을 `SYNCED`로 전환합니다.\n- PostgreSQL에서 senior/lifecycle/verification/visibility 권위 후보를 먼저 고른 뒤 Qdrant hit는 후보의 순위만 바꾸도록 고정했습니다.\n- query embedding 1회를 memory와 `conversation_summary` 검색에 재사용해 write-only였던 summary vector를 실제 검색 경로에 연결했습니다.\n- 버전 고정 복지 문서 코퍼스를 추가하고 source/version/chunk/citation/url이 AI 프롬프트까지 유지되도록 응답 계약을 확장했습니다.\n- `availability`와 요청별 `retrieval`을 분리해 요청·사용·폴백 사유·hit·embedding/vector/document 지연을 반환합니다.\n- `/actuator/health/rag`와 Micrometer 지표에 semantic mode, Qdrant/corpus 가용성, 검색 결과, 임베딩 backlog/status를 노출했습니다.\n- Qdrant health check, named volume, opt-in 환경변수, 과금 상한, 롤백, 승인형 재색인 복구 절차를 추가했습니다.\n- 실제 PostgreSQL·공식 Qdrant·별도 AI 프로세스를 사용하는 교차 E2E와 Qdrant write contract 회귀를 추가했습니다.\n- bulk update 후 JPA 1차 캐시를 읽어 발생한 현관 점유 테스트의 거짓 실패를 새 영속성 문맥 검증으로 수정했습니다.\n\n## 🧪 테스트 내용\n\n- [x] backend 집중 테스트 — 저장 실패/부분 복구, 권위 필터, 문서 HTTP, health/metrics, 환경설정·OpenAPI: **98 passed**\n- [x] backend 전체 무료 회귀 — `gradlew test`: **543 passed**, failures/errors/skipped 0\n- [x] 실제 Qdrant 통합 테스트 — 공식 Qdrant 1.18.3, adapter/초기화 **9 passed**\n- [x] 교차 모듈 RAG E2E — AI HTTP → Spring → PostgreSQL/Qdrant → 프롬프트 → 대화/사실/메모리 재색인 → 다음 턴 회상 **1 passed**\n- [x] `gradlew integrationTest --rerun-tasks`: Qdrant 9건 + 교차 E2E 1건, skipped/aborted 0\n- [x] 빌드 성공 확인 — 전체 Gradle 테스트 완료\n- [ ] 실제 Upstage `billedTest`는 승인·비밀값·과금 경계로 미실행\n- [ ] 실제 현장 음성·TTS·MQTT·하드웨어 E2E는 미실행\n\n## 📷 스크린샷\n\n- UI 변경이 없어 해당 없음\n\n## ✅ 리뷰 요청 사항\n\n- `ConversationContextResponse.retrieval` 확장과 AI 소비 계약의 호환성을 확인 부탁드립니다.\n- Qdrant hit가 PostgreSQL 권위 후보 밖의 stale/private/deleted/cross-user 행을 최종 문맥에 추가하지 못하는지 중점 검토 부탁드립니다.\n- `STORED` 이후에만 `SYNCED`로 전환하는 실패·재시도 상태와 Qdrant 유실 복구 절차를 확인 부탁드립니다.\n- health/metric label이 운영에서 과도한 cardinality를 만들지 않는지 확인 부탁드립니다.\n- paired AI MR [!227](https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/227)과 함께 검토 부탁드립니다.\n\n## 📝 참고 사항\n\n- 대상 브랜치: `be-develop`\n- `EMBEDDING_ENABLED=false`, `EMBEDDING_SYNC_ENABLED=false`가 기본값입니다. 유료 의미 검색을 운영 기본값으로 활성화하지 않습니다.\n- PostgreSQL이 기억·요약·권한의 원장이고 Qdrant는 재생성 가능한 파생 인덱스입니다. Qdrant payload를 권위 데이터로 사용하지 않습니다.\n- LangChain은 런타임 의존성·import·호출 경로가 없어 추가하지 않았으며, 현재 RAG는 맞춤형 2-Step 구조입니다.\n- 실제 Upstage provider 호환성·지연·과금, CI 필수 integration job, cohort canary, 분산 trace는 후속 범위입니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 924021,
+  "iid": 228,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "e21315c8da882510deb28297f67f6addb50c2702",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-06T04:01:57.012+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-06T04:01:29.185+09:00",
+  "project_id": 1373900,
+  "reference": "!228",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!228",
+    "relative": "!228",
+    "short": "!228"
+  },
+  "reviewers": [],
+  "sha": "73c704a8b5c3be8c36170c5e2f00d511a4433003",
+  "should_remove_source_branch": true,
+  "source_branch": "work-be-rag-hardening",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "0436b719527dc4cbc5ac700cd643e60ef4f8769e",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 6,
+    "count": 8
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](RAG) 검색 실행 계약·Qdrant 정합성·관측성·교차 E2E 강화",
+  "updated_at": "2026-08-06T04:02:20.423+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/228",
+  "work_in_progress": false
+}

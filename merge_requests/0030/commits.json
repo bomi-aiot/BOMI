@@ -1,0 +1,78 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-22T16:00:13.000+09:00",
+    "committed_date": "2026-07-22T16:00:13.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-22T16:00:13.000+09:00",
+    "extended_trailers": {},
+    "id": "e279ff3edd92222317d7d6b863d586aeedb8d21e",
+    "message": "docs(infra): [S15P11E102-72] MQTT 운영 배포 절차 문서화\n",
+    "parent_ids": [
+      "3928476fe8b74276585e499d48f7b8608bf246a3"
+    ],
+    "short_id": "e279ff3e",
+    "title": "docs(infra): [S15P11E102-72] MQTT 운영 배포 절차 문서화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e279ff3edd92222317d7d6b863d586aeedb8d21e"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-22T15:56:48.000+09:00",
+    "committed_date": "2026-07-22T15:58:11.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-22T15:58:11.000+09:00",
+    "extended_trailers": {},
+    "id": "3928476fe8b74276585e499d48f7b8608bf246a3",
+    "message": "feat(infra): [S15P11E102-72] MQTT 독립 배포 자동화 추가\n",
+    "parent_ids": [
+      "9888c12deb65d796fad8a43d8278c7cd0cbb2481"
+    ],
+    "short_id": "3928476f",
+    "title": "feat(infra): [S15P11E102-72] MQTT 독립 배포 자동화 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3928476fe8b74276585e499d48f7b8608bf246a3"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-22T15:49:23.000+09:00",
+    "committed_date": "2026-07-22T15:49:23.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-22T15:49:23.000+09:00",
+    "extended_trailers": {},
+    "id": "9888c12deb65d796fad8a43d8278c7cd0cbb2481",
+    "message": "feat(infra): [S15P11E102-72] MQTTS TLS 보안 구성 추가\n",
+    "parent_ids": [
+      "e9e2b1536838f960574505772d02ae9e25deaea0"
+    ],
+    "short_id": "9888c12d",
+    "title": "feat(infra): [S15P11E102-72] MQTTS TLS 보안 구성 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9888c12deb65d796fad8a43d8278c7cd0cbb2481"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-22T14:44:35.000+09:00",
+    "committed_date": "2026-07-22T15:47:19.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-22T15:47:19.000+09:00",
+    "extended_trailers": {},
+    "id": "e9e2b1536838f960574505772d02ae9e25deaea0",
+    "message": "feat(infra): [S15P11E102-72] 운영 Mosquitto 기본 구성 추가\n",
+    "parent_ids": [
+      "2d302ca9d9a5a9d11a9a647a15c87a2ee13b22f4"
+    ],
+    "short_id": "e9e2b153",
+    "title": "feat(infra): [S15P11E102-72] 운영 Mosquitto 기본 구성 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e9e2b1536838f960574505772d02ae9e25deaea0"
+  }
+]

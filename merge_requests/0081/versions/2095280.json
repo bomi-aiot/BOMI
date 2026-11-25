@@ -1,0 +1,112 @@
+{
+  "base_commit_sha": "ef0acff4552ced501c61b175ccb670b58b02b871",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-07-28T12:01:53.000+09:00",
+      "committed_date": "2026-07-28T12:01:53.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-07-28T12:01:53.000+09:00",
+      "extended_trailers": {},
+      "id": "fb05600ae632f05ea5874059e34b1e559c111621",
+      "message": "fix: S15P11E102-150 의료정보 적재 대상을 별도 DB로 변경\n",
+      "parent_ids": [
+        "ef0acff4552ced501c61b175ccb670b58b02b871"
+      ],
+      "short_id": "fb05600a",
+      "title": "fix: S15P11E102-150 의료정보 적재 대상을 별도 DB로 변경",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fb05600ae632f05ea5874059e34b1e559c111621"
+    }
+  ],
+  "created_at": "2026-07-28T12:04:00.663+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,35 @@\n+#!/usr/bin/env bash\n+set -euo pipefail\n+\n+container_name=\"bomi-postgres\"\n+target_database=\"${PUBLIC_HEALTH_DB_NAME:-public_health_temp}\"\n+\n+if [[ ! \"$target_database\" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then\n+  echo \"Invalid database name: $target_database\" >&2\n+  exit 1\n+fi\n+\n+postgres_user=\"$(docker exec \"$container_name\" printenv POSTGRES_USER)\"\n+\n+if [[ -z \"$postgres_user\" ]]; then\n+  echo \"POSTGRES_USER is not set in $container_name\" >&2\n+  exit 1\n+fi\n+\n+database_exists=\"$(\n+  docker exec \"$container_name\" \\\n+    psql -U \"$postgres_user\" -d postgres -tAc \\\n+    \"SELECT 1 FROM pg_database WHERE datname = '$target_database'\"\n+)\"\n+\n+if [[ \"$database_exists\" == \"1\" ]]; then\n+  echo \"Target database already exists: $target_database\" >&2\n+  exit 1\n+fi\n+\n+docker exec \"$container_name\" \\\n+  createdb -U \"$postgres_user\" -O \"$postgres_user\" \"$target_database\"\n+\n+docker exec \"$container_name\" \\\n+  psql -U \"$postgres_user\" -d \"$target_database\" -Atc \\\n+  \"SELECT current_database(), current_user\"\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "scripts/data-import/public-health/00_create_database.sh",
+      "old_path": "scripts/data-import/public-health/00_create_database.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -4,8 +4,14 @@ BEGIN;\n \n DO $$\n BEGIN\n-    IF to_regnamespace('public_data_raw') IS NOT NULL THEN\n-        RAISE EXCEPTION 'Target schema public_data_raw already exists; refusing to overwrite it';\n+    IF current_database() = 'bomi' THEN\n+        RAISE EXCEPTION 'Refusing to create public-health staging tables in the bomi database';\n+    END IF;\n+\n+    IF to_regclass('public.hospital') IS NOT NULL\n+        OR to_regclass('public.drug_permit') IS NOT NULL\n+        OR to_regclass('public.pharmacy') IS NOT NULL THEN\n+        RAISE EXCEPTION 'One or more target tables already exist in the public schema';\n     END IF;\n \n     IF to_regnamespace('public_data_raw_load_20260727') IS NOT NULL THEN\n@@ -17,7 +23,7 @@ $$;\n CREATE SCHEMA public_data_raw_load_20260727;\n \n COMMENT ON SCHEMA public_data_raw_load_20260727 IS\n-    'One-time staging schema for 2026-07-27 hospital, drug permit, and pharmacy public data import';\n+    'One-time staging schema before promotion into the public schema';\n \n CREATE TABLE public_data_raw_load_20260727.hospital (\n     addr text,\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/data-import/public-health/01_create_stage.sql",
+      "old_path": "scripts/data-import/public-health/01_create_stage.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -8,8 +8,14 @@ DECLARE\n     drug_permit_count bigint;\n     pharmacy_count bigint;\n BEGIN\n-    IF to_regnamespace('public_data_raw') IS NOT NULL THEN\n-        RAISE EXCEPTION 'Target schema public_data_raw already exists; refusing to overwrite it';\n+    IF current_database() = 'bomi' THEN\n+        RAISE EXCEPTION 'Refusing to promote public-health tables in the bomi database';\n+    END IF;\n+\n+    IF to_regclass('public.hospital') IS NOT NULL\n+        OR to_regclass('public.drug_permit') IS NOT NULL\n+        OR to_regclass('public.pharmacy') IS NOT NULL THEN\n+        RAISE EXCEPTION 'One or more target tables already exist in the public schema';\n     END IF;\n \n     IF to_regnamespace('public_data_raw_load_20260727') IS NULL THEN\n@@ -48,11 +54,19 @@ CREATE INDEX drug_permit_item_seq_idx\n CREATE INDEX pharmacy_ykiho_idx\n     ON public_data_raw_load_20260727.pharmacy (ykiho);\n \n-ALTER SCHEMA public_data_raw_load_20260727\n-    RENAME TO public_data_raw;\n+ALTER TABLE public_data_raw_load_20260727.hospital\n+    SET SCHEMA public;\n+\n+ALTER TABLE public_data_raw_load_20260727.drug_permit\n+    SET SCHEMA public;\n+\n+ALTER TABLE public_data_raw_load_20260727.pharmacy\n+    SET SCHEMA public;\n+\n+DROP SCHEMA public_data_raw_load_20260727;\n \n COMMIT;\n \n-ANALYZE public_data_raw.hospital;\n-ANALYZE public_data_raw.drug_permit;\n-ANALYZE public_data_raw.pharmacy;\n+ANALYZE public.hospital;\n+ANALYZE public.drug_permit;\n+ANALYZE public.pharmacy;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/data-import/public-health/02_promote.sql",
+      "old_path": "scripts/data-import/public-health/02_promote.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,13 +1,21 @@\n \\set ON_ERROR_STOP on\n \\pset pager off\n \n+SELECT current_database() AS database_name, current_schema() AS default_schema;\n+\n+SELECT schemaname, tablename\n+FROM pg_tables\n+WHERE schemaname = 'public'\n+  AND tablename IN ('hospital', 'drug_permit', 'pharmacy')\n+ORDER BY tablename;\n+\n SELECT dataset, actual_rows, expected_rows, actual_rows = expected_rows AS matches\n FROM (\n     SELECT\n         'hospital'::text AS dataset,\n         count(*) AS actual_rows,\n         79777::bigint AS expected_rows\n-    FROM public_data_raw.hospital\n+    FROM public.hospital\n \n     UNION ALL\n \n@@ -15,7 +23,7 @@ FROM (\n         'drug_permit',\n         count(*),\n         42952::bigint\n-    FROM public_data_raw.drug_permit\n+    FROM public.drug_permit\n \n     UNION ALL\n \n@@ -23,28 +31,28 @@ FROM (\n         'pharmacy',\n         count(*),\n         25759::bigint\n-    FROM public_data_raw.pharmacy\n+    FROM public.pharmacy\n ) counts\n ORDER BY dataset;\n \n SELECT ykiho, yadm_nm, cl_cd, post_no\n-FROM public_data_raw.hospital\n+FROM public.hospital\n WHERE cl_cd = '01'\n ORDER BY ykiho\n LIMIT 3;\n \n SELECT ykiho, yadm_nm, post_no\n-FROM public_data_raw.pharmacy\n+FROM public.pharmacy\n WHERE post_no LIKE '0%'\n ORDER BY ykiho\n LIMIT 3;\n \n SELECT item_seq, item_name, item_permit_date, bizrno\n-FROM public_data_raw.drug_permit\n+FROM public.drug_permit\n ORDER BY item_seq\n LIMIT 3;\n \n SELECT\n-    (SELECT count(*) FROM public_data_raw.hospital WHERE ykiho IS NULL OR ykiho = '') AS hospital_blank_ykiho,\n-    (SELECT count(*) FROM public_data_raw.pharmacy WHERE ykiho IS NULL OR ykiho = '') AS pharmacy_blank_ykiho,\n-    (SELECT count(*) FROM public_data_raw.drug_permit WHERE item_seq IS NULL OR item_seq = '') AS drug_blank_item_seq;\n+    (SELECT count(*) FROM public.hospital WHERE ykiho IS NULL OR ykiho = '') AS hospital_blank_ykiho,\n+    (SELECT count(*) FROM public.pharmacy WHERE ykiho IS NULL OR ykiho = '') AS pharmacy_blank_ykiho,\n+    (SELECT count(*) FROM public.drug_permit WHERE item_seq IS NULL OR item_seq = '') AS drug_blank_item_seq;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/data-import/public-health/03_verify.sql",
+      "old_path": "scripts/data-import/public-health/03_verify.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,33 +2,58 @@\n set -euo pipefail\n \n import_dir=\"/home/ubuntu/bomi/import/public-health-20260727\"\n+container_name=\"bomi-postgres\"\n+target_database=\"${PUBLIC_HEALTH_DB_NAME:-public_health_temp}\"\n \n if [[ \"$(realpath -- \"$import_dir\")\" != \"/home/ubuntu/bomi/import/public-health-20260727\" ]]; then\n   echo \"Unexpected import directory: $import_dir\" >&2\n   exit 1\n fi\n \n-docker exec -i bomi-postgres \\\n-  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+if [[ ! \"$target_database\" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then\n+  echo \"Invalid database name: $target_database\" >&2\n+  exit 1\n+fi\n+\n+postgres_user=\"$(docker exec \"$container_name\" printenv POSTGRES_USER)\"\n+\n+if [[ -z \"$postgres_user\" ]]; then\n+  echo \"POSTGRES_USER is not set in $container_name\" >&2\n+  exit 1\n+fi\n+\n+database_exists=\"$(\n+  docker exec \"$container_name\" \\\n+    psql -U \"$postgres_user\" -d postgres -tAc \\\n+    \"SELECT 1 FROM pg_database WHERE datname = '$target_database'\"\n+)\"\n+\n+if [[ \"$database_exists\" != \"1\" ]]; then\n+  echo \"Target database does not exist: $target_database\" >&2\n+  exit 1\n+fi\n+\n+docker exec -i \"$container_name\" \\\n+  psql -v ON_ERROR_STOP=1 -U \"$postgres_user\" -d \"$target_database\" \\\n   < \"$import_dir/01_create_stage.sql\"\n \n-docker exec -i bomi-postgres \\\n-  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+docker exec -i \"$container_name\" \\\n+  psql -v ON_ERROR_STOP=1 -U \"$postgres_user\" -d \"$target_database\" \\\n   -c \"\\copy public_data_raw_load_20260727.hospital FROM STDIN WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')\" \\\n   < \"$import_dir/hospital.csv\"\n \n-docker exec -i bomi-postgres \\\n-  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+docker exec -i \"$container_name\" \\\n+  psql -v ON_ERROR_STOP=1 -U \"$postgres_user\" -d \"$target_database\" \\\n   -c \"\\copy public_data_raw_load_20260727.drug_permit FROM STDIN WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')\" \\\n   < \"$import_dir/drug_permit.csv\"\n \n-docker exec -i bomi-postgres \\\n-  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+docker exec -i \"$container_name\" \\\n+  psql -v ON_ERROR_STOP=1 -U \"$postgres_user\" -d \"$target_database\" \\\n   -c \"\\copy public_data_raw_load_20260727.pharmacy FROM STDIN WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')\" \\\n   < \"$import_dir/pharmacy.csv\"\n \n-docker exec bomi-postgres \\\n-  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+docker exec \"$container_name\" \\\n+  psql -v ON_ERROR_STOP=1 -U \"$postgres_user\" -d \"$target_database\" \\\n   -c \"\n     SELECT 'hospital' AS dataset, count(*) AS actual_rows, 79777 AS expected_rows\n     FROM public_data_raw_load_20260727.hospital\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/data-import/public-health/04_load_stage.sh",
+      "old_path": "scripts/data-import/public-health/04_load_stage.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,19 +1,36 @@\n # Public health data one-time import\n \n This runbook imports the 2026-07-27 hospital, drug permit, and pharmacy\n-spreadsheets into an isolated PostgreSQL schema without uploading the source\n-XLSX files to EC2.\n+spreadsheets into the `public` schema of a separate PostgreSQL database named\n+`public_health_temp`.\n+\n+The BOMI application database remains `bomi`; these scripts never change the\n+Backend `POSTGRES_DB` setting.\n \n ## Safety boundary\n \n-- Source XLSX files are read only and stay on the local machine.\n-- EC2 receives three generated UTF-8 CSV files and these SQL scripts only.\n-- PostgreSQL is backed up before schema creation.\n-- Data is loaded into `public_data_raw_load_20260727` first.\n+- Source XLSX files are read only and are not uploaded to EC2 or committed.\n+- EC2 receives three generated UTF-8 CSV files and the import scripts only.\n+- PostgreSQL is backed up before database creation.\n+- `00_create_database.sh` refuses to overwrite an existing database.\n+- Data is loaded into `public_data_raw_load_20260727` inside the target\n+  database first.\n - `02_promote.sql` refuses promotion unless all three row counts match.\n-- An existing `public_data_raw` schema is never overwritten.\n+- Existing `public.hospital`, `public.drug_permit`, or `public.pharmacy`\n+  tables are never overwritten.\n - EC2 import files are removed only after final verification succeeds.\n \n+## Final database structure\n+\n+```text\n+database: public_health_temp\n+schema: public\n+tables:\n+  - hospital\n+  - drug_permit\n+  - pharmacy\n+```\n+\n ## Expected source shape\n \n | Dataset | Source columns | Data rows |\n@@ -31,5 +48,37 @@ and `YYYYMMDD` source values are not changed during the raw import.\n /home/ubuntu/bomi/import/public-health-20260727/\n ```\n \n-After successful verification, remove only the seven known temporary files and\n-then remove the empty directory.\n+## Execution order\n+\n+Run these commands on EC2 after the CSV and script files are present in the\n+temporary path.\n+\n+```bash\n+bash /home/ubuntu/bomi/import/public-health-20260727/00_create_database.sh\n+\n+bash /home/ubuntu/bomi/import/public-health-20260727/04_load_stage.sh\n+\n+postgres_user=\"$(docker exec bomi-postgres printenv POSTGRES_USER)\"\n+\n+docker exec -i bomi-postgres \\\n+  psql -v ON_ERROR_STOP=1 \\\n+  -U \"$postgres_user\" \\\n+  -d public_health_temp \\\n+  < /home/ubuntu/bomi/import/public-health-20260727/02_promote.sql\n+\n+docker exec -i bomi-postgres \\\n+  psql -v ON_ERROR_STOP=1 \\\n+  -U \"$postgres_user\" \\\n+  -d public_health_temp \\\n+  < /home/ubuntu/bomi/import/public-health-20260727/03_verify.sql\n+```\n+\n+The database name can be overridden for an isolated verification run:\n+\n+```bash\n+PUBLIC_HEALTH_DB_NAME=public_health_script_test \\\n+  bash /home/ubuntu/bomi/import/public-health-20260727/00_create_database.sh\n+```\n+\n+After successful verification, remove only the eight known temporary files\n+and then remove the empty import directory.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/data-import/public-health/README.md",
+      "old_path": "scripts/data-import/public-health/README.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "fb05600ae632f05ea5874059e34b1e559c111621",
+  "id": 2095280,
+  "merge_request_id": 910206,
+  "patch_id_sha": "74dd422eafdc9c816e141321c69dee6150f5d9db",
+  "real_size": "6",
+  "start_commit_sha": "96c15eed16996de6a8896122c23b99f2cbbca3a0",
+  "state": "collected"
+}

@@ -1,0 +1,352 @@
+[
+  {
+    "id": "d12bc325c43c3d55ea1aa0c898e35e9ed00756e5",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "requested review from @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T09:56:14.613+09:00",
+        "id": 2688800,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911337,
+        "noteable_iid": 86,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T09:56:14.617+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "89ae0d743362f58f5f35f032270a5a5625454f2b",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "assigned to @koo9609",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T09:56:14.635+09:00",
+        "id": 2688801,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911337,
+        "noteable_iid": 86,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T09:56:14.643+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e07a7bb782245ea52e30231be0f7443b32bcd892",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "<p>changed title from <code class=\"idiff\">[S15P11E102-79<span class=\"idiff left right deletion\">] (ROS2)</span> Nav2 Waypoint 기반 반복 순찰 구현</code> to <code class=\"idiff\">[<span class=\"idiff left right addition\">ROBOT] (ROS2) </span>S15P11E102-79 Nav2 Waypoint 기반 반복 순찰 구현</code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T21:09:15.707+09:00",
+        "id": 2694212,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911337,
+        "noteable_iid": 86,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T21:09:15.712+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "2ab2bbe640a4cc4278e3e2a853bd5b57faa14594",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "added 1 commit\n\n<ul><li>70320f2a - fix(robot): [S15P11E102-79] core flake8 실패 수정</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/86/diffs?diff_id=2103894&start_sha=36b5651d1339d46b743bc826071974761ab026e2)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T23:04:53.473+09:00",
+        "id": 2694364,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911337,
+        "noteable_iid": 86,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T23:04:53.476+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "104c4dc7c8e987d79bf20b94e23e7ebaabb826c5",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "added 1 commit\n\n<ul><li>b9586d84 - fix(robot): [S15P11E102-79] nav2_common 실행 의존성 추가</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/86/diffs?diff_id=2103900&start_sha=70320f2ad4ec61f1a9a68b426ea956654406cf43)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T23:08:15.841+09:00",
+        "id": 2694370,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911337,
+        "noteable_iid": 86,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T23:08:15.845+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "47558ea4178bab47b8c0ac123a2037bf8092df64",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "requested review from @khyeon.dev and removed review request for @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T08:51:08.692+09:00",
+        "id": 2694743,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911337,
+        "noteable_iid": 86,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T08:51:08.696+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "a4f348f56ad2a267e6f39465124b160e1e6b4f2b",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "added 4 commits\n\n<ul><li>17fd58a7 - fix(robot): [S15P11E102-79] waypoint 목표 실패 재시도 추가</li><li>0084524c - docs(robot): [S15P11E102-79] waypoint 목표 실패 재시도 설명 추가</li><li>38961d81 - docs(robot): [S15P11E102-79] Nav2 순찰 시뮬레이션 실행법 추가</li><li>154373ae - fix(robot): [S15P11E102-79] Nav2 순찰 시뮬레이션 시작 명령어 안정화</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/86/diffs?diff_id=2104340&start_sha=b9586d84ea85701a27623bf2e8db077d1c415b7b)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T09:12:31.882+09:00",
+        "id": 2694845,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911337,
+        "noteable_iid": 86,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T09:12:32.252+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "e5f0f6c59a1dc9290efea9e3382aa6f406dacab5",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "확인했습니다",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T10:00:29.053+09:00",
+        "id": 2695117,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911337,
+        "noteable_iid": 86,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-07-30T10:00:29.053+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "fa91285136159a35d305995382498244b7e3d1af",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+          "id": 30856,
+          "locked": false,
+          "name": "강현",
+          "public_email": null,
+          "state": "active",
+          "username": "khyeon.dev",
+          "web_url": "https://lab.ssafy.com/khyeon.dev"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T10:00:29.191+09:00",
+        "id": 2695118,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911337,
+        "noteable_iid": 86,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T10:00:29.203+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "5ccca3a3e52dc001822f4ce9bd5455683420193c",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/ce85a0cc9442516b7d6bad7a0246a85992abd34ff0658392e308e7062f74acb7?s=80&d=identicon",
+          "id": 30782,
+          "locked": false,
+          "name": "구윤지",
+          "public_email": null,
+          "state": "active",
+          "username": "koo9609",
+          "web_url": "https://lab.ssafy.com/koo9609"
+        },
+        "body": "mentioned in commit 63ea00bb16b1daf706618ee1fe6220c8526f250f",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-30T10:01:04.558+09:00",
+        "id": 2695120,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911337,
+        "noteable_iid": 86,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-30T10:01:04.563+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

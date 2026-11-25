@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-07-30T16:51:56.000+09:00",
+    "committed_date": "2026-07-30T16:51:56.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-07-30T16:51:56.000+09:00",
+    "extended_trailers": {},
+    "id": "804c7e5f8a88a7bffbffb2c4b3615cea7a0e3a44",
+    "message": "chore(robot): [S15P11E102-187] YDLIDAR 드라이버 제외 경로 확장\n",
+    "parent_ids": [
+      "6f2ca8be837a7428017a7d411d7de1388fe9b281"
+    ],
+    "short_id": "804c7e5f",
+    "title": "chore(robot): [S15P11E102-187] YDLIDAR 드라이버 제외 경로 확장",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/804c7e5f8a88a7bffbffb2c4b3615cea7a0e3a44"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-30T15:47:22.000+09:00",
+    "committed_date": "2026-07-30T15:47:22.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-30T15:47:22.000+09:00",
+    "extended_trailers": {},
+    "id": "6f2ca8be837a7428017a7d411d7de1388fe9b281",
+    "message": "feat(robot): [S15P11E102-187] 실제 환경 2D 지도 생성 기능 구현\n",
+    "parent_ids": [
+      "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+    ],
+    "short_id": "6f2ca8be",
+    "title": "feat(robot): [S15P11E102-187] 실제 환경 2D 지도 생성 기능 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6f2ca8be837a7428017a7d411d7de1388fe9b281"
+  }
+]

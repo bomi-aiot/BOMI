@@ -1,0 +1,3565 @@
+{
+  "base_commit_sha": "a8623ab3b807268a74789cb0d54d56e65be7721e",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T11:25:41.000+09:00",
+      "committed_date": "2026-08-06T11:25:41.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T11:25:41.000+09:00",
+      "extended_trailers": {},
+      "id": "6064973cd60b9e4f84142ec3fca394b191f5229b",
+      "message": "Merge robot-main into main for code integration\n",
+      "parent_ids": [
+        "e313aee786d4c0510db3628681a39ea6d969e7a0",
+        "905550c50d655092685c3c3d37bf4a4f78255b85"
+      ],
+      "short_id": "6064973c",
+      "title": "Merge robot-main into main for code integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6064973cd60b9e4f84142ec3fca394b191f5229b"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T11:25:41.000+09:00",
+      "committed_date": "2026-08-06T11:25:41.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T11:25:41.000+09:00",
+      "extended_trailers": {},
+      "id": "e313aee786d4c0510db3628681a39ea6d969e7a0",
+      "message": "Merge ai-main into main for code integration\n",
+      "parent_ids": [
+        "a8623ab3b807268a74789cb0d54d56e65be7721e",
+        "dcf50ef2484b0136d5fad4162f856f2c8b45121c"
+      ],
+      "short_id": "e313aee7",
+      "title": "Merge ai-main into main for code integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e313aee786d4c0510db3628681a39ea6d969e7a0"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T11:25:05.000+09:00",
+      "committed_date": "2026-08-06T11:25:05.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T11:25:05.000+09:00",
+      "extended_trailers": {},
+      "id": "905550c50d655092685c3c3d37bf4a4f78255b85",
+      "message": "Merge robot-develop into robot-main for code integration\n",
+      "parent_ids": [
+        "d93c5131a0b6d95fff2c062813067e0e47a5847d",
+        "5bafad7974834506b57b6903d1919effe933017d"
+      ],
+      "short_id": "905550c5",
+      "title": "Merge robot-develop into robot-main for code integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/905550c50d655092685c3c3d37bf4a4f78255b85"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-06T11:25:01.000+09:00",
+      "committed_date": "2026-08-06T11:25:01.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-06T11:25:01.000+09:00",
+      "extended_trailers": {},
+      "id": "dcf50ef2484b0136d5fad4162f856f2c8b45121c",
+      "message": "Merge ai-develop into ai-main for code integration\n",
+      "parent_ids": [
+        "357bee4d416a9a1f976d46d0c561770eaf7d3944",
+        "d27c38fd95b40ead967380bbf6c0d00c9896d8b2"
+      ],
+      "short_id": "dcf50ef2",
+      "title": "Merge ai-develop into ai-main for code integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dcf50ef2484b0136d5fad4162f856f2c8b45121c"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-06T09:39:47.000+09:00",
+      "committed_date": "2026-08-06T09:39:47.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-06T09:39:47.000+09:00",
+      "extended_trailers": {},
+      "id": "d27c38fd95b40ead967380bbf6c0d00c9896d8b2",
+      "message": "Merge branch 'S15P11E102-348-ai-취소배선' into 'ai-develop'\n\n[AI](memory) S15P11E102-348 '기억하지 마'의 서버 절반 배선 — 취소 요청 큐와 배경 전송\n\nSee merge request s15-webmobile3-sub1/S15P11E102!237",
+      "parent_ids": [
+        "f1c1e7c75b2dcd6412f8daec801d982f4c7e4e0d",
+        "2ed0f683eb9cfb1f136b35b39c43b7d99bddec24"
+      ],
+      "short_id": "d27c38fd",
+      "title": "Merge branch 'S15P11E102-348-ai-취소배선' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d27c38fd95b40ead967380bbf6c0d00c9896d8b2"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-06T09:39:47.000+09:00",
+      "committed_date": "2026-08-06T09:39:47.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-06T09:39:47.000+09:00",
+      "extended_trailers": {},
+      "id": "2ed0f683eb9cfb1f136b35b39c43b7d99bddec24",
+      "message": "[AI](memory) S15P11E102-348 '기억하지 마'의 서버 절반 배선 — 취소 요청 큐와 배경 전송\n",
+      "parent_ids": [
+        "f1c1e7c75b2dcd6412f8daec801d982f4c7e4e0d"
+      ],
+      "short_id": "2ed0f683",
+      "title": "[AI](memory) S15P11E102-348 '기억하지 마'의 서버 절반 배선 — 취소 요청 큐와 배경 전송",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2ed0f683eb9cfb1f136b35b39c43b7d99bddec24"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-06T04:41:34.000+09:00",
+      "committed_date": "2026-08-06T04:41:34.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-06T04:41:34.000+09:00",
+      "extended_trailers": {},
+      "id": "f1c1e7c75b2dcd6412f8daec801d982f4c7e4e0d",
+      "message": "Merge branch 'ai/natural-conversation-wip' into 'ai-develop'\n\n[AI](chat) 자연스러운 대화 1단계 — 세션 상태 명시화·바지인 상태 수명·나머지 재큐 배선\n\nSee merge request s15-webmobile3-sub1/S15P11E102!229",
+      "parent_ids": [
+        "d3c38e912575a892c0f24abce51f46af947d749f",
+        "048ffbc563f345d12d10d067ca3825485977be09"
+      ],
+      "short_id": "f1c1e7c7",
+      "title": "Merge branch 'ai/natural-conversation-wip' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f1c1e7c75b2dcd6412f8daec801d982f4c7e4e0d"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-06T04:41:34.000+09:00",
+      "committed_date": "2026-08-06T04:41:34.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-06T04:41:34.000+09:00",
+      "extended_trailers": {},
+      "id": "048ffbc563f345d12d10d067ca3825485977be09",
+      "message": "[AI](chat) 자연스러운 대화 1단계 — 세션 상태 명시화·바지인 상태 수명·나머지 재큐 배선\n",
+      "parent_ids": [
+        "d3c38e912575a892c0f24abce51f46af947d749f"
+      ],
+      "short_id": "048ffbc5",
+      "title": "[AI](chat) 자연스러운 대화 1단계 — 세션 상태 명시화·바지인 상태 수명·나머지 재큐 배선",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/048ffbc563f345d12d10d067ca3825485977be09"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-06T04:33:14.000+09:00",
+      "committed_date": "2026-08-06T04:33:14.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-06T04:33:14.000+09:00",
+      "extended_trailers": {},
+      "id": "d3c38e912575a892c0f24abce51f46af947d749f",
+      "message": "Merge branch 'S15P11E102-349-ai-웨이크워드발행' into 'ai-develop'\n\n[AI](chat) S15P11E102-349 웨이크워드 감지를 MQTT로 발행한다 — 보미야 호출 시나리오(335)의 로봇 절반\n\nSee merge request s15-webmobile3-sub1/S15P11E102!230",
+      "parent_ids": [
+        "b84d3133b4c4ffad5564f1680a949ea4bfde566d",
+        "16a115701701bb8a8615f33162dc2c979633cc46"
+      ],
+      "short_id": "d3c38e91",
+      "title": "Merge branch 'S15P11E102-349-ai-웨이크워드발행' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d3c38e912575a892c0f24abce51f46af947d749f"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-06T04:33:14.000+09:00",
+      "committed_date": "2026-08-06T04:33:14.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-06T04:33:14.000+09:00",
+      "extended_trailers": {},
+      "id": "16a115701701bb8a8615f33162dc2c979633cc46",
+      "message": "[AI](chat) S15P11E102-349 웨이크워드 감지를 MQTT로 발행한다 — 보미야 호출 시나리오(335)의 로봇 절반\n",
+      "parent_ids": [
+        "b84d3133b4c4ffad5564f1680a949ea4bfde566d"
+      ],
+      "short_id": "16a11570",
+      "title": "[AI](chat) S15P11E102-349 웨이크워드 감지를 MQTT로 발행한다 — 보미야 호출 시나리오(335)의 로봇 절반",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/16a115701701bb8a8615f33162dc2c979633cc46"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-06T04:01:05.000+09:00",
+      "committed_date": "2026-08-06T04:01:05.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-06T04:01:05.000+09:00",
+      "extended_trailers": {},
+      "id": "b84d3133b4c4ffad5564f1680a949ea4bfde566d",
+      "message": "Merge branch 'ai/natural-conversation-wip' into 'ai-develop'\n\n[AI](대화·RAG) 자연스러운 연속 대화와 검색 근거 E2E 연결\n\nSee merge request s15-webmobile3-sub1/S15P11E102!227",
+      "parent_ids": [
+        "eadc3bff81a153119ec4ec07a63bd8e954c5bb8c",
+        "92fb0c154305d50dcab26dcfcaa1c2399c9d26cc"
+      ],
+      "short_id": "b84d3133",
+      "title": "Merge branch 'ai/natural-conversation-wip' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b84d3133b4c4ffad5564f1680a949ea4bfde566d"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-06T04:01:05.000+09:00",
+      "committed_date": "2026-08-06T04:01:05.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-06T04:01:05.000+09:00",
+      "extended_trailers": {},
+      "id": "92fb0c154305d50dcab26dcfcaa1c2399c9d26cc",
+      "message": "[AI](대화·RAG) 자연스러운 연속 대화와 검색 근거 E2E 연결\n",
+      "parent_ids": [
+        "eadc3bff81a153119ec4ec07a63bd8e954c5bb8c"
+      ],
+      "short_id": "92fb0c15",
+      "title": "[AI](대화·RAG) 자연스러운 연속 대화와 검색 근거 E2E 연결",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/92fb0c154305d50dcab26dcfcaa1c2399c9d26cc"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-06T02:30:31.000+09:00",
+      "committed_date": "2026-08-06T02:30:31.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-06T02:30:31.000+09:00",
+      "extended_trailers": {},
+      "id": "5bafad7974834506b57b6903d1919effe933017d",
+      "message": "Merge branch 'robot/fix/S15P11E102-343-joystick-slam-build-and-mapping' into 'robot-develop'\n\n[ROBOT](ROS 2) S15P11E102-343 조이스틱 SLAM 빌드 개선 및 실물 구동 안정화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!226",
+      "parent_ids": [
+        "1ace7063205b18f544bb4222a64b7c406bf39bc7",
+        "54a62ebea28f729b851539b0879bea5d8bf2ecf8"
+      ],
+      "short_id": "5bafad79",
+      "title": "Merge branch 'robot/fix/S15P11E102-343-joystick-slam-build-and-mapping' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5bafad7974834506b57b6903d1919effe933017d"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-06T02:30:31.000+09:00",
+      "committed_date": "2026-08-06T02:30:31.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-06T02:30:31.000+09:00",
+      "extended_trailers": {},
+      "id": "54a62ebea28f729b851539b0879bea5d8bf2ecf8",
+      "message": "[ROBOT](ROS 2) S15P11E102-343 조이스틱 SLAM 빌드 개선 및 실물 구동 안정화\n",
+      "parent_ids": [
+        "1ace7063205b18f544bb4222a64b7c406bf39bc7"
+      ],
+      "short_id": "54a62ebe",
+      "title": "[ROBOT](ROS 2) S15P11E102-343 조이스틱 SLAM 빌드 개선 및 실물 구동 안정화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/54a62ebea28f729b851539b0879bea5d8bf2ecf8"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T23:35:12.000+09:00",
+      "committed_date": "2026-08-05T23:35:12.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T23:35:12.000+09:00",
+      "extended_trailers": {},
+      "id": "eadc3bff81a153119ec4ec07a63bd8e954c5bb8c",
+      "message": "Merge branch 'S15P11E102-341-ai-실기후속' into 'ai-develop'\n\n[AI](chat) S15P11E102-311 자연스러운 대화 개선의 일환 - 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번\n\nSee merge request s15-webmobile3-sub1/S15P11E102!224",
+      "parent_ids": [
+        "0a530ea9275039615fb94e08f9ccc3a042809734",
+        "1c6579f9bc8547ae281b1a418835fcc77efbf20f"
+      ],
+      "short_id": "eadc3bff",
+      "title": "Merge branch 'S15P11E102-341-ai-실기후속' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/eadc3bff81a153119ec4ec07a63bd8e954c5bb8c"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T23:35:12.000+09:00",
+      "committed_date": "2026-08-05T23:35:12.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T23:35:12.000+09:00",
+      "extended_trailers": {},
+      "id": "1c6579f9bc8547ae281b1a418835fcc77efbf20f",
+      "message": "[AI](chat) S15P11E102-311 자연스러운 대화 개선의 일환 - 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번\n",
+      "parent_ids": [
+        "0a530ea9275039615fb94e08f9ccc3a042809734"
+      ],
+      "short_id": "1c6579f9",
+      "title": "[AI](chat) S15P11E102-311 자연스러운 대화 개선의 일환 - 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1c6579f9bc8547ae281b1a418835fcc77efbf20f"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T21:57:44.000+09:00",
+      "committed_date": "2026-08-05T21:57:44.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T21:57:44.000+09:00",
+      "extended_trailers": {},
+      "id": "0a530ea9275039615fb94e08f9ccc3a042809734",
+      "message": "Merge branch 'S15P11E102-233-ai-문서정합' into 'ai-develop'\n\n[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번\n\nSee merge request s15-webmobile3-sub1/S15P11E102!223",
+      "parent_ids": [
+        "a904c3a50bd1f0bad335f6d755fc6ad4425881fc",
+        "291507c50aca29e9039ea1e7b934f020e748d104"
+      ],
+      "short_id": "0a530ea9",
+      "title": "Merge branch 'S15P11E102-233-ai-문서정합' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0a530ea9275039615fb94e08f9ccc3a042809734"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T21:57:44.000+09:00",
+      "committed_date": "2026-08-05T21:57:44.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T21:57:44.000+09:00",
+      "extended_trailers": {},
+      "id": "291507c50aca29e9039ea1e7b934f020e748d104",
+      "message": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번\n",
+      "parent_ids": [
+        "a904c3a50bd1f0bad335f6d755fc6ad4425881fc"
+      ],
+      "short_id": "291507c5",
+      "title": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/291507c50aca29e9039ea1e7b934f020e748d104"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T17:33:42.000+09:00",
+      "committed_date": "2026-08-05T17:33:42.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T17:33:42.000+09:00",
+      "extended_trailers": {},
+      "id": "a904c3a50bd1f0bad335f6d755fc6ad4425881fc",
+      "message": "Merge branch 'S15P11E102-233-ai-문서정합' into 'ai-develop'\n\n[AI](docs) S15P11E102-233 실기 점검 문서 4종을 253·312 머지 이후 상태로 최신화한다 — 정서 동의 흐름이 조용히 틀려 있었다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!221",
+      "parent_ids": [
+        "79ce1e20fda6ae4ac2728d573f2ac93f83137232",
+        "72594f5ee652bbb2a0f380e8d761604c924e9814"
+      ],
+      "short_id": "a904c3a5",
+      "title": "Merge branch 'S15P11E102-233-ai-문서정합' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a904c3a50bd1f0bad335f6d755fc6ad4425881fc"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T17:33:42.000+09:00",
+      "committed_date": "2026-08-05T17:33:42.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T17:33:42.000+09:00",
+      "extended_trailers": {},
+      "id": "72594f5ee652bbb2a0f380e8d761604c924e9814",
+      "message": "[AI](docs) S15P11E102-233 실기 점검 문서 4종을 253·312 머지 이후 상태로 최신화한다 — 정서 동의 흐름이 조용히 틀려 있었다\n",
+      "parent_ids": [
+        "79ce1e20fda6ae4ac2728d573f2ac93f83137232"
+      ],
+      "short_id": "72594f5e",
+      "title": "[AI](docs) S15P11E102-233 실기 점검 문서 4종을 253·312 머지 이후 상태로 최신화한다 — 정서 동의 흐름이 조용히 틀려 있었다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/72594f5ee652bbb2a0f380e8d761604c924e9814"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T15:28:17.000+09:00",
+      "committed_date": "2026-08-05T15:28:17.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T15:28:17.000+09:00",
+      "extended_trailers": {},
+      "id": "79ce1e20fda6ae4ac2728d573f2ac93f83137232",
+      "message": "Merge branch 'S15P11E102-233-ai-문서정합' into 'ai-develop'\n\n[AI](docs) S15P11E102-233 0-4 의 INSERT 문을 실제로 검증한 버전으로 교체합니다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!219",
+      "parent_ids": [
+        "a2b020bac19f1f70ad50dcd924492d75c63b90a2",
+        "27266e3522f83094d4429460554bc52dbd0aefbd"
+      ],
+      "short_id": "79ce1e20",
+      "title": "Merge branch 'S15P11E102-233-ai-문서정합' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/79ce1e20fda6ae4ac2728d573f2ac93f83137232"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T15:28:17.000+09:00",
+      "committed_date": "2026-08-05T15:28:17.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T15:28:17.000+09:00",
+      "extended_trailers": {},
+      "id": "27266e3522f83094d4429460554bc52dbd0aefbd",
+      "message": "[AI](docs) S15P11E102-233 0-4 의 INSERT 문을 실제로 검증한 버전으로 교체합니다\n",
+      "parent_ids": [
+        "a2b020bac19f1f70ad50dcd924492d75c63b90a2"
+      ],
+      "short_id": "27266e35",
+      "title": "[AI](docs) S15P11E102-233 0-4 의 INSERT 문을 실제로 검증한 버전으로 교체합니다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/27266e3522f83094d4429460554bc52dbd0aefbd"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T14:46:27.000+09:00",
+      "committed_date": "2026-08-05T14:46:27.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T14:46:27.000+09:00",
+      "extended_trailers": {},
+      "id": "a2b020bac19f1f70ad50dcd924492d75c63b90a2",
+      "message": "Merge branch 'S15P11E102-233-ai-문서정합' into 'ai-develop'\n\n[AI](docs) S15P11E102-233 실기 점검 문서 4종을 253·312 이후 상태로 최신화합니다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!216",
+      "parent_ids": [
+        "bfbe47ff9591da9cf43b46e1a8126c3e26be9e90",
+        "ca57183ac2633f87bf641357ae8370d377053772"
+      ],
+      "short_id": "a2b020ba",
+      "title": "Merge branch 'S15P11E102-233-ai-문서정합' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a2b020bac19f1f70ad50dcd924492d75c63b90a2"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T14:46:27.000+09:00",
+      "committed_date": "2026-08-05T14:46:27.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T14:46:27.000+09:00",
+      "extended_trailers": {},
+      "id": "ca57183ac2633f87bf641357ae8370d377053772",
+      "message": "[AI](docs) S15P11E102-233 실기 점검 문서 4종을 253·312 이후 상태로 최신화합니다\n",
+      "parent_ids": [
+        "bfbe47ff9591da9cf43b46e1a8126c3e26be9e90"
+      ],
+      "short_id": "ca57183a",
+      "title": "[AI](docs) S15P11E102-233 실기 점검 문서 4종을 253·312 이후 상태로 최신화합니다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ca57183ac2633f87bf641357ae8370d377053772"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-08-05T14:21:23.000+09:00",
+      "committed_date": "2026-08-05T14:21:23.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-08-05T14:21:23.000+09:00",
+      "extended_trailers": {},
+      "id": "bfbe47ff9591da9cf43b46e1a8126c3e26be9e90",
+      "message": "Merge branch 'S15P11E102-253-ai-상위동의확인' into 'ai-develop'\n\n[AI](dialogue) S15P11E102-253 상위 동의가 없으면 동의 질문 자체를 만들지 않는다 — 253 의 마지막 완료 조건\n\nSee merge request s15-webmobile3-sub1/S15P11E102!214",
+      "parent_ids": [
+        "09df52e9aed3fc52814730b9d573572362e45157",
+        "8969b1204ef5b60b5fea2460e61524a116634c83"
+      ],
+      "short_id": "bfbe47ff",
+      "title": "Merge branch 'S15P11E102-253-ai-상위동의확인' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bfbe47ff9591da9cf43b46e1a8126c3e26be9e90"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T14:01:29.000+09:00",
+      "committed_date": "2026-08-05T14:01:29.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T14:01:29.000+09:00",
+      "extended_trailers": {},
+      "id": "8969b1204ef5b60b5fea2460e61524a116634c83",
+      "message": "[AI](dialogue) S15P11E102-253 상위 동의가 없으면 동의 질문 자체를 만들지 않는다 — 253 의 마지막 완료 조건\n\n253 본작업은 이 항목을 \"백엔드가 guardianSharingConsentGranted 를 실어줘야 판단할 수\n있다\"며 BE 별도 티켓으로 남겨 뒀다. 그 필드가 생겼으므로 consent_tick 에 두 번째\n게이트를 붙인다.\n\n값은 문맥 캐시에서 읽는다. 이 틱은 배경 작업이라 백엔드를 직접 부르면 네트워크가\n끊긴 동안 틱이 통째로 멈춘다. 캐시가 없거나, 필드가 없거나(구버전 응답), False 면\n전부 묻지 않는다 — 동의 여부를 모르는 채로 \"가족분께 전해도 될까요\"를 던지는 것이,\n물어볼 기회를 한 번 놓치는 것보다 훨씬 나쁜 실패다.\n\n기존 T3 테스트 두 파일에 상위 동의를 심는 autouse 픽스처를 넣었다. 없으면 그\n테스트들이 \"동의가 없어서 0건\"으로 통과해, 정작 검증하려던 문턱·봉인·자연스러운\n창 판정이 무력화된 것을 아무도 모르게 된다.\n",
+      "parent_ids": [
+        "09df52e9aed3fc52814730b9d573572362e45157"
+      ],
+      "short_id": "8969b120",
+      "title": "[AI](dialogue) S15P11E102-253 상위 동의가 없으면 동의 질문 자체를 만들지 않는다 — 253 의 마지막 완료 조건",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8969b1204ef5b60b5fea2460e61524a116634c83"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T12:39:46.000+09:00",
+      "committed_date": "2026-08-05T12:39:46.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T12:39:46.000+09:00",
+      "extended_trailers": {},
+      "id": "09df52e9aed3fc52814730b9d573572362e45157",
+      "message": "Merge branch 'S15P11E102-233-ai-실기피드백' into 'ai-develop'\n\n[AI](docs) S15P11E102-233 팀원 실기 피드백을 점검 스텝으로 옮깁니다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!210",
+      "parent_ids": [
+        "11f216710210c76ce743285e18d92fd3e6544c7f",
+        "4527bf5f1f28fe561148f3d2cfba0ee43efdfe60"
+      ],
+      "short_id": "09df52e9",
+      "title": "Merge branch 'S15P11E102-233-ai-실기피드백' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/09df52e9aed3fc52814730b9d573572362e45157"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T12:39:46.000+09:00",
+      "committed_date": "2026-08-05T12:39:46.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T12:39:46.000+09:00",
+      "extended_trailers": {},
+      "id": "4527bf5f1f28fe561148f3d2cfba0ee43efdfe60",
+      "message": "[AI](docs) S15P11E102-233 팀원 실기 피드백을 점검 스텝으로 옮깁니다\n",
+      "parent_ids": [
+        "11f216710210c76ce743285e18d92fd3e6544c7f"
+      ],
+      "short_id": "4527bf5f",
+      "title": "[AI](docs) S15P11E102-233 팀원 실기 피드백을 점검 스텝으로 옮깁니다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4527bf5f1f28fe561148f3d2cfba0ee43efdfe60"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-08-05T11:56:15.000+09:00",
+      "committed_date": "2026-08-05T11:56:15.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-08-05T11:56:15.000+09:00",
+      "extended_trailers": {},
+      "id": "11f216710210c76ce743285e18d92fd3e6544c7f",
+      "message": "Merge branch 'ai/refactor/S15P11E102-312-db-reconnection' into 'ai-develop'\n\n[AI](chat) S15P11E102-311 날씨·의료 조회 그래프 대화 연결\n\nSee merge request s15-webmobile3-sub1/S15P11E102!209",
+      "parent_ids": [
+        "83e3d903ac5b207c025743738b6e27df17bbba2d",
+        "80a7207d4570b51683227cb9f99e77f9cac0daf0"
+      ],
+      "short_id": "11f21671",
+      "title": "Merge branch 'ai/refactor/S15P11E102-312-db-reconnection' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/11f216710210c76ce743285e18d92fd3e6544c7f"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-08-05T11:56:15.000+09:00",
+      "committed_date": "2026-08-05T11:56:15.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-08-05T11:56:15.000+09:00",
+      "extended_trailers": {},
+      "id": "80a7207d4570b51683227cb9f99e77f9cac0daf0",
+      "message": "[AI](chat) S15P11E102-311 날씨·의료 조회 그래프 대화 연결\n",
+      "parent_ids": [
+        "83e3d903ac5b207c025743738b6e27df17bbba2d"
+      ],
+      "short_id": "80a7207d",
+      "title": "[AI](chat) S15P11E102-311 날씨·의료 조회 그래프 대화 연결",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/80a7207d4570b51683227cb9f99e77f9cac0daf0"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T11:21:15.000+09:00",
+      "committed_date": "2026-08-05T11:21:15.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T11:21:15.000+09:00",
+      "extended_trailers": {},
+      "id": "83e3d903ac5b207c025743738b6e27df17bbba2d",
+      "message": "Merge branch 'S15P11E102-233-ai-실기-점검' into 'ai-develop'\n\n[AI](docs) S15P11E102-233 실기 점검 문서를 본문·결과지·대조표로 나눈다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!208",
+      "parent_ids": [
+        "90aecde0ef1c74dd3cf6bfc82f4fb46e15026e85",
+        "4006244e462c072d1dac2db18c62b0a8ae7a0715"
+      ],
+      "short_id": "83e3d903",
+      "title": "Merge branch 'S15P11E102-233-ai-실기-점검' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/83e3d903ac5b207c025743738b6e27df17bbba2d"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T11:21:15.000+09:00",
+      "committed_date": "2026-08-05T11:21:15.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T11:21:15.000+09:00",
+      "extended_trailers": {},
+      "id": "4006244e462c072d1dac2db18c62b0a8ae7a0715",
+      "message": "[AI](docs) S15P11E102-233 실기 점검 문서를 본문·결과지·대조표로 나눈다\n",
+      "parent_ids": [
+        "90aecde0ef1c74dd3cf6bfc82f4fb46e15026e85"
+      ],
+      "short_id": "4006244e",
+      "title": "[AI](docs) S15P11E102-233 실기 점검 문서를 본문·결과지·대조표로 나눈다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4006244e462c072d1dac2db18c62b0a8ae7a0715"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T10:32:57.000+09:00",
+      "committed_date": "2026-08-05T10:32:57.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T10:32:57.000+09:00",
+      "extended_trailers": {},
+      "id": "90aecde0ef1c74dd3cf6bfc82f4fb46e15026e85",
+      "message": "Merge branch 'S15P11E102-255-ai-계약정합' into 'ai-develop'\n\n[AI](memory) S15P11E102-255 사실 제출 페이로드를 실제 서버 계약에 맞춘다 — 추정했던 형태가 전부 400 이었다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!206",
+      "parent_ids": [
+        "c379155f80b031e56764eb975139627110f20e7c",
+        "bc6ae828abdc3f7a3ae8961d2a2d77761c154b49"
+      ],
+      "short_id": "90aecde0",
+      "title": "Merge branch 'S15P11E102-255-ai-계약정합' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/90aecde0ef1c74dd3cf6bfc82f4fb46e15026e85"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T10:28:29.000+09:00",
+      "committed_date": "2026-08-05T10:28:29.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T10:28:29.000+09:00",
+      "extended_trailers": {},
+      "id": "bc6ae828abdc3f7a3ae8961d2a2d77761c154b49",
+      "message": "[AI](memory) S15P11E102-255 사실 제출 페이로드를 실제 서버 계약에 맞춘다 — 추정했던 형태가 전부 400 이었다\n\n255-be 확정으로 두 가지 어긋남이 드러났다. 서버는 요청 하나당 후보 한 건을 만드는데\n로봇은 facts 배열을 묶어 보냈고, 필수 필드 여덟 개 중 targetDomain/operation/\nproposedValue/riskLevel 네 개가 빠져 있었다. fact_contract.py 에 추출 어휘 → 서버\n계약 변환표를 두고 사실마다 한 번씩 POST 한다. HEALTH 는 CARE_RECORD 로 보내\n서버가 확인 대기로 남기게 한다.\n",
+      "parent_ids": [
+        "c379155f80b031e56764eb975139627110f20e7c"
+      ],
+      "short_id": "bc6ae828",
+      "title": "[AI](memory) S15P11E102-255 사실 제출 페이로드를 실제 서버 계약에 맞춘다 — 추정했던 형태가 전부 400 이었다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bc6ae828abdc3f7a3ae8961d2a2d77761c154b49"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T09:24:51.000+09:00",
+      "committed_date": "2026-08-05T09:24:51.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T09:24:51.000+09:00",
+      "extended_trailers": {},
+      "id": "c379155f80b031e56764eb975139627110f20e7c",
+      "message": "Merge branch 'S15P11E102-295-ai-기여문서정합' into 'ai-develop'\n\n[AI](docs) S15P11E102-295 CONTRIBUTING.md를 실제 절차에 맞게 고친다 — 라인 구조·GitLab·MR 서식 정정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!204",
+      "parent_ids": [
+        "157a71126bc8c5dbac1940d38d182ffc227531dc",
+        "e59cb9349aa7677b1fa2aa4aaa468847a40b2856"
+      ],
+      "short_id": "c379155f",
+      "title": "Merge branch 'S15P11E102-295-ai-기여문서정합' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c379155f80b031e56764eb975139627110f20e7c"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T02:52:54.000+09:00",
+      "committed_date": "2026-08-05T09:22:48.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T09:22:48.000+09:00",
+      "extended_trailers": {},
+      "id": "e59cb9349aa7677b1fa2aa4aaa468847a40b2856",
+      "message": "[AI+BE](docs) S15P11E102-295 기여 문서를 실제 브랜치 구조에 맞춘다 — 없는 절차를 규정으로 남겨두지 않는다\n\nCONTRIBUTING.md 가 단일 develop 을 전제하던 것을 라인 4갈래(ai/be/fe/robot-develop,\n-main) 구조로 정정한다. clone 주소·PR 용어를 GitLab MR 로 바꾸고, 커밋 형식을\n[영역](카테고리) S15P11E102-<n> 제목 — 부제 로 교체한다. 한 라인 체크아웃 시 다른\n라인 소스가 untracked 로 보이는 것이 정상이라는 절을 신설한다 — 이걸 몰라서 실제\n브랜치 혼선 사고가 있었다. 브랜치 서식(경로형/슬러그형)은 라인별 실측 분포를 그대로\n두고 통일하지 않는다. 문서 머리에 CLAUDE.md §25 와의 권위 관계를 명시한다.\n",
+      "parent_ids": [
+        "79c487b1335300e92a08c84e07c374620048ea52"
+      ],
+      "short_id": "e59cb934",
+      "title": "[AI+BE](docs) S15P11E102-295 기여 문서를 실제 브랜치 구조에 맞춘다 — 없는 절차를 규정으로 남겨두지 않는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e59cb9349aa7677b1fa2aa4aaa468847a40b2856"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T02:51:16.000+09:00",
+      "committed_date": "2026-08-05T09:19:44.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T09:19:44.000+09:00",
+      "extended_trailers": {},
+      "id": "79c487b1335300e92a08c84e07c374620048ea52",
+      "message": "[AI](infra) S15P11E102-294 CI 파이프라인이 존재하지 않는 경로를 정정한다 — robot/ai_chat 을 봐야 검사가 의미 있다\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "157a71126bc8c5dbac1940d38d182ffc227531dc"
+      ],
+      "short_id": "79c487b1",
+      "title": "[AI](infra) S15P11E102-294 CI 파이프라인이 존재하지 않는 경로를 정정한다 — robot/ai_chat 을 봐야 검사가 의미 있다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/79c487b1335300e92a08c84e07c374620048ea52"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T09:09:00.000+09:00",
+      "committed_date": "2026-08-05T09:09:00.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T09:09:00.000+09:00",
+      "extended_trailers": {},
+      "id": "157a71126bc8c5dbac1940d38d182ffc227531dc",
+      "message": "Merge branch 'S15P11E102-255-ai-사실추출큐' into 'ai-develop'\n\n[AI](memory) S15P11E102-255 자유 대화에서 기억을 뽑아 큐에 담는다 — 사실 추출 큐와 백엔드 제출\n\nSee merge request s15-webmobile3-sub1/S15P11E102!202",
+      "parent_ids": [
+        "32c2f194e1601568fb41f80f52fc771ae7dd91f6",
+        "1d77fe1eef13f603461614296dfc3525ca42b51b"
+      ],
+      "short_id": "157a7112",
+      "title": "Merge branch 'S15P11E102-255-ai-사실추출큐' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/157a71126bc8c5dbac1940d38d182ffc227531dc"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T09:08:49.000+09:00",
+      "committed_date": "2026-08-05T09:08:49.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T09:08:49.000+09:00",
+      "extended_trailers": {},
+      "id": "32c2f194e1601568fb41f80f52fc771ae7dd91f6",
+      "message": "Merge branch 'S15P11E102-253-ai-정서동의지연' into 'ai-develop'\n\n[AI](dialogue) S15P11E102-253 정서 발화 뒤 동의 질문에 실제로 응답을 알아듣는다 — T3 동의 흐름을 완성한다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!201",
+      "parent_ids": [
+        "6072256cc10d43f044edcfd1bbc83f0976cbf2bf",
+        "5b566d0f3ac55cf50a41714509a3f0483d2063aa"
+      ],
+      "short_id": "32c2f194",
+      "title": "Merge branch 'S15P11E102-253-ai-정서동의지연' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/32c2f194e1601568fb41f80f52fc771ae7dd91f6"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-05T09:08:37.000+09:00",
+      "committed_date": "2026-08-05T09:08:37.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-05T09:08:37.000+09:00",
+      "extended_trailers": {},
+      "id": "6072256cc10d43f044edcfd1bbc83f0976cbf2bf",
+      "message": "Merge branch 'S15P11E102-256-ai-표현다양성' into 'ai-develop'\n\n[AI](dialogue) S15P11E102-256 같은 알림을 매번 다른 말로 한다 — recent_phrasings 배선을 완성한다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!200",
+      "parent_ids": [
+        "071bea72b293a19fe5859443fb4cb99ef2f76e54",
+        "91c717f0b940e910fc189074f0e7224a4cbd6bd1"
+      ],
+      "short_id": "6072256c",
+      "title": "Merge branch 'S15P11E102-256-ai-표현다양성' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6072256cc10d43f044edcfd1bbc83f0976cbf2bf"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T04:10:19.000+09:00",
+      "committed_date": "2026-08-05T04:10:19.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T04:10:19.000+09:00",
+      "extended_trailers": {},
+      "id": "1d77fe1eef13f603461614296dfc3525ca42b51b",
+      "message": "[AI](memory) S15P11E102-255 사실 추출 큐를 붙인다 — 대화가 흘러가고 나면 남는 게 없었다\n\n- localstore/extraction.py + extraction_job 표(신설): memory_write 가 반응형\n  턴마다(킬스위치·능동턴·T1·onboarding/clarification·6자 미만·봉인·메시지\n  id 없음 7가지 스킵 조건을 통과하면) LLM 없이 큐잉만 한다.\n- jobs/ticks.extraction_flush(신설, 양쪽 스케줄러 경로 등록): 턴 밖에서\n  생성 호출 1회로 사실을 뽑고 backend_client/fact_client.py(신설, 실패 시\n  예외를 올려 conversation_client 와 반대 방향)로 제출한다.\n- prompts/templates/memory_extract.md(신설): contract_extract.md 의 금지\n  규칙을 계승, 발화당 최대 2건.\n- graph/build.py: response_shaper -> memory_write -> emit 이던 엣지를\n  response_shaper -> emit -> memory_write 로 재배선해, 블로킹 대화 적재\n  호출이 TTS 시작을 더 이상 막지 않게 했다.\n- 킬스위치 둘(policy.EXTRACTION_ENABLED + config 의 EXTRACTION_ENABLED\n  환경변수)을 T3_CONSENT_ENABLED 와 같은 구도로 추가.\n\n백엔드 POST /api/v1/robot/fact-candidates 의 정확한 페이로드는 255-be 가\n이 시점에 미확정이라 CLAUDE.md §12 계약 형태를 따라 추정했다 — 교차 확인\n필요(docs/carebot/PROGRESS.md §6 의 255 절 참고).\n\n620 passed, ruff 0 오류.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "5b566d0f3ac55cf50a41714509a3f0483d2063aa"
+      ],
+      "short_id": "1d77fe1e",
+      "title": "[AI](memory) S15P11E102-255 사실 추출 큐를 붙인다 — 대화가 흘러가고 나면 남는 게 없었다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1d77fe1eef13f603461614296dfc3525ca42b51b"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T03:43:59.000+09:00",
+      "committed_date": "2026-08-05T03:43:59.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T03:43:59.000+09:00",
+      "extended_trailers": {},
+      "id": "5b566d0f3ac55cf50a41714509a3f0483d2063aa",
+      "message": "[AI](dialogue) S15P11E102-253 T3 동의 지연을 완성한다 — 묻고 나서 답을 못 알아듣는 로봇을 고친다\n\nhandle_emotional(263)의 즉시 큐잉을 누적 문턱 기반 consent_tick 으로 바꾸고,\n\"응\"/\"아니\" 답을 규칙으로 판정해 GRANTED 만 outbox 로 보낸다. \"우리끼리 얘기\"\n봉인, 정서 전용 폴백, build_prompt try 누락, 온보딩 대기 중 정서 표현이\n필드값으로 삼켜지던 결함도 함께 고쳤다. 상위 동의 확인(guardianSharingConsent)은\nBE 별도 티켓 범위.\n",
+      "parent_ids": [
+        "91c717f0b940e910fc189074f0e7224a4cbd6bd1"
+      ],
+      "short_id": "5b566d0f",
+      "title": "[AI](dialogue) S15P11E102-253 T3 동의 지연을 완성한다 — 묻고 나서 답을 못 알아듣는 로봇을 고친다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5b566d0f3ac55cf50a41714509a3f0483d2063aa"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T03:13:54.000+09:00",
+      "committed_date": "2026-08-05T03:13:54.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T03:13:54.000+09:00",
+      "extended_trailers": {},
+      "id": "91c717f0b940e910fc189074f0e7224a4cbd6bd1",
+      "message": "[AI](prompt) S15P11E102-256 표현 다양성 배선 — 있던 자리를 채우는 코드가 없었다\n\n프롬프트 빌더의 \"표현 반복 피하기\" 섹션과 state.recent_phrasings 필드는\n이미 있었지만 값을 채우는 코드가 레포 어디에도 없어 조용히 꺼져 있었다.\ngraph/phrasing.phrasing_key(순수 함수)와 localstore/phrasings.py(기록·\n조회·정리)를 신설하고, memory_write 가 기록, context_read 가 조회하도록\n배선했다. trigger_type 가드로 반응형 턴에 값이 새지 않게 하고, 침묵\n프로브·T3 동의 질문은 policy.RECENT_PHRASING_EXCLUDED_ORIGIN_PREFIXES 로\n제외했다. test_naturalness_replay.py 의 우회 헬퍼를 걷어내고 시나리오 08\n이 실제 게이트 경로를 타도록 다시 썼다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "071bea72b293a19fe5859443fb4cb99ef2f76e54"
+      ],
+      "short_id": "91c717f0",
+      "title": "[AI](prompt) S15P11E102-256 표현 다양성 배선 — 있던 자리를 채우는 코드가 없었다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/91c717f0b940e910fc189074f0e7224a4cbd6bd1"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T21:51:18.000+09:00",
+      "committed_date": "2026-08-04T21:51:18.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T21:51:18.000+09:00",
+      "extended_trailers": {},
+      "id": "071bea72b293a19fe5859443fb4cb99ef2f76e54",
+      "message": "Merge branch 'S15P11E102-309-ai-회귀세트-대역정합' into 'ai-develop'\n\n[AI](test) S15P11E102-309 자연스러움 회귀 세트의 대역을 306 계약에 맞춘다 — 세 번째 같은 유형\n\nSee merge request s15-webmobile3-sub1/S15P11E102!191",
+      "parent_ids": [
+        "d53ae421dd09869057d9ec078374161d55810420",
+        "33dcd5dcc564de219c1ff5cfc2d3a27425ff223c"
+      ],
+      "short_id": "071bea72",
+      "title": "Merge branch 'S15P11E102-309-ai-회귀세트-대역정합' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/071bea72b293a19fe5859443fb4cb99ef2f76e54"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T21:51:18.000+09:00",
+      "committed_date": "2026-08-04T21:51:18.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T21:51:18.000+09:00",
+      "extended_trailers": {},
+      "id": "33dcd5dcc564de219c1ff5cfc2d3a27425ff223c",
+      "message": "[AI](test) S15P11E102-309 자연스러움 회귀 세트의 대역을 306 계약에 맞춘다 — 세 번째 같은 유형\n",
+      "parent_ids": [
+        "d53ae421dd09869057d9ec078374161d55810420"
+      ],
+      "short_id": "33dcd5dc",
+      "title": "[AI](test) S15P11E102-309 자연스러움 회귀 세트의 대역을 306 계약에 맞춘다 — 세 번째 같은 유형",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/33dcd5dcc564de219c1ff5cfc2d3a27425ff223c"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T21:43:16.000+09:00",
+      "committed_date": "2026-08-04T21:43:16.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T21:43:16.000+09:00",
+      "extended_trailers": {},
+      "id": "d53ae421dd09869057d9ec078374161d55810420",
+      "message": "Merge branch 'S15P11E102-309-ai-검증문서정합' into 'ai-develop'\n\n[AI](docs) S15P11E102-309 검증 문서 4종과 CLAUDE.md §20 을 현재 코드와 맞춘다 — 이미 끝난 일을 안 끝났다고 말하는 문서는 실패보다 나쁘다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!186",
+      "parent_ids": [
+        "5de97c6ab22811b8379063a95e08dcdca3760961",
+        "7347cad9511f7fa74bdd831faf9184b9809886cb"
+      ],
+      "short_id": "d53ae421",
+      "title": "Merge branch 'S15P11E102-309-ai-검증문서정합' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d53ae421dd09869057d9ec078374161d55810420"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T21:42:58.000+09:00",
+      "committed_date": "2026-08-04T21:42:58.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T21:42:58.000+09:00",
+      "extended_trailers": {},
+      "id": "5de97c6ab22811b8379063a95e08dcdca3760961",
+      "message": "Merge branch 'S15P11E102-311-ai-날씨의료조회배선' into 'ai-develop'\n\n[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번\n\nSee merge request s15-webmobile3-sub1/S15P11E102!187",
+      "parent_ids": [
+        "ca674e0a1d960c5426b8677cb76bb64158bb4778",
+        "9be5cf5a2c36038b87b5fa550a9def87b3589ec6"
+      ],
+      "short_id": "5de97c6a",
+      "title": "Merge branch 'S15P11E102-311-ai-날씨의료조회배선' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5de97c6ab22811b8379063a95e08dcdca3760961"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T16:38:25.000+09:00",
+      "committed_date": "2026-08-04T21:38:50.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T21:38:50.000+09:00",
+      "extended_trailers": {},
+      "id": "7347cad9511f7fa74bdd831faf9184b9809886cb",
+      "message": "[AI](docs) S15P11E102-309 검증 문서 4종과 CLAUDE.md §20 을 현재 코드와 맞춘다 — 이미 끝난 일을 안 끝났다고 말하는 문서는 실패보다 나쁘다\n\nVERIFICATION.md §3 에서 이미 머지된 263·226·218·227·232 를 참조하던 항목을\n걷어내고(263/232/226/227 삭제, 218 은 \"완료됐지만 기본값이 꺼짐\"으로 정정),\n§0 에 백엔드 명령이 be-develop 전용이라는 전제를 명시했다. 존재하지 않던\n테스트 이름과 하드코딩된 V1~V5 마이그레이션 범위를\nFlywayMigrationValidationTest 자기참조로 바꿨다.\n\nREADING-ORDER.md 에 mvp-erd.md 가 be-develop 전용이라는 것과 bootstrap.py +\n232 이후 신규 모듈들을 추가했다. CONCEPTS.md 의 \"의미 검색이 없어서\"를\n\"꺼져 있어서\"로 정정했다. CLAUDE.md §20 의 \"아직 없음\" 구분선을 지우고 실제\n트리로 승격했다.\n\nHANDOFF.md 를 지우고 6곳의 참조를 docs/carebot/PROGRESS.md §2.2 로 옮겼다.\n스프린트 경위·선행조건 순서·자해 목록 검토 요구사항의 유래는 PROGRESS.md §8\n부록으로 보존했다. CLAUDE.md §26 과 pre-push-gate.sh 의 pytest 마커 설명을\n실측(norecursedirs + block_external_http 가 실제 격리를 담당)에 맞게\n정정했다.\n\ntest_bootstrap.py 의 오디오 스텁이 bootstrap.py(298)가 넘기는\nonset_timeout_seconds 를 받지 않아 무한 대기하던, 이 티켓 범위 밖의 사전\n존재 결함(S15P11E102-319)도 함께 고쳤다 — 안 그러면 게이트가 초록이 될 수\n없었다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "9be5cf5a2c36038b87b5fa550a9def87b3589ec6"
+      ],
+      "short_id": "7347cad9",
+      "title": "[AI](docs) S15P11E102-309 검증 문서 4종과 CLAUDE.md §20 을 현재 코드와 맞춘다 — 이미 끝난 일을 안 끝났다고 말하는 문서는 실패보다 나쁘다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7347cad9511f7fa74bdd831faf9184b9809886cb"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T16:39:09.000+09:00",
+      "committed_date": "2026-08-04T21:37:29.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T21:37:29.000+09:00",
+      "extended_trailers": {},
+      "id": "9be5cf5a2c36038b87b5fa550a9def87b3589ec6",
+      "message": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번\n\nclassify_intent는 \"근처 병원 어디야\", \"오늘 서울 날씨 어때\"를 이미 info로\n정확히 분류하지만, handle_info는 조회 능력이 없어 근거 없는 생성 한 번으로\n끝났다. medical_flow.handle_medical_query를 handle_info 안에서 그대로 부르면\n핸들러가 직접 I/O를 하게 되어 §23을 깨고, 생성 호출 예산(§16)도 흔들린다.\n\n조회를 context_read로 올리고 결과를 ctx[\"documents\"]에 담아, 이미 info\n인텐트에서 \"참고 자료\"로 렌더하는 prompts/builder.py 슬롯을 그대로 쓴다.\nhandle_info는 여전히 _generate() 한 번만 부르는 얇은 핸들러로 남는다.\n\n반응형 턴은 context_read 시점에 아직 intent가 없어(classify_intent가 다음\n노드), 정서·일정 표지만 먼저 거르고 의료 힌트 표지(병원·약국·진료과·상비약\n브랜드명)가 있을 때만 라우터를 부르는 사전 판정을 별도로 둔다. 이 판정 결과는\nstate[\"is_medical_query\"]에 남겨 classify_intent가 재사용하게 하고,\ncontext_read 자신은 그 값을 '읽지' 않는다 — 매 턴 가장 먼저 도는 노드라 그\n시점의 값은 지난 턴이 남긴 낡은 값이기 때문이다.\n\n도시 추출은 pipeline.py(legacy)에서 weather/client.py로 옮겨 두 경로가\n같은 구현을 공유한다. 조회 실패(API 에러 등)는 지어내지 말고 확인이 어렵다고\n답하거나 되물으라는 지시를 \"참고 자료\"로 남긴다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "ca674e0a1d960c5426b8677cb76bb64158bb4778"
+      ],
+      "short_id": "9be5cf5a",
+      "title": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9be5cf5a2c36038b87b5fa550a9def87b3589ec6"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T21:36:13.000+09:00",
+      "committed_date": "2026-08-04T21:36:13.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T21:36:13.000+09:00",
+      "extended_trailers": {},
+      "id": "ca674e0a1d960c5426b8677cb76bb64158bb4778",
+      "message": "Merge branch 'S15P11E102-319-ai-298낙진-부트스트랩테스트' into 'ai-develop'\n\n[AI](test) S15P11E102-319 298 낙진을 고친다 — test_bootstrap.py 가 끝나지 않던 것\n\nSee merge request s15-webmobile3-sub1/S15P11E102!185",
+      "parent_ids": [
+        "1f7e0eaaad9bd81c07368e4935cd7b26efd7df17",
+        "30cf4f90237efefdb28ae564c9628364ec2c04ee"
+      ],
+      "short_id": "ca674e0a",
+      "title": "Merge branch 'S15P11E102-319-ai-298낙진-부트스트랩테스트' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ca674e0a1d960c5426b8677cb76bb64158bb4778"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T21:36:13.000+09:00",
+      "committed_date": "2026-08-04T21:36:13.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T21:36:13.000+09:00",
+      "extended_trailers": {},
+      "id": "30cf4f90237efefdb28ae564c9628364ec2c04ee",
+      "message": "[AI](test) S15P11E102-319 298 낙진을 고친다 — test_bootstrap.py 가 끝나지 않던 것\n",
+      "parent_ids": [
+        "3d5532a34284f8cd95dce4977182f9224bdbbb41"
+      ],
+      "short_id": "30cf4f90",
+      "title": "[AI](test) S15P11E102-319 298 낙진을 고친다 — test_bootstrap.py 가 끝나지 않던 것",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/30cf4f90237efefdb28ae564c9628364ec2c04ee"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T21:36:03.000+09:00",
+      "committed_date": "2026-08-04T21:36:03.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T21:36:03.000+09:00",
+      "extended_trailers": {},
+      "id": "1f7e0eaaad9bd81c07368e4935cd7b26efd7df17",
+      "message": "Merge branch 'S15P11E102-307-ai-로봇채널인증' into 'ai-develop'\n\n[AI](infra) S15P11E102-307 로봇 채널 인증 헤더 배선 — 네 클라이언트가 세션 한 곳에서 공유 시크릿을 얹는다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!184",
+      "parent_ids": [
+        "3d5532a34284f8cd95dce4977182f9224bdbbb41",
+        "7034dd9673a5500be1b5a1f0e58b168aa2040667"
+      ],
+      "short_id": "1f7e0eaa",
+      "title": "Merge branch 'S15P11E102-307-ai-로봇채널인증' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1f7e0eaaad9bd81c07368e4935cd7b26efd7df17"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T21:36:03.000+09:00",
+      "committed_date": "2026-08-04T21:36:03.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T21:36:03.000+09:00",
+      "extended_trailers": {},
+      "id": "7034dd9673a5500be1b5a1f0e58b168aa2040667",
+      "message": "[AI](infra) S15P11E102-307 로봇 채널 인증 헤더 배선 — 네 클라이언트가 세션 한 곳에서 공유 시크릿을 얹는다\n",
+      "parent_ids": [
+        "3d5532a34284f8cd95dce4977182f9224bdbbb41"
+      ],
+      "short_id": "7034dd96",
+      "title": "[AI](infra) S15P11E102-307 로봇 채널 인증 헤더 배선 — 네 클라이언트가 세션 한 곳에서 공유 시크릿을 얹는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7034dd9673a5500be1b5a1f0e58b168aa2040667"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T17:56:57.000+09:00",
+      "committed_date": "2026-08-04T17:56:57.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T17:56:57.000+09:00",
+      "extended_trailers": {},
+      "id": "3d5532a34284f8cd95dce4977182f9224bdbbb41",
+      "message": "Merge branch 'S15P11E102-306-ai-대화연속성' into 'ai-develop'\n\n[AI] S15P11E102-306 대화가 한 턴 만에 끝난다 — conversation_id 를 다음 턴으로 잇는다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!183",
+      "parent_ids": [
+        "0c6f1d6bf9f695367dadc13a7f8985deabc60eb3",
+        "8aab1298ff7c3ed19ef1383d0ed3ade1adbd5b8f"
+      ],
+      "short_id": "3d5532a3",
+      "title": "Merge branch 'S15P11E102-306-ai-대화연속성' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3d5532a34284f8cd95dce4977182f9224bdbbb41"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T17:56:57.000+09:00",
+      "committed_date": "2026-08-04T17:56:57.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T17:56:57.000+09:00",
+      "extended_trailers": {},
+      "id": "8aab1298ff7c3ed19ef1383d0ed3ade1adbd5b8f",
+      "message": "[AI] S15P11E102-306 대화가 한 턴 만에 끝난다 — conversation_id 를 다음 턴으로 잇는다\n",
+      "parent_ids": [
+        "0c6f1d6bf9f695367dadc13a7f8985deabc60eb3"
+      ],
+      "short_id": "8aab1298",
+      "title": "[AI] S15P11E102-306 대화가 한 턴 만에 끝난다 — conversation_id 를 다음 턴으로 잇는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8aab1298ff7c3ed19ef1383d0ed3ade1adbd5b8f"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T17:53:34.000+09:00",
+      "committed_date": "2026-08-04T17:53:34.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T17:53:34.000+09:00",
+      "extended_trailers": {},
+      "id": "0c6f1d6bf9f695367dadc13a7f8985deabc60eb3",
+      "message": "Merge branch 'S15P11E102-305-ai-미머지정리' into 'ai-develop'\n\n[AI](test) S15P11E102-212 자연스러움 회귀 세트와 성능 향상 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!182",
+      "parent_ids": [
+        "804c12a943dce8a0941ce3c743f867e599548a88",
+        "6173bd08a2cbfcd49e21ed67327cdea25ec17abb"
+      ],
+      "short_id": "0c6f1d6b",
+      "title": "Merge branch 'S15P11E102-305-ai-미머지정리' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0c6f1d6bf9f695367dadc13a7f8985deabc60eb3"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T17:53:34.000+09:00",
+      "committed_date": "2026-08-04T17:53:34.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T17:53:34.000+09:00",
+      "extended_trailers": {},
+      "id": "6173bd08a2cbfcd49e21ed67327cdea25ec17abb",
+      "message": "[AI](test) S15P11E102-212 자연스러움 회귀 세트와 성능 향상 구현\n",
+      "parent_ids": [
+        "804c12a943dce8a0941ce3c743f867e599548a88"
+      ],
+      "short_id": "6173bd08",
+      "title": "[AI](test) S15P11E102-212 자연스러움 회귀 세트와 성능 향상 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6173bd08a2cbfcd49e21ed67327cdea25ec17abb"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-08-04T17:00:24.000+09:00",
+      "committed_date": "2026-08-04T17:00:24.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-08-04T17:00:24.000+09:00",
+      "extended_trailers": {},
+      "id": "1ace7063205b18f544bb4222a64b7c406bf39bc7",
+      "message": "Merge branch 'robot/feat/S15P11E102-276-entrance-nav2-driver' into 'robot-develop'\n\nROBOT [S15P11E102-276] 백엔드 MQTT 명령 기반 현관 이동 기능 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!180",
+      "parent_ids": [
+        "587cc4307de04773e7bb2e3062b787242a029cbb",
+        "dc547b6cc0c181f92ad5477edc746902a4bd8b35"
+      ],
+      "short_id": "1ace7063",
+      "title": "Merge branch 'robot/feat/S15P11E102-276-entrance-nav2-driver' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1ace7063205b18f544bb4222a64b7c406bf39bc7"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-08-04T17:00:24.000+09:00",
+      "committed_date": "2026-08-04T17:00:24.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-08-04T17:00:24.000+09:00",
+      "extended_trailers": {},
+      "id": "dc547b6cc0c181f92ad5477edc746902a4bd8b35",
+      "message": "ROBOT [S15P11E102-276] 백엔드 MQTT 명령 기반 현관 이동 기능 구현\n",
+      "parent_ids": [
+        "e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38"
+      ],
+      "short_id": "dc547b6c",
+      "title": "ROBOT [S15P11E102-276] 백엔드 MQTT 명령 기반 현관 이동 기능 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dc547b6cc0c181f92ad5477edc746902a4bd8b35"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-08-04T16:31:41.000+09:00",
+      "committed_date": "2026-08-04T16:31:41.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-08-04T16:31:41.000+09:00",
+      "extended_trailers": {},
+      "id": "587cc4307de04773e7bb2e3062b787242a029cbb",
+      "message": "Merge branch 'robot/feat/S15P11E102-301-pico-serial-driver' into 'robot-develop'\n\n[ROBOT] (Pico) S15P11E102-301 Pico 펌웨어·ROS 2 시리얼 드라이버 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!179",
+      "parent_ids": [
+        "e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38",
+        "89d9b6b1c2073fd50bcaf74e14bf6bac286d73c5"
+      ],
+      "short_id": "587cc430",
+      "title": "Merge branch 'robot/feat/S15P11E102-301-pico-serial-driver' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/587cc4307de04773e7bb2e3062b787242a029cbb"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-08-04T16:31:41.000+09:00",
+      "committed_date": "2026-08-04T16:31:41.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-08-04T16:31:41.000+09:00",
+      "extended_trailers": {},
+      "id": "89d9b6b1c2073fd50bcaf74e14bf6bac286d73c5",
+      "message": "[ROBOT] (Pico) S15P11E102-301 Pico 펌웨어·ROS 2 시리얼 드라이버 구현\n",
+      "parent_ids": [
+        "e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38"
+      ],
+      "short_id": "89d9b6b1",
+      "title": "[ROBOT] (Pico) S15P11E102-301 Pico 펌웨어·ROS 2 시리얼 드라이버 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/89d9b6b1c2073fd50bcaf74e14bf6bac286d73c5"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-08-04T15:26:41.000+09:00",
+      "committed_date": "2026-08-04T15:26:41.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-08-04T15:26:41.000+09:00",
+      "extended_trailers": {},
+      "id": "804c12a943dce8a0941ce3c743f867e599548a88",
+      "message": "Merge branch 'ai/feat/S15P11E102-304-echo-guard' into 'ai-develop'\n\nfeat(ai) : echo guard 제외 및 보미 발언 시 음소거 기능 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!178",
+      "parent_ids": [
+        "106b715a2964fa66a29d9aa5f11c7e2778257369",
+        "035f71e1d1e0d1bece30b969c1b13cf77285aaf6"
+      ],
+      "short_id": "804c12a9",
+      "title": "Merge branch 'ai/feat/S15P11E102-304-echo-guard' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/804c12a943dce8a0941ce3c743f867e599548a88"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "unknown",
+      "authored_date": "2026-08-04T15:23:05.000+09:00",
+      "committed_date": "2026-08-04T15:23:05.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "unknown",
+      "created_at": "2026-08-04T15:23:05.000+09:00",
+      "extended_trailers": {},
+      "id": "035f71e1d1e0d1bece30b969c1b13cf77285aaf6",
+      "message": "feat(ai) : echo guard 제외 및 보미 발언 시 음소거 기능 추가\n",
+      "parent_ids": [
+        "106b715a2964fa66a29d9aa5f11c7e2778257369"
+      ],
+      "short_id": "035f71e1",
+      "title": "feat(ai) : echo guard 제외 및 보미 발언 시 음소거 기능 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/035f71e1d1e0d1bece30b969c1b13cf77285aaf6"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-08-04T15:03:20.000+09:00",
+      "committed_date": "2026-08-04T15:03:20.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-08-04T15:03:20.000+09:00",
+      "extended_trailers": {},
+      "id": "e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38",
+      "message": "Merge branch 'robot/feat/S15P11E102-303-iot-dht11-mqtt' into 'robot-develop'\n\n[IOT](Raspberry Pi) S15P11E102-303 DHT11 온습도 센서 MQTT 이벤트 발행 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!175",
+      "parent_ids": [
+        "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5",
+        "e5fb81c7235bd2e8be141234bf9b630e81568332"
+      ],
+      "short_id": "e6d950d5",
+      "title": "Merge branch 'robot/feat/S15P11E102-303-iot-dht11-mqtt' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e6d950d5f8fcdbd13073b89e9c71d9c9c221bd38"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-04T15:03:20.000+09:00",
+      "committed_date": "2026-08-04T15:03:20.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-08-04T15:03:20.000+09:00",
+      "extended_trailers": {},
+      "id": "e5fb81c7235bd2e8be141234bf9b630e81568332",
+      "message": "[IOT](Raspberry Pi) S15P11E102-303 DHT11 온습도 센서 MQTT 이벤트 발행 구현\n",
+      "parent_ids": [
+        "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5"
+      ],
+      "short_id": "e5fb81c7",
+      "title": "[IOT](Raspberry Pi) S15P11E102-303 DHT11 온습도 센서 MQTT 이벤트 발행 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e5fb81c7235bd2e8be141234bf9b630e81568332"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-08-04T12:13:00.000+09:00",
+      "committed_date": "2026-08-04T12:13:00.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-08-04T12:13:00.000+09:00",
+      "extended_trailers": {},
+      "id": "106b715a2964fa66a29d9aa5f11c7e2778257369",
+      "message": "Merge branch 'S15P11E102-298-wakeword-chat-end-connection' into 'ai-develop'\n\n[AI] S15P11E102-298 웨이크워드 대화 흐름을 그래프 런타임(기억)에 연결\n\nSee merge request s15-webmobile3-sub1/S15P11E102!173",
+      "parent_ids": [
+        "d369cb25b4e42698ea6204d9458e95bc36f4ece7",
+        "f63a19f9150e65fd03152b24a33ab1f535f55774"
+      ],
+      "short_id": "106b715a",
+      "title": "Merge branch 'S15P11E102-298-wakeword-chat-end-connection' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/106b715a2964fa66a29d9aa5f11c7e2778257369"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-08-04T12:12:59.000+09:00",
+      "committed_date": "2026-08-04T12:12:59.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-08-04T12:12:59.000+09:00",
+      "extended_trailers": {},
+      "id": "f63a19f9150e65fd03152b24a33ab1f535f55774",
+      "message": "[AI] S15P11E102-298 웨이크워드 대화 흐름을 그래프 런타임(기억)에 연결\n",
+      "parent_ids": [
+        "d369cb25b4e42698ea6204d9458e95bc36f4ece7"
+      ],
+      "short_id": "f63a19f9",
+      "title": "[AI] S15P11E102-298 웨이크워드 대화 흐름을 그래프 런타임(기억)에 연결",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f63a19f9150e65fd03152b24a33ab1f535f55774"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-04T11:57:55.000+09:00",
+      "committed_date": "2026-08-04T11:57:55.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-04T11:57:55.000+09:00",
+      "extended_trailers": {},
+      "id": "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5",
+      "message": "Merge branch 'robot/feat/S15P11E102-284-iot-raspberry-pi-ec2-mqtt-broker' into 'robot-develop'\n\n[IoT](Raspberry Pi) S15P11E102-284 센서 이벤트 EC2 MQTT Broker 연동\n\nSee merge request s15-webmobile3-sub1/S15P11E102!163",
+      "parent_ids": [
+        "403fd9b975150de19b5c509dd56834e061a444b8",
+        "a757635cd459db3921ca3e1a6e61787733c0a6d8"
+      ],
+      "short_id": "f6a9d103",
+      "title": "Merge branch 'robot/feat/S15P11E102-284-iot-raspberry-pi-ec2-mqtt-broker' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f6a9d103369c7f6a320f7cbf77ff0a950b850ef5"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-04T11:57:55.000+09:00",
+      "committed_date": "2026-08-04T11:57:55.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-04T11:57:55.000+09:00",
+      "extended_trailers": {},
+      "id": "a757635cd459db3921ca3e1a6e61787733c0a6d8",
+      "message": "[IoT](Raspberry Pi) S15P11E102-284 센서 이벤트 EC2 MQTT Broker 연동\n",
+      "parent_ids": [
+        "403fd9b975150de19b5c509dd56834e061a444b8"
+      ],
+      "short_id": "a757635c",
+      "title": "[IoT](Raspberry Pi) S15P11E102-284 센서 이벤트 EC2 MQTT Broker 연동",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a757635cd459db3921ca3e1a6e61787733c0a6d8"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T11:53:57.000+09:00",
+      "committed_date": "2026-08-04T11:53:57.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T11:53:57.000+09:00",
+      "extended_trailers": {},
+      "id": "d369cb25b4e42698ea6204d9458e95bc36f4ece7",
+      "message": "Merge branch 'S15P11E102-299-ai-테스트게이트-복구' into 'ai-develop'\n\n[AI](test) S15P11E102-299 테스트 게이트를 복구하였습니다(무한 루프 해결)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!172",
+      "parent_ids": [
+        "207b13bdf34f5d75959e28b525f7aae2a33c7728",
+        "abc57541b7cf2fb27335312455e089f0803efe5d"
+      ],
+      "short_id": "d369cb25",
+      "title": "Merge branch 'S15P11E102-299-ai-테스트게이트-복구' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d369cb25b4e42698ea6204d9458e95bc36f4ece7"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T11:53:57.000+09:00",
+      "committed_date": "2026-08-04T11:53:57.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T11:53:57.000+09:00",
+      "extended_trailers": {},
+      "id": "abc57541b7cf2fb27335312455e089f0803efe5d",
+      "message": "[AI](test) S15P11E102-299 테스트 게이트를 복구하였습니다(무한 루프 해결)\n",
+      "parent_ids": [
+        "207b13bdf34f5d75959e28b525f7aae2a33c7728"
+      ],
+      "short_id": "abc57541",
+      "title": "[AI](test) S15P11E102-299 테스트 게이트를 복구하였습니다(무한 루프 해결)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/abc57541b7cf2fb27335312455e089f0803efe5d"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-04T11:46:57.000+09:00",
+      "committed_date": "2026-08-04T11:46:57.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-04T11:46:57.000+09:00",
+      "extended_trailers": {},
+      "id": "403fd9b975150de19b5c509dd56834e061a444b8",
+      "message": "Merge branch 'robot/feat/S15P11E102-279-iot-raspberry-pi-zigbee2mqtt' into 'robot-develop'\n\n[IoT](Raspberry Pi) S15P11E102-279 Zigbee2MQTT 및 Mosquitto 실행 환경 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!162",
+      "parent_ids": [
+        "0b206d21b30129d53467d6782ff1780744cdce9e",
+        "8cd5f0e29e49ddcc26bc5f1136a9e0005f16dc92"
+      ],
+      "short_id": "403fd9b9",
+      "title": "Merge branch 'robot/feat/S15P11E102-279-iot-raspberry-pi-zigbee2mqtt' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/403fd9b975150de19b5c509dd56834e061a444b8"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-04T11:46:57.000+09:00",
+      "committed_date": "2026-08-04T11:46:57.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-04T11:46:57.000+09:00",
+      "extended_trailers": {},
+      "id": "8cd5f0e29e49ddcc26bc5f1136a9e0005f16dc92",
+      "message": "[IoT](Raspberry Pi) S15P11E102-279 Zigbee2MQTT 및 Mosquitto 실행 환경 구성\n",
+      "parent_ids": [
+        "62f9cf305b0ae77e642ad92fa919089b6f592ba9"
+      ],
+      "short_id": "8cd5f0e2",
+      "title": "[IoT](Raspberry Pi) S15P11E102-279 Zigbee2MQTT 및 Mosquitto 실행 환경 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8cd5f0e29e49ddcc26bc5f1136a9e0005f16dc92"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-08-04T11:35:19.000+09:00",
+      "committed_date": "2026-08-04T11:35:19.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-08-04T11:35:19.000+09:00",
+      "extended_trailers": {},
+      "id": "0b206d21b30129d53467d6782ff1780744cdce9e",
+      "message": "Merge branch 'robot/docs/S15P11E102-293-pico-serial-protocol' into 'robot-develop'\n\n[ROBOT] (Pico) S15P11E102-293 Jetson↔Pico 시리얼 프로토콜 확정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!170",
+      "parent_ids": [
+        "62f9cf305b0ae77e642ad92fa919089b6f592ba9",
+        "a87826dc55ce4b6ca2c8ec06ee8150204f6b377c"
+      ],
+      "short_id": "0b206d21",
+      "title": "Merge branch 'robot/docs/S15P11E102-293-pico-serial-protocol' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0b206d21b30129d53467d6782ff1780744cdce9e"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-08-04T11:35:19.000+09:00",
+      "committed_date": "2026-08-04T11:35:19.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-08-04T11:35:19.000+09:00",
+      "extended_trailers": {},
+      "id": "a87826dc55ce4b6ca2c8ec06ee8150204f6b377c",
+      "message": "[ROBOT] (Pico) S15P11E102-293 Jetson↔Pico 시리얼 프로토콜 확정\n",
+      "parent_ids": [
+        "62f9cf305b0ae77e642ad92fa919089b6f592ba9"
+      ],
+      "short_id": "a87826dc",
+      "title": "[ROBOT] (Pico) S15P11E102-293 Jetson↔Pico 시리얼 프로토콜 확정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a87826dc55ce4b6ca2c8ec06ee8150204f6b377c"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T11:07:59.000+09:00",
+      "committed_date": "2026-08-04T11:07:59.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T11:07:59.000+09:00",
+      "extended_trailers": {},
+      "id": "207b13bdf34f5d75959e28b525f7aae2a33c7728",
+      "message": "Merge branch 'S15P11E102-296-ai-작업규칙-저장소반영' into 'ai-develop'\n\n[AI+BE](infra) S15P11E102-296 작업 규칙 자동화를 저장소에 커밋한다 — 문서가 가리키는 대상을 실재하게 만든다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!168",
+      "parent_ids": [
+        "603b2a7fc7490bf113cbe4666e6b01045050ad65",
+        "e80e9e5f9aebfb96e062abf8335071976788ec14"
+      ],
+      "short_id": "207b13bd",
+      "title": "Merge branch 'S15P11E102-296-ai-작업규칙-저장소반영' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/207b13bdf34f5d75959e28b525f7aae2a33c7728"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-04T11:07:59.000+09:00",
+      "committed_date": "2026-08-04T11:07:59.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-04T11:07:59.000+09:00",
+      "extended_trailers": {},
+      "id": "e80e9e5f9aebfb96e062abf8335071976788ec14",
+      "message": "[AI+BE](infra) S15P11E102-296 작업 규칙 자동화를 저장소에 커밋한다 — 문서가 가리키는 대상을 실재하게 만든다\n",
+      "parent_ids": [
+        "603b2a7fc7490bf113cbe4666e6b01045050ad65"
+      ],
+      "short_id": "e80e9e5f",
+      "title": "[AI+BE](infra) S15P11E102-296 작업 규칙 자동화를 저장소에 커밋한다 — 문서가 가리키는 대상을 실재하게 만든다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e80e9e5f9aebfb96e062abf8335071976788ec14"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-08-04T10:45:22.000+09:00",
+      "committed_date": "2026-08-04T10:45:22.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-08-04T10:45:22.000+09:00",
+      "extended_trailers": {},
+      "id": "603b2a7fc7490bf113cbe4666e6b01045050ad65",
+      "message": "Merge branch 'ai/feat/S15P11E102-222-wakeword-stopping-condition' into 'ai-develop'\n\n[AI](chat) S15P11E102-222-웨이크워드 및 종료조건 설정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!167",
+      "parent_ids": [
+        "99e76ef5fd41ae95e13ac43e8e5ea694c41d9fce",
+        "fcefc6524c538ade6297af95513811e85a9d0f42"
+      ],
+      "short_id": "603b2a7f",
+      "title": "Merge branch 'ai/feat/S15P11E102-222-wakeword-stopping-condition' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/603b2a7fc7490bf113cbe4666e6b01045050ad65"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-08-04T10:45:22.000+09:00",
+      "committed_date": "2026-08-04T10:45:22.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-08-04T10:45:22.000+09:00",
+      "extended_trailers": {},
+      "id": "fcefc6524c538ade6297af95513811e85a9d0f42",
+      "message": "[AI](chat) S15P11E102-222-웨이크워드 및 종료조건 설정\n",
+      "parent_ids": [
+        "99e76ef5fd41ae95e13ac43e8e5ea694c41d9fce"
+      ],
+      "short_id": "fcefc652",
+      "title": "[AI](chat) S15P11E102-222-웨이크워드 및 종료조건 설정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fcefc6524c538ade6297af95513811e85a9d0f42"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-08-03T17:37:34.000+09:00",
+      "committed_date": "2026-08-03T17:37:34.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-08-03T17:37:34.000+09:00",
+      "extended_trailers": {},
+      "id": "62f9cf305b0ae77e642ad92fa919089b6f592ba9",
+      "message": "Merge branch 'robot/docs/S15P11E102-270-readme-restructure' into 'robot-develop'\n\n[ROBOT] (docs) S15P11E102-270 README 구조 정리 및 하드웨어 전환 반영\n\nSee merge request s15-webmobile3-sub1/S15P11E102!160",
+      "parent_ids": [
+        "21664f95a6e7442d1ce0d93edaa96fabba7bf622",
+        "95e6e63a88812c7feb3cd714f31e7b6b9267ecf8"
+      ],
+      "short_id": "62f9cf30",
+      "title": "Merge branch 'robot/docs/S15P11E102-270-readme-restructure' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/62f9cf305b0ae77e642ad92fa919089b6f592ba9"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-08-03T17:37:34.000+09:00",
+      "committed_date": "2026-08-03T17:37:34.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-08-03T17:37:34.000+09:00",
+      "extended_trailers": {},
+      "id": "95e6e63a88812c7feb3cd714f31e7b6b9267ecf8",
+      "message": "[ROBOT] (docs) S15P11E102-270 README 구조 정리 및 하드웨어 전환 반영\n",
+      "parent_ids": [
+        "21664f95a6e7442d1ce0d93edaa96fabba7bf622"
+      ],
+      "short_id": "95e6e63a",
+      "title": "[ROBOT] (docs) S15P11E102-270 README 구조 정리 및 하드웨어 전환 반영",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/95e6e63a88812c7feb3cd714f31e7b6b9267ecf8"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "구윤지",
+      "authored_date": "2026-08-03T15:19:44.000+09:00",
+      "committed_date": "2026-08-03T15:19:44.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "구윤지",
+      "created_at": "2026-08-03T15:19:44.000+09:00",
+      "extended_trailers": {},
+      "id": "21664f95a6e7442d1ce0d93edaa96fabba7bf622",
+      "message": "Merge branch 'robot/feat/S15P11E102-165-person-following' into 'robot-develop'\n\n[ROBOT](ROS 2) S15P11E102-165 비전 기반 사용자 추종 및 LiDAR 안전 정지 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!111",
+      "parent_ids": [
+        "6b0471d6360f2898827c78efd47815a3663b31ed",
+        "5e08fbc12ea2fde3892203cd028cf68d28ae83cd"
+      ],
+      "short_id": "21664f95",
+      "title": "Merge branch 'robot/feat/S15P11E102-165-person-following' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/21664f95a6e7442d1ce0d93edaa96fabba7bf622"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "구윤지",
+      "authored_date": "2026-08-03T15:19:44.000+09:00",
+      "committed_date": "2026-08-03T15:19:44.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "구윤지",
+      "created_at": "2026-08-03T15:19:44.000+09:00",
+      "extended_trailers": {},
+      "id": "5e08fbc12ea2fde3892203cd028cf68d28ae83cd",
+      "message": "[ROBOT](ROS 2) S15P11E102-165 비전 기반 사용자 추종 및 LiDAR 안전 정지 구현\n",
+      "parent_ids": [
+        "6b0471d6360f2898827c78efd47815a3663b31ed"
+      ],
+      "short_id": "5e08fbc1",
+      "title": "[ROBOT](ROS 2) S15P11E102-165 비전 기반 사용자 추종 및 LiDAR 안전 정지 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5e08fbc12ea2fde3892203cd028cf68d28ae83cd"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-08-03T11:55:06.000+09:00",
+      "committed_date": "2026-08-03T11:55:06.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-08-03T11:55:06.000+09:00",
+      "extended_trailers": {},
+      "id": "6b0471d6360f2898827c78efd47815a3663b31ed",
+      "message": "Merge branch 'robot/feat/S15P11E102-228-bomi-amcl-nav2-integration' into 'robot-develop'\n\n[ROBOT] (ROS2) S15P11E102-228 BOMI Gazebo 저장 지도 기반 AMCL·Nav2 통합\n\nSee merge request s15-webmobile3-sub1/S15P11E102!155",
+      "parent_ids": [
+        "e211a2b162937eabd04696a8502d91fc58453ddc",
+        "d561ef63d11c199908aeb1df8b8baef95e399d40"
+      ],
+      "short_id": "6b0471d6",
+      "title": "Merge branch 'robot/feat/S15P11E102-228-bomi-amcl-nav2-integration' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6b0471d6360f2898827c78efd47815a3663b31ed"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-08-03T11:55:06.000+09:00",
+      "committed_date": "2026-08-03T11:55:06.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-08-03T11:55:06.000+09:00",
+      "extended_trailers": {},
+      "id": "d561ef63d11c199908aeb1df8b8baef95e399d40",
+      "message": "[ROBOT] (ROS2) S15P11E102-228 BOMI Gazebo 저장 지도 기반 AMCL·Nav2 통합\n",
+      "parent_ids": [
+        "e211a2b162937eabd04696a8502d91fc58453ddc"
+      ],
+      "short_id": "d561ef63",
+      "title": "[ROBOT] (ROS2) S15P11E102-228 BOMI Gazebo 저장 지도 기반 AMCL·Nav2 통합",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d561ef63d11c199908aeb1df8b8baef95e399d40"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-03T09:00:15.000+09:00",
+      "committed_date": "2026-08-03T09:00:15.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-03T09:00:15.000+09:00",
+      "extended_trailers": {},
+      "id": "99e76ef5fd41ae95e13ac43e8e5ea694c41d9fce",
+      "message": "Merge branch 'S15P11E102-263-ai-정서-핸들러' into 'ai-develop'\n\n[AI](dialogue) S15P11E102-263 정서 핸들러 — 외로움 표현에만 침묵하던 것을 고친다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!151",
+      "parent_ids": [
+        "8913222870fec9f51936c112480320801df6e616",
+        "9fd1dfa1b6555e4e15b4a5013205010d1547d71f"
+      ],
+      "short_id": "99e76ef5",
+      "title": "Merge branch 'S15P11E102-263-ai-정서-핸들러' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/99e76ef5fd41ae95e13ac43e8e5ea694c41d9fce"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-03T09:00:15.000+09:00",
+      "committed_date": "2026-08-03T09:00:15.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-03T09:00:15.000+09:00",
+      "extended_trailers": {},
+      "id": "9fd1dfa1b6555e4e15b4a5013205010d1547d71f",
+      "message": "[AI](dialogue) S15P11E102-263 정서 핸들러 — 외로움 표현에만 침묵하던 것을 고친다\n",
+      "parent_ids": [
+        "8913222870fec9f51936c112480320801df6e616"
+      ],
+      "short_id": "9fd1dfa1",
+      "title": "[AI](dialogue) S15P11E102-263 정서 핸들러 — 외로움 표현에만 침묵하던 것을 고친다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9fd1dfa1b6555e4e15b4a5013205010d1547d71f"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-03T08:10:46.000+09:00",
+      "committed_date": "2026-08-03T08:10:46.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-03T08:10:46.000+09:00",
+      "extended_trailers": {},
+      "id": "8913222870fec9f51936c112480320801df6e616",
+      "message": "Merge branch 'S15P11E102-218-ai-claudemd-벡터스토어' into 'ai-develop'\n\n[AI](docs) S15P11E102-218 CLAUDE.md·PROGRESS 를 벡터 스토어 결정에 맞춘다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!149",
+      "parent_ids": [
+        "6528ba1a8fdf4ea4d04020021c6f7bf9c9f74f16",
+        "32c9e57ef2db1d6a1cbc6bafa2ce4a287a3477b1"
+      ],
+      "short_id": "89132228",
+      "title": "Merge branch 'S15P11E102-218-ai-claudemd-벡터스토어' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8913222870fec9f51936c112480320801df6e616"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-03T08:10:46.000+09:00",
+      "committed_date": "2026-08-03T08:10:46.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-03T08:10:46.000+09:00",
+      "extended_trailers": {},
+      "id": "32c9e57ef2db1d6a1cbc6bafa2ce4a287a3477b1",
+      "message": "[AI](docs) S15P11E102-218 CLAUDE.md·PROGRESS 를 벡터 스토어 결정에 맞춘다\n",
+      "parent_ids": [
+        "6528ba1a8fdf4ea4d04020021c6f7bf9c9f74f16"
+      ],
+      "short_id": "32c9e57e",
+      "title": "[AI](docs) S15P11E102-218 CLAUDE.md·PROGRESS 를 벡터 스토어 결정에 맞춘다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/32c9e57ef2db1d6a1cbc6bafa2ce4a287a3477b1"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-02T17:41:45.000+09:00",
+      "committed_date": "2026-08-02T17:41:45.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-02T17:41:45.000+09:00",
+      "extended_trailers": {},
+      "id": "6528ba1a8fdf4ea4d04020021c6f7bf9c9f74f16",
+      "message": "Merge branch 'S15P11E102-232-ai-런타임-배선' into 'ai-develop'\n\n[AI](infra) S15P11E102-232 런타임 배선 — 만든 것을 실제로 돌게 하는 작업\n\nSee merge request s15-webmobile3-sub1/S15P11E102!138",
+      "parent_ids": [
+        "5935459ade7beacbeb733c3168826a09a8657d7a",
+        "995971abb5cc8518eb382c6713c2270174bd87b6"
+      ],
+      "short_id": "6528ba1a",
+      "title": "Merge branch 'S15P11E102-232-ai-런타임-배선' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6528ba1a8fdf4ea4d04020021c6f7bf9c9f74f16"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-02T17:41:44.000+09:00",
+      "committed_date": "2026-08-02T17:41:44.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-02T17:41:44.000+09:00",
+      "extended_trailers": {},
+      "id": "995971abb5cc8518eb382c6713c2270174bd87b6",
+      "message": "[AI](infra) S15P11E102-232 런타임 배선 — 만든 것을 실제로 돌게 하는 작업\n",
+      "parent_ids": [
+        "5935459ade7beacbeb733c3168826a09a8657d7a"
+      ],
+      "short_id": "995971ab",
+      "title": "[AI](infra) S15P11E102-232 런타임 배선 — 만든 것을 실제로 돌게 하는 작업",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/995971abb5cc8518eb382c6713c2270174bd87b6"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-02T16:54:32.000+09:00",
+      "committed_date": "2026-08-02T16:54:32.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-02T16:54:32.000+09:00",
+      "extended_trailers": {},
+      "id": "5935459ade7beacbeb733c3168826a09a8657d7a",
+      "message": "Merge branch 'S15P11E102-211-ai-보호자알림-대화적재' into 'ai-develop'\n\n[AI](chat) S15P11E102-211 보호자 알림 전달과 대화 이벤트 적재\n\nSee merge request s15-webmobile3-sub1/S15P11E102!136",
+      "parent_ids": [
+        "a5569186530b29ff963c2082b1e841fb335883fc",
+        "34735a8bf8781097754f13ae4447e9cbe3d591d6"
+      ],
+      "short_id": "5935459a",
+      "title": "Merge branch 'S15P11E102-211-ai-보호자알림-대화적재' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5935459ade7beacbeb733c3168826a09a8657d7a"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-02T16:54:32.000+09:00",
+      "committed_date": "2026-08-02T16:54:32.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-02T16:54:32.000+09:00",
+      "extended_trailers": {},
+      "id": "34735a8bf8781097754f13ae4447e9cbe3d591d6",
+      "message": "[AI](chat) S15P11E102-211 보호자 알림 전달과 대화 이벤트 적재\n",
+      "parent_ids": [
+        "a5569186530b29ff963c2082b1e841fb335883fc"
+      ],
+      "short_id": "34735a8b",
+      "title": "[AI](chat) S15P11E102-211 보호자 알림 전달과 대화 이벤트 적재",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/34735a8bf8781097754f13ae4447e9cbe3d591d6"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-02T15:41:38.000+09:00",
+      "committed_date": "2026-08-02T15:41:38.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-02T15:41:38.000+09:00",
+      "extended_trailers": {},
+      "id": "a5569186530b29ff963c2082b1e841fb335883fc",
+      "message": "Merge branch 'S15P11E102-210-ai-트리아지-에스컬레이션' into 'ai-develop'\n\n[AI](chat) S15P11E102-210-ai-트리아지-에스컬레이션\n\nSee merge request s15-webmobile3-sub1/S15P11E102!133",
+      "parent_ids": [
+        "2cbec4b3007361a0953c4a6934c30053eedfa2c6",
+        "c06d55e91014cda551ee2f38976bc96a4cec0118"
+      ],
+      "short_id": "a5569186",
+      "title": "Merge branch 'S15P11E102-210-ai-트리아지-에스컬레이션' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a5569186530b29ff963c2082b1e841fb335883fc"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-02T15:41:38.000+09:00",
+      "committed_date": "2026-08-02T15:41:38.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-02T15:41:38.000+09:00",
+      "extended_trailers": {},
+      "id": "c06d55e91014cda551ee2f38976bc96a4cec0118",
+      "message": "[AI](chat) S15P11E102-210-ai-트리아지-에스컬레이션\n",
+      "parent_ids": [
+        "2cbec4b3007361a0953c4a6934c30053eedfa2c6"
+      ],
+      "short_id": "c06d55e9",
+      "title": "[AI](chat) S15P11E102-210-ai-트리아지-에스컬레이션",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c06d55e91014cda551ee2f38976bc96a4cec0118"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-02T15:03:19.000+09:00",
+      "committed_date": "2026-08-02T15:03:19.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-02T15:03:19.000+09:00",
+      "extended_trailers": {},
+      "id": "2cbec4b3007361a0953c4a6934c30053eedfa2c6",
+      "message": "Merge branch 'S15P11E102-209-ai-온보딩-재질의' into 'ai-develop'\n\n[AI](chat) S15P11E102-209 계약 주도형 대화 (온보딩·재질의)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!130",
+      "parent_ids": [
+        "d420863d75414d3c9688f6aa4d166203083198a2",
+        "9c846fc70d288caee2cb5b64b3afbb167a877086"
+      ],
+      "short_id": "2cbec4b3",
+      "title": "Merge branch 'S15P11E102-209-ai-온보딩-재질의' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2cbec4b3007361a0953c4a6934c30053eedfa2c6"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-02T15:03:19.000+09:00",
+      "committed_date": "2026-08-02T15:03:19.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-02T15:03:19.000+09:00",
+      "extended_trailers": {},
+      "id": "9c846fc70d288caee2cb5b64b3afbb167a877086",
+      "message": "[AI](chat) S15P11E102-209 계약 주도형 대화 (온보딩·재질의)\n",
+      "parent_ids": [
+        "d420863d75414d3c9688f6aa4d166203083198a2"
+      ],
+      "short_id": "9c846fc7",
+      "title": "[AI](chat) S15P11E102-209 계약 주도형 대화 (온보딩·재질의)",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9c846fc70d288caee2cb5b64b3afbb167a877086"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-02T14:25:42.000+09:00",
+      "committed_date": "2026-08-02T14:25:42.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-02T14:25:42.000+09:00",
+      "extended_trailers": {},
+      "id": "d420863d75414d3c9688f6aa4d166203083198a2",
+      "message": "Merge branch 'S15P11E102-208-ai-현관-재실' into 'ai-develop'\n\n[AI] S15P11E102-208 현관 이벤트 연동 및 재실 상태 관리\n\nSee merge request s15-webmobile3-sub1/S15P11E102!122",
+      "parent_ids": [
+        "6ae99f3dfead484b68cec3e3459428502cf361e7",
+        "97fd29b7095ae1a172bb507111b3cfdc13f1c89f"
+      ],
+      "short_id": "d420863d",
+      "title": "Merge branch 'S15P11E102-208-ai-현관-재실' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d420863d75414d3c9688f6aa4d166203083198a2"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-02T14:25:42.000+09:00",
+      "committed_date": "2026-08-02T14:25:42.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-02T14:25:42.000+09:00",
+      "extended_trailers": {},
+      "id": "97fd29b7095ae1a172bb507111b3cfdc13f1c89f",
+      "message": "[AI] S15P11E102-208 현관 이벤트 연동 및 재실 상태 관리\n",
+      "parent_ids": [
+        "6ae99f3dfead484b68cec3e3459428502cf361e7"
+      ],
+      "short_id": "97fd29b7",
+      "title": "[AI] S15P11E102-208 현관 이벤트 연동 및 재실 상태 관리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/97fd29b7095ae1a172bb507111b3cfdc13f1c89f"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-01T20:55:18.000+09:00",
+      "committed_date": "2026-08-01T20:55:18.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-01T20:55:18.000+09:00",
+      "extended_trailers": {},
+      "id": "6ae99f3dfead484b68cec3e3459428502cf361e7",
+      "message": "Merge branch 'S15P11E102-207-ai-침묵-사다리' into 'ai-develop'\n\n[AI](chat) S15P11E102-207 침묵 사다리 및 압축 시계 기반 검증\n\nSee merge request s15-webmobile3-sub1/S15P11E102!120",
+      "parent_ids": [
+        "65c39234df11834e2c1f3228fcb0c811b05b2f28",
+        "952e3d083b72e13194871d2f292a2dd23037df0e"
+      ],
+      "short_id": "6ae99f3d",
+      "title": "Merge branch 'S15P11E102-207-ai-침묵-사다리' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6ae99f3dfead484b68cec3e3459428502cf361e7"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-01T20:55:18.000+09:00",
+      "committed_date": "2026-08-01T20:55:18.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-01T20:55:18.000+09:00",
+      "extended_trailers": {},
+      "id": "952e3d083b72e13194871d2f292a2dd23037df0e",
+      "message": "[AI](chat) S15P11E102-207 침묵 사다리 및 압축 시계 기반 검증\n",
+      "parent_ids": [
+        "65c39234df11834e2c1f3228fcb0c811b05b2f28"
+      ],
+      "short_id": "952e3d08",
+      "title": "[AI](chat) S15P11E102-207 침묵 사다리 및 압축 시계 기반 검증",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/952e3d083b72e13194871d2f292a2dd23037df0e"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-01T20:00:07.000+09:00",
+      "committed_date": "2026-08-01T20:00:07.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-01T20:00:07.000+09:00",
+      "extended_trailers": {},
+      "id": "65c39234df11834e2c1f3228fcb0c811b05b2f28",
+      "message": "Merge branch 'S15P11E102-206-ai-발화-게이트' into 'ai-develop'\n\n[docs] 위임 작업 상태를 코드 없이 판단할 수 있는 문서 4종\n\nSee merge request s15-webmobile3-sub1/S15P11E102!119",
+      "parent_ids": [
+        "82ae9a2ee3b8bab6a46b45f83fe76d3c1b15c6fa",
+        "3a4b6227da09de97c816bd2d66dca4c842b0b27d"
+      ],
+      "short_id": "65c39234",
+      "title": "Merge branch 'S15P11E102-206-ai-발화-게이트' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/65c39234df11834e2c1f3228fcb0c811b05b2f28"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-01T20:00:07.000+09:00",
+      "committed_date": "2026-08-01T20:00:07.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-01T20:00:07.000+09:00",
+      "extended_trailers": {},
+      "id": "3a4b6227da09de97c816bd2d66dca4c842b0b27d",
+      "message": "[docs] 위임 작업 상태를 코드 없이 판단할 수 있는 문서 4종\n",
+      "parent_ids": [
+        "82ae9a2ee3b8bab6a46b45f83fe76d3c1b15c6fa"
+      ],
+      "short_id": "3a4b6227",
+      "title": "[docs] 위임 작업 상태를 코드 없이 판단할 수 있는 문서 4종",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3a4b6227da09de97c816bd2d66dca4c842b0b27d"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-01T18:33:22.000+09:00",
+      "committed_date": "2026-08-01T18:33:22.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-01T18:33:22.000+09:00",
+      "extended_trailers": {},
+      "id": "82ae9a2ee3b8bab6a46b45f83fe76d3c1b15c6fa",
+      "message": "Merge branch 'S15P11E102-205-ai-에코-bargein' into 'ai-develop'\n\n[AI](audio) S15P11E102-205 에코 억제 및 barge-in 양보 처리\n\nSee merge request s15-webmobile3-sub1/S15P11E102!118",
+      "parent_ids": [
+        "9dad1586ebd4b1dc080517ff8fbfbb437bbd4af9",
+        "64a7137d74d17ae51e4c4072441c72471c553ea7"
+      ],
+      "short_id": "82ae9a2e",
+      "title": "Merge branch 'S15P11E102-205-ai-에코-bargein' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/82ae9a2ee3b8bab6a46b45f83fe76d3c1b15c6fa"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-01T18:33:22.000+09:00",
+      "committed_date": "2026-08-01T18:33:22.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-01T18:33:22.000+09:00",
+      "extended_trailers": {},
+      "id": "64a7137d74d17ae51e4c4072441c72471c553ea7",
+      "message": "[AI](audio) S15P11E102-205 에코 억제 및 barge-in 양보 처리\n",
+      "parent_ids": [
+        "9dad1586ebd4b1dc080517ff8fbfbb437bbd4af9"
+      ],
+      "short_id": "64a7137d",
+      "title": "[AI](audio) S15P11E102-205 에코 억제 및 barge-in 양보 처리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/64a7137d74d17ae51e4c4072441c72471c553ea7"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-01T17:29:56.000+09:00",
+      "committed_date": "2026-08-01T17:29:56.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-01T17:29:56.000+09:00",
+      "extended_trailers": {},
+      "id": "9dad1586ebd4b1dc080517ff8fbfbb437bbd4af9",
+      "message": "Merge branch 'S15P11E102-204-ai-반응형-1왕복' into 'ai-develop'\n\n[AI](chat) S15P11E102-204 반응형 대화 1왕복 연결 및 프롬프트 조립 분리\n\nSee merge request s15-webmobile3-sub1/S15P11E102!117",
+      "parent_ids": [
+        "9d6116f5bc85e52757a3c075504ec5c5eb9cca32",
+        "5ac2359ff7bad940162866fe8c752cd06c73aa29"
+      ],
+      "short_id": "9dad1586",
+      "title": "Merge branch 'S15P11E102-204-ai-반응형-1왕복' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9dad1586ebd4b1dc080517ff8fbfbb437bbd4af9"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-01T17:29:50.000+09:00",
+      "committed_date": "2026-08-01T17:29:50.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-01T17:29:50.000+09:00",
+      "extended_trailers": {},
+      "id": "5ac2359ff7bad940162866fe8c752cd06c73aa29",
+      "message": "[AI](chat) S15P11E102-204 반응형 대화 1왕복 연결 및 프롬프트 조립 분리\n",
+      "parent_ids": [
+        "9d6116f5bc85e52757a3c075504ec5c5eb9cca32"
+      ],
+      "short_id": "5ac2359f",
+      "title": "[AI](chat) S15P11E102-204 반응형 대화 1왕복 연결 및 프롬프트 조립 분리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5ac2359ff7bad940162866fe8c752cd06c73aa29"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-08-01T15:18:30.000+09:00",
+      "committed_date": "2026-08-01T15:18:30.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-08-01T15:18:30.000+09:00",
+      "extended_trailers": {},
+      "id": "9d6116f5bc85e52757a3c075504ec5c5eb9cca32",
+      "message": "Merge branch 'ai/refactor/S15P11E102-214-ai-임베딩-모델-변경-여부-결정-및-테스트' into 'ai-develop'\n\n[AI](chat) S15P11E102-214 임베딩 모델 유지 결정 및 오디오 입력·빔 고정 안정화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!112",
+      "parent_ids": [
+        "539c116c02ca57b3e7072e69e9bac2951fd10021",
+        "dbfa34c3eaf12a96b234805f1fea34d8175e5cb8"
+      ],
+      "short_id": "9d6116f5",
+      "title": "Merge branch 'ai/refactor/S15P11E102-214-ai-임베딩-모델-변경-여부-결정-및-테스트' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9d6116f5bc85e52757a3c075504ec5c5eb9cca32"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-08-01T15:18:30.000+09:00",
+      "committed_date": "2026-08-01T15:18:30.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-08-01T15:18:30.000+09:00",
+      "extended_trailers": {},
+      "id": "dbfa34c3eaf12a96b234805f1fea34d8175e5cb8",
+      "message": "[AI](chat) S15P11E102-214 임베딩 모델 유지 결정 및 오디오 입력·빔 고정 안정화\n",
+      "parent_ids": [
+        "539c116c02ca57b3e7072e69e9bac2951fd10021"
+      ],
+      "short_id": "dbfa34c3",
+      "title": "[AI](chat) S15P11E102-214 임베딩 모델 유지 결정 및 오디오 입력·빔 고정 안정화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dbfa34c3eaf12a96b234805f1fea34d8175e5cb8"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-01T13:51:47.000+09:00",
+      "committed_date": "2026-08-01T13:51:47.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-01T13:51:47.000+09:00",
+      "extended_trailers": {},
+      "id": "539c116c02ca57b3e7072e69e9bac2951fd10021",
+      "message": "Merge branch 'S15P11E102-202-ai-로컬저장소-outbox' into 'ai-develop'\n\n[AI](chore) S15P11E102-202 로컬 상태 저장소 및 보호자 알림 발신 큐\n\nSee merge request s15-webmobile3-sub1/S15P11E102!109",
+      "parent_ids": [
+        "4b05aa4a50e003cbae0a0aa3e13cadf769d54d4d",
+        "9f72b22fb323416227d54472a63cf22553a985d4"
+      ],
+      "short_id": "539c116c",
+      "title": "Merge branch 'S15P11E102-202-ai-로컬저장소-outbox' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/539c116c02ca57b3e7072e69e9bac2951fd10021"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-08-01T13:51:47.000+09:00",
+      "committed_date": "2026-08-01T13:51:47.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-08-01T13:51:47.000+09:00",
+      "extended_trailers": {},
+      "id": "9f72b22fb323416227d54472a63cf22553a985d4",
+      "message": "[AI](chore) S15P11E102-202 로컬 상태 저장소 및 보호자 알림 발신 큐\n",
+      "parent_ids": [
+        "4b05aa4a50e003cbae0a0aa3e13cadf769d54d4d"
+      ],
+      "short_id": "9f72b22f",
+      "title": "[AI](chore) S15P11E102-202 로컬 상태 저장소 및 보호자 알림 발신 큐",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9f72b22fb323416227d54472a63cf22553a985d4"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-31T17:46:13.000+09:00",
+      "committed_date": "2026-07-31T17:46:13.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-31T17:46:13.000+09:00",
+      "extended_trailers": {},
+      "id": "4b05aa4a50e003cbae0a0aa3e13cadf769d54d4d",
+      "message": "Merge branch 'ai/feat/S15P11E102-213-tracking-state-machine' into 'ai-develop'\n\n[AI] S15P11E102-213 사용자 추적 상태 머신 안전성 개선\n\nSee merge request s15-webmobile3-sub1/S15P11E102!106",
+      "parent_ids": [
+        "63a13ebaf1aa964df5735d4c69f2748f5961c2ab",
+        "7ccf0b9e424a4ed2f5d7dc3750bec0dbbcf3a4bf"
+      ],
+      "short_id": "4b05aa4a",
+      "title": "Merge branch 'ai/feat/S15P11E102-213-tracking-state-machine' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4b05aa4a50e003cbae0a0aa3e13cadf769d54d4d"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-31T17:46:13.000+09:00",
+      "committed_date": "2026-07-31T17:46:13.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-31T17:46:13.000+09:00",
+      "extended_trailers": {},
+      "id": "7ccf0b9e424a4ed2f5d7dc3750bec0dbbcf3a4bf",
+      "message": "[AI] S15P11E102-213 사용자 추적 상태 머신 안전성 개선\n",
+      "parent_ids": [
+        "7e94b06ebebb5a5edc5981165dd57527d0838cdc"
+      ],
+      "short_id": "7ccf0b9e",
+      "title": "[AI] S15P11E102-213 사용자 추적 상태 머신 안전성 개선",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7ccf0b9e424a4ed2f5d7dc3750bec0dbbcf3a4bf"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-31T16:37:40.000+09:00",
+      "committed_date": "2026-07-31T16:37:40.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-31T16:37:40.000+09:00",
+      "extended_trailers": {},
+      "id": "63a13ebaf1aa964df5735d4c69f2748f5961c2ab",
+      "message": "Merge branch 'S15P11E102-200-ai-시계-도입' into 'ai-develop'\n\n[AI](chore) S15P11E102-200 대화 런타임 모듈 구조 재편 및 주입 시계 도입 + Claude.md 와 설계문서 주입\n\nSee merge request s15-webmobile3-sub1/S15P11E102!107",
+      "parent_ids": [
+        "7e94b06ebebb5a5edc5981165dd57527d0838cdc",
+        "bc0e33d586a8b744d2e3abe661655f29e76bc583"
+      ],
+      "short_id": "63a13eba",
+      "title": "Merge branch 'S15P11E102-200-ai-시계-도입' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/63a13ebaf1aa964df5735d4c69f2748f5961c2ab"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-31T16:37:40.000+09:00",
+      "committed_date": "2026-07-31T16:37:40.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-31T16:37:40.000+09:00",
+      "extended_trailers": {},
+      "id": "bc0e33d586a8b744d2e3abe661655f29e76bc583",
+      "message": "[AI](chore) S15P11E102-200 대화 런타임 모듈 구조 재편 및 주입 시계 도입 + Claude.md 와 설계문서 주입\n",
+      "parent_ids": [
+        "7e94b06ebebb5a5edc5981165dd57527d0838cdc"
+      ],
+      "short_id": "bc0e33d5",
+      "title": "[AI](chore) S15P11E102-200 대화 런타임 모듈 구조 재편 및 주입 시계 도입 + Claude.md 와 설계문서 주입",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bc0e33d586a8b744d2e3abe661655f29e76bc583"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-07-31T14:37:07.000+09:00",
+      "committed_date": "2026-07-31T14:37:07.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-07-31T14:37:07.000+09:00",
+      "extended_trailers": {},
+      "id": "7e94b06ebebb5a5edc5981165dd57527d0838cdc",
+      "message": "Merge branch 'ai/feat/S15P11E102-171-ai-4-mic-beams-focused' into 'ai-develop'\n\n[AI] S15P11E102-171 4mic 빔포밍 고정 및 의미 기반 날씨 판정 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!105",
+      "parent_ids": [
+        "e96a701522fb39c34d833cb36637c0ad2ee49e41",
+        "9f77d92fdac64c8a961ede9a37b2e08edf6f0d66"
+      ],
+      "short_id": "7e94b06e",
+      "title": "Merge branch 'ai/feat/S15P11E102-171-ai-4-mic-beams-focused' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7e94b06ebebb5a5edc5981165dd57527d0838cdc"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-07-31T14:37:07.000+09:00",
+      "committed_date": "2026-07-31T14:37:07.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-07-31T14:37:07.000+09:00",
+      "extended_trailers": {},
+      "id": "9f77d92fdac64c8a961ede9a37b2e08edf6f0d66",
+      "message": "[AI] S15P11E102-171 4mic 빔포밍 고정 및 의미 기반 날씨 판정 추가\n",
+      "parent_ids": [
+        "e96a701522fb39c34d833cb36637c0ad2ee49e41"
+      ],
+      "short_id": "9f77d92f",
+      "title": "[AI] S15P11E102-171 4mic 빔포밍 고정 및 의미 기반 날씨 판정 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9f77d92fdac64c8a961ede9a37b2e08edf6f0d66"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-30T16:52:31.000+09:00",
+      "committed_date": "2026-07-30T16:52:31.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-30T16:52:31.000+09:00",
+      "extended_trailers": {},
+      "id": "e211a2b162937eabd04696a8502d91fc58453ddc",
+      "message": "Merge branch 'robot/test/S15P11E102-187-lidar-2d-mapping' into 'robot-develop'\n\n[ROBOT] S15P11E102-187 실제 환경 2D 지도 생성 기능 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!100",
+      "parent_ids": [
+        "ee84aa503c549efea63156cb1a92039238b05694",
+        "8b4f7ec1f9faaea57aff8b5c305b93bf73ab56b3"
+      ],
+      "short_id": "e211a2b1",
+      "title": "Merge branch 'robot/test/S15P11E102-187-lidar-2d-mapping' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e211a2b162937eabd04696a8502d91fc58453ddc"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-30T16:52:31.000+09:00",
+      "committed_date": "2026-07-30T16:52:31.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-30T16:52:31.000+09:00",
+      "extended_trailers": {},
+      "id": "8b4f7ec1f9faaea57aff8b5c305b93bf73ab56b3",
+      "message": "[ROBOT] S15P11E102-187 실제 환경 2D 지도 생성 기능 구현\n",
+      "parent_ids": [
+        "ee84aa503c549efea63156cb1a92039238b05694"
+      ],
+      "short_id": "8b4f7ec1",
+      "title": "[ROBOT] S15P11E102-187 실제 환경 2D 지도 생성 기능 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8b4f7ec1f9faaea57aff8b5c305b93bf73ab56b3"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-30T16:25:11.000+09:00",
+      "committed_date": "2026-07-30T16:25:11.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-30T16:25:11.000+09:00",
+      "extended_trailers": {},
+      "id": "ee84aa503c549efea63156cb1a92039238b05694",
+      "message": "Merge branch 'robot/feat/S15P11E102-194-nav2-a-star-planner' into 'robot-develop'\n\n[ROBOT] (ROS 2) S15P11E102-194 전역 경로 계획에 A* 적용\n\nSee merge request s15-webmobile3-sub1/S15P11E102!101",
+      "parent_ids": [
+        "6870ffea01bf0eaa844d26abfae95e6833c86fca",
+        "5d9ab15bece72e1dd99c4daf01a9078cd4d47dd2"
+      ],
+      "short_id": "ee84aa50",
+      "title": "Merge branch 'robot/feat/S15P11E102-194-nav2-a-star-planner' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ee84aa503c549efea63156cb1a92039238b05694"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-30T16:25:01.000+09:00",
+      "committed_date": "2026-07-30T16:25:01.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-30T16:25:01.000+09:00",
+      "extended_trailers": {},
+      "id": "5d9ab15bece72e1dd99c4daf01a9078cd4d47dd2",
+      "message": "[ROBOT] (ROS 2) S15P11E102-194 전역 경로 계획에 A* 적용\n",
+      "parent_ids": [
+        "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+      ],
+      "short_id": "5d9ab15b",
+      "title": "[ROBOT] (ROS 2) S15P11E102-194 전역 경로 계획에 A* 적용",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5d9ab15bece72e1dd99c4daf01a9078cd4d47dd2"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-30T16:07:21.000+09:00",
+      "committed_date": "2026-07-30T16:07:21.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-30T16:07:21.000+09:00",
+      "extended_trailers": {},
+      "id": "6870ffea01bf0eaa844d26abfae95e6833c86fca",
+      "message": "Merge branch 'robot/feat/S15P11E102-190-iot-zigbee-translator' into 'robot-develop'\n\n[ROBOT](IoT) S15P11E102-190 Zigbee2MQTT→백엔드 계약 이벤트 번역기 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!96",
+      "parent_ids": [
+        "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65",
+        "aae5b87fa3344f09e2a58b5987b465cd578c3826"
+      ],
+      "short_id": "6870ffea",
+      "title": "Merge branch 'robot/feat/S15P11E102-190-iot-zigbee-translator' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6870ffea01bf0eaa844d26abfae95e6833c86fca"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-30T16:07:21.000+09:00",
+      "committed_date": "2026-07-30T16:07:21.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-30T16:07:21.000+09:00",
+      "extended_trailers": {},
+      "id": "aae5b87fa3344f09e2a58b5987b465cd578c3826",
+      "message": "[ROBOT](IoT) S15P11E102-190 Zigbee2MQTT→백엔드 계약 이벤트 번역기 추가\n",
+      "parent_ids": [
+        "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+      ],
+      "short_id": "aae5b87f",
+      "title": "[ROBOT](IoT) S15P11E102-190 Zigbee2MQTT→백엔드 계약 이벤트 번역기 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aae5b87fa3344f09e2a58b5987b465cd578c3826"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T14:06:40.000+09:00",
+      "committed_date": "2026-07-30T14:06:40.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T14:06:40.000+09:00",
+      "extended_trailers": {},
+      "id": "e96a701522fb39c34d833cb36637c0ad2ee49e41",
+      "message": "Merge branch 'S15P11E102-186-ai-chat-미사용-코드-및-문서-정리' into 'ai-develop'\n\n[AI](AI Chat) S15P11E102-186 미사용 코드 및 문서 정리\n\nSee merge request s15-webmobile3-sub1/S15P11E102!95",
+      "parent_ids": [
+        "b78a9c88dfa917fab4a9d97e4830805bf4c2ee9f",
+        "421d4230704a3f33181da2f7d006cef99ed94934"
+      ],
+      "short_id": "e96a7015",
+      "title": "Merge branch 'S15P11E102-186-ai-chat-미사용-코드-및-문서-정리' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e96a701522fb39c34d833cb36637c0ad2ee49e41"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T14:06:40.000+09:00",
+      "committed_date": "2026-07-30T14:06:40.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T14:06:40.000+09:00",
+      "extended_trailers": {},
+      "id": "421d4230704a3f33181da2f7d006cef99ed94934",
+      "message": "[AI](AI Chat) S15P11E102-186 미사용 코드 및 문서 정리\n",
+      "parent_ids": [
+        "b78a9c88dfa917fab4a9d97e4830805bf4c2ee9f"
+      ],
+      "short_id": "421d4230",
+      "title": "[AI](AI Chat) S15P11E102-186 미사용 코드 및 문서 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/421d4230704a3f33181da2f7d006cef99ed94934"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T12:54:52.000+09:00",
+      "committed_date": "2026-07-30T12:54:52.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T12:54:52.000+09:00",
+      "extended_trailers": {},
+      "id": "b78a9c88dfa917fab4a9d97e4830805bf4c2ee9f",
+      "message": "Merge branch 'S15P11E102-185-ai-chat-로봇-오디오-어댑터-구현' into 'ai-develop'\n\n[AI](AI Chat) S15P11E102-185 로봇 오디오 어댑터 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!94",
+      "parent_ids": [
+        "f6db34f44c97505f982d6f31bac72799a0d141b3",
+        "2b092b44240686949cd91889bdaf6b65cdb8bc51"
+      ],
+      "short_id": "b78a9c88",
+      "title": "Merge branch 'S15P11E102-185-ai-chat-로봇-오디오-어댑터-구현' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b78a9c88dfa917fab4a9d97e4830805bf4c2ee9f"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T12:54:52.000+09:00",
+      "committed_date": "2026-07-30T12:54:52.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T12:54:52.000+09:00",
+      "extended_trailers": {},
+      "id": "2b092b44240686949cd91889bdaf6b65cdb8bc51",
+      "message": "[AI](AI Chat) S15P11E102-185 로봇 오디오 어댑터 구현\n",
+      "parent_ids": [
+        "f6db34f44c97505f982d6f31bac72799a0d141b3"
+      ],
+      "short_id": "2b092b44",
+      "title": "[AI](AI Chat) S15P11E102-185 로봇 오디오 어댑터 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2b092b44240686949cd91889bdaf6b65cdb8bc51"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T12:41:43.000+09:00",
+      "committed_date": "2026-07-30T12:41:43.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T12:41:43.000+09:00",
+      "extended_trailers": {},
+      "id": "f6db34f44c97505f982d6f31bac72799a0d141b3",
+      "message": "Merge branch 'S15P11E102-184-ai-chat-대화-파이프라인-및-오디오-자원-개선' into 'ai-develop'\n\n[AI](AI Chat) S15P11E102-184 대화 파이프라인 및 오디오 자원 개선\n\nSee merge request s15-webmobile3-sub1/S15P11E102!93",
+      "parent_ids": [
+        "167ff5f431141b892dafc44a0ce2e873ebf41051",
+        "be83511d06f800b11a074a4582b7ee2efcf2234b"
+      ],
+      "short_id": "f6db34f4",
+      "title": "Merge branch 'S15P11E102-184-ai-chat-대화-파이프라인-및-오디오-자원-개선' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f6db34f44c97505f982d6f31bac72799a0d141b3"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T12:41:42.000+09:00",
+      "committed_date": "2026-07-30T12:41:42.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T12:41:42.000+09:00",
+      "extended_trailers": {},
+      "id": "be83511d06f800b11a074a4582b7ee2efcf2234b",
+      "message": "[AI](AI Chat) S15P11E102-184 대화 파이프라인 및 오디오 자원 개선\n",
+      "parent_ids": [
+        "167ff5f431141b892dafc44a0ce2e873ebf41051"
+      ],
+      "short_id": "be83511d",
+      "title": "[AI](AI Chat) S15P11E102-184 대화 파이프라인 및 오디오 자원 개선",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/be83511d06f800b11a074a4582b7ee2efcf2234b"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T12:19:23.000+09:00",
+      "committed_date": "2026-07-30T12:19:23.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T12:19:23.000+09:00",
+      "extended_trailers": {},
+      "id": "167ff5f431141b892dafc44a0ce2e873ebf41051",
+      "message": "Merge branch 'S15P11E102-183-ai-chat-의료-조회-안전성과-결정성-강화' into 'ai-develop'\n\n[AI](AI Chat) S15P11E102-183 의료 조회 안전성과 결정성 강화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!92",
+      "parent_ids": [
+        "1f2a41c63c9784fbc7c7b0d06b076e2e10e62be7",
+        "ce249b569fd2aa792fd7deebd129d0451257b058"
+      ],
+      "short_id": "167ff5f4",
+      "title": "Merge branch 'S15P11E102-183-ai-chat-의료-조회-안전성과-결정성-강화' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/167ff5f431141b892dafc44a0ce2e873ebf41051"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T12:19:23.000+09:00",
+      "committed_date": "2026-07-30T12:19:23.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T12:19:23.000+09:00",
+      "extended_trailers": {},
+      "id": "ce249b569fd2aa792fd7deebd129d0451257b058",
+      "message": "[AI](AI Chat) S15P11E102-183 의료 조회 안전성과 결정성 강화\n",
+      "parent_ids": [
+        "1f2a41c63c9784fbc7c7b0d06b076e2e10e62be7"
+      ],
+      "short_id": "ce249b56",
+      "title": "[AI](AI Chat) S15P11E102-183 의료 조회 안전성과 결정성 강화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ce249b569fd2aa792fd7deebd129d0451257b058"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T11:58:18.000+09:00",
+      "committed_date": "2026-07-30T11:58:18.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T11:58:18.000+09:00",
+      "extended_trailers": {},
+      "id": "1f2a41c63c9784fbc7c7b0d06b076e2e10e62be7",
+      "message": "Merge branch 'S15P11E102-182-ai-chat-stt-llm-tts-날씨-클라이언트-안정화' into 'ai-develop'\n\n[AI](AI Chat) S15P11E102-182 STT·LLM·TTS·날씨 클라이언트 안정화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!91",
+      "parent_ids": [
+        "beb335cbcfbc2daa29c3dfbfe95cf471d6137018",
+        "f422d28b4771aa0f0f042742c3c2a7784ed24c5e"
+      ],
+      "short_id": "1f2a41c6",
+      "title": "Merge branch 'S15P11E102-182-ai-chat-stt-llm-tts-날씨-클라이언트-안정화' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1f2a41c63c9784fbc7c7b0d06b076e2e10e62be7"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T11:58:18.000+09:00",
+      "committed_date": "2026-07-30T11:58:18.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T11:58:18.000+09:00",
+      "extended_trailers": {},
+      "id": "f422d28b4771aa0f0f042742c3c2a7784ed24c5e",
+      "message": "[AI](AI Chat) S15P11E102-182 STT·LLM·TTS·날씨 클라이언트 안정화\n",
+      "parent_ids": [
+        "beb335cbcfbc2daa29c3dfbfe95cf471d6137018"
+      ],
+      "short_id": "f422d28b",
+      "title": "[AI](AI Chat) S15P11E102-182 STT·LLM·TTS·날씨 클라이언트 안정화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f422d28b4771aa0f0f042742c3c2a7784ed24c5e"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T11:46:07.000+09:00",
+      "committed_date": "2026-07-30T11:46:07.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T11:46:07.000+09:00",
+      "extended_trailers": {},
+      "id": "beb335cbcfbc2daa29c3dfbfe95cf471d6137018",
+      "message": "Merge branch 'S15P11E102-181-ai-chat-테스트-자동화-및-깨진-테스트-복구' into 'ai-develop'\n\n[AI](AI Chat) S15P11E102-181 테스트 자동화 및 깨진 테스트 복구\n\nSee merge request s15-webmobile3-sub1/S15P11E102!90",
+      "parent_ids": [
+        "386eebbe80f4761cac86e5b60bafda1cc45cd48b",
+        "bf9d6d2dcb3a49e82ce0bca598fffdb390a2a2bc"
+      ],
+      "short_id": "beb335cb",
+      "title": "Merge branch 'S15P11E102-181-ai-chat-테스트-자동화-및-깨진-테스트-복구' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/beb335cbcfbc2daa29c3dfbfe95cf471d6137018"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T11:46:06.000+09:00",
+      "committed_date": "2026-07-30T11:46:06.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T11:46:06.000+09:00",
+      "extended_trailers": {},
+      "id": "bf9d6d2dcb3a49e82ce0bca598fffdb390a2a2bc",
+      "message": "[AI](AI Chat) S15P11E102-181 테스트 자동화 및 깨진 테스트 복구\n",
+      "parent_ids": [
+        "386eebbe80f4761cac86e5b60bafda1cc45cd48b"
+      ],
+      "short_id": "bf9d6d2d",
+      "title": "[AI](AI Chat) S15P11E102-181 테스트 자동화 및 깨진 테스트 복구",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bf9d6d2dcb3a49e82ce0bca598fffdb390a2a2bc"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T11:36:16.000+09:00",
+      "committed_date": "2026-07-30T11:36:16.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T11:36:16.000+09:00",
+      "extended_trailers": {},
+      "id": "386eebbe80f4761cac86e5b60bafda1cc45cd48b",
+      "message": "Merge branch 'S15P11E102-180-ai-chat-패키지-및-설정-체계-정비' into 'ai-develop'\n\n[AI](AI Chat) S15P11E102-180 패키지 및 설정 체계 정비\n\nSee merge request s15-webmobile3-sub1/S15P11E102!89",
+      "parent_ids": [
+        "00c52ea8cc85c3626f9f002c1d05488dc71f954e",
+        "eccc87ba287372a27db1cbcaa33e924f907cab23"
+      ],
+      "short_id": "386eebbe",
+      "title": "Merge branch 'S15P11E102-180-ai-chat-패키지-및-설정-체계-정비' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/386eebbe80f4761cac86e5b60bafda1cc45cd48b"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-30T11:36:16.000+09:00",
+      "committed_date": "2026-07-30T11:36:16.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-30T11:36:16.000+09:00",
+      "extended_trailers": {},
+      "id": "eccc87ba287372a27db1cbcaa33e924f907cab23",
+      "message": "[AI](AI Chat) S15P11E102-180 패키지 및 설정 체계 정비\n",
+      "parent_ids": [
+        "00c52ea8cc85c3626f9f002c1d05488dc71f954e"
+      ],
+      "short_id": "eccc87ba",
+      "title": "[AI](AI Chat) S15P11E102-180 패키지 및 설정 체계 정비",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/eccc87ba287372a27db1cbcaa33e924f907cab23"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-30T11:33:20.000+09:00",
+      "committed_date": "2026-07-30T11:33:20.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-30T11:33:20.000+09:00",
+      "extended_trailers": {},
+      "id": "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65",
+      "message": "Merge branch 'robot/feat/S15P11E102-55-joystick-control' into 'robot-develop'\n\n[ROBOT](ROS2) S15P11E102-55 turtlesim 조이스틱 수동 제어 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!29",
+      "parent_ids": [
+        "9037438b78379685829631139bb40085659a06bd",
+        "bc4e6e95c34155774a7b5826f7b9eb1f2299d746"
+      ],
+      "short_id": "5a6c5bca",
+      "title": "Merge branch 'robot/feat/S15P11E102-55-joystick-control' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "구윤지",
+      "authored_date": "2026-07-30T11:33:20.000+09:00",
+      "committed_date": "2026-07-30T11:33:20.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-30T11:33:20.000+09:00",
+      "extended_trailers": {},
+      "id": "bc4e6e95c34155774a7b5826f7b9eb1f2299d746",
+      "message": "[ROBOT](ROS2) S15P11E102-55 turtlesim 조이스틱 수동 제어 추가\n",
+      "parent_ids": [
+        "9037438b78379685829631139bb40085659a06bd"
+      ],
+      "short_id": "bc4e6e95",
+      "title": "[ROBOT](ROS2) S15P11E102-55 turtlesim 조이스틱 수동 제어 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bc4e6e95c34155774a7b5826f7b9eb1f2299d746"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-30T11:08:52.000+09:00",
+      "committed_date": "2026-07-30T11:08:52.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-30T11:08:52.000+09:00",
+      "extended_trailers": {},
+      "id": "9037438b78379685829631139bb40085659a06bd",
+      "message": "Merge branch 'robot/feat/S15P11E102-162-front-obstacle-distance' into 'robot-develop'\n\n[ROBOT] S15P11E102-162 LiDAR 전방 장애물 거리 측정 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!82",
+      "parent_ids": [
+        "2b99df2b5011af11354cdb9afb1feebf7e0e0b10",
+        "5bf279b204b10e16323fc8f18e15dba87e597eff"
+      ],
+      "short_id": "9037438b",
+      "title": "Merge branch 'robot/feat/S15P11E102-162-front-obstacle-distance' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9037438b78379685829631139bb40085659a06bd"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-30T11:08:52.000+09:00",
+      "committed_date": "2026-07-30T11:08:52.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-30T11:08:52.000+09:00",
+      "extended_trailers": {},
+      "id": "5bf279b204b10e16323fc8f18e15dba87e597eff",
+      "message": "[ROBOT] S15P11E102-162 LiDAR 전방 장애물 거리 측정 구현\n",
+      "parent_ids": [
+        "6e963d359cf5d534dc5e9482af96c75fd0d46563"
+      ],
+      "short_id": "5bf279b2",
+      "title": "[ROBOT] S15P11E102-162 LiDAR 전방 장애물 거리 측정 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5bf279b204b10e16323fc8f18e15dba87e597eff"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-30T10:36:08.000+09:00",
+      "committed_date": "2026-07-30T10:36:08.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-30T10:36:08.000+09:00",
+      "extended_trailers": {},
+      "id": "2b99df2b5011af11354cdb9afb1feebf7e0e0b10",
+      "message": "Merge branch 'robot/feat/S15P11E102-164-mqtt-bridge' into 'robot-develop'\n\n[ROBOT](MQTT) S15P11E102-164 Backend↔로봇 MQTT 브릿지 도입\n\nSee merge request s15-webmobile3-sub1/S15P11E102!83",
+      "parent_ids": [
+        "63ea00bb16b1daf706618ee1fe6220c8526f250f",
+        "3c99e1be6707a1fc69846d846129d5bf8fc65ddc"
+      ],
+      "short_id": "2b99df2b",
+      "title": "Merge branch 'robot/feat/S15P11E102-164-mqtt-bridge' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2b99df2b5011af11354cdb9afb1feebf7e0e0b10"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-30T10:36:08.000+09:00",
+      "committed_date": "2026-07-30T10:36:08.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-30T10:36:08.000+09:00",
+      "extended_trailers": {},
+      "id": "3c99e1be6707a1fc69846d846129d5bf8fc65ddc",
+      "message": "[ROBOT](MQTT) S15P11E102-164 Backend↔로봇 MQTT 브릿지 도입\n",
+      "parent_ids": [
+        "6e963d359cf5d534dc5e9482af96c75fd0d46563"
+      ],
+      "short_id": "3c99e1be",
+      "title": "[ROBOT](MQTT) S15P11E102-164 Backend↔로봇 MQTT 브릿지 도입",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3c99e1be6707a1fc69846d846129d5bf8fc65ddc"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "구윤지",
+      "authored_date": "2026-07-30T10:01:04.000+09:00",
+      "committed_date": "2026-07-30T10:01:04.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "구윤지",
+      "created_at": "2026-07-30T10:01:04.000+09:00",
+      "extended_trailers": {},
+      "id": "63ea00bb16b1daf706618ee1fe6220c8526f250f",
+      "message": "Merge branch 'robot/feat/S15P11E102-79-nav2-waypoint-patrol' into 'robot-develop'\n\n[ROBOT] (ROS2) S15P11E102-79 Nav2 Waypoint 기반 반복 순찰 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!86",
+      "parent_ids": [
+        "6e963d359cf5d534dc5e9482af96c75fd0d46563",
+        "23825a0bdfcf5d450c3ac2e0334ce9b9b5fcf8f3"
+      ],
+      "short_id": "63ea00bb",
+      "title": "Merge branch 'robot/feat/S15P11E102-79-nav2-waypoint-patrol' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/63ea00bb16b1daf706618ee1fe6220c8526f250f"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "구윤지",
+      "authored_date": "2026-07-30T10:01:04.000+09:00",
+      "committed_date": "2026-07-30T10:01:04.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "구윤지",
+      "created_at": "2026-07-30T10:01:04.000+09:00",
+      "extended_trailers": {},
+      "id": "23825a0bdfcf5d450c3ac2e0334ce9b9b5fcf8f3",
+      "message": "[ROBOT] (ROS2) S15P11E102-79 Nav2 Waypoint 기반 반복 순찰 구현\n",
+      "parent_ids": [
+        "6e963d359cf5d534dc5e9482af96c75fd0d46563"
+      ],
+      "short_id": "23825a0b",
+      "title": "[ROBOT] (ROS2) S15P11E102-79 Nav2 Waypoint 기반 반복 순찰 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/23825a0bdfcf5d450c3ac2e0334ce9b9b5fcf8f3"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-07-29T11:11:42.000+09:00",
+      "committed_date": "2026-07-29T11:11:42.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-07-29T11:11:42.000+09:00",
+      "extended_trailers": {},
+      "id": "00c52ea8cc85c3626f9f002c1d05488dc71f954e",
+      "message": "Merge branch 'ai/feat/S15P11E102-147-ai-병원-약국-의약품-데이터-db-조회-코드-수정' into 'ai-develop'\n\n[AI](chat)S15P11E102-147-ai-병원-약국-의약품-데이터-db-조회-코드-수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!87",
+      "parent_ids": [
+        "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+        "614a7efca0131623fc263f5f73befb5c77ea8a42"
+      ],
+      "short_id": "00c52ea8",
+      "title": "Merge branch 'ai/feat/S15P11E102-147-ai-병원-약국-의약품-데이터-db-조회-코드-수정' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/00c52ea8cc85c3626f9f002c1d05488dc71f954e"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-07-29T11:11:42.000+09:00",
+      "committed_date": "2026-07-29T11:11:42.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-07-29T11:11:42.000+09:00",
+      "extended_trailers": {},
+      "id": "614a7efca0131623fc263f5f73befb5c77ea8a42",
+      "message": "[AI](chat)S15P11E102-147-ai-병원-약국-의약품-데이터-db-조회-코드-수정\n",
+      "parent_ids": [
+        "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+      ],
+      "short_id": "614a7efc",
+      "title": "[AI](chat)S15P11E102-147-ai-병원-약국-의약품-데이터-db-조회-코드-수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/614a7efca0131623fc263f5f73befb5c77ea8a42"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-28T15:10:25.000+09:00",
+      "committed_date": "2026-07-28T15:10:25.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T15:10:25.000+09:00",
+      "extended_trailers": {},
+      "id": "6e963d359cf5d534dc5e9482af96c75fd0d46563",
+      "message": "Merge branch 'robot/feat/S15P11E102-144-ydlidar-x4-pro' into 'robot-develop'\n\nROBOT S15P11E102-144 YDLIDAR X4-PRO 연동 및 거리 데이터 시각화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!76",
+      "parent_ids": [
+        "aafbce3a141908963e5554767a2f2f6228bc5590",
+        "eb4bd77b7470fbfb9a1c84b44969149e199d0418"
+      ],
+      "short_id": "6e963d35",
+      "title": "Merge branch 'robot/feat/S15P11E102-144-ydlidar-x4-pro' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6e963d359cf5d534dc5e9482af96c75fd0d46563"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-28T15:10:25.000+09:00",
+      "committed_date": "2026-07-28T15:10:25.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T15:10:25.000+09:00",
+      "extended_trailers": {},
+      "id": "eb4bd77b7470fbfb9a1c84b44969149e199d0418",
+      "message": "ROBOT S15P11E102-144 YDLIDAR X4-PRO 연동 및 거리 데이터 시각화\n",
+      "parent_ids": [
+        "aafbce3a141908963e5554767a2f2f6228bc5590"
+      ],
+      "short_id": "eb4bd77b",
+      "title": "ROBOT S15P11E102-144 YDLIDAR X4-PRO 연동 및 거리 데이터 시각화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/eb4bd77b7470fbfb9a1c84b44969149e199d0418"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-28T11:51:02.000+09:00",
+      "committed_date": "2026-07-28T11:51:02.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T11:51:02.000+09:00",
+      "extended_trailers": {},
+      "id": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+      "message": "Merge branch 'ai/refactor/S15P11E102-148-ai-api-llm-single-model' into 'ai-develop'\n\n[ai](ai chat) S15P11E102-148-단일 API LLM 체제로 전환\n\nSee merge request s15-webmobile3-sub1/S15P11E102!77",
+      "parent_ids": [
+        "3b95838d83c45db129b3cd3235f9ab9359ff313d",
+        "c5c3ba81a10284bc3f84fcb6969a4b16b827c400"
+      ],
+      "short_id": "ea0a1abb",
+      "title": "Merge branch 'ai/refactor/S15P11E102-148-ai-api-llm-single-model' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-07-28T11:51:02.000+09:00",
+      "committed_date": "2026-07-28T11:51:02.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T11:51:02.000+09:00",
+      "extended_trailers": {},
+      "id": "c5c3ba81a10284bc3f84fcb6969a4b16b827c400",
+      "message": "[ai](ai chat) S15P11E102-148-단일 API LLM 체제로 전환\n",
+      "parent_ids": [
+        "3b95838d83c45db129b3cd3235f9ab9359ff313d"
+      ],
+      "short_id": "c5c3ba81",
+      "title": "[ai](ai chat) S15P11E102-148-단일 API LLM 체제로 전환",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c5c3ba81a10284bc3f84fcb6969a4b16b827c400"
+    },
+    {
+      "author_email": "wdg0434@naver.com",
+      "author_name": "우동균",
+      "authored_date": "2026-07-27T16:35:33.000+09:00",
+      "committed_date": "2026-07-27T16:35:33.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-27T16:35:33.000+09:00",
+      "extended_trailers": {},
+      "id": "3b95838d83c45db129b3cd3235f9ab9359ff313d",
+      "message": "Merge branch 'S15P11E102-124-ai-hira-dur' into 'ai-develop'\n\n[AI] S15P11E102-124 병원/약국/의약품 DB 배치 저장 로직 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!72",
+      "parent_ids": [
+        "14dd119f04928f2874680b683a44aec888ca5420",
+        "0ba16ddd530be3751725f1a4fd647a1e2592863c"
+      ],
+      "short_id": "3b95838d",
+      "title": "Merge branch 'S15P11E102-124-ai-hira-dur' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3b95838d83c45db129b3cd3235f9ab9359ff313d"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-07-27T16:35:32.000+09:00",
+      "committed_date": "2026-07-27T16:35:32.000+09:00",
+      "committer_email": "wdg0434@naver.com",
+      "committer_name": "우동균",
+      "created_at": "2026-07-27T16:35:32.000+09:00",
+      "extended_trailers": {},
+      "id": "0ba16ddd530be3751725f1a4fd647a1e2592863c",
+      "message": "[AI] S15P11E102-124 병원/약국/의약품 DB 배치 저장 로직 추가\n",
+      "parent_ids": [
+        "14dd119f04928f2874680b683a44aec888ca5420"
+      ],
+      "short_id": "0ba16ddd",
+      "title": "[AI] S15P11E102-124 병원/약국/의약품 DB 배치 저장 로직 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0ba16ddd530be3751725f1a4fd647a1e2592863c"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "구윤지",
+      "authored_date": "2026-07-27T14:46:46.000+09:00",
+      "committed_date": "2026-07-27T14:46:46.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "구윤지",
+      "created_at": "2026-07-27T14:46:46.000+09:00",
+      "extended_trailers": {},
+      "id": "aafbce3a141908963e5554767a2f2f6228bc5590",
+      "message": "Merge branch 'robot/feat/S15P11E102-126-gazebo-slam-mapping' into 'robot-develop'\n\n[ROBOT](ROS 2) S15P11E102-126 Gazebo SLAM 지도 생성 시뮬레이션 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!54",
+      "parent_ids": [
+        "6748aaf3624846da7603e21b4d6766a0700a140d",
+        "a53360f1c15f487bceaab4b1889461cff0d2354e"
+      ],
+      "short_id": "aafbce3a",
+      "title": "Merge branch 'robot/feat/S15P11E102-126-gazebo-slam-mapping' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aafbce3a141908963e5554767a2f2f6228bc5590"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-27T14:46:46.000+09:00",
+      "committed_date": "2026-07-27T14:46:46.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "구윤지",
+      "created_at": "2026-07-27T14:46:46.000+09:00",
+      "extended_trailers": {},
+      "id": "a53360f1c15f487bceaab4b1889461cff0d2354e",
+      "message": "[ROBOT](ROS 2) S15P11E102-126 Gazebo SLAM 지도 생성 시뮬레이션 구현\n",
+      "parent_ids": [
+        "6748aaf3624846da7603e21b4d6766a0700a140d"
+      ],
+      "short_id": "a53360f1",
+      "title": "[ROBOT](ROS 2) S15P11E102-126 Gazebo SLAM 지도 생성 시뮬레이션 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a53360f1c15f487bceaab4b1889461cff0d2354e"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-27T14:20:04.000+09:00",
+      "committed_date": "2026-07-27T14:20:04.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-27T14:20:04.000+09:00",
+      "extended_trailers": {},
+      "id": "14dd119f04928f2874680b683a44aec888ca5420",
+      "message": "Merge branch 'ai/feat/S15P11E102-136-follow-command' into 'ai-develop'\n\n[AI](AI Vision) S15P11E102-136 사용자 위치 기반 추종 희망 명령 생성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!65",
+      "parent_ids": [
+        "c82b476773f7383bdf603450159c6421abd57e16",
+        "506fea9fb164d44b39e0ff1c7db09fed960928cf"
+      ],
+      "short_id": "14dd119f",
+      "title": "Merge branch 'ai/feat/S15P11E102-136-follow-command' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/14dd119f04928f2874680b683a44aec888ca5420"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-27T14:20:04.000+09:00",
+      "committed_date": "2026-07-27T14:20:04.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-27T14:20:04.000+09:00",
+      "extended_trailers": {},
+      "id": "506fea9fb164d44b39e0ff1c7db09fed960928cf",
+      "message": "[AI](AI Vision) S15P11E102-136 사용자 위치 기반 추종 희망 명령 생성\n",
+      "parent_ids": [
+        "c82b476773f7383bdf603450159c6421abd57e16"
+      ],
+      "short_id": "506fea9f",
+      "title": "[AI](AI Vision) S15P11E102-136 사용자 위치 기반 추종 희망 명령 생성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/506fea9fb164d44b39e0ff1c7db09fed960928cf"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-27T10:35:21.000+09:00",
+      "committed_date": "2026-07-27T10:35:21.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-27T10:35:21.000+09:00",
+      "extended_trailers": {},
+      "id": "c82b476773f7383bdf603450159c6421abd57e16",
+      "message": "Merge branch 'ai/feat/S15P11E102-122-user-tracking' into 'ai-develop'\n\nAI(AI Vision) S15P11E102-122 ByteTrack 사용자 추적 기능 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!63",
+      "parent_ids": [
+        "bdb14e0d5a458d5cd787f17798448e42766a83fe",
+        "b1c73424b53d6ca242110e3dc476241c269b20b3"
+      ],
+      "short_id": "c82b4767",
+      "title": "Merge branch 'ai/feat/S15P11E102-122-user-tracking' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c82b476773f7383bdf603450159c6421abd57e16"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-27T10:35:21.000+09:00",
+      "committed_date": "2026-07-27T10:35:21.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-27T10:35:21.000+09:00",
+      "extended_trailers": {},
+      "id": "b1c73424b53d6ca242110e3dc476241c269b20b3",
+      "message": "AI(AI Vision) S15P11E102-122 ByteTrack 사용자 추적 기능 구현\n",
+      "parent_ids": [
+        "bdb14e0d5a458d5cd787f17798448e42766a83fe"
+      ],
+      "short_id": "b1c73424",
+      "title": "AI(AI Vision) S15P11E102-122 ByteTrack 사용자 추적 기능 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b1c73424b53d6ca242110e3dc476241c269b20b3"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-27T09:35:45.000+09:00",
+      "committed_date": "2026-07-27T09:35:45.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-27T09:35:45.000+09:00",
+      "extended_trailers": {},
+      "id": "bdb14e0d5a458d5cd787f17798448e42766a83fe",
+      "message": "Merge branch 'ai/feat/S15P11E102-121-user-position-result' into 'ai-develop'\n\n[AI](AI Vision) S15P11E102-121 사용자 위치 계산 및 비전 결과 생성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!52",
+      "parent_ids": [
+        "89e98cfe1e488ff3bb0746a63266f324a23adc82",
+        "3afbfd24baa617ffea50c1b5d707c823a683046d"
+      ],
+      "short_id": "bdb14e0d",
+      "title": "Merge branch 'ai/feat/S15P11E102-121-user-position-result' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bdb14e0d5a458d5cd787f17798448e42766a83fe"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-27T09:35:45.000+09:00",
+      "committed_date": "2026-07-27T09:35:45.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-27T09:35:45.000+09:00",
+      "extended_trailers": {},
+      "id": "3afbfd24baa617ffea50c1b5d707c823a683046d",
+      "message": "[AI](AI Vision) S15P11E102-121 사용자 위치 계산 및 비전 결과 생성\n",
+      "parent_ids": [
+        "89e98cfe1e488ff3bb0746a63266f324a23adc82"
+      ],
+      "short_id": "3afbfd24",
+      "title": "[AI](AI Vision) S15P11E102-121 사용자 위치 계산 및 비전 결과 생성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3afbfd24baa617ffea50c1b5d707c823a683046d"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-26T19:31:12.000+09:00",
+      "committed_date": "2026-07-26T19:31:12.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-26T19:31:12.000+09:00",
+      "extended_trailers": {},
+      "id": "89e98cfe1e488ff3bb0746a63266f324a23adc82",
+      "message": "Merge branch 'ai/feat/S15P11E102-118-person-detection' into 'ai-develop'\n\n[AI](AI Vision) S15P11E102-119 사용자 객체 탐지 기능 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!51",
+      "parent_ids": [
+        "53b3de99b6faa9f057226449e8873d7ce4dc9166",
+        "5cdadec14ae4bba6ba3ad84e73c54a4799741430"
+      ],
+      "short_id": "89e98cfe",
+      "title": "Merge branch 'ai/feat/S15P11E102-118-person-detection' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/89e98cfe1e488ff3bb0746a63266f324a23adc82"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-26T19:31:12.000+09:00",
+      "committed_date": "2026-07-26T19:31:12.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-26T19:31:12.000+09:00",
+      "extended_trailers": {},
+      "id": "5cdadec14ae4bba6ba3ad84e73c54a4799741430",
+      "message": "[AI](AI Vision) S15P11E102-119 사용자 객체 탐지 기능 구현\n",
+      "parent_ids": [
+        "53b3de99b6faa9f057226449e8873d7ce4dc9166"
+      ],
+      "short_id": "5cdadec1",
+      "title": "[AI](AI Vision) S15P11E102-119 사용자 객체 탐지 기능 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5cdadec14ae4bba6ba3ad84e73c54a4799741430"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T19:27:33.000+09:00",
+      "committed_date": "2026-07-26T19:27:33.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T19:27:33.000+09:00",
+      "extended_trailers": {},
+      "id": "6748aaf3624846da7603e21b4d6766a0700a140d",
+      "message": "Merge branch 'robot/docs/S15P11E102-96-ros2-humble-setup' into 'robot-develop'\n\n[ROBOT] S15P11E102-96 docs: README에 개발 환경 설정 및 ROS 2 설치 방법 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!50",
+      "parent_ids": [
+        "76407398da5db5a1b47a9a9fcd7746d0e6b01797",
+        "0b031e47fbb39f7c8fc9d361c54f1b2ddb3abee6"
+      ],
+      "short_id": "6748aaf3",
+      "title": "Merge branch 'robot/docs/S15P11E102-96-ros2-humble-setup' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6748aaf3624846da7603e21b4d6766a0700a140d"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-26T19:27:33.000+09:00",
+      "committed_date": "2026-07-26T19:27:33.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-26T19:27:33.000+09:00",
+      "extended_trailers": {},
+      "id": "0b031e47fbb39f7c8fc9d361c54f1b2ddb3abee6",
+      "message": "[ROBOT] S15P11E102-96 docs: README에 개발 환경 설정 및 ROS 2 설치 방법 추가\n",
+      "parent_ids": [
+        "76407398da5db5a1b47a9a9fcd7746d0e6b01797"
+      ],
+      "short_id": "0b031e47",
+      "title": "[ROBOT] S15P11E102-96 docs: README에 개발 환경 설정 및 ROS 2 설치 방법 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0b031e47fbb39f7c8fc9d361c54f1b2ddb3abee6"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-24T14:19:25.000+09:00",
+      "committed_date": "2026-07-24T14:19:25.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-24T14:19:25.000+09:00",
+      "extended_trailers": {},
+      "id": "76407398da5db5a1b47a9a9fcd7746d0e6b01797",
+      "message": "Merge branch 'robot/docs/S15P11E102-77-add-robot-agents-guidelines' into 'robot-develop'\n\n[ROBOT](docs) S15P11E102-77 로봇 개발 및 하드웨어 제어 가이드 정리\n\nSee merge request s15-webmobile3-sub1/S15P11E102!43",
+      "parent_ids": [
+        "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1",
+        "478e87595adf0e1fcc38f31ddd1d30b21c088a5d"
+      ],
+      "short_id": "76407398",
+      "title": "Merge branch 'robot/docs/S15P11E102-77-add-robot-agents-guidelines' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/76407398da5db5a1b47a9a9fcd7746d0e6b01797"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-24T14:19:25.000+09:00",
+      "committed_date": "2026-07-24T14:19:25.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-24T14:19:25.000+09:00",
+      "extended_trailers": {},
+      "id": "478e87595adf0e1fcc38f31ddd1d30b21c088a5d",
+      "message": "[ROBOT](docs) S15P11E102-77 로봇 개발 및 하드웨어 제어 가이드 정리\n",
+      "parent_ids": [
+        "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1"
+      ],
+      "short_id": "478e8759",
+      "title": "[ROBOT](docs) S15P11E102-77 로봇 개발 및 하드웨어 제어 가이드 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/478e87595adf0e1fcc38f31ddd1d30b21c088a5d"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-07-23T12:35:07.000+09:00",
+      "committed_date": "2026-07-23T12:35:07.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-07-23T12:35:07.000+09:00",
+      "extended_trailers": {},
+      "id": "53b3de99b6faa9f057226449e8873d7ce4dc9166",
+      "message": "Merge branch 'ai/feat/S15P11E102-82-hybrid-llm-routing' into 'ai-develop'\n\n[AI] S15P11E102-82-로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!41",
+      "parent_ids": [
+        "e2c875186af5d194d29db907f9d1f91ace08e68d",
+        "04c3ff024afbb36d5bcda6eb58a9e7ebee431ff4"
+      ],
+      "short_id": "53b3de99",
+      "title": "Merge branch 'ai/feat/S15P11E102-82-hybrid-llm-routing' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/53b3de99b6faa9f057226449e8873d7ce4dc9166"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-07-23T12:35:07.000+09:00",
+      "committed_date": "2026-07-23T12:35:07.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-07-23T12:35:07.000+09:00",
+      "extended_trailers": {},
+      "id": "04c3ff024afbb36d5bcda6eb58a9e7ebee431ff4",
+      "message": "[AI] S15P11E102-82-로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가\n",
+      "parent_ids": [
+        "e2c875186af5d194d29db907f9d1f91ace08e68d"
+      ],
+      "short_id": "04c3ff02",
+      "title": "[AI] S15P11E102-82-로컬/API 하이브리드 LLM 라우팅 및 노이즈 억제 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/04c3ff024afbb36d5bcda6eb58a9e7ebee431ff4"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-23T10:47:52.000+09:00",
+      "committed_date": "2026-07-23T10:47:52.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-23T10:47:52.000+09:00",
+      "extended_trailers": {},
+      "id": "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1",
+      "message": "Merge branch 'robot/refactor/S15P11E102-83-robot-ros2-directory-structure' into 'robot-develop'\n\n[ROBOT](ROS 2) S15P11E102-83 ROS 2 패키지 구조 정리\n\nSee merge request s15-webmobile3-sub1/S15P11E102!39",
+      "parent_ids": [
+        "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8",
+        "341835f6a2c9dcc4ecd3e5ef9e5e4f1b64569bed"
+      ],
+      "short_id": "b0e9af84",
+      "title": "Merge branch 'robot/refactor/S15P11E102-83-robot-ros2-directory-structure' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b0e9af84fb0c46fdba9c8f9cf848f83379f460f1"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-07-23T10:47:52.000+09:00",
+      "committed_date": "2026-07-23T10:47:52.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-07-23T10:47:52.000+09:00",
+      "extended_trailers": {},
+      "id": "341835f6a2c9dcc4ecd3e5ef9e5e4f1b64569bed",
+      "message": "[ROBOT](ROS 2) S15P11E102-83 ROS 2 패키지 구조 정리\n",
+      "parent_ids": [
+        "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8"
+      ],
+      "short_id": "341835f6",
+      "title": "[ROBOT](ROS 2) S15P11E102-83 ROS 2 패키지 구조 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/341835f6a2c9dcc4ecd3e5ef9e5e4f1b64569bed"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-22T15:01:21.000+09:00",
+      "committed_date": "2026-07-22T15:01:21.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-22T15:01:21.000+09:00",
+      "extended_trailers": {},
+      "id": "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8",
+      "message": "Merge branch 'robot/feat/S15P11E102-42-keyboard-teleop' into 'robot-develop'\n\n[ROBOT] (ROS 2) S15P11E102-42 키보드 기반 주행 명령 발행 및 Mock 드라이버 검증\n\nSee merge request s15-webmobile3-sub1/S15P11E102!23",
+      "parent_ids": [
+        "bb93765787057805a92cd8942afb13851c577257",
+        "8ce2c7b697637e3c0813a22894cee13d394e68b0"
+      ],
+      "short_id": "e294eac3",
+      "title": "Merge branch 'robot/feat/S15P11E102-42-keyboard-teleop' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-07-22T15:01:21.000+09:00",
+      "committed_date": "2026-07-22T15:01:21.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-07-22T15:01:21.000+09:00",
+      "extended_trailers": {},
+      "id": "8ce2c7b697637e3c0813a22894cee13d394e68b0",
+      "message": "[ROBOT] (ROS 2) S15P11E102-42 키보드 기반 주행 명령 발행 및 Mock 드라이버 검증\n",
+      "parent_ids": [
+        "bb93765787057805a92cd8942afb13851c577257"
+      ],
+      "short_id": "8ce2c7b6",
+      "title": "[ROBOT] (ROS 2) S15P11E102-42 키보드 기반 주행 명령 발행 및 Mock 드라이버 검증",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8ce2c7b697637e3c0813a22894cee13d394e68b0"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-07-22T14:46:29.000+09:00",
+      "committed_date": "2026-07-22T14:46:29.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-07-22T14:46:29.000+09:00",
+      "extended_trailers": {},
+      "id": "e2c875186af5d194d29db907f9d1f91ace08e68d",
+      "message": "Merge branch 'ai/feat/S15P11E102-54-ai-sst-llm-tts' into 'ai-develop'\n\n[S15P11E102-54] SST-LLM-TTS 파이프라인 연결 및 날씨 API 연동\n\nSee merge request s15-webmobile3-sub1/S15P11E102!24",
+      "parent_ids": [
+        "4d31d3bffca6503357a7d106bf93605001289c29",
+        "c8b31df13ef517aeaf830a09421769062d73ebc0"
+      ],
+      "short_id": "e2c87518",
+      "title": "Merge branch 'ai/feat/S15P11E102-54-ai-sst-llm-tts' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e2c875186af5d194d29db907f9d1f91ace08e68d"
+    },
+    {
+      "author_email": "sherry107@naver.com",
+      "author_name": "차서영",
+      "authored_date": "2026-07-22T14:46:29.000+09:00",
+      "committed_date": "2026-07-22T14:46:29.000+09:00",
+      "committer_email": "sherry107@naver.com",
+      "committer_name": "차서영",
+      "created_at": "2026-07-22T14:46:29.000+09:00",
+      "extended_trailers": {},
+      "id": "c8b31df13ef517aeaf830a09421769062d73ebc0",
+      "message": "[S15P11E102-54] SST-LLM-TTS 파이프라인 연결 및 날씨 API 연동\n",
+      "parent_ids": [
+        "4d31d3bffca6503357a7d106bf93605001289c29"
+      ],
+      "short_id": "c8b31df1",
+      "title": "[S15P11E102-54] SST-LLM-TTS 파이프라인 연결 및 날씨 API 연동",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c8b31df13ef517aeaf830a09421769062d73ebc0"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T23:56:34.000+09:00",
+      "committed_date": "2026-07-20T23:56:34.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T23:56:34.000+09:00",
+      "extended_trailers": {},
+      "id": "357bee4d416a9a1f976d46d0c561770eaf7d3944",
+      "message": "Merge branch 'ai-develop' into 'ai-main'\n\n[S15P11E102-61] AI 빌드 검증 Pipeline 기반 적용\n\nSee merge request s15-webmobile3-sub1/S15P11E102!17",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+        "0f21d701e93b6d3a76623b8c5e3f90a3d55bb8a6"
+      ],
+      "short_id": "357bee4d",
+      "title": "Merge branch 'ai-develop' into 'ai-main'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/357bee4d416a9a1f976d46d0c561770eaf7d3944"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T23:56:34.000+09:00",
+      "committed_date": "2026-07-20T23:56:34.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T23:56:34.000+09:00",
+      "extended_trailers": {},
+      "id": "0f21d701e93b6d3a76623b8c5e3f90a3d55bb8a6",
+      "message": "[S15P11E102-61] AI 빌드 검증 Pipeline 기반 적용\n",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+      ],
+      "short_id": "0f21d701",
+      "title": "[S15P11E102-61] AI 빌드 검증 Pipeline 기반 적용",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0f21d701e93b6d3a76623b8c5e3f90a3d55bb8a6"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T23:47:50.000+09:00",
+      "committed_date": "2026-07-20T23:47:50.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T23:47:50.000+09:00",
+      "extended_trailers": {},
+      "id": "d93c5131a0b6d95fff2c062813067e0e47a5847d",
+      "message": "Merge branch 'robot-develop' into 'robot-main'\n\n[S15P11E102-61] Robot 빌드 검증 Pipeline 적용\n\nSee merge request s15-webmobile3-sub1/S15P11E102!16",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+        "f54b441ff3a5fab80db9b5274785c5af1065d156"
+      ],
+      "short_id": "d93c5131",
+      "title": "Merge branch 'robot-develop' into 'robot-main'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d93c5131a0b6d95fff2c062813067e0e47a5847d"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T23:47:50.000+09:00",
+      "committed_date": "2026-07-20T23:47:50.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T23:47:50.000+09:00",
+      "extended_trailers": {},
+      "id": "f54b441ff3a5fab80db9b5274785c5af1065d156",
+      "message": "[S15P11E102-61] Robot 빌드 검증 Pipeline 적용\n",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+      ],
+      "short_id": "f54b441f",
+      "title": "[S15P11E102-61] Robot 빌드 검증 Pipeline 적용",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f54b441ff3a5fab80db9b5274785c5af1065d156"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T17:18:36.000+09:00",
+      "committed_date": "2026-07-20T17:18:36.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T17:18:36.000+09:00",
+      "extended_trailers": {},
+      "id": "bb93765787057805a92cd8942afb13851c577257",
+      "message": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'robot-develop'\n\n[S15P11E102-61] Robot 빌드 검증 Pipeline 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!13",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+        "17706defd6cb5761607022fe68d567dfa21786b5"
+      ],
+      "short_id": "bb937657",
+      "title": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'robot-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bb93765787057805a92cd8942afb13851c577257"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T17:17:19.000+09:00",
+      "committed_date": "2026-07-20T17:17:19.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T17:17:19.000+09:00",
+      "extended_trailers": {},
+      "id": "4d31d3bffca6503357a7d106bf93605001289c29",
+      "message": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'ai-develop'\n\n[S15P11E102-61] AI 빌드 검증 Pipeline 기반 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!12",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+        "8bfb93d2b1b2610e07da8cc1386cf49fc081aea3"
+      ],
+      "short_id": "4d31d3bf",
+      "title": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'ai-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4d31d3bffca6503357a7d106bf93605001289c29"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-07-20T17:17:19.000+09:00",
+      "committed_date": "2026-07-20T17:17:19.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-07-20T17:17:19.000+09:00",
+      "extended_trailers": {},
+      "id": "8bfb93d2b1b2610e07da8cc1386cf49fc081aea3",
+      "message": "[S15P11E102-61] AI 빌드 검증 Pipeline 기반 구성\n",
+      "parent_ids": [
+        "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+      ],
+      "short_id": "8bfb93d2",
+      "title": "[S15P11E102-61] AI 빌드 검증 Pipeline 기반 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8bfb93d2b1b2610e07da8cc1386cf49fc081aea3"
+    }
+  ],
+  "created_at": "2026-08-06T11:47:37.868+09:00",
+  "diffs": [],
+  "head_commit_sha": "6064973cd60b9e4f84142ec3fca394b191f5229b",
+  "id": 2136784,
+  "merge_request_id": 924415,
+  "patch_id_sha": "c8a993c11eddde087e7a0ddfdb0150903a3f38e6",
+  "real_size": "270+",
+  "start_commit_sha": "c2d00de425bb67659cb814b4db263b026fd1c0d5",
+  "state": "without_files"
+}

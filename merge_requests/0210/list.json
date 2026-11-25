@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T12:38:52.543+09:00",
+  "description": "## 📌 작업 내용\n\n팀원이 실기에서 준 피드백 5건의 원인을 코드에서 추적하고, 각각을 재현·판정할 수 있는 점검 스텝으로 만들었습니다.\n\n추적해 보니 **둘은 S15P11E102-311·312 가 이미 고쳤고, 셋은 남아 있습니다.** 남은 셋은 S15P11E102-333 으로 티켓을 냈습니다.\n\n이 MR 은 문서만 바꿉니다. 코드 변경은 없습니다.\n\n## 🔍 주요 변경 사항\n\n**새 스텝 4개** (`FIELD-TEST-233.md` 본문 + `FIELD-TEST-233-RESULT.md` 대응 칸)\n\n| 스텝 | 무엇 | 원래 피드백 |\n|---|---|---|\n| 2-3 | 마이크 빔 컨트롤러 미배선 확인 | \"무슨 말인지 이해를 못했음\" |\n| 4-4 | 첫 날씨·병원 질문만 느린지 | \"TTS → 모델 불러오기 순서\" |\n| 5-3b | 조회는 됐는데 말이 어색한지 | \"온도 : 몇도 이런식으로 말함\" |\n| 5-3c | \"○○의원 알려줘\" 312 회귀 확인 | \"병원 못 알아들음\" |\n\n**4-4 는 재는 방법이 스텝의 핵심입니다.** \"안녕하세요\" → \"대전 날씨 어때\" → \"부산 날씨 어때\" 를 연속으로 말하고, **2번과 3번의 지연 차이**를 적게 했습니다. 그 차이가 곧 모델 로딩 시간이라, 워밍업을 붙일 가치가 있는지 숫자로 판단할 수 있습니다.\n\n**5-3b 는 로봇의 말과 참고 자료 원문을 둘 다 적게 했습니다.** 답변이 이상할 때 원인이 모델인지 우리가 넘긴 자료인지 여기서 갈립니다.\n\n각 스텝에 「안 맞으면 여기」 표(파일·줄 번호와 무엇을 바꾸면 어떻게 되는지)를 붙였습니다.\n\n## 🧪 테스트 내용\n\n```\nvenv/Scripts/ruff.exe check src tests                          -> All checks passed!\nvenv/Scripts/pytest.exe -q -m \"not integration and not manual\" -> 629 passed in 18.14s\n```\n\n- [x] lint 통과\n- [x] 테스트 통과 (`629 passed`)\n- [x] 피드백 5건의 원인을 **실제 코드에서 확인** (추측 아님)\n- [ ] 실기 점검 자체는 이 MR 범위가 아닙니다 — 스텝만 추가했습니다\n\n## 📷 스크린샷\n\n해당 없음 (문서 변경)\n\n## ✅ 리뷰 요청 사항\n\n- 4-4 의 측정 방법(3연속 발화 후 2번−3번 차이)이 모델 로딩 시간을 재기에 타당한지\n- 5-3c 를 회귀 확인으로만 둔 것이 맞는지 — 312 가 고쳤다고 보고 있고, 실기에서 다시 재현되면 회귀입니다\n- 2-3 은 지금 미배선이라 실측 항목이 비어 있습니다. 333 머지 후 채우는 것이 맞는지\n\n## 📝 참고 사항\n\n**추적하면서 나온 가장 값진 발견**: 팀원이 \"했던 답변을 기억 못함\" 이라고 적은 증상의 정체가 기억 기능이 아니라 **문자열 공백 하나**였습니다. DB 에는 \"남경 의원\", 질의는 \"남경의원\" 이라 부분 문자열 매칭이 실패해서, 로봇이 **방금 자기가 알려준 곳을 못 찾겠다**고 답한 것이었습니다. 312 가 공백 정규화로 고쳤습니다. 증상만 보고 기억 쪽을 팠다면 한참 헤맸을 것입니다.\n\n**남은 세 결함은 S15P11E102-333 입니다** — 날씨 코드값(`하늘상태 1` 을 그대로 읽음), 빔 컨트롤러 미배선, 모델 워밍업 미배선. 뒤의 둘은 232 가 대거 찾아낸 \"만들어 놓고 아무도 안 부르는\" 결함과 **같은 유형**이고, 같은 유형이 두 개 더 남아 있었습니다.\n\n**범위 밖으로 발견한 것 하나**: `be-develop` 에 Flyway `V9` 파일이 두 개입니다 (`V9__add_ai_conversation_runtime.sql` ← 329, `V9__add_app_user_birth_date.sql` ← 259). Flyway 는 중복 버전에서 기동을 거부하므로 배포가 막힙니다. AI 라인에서 `backend/` 를 편집하지 않는 규칙(CLAUDE.md §25)과 적용된 V파일 수정 금지(§19) 때문에 손대지 않았습니다. **BE 담당자 확인이 필요합니다.**",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 922758,
+  "iid": 210,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "09df52e9aed3fc52814730b9d573572362e45157",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T12:39:46.917+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-05T12:38:54.264+09:00",
+  "project_id": 1373900,
+  "reference": "!210",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!210",
+    "relative": "!210",
+    "short": "!210"
+  },
+  "reviewers": [],
+  "sha": "94f421694c00cd33eb773e621897a5a232833742",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-233-ai-실기피드백",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "4527bf5f1f28fe561148f3d2cfba0ee43efdfe60",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 4
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](docs) S15P11E102-233 팀원 실기 피드백을 점검 스텝으로 옮깁니다",
+  "updated_at": "2026-08-06T04:03:36.300+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/210",
+  "work_in_progress": false
+}

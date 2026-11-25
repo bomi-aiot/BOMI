@@ -1,0 +1,142 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+      "id": 30812,
+      "locked": false,
+      "name": "김용석",
+      "public_email": null,
+      "state": "active",
+      "username": "dyftjr0860",
+      "web_url": "https://lab.ssafy.com/dyftjr0860"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "12",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-30T15:51:31.944+09:00",
+  "description": "## :pushpin: 작업 내용\n\n- YDLIDAR X4 Pro의 LaserScan 데이터를 이용한 실제 환경 실시간 2D 지도 생성 기능을 구현했습니다.\n- RF2O Laser Odometry와 SLAM Toolbox를 연동했습니다.\n- LiDAR, RF2O, SLAM Toolbox, RViz를 한 번에 실행할 수 있는 통합 launch 파일을 추가했습니다.\n\n## :mag: 주요 변경 사항\n\n- 실제 LiDAR 기반 mapping launch 파일 추가\n- RF2O 외부 패키지 관리를 위한 `rf2o.repos` 추가\n- RF2O 기반 `odom → base_link` 이동 추정 구성\n- `base_link → laser_frame` 정적 TF 구성\n- SLAM Toolbox 실제 환경 설정 추가\n- `/scan`, `/odom_rf2o`, `/map` 및 TF 시각화를 위한 RViz 구성\n- 설치·빌드·실행·지도 저장·검증 방법을 README에 추가\n- RF2O 외부 소스와 ROS 2 빌드 결과물이 커밋되지 않도록 `.gitignore` 수정\n\n## :test_tube: 테스트 내용\n\n- [x] RF2O와 mapping 관련 패키지 빌드 성공\n- [x] `mapping_real.launch.py --show-args` 실행 확인\n- [x] mapping 테스트 `5 passed, 1 skipped`\n- [x] ROS 2 테스트 결과 `16 tests, 0 errors, 0 failures, 2 skipped`\n- [x] 신규 정적 테스트 `3 passed`\n- [x] `git diff --check` 오류 없음\n- [x] 실제 YDLIDAR의 `/scan` 발행 확인\n- [x] RF2O와 SLAM Toolbox를 통한 `/map` 생성 및 RViz 표시 확인\n- [ ] 로봇에 LiDAR를 고정한 상태에서 정상 지도 품질 확인\n- [ ] 실제 장착 위치를 반영한 LiDAR 정적 TF 보정\n\n## :camera: 스크린샷\n\n- ![image.png](/uploads/95be509a930103213d9cbd9f5f27a1e9/image.png){width=400 height=343}\n\n## :white_check_mark: 리뷰 요청 사항\n\n- `map → odom → base_link → laser_frame` TF 구성이 적절한지 확인 부탁드립니다.\n- RF2O와 SLAM Toolbox의 토픽 및 프레임 설정을 중점적으로 확인 부탁드립니다.\n- `rf2o.repos`를 이용한 외부 의존성 관리 방식도 확인 부탁드립니다.\n\n## :pencil: 참고 사항\n\n- RF2O 공식 소스는 `humble-devel` 브랜치의 revision `313bb4c4123bcc0cc2e042f278312b19a3c46f31`을 사용합니다.\n- RF2O 원본 소스는 저장소에 직접 커밋하지 않고 `vcs import`로 내려받습니다.\n- 현재 `base_link → laser_frame`의 위치와 회전은 모두 0인 임시 설정입니다. 실제 로봇에 장착한 후 측정값으로 수정해야 합니다.\n- 손으로 LiDAR를 들고 테스트하여 높이와 기울기 변화로 지도가 왜곡됐지만, `/scan → RF2O → SLAM Toolbox → /map` 전체 연결은 확인했습니다.\n- 전체 `rosdep install`은 제한 시간 안에 끝나지 않았습니다. 기존 워크스페이스의 `twist_mux`, `joy_linux` 미설치와 RF2O의 `cmake_modules` rosdep 정의 문제가 확인됐지만 RF2O 및 mapping 패키지 빌드는 성공했습니다.\n- `scripts/ci/verify-robot.sh`는 CRLF 문제를 우회한 뒤 WSL에 Docker가 없어 최종 실행하지 못했습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65",
+    "head_sha": "804c7e5f8a88a7bffbffb2c4b3615cea7a0e3a44",
+    "start_sha": "ee84aa503c549efea63156cb1a92039238b05694"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 914563,
+  "iid": 100,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "e211a2b162937eabd04696a8502d91fc58453ddc",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-30T16:52:31.873+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+    "id": 30812,
+    "locked": false,
+    "name": "김용석",
+    "public_email": null,
+    "state": "active",
+    "username": "dyftjr0860",
+    "web_url": "https://lab.ssafy.com/dyftjr0860"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-30T15:51:33.152+09:00",
+  "project_id": 1373900,
+  "reference": "!100",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!100",
+    "relative": "!100",
+    "short": "!100"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "804c7e5f8a88a7bffbffb2c4b3615cea7a0e3a44",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/test/S15P11E102-187-lidar-2d-mapping",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "8b4f7ec1f9faaea57aff8b5c305b93bf73ab56b3",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 8,
+    "count": 10
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT] S15P11E102-187 실제 환경 2D 지도 생성 기능 구현",
+  "updated_at": "2026-07-30T16:52:32.442+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/100",
+  "work_in_progress": false
+}

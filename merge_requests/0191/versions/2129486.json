@@ -1,0 +1,60 @@
+{
+  "base_commit_sha": "d53ae421dd09869057d9ec078374161d55810420",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T21:47:08.000+09:00",
+      "committed_date": "2026-08-04T21:48:49.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T21:48:49.000+09:00",
+      "extended_trailers": {},
+      "id": "aba082a9ed8122cbce786d3ce14a5fe04e316bf9",
+      "message": "[AI](test) S15P11E102-309 자연스러움 회귀 세트의 대역을 306 계약에 맞춘다 — 세 번째 같은 유형\n\n306 이 record_turn 의 반환을 단일 문자열에서 (conversationId, messageId) 튜플로\n넓혔는데, 212 가 만든 test_naturalness_replay.py 의 NullConversationClient 는\n여전히 문자열 하나를 돌려줬다. build.py._record_turn 의 튜플 언패킹이\nValueError: too many values to unpack 으로 죽고 memory_write 노드가 터지면서,\n자연스러움과 무관한 이유로 회귀 세트 2건이 빨간불이었다.\n\n- test_the_sentence_limit_is_a_policy_dial_not_a_literal\n- test_scenario[09b-emotional-turn-keeps-the-prohibitions]\n\n대역을 계약에 맞춰 고쳤다. 538 passed + 2 failed -> 540 passed.\n\ntests/ 의 record_turn 대역 3개를 전수 확인했고, 나머지 둘\n(test_guardian_channel.py, test_turn_end_to_end.py)은 이미 튜플을 돌려준다.\n\n222(오디오 시그니처)·298(오디오 시그니처)에 이어 세 번째로 같은 유형이라,\nPROGRESS.md §2.0 에 반복 사실과 점검 방법을 기록했다.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "d53ae421dd09869057d9ec078374161d55810420"
+      ],
+      "short_id": "aba082a9",
+      "title": "[AI](test) S15P11E102-309 자연스러움 회귀 세트의 대역을 306 계약에 맞춘다 — 세 번째 같은 유형",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/aba082a9ed8122cbce786d3ce14a5fe04e316bf9"
+    }
+  ],
+  "created_at": "2026-08-04T21:50:21.698+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -124,9 +124,24 @@ venv/Scripts/ruff.exe check src tests                           ->  All checks p\n 무시하도록 시그니처만 맞췄습니다 — `BaseException` 재발 방지 장치는 `pipeline.py`\n 전용 설계라 이 파일에는 옮기지 않았습니다.\n \n-**교훈**: capture() 인터페이스가 또 바뀌면 이 대역들이 또 놓칠 수 있습니다. 인터페이스를\n-바꾸는 티켓은 그 인터페이스를 구현하는 **모든** 대역(`grep -rn \"def capture(\" tests/`)을\n-같은 커밋에서 확인해야 합니다.\n+**세 번째로 같은 유형이 나왔습니다 (309 가 고쳤습니다).** 이번에는 오디오가 아니라\n+대화 적재 쪽이었습니다. 306 이 `record_turn` 의 반환을 단일 문자열에서\n+`(conversationId, messageId)` 튜플로 넓혔는데, 212 가 만든\n+`tests/test_naturalness_replay.py` 의 `NullConversationClient` 는 여전히 문자열\n+하나를 돌려줬습니다. 그래서 `build.py._record_turn` 의 튜플 언패킹이\n+`ValueError: too many values to unpack` 으로 죽고, `memory_write` 노드가 터지면서\n+**자연스러움과 아무 상관 없는 이유로** 회귀 세트 2건이 빨간불이 됐습니다\n+(`test_the_sentence_limit_is_a_policy_dial_not_a_literal`,\n+`test_scenario[09b-emotional-turn-keeps-the-prohibitions]`). 대역을 계약에 맞춰\n+`(\"conversation-1\", \"message-1\")` 로 고쳐 `540 passed` 로 돌아왔습니다.\n+\n+**교훈 (세 번 반복된 것)**: 대역이 실제 인터페이스에서 조용히 벗어나는 것이 이\n+저장소에서 가장 자주 재발하는 실패입니다 — 222·298·306 세 번 모두 **프로덕션\n+호출부만 바뀌고 테스트 대역이 안 따라갔습니다.** 인터페이스(시그니처든 반환형이든)를\n+바꾸는 티켓은 그것을 구현한 **모든** 대역을 같은 커밋에서 확인해야 합니다\n+(`grep -rn \"def capture(\" tests/`, `grep -rn \"def record_turn\" tests/`). 증상이\n+매번 엉뚱한 곳에서 나타나는 것이 이 실패의 특징입니다 — 무한 대기로, 혹은\n+\"자연스러움 테스트 실패\"로.\n \n ### 2.1 실기를 아직 끝까지 돌려보지 못했습니다 (232 로 전제조건 해소, 233 준비단계 통과)\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "docs/carebot/PROGRESS.md",
+      "old_path": "docs/carebot/PROGRESS.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -95,7 +95,11 @@ class CollectingPlayer:\n \n class NullConversationClient:\n     def record_turn(self, senior_id, **fields):\n-        return \"conversation-1\"\n+        # (conversationId, messageId) 튜플 계약은 S15P11E102-306 이 세웠다.\n+        # 단일 문자열을 돌려주면 build.py._record_turn 의 튜플 언패킹이\n+        # \"too many values to unpack\" 으로 죽는다 — 그러면 memory_write 가\n+        # 터지고, 정작 이 파일이 재려는 '자연스러움'과 무관한 이유로 실패한다.\n+        return \"conversation-1\", \"message-1\"\n \n \n DEFAULT_REPLY = \"그러셨어요. 좀 더 말씀해 주시겠어요?\"\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/tests/test_naturalness_replay.py",
+      "old_path": "robot/ai_chat/tests/test_naturalness_replay.py",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "aba082a9ed8122cbce786d3ce14a5fe04e316bf9",
+  "id": 2129486,
+  "merge_request_id": 921931,
+  "patch_id_sha": "e0acc82b5f85292b135e3fb2a08509a4fee65729",
+  "real_size": "2",
+  "start_commit_sha": "d53ae421dd09869057d9ec078374161d55810420",
+  "state": "collected"
+}

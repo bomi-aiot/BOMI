@@ -1,0 +1,37 @@
+[
+  {
+    "id": "b09980b8cc8d54ac4dcc47a1aa658d8a306dc571",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "mentioned in commit ca203f67fcd169bc2bc786d5585f441f9e5144aa",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-09T18:23:26.438+09:00",
+        "id": 2742567,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 927982,
+        "noteable_iid": 299,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-09T18:23:26.445+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

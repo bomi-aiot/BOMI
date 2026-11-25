@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ed539b3caa432e170a980f0a1ca9b307e04219b6",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 11 commits\n\n<ul><li>f5309a50...5873d262 - 10 commits from branch <code>hotfix/scenario-integration</code></li><li>68db56ff - merge: hotfix 통합 브랜치 충돌 해결</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/288/diffs?diff_id=2145845&start_sha=f5309a50f5288cab37e8c87c5e0e4f947dbee5fe)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-09T07:29:28.685+09:00",
+        "id": 2741800,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 927719,
+        "noteable_iid": 288,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-09T07:29:28.689+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "a289b1a4cefaf63c1f23f93232a840e1ae0a7dd6",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "mentioned in commit d97febc2a1dc39bae46bec7ee3285572e8e187e4",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-09T07:29:45.697+09:00",
+        "id": 2741801,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 927719,
+        "noteable_iid": 288,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-09T07:29:45.703+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

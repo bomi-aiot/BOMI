@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-20T15:22:12.000+09:00",
+    "committed_date": "2026-07-20T15:22:12.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-20T15:22:12.000+09:00",
+    "extended_trailers": {},
+    "id": "6a7bf64577765392caf227e92b6ff1a3553a09be",
+    "message": "feat: [S15P11E102-58] Frontend Docker 컨테이너 및 Nginx 연동\n",
+    "parent_ids": [
+      "d5314ec49d4c37dcb31dff5355b1a5e5a933884d"
+    ],
+    "short_id": "6a7bf645",
+    "title": "feat: [S15P11E102-58] Frontend Docker 컨테이너 및 Nginx 연동",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6a7bf64577765392caf227e92b6ff1a3553a09be"
+  }
+]

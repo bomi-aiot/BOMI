@@ -1,0 +1,33 @@
+{
+  "base_commit_sha": "46e1aae6221273fc9d3faad1c38bdefa24037450",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-05T10:31:31.000+09:00",
+      "committed_date": "2026-08-05T10:31:31.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-05T10:31:31.000+09:00",
+      "extended_trailers": {},
+      "id": "08d6a15566a27360c5193e559ca0af7f80051f67",
+      "message": "[BE](test) S15P11E102-329\n",
+      "parent_ids": [
+        "46e1aae6221273fc9d3faad1c38bdefa24037450"
+      ],
+      "short_id": "08d6a155",
+      "title": "[BE](test) S15P11E102-329",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/08d6a15566a27360c5193e559ca0af7f80051f67"
+    }
+  ],
+  "created_at": "2026-08-05T10:32:11.911+09:00",
+  "diffs": [],
+  "head_commit_sha": "08d6a15566a27360c5193e559ca0af7f80051f67",
+  "id": 2131092,
+  "merge_request_id": 922472,
+  "patch_id_sha": "add51c9c81d6b76004a829b53bf957de14673141",
+  "real_size": "59",
+  "start_commit_sha": "8cc7f972b638d9932ed8125f8d884c419b475e6e",
+  "state": "without_files"
+}

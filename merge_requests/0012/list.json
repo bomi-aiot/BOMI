@@ -1,0 +1,114 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-20T17:17:13.223+09:00",
+  "description": "## :pushpin: 작업 내용\n\n- `ai-main` 전용 Jenkins 검증 Pipeline 구성\n- AI 코드의 Python 구문·의존성·테스트 검증 구조 추가\n- AI 배포 단계 비활성화\n- `ai/` 디렉터리 미구성 시 UNSTABLE 처리\n- 향후 GPU 서버 배포 확장을 고려한 구조 구성\n\n## :test_tube: 테스트 내용\n\n- [x] Shell 문법 검증\n- [x] `ai/` 디렉터리 미구성 감지 확인\n- [x] AI 배포가 수행되지 않는 구조 확인\n- [ ] 실제 AI 프로젝트 테스트 명령 검증\n- [ ] `ai-main` Webhook 실행 검증\n\n## :pencil: 참고 사항\n\n현재 AI 프로젝트 디렉터리가 확정되지 않아 실제 빌드는 활성화하지 않았습니다. 향후 `ai/`와 테스트 명령이 추가되면 동일 Pipeline에서 검증을 활성화합니다. GPU 서버 자동 배포는 이번 작업 범위에 포함하지 않습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 906477,
+  "iid": 12,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::ai",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "4d31d3bffca6503357a7d106bf93605001289c29",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-20T17:17:19.708+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-20T17:17:14.779+09:00",
+  "project_id": 1373900,
+  "reference": "!12",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!12",
+    "relative": "!12",
+    "short": "!12"
+  },
+  "reviewers": [],
+  "sha": "17706defd6cb5761607022fe68d567dfa21786b5",
+  "should_remove_source_branch": false,
+  "source_branch": "infra/feat/S15P11E102-61-domain-pipelines",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "8bfb93d2b1b2610e07da8cc1386cf49fc081aea3",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 5
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[S15P11E102-61] AI 빌드 검증 Pipeline 기반 구성",
+  "updated_at": "2026-07-20T17:17:20.158+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/12",
+  "work_in_progress": false
+}

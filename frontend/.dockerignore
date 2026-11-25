@@ -1,7 +1,0 @@
-node_modules
-dist
-.vite
-.idea
-.env
-*.log
-README.md

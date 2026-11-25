@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "28",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-03T08:11:30.044+09:00",
+  "description": "## **📌 작업 내용**\n\n의미 검색 저장소를 pgvector에서 외부 벡터 스토어(Qdrant)로 옮겼습니다.\n\n**왜 pgvector가 안 되는가 (실측)** — Upstage `solar-embedding-1-large`의 출력은 4096차원입니다. pgvector 0.8.5의 인덱스 상한은 `vector` 2,000 / `halfvec` 4,000차원입니다. 4096은 `halfvec`으로도 인덱스를 만들 수 없고 남는 선택지는 인덱스 없는 순차 스캔뿐입니다. 한국어 품질 때문에 Upstage를 포기할 수 없다는 판단이라 저장소를 바꿨습니다.\n\n## **🔍 주요 변경 사항**\n\n**인프라** — `qdrant/qdrant:v1.18.3`, `backend-net` 전용, 호스트 포트 미노출(Qdrant는 기본 인증이 없습니다). `001-enable-vector.sql`은 `CREATE EXTENSION` 제거 후 경위를 적은 묘비로 대체. `infra/README.md` §4의 \"확장 버전 `0.8.5`가 나와야 한다\"를 **빈 줄이 나와야 한다**로 정정.\n\n**백엔드** — `vector/`(포트 + Qdrant 어댑터), `embedding/`(포트 + Upstage 어댑터, 저장은 `-passage`·검색은 `-query`), `QdrantMemorySearch`(`@Primary`), `EmbeddingSyncService`/`Scheduler`(턴 경로 밖, V5 부기 컬럼 기준 재색인).\n\n**문서** — `mvp-erd.md` §12a 신설(ERD의 `VECTOR embedding` 행을 부기 컬럼 3개로 교체), `flyway-guide.md` FAQ(\"V파일을 추가하지 마십시오\"), `vector-fields.csv`의 `TBD` → `4096`.\n\n## **🧪 테스트 내용**\n\n* `./gradlew test` **235 passed, 0 failed** (신규 22건, **과금 없음**)\n* `./gradlew integrationTest` **7 passed** — EC2에 임시 Qdrant를 띄우고 SSH 터널로 확인. 실서버 REST로 검증한 실제 값:\n\n  `memory: size=4096, distance=Cosine, hnsw_config={m:16, ef_construct:128}`\n* `./gradlew billedTest` **1 passed, 호출 3회** — passage/query가 같은 벡터 공간을 쓰는지\n* 권위 재검증 **6건** — 색인 후 PRIVATE이 된 기억 / SUPERSEDED / REJECTED / 다른 어르신 / 삭제된 행. 전부 hit가 있어도 답에 들어가지 않습니다\n* 임시 컨테이너와 터널은 정리했습니다(`docker ps` 확인)\n\n## **📷 스크린샷**\n\n화면 변경 없습니다.\n\n## **✅ 리뷰 요청 사항**\n\n**1. 포트가 내용을 돌려주지 않는 설계**\\\n`search`는 id와 점수만 줍니다. 내용을 주면 \"턴을 답하는 가장 짧은 경로\"가 Postgres 재검증을 우회하고, 그 경로로 색인 당시의 낡은 공개범위가 새어나갑니다. 재검증은 성능 낭비가 아니라 방어 계층입니다.\n\n**2. 차원 불일치를 고치지 않고 보고만 합니다**\\\n`recreateCollection`은 한 줄로 고치면서 모든 벡터를 버립니다. 설정 오타 하나가 전량 재색인 = 전액 재과금입니다.\n\n**3. 구현 중 발견해 고친 것 세 가지**\n\n* healthcheck를 `CMD-SHELL`로 썼는데 **항상 실패하는 것**이었습니다. 이 이미지의 `/bin/sh`는 dash이고 `/dev/tcp`가 없으며 `curl`·`wget`·`nc`도 전부 없습니다(이미지에서 직접 확인). `CMD`로 bash를 직접 부르도록 고치고 실제 컨테이너에서 exit 0을 확인했습니다. 이대로 배포되면 `depends_on: service_healthy` 때문에 **배포가 멈춥니다.**\n* `@Transactional`을 self-invocation으로 걸어둬서 프록시를 타지 않았습니다 → `TransactionTemplate`.\n* **`@EnableScheduling`이 이 앱에 없었습니다.** 없으면 `@Scheduled`가 무해하게 무시됩니다 — 잡이 리뷰에서 맞아 보이고 한 번도 돌지 않습니다.\n\n**4. 과금 설계** (잔액 $10, 시연까지 감당)\\\n`enabled`·`sync-enabled` 기본 false / 한 행 = 과금 1회, `syncBatchSize`가 지출 상한이고 기억과 요약이 상한을 **공유** / `FAILED`는 기본 실행에서 재시도 안 함 / 스토어가 죽으면 행을 `FAILED`로 만들지 않음 / 빈 문자열 임베딩 거부.\n\n## **📝 참고 사항**\n\n**`billedTest`가 처음에 실패했고, 코드가 아니라 제 테스트가 틀렸습니다.** 코사인 \\> 0.5를 걸었는데 실측이 0.451이었습니다. 비대칭 passage/query 쌍의 절대 코사인은 1 근처로 가지 않습니다. 임계값을 올리거나 내리는 게 아니라 **절대값 검증을 버리고 순서 검증으로 바꿨습니다**(관련 passage가 무관한 passage보다 앞).\n\n**⚠️ EC2 시크릿에 `UPSTAGE_API_KEY`가 없습니다.** 키 이름만 확인했고 값은 출력하지 않았습니다. 배포 전 `~/bomi/secrets/production.env`에 `UPSTAGE_API_KEY`, `QDRANT_DATA_DIR`, `QDRANT_API_KEY` 세 줄이 필요합니다. **제가 서버 시크릿을 수정하지 않았습니다** — 승인 없이 하지 않겠습니다.\n\n**배포는 하지 않았습니다.** 컨테이너 추가는 MR 머지 후 Jenkins가 올립니다.\n\n**실기 미검증** — 로봇에서 실제 대화가 의미 검색을 타는 것은 233에서 확인합니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "fa33f4a3059a74c4e2a8d71b185344a7700409ae",
+    "head_sha": "56c45b7e1359b2770088550ce6a53baf3d3005ab",
+    "start_sha": "fa33f4a3059a74c4e2a8d71b185344a7700409ae"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 918321,
+  "iid": 150,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "75cfb2c2ee9065f0ed8104ac7b3280b935be2302",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-03T08:11:35.849+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-03T08:11:32.376+09:00",
+  "project_id": 1373900,
+  "reference": "!150",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!150",
+    "relative": "!150",
+    "short": "!150"
+  },
+  "reviewers": [],
+  "sha": "56c45b7e1359b2770088550ce6a53baf3d3005ab",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-218-be-qdrant-벡터스토어",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "548a2cfbca3d1064ebf78485eeb60d9ccffed49e",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](rag) S15P11E102-218 Qdrant 벡터 스토어와 임베딩 파이프라인 — pgvector 대체",
+  "updated_at": "2026-08-03T08:11:36.053+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/150",
+  "work_in_progress": false
+}

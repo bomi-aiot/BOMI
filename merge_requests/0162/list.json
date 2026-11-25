@@ -1,0 +1,126 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+      "id": 30876,
+      "locked": false,
+      "name": "조은채",
+      "public_email": null,
+      "state": "active",
+      "username": "gcodms56",
+      "web_url": "https://lab.ssafy.com/gcodms56"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-03T22:07:46.035+09:00",
+  "description": "## :pushpin: 작업 내용\n\nRaspberry Pi 5와 Sonoff ZBDongle-P를 이용한 Zigbee 센서 게이트웨이의 Docker 실행 환경을 저장소에 추가했습니다.\n\n기존에 구현되어 있던 MQTT 번역기는 기능을 변경하지 않고, Zigbee2MQTT 및 Mosquitto 구성과 역할이 구분되도록 디렉터리 구조만 정리했습니다.\n\n## :mag: 주요 변경 사항\n\n### Zigbee2MQTT 및 Mosquitto 환경 구성\n\n* Zigbee2MQTT와 Mosquitto Docker Compose 구성 추가\n* Sonoff ZBDongle-P 장치 경로를 환경변수로 분리\n* Zigbee2MQTT 설정 예시 추가\n  * MQTT base topic: `zigbee2mqtt`\n  * Serial adapter: `zstack`\n  * Zigbee channel: `11`\n  * Web UI port: `8080`\n* Mosquitto 로컬 MQTT Broker 설정 추가\n  * MQTT port: `1883`\n  * Persistence 활성화\n* Raspberry Pi 최초 설정 및 실행 방법 문서화\n* 센서 MQTT 메시지 확인 방법 문서화\n* 기존 Raspberry Pi 환경의 설정 및 페어링 데이터 보존 방법 문서화\n\n### 기존 MQTT 번역기 구조 정리\n\n* 기존 번역기 코드를 `raspberry-pi/translator/`로 이동\n* 기존 설정과 테스트 파일을 번역기 디렉터리 아래로 이동\n* 테스트 디렉터리를 `test/`에서 `tests/`로 변경\n* 운영 의존성과 테스트 의존성 분리\n* 변경된 경로에 맞게 실행 경로와 README 수정\n* MQTT 메시지 변환 로직의 기능 변경 없음\n\n### Git 제외 설정\n\n다음 장치별 설정 및 런타임 데이터가 커밋되지 않도록 구성했습니다.\n\n* `.env`\n* 실제 `configuration.yaml`\n* `database.db`\n* `coordinator_backup.json`\n* `state.json`\n* Mosquitto 영속 데이터\n* Mosquitto 로그\n* Zigbee 네트워크 키 및 장치별 설정\n\n## :test_tube: 테스트 내용\n\n* 기존 MQTT 번역기 단위 테스트\n* `23 passed`\n* 실제 MQTT Broker E2E 테스트\n* 로컬 Broker가 없어 `1 skipped`\n* `compose.yaml` YAML 문법 검사 완료\n* `configuration.example.yaml` YAML 문법 검사 완료\n* 런타임 파일에 대한 `.gitignore` 적용 확인\n\n## :camera: 스크린샷\n\n화면 변경 사항 없음\n\nZigbee2MQTT 관리 화면은 Raspberry Pi와 같은 네트워크에서 다음 주소로 접속할 수 있습니다.\n\n```text\nhttp://<RASPBERRY_PI_IP>:8080\n```\n\n## :white_check_mark: 리뷰 요청 사항\n\n* `raspberry-pi/translator/` 디렉터리 구조가 역할에 맞게 분리되었는지 확인 부탁드립니다.\n* Zigbee2MQTT와 Mosquitto의 Docker Compose 구성이 적절한지 확인 부탁드립니다.\n* 장치별 설정 및 Zigbee 런타임 데이터가 Git에서 충분히 제외되었는지 확인 부탁드립니다.\n* 기존 Raspberry Pi 환경의 센서 페어링 데이터를 보존하는 이관 절차가 적절한지 확인 부탁드립니다.\n\n## :pencil: 참고 사항\n\n* 현재 Raspberry Pi가 네트워크에 연결되지 않은 상태여서 실제 하드웨어 실행 검증은 진행하지 못했습니다.\n* Mac 환경에는 Docker 명령이 없어 `docker compose config` 검증은 진행하지 못했습니다.\n* Sonoff ZBDongle-P의 실제 `/dev/serial/by-id/...` 경로는 Raspberry Pi 연결 후 `.env`에 입력해야 합니다.\n* 기존 Raspberry Pi의 `database.db`, `coordinator_backup.json`, `state.json` 및 Zigbee 네트워크 키는 Git에 커밋하지 않고 장치에서 유지합니다.\n* Raspberry Pi 연결 후 도어 센서의 `contact`, PIR 센서의 `occupancy` 메시지를 다시 확인할 예정입니다.\n* EC2 MQTT Broker 연동은 별도 Jira 백로그와 브랜치에서 진행할 예정입니다.\n\nCloses S15P11E102-279",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 920057,
+  "iid": 162,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature",
+    "type::refactor"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "403fd9b975150de19b5c509dd56834e061a444b8",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T11:46:58.193+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-03T22:07:47.320+09:00",
+  "project_id": 1373900,
+  "reference": "!162",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!162",
+    "relative": "!162",
+    "short": "!162"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "728e05184fd000d7df653c22b9db7be3b109aaf3",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-279-iot-raspberry-pi-zigbee2mqtt",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "8cd5f0e29e49ddcc26bc5f1136a9e0005f16dc92",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[IoT](Raspberry Pi) S15P11E102-279 Zigbee2MQTT 및 Mosquitto 실행 환경 구성",
+  "updated_at": "2026-08-04T11:46:58.518+09:00",
+  "upvotes": 0,
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/162",
+  "work_in_progress": false
+}

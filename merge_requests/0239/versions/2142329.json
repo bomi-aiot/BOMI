@@ -1,0 +1,53 @@
+{
+  "base_commit_sha": "f296d59e809fa894d2d5f53ea224dc7caf12a9bd",
+  "commits": [
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "구윤지",
+      "authored_date": "2026-08-07T14:30:41.000+09:00",
+      "committed_date": "2026-08-07T14:30:41.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "구윤지",
+      "created_at": "2026-08-07T14:30:41.000+09:00",
+      "extended_trailers": {},
+      "id": "029144358946878773c6bd61eaec903141b80eee",
+      "message": "Merge branch 'hotfix/scenario-integration' into 'ai/feat/S15P11E102-338-tracking-udp-sender'\n\n# Conflicts:\n#   robot/ai_vision/src/bomi_vision/udp_main.py",
+      "parent_ids": [
+        "1efccd0c1f7957100383487c9dbc9f5261054bdb",
+        "f296d59e809fa894d2d5f53ea224dc7caf12a9bd"
+      ],
+      "short_id": "02914435",
+      "title": "Merge branch 'hotfix/scenario-integration' into 'ai/feat/S15P11E102-338-tracking-udp-sender'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/029144358946878773c6bd61eaec903141b80eee"
+    },
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "kooyunji",
+      "authored_date": "2026-08-06T09:52:08.000+09:00",
+      "committed_date": "2026-08-06T09:52:08.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "kooyunji",
+      "created_at": "2026-08-06T09:52:08.000+09:00",
+      "extended_trailers": {},
+      "id": "1efccd0c1f7957100383487c9dbc9f5261054bdb",
+      "message": "feat: 사람 추종 결과 UDP 송신부 구현\n",
+      "parent_ids": [
+        "a904c3a50bd1f0bad335f6d755fc6ad4425881fc"
+      ],
+      "short_id": "1efccd0c",
+      "title": "feat: 사람 추종 결과 UDP 송신부 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1efccd0c1f7957100383487c9dbc9f5261054bdb"
+    }
+  ],
+  "created_at": "2026-08-07T14:30:58.354+09:00",
+  "diffs": [],
+  "head_commit_sha": "029144358946878773c6bd61eaec903141b80eee",
+  "id": 2142329,
+  "merge_request_id": 924218,
+  "patch_id_sha": null,
+  "real_size": "0",
+  "start_commit_sha": "f296d59e809fa894d2d5f53ea224dc7caf12a9bd",
+  "state": "empty"
+}

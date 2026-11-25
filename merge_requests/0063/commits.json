@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-27T10:19:52.000+09:00",
+    "committed_date": "2026-07-27T10:19:52.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-27T10:19:52.000+09:00",
+    "extended_trailers": {},
+    "id": "19ceb817aaff96c55feb65af71fe2e23b8027081",
+    "message": "feat(ai): [S15P11E102-122] ByteTrack 사용자 추적 기능 구현\n",
+    "parent_ids": [
+      "bdb14e0d5a458d5cd787f17798448e42766a83fe"
+    ],
+    "short_id": "19ceb817",
+    "title": "feat(ai): [S15P11E102-122] ByteTrack 사용자 추적 기능 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/19ceb817aaff96c55feb65af71fe2e23b8027081"
+  }
+]

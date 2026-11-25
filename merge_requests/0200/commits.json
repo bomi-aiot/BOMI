@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T03:13:54.000+09:00",
+    "committed_date": "2026-08-05T03:13:54.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T03:13:54.000+09:00",
+    "extended_trailers": {},
+    "id": "91c717f0b940e910fc189074f0e7224a4cbd6bd1",
+    "message": "[AI](prompt) S15P11E102-256 표현 다양성 배선 — 있던 자리를 채우는 코드가 없었다\n\n프롬프트 빌더의 \"표현 반복 피하기\" 섹션과 state.recent_phrasings 필드는\n이미 있었지만 값을 채우는 코드가 레포 어디에도 없어 조용히 꺼져 있었다.\ngraph/phrasing.phrasing_key(순수 함수)와 localstore/phrasings.py(기록·\n조회·정리)를 신설하고, memory_write 가 기록, context_read 가 조회하도록\n배선했다. trigger_type 가드로 반응형 턴에 값이 새지 않게 하고, 침묵\n프로브·T3 동의 질문은 policy.RECENT_PHRASING_EXCLUDED_ORIGIN_PREFIXES 로\n제외했다. test_naturalness_replay.py 의 우회 헬퍼를 걷어내고 시나리오 08\n이 실제 게이트 경로를 타도록 다시 썼다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "071bea72b293a19fe5859443fb4cb99ef2f76e54"
+    ],
+    "short_id": "91c717f0",
+    "title": "[AI](prompt) S15P11E102-256 표현 다양성 배선 — 있던 자리를 채우는 코드가 없었다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/91c717f0b940e910fc189074f0e7224a4cbd6bd1"
+  }
+]

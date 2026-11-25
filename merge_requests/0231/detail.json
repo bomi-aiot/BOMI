@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "12",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-06T07:10:44.205+09:00",
+  "description": "## :pushpin: 작업 내용\n\nS15P11E102-347 입니다. \"오늘 날씨 어때?\"가 영원히 되묻기만 하던 이유는 프로필 계약에 거주지 정보가 없어서였습니다 — 233 실기에서는 조회가 건너뛰어진 채 LLM 이 없는 기온을 지어내는 사고까지 확인됐습니다. 로봇 쪽 폴백(지역 결정 우선순위의 마지막 단계, 로봇 CLAUDE.md §30)은 이미 ai-develop 에 머지되어 `profile.address` 를 기다리고 있습니다. 이 MR 이 그 빈자리를 채웁니다. 좌표(home_latitude/longitude)와 별개인 이유는 로봇 폴백이 문자열에서 도시명을 찾는 방식이기 때문이며, 개인정보 범위 판단으로 이 값은 로봇 대화 문맥 채널로만 나가고 가디언웹(ElderProfileDto)에는 노출하지 않았습니다.\n\n## :mag: 주요 변경 사항\n\n| 파일 | 변경 |\n|----|----|\n| db/migration/V17__add_app_user_home_address.sql (신규) | `app_user.home_address text` (nullable — 모르는 주소를 지어내지 않습니다) + COMMENT |\n| user/domain/AppUser.java | `homeAddress` 필드 + `changeHomeAddress` (null 허용, 261 관례) |\n| context/api/ConversationContextResponse.java | `SeniorProfile` 에 `address` 추가 (로봇이 읽는 키 이름 그대로) + @param 문서 |\n| context/application/ConversationContextService.java | `buildProfile()` 매핑 |\n| test: FlywayMigrationValidationTest | 적용 목록에 \"17\", nullable 단언 추가 |\n| test: ConversationContextServiceTest | 261 패턴 2건 — 값 있음→실림 / 없음→null·무오류 |\n| docs: 컬럼정의서 Excel·CSV(254컬럼 재생성)·mvp-erd·검증 스크립트 | 문서-스키마 동기화 |\n| user/web/dto/ElderProfileDto.java | \"주소는 스키마에 없다\"던 주석이 거짓이 되므로 정정 (필드는 미노출 유지) |\n\n## :test_tube: 테스트 내용\n\n- `./gradlew test` → `BUILD SUCCESSFUL in 5m 54s` (임베디드 PostgreSQL, V1\\~V17 전체 적용)\n- 대상 재실행 `ConversationContextServiceTest` + `FlywayMigrationValidationTest` → `BUILD SUCCESSFUL in 47s`\n- `python docs/database/column-definition/scripts/validate-column-definition.py` → `컬럼정의서 검증 완료 … 컬럼 254개`\n\n## :camera: 스크린샷\n\n백엔드 스키마·API 변경으로 화면 변경이 없습니다.\n\n## :white_check_mark: 리뷰 요청 사항\n\n- 개인정보 범위 판단을 봐 주십시오: 자유 문자열(시·군·구 수준 권장) 저장 + 가디언웹 미노출로 정했습니다. 시·구 단위 절단을 저장 시점에 강제할지는 열어 두었습니다.\n- DTO 키 이름을 엔티티(homeAddress)와 달리 `address` 로 둔 것 — 로봇 쪽 소비 코드가 이미 이 키로 고정되어 있습니다.\n\n## :pencil: 참고 사항\n\n- 온보딩에서 주소를 수집하는 질문은 이 MR 에 없습니다 — 질문 세트(19개)+Materializer+검증 스크립트 4종 세트가 필요해 별도 후속으로 분리했습니다. 그때까지 주소는 앱/운영자 입력으로만 채워집니다.\n- 실 EC2 배포 후 로봇 폴백까지의 실통합은 UNVERIFIED 입니다. 관련: S15P11E102-347(티켓), ai-develop 로봇 폴백(92fb0c1).",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "e21315c8da882510deb28297f67f6addb50c2702",
+    "head_sha": "2cf01a6114ca1fa902105015cc16733eaed84ae5",
+    "start_sha": "e21315c8da882510deb28297f67f6addb50c2702"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 924029,
+  "iid": 231,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "5cb4c922413c6b4283d15437594b573f4401422e",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-06T07:11:03.770+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-06T07:10:45.984+09:00",
+  "project_id": 1373900,
+  "reference": "!231",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!231",
+    "relative": "!231",
+    "short": "!231"
+  },
+  "reviewers": [],
+  "sha": "2cf01a6114ca1fa902105015cc16733eaed84ae5",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-347-be-프로필주소",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "c3ce0c029c50072ffbe99c6e3f1a4d01acc0f18a",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](schema) S15P11E102-347 프로필에 집 주소를 싣는다 — '오늘 날씨 어때?'의 기본 지역",
+  "updated_at": "2026-08-06T07:11:03.962+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/231",
+  "work_in_progress": false
+}

@@ -1,0 +1,210 @@
+{
+  "base_commit_sha": "96d356369c1e6a3538997d741b38084c5241d490",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T15:33:48.000+09:00",
+      "committed_date": "2026-08-09T15:33:48.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T15:33:48.000+09:00",
+      "extended_trailers": {},
+      "id": "c77633053be6238f50b59f6feceb97a514941066",
+      "message": "feat: 운영자 대시보드 외부 배포 구성 추가\n",
+      "parent_ids": [
+        "fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680"
+      ],
+      "short_id": "c7763305",
+      "title": "feat: 운영자 대시보드 외부 배포 구성 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c77633053be6238f50b59f6feceb97a514941066"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T15:06:37.000+09:00",
+      "committed_date": "2026-08-09T15:06:37.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T15:06:37.000+09:00",
+      "extended_trailers": {},
+      "id": "fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680",
+      "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+      "parent_ids": [
+        "a350b7365d20685b2d50d323684addd20b26adf3",
+        "96d356369c1e6a3538997d741b38084c5241d490"
+      ],
+      "short_id": "fc3c5685",
+      "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fc3c5685f22b2ebda7ed2ca2dfcc2bb1981d7680"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T14:52:10.000+09:00",
+      "committed_date": "2026-08-09T14:52:10.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T14:52:10.000+09:00",
+      "extended_trailers": {},
+      "id": "a350b7365d20685b2d50d323684addd20b26adf3",
+      "message": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration\n",
+      "parent_ids": [
+        "48126ed9084a7becdde58421672da7cdf44449e0",
+        "68c110c92725ee95618fb76d0648429a02357eb7"
+      ],
+      "short_id": "a350b736",
+      "title": "Merge branch 'hotfix/scenario-integration' of https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102 into hotfix/scenario-integration",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a350b7365d20685b2d50d323684addd20b26adf3"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T07:49:04.000+09:00",
+      "committed_date": "2026-08-09T07:49:04.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T07:49:04.000+09:00",
+      "extended_trailers": {},
+      "id": "48126ed9084a7becdde58421672da7cdf44449e0",
+      "message": "fix(robot): lifecycle 점검 프로세스 고아 오인 방지\n",
+      "parent_ids": [
+        "9111171364ca20549ee4f74d333f1af942fe6252"
+      ],
+      "short_id": "48126ed9",
+      "title": "fix(robot): lifecycle 점검 프로세스 고아 오인 방지",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/48126ed9084a7becdde58421672da7cdf44449e0"
+    }
+  ],
+  "created_at": "2026-08-09T15:36:48.508+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,6 +2,7 @@\n address = \"127.0.0.1\"\n port = 8501\n headless = true\n+baseUrlPath = \"operator-console\"\n \n [browser]\n gatherUsageStats = false\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/tools/operator_console/.streamlit/config.toml",
+      "old_path": "backend/tools/operator_console/.streamlit/config.toml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,46 @@\n+\"\"\"운영자 콘솔의 공개 경로와 접근 제어 배포 계약을 검증한다.\"\"\"\n+\n+from pathlib import Path\n+import tomllib\n+import unittest\n+\n+\n+REPOSITORY_ROOT = Path(__file__).resolve().parents[4]\n+\n+\n+class OperatorConsoleDeploymentTest(unittest.TestCase):\n+    \"\"\"Streamlit, Compose, Nginx 설정이 같은 공개 경로를 사용하는지 검증한다.\"\"\"\n+\n+    def test_streamlit_uses_operator_console_base_path(self) -> None:\n+        \"\"\"Streamlit 정적 파일과 WebSocket이 하위 경로에서 제공되어야 한다.\"\"\"\n+\n+        config_path = REPOSITORY_ROOT / \"backend/tools/operator_console/.streamlit/config.toml\"\n+        config = tomllib.loads(config_path.read_text(encoding=\"utf-8\"))\n+\n+        self.assertEqual(config[\"server\"][\"baseUrlPath\"], \"operator-console\")\n+\n+    def test_compose_healthcheck_and_nginx_mount_match_public_path(self) -> None:\n+        \"\"\"상태 확인과 인증 파일 마운트가 배포 구성에서 빠지면 안 된다.\"\"\"\n+\n+        compose = (REPOSITORY_ROOT / \"infra/compose.prod.yml\").read_text(encoding=\"utf-8\")\n+\n+        self.assertIn(\"/operator-console/_stcore/health\", compose)\n+        self.assertIn(\"NGINX_OPERATOR_CONSOLE_HTPASSWD_FILE\", compose)\n+        self.assertIn(\"operator-console:\\n        condition: service_healthy\", compose)\n+\n+    def test_nginx_requires_authentication_before_proxying(self) -> None:\n+        \"\"\"공개 도메인에서 인증 없이 안전 제어 화면을 열 수 없어야 한다.\"\"\"\n+\n+        nginx = (REPOSITORY_ROOT / \"infra/nginx/conf.d/bomi.conf\").read_text(encoding=\"utf-8\")\n+        location_start = nginx.index(\"location ^~ /operator-console/\")\n+        location_end = nginx.index(\"\\n    }\", location_start)\n+        location = nginx[location_start:location_end]\n+\n+        self.assertIn('auth_basic \"BOMI Operator Console\"', location)\n+        self.assertIn(\"auth_basic_user_file /etc/nginx/operator-console.htpasswd\", location)\n+        self.assertIn(\"proxy_pass http://operator-console:8501\", location)\n+        self.assertIn(\"proxy_set_header Upgrade $http_upgrade\", location)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/tools/operator_console/tests/test_deployment.py",
+      "old_path": "backend/tools/operator_console/tests/test_deployment.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -20,14 +20,37 @@ docker inspect bomi-operator-console \\\n   --format '{{if .State.Health}}{{.State.Health.Status}}{{end}}'\n ```\n \n-서비스는 EC2의 `127.0.0.1:8501`에만 공개된다. 운영자 PC에서 SSH 터널을 연다.\n+서비스는 EC2의 `127.0.0.1:8501`과 HTTPS의 `/operator-console/` 경로에서 접근한다.\n+공개 HTTPS 경로는 Nginx Basic 인증으로 보호하며, Backend 운영 API용\n+`OPERATOR_SHARED_SECRET`과 다른 자격 증명을 사용한다.\n+\n+최초 배포 전에 EC2에서 인증 파일을 생성한다. 비밀번호와 생성된 해시는 저장소에\n+커밋하지 않는다.\n+\n+```bash\n+docker run --rm httpd:2.4-alpine \\\n+  htpasswd -Bbn <운영자 아이디> '<강한 비밀번호>' \\\n+  > /home/ubuntu/bomi/secrets/operator-console.htpasswd\n+chmod 600 /home/ubuntu/bomi/secrets/operator-console.htpasswd\n+```\n+\n+`/home/ubuntu/bomi/secrets/production.env`에는 다음 경로를 설정한다.\n+\n+```dotenv\n+NGINX_OPERATOR_CONSOLE_HTPASSWD_FILE=/home/ubuntu/bomi/secrets/operator-console.htpasswd\n+```\n+\n+배포 후 `https://i15e102.p.ssafy.io/operator-console/`을 열고 위에서 지정한\n+자격 증명으로 로그인한다.\n+\n+SSH 터널 접근도 유지된다. Streamlit의 기준 경로가 `/operator-console/`이므로\n+터널을 연 뒤 `http://localhost:8501/operator-console/`을 사용한다.\n \n ```bash\n ssh -N -L 8501:127.0.0.1:8501 <EC2 SSH Host 별칭>\n ```\n \n-브라우저에서 `http://localhost:8501`을 연다. EC2 보안 그룹에 8501 포트를 공개하지\n-않는다.\n+EC2 보안 그룹에 8501 포트를 공개하지 않는다.\n \n ## 로컬 수동 실행\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/tools/operator_console/README.md",
+      "old_path": "backend/tools/operator_console/README.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -187,6 +187,35 @@ server {\n         add_header Referrer-Policy \"same-origin\" always;\n     }\n \n+    location = /operator-console {\n+        return 301 /operator-console/;\n+    }\n+\n+    location ^~ /operator-console/ {\n+        auth_basic \"BOMI Operator Console\";\n+        auth_basic_user_file /etc/nginx/operator-console.htpasswd;\n+\n+        proxy_pass http://operator-console:8501;\n+        proxy_http_version 1.1;\n+        proxy_set_header Host $http_host;\n+        proxy_set_header X-Real-IP $remote_addr;\n+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n+        proxy_set_header X-Forwarded-Proto $scheme;\n+        proxy_set_header X-Forwarded-Host $http_host;\n+        proxy_set_header X-Forwarded-Port 443;\n+        proxy_set_header Upgrade $http_upgrade;\n+        proxy_set_header Connection $connection_upgrade;\n+        proxy_connect_timeout 10s;\n+        proxy_send_timeout 300s;\n+        proxy_read_timeout 300s;\n+\n+        add_header Cache-Control \"no-store\" always;\n+        add_header Strict-Transport-Security \"max-age=31536000\" always;\n+        add_header X-Content-Type-Options \"nosniff\" always;\n+        add_header X-Frame-Options \"DENY\" always;\n+        add_header Referrer-Policy \"no-referrer\" always;\n+    }\n+\n     location / {\n         proxy_pass http://bomi_frontend;\n         proxy_http_version 1.1;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/nginx/conf.d/bomi.conf",
+      "old_path": "infra/nginx/conf.d/bomi.conf",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -235,7 +235,7 @@ services:\n         - -c\n         - >-\n           import urllib.request;\n-          urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2).read()\n+          urllib.request.urlopen('http://127.0.0.1:8501/operator-console/_stcore/health', timeout=2).read()\n       interval: 10s\n       timeout: 5s\n       retries: 10\n@@ -318,6 +318,8 @@ services:\n     depends_on:\n       backend:\n         condition: service_healthy\n+      operator-console:\n+        condition: service_healthy\n       frontend:\n         condition: service_healthy\n     ports:\n@@ -327,6 +329,7 @@ services:\n       - ./nginx/conf.d:/etc/nginx/conf.d:ro\n       - ${CERTBOT_CONF_DIR:?CERTBOT_CONF_DIR is required}:/etc/letsencrypt:ro\n       - ${CERTBOT_WEBROOT_DIR:?CERTBOT_WEBROOT_DIR is required}:/var/www/certbot:ro\n+      - ${NGINX_OPERATOR_CONSOLE_HTPASSWD_FILE:?NGINX_OPERATOR_CONSOLE_HTPASSWD_FILE is required}:/etc/nginx/operator-console.htpasswd:ro\n       # 가디언웹 채널 단기 접근 제어용 htpasswd 마운트 (S15P11E102-310) — 2026-08-05\n       # 임시 보류. bomi.conf 의 auth_basic 이 주석 처리되어 지금은 이 파일을 읽지\n       # 않는다. htpasswd 파일이 운영 호스트에 아직 없는 상태에서 릴리즈를 진행해야\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -130,6 +130,15 @@ LETSENCRYPT_EMAIL=replace-with-team-email@example.com\n CERTBOT_CONF_DIR=/home/ubuntu/bomi/data/certbot/conf\n CERTBOT_WEBROOT_DIR=/home/ubuntu/bomi/data/certbot/www\n \n+# 운영자 콘솔의 브라우저 접근용 Basic 인증 파일입니다. Backend API에 사용하는\n+# OPERATOR_SHARED_SECRET과는 별도이며, 평문 비밀번호나 해시를 Git에 커밋하지 않습니다.\n+# EC2에서 다음과 같이 한 번 생성한 뒤 이 경로를 production.env에 설정합니다.\n+#\n+#   docker run --rm httpd:2.4-alpine htpasswd -Bbn <운영자 아이디> '<강한 비밀번호>' \\\n+#     > /home/ubuntu/bomi/secrets/operator-console.htpasswd\n+#   chmod 600 /home/ubuntu/bomi/secrets/operator-console.htpasswd\n+NGINX_OPERATOR_CONSOLE_HTPASSWD_FILE=/home/ubuntu/bomi/secrets/operator-console.htpasswd\n+\n JENKINS_HOME_DIR=/home/ubuntu/bomi/data/jenkins\n # Run `stat -c '%g' /var/run/docker.sock` on the EC2 server.\n DOCKER_GID=replace-with-docker-socket-group-id\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/production.env.example",
+      "old_path": "infra/production.env.example",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -15,6 +15,9 @@ compose config --quiet\n compose up -d --wait --wait-timeout 60 postgres\n compose build backend operator-console\n compose up -d --wait --wait-timeout 120 backend operator-console\n+# Nginx must be recreated the first time so the operator-console htpasswd bind\n+# mount is applied. On later deploys Compose leaves it running when unchanged.\n+compose up -d --wait --wait-timeout 60 nginx\n verify_container_health bomi-postgres\n # Qdrant 는 backend 의 depends_on 으로 함께 뜬다(compose up 이 의존성을 시작한다).\n # 그래도 여기서 따로 확인한다 — 확인하지 않으면 Qdrant 가 불건강할 때 \"backend 가\n@@ -22,10 +25,15 @@ verify_container_health bomi-postgres\n verify_container_health bomi-qdrant\n verify_container_health bomi-backend\n verify_container_health bomi-operator-console\n+verify_container_health bomi-nginx\n # 공용 Nginx 가 마운트하는 conf.d 는 이 워크스페이스의 것이다(compose.prod.yml).\n # 방금 checkout 으로 파일이 바뀌었을 수 있으니 여기서 반영한다. Frontend 배포에는\n # 넣지 않는다 — nginx 는 fe 워크스페이스를 마운트하지 않으므로 리로드할 이유가 없다.\n reload_nginx_config\n curl --fail --silent --show-error --retry 5 --retry-delay 2 \\\n   \"https://$BOMI_DOMAIN/api/health\" >/dev/null\n+operator_console_status=\"$(curl --silent --output /dev/null --write-out '%{http_code}' \\\n+  \"https://$BOMI_DOMAIN/operator-console/\")\"\n+[[ \"$operator_console_status\" == 401 ]] \\\n+  || deploy_fail \"Operator Console must reject unauthenticated requests (HTTP $operator_console_status)\"\n deploy_log \"Backend deployment completed successfully: $GIT_SHA\"\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-backend.sh",
+      "old_path": "scripts/deploy/deploy-backend.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -102,6 +102,7 @@ initialize_deploy() {\n   require_absolute_path JENKINS_HOME_DIR\n   require_absolute_path CERTBOT_CONF_DIR\n   require_absolute_path CERTBOT_WEBROOT_DIR\n+  require_absolute_path NGINX_OPERATOR_CONSOLE_HTPASSWD_FILE\n   # 가디언웹 채널 단기 접근 제어용 htpasswd 파일 (S15P11E102-310) — 2026-08-05\n   # 임시 보류. compose.prod.yml 의 바인드 마운트 자체를 주석 처리했으므로 여기서\n   # 검증할 대상이 없다. 되살리는 절차는 infra/README.md, compose.prod.yml 참고.\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-common.sh",
+      "old_path": "scripts/deploy/deploy-common.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100755",
+      "b_mode": "100755",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -95,5 +95,9 @@ curl --fail --silent --show-error --retry 5 --retry-delay 2 \\\n   \"https://$BOMI_DOMAIN/\" >/dev/null\n curl --fail --silent --show-error --retry 5 --retry-delay 2 \\\n   \"https://$BOMI_DOMAIN/api/health\" >/dev/null\n+operator_console_status=\"$(curl --silent --output /dev/null --write-out '%{http_code}' \\\n+  \"https://$BOMI_DOMAIN/operator-console/\")\"\n+[[ \"$operator_console_status\" == 401 ]] \\\n+  || fail \"Operator Console must reject unauthenticated requests (HTTP $operator_console_status)\"\n \n log \"Deployment completed successfully for Git commit $GIT_SHA\"\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "scripts/deploy/deploy-production.sh",
+      "old_path": "scripts/deploy/deploy-production.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "c77633053be6238f50b59f6feceb97a514941066",
+  "id": 2146150,
+  "merge_request_id": 927840,
+  "patch_id_sha": "3f5b4d9b0acd4c0961acdbd0fec3b8259d76dc19",
+  "real_size": "9",
+  "start_commit_sha": "96d356369c1e6a3538997d741b38084c5241d490",
+  "state": "collected"
+}

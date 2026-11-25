@@ -1,0 +1,1454 @@
+[
+  {
+    "id": "2c0f67053225c93bab2efb77d7e12c9cfc21f1e2",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "requested review from @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T10:04:38.362+09:00",
+        "id": 2688867,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T10:04:38.366+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "b2766ea39abe526f1005b0bd105c74b7c7225cb5",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "assigned to @sherry107",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T10:04:38.382+09:00",
+        "id": 2688868,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T10:04:38.391+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "1f67849d76d42479a38d1139951808b016d0a209",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "참고로 현재 원격서버 통해 접근하고 계시는 데이터베이스는 변경될 예정입니다. \n\n형식은 테이블에서 md파일로 변경될 가능성은 높으며\n\npostgre가 아닌 새로운 벡터 db가 될 가능성은 존재합니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T10:22:30.622+09:00",
+        "id": 2689000,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "f41416f14dfcf93cc7b12cfe337500bfcb30c3ca_5_4",
+              "new_line": 4,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "f41416f14dfcf93cc7b12cfe337500bfcb30c3ca_5_4",
+              "new_line": 4,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 4,
+          "new_path": "robot/ai_chat/src/db/medical_repository.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/db/medical_repository.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:08:07.867+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:08:07.867+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "참고하겠습니다",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T11:07:48.702+09:00",
+        "id": 2689496,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "f41416f14dfcf93cc7b12cfe337500bfcb30c3ca_5_4",
+              "new_line": 4,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "f41416f14dfcf93cc7b12cfe337500bfcb30c3ca_5_4",
+              "new_line": 4,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 4,
+          "new_path": "robot/ai_chat/src/db/medical_repository.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/db/medical_repository.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:08:07.867+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:08:07.867+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "0e3e58f895f4acd69043c5110b989db776f6ad6c",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "현재 정확한 발음일때는 원하는 결과가 나오므로 좋습니다.\n\n다만 노인분들의 부정확한 발음에 대한 대응 또한 필요할 것 같습니다. 제 의견은 개별적으로 의도적인 부정확한 발음에 대한 매칭 사전 테이블을 따로 만드는 것입니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T10:22:30.736+09:00",
+        "id": 2689001,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "f41416f14dfcf93cc7b12cfe337500bfcb30c3ca_23_133",
+              "new_line": 133,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "f41416f14dfcf93cc7b12cfe337500bfcb30c3ca_23_133",
+              "new_line": 133,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 133,
+          "new_path": "robot/ai_chat/src/db/medical_repository.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/db/medical_repository.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:07:48.940+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:07:48.940+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "고려해보겠습니다. 다만, 의도적인 부정확한 발음에 대한 매칭 사전 테이블을 만들었을 시, 그 테이블로 인해 정확한 단어가 다른 단어로 오인될 가능성도 함께 고려해야할 것 같습니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T11:07:48.877+09:00",
+        "id": 2689497,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "f41416f14dfcf93cc7b12cfe337500bfcb30c3ca_23_133",
+              "new_line": 133,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "f41416f14dfcf93cc7b12cfe337500bfcb30c3ca_23_133",
+              "new_line": 133,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 133,
+          "new_path": "robot/ai_chat/src/db/medical_repository.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/db/medical_repository.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:07:48.940+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:09:22.418+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "3d0d79d88f85eb7b4c74f2d1577506b4e50cbbd6",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "동의하며 실제 피해로 이어질 수 있는 정보는 또 어떤것들이 있는지 고민하겠습니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T10:22:30.897+09:00",
+        "id": 2689002,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_50_81",
+              "new_line": 81,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_50_81",
+              "new_line": 81,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 81,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:07:49.041+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:07:49.041+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "넵 감사합니다",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T11:07:48.973+09:00",
+        "id": 2689498,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_50_81",
+              "new_line": 81,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_50_81",
+              "new_line": 81,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 81,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:07:49.041+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:07:49.041+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "e491294cf9b9ce3e280f5bd1d6e96faeb8f9b475",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "gemini 선택 배경이 궁금합니다. 토큰이 작나요? 또는 다른 이유가 있으신가요?\n\n현재는 모델이 작아서 gpt계열이나 gemini계열이나 어느쪽이던 성능이 만족스럽지 못하겠지만 시연 때에는 어떤것을 호출하실 생각이신지 의견 여쭙습니다.\n\n근거는 부족하나 경험상 자연스러운것은 chatgpt쪽이라는 의견도 덧붙여 남깁니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T10:22:31.012+09:00",
+        "id": 2689003,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_109",
+              "new_line": 109,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_109",
+              "new_line": 109,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 109,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": false,
+        "resolved_at": null,
+        "resolved_by": null,
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:13:14.771+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "gemini 선정 배경은 1토큰으로 주어지는 gms 모델 중 가장 성능이 좋을 것 같다고 판단되었기 때문입니다.\n\nchatgpt를 사용하게 된다면 모델을 불러오기 위한 url 수정이 꼭 필요해서, 아마 성능이 더 높은 gemini 모델로 변경하는 것보다 수정범위가 더 클 것이라고 생각합니다.\n\n그래서 현재는 성능이 더 좋은 gemini 모델로 변경하여 시연할 것이라고 염두에 두고 있습니다. \n\n그렇지만 chatgpt 모델과 gemini 모델을 비교했을 때, chatgpt 모델 성능이 더 좋을 시 chatgpt로 수정할 의향은 충분히 있습니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T11:07:49.078+09:00",
+        "id": 2689499,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_109",
+              "new_line": 109,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_109",
+              "new_line": 109,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 109,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": false,
+        "resolved_at": null,
+        "resolved_by": null,
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:13:14.771+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "수정범위보다 높은 시연 수준을 목표로 해주시길 부탁드립니다. 감사합니다",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T11:13:14.607+09:00",
+        "id": 2689566,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_109",
+              "new_line": 109,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_109",
+              "new_line": 109,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 109,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": false,
+        "resolved_at": null,
+        "resolved_by": null,
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:13:14.771+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": false
+  },
+  {
+    "id": "a27c2c29cc6fa6b8ca073fd8c22438194c602c60",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "이러한 답변은 최소한이 되어야하며 소위말해 ㅇㅇ같이말해도 찰떡같이 알아듣는 bomi 가 될 수 있도록 이부분 로직 개선에 대해 고민을 부탁드리고 싶습니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T10:22:31.110+09:00",
+        "id": 2689004,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_164",
+              "new_line": 164,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_164",
+              "new_line": 164,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 164,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:07:49.264+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:07:49.264+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "저도 발음이 조금씩 다르게 인식될 때에 문맥을 통해 자연스럽게 알맞은 단어로 변경하여 이해할 수 있는 방법에 대해 고민 중입니다.\n\n고민해본 후에 생각한 것들에 대해 이야기 나누도록 하겠습니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T11:07:49.192+09:00",
+        "id": 2689500,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_164",
+              "new_line": 164,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_164",
+              "new_line": 164,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 164,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:07:49.264+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:13:37.012+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "c982d7686f870009eb46c8ebeb75171d871aa2e1",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "<sup>👍</sup>",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T10:22:31.200+09:00",
+        "id": 2689005,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_236",
+              "new_line": 236,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_236",
+              "new_line": 236,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 236,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:11:15.397+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:11:15.397+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "굳",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T11:11:15.239+09:00",
+        "id": 2689542,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_236",
+              "new_line": 236,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_71_236",
+              "new_line": 236,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 236,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:11:15.397+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:13:43.092+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "f861e2fa8cc8626379ba36539385fed5308e58fc",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "자모유사도 보정에 대해 조사한내용이 혹시 있으시다면 notion에 길지않게 공유부탁드려도 될까요? 원리나 정확도 등...",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T10:22:31.294+09:00",
+        "id": 2689006,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_85_280",
+              "new_line": 280,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_85_280",
+              "new_line": 280,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 280,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:08:29.831+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:08:29.831+09:00"
+      },
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "자료 \\>\\> 차서영 자료 \\>\\> pg_trgm과 자모 유사도 페이지 참고해주시면 되겠습니다",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-29T11:07:48.370+09:00",
+        "id": 2689494,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80",
+          "head_sha": "1c58e8e491f4520d5f1a20f57cedfbb9e803748c",
+          "line_range": {
+            "end": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_85_280",
+              "new_line": 280,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "6b8a3b3a1302a43f8976317987c03883c2654dce_85_280",
+              "new_line": 280,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 280,
+          "new_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "old_line": null,
+          "old_path": "robot/ai_chat/src/llm/medical_flow.py",
+          "position_type": "text",
+          "start_sha": "ea0a1abb242f7a1f1bd41b0981ee40b14861ff80"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:08:29.831+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-29T11:13:55.067+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "999955cc60ad2c436e427c503389e0dac95e4f43",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "left review comments",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T10:22:31.520+09:00",
+        "id": 2689007,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T10:22:31.523+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "d0618e9544efb9ee9e70ac6ddc55a933c538b3dd",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "확인했습니다!",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T11:07:48.628+09:00",
+        "id": 2689495,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-29T11:09:00.733+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "system": false,
+        "type": "DiscussionNote",
+        "updated_at": "2026-07-29T11:09:00.733+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "b1fb163c63f5844731d859843aef81a0d97278a9",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T11:07:49.421+09:00",
+        "id": 2689501,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T11:07:49.441+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ca81fede6e7f65fd1838cd4f2e4c28f754c8e604",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "unapproved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T11:07:52.061+09:00",
+        "id": 2689503,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T11:07:52.064+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "62e84c7957fb32574db23323ec90c40fc80ab7ca",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "resolved all threads",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T11:11:15.463+09:00",
+        "id": 2689543,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T11:11:15.466+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "823a85dad0cf46e1e1c7d19d26d79daaaf8dc0d1",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "left review comments",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T11:11:15.591+09:00",
+        "id": 2689545,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T11:11:15.593+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "940f4254ec2ddde85efc4dc9cd2e4e5fb92b75e2",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+          "id": 30829,
+          "locked": false,
+          "name": "차서영",
+          "public_email": null,
+          "state": "active",
+          "username": "sherry107",
+          "web_url": "https://lab.ssafy.com/sherry107"
+        },
+        "body": "mentioned in commit 00c52ea8cc85c3626f9f002c1d05488dc71f954e",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T11:11:43.295+09:00",
+        "id": 2689549,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T11:11:43.300+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f4458ada9e41024f9fb1f6866f57d00858497cd9",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "left review comments",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T11:13:14.852+09:00",
+        "id": 2689567,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T11:13:14.854+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "2bd6d473f6121e0745a942fdab69f621d66a3294",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "left review comments",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T11:18:11.706+09:00",
+        "id": 2689613,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T11:18:11.708+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "dc83d703e9ecc1009d7cca638e69c97f5d3abe2b",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "left review comments",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-29T11:18:22.697+09:00",
+        "id": 2689614,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 911360,
+        "noteable_iid": 87,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-29T11:18:22.699+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

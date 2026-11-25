@@ -1,0 +1,632 @@
+[
+  {
+    "id": "06a4559af40dff9ab207d01dc190fa058a1ecf58",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "requested review from @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-03T23:13:10.439+09:00",
+        "id": 2716589,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-03T23:13:10.444+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "cd197b1ccd4326eb828d0b95d77b87d11064fbd0",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "assigned to @gcodms56",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-03T23:13:10.463+09:00",
+        "id": 2716590,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-03T23:13:10.471+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "03675dfe50082ecb6dd82af9c93551be0a155e9a",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 1 commit\n\n<ul><li>0515135b - [IoT] test: MQTT 게이트웨이 설정 검사 및 Smoke Test 추가</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/163/diffs?diff_id=2123942&start_sha=dab1bd8dde16c9749ff47baf649d4573f00674e3)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-03T23:17:07.156+09:00",
+        "id": 2716600,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-03T23:17:07.160+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ef24a2bd1964a70f0038e50ec751db7175003470",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "changed the description",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-03T23:18:29.593+09:00",
+        "id": 2716602,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-03T23:18:29.597+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "04775916e4b74dee98bab5d4e01d4366168e3de0",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 1 commit\n\n<ul><li>c193c6ef - [IoT] fix: 문 PIR 이벤트 타입을 백엔드 계약에 맞게 수정</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/163/diffs?diff_id=2125521&start_sha=0515135b292e7db94e913026bf232113d77daad3)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:29:16.161+09:00",
+        "id": 2718471,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:29:16.166+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "f64152ac5f6ee9545646151256590ec1cee973ed",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "통신 완료됨을 확인했습니다.",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:44:43.217+09:00",
+        "id": 2718551,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-08-04T11:44:43.217+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "326b5c39b8a6876791ef2c00521387e7f3d9b3d0",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "marked the checklist item **Raspberry Pi에서 Docker Compose 빌드 및 실행** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:44:43.863+09:00",
+        "id": 2718552,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:44:43.868+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "8db34d8554d8e57824b908f5195c0fd5085009f4",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "marked the checklist item **Sonoff ZBDongle\\-P 장치 인식** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:44:44.973+09:00",
+        "id": 2718553,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:44:44.978+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "db0a729cc57fd8dd0f7a6ab8158beb9e0751fe46",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "marked the checklist item **bomi\\-iot\\-gateway 실제 계정 인증** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:44:45.949+09:00",
+        "id": 2718554,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:44:45.953+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "46a6c3f585386120cf33da09cda12bd421ef26d9",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "marked the checklist item **가짜 MQTT 메시지의 EC2 전달 확인** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:44:47.195+09:00",
+        "id": 2718555,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:44:47.198+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "15660e948255b7a62c38bc4d28cd40db8ed664ad",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "marked the checklist item **실제 도어/PIR 센서 E2E 테스트** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:44:48.039+09:00",
+        "id": 2718556,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:44:48.043+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "547a9de249a040265eaa6ad77235aa4170071710",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "marked the checklist item **Backend 이벤트 수신 확인** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:44:48.822+09:00",
+        "id": 2718557,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:44:48.826+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "35808372d465b6102f5ed871558ced1c79de110b",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "deleted the `robot/feat/S15P11E102-279-iot-raspberry-pi-zigbee2mqtt` branch. This merge request now targets the `robot-develop` branch",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:46:58.905+09:00",
+        "id": 2718571,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:46:58.909+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "4429859802023e1c8cb2931c2dd590d24639870b",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "marked this merge request as **ready**",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:47:23.251+09:00",
+        "id": 2718572,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:47:23.255+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "6f2f9616703b075c2c9318465d09bbd0fe47acfa",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "marked this merge request as **draft**",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:47:46.992+09:00",
+        "id": 2718574,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:47:46.996+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "142d57f399275b076414685b8e29fb4edc02c61e",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "marked this merge request as **ready**",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:47:51.300+09:00",
+        "id": 2718575,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:47:51.303+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "6eb6d144b15bb1d27fad663e5f399b6139610624",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 5 commits\n\n<ul><li>c193c6ef...403fd9b9 - 4 commits from branch <code>robot-develop</code></li><li>bd7f865e - Merge branch &#39;robot-develop&#39; into &#39;robot/feat/S15P11E102-284-iot-raspberry-pi-ec2-mqtt-broker&#39;</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/163/diffs?diff_id=2125642&start_sha=c193c6efca238f44b5c8896f0ccde84655dd9e7c)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:55:50.559+09:00",
+        "id": 2718609,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:55:50.563+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "988a479d09a4bd72d740f2eec87ec12d181ea7a1",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "mentioned in commit f6a9d103369c7f6a320f7cbf77ff0a950b850ef5",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T11:57:56.119+09:00",
+        "id": 2718618,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 920106,
+        "noteable_iid": 163,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T11:57:56.123+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

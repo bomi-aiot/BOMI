@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-04T13:42:47.000+09:00",
+    "committed_date": "2026-08-04T13:42:47.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-04T13:42:47.000+09:00",
+    "extended_trailers": {},
+    "id": "408b9e69e0e730e5d73beacec07010d65e303c7f",
+    "message": "[BE](infra) S15P11E102-307 로봇 채널 인증 필터 — 시크릿 없으면 통과하는 서블릿 필터\n\n지금 /api/v1/robot/**, /api/v1/seniors/** 에는 인증이 전혀 없어 익명 호출자가\n어르신 이름·복약 스케줄·회피 주제(CLAUDE.md §8)를 읽거나 가짜 T1 보호자\n알림(CLAUDE.md §9)을 만들 수 있었다. Spring Security 없이 OncePerRequestFilter\n하나로 X-Robot-Shared-Secret 헤더를 검사하고, bomi.robot-channel.shared-secret\n이 비어 있으면(기본값) 필터가 전부 통과시켜 로컬 개발과 기존 테스트를 지킨다.\n",
+    "parent_ids": [
+      "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427"
+    ],
+    "short_id": "408b9e69",
+    "title": "[BE](infra) S15P11E102-307 로봇 채널 인증 필터 — 시크릿 없으면 통과하는 서블릿 필터",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/408b9e69e0e730e5d73beacec07010d65e303c7f"
+  }
+]

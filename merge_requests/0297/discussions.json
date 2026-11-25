@@ -1,0 +1,72 @@
+[
+  {
+    "id": "828f35a0342014fda833a30b82a06594df5f7bbb",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "added 1 commit\n\n<ul><li>f05af51a - feat(AI+BE): 시연 시 독립 온습도 시나리오를 차단하고 귀가 후속 대화로 연계</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/297/diffs?diff_id=2146376&start_sha=4d10fac6a7541e0e93d904c6cf44b70acb08bd1c)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-09T17:15:33.421+09:00",
+        "id": 2742402,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 927921,
+        "noteable_iid": 297,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-09T17:15:33.425+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "39f16f738d1943d684386ac52a03e407614a0368",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+          "id": 30876,
+          "locked": false,
+          "name": "조은채",
+          "public_email": null,
+          "state": "active",
+          "username": "gcodms56",
+          "web_url": "https://lab.ssafy.com/gcodms56"
+        },
+        "body": "mentioned in commit 189c1fdfb19f15fafe7a689c92c807854689f892",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-09T17:24:15.418+09:00",
+        "id": 2742429,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 927921,
+        "noteable_iid": 297,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-09T17:24:15.423+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

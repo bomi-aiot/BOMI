@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "8",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-09T15:06:20.527+09:00",
+  "description": "<!--MR 제목 형식: [작업분야](구체적인 작업분야) Jira번호 작업 요약\n\n- [작업분야]는 필수입니다.\n- (구체적인 작업분야)는 선택 사항이며, 필요하지 않으면 생략합니다.\n\n예시:\n[ROBOT](ROS 2) S15P11E102-42 키보드 기반 로봇 원격 제어 구현\n[ROBOT] S15P11E102-42 키보드 기반 로봇 원격 제어 구현-->\n\n:pushpin: 작업 내용 — 복귀 NAVIGATE(DEFAULT) 가 매번 실패해 시나리오가 FAILED 로 끝나고 로봇이 SAFE_STOP 으로 잠기던 문제입니다. MQTT 배선은 정상이었고(복귀 명령은 매번 발행됨) 원인은 주행 쪽 네 겹이었습니다 — 탈출 수단 부재(BackUp 제외), 0.3초 만에 포기(failure_tolerance), CPU 포화로 Nav2 데드라인 미스, torch 로딩 실패로 인한 추종 누락.\n\n:mag: 주요 변경 사항 — BT 에 BackUp 추가 / failure_tolerance 0.3→2.0 / ai_vision 코어 고정 + LD_LIBRARY_PATH / 준비 확인이 inactive 를 통과시키던 버그 수정.\n\n:test_tube: 테스트 내용 — 실기 DB 종결 상태 기준 현관 4회·온습도 1회·보미야 1회 COMPLETED. 게이트는 ruff 2 errors / pytest 5 failed, 868 passed 인데, 기준점 90d39de2 에서도 5 failed, 867 passed 로 실패 항목이 동일해 새로 깨뜨린 것이 없음을 A/B 로 확인했습니다.\n\n:camera: 스크린샷 — 화면 변경 없음.\n\n:white_check_mark: 리뷰 요청 사항 — BackUp 도입 안전성 판단, failure_tolerance 값, 코어 고정을 스크립트에 둔 위치.\n\n:pencil: 참고 사항 — 근본 원인(AMCL recovery_alpha 가 0.0 이라 위치추정이 어긋나면 복구 불가)은 남아 있고 별도 티켓이 필요합니다. 이번 변경은 그 상황을 견디게 만든 것입니다. 추종을 짧게 유지하는 대본 제약도 함께 적었습니다.\n\n<!--추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.-->\n\nCloses S15P11E102-384",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "90d39de26a2d4cf5ce759c3568ebd22771d668c7",
+    "head_sha": "2519644888a0a194e2bdd1a03e428ac84aa27cc8",
+    "start_sha": "68c110c92725ee95618fb76d0648429a02357eb7"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 927816,
+  "iid": 292,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "96d356369c1e6a3538997d741b38084c5241d490",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-09T15:06:28.261+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-09T15:06:21.875+09:00",
+  "project_id": 1373900,
+  "reference": "!292",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!292",
+    "relative": "!292",
+    "short": "!292"
+  },
+  "reviewers": [],
+  "sha": "2519644888a0a194e2bdd1a03e428ac84aa27cc8",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-384-homecoming-return-to-charging",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "f26558e22577b08c0b59dd00bbcbff1714acb17b",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT] S15P11E102-384 귀가 시나리오 복귀 주행 실패 수정 — BackUp 복구·CPU 분리·준비 확인",
+  "updated_at": "2026-08-09T15:06:28.448+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/292",
+  "work_in_progress": false
+}

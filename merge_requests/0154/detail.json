@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "58",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-03T10:46:47.490+09:00",
+  "description": "## **📌 작업 내용**\n\n`be-develop`을 `be-main`으로 올려 운영에 배포합니다. **이 머지가 Jenkins 배포를 트리거합니다**(`ci/Jenkinsfile.backend` → `stage('Checkout be-main')`).\n\n들어가는 티켓:\n\n| **티켓** | **내용** |\n|--------|--------|\n| S15P11E102-229 | 어르신 프로필 조회 API |\n| S15P11E102-231 | API 문서 진입점 통합 (`/docs`) |\n| S15P11E102-218 | **Qdrant 벡터 스토어 + 임베딩 파이프라인** |\n| S15P11E102-218 후속 | 임베딩 스위치 환경변수 전달 누락 수정 |\n\n## **🔍 주요 변경 사항**\n\n**새 컨테이너 하나가 뜁니다** — `qdrant/qdrant:v1.18.3`. `backend-net`(internal) 전용이고 호스트 포트를 열지 않습니다. `deploy-backend.sh`의 `compose up -d backend`가 `depends_on`으로 함께 기동시킵니다.\n\n| **파일** | **영향** |\n|--------|--------|\n| `infra/compose.prod.yml` | qdrant 서비스 추가, backend에 환경변수 8개 전달 |\n| `scripts/deploy/deploy-backend.sh` | `bomi-qdrant` 건강 확인 추가 |\n| `infra/production.env.example` | 새 변수 6개 |\n| `infra/nginx/conf.d/bomi.conf` | 231의 문서 경로 |\n| `infra/docker/postgres/init/001-enable-vector.sql` | `CREATE EXTENSION` 제거 → 묘비 |\n| `backend/` | 신규 코드 + 테스트 |\n\n**58 files, +5655 / −99.**\n\n## **🧪 테스트 내용**\n\n* **`f812681`에서 `./gradlew test --rerun-tasks` → 240 passed, 0 failed**\n  * `--rerun-tasks`를 쓴 이유: 그냥 돌리면 `BUILD SUCCESSFUL in 1s`가 나옵니다. 통과가 아니라 up-to-date로 건너뛴 것이고, 배포 직전 검증에서 그것을 통과로 읽으면 안 됩니다\n* `git merge --no-commit --no-ff` 시뮬레이션 → **충돌 없음**\n* `docker compose config --quiet` → EC2에서 통과\n* Qdrant 실서버 왕복 7건 (`integrationTest`, EC2 임시 컨테이너 + SSH 터널)\n* Upstage 실 API 왕복 1건 (`billedTest`, 호출 3회)\n\n## **📷 스크린샷**\n\n화면 변경은 231의 `/docs` 진입점입니다. 배포 후 확인:\n\n* `https://<domain>/docs/`\n* `https://<domain>/swagger-ui.html`\n\n## **✅ 리뷰 요청 사항**\n\n**1. 새 마이그레이션은 없습니다 — 앞서 제가 잘못 말했습니다**\n\n이전 MR 본문과 218 Jira 코멘트에 \"230의 V7이 아직 미배포\"라고 적었는데 **틀렸습니다.** 운영 DB를 직접 확인한 결과 V7은 이미 적용돼 있습니다:\n\n`7 | t | 2026-08-02 14:16:23`\n\n230은 이미 `be-main`에 있었습니다. **이번 머지에 스키마 변경은 없습니다.** 마이그레이션 실패로 백엔드가 못 뜨는 위험은 이번엔 없습니다.\n\n**2. 새 컨테이너가 뜨는 것이 이번 배포의 실질적 변화입니다**\n\n`deploy-backend.sh`가 `compose up -d --wait --wait-timeout 120 backend`를 하고, Compose가 `depends_on`을 따라 qdrant를 먼저 띄웁니다. qdrant가 `healthy`가 되지 않으면 **backend도 안 뜹니다**(`condition: service_healthy`).\n\nhealthcheck는 실제 컨테이너에서 exit 0을 확인했습니다. 이 이미지에는 `curl`·`wget`·`nc`가 없고 `/bin/sh`가 dash라서 `bash`의 `/dev/tcp`를 씁니다.\n\n**3. 배포가 실패하면 되돌리는 방법**\n\n`be-main`을 이전 커밋(`0a25510`)으로 되돌리고 재배포하면 됩니다. 스키마 변경이 없으므로 **DB 롤백이 필요 없습니다.**\n\n## **📝 참고 사항**\n\n**배포 직후 확인할 것**\n\n`docker inspect --format='{{.State.Health.Status}}' bomi-qdrantdocker inspect --format='{{.State.Health.Status}}' bomi-backenddocker logs bomi-backend 2>&1 | grep -iE \"embedding|qdrant\"`\n\n기대되는 로그 — **아직 꺼져 있는 것이 정상입니다**:\n\n`no Qdrant host configured  ← 아니어야 합니다. QDRANT_HOST=qdrant 가 넘어갑니다Qdrant connected: qdrant:6334 tls=false dim=4096embedding OFF (no UPSTAGE_API_KEY): semantic search unavailable`\n\n마지막 줄이 정상입니다. 시크릿에 키를 넣기 전이므로 임베딩은 꺼져 있고, 기억 조회는 키워드 × 중요도 × 최근성으로 계속 동작합니다.\n\n**의미 검색을 켜는 것은 별도 단계입니다**\n\n`# ~/bomi/secrets/production.env 에 추가UPSTAGE_API_KEY=<키>QDRANT_DATA_DIR=/home/ubuntu/bomi/data/qdrantQDRANT_API_KEY=<긴 랜덤 토큰>EMBEDDING_ENABLED=trueEMBEDDING_SYNC_ENABLED=false   # ← 시연 전까지 false 유지`\n\n`QDRANT_DATA_DIR`은 `${...:?required}`이므로 **이 배포에 필수입니다.** 없으면 `compose config`가 실패합니다. 나머지는 기본값이 있습니다.\n\n**임베딩 API 잔액이 $10입니다.** `EMBEDDING_SYNC_ENABLED=true`로 두면 5분마다 최대 30건씩 과금됩니다. 시연까지 아껴야 하므로 false를 유지하십시오.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "df9a4e5cf06242671249c73f0041095da0636c5f",
+    "head_sha": "f8126812ac0f065004f9283bec7920e42f072245",
+    "start_sha": "0a2551076cfd6fc432c1406c47cd5ad0f3be42b4"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 918579,
+  "iid": 154,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "2ef95c2f5ae89f1972e5a640c743d0497fcef6e4",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-03T10:48:55.174+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-03T10:46:50.978+09:00",
+  "project_id": 1373900,
+  "reference": "!154",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!154",
+    "relative": "!154",
+    "short": "!154"
+  },
+  "reviewers": [],
+  "sha": "f8126812ac0f065004f9283bec7920e42f072245",
+  "should_remove_source_branch": null,
+  "source_branch": "be-develop",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "subscribed": true,
+  "target_branch": "be-main",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](infra) be-develop → be-main — Qdrant 벡터 스토어 배포",
+  "updated_at": "2026-08-03T10:48:55.143+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/154",
+  "work_in_progress": false
+}

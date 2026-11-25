@@ -1,0 +1,72 @@
+[
+  {
+    "id": "5bc9d6386aa5e7269bc2f5c140f027402be39550",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 7 commits\n\n<ul><li>5809f61b...157a7112 - 6 commits from branch <code>ai-develop</code></li><li>79c487b1 - [AI](infra) S15P11E102-294 CI 파이프라인이 존재하지 않는 경로를 정정한다 — robot/ai_chat 을 봐야 검사가 의미 있다</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/203/diffs?diff_id=2130587&start_sha=5809f61bb9f531bfe15ed46941b97eb93a53f6ce)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-05T09:21:00.585+09:00",
+        "id": 2724183,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922275,
+        "noteable_iid": 203,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-05T09:21:00.589+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "fd3d56b5e03a145e27137326c5febd2da0257b17",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-06T04:07:13.940+09:00",
+        "id": 2729909,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 922275,
+        "noteable_iid": 203,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-06T04:07:13.948+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-08-04T15:23:05.000+09:00",
+    "committed_date": "2026-08-04T15:23:05.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-08-04T15:23:05.000+09:00",
+    "extended_trailers": {},
+    "id": "035f71e1d1e0d1bece30b969c1b13cf77285aaf6",
+    "message": "feat(ai) : echo guard 제외 및 보미 발언 시 음소거 기능 추가\n",
+    "parent_ids": [
+      "106b715a2964fa66a29d9aa5f11c7e2778257369"
+    ],
+    "short_id": "035f71e1",
+    "title": "feat(ai) : echo guard 제외 및 보미 발언 시 음소거 기능 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/035f71e1d1e0d1bece30b969c1b13cf77285aaf6"
+  }
+]

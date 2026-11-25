@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "1",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T15:24:32.389+09:00",
+  "description": "## 📌 작업 내용\n\nMR !216(문서 최신화)이 머지된 뒤, 사용자가 젯슨에서 실기 점검을 시작하면서\n`FIELD-TEST-233.md` §0-4 의 예시 INSERT 문을 그대로 실행했다가 즉시 실패했습니다.\n\n```\nERROR: null value in column \"conversation_preferences\" of relation \"app_user\"\n       violates not-null constraint\n```\n\n`ssh bomi`로 EC2 의 `app_user` 실제 스키마(`\\d app_user`)를 다시 확인하고, 그\n결과를 반영한 완전한 INSERT 문으로 교체합니다. 코드 변경은 없습니다.\n\n## 🔍 주요 변경 사항\n\n**§0-4 의 INSERT 문에서 빠져 있던 6개 `NOT NULL` 칼럼을 채웠습니다.**\n\n기존 예시는 동의 4종(`personalization_consent_status` 등)만 채우고 나머지는\n\"확인한 필수 칼럼들\"이라는 주석 자리로 남겨 뒀는데, 실제로는 아래 6개도 기본값\n없는 `NOT NULL` 이었습니다.\n\n| 칼럼 | 넣은 값 | 비고 |\n|---|---|---|\n| `conversation_preferences` | `'{}'::jsonb` | 실패의 직접 원인 |\n| `onboarding_status` | `'NOT_STARTED'` | `OnboardingStatus` enum 값 |\n| `time_zone` | `'Asia/Seoul'` | |\n| `status` | `'ACTIVE'` | `UserStatus` enum 값 |\n| `created_at` / `updated_at` | `now()` | |\n\n새 INSERT 문은 **실제로 EC2 에 실행해서 성공을 확인한 뒤**(`INSERT 0 1`, 되읽어서\n`onboarding_status=NOT_STARTED`, `guardian_sharing_consent_status=GRANTED`,\n`status=ACTIVE` 확인) 문서에 옮겼습니다. `onboarding_status`/`status` 의 유효값\n목록도 함께 적었습니다.\n\n## 🧪 테스트 내용\n\n```\nvenv/Scripts/ruff.exe check src tests                          -> All checks passed!\nvenv/Scripts/pytest.exe -q -m \"not integration and not manual\" -> 633 passed in 17.70s\n```\n\n- [x] lint·테스트 통과 (문서만 바뀌므로 회귀 확인 차원)\n- [x] 새 INSERT 문을 EC2 `bomi-postgres` 에 실제로 실행해 성공 확인\n- [x] 되읽기로 컬럼 값 확인 (`onboarding_status`, `guardian_sharing_consent_status`, `status`)\n\n## 📷 스크린샷\n\n해당 없음 (문서 변경)\n\n## ✅ 리뷰 요청 사항\n\n- `onboarding_status='NOT_STARTED'` 로 두는 것이 맞는지 — 9절(온보딩)을 진행하면서\n  자연스럽게 바뀌는 것을 의도했습니다. 처음부터 `COMPLETED` 로 두는 편이 나은지는\n  판단이 필요합니다.\n- 이 INSERT 문이 스키마 스냅샷이라는 점을 문서에 명시했습니다 — `\\d app_user` 결과가\n  달라지면 그쪽을 따르라고 적었는데, 이 안내가 충분한지\n\n## 📝 참고 사항\n\n**`Closes S15P11E102-233` 을 다시 뺐습니다.** 이 MR 은 §0-4 스텝 하나의 오류만\n고쳤고, 233 의 실기 본검사(0~11절)는 여전히 진행 중입니다.\n\n`ai-develop` 대비 순 변경은 `FIELD-TEST-233.md` 한 파일(+17 −4)뿐입니다 — !216 이\n이미 반영한 다른 변경과 겹치지 않습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "a2b020bac19f1f70ad50dcd924492d75c63b90a2",
+    "head_sha": "0493c05b058593af1dd59fdb333a2d7cfdb3cb31",
+    "start_sha": "a2b020bac19f1f70ad50dcd924492d75c63b90a2"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 923232,
+  "iid": 219,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "79ce1e20fda6ae4ac2728d573f2ac93f83137232",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T15:28:18.230+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T15:24:34.508+09:00",
+  "project_id": 1373900,
+  "reference": "!219",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!219",
+    "relative": "!219",
+    "short": "!219"
+  },
+  "reviewers": [],
+  "sha": "0493c05b058593af1dd59fdb333a2d7cfdb3cb31",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-233-ai-문서정합",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "27266e3522f83094d4429460554bc52dbd0aefbd",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 3,
+    "count": 3
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](docs) S15P11E102-233 0-4 의 INSERT 문을 실제로 검증한 버전으로 교체합니다",
+  "updated_at": "2026-08-06T04:03:13.282+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/219",
+  "work_in_progress": false
+}

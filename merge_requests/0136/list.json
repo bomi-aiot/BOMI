@@ -1,0 +1,122 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-02T16:52:14.715+09:00",
+  "description": "## **작업 내용**\n\n211의 **로봇 몫**입니다. 백엔드가 만든 두 엔드포인트에 로봇을 붙입니다.\n\n| **모듈** | **변경** |\n|--------|--------|\n| `notify/backend_notifier.py` | **신규** — outbox → `/guardian-alerts` |\n| `backend_client/conversation_client.py` | **신규** — 턴 → `/conversation-events` |\n| `graph/build.py` | `memory_write` 가 대화를 적재 |\n| `graph/context.py` | `is_orientation_question` |\n\n---\n\n## **리뷰에서 꼭 봐주실 것**\n\n### **1. 🔴 로봇은 푸시 서버를 모릅니다**\n\n> 자격증명을 로봇에 놓으면 푸시 토큰이 기기마다 내려가고, **로봇 한 대가 털리면 그 토큰도 함께 털립니다.** 어르신 집에 놓인 기기는 서버보다 물리적으로 훨씬 가져가기 쉽습니다.\n\n채널이 웹앱이든 푸시든 SMS든 로봇 코드는 바뀌지 않습니다(CLAUDE.md §24는 채널을 미결로 둡니다).\n\n**동의 판정도 여기서 하지 않습니다.** 어댑터가 판단하면 채널마다 안전 규칙이 갈라지고, 로봇에 없는 데이터(`guardian_sharing_consent_status`)를 로봇이 알아야 합니다.\n\n### **2. 🔴 거절과 실패를 구분합니다**\n\n`동의 없음 → delivered:false      실패가 아님. 큐에서 내려놓는다네트워크 끊김 → NotifyError      재시도한다`\n\n거절을 `NotifyError`로 올리면 **outbox가 영원히 재시도하고, 매 재시도가 배터리를 깎는 라디오 깨우기**입니다. 그리고 그 결정은 재시도로 바뀌지 않습니다.\n\n반대로 네트워크 단절을 조용히 성공 처리하면 **T1 알림이 사라지고, 하필 그 순간이 알림이 가장 중요한 순간**입니다.\n\n**T1이 접수됐지만 아무에게도 못 닿는 경우**(보호자 미연결)는 경고로 남깁니다 — 재시도로 풀리지 않으므로 사람이 봐야 합니다.\n\n응답 본문을 못 읽어도 재전송하지 않습니다. 서버는 201로 접수를 확정했고, 여기서 실패로 처리하면 이미 접수된 알림을 다시 보냅니다.\n\n### **3. 🔴 대화 적재는 실패해도 턴을 막지 않습니다 — 계약 API와 정반대**\n\n`contract_client`(209)는 못 닿으면 예외를 올립니다. 계약이 없는 상태로 민감정보를 물으면 안 되기 때문입니다.\n\n**여기는 반대입니다.** 발화량 지표는 유실돼도 생명에 지장이 없습니다. **기록을 남기지 못했다고 어르신에게 대답을 못 하게 만들면, 통계 때문에 대화를 망치는 것입니다.**\n\n같은 이유로 **outbox에 넣지 않습니다.** outbox는 '잃으면 안 되는 것'을 위한 곳이고, 거기에 통계를 섞으면 T1 알림이 통계 뒤에 줄을 섭니다.\n\n`max_attempts=1`인 것도 같은 판단입니다 — 이 호출은 턴 지연 예산(약 2초) 안에 있고, 통계를 남기려고 어르신을 기다리게 하지 않습니다.\n\n### **4. 어르신 발화를 먼저 올립니다**\n\n서버가 **올라온 순서로 순번을 매깁니다.** 로봇 발화를 먼저 올리면 나중에 대화를 읽을 때 로봇이 먼저 말한 것으로 보입니다.\n\n반응형 턴에는 우선순위를 붙이지 않습니다 — 방금 말을 건 사람에게 대답하는 것은 게이트를 거치지 않으므로, 우선순위를 붙이면 **있지도 않았던 판정을 지어내는 것**입니다(§7).\n\n### **5. 지남력 질문은 로봇이 표시하고 서버가 셉니다**\n\n로봇은 매번 똑같이 따뜻하게 답합니다(**프롬프트는 반복 횟수를 모릅니다**). 서버는 그 반복을 T2 추세로 셉니다. 둘을 분리할 수 있어서 둘 다 가능합니다(§8).\n\n**날씨는 지남력 표지에 넣지 않았습니다.** \"오늘 추워?\"는 지남력 질문이 아니라 그냥 정보 질문이고, 여기서 오탐이 나면 **보호자에게 인지 저하가 진행 중이라고 보고하게 됩니다.**\n\n`null`은 `false`가 아닙니다 — 분류하지 않은 채널의 행을 \"안 물었다\"로 세면 인지 저하가 개선으로 보고됩니다.\n\n---\n\n## **변경 범위**\n\n* 미완료Frontend\n* 미완료Backend\n* 완료Robot\n* 미완료IoT\n* 완료Infra / Docs\n\n## **테스트 내용**\n\n* 완료로컬 실행\n* 완료자동 테스트\n* 미완료수동 시나리오 — 실기 미검증, **실제 백엔드 호출 미검증**\n\n`cd robot/ai_chat && python -m pytest -m \"not integration and not manual\" && python -m ruff check src tests`\n\n**결과: pytest 420 passed(신규 15건), ruff All checks passed.**\n\n고정한 것: 백엔드로 전달 / 네트워크 실패는 재시도 가능 / **거절은 재시도 안 함** / T1 미도달은 경고 / 본문 못 읽어도 재전송 안 함 / outbox가 거절된 알림을 큐에서 내려놓음 / 어르신·로봇 분리 적재 / 어르신이 먼저 / 지남력 플래그 / **날씨는 지남력 아님** / 반응형 턴에 우선순위 없음 / conversation_id 이어짐 / **적재 실패해도 대답함** / 대화 이벤트가 outbox를 거치지 않음.\n\n> **기존 end-to-end 테스트 4건이 실제 HTTP로 나가면서 실패했습니다.** 픽스처가 새 클라이언트를 주입하지 않아서였고 대역을 붙여 해결했습니다. 외부 호출 차단(`conftest.block_external_http`)이 제 역할을 했습니다.\n\n## **관련 이슈**\n\nS15P11E102-211 (AI 몫) / 백엔드 몫은 `S15P11E102-211-be-일일요약-보호자채널` / 후속: **230**(care_record 시각 컬럼)\n\n## **🔴 후속 작업 / 아직 구현하지 않은 부분**\n\n* **실제 호출 미검증.** 백엔드 브랜치가 머지되기 전까지 두 계약이 맞물리는지 확인할 수 없습니다. 대역으로만 확인했습니다\n* **일간 배치를 아무도 스케줄하지 않습니다**(백엔드 쪽). 그 배선 전에 230이 들어가야 합니다\n* **`notify/` 어댑터를 부트스트랩이 아직 연결하지 않습니다.** `outbox_flush`의 기본값이 여전히 `LoggingGuardianNotifier`입니다. `build_scheduler`를 호출하는 배선과 함께 해야 하고, 그건 실기 작업입니다\n* **대화 적재 실패는 재시도하지 않습니다.** 의도된 결정입니다(위 §3). 잃는 것은 그 턴의 발화량 한 건이고, 그러면 T2에서 그날 수치가 하나 적습니다\n* **식사·수분·수면·기분은 여전히 NULL입니다.** 로봇 쪽 데이터 출처가 없습니다 — 식사·수분은 `schedule_tick` 응답에서 나와야 합니다\n\n## **체크리스트**\n\n* 완료민감정보가 포함되지 않았습니다.\n* 완료관련 문서를 갱신했습니다. (`PROGRESS.md` §2.6·211 항목, `VERIFICATION.md`, `READING-ORDER.md`)\n* 완료영향 범위를 확인했습니다. (405 → 420, 회귀 없음)\n* 완료아직 구현되지 않은 부분을 명시했습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 917838,
+  "iid": 136,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "5935459ade7beacbeb733c3168826a09a8657d7a",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-02T16:54:33.360+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-02T16:52:19.070+09:00",
+  "project_id": 1373900,
+  "reference": "!136",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!136",
+    "relative": "!136",
+    "short": "!136"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "97db520cade8e8e42ad98f8dc8b03e7d59f0f0a1",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-211-ai-보호자알림-대화적재",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "34735a8bf8781097754f13ae4447e9cbe3d591d6",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chat) S15P11E102-211 보호자 알림 전달과 대화 이벤트 적재",
+  "updated_at": "2026-08-02T16:54:33.553+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/136",
+  "work_in_progress": false
+}

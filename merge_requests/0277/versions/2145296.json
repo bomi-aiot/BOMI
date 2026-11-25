@@ -1,0 +1,71 @@
+{
+  "base_commit_sha": "aad8331409ab2ee27e54e0f7cb100e0a27295f99",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T22:21:26.000+09:00",
+      "committed_date": "2026-08-08T22:21:26.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T22:21:26.000+09:00",
+      "extended_trailers": {},
+      "id": "ab32f5d87b65c10d870ed46d75709c06cbe2c8e8",
+      "message": "[FE] S15P11E102-380 안전 알림을 보미와 집으로 옮기고 시연 동선 정리\n\n긴급 안전 알림 카드를 보미와 집의 실내 환경 옆에 신설한다. 보미가 통증·자해 신호를 감지해 올린 보호자 알림(care_record GUARDIAN_ALERT)이 여기 뜨며, 1초 폴링으로 몇 초 안에 카드가 붉게 바뀐다. 기존 대시보드의 긴급 배너는 화면 자체를 시연에서 쓰지 않기로 해 옮겨온 것이고, 전화 걸기 버튼은 뺐다.\n\nsafetyAlerts 는 null(조회 실패)과 빈 배열(성공했고 알림 없음)을 구분해 세 상태로 그린다 — 조회 실패를 알림 없음으로 보여주면 보호자가 안심해 버린다.\n\n폴링이 복약 응답과 확인 요청 목록도 갱신하도록 넓힌다. 대시보드 응답 하나가 이미 두 값을 담고 있어 요청 수는 그대로 탭당 1r/s 다. 이게 없으면 어르신이 약을 먹었다고 답해도 화면이 그대로라 조작자가 새로고침을 눌러야 했다.\n\n랜딩과 404 의 진입 경로를 /dashboard 에서 /bomi-home 으로 바꾼다 — 대시보드는 네비에서 뺀 화면이라 착지하면 사이드바에 없는 곳에 놓인다. 병원 일정 등록 결과를 보여줄 /schedules 는 다시 노출한다.\n",
+      "parent_ids": [
+        "b724083a3923331b218be8ad5ecc24cbc0fe51ed"
+      ],
+      "short_id": "ab32f5d8",
+      "title": "[FE] S15P11E102-380 안전 알림을 보미와 집으로 옮기고 시연 동선 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ab32f5d87b65c10d870ed46d75709c06cbe2c8e8"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T20:58:50.000+09:00",
+      "committed_date": "2026-08-08T20:58:50.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T20:58:50.000+09:00",
+      "extended_trailers": {},
+      "id": "b724083a3923331b218be8ad5ecc24cbc0fe51ed",
+      "message": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리\n\n네비게이션을 DEMO_NAV_PATHS 로 걸러 복약 관리·보미와 집·확인할 일 3개만 노출한다. 화면이 9개라 리허설 때 어디를 눌러야 하는지 매번 헤맸고, 시연 중 미완성 화면이 실수로 열릴 여지도 있었다. 라우트는 살려두어 주소창 접근은 유지된다(개발 중 확인용).\n\n복약 카드의 출처/수정 줄을 뺀다 — 값이 비어 의미가 없었다. 삭제로 미사용이 된 formatDate import 와 medicationSourceLabel 상수를 함께 지운다(noUnusedLocals 가 켜져 있어 남기면 tsc --noEmit 에서 빌드가 죽는다).\n",
+      "parent_ids": [
+        "f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+      ],
+      "short_id": "b724083a",
+      "title": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b724083a3923331b218be8ad5ecc24cbc0fe51ed"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T20:36:42.000+09:00",
+      "committed_date": "2026-08-08T20:36:42.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T20:36:42.000+09:00",
+      "extended_trailers": {},
+      "id": "f0aa0f8582524e9d24e571fcdfe0a250599a2987",
+      "message": "...\n",
+      "parent_ids": [
+        "aad8331409ab2ee27e54e0f7cb100e0a27295f99"
+      ],
+      "short_id": "f0aa0f85",
+      "title": "...",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+    }
+  ],
+  "created_at": "2026-08-08T22:22:43.667+09:00",
+  "diffs": [],
+  "head_commit_sha": "ab32f5d87b65c10d870ed46d75709c06cbe2c8e8",
+  "id": 2145296,
+  "merge_request_id": 927512,
+  "patch_id_sha": "4d5a0528efdb201b29e31b8ddca832e263dc1835",
+  "real_size": "13",
+  "start_commit_sha": "d802907202ced3c6b22032257bc2e942b7184972",
+  "state": "without_files"
+}

@@ -1,0 +1,743 @@
+[
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T15:14:12.000+09:00",
+    "committed_date": "2026-08-05T15:14:12.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T15:14:12.000+09:00",
+    "extended_trailers": {},
+    "id": "ffc3573c1f2c81080d3a9deed8699920574da4a1",
+    "message": "Merge branch 'S15P11E102-310-be-가디언인증보류' into 'be-develop'\n\n[BE](infra) S15P11E102-310-be-가디언인증보류\n\nSee merge request s15-webmobile3-sub1/S15P11E102!217",
+    "parent_ids": [
+      "2b4d7170492030adcec48511e3303071fd7ee0af",
+      "6e76d91d6ddbcf9575eb604e00d72edc9c8c6977"
+    ],
+    "short_id": "ffc3573c",
+    "title": "Merge branch 'S15P11E102-310-be-가디언인증보류' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ffc3573c1f2c81080d3a9deed8699920574da4a1"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T15:14:12.000+09:00",
+    "committed_date": "2026-08-05T15:14:12.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T15:14:12.000+09:00",
+    "extended_trailers": {},
+    "id": "6e76d91d6ddbcf9575eb604e00d72edc9c8c6977",
+    "message": "[BE](infra) S15P11E102-310-be-가디언인증보류\n",
+    "parent_ids": [
+      "2b4d7170492030adcec48511e3303071fd7ee0af"
+    ],
+    "short_id": "6e76d91d",
+    "title": "[BE](infra) S15P11E102-310-be-가디언인증보류",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6e76d91d6ddbcf9575eb604e00d72edc9c8c6977"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T14:23:49.000+09:00",
+    "committed_date": "2026-08-05T14:23:49.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T14:23:49.000+09:00",
+    "extended_trailers": {},
+    "id": "2b4d7170492030adcec48511e3303071fd7ee0af",
+    "message": "Merge branch 'be/feat/S15P11E102-332-ai-conversation-scenarios' into 'be-develop'\n\n[BE](docs) S15P11E102-257 컬럼정의서 스냅샷 CSV를 실제 스키마와 맞춘다 — 문지기 티켓의 1단계\n\nSee merge request s15-webmobile3-sub1/S15P11E102!215",
+    "parent_ids": [
+      "856e3cf99b94956ce766caf3ee11d733985acd67",
+      "f7aaf39eb96d859f5799150e4bd06415cefbaa5b"
+    ],
+    "short_id": "2b4d7170",
+    "title": "Merge branch 'be/feat/S15P11E102-332-ai-conversation-scenarios' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2b4d7170492030adcec48511e3303071fd7ee0af"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T14:23:49.000+09:00",
+    "committed_date": "2026-08-05T14:23:49.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T14:23:49.000+09:00",
+    "extended_trailers": {},
+    "id": "f7aaf39eb96d859f5799150e4bd06415cefbaa5b",
+    "message": "[BE](docs) S15P11E102-257 컬럼정의서 스냅샷 CSV를 실제 스키마와 맞춘다 — 문지기 티켓의 1단계\n",
+    "parent_ids": [
+      "856e3cf99b94956ce766caf3ee11d733985acd67"
+    ],
+    "short_id": "f7aaf39e",
+    "title": "[BE](docs) S15P11E102-257 컬럼정의서 스냅샷 CSV를 실제 스키마와 맞춘다 — 문지기 티켓의 1단계",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f7aaf39eb96d859f5799150e4bd06415cefbaa5b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T14:21:09.000+09:00",
+    "committed_date": "2026-08-05T14:21:09.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T14:21:09.000+09:00",
+    "extended_trailers": {},
+    "id": "856e3cf99b94956ce766caf3ee11d733985acd67",
+    "message": "Merge branch 'S15P11E102-253-be-상위동의' into 'be-develop'\n\n[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거\n\nSee merge request s15-webmobile3-sub1/S15P11E102!213",
+    "parent_ids": [
+      "3366d8e525546312a8bf73ca7109c904ef851ced",
+      "776852056cccf540537bd32e4bdb8e2eff8b3e3f"
+    ],
+    "short_id": "856e3cf9",
+    "title": "Merge branch 'S15P11E102-253-be-상위동의' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/856e3cf99b94956ce766caf3ee11d733985acd67"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T14:20:45.000+09:00",
+    "committed_date": "2026-08-05T14:20:45.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T14:20:45.000+09:00",
+    "extended_trailers": {},
+    "id": "3366d8e525546312a8bf73ca7109c904ef851ced",
+    "message": "Merge branch 'S15P11E102-330-be-마이그레이션번호충돌' into 'be-develop'\n\n[BE](schema) S15P11E102-330 V9 중복본을 마저 지운다 — 333 이 V14 를 만들었지만 원본을 남겨 뒀다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!212",
+    "parent_ids": [
+      "7ddf5bd3b9c05825438a075b73a1380d489e1490",
+      "28f74a1eb29e003f52fd38dd536518a96f0a7f0a"
+    ],
+    "short_id": "3366d8e5",
+    "title": "Merge branch 'S15P11E102-330-be-마이그레이션번호충돌' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3366d8e525546312a8bf73ca7109c904ef851ced"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T13:56:35.000+09:00",
+    "committed_date": "2026-08-05T14:09:59.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T14:09:59.000+09:00",
+    "extended_trailers": {},
+    "id": "776852056cccf540537bd32e4bdb8e2eff8b3e3f",
+    "message": "[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거\n\nT3 동의는 두 겹이다. 위(상위 동의)는 \"느낌을 가족과 나눠도 되는 범주인가\"이고,\n아래(개별 동의)는 \"이번 이야기를 전해도 되는가\"이다. 지금까지 로봇은 위쪽을 볼\n방법이 없어서, 이미 \"그런 건 묻지 말라\"고 설정해 둔 어르신에게도 45분 뒤\n\"가족분께 전해도 될까요\"를 던질 수 있었다 — 설정이 있으나 마나였다.\n\nSeniorProfile 에 guardianSharingConsentGranted 를 추가한다. 다른 동의 게이트와\n달리 boolean 을 그대로 노출하는데, 이 값은 걸러낼 내용이 있는 것이 아니라\n\"물어봐도 되는가\"라는 권한 자체이기 때문이다. 판정은 기존 isGranted 를 그대로\n써서, 명시적 GRANTED 만 통과하고 DENIED 와 기본값(NOT_REQUESTED)은 둘 다\n\"동의 아님\"으로 떨어진다.\n",
+    "parent_ids": [
+      "28f74a1eb29e003f52fd38dd536518a96f0a7f0a"
+    ],
+    "short_id": "77685205",
+    "title": "[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/776852056cccf540537bd32e4bdb8e2eff8b3e3f"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T14:09:33.000+09:00",
+    "committed_date": "2026-08-05T14:09:33.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T14:09:33.000+09:00",
+    "extended_trailers": {},
+    "id": "28f74a1eb29e003f52fd38dd536518a96f0a7f0a",
+    "message": "[BE](schema) S15P11E102-330 V9 중복본을 마저 지운다 — 333 이 V14 를 만들었지만 원본을 남겨 뒀다\n\nS15P11E102-333 이 V9__add_ai_conversation_runtime.sql 을 V14 로 옮기는 수정을 했지만,\n새 파일을 추가만 하고 원래 V9 파일을 삭제하지 않았다. 그래서 지금도 V9 를 두 파일이\n점유한 상태이고, Flyway 는 여전히 \"Found more than one migration with version 9\" 로\n기동을 거부한다 — be-develop 의 백엔드 테스트가 계속 빨갛다.\n\n내용은 V14 에 그대로(설명 주석까지 붙어) 살아 있으므로, 남은 중복본만 지운다.\nFlywayMigrationValidationTest 의 기대 목록은 333 이 이미 1~14 로 복구해 두었다.\n",
+    "parent_ids": [
+      "7ddf5bd3b9c05825438a075b73a1380d489e1490"
+    ],
+    "short_id": "28f74a1e",
+    "title": "[BE](schema) S15P11E102-330 V9 중복본을 마저 지운다 — 333 이 V14 를 만들었지만 원본을 남겨 뒀다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/28f74a1eb29e003f52fd38dd536518a96f0a7f0a"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T14:00:32.000+09:00",
+    "committed_date": "2026-08-05T14:00:32.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T14:00:32.000+09:00",
+    "extended_trailers": {},
+    "id": "7ddf5bd3b9c05825438a075b73a1380d489e1490",
+    "message": "Merge branch 'S15P11E102-329-be-마이그레이션정합' into 'be-develop'\n\n[BE](infra) S15P11E102-329 Flyway V9 버전 충돌을 고칩니다 — 빈 DB에서 기동 자체가 안 되고 있었습니다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!211",
+    "parent_ids": [
+      "e12af0e8c38eb921476a3353824047a88c6f541d",
+      "8b78ae062bceed57cbff6a7c2a422938f80b1f7f"
+    ],
+    "short_id": "7ddf5bd3",
+    "title": "Merge branch 'S15P11E102-329-be-마이그레이션정합' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7ddf5bd3b9c05825438a075b73a1380d489e1490"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T14:00:31.000+09:00",
+    "committed_date": "2026-08-05T14:00:31.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T14:00:31.000+09:00",
+    "extended_trailers": {},
+    "id": "8b78ae062bceed57cbff6a7c2a422938f80b1f7f",
+    "message": "[BE](infra) S15P11E102-329 Flyway V9 버전 충돌을 고칩니다 — 빈 DB에서 기동 자체가 안 되고 있었습니다\n",
+    "parent_ids": [
+      "e12af0e8c38eb921476a3353824047a88c6f541d"
+    ],
+    "short_id": "8b78ae06",
+    "title": "[BE](infra) S15P11E102-329 Flyway V9 버전 충돌을 고칩니다 — 빈 DB에서 기동 자체가 안 되고 있었습니다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8b78ae062bceed57cbff6a7c2a422938f80b1f7f"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T10:55:17.000+09:00",
+    "committed_date": "2026-08-05T10:55:17.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T10:55:17.000+09:00",
+    "extended_trailers": {},
+    "id": "e12af0e8c38eb921476a3353824047a88c6f541d",
+    "message": "Merge branch 'be/feat/S15P11E102-315-conversation-mqtt' into 'be-develop'\n\n[BE](test) S15P11E102-329\n\nSee merge request s15-webmobile3-sub1/S15P11E102!207",
+    "parent_ids": [
+      "8cc7f972b638d9932ed8125f8d884c419b475e6e",
+      "bb3dfd1b18984f2fccb49c6856eb036d30c6489f"
+    ],
+    "short_id": "e12af0e8",
+    "title": "Merge branch 'be/feat/S15P11E102-315-conversation-mqtt' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e12af0e8c38eb921476a3353824047a88c6f541d"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T10:55:17.000+09:00",
+    "committed_date": "2026-08-05T10:55:17.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T10:55:17.000+09:00",
+    "extended_trailers": {},
+    "id": "bb3dfd1b18984f2fccb49c6856eb036d30c6489f",
+    "message": "[BE](test) S15P11E102-329\n",
+    "parent_ids": [
+      "8cc7f972b638d9932ed8125f8d884c419b475e6e"
+    ],
+    "short_id": "bb3dfd1b",
+    "title": "[BE](test) S15P11E102-329",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bb3dfd1b18984f2fccb49c6856eb036d30c6489f"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T10:19:27.000+09:00",
+    "committed_date": "2026-08-05T10:19:27.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T10:19:27.000+09:00",
+    "extended_trailers": {},
+    "id": "8cc7f972b638d9932ed8125f8d884c419b475e6e",
+    "message": "Merge branch 'S15P11E102-255-be-위험도분류' into 'be-develop'\n\n[BE](fact) S15P11E102-255 위험도 분류·동의·회피 필터링을 사실 추출 입구에 붙인다 — 안전한 것만 곧장 반영한다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!205",
+    "parent_ids": [
+      "8983399bc23d228b1045a85a0edfb09bdac92023",
+      "f6b56d4dbec14e077deee992ff7eb7f9f2574676"
+    ],
+    "short_id": "8cc7f972",
+    "title": "Merge branch 'S15P11E102-255-be-위험도분류' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8cc7f972b638d9932ed8125f8d884c419b475e6e"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T10:13:09.000+09:00",
+    "committed_date": "2026-08-05T10:13:09.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T10:13:09.000+09:00",
+    "extended_trailers": {},
+    "id": "f6b56d4dbec14e077deee992ff7eb7f9f2574676",
+    "message": "[BE](fact) S15P11E102-255 위험도 분류·동의·회피 필터링을 사실 추출 입구에 붙인다 — 안전한 것만 곧장 반영한다\n\nMEMORY 도메인 사실은 곧장 PRIVATE memory 로 실체화하고, CARE_RECORD 의 건강·복약류(또는\n낯선 factType)는 확인 대기로 남긴다. 개인화/건강/일정 동의, known_person 회피 대상,\n하루 상한을 입구에서 확인하고, 재시도로 인한 중복 제출은 idempotent 하게 처리한다.\nV13 부분 유니크 인덱스로 DB 레벨 dedup 을 함께 건다.\n",
+    "parent_ids": [
+      "8983399bc23d228b1045a85a0edfb09bdac92023"
+    ],
+    "short_id": "f6b56d4d",
+    "title": "[BE](fact) S15P11E102-255 위험도 분류·동의·회피 필터링을 사실 추출 입구에 붙인다 — 안전한 것만 곧장 반영한다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f6b56d4dbec14e077deee992ff7eb7f9f2574676"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T09:08:26.000+09:00",
+    "committed_date": "2026-08-05T09:08:26.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T09:08:26.000+09:00",
+    "extended_trailers": {},
+    "id": "8983399bc23d228b1045a85a0edfb09bdac92023",
+    "message": "Merge branch 'S15P11E102-254-be-대화요약생성' into 'be-develop'\n\n[BE](llm) S15P11E102-254 대화 요약을 생성해 다음 대화에 싣는다 — 대화 경계 판정과 Gemini 요약기\n\nSee merge request s15-webmobile3-sub1/S15P11E102!199",
+    "parent_ids": [
+      "77dfb1096be0bf40467d4151c30845d9d44e707e",
+      "bb78be8d93de7a048f27d3230690a6019423cf0f"
+    ],
+    "short_id": "8983399b",
+    "title": "Merge branch 'S15P11E102-254-be-대화요약생성' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8983399bc23d228b1045a85a0edfb09bdac92023"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T09:08:11.000+09:00",
+    "committed_date": "2026-08-05T09:08:11.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T09:08:11.000+09:00",
+    "extended_trailers": {},
+    "id": "77dfb1096be0bf40467d4151c30845d9d44e707e",
+    "message": "Merge branch 'S15P11E102-255-be-사실추출수집' into 'be-develop'\n\n[BE](api) S15P11E102-255 대화에서 나온 사실을 받는 입구를 연다 — fact-candidates 엔드포인트\n\nSee merge request s15-webmobile3-sub1/S15P11E102!198",
+    "parent_ids": [
+      "23409ef12bcdf184ba7a10ca7853cee427d97ea1",
+      "94ccb88058ad40bb26c8abaa05b0805aa9924c6a"
+    ],
+    "short_id": "77dfb109",
+    "title": "Merge branch 'S15P11E102-255-be-사실추출수집' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/77dfb1096be0bf40467d4151c30845d9d44e707e"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T09:07:41.000+09:00",
+    "committed_date": "2026-08-05T09:07:41.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T09:07:41.000+09:00",
+    "extended_trailers": {},
+    "id": "23409ef12bcdf184ba7a10ca7853cee427d97ea1",
+    "message": "Merge branch 'S15P11E102-262-be-회상씨앗' into 'be-develop'\n\n[BE](rag) S15P11E102-262 회상 대화의 재료를 심는다 — 반복 사용 감점과 보호자 노출 차단을 함께 고친다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!197",
+    "parent_ids": [
+      "6729d6bb7cca30eb805664be72899507733ec746",
+      "c0153e63626732e32c8ef258cf29b9780f3b58a9"
+    ],
+    "short_id": "23409ef1",
+    "title": "Merge branch 'S15P11E102-262-be-회상씨앗' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/23409ef12bcdf184ba7a10ca7853cee427d97ea1"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T09:07:34.000+09:00",
+    "committed_date": "2026-08-05T09:07:34.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T09:07:34.000+09:00",
+    "extended_trailers": {},
+    "id": "6729d6bb7cca30eb805664be72899507733ec746",
+    "message": "Merge branch 'S15P11E102-258-be-온보딩반영' into 'be-develop'\n\n[BE](fact) S15P11E102-258 온보딩·재질의 확정 답변을 실제로 저장한다 — 세 경로를 FactMaterializer로 통일한다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!196",
+    "parent_ids": [
+      "34721888ec12bc323a06e0e87cc7a9e94a60d222",
+      "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9"
+    ],
+    "short_id": "6729d6bb",
+    "title": "Merge branch 'S15P11E102-258-be-온보딩반영' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6729d6bb7cca30eb805664be72899507733ec746"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T09:07:16.000+09:00",
+    "committed_date": "2026-08-05T09:07:16.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T09:07:16.000+09:00",
+    "extended_trailers": {},
+    "id": "34721888ec12bc323a06e0e87cc7a9e94a60d222",
+    "message": "Merge branch 'S15P11E102-261-be-개인화값' into 'be-develop'\n\n[BE](schema) S15P11E102-261 개인화 값 네 가지를 어르신별로 저장한다 — 기상·취침·통증부위·단골병원\n\nSee merge request s15-webmobile3-sub1/S15P11E102!195",
+    "parent_ids": [
+      "797262748a772104e67ed6059197f5b197a72881",
+      "2ed15ff096077fd0c50f23201dda0623a8577549"
+    ],
+    "short_id": "34721888",
+    "title": "Merge branch 'S15P11E102-261-be-개인화값' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/34721888ec12bc323a06e0e87cc7a9e94a60d222"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T09:07:06.000+09:00",
+    "committed_date": "2026-08-05T09:07:06.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T09:07:06.000+09:00",
+    "extended_trailers": {},
+    "id": "797262748a772104e67ed6059197f5b197a72881",
+    "message": "Merge branch 'S15P11E102-260-be-사람명부' into 'be-develop'\n\n[BE](schema) S15P11E102-260 사람 명부로 회피 대상 화제를 판정한다 — known_person 우선, jsonb는 안전망\n\nSee merge request s15-webmobile3-sub1/S15P11E102!194",
+    "parent_ids": [
+      "e615761c8b1eb2532be9937a2c6de0296fe32087",
+      "866199727444865f025b4a4b3380c35fc442fd12"
+    ],
+    "short_id": "79726274",
+    "title": "Merge branch 'S15P11E102-260-be-사람명부' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/797262748a772104e67ed6059197f5b197a72881"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T09:07:00.000+09:00",
+    "committed_date": "2026-08-05T09:07:00.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T09:07:00.000+09:00",
+    "extended_trailers": {},
+    "id": "e615761c8b1eb2532be9937a2c6de0296fe32087",
+    "message": "Merge branch 'S15P11E102-259-be-나이질환문맥' into 'be-develop'\n\n[BE](schema) S15P11E102-259 나이와 지병이 대화 문맥에 실리도록 고친다 — record_type 오탈자를 바로잡는다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!193",
+    "parent_ids": [
+      "c1505478c7b9515cbb3e9a0aacfb45938eb5cdbc",
+      "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a"
+    ],
+    "short_id": "e615761c",
+    "title": "Merge branch 'S15P11E102-259-be-나이질환문맥' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e615761c8b1eb2532be9937a2c6de0296fe32087"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-05T09:06:51.000+09:00",
+    "committed_date": "2026-08-05T09:06:51.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-05T09:06:51.000+09:00",
+    "extended_trailers": {},
+    "id": "c1505478c7b9515cbb3e9a0aacfb45938eb5cdbc",
+    "message": "Merge branch 'S15P11E102-257-be-컬럼정의서정합' into 'be-develop'\n\n[BE](schema) S15P11E102-257 컬럼 정의서와 실제 스키마를 맞춘다 — CSV 스냅샷을 실측대로 고친다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!192",
+    "parent_ids": [
+      "46e1aae6221273fc9d3faad1c38bdefa24037450",
+      "eab018e55b6b9451d7e08db3eb10136caf8ecbe9"
+    ],
+    "short_id": "c1505478",
+    "title": "Merge branch 'S15P11E102-257-be-컬럼정의서정합' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c1505478c7b9515cbb3e9a0aacfb45938eb5cdbc"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T08:46:18.000+09:00",
+    "committed_date": "2026-08-05T08:46:18.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T08:46:18.000+09:00",
+    "extended_trailers": {},
+    "id": "46e1aae6221273fc9d3faad1c38bdefa24037450",
+    "message": "Merge branch 'be/feat/S15P11E102-314-mqtt-contract' into 'be-develop'\n\n[BE](MQTT) 5개 시나리오 메시지 계약 v1 확정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!181",
+    "parent_ids": [
+      "69548bf63176e117b60fc31b7c85b1164491c168",
+      "b54688ad8da5fcfe5d11d8bbcb429919fd2d1621"
+    ],
+    "short_id": "46e1aae6",
+    "title": "Merge branch 'be/feat/S15P11E102-314-mqtt-contract' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/46e1aae6221273fc9d3faad1c38bdefa24037450"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-05T08:46:18.000+09:00",
+    "committed_date": "2026-08-05T08:46:18.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-05T08:46:18.000+09:00",
+    "extended_trailers": {},
+    "id": "b54688ad8da5fcfe5d11d8bbcb429919fd2d1621",
+    "message": "[BE](MQTT) 5개 시나리오 메시지 계약 v1 확정\n",
+    "parent_ids": [
+      "3807f68dc13363cc1e4943ac6e477926ea72da5b"
+    ],
+    "short_id": "b54688ad",
+    "title": "[BE](MQTT) 5개 시나리오 메시지 계약 v1 확정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b54688ad8da5fcfe5d11d8bbcb429919fd2d1621"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T08:21:50.000+09:00",
+    "committed_date": "2026-08-05T08:21:50.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T08:21:50.000+09:00",
+    "extended_trailers": {},
+    "id": "bb78be8d93de7a048f27d3230690a6019423cf0f",
+    "message": "[BE](jobs) S15P11E102-254 대화 요약 생성 — 대화를 끝맺고, 요약을 써서, 다음 대화에 되먹인다\n\n대화가 언제 끝났는지 서버가 판단하지 않아 모든 대화가 영원히 OPEN으로 남고,\nconversation_summary 테이블은 자리만 있고 채우는 코드가 없던 문제를 닫는다.\n\n- ConversationLifecycleService: 유휴시간(기본 30분) 기준으로 대화 경계를 판단한다.\n  openOrContinue는 매 턴, closeIdleConversations는 스윕이 부른다. 발화 유무로\n  COMPLETED/CANCELLED를 가르고, 재종료 호출은 첫 판정을 덮어쓰지 않는다.\n- POST /api/v1/robot/conversation-events/{id}/end: 로봇이 이미 내린 종료 판단을\n  서버에 반영하는 새 엔드포인트.\n- ConversationSummaryService + com.ssafy.bomi.llm 패키지(GeminiTextGenerator):\n  백엔드 최초의 생성형 LLM 클라이언트로 닫힌 대화를 요약한다. UpstageEmbeddingClient/\n  EmbeddingProperties와 같은 관례(기본 꺼짐, 빈 apiKey면 비활성, 실행당 처리 상한,\n  기동 시 상태 로그, LLM 호출은 트랜잭션 밖)를 따른다. LLM 실패는 개별 대화만\n  건너뛰고 배치를 막지 않으며, 대화의 닫힘 상태는 건드리지 않는다.\n- conversation.sealed (V12): \"우리끼리 얘기\"로 봉인된 대화는 요약 대상에서 제외한다\n  (CLAUDE.md §9 T4). ConversationContextService.assemble은 보호자 요청에 원문\n  발화·요약을 절대 싣지 않는다. DashboardService에서 요약 노출을 제거한다.\n- SchedulingConfig 기반 위에 ConversationLifecycleSweeper/ConversationSummaryScheduler\n  두 스케줄만 얹는다 — 새 스케줄링 인프라는 만들지 않는다.\n- application.yml/compose.prod.yml/.env.example에 bomi.llm·\n  bomi.conversation-lifecycle 환경변수 배선을 추가한다(S15P11E102-218이 겪은\n  \"키만 넘기고 ENABLED를 안 넘겨 조용히 꺼진 채로 뜨는\" 실패를\n  ComposeEnvironmentPassthroughTest로 미리 막는다).\n- 테스트: ConversationLifecycleServiceTest, ConversationSummaryServiceTest,\n  RobotConversationControllerTest, LlmPropertiesTest, GeminiTextGeneratorTest 신설.\n  ConversationContextServiceTest에 보호자 원문 비노출 검증을 추가.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "94ccb88058ad40bb26c8abaa05b0805aa9924c6a"
+    ],
+    "short_id": "bb78be8d",
+    "title": "[BE](jobs) S15P11E102-254 대화 요약 생성 — 대화를 끝맺고, 요약을 써서, 다음 대화에 되먹인다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bb78be8d93de7a048f27d3230690a6019423cf0f"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T05:09:03.000+09:00",
+    "committed_date": "2026-08-05T05:09:03.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T05:09:03.000+09:00",
+    "extended_trailers": {},
+    "id": "94ccb88058ad40bb26c8abaa05b0805aa9924c6a",
+    "message": "[BE](memory) S15P11E102-255 대화 사실 후보 제출 엔드포인트를 만든다 — 자유 대화가 기억으로 남는 첫 통로\n\n로봇이 자유 대화에서 추출한 사실을 fact_candidate 큐에 쌓는 POST\n/api/v1/robot/fact-candidates 를 추가한다. 기존\nFactCandidate.fromConversationMessage 팩토리를 재사용하고,\nconversationId 가 요청한 seniorId 것이 맞는지, sourceMessageId 가 그\nconversationId 에 속하는지 검증해 다른 어르신의 발화가 섞여 들어가는\n것을 막는다. 위험도 분류·동의 확인·중복 억제는 이 티켓의 다른 절반\n(자동 저장/확인 대기 분기) 몫으로 남겨둔다.\n",
+    "parent_ids": [
+      "c0153e63626732e32c8ef258cf29b9780f3b58a9"
+    ],
+    "short_id": "94ccb880",
+    "title": "[BE](memory) S15P11E102-255 대화 사실 후보 제출 엔드포인트를 만든다 — 자유 대화가 기억으로 남는 첫 통로",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/94ccb88058ad40bb26c8abaa05b0805aa9924c6a"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T04:53:47.000+09:00",
+    "committed_date": "2026-08-05T04:53:47.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T04:53:47.000+09:00",
+    "extended_trailers": {},
+    "id": "c0153e63626732e32c8ef258cf29b9780f3b58a9",
+    "message": "[BE](memory) S15P11E102-262 회상 씨앗을 심고 반복·유출 결함을 먼저 닫는다 — 재료가 없던 회상이 이제는 있고, 있어도 새지 않는다\n\nrecencyWeight 가 lastUsedAt 을 가점에 섞어 방금 쓴 기억을 오히려 더 잘\n뽑히게 만들던 결함을 고쳐 usagePenaltyWeight 로 분리하고, selectMemories\n가 markUsed() 를 벌크로 호출하게 했다. DashboardService 의 memory 조회에\nfindRetrievable 과 같은 가시성 필터를 추가해 PRIVATE 기억이 보호자 화면에\n새던 경로를 막았다. 온보딩 질문 세트에 회상 씨앗 4문항(고향·예전 직업·\n좋아하는 음식·노래)을 추가하고 김순자 시드에 대응 데이터를 심었다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9"
+    ],
+    "short_id": "c0153e63",
+    "title": "[BE](memory) S15P11E102-262 회상 씨앗을 심고 반복·유출 결함을 먼저 닫는다 — 재료가 없던 회상이 이제는 있고, 있어도 새지 않는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c0153e63626732e32c8ef258cf29b9780f3b58a9"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T04:22:17.000+09:00",
+    "committed_date": "2026-08-05T04:22:17.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T04:22:17.000+09:00",
+    "extended_trailers": {},
+    "id": "17ba6b6121cfc83e7c5e451da98ef6f418ade3a9",
+    "message": "[BE](api) S15P11E102-258 온보딩·재질의 확정 답변을 memory·care_record 로 실체화한다 — 확인됐다는 표시만 남기고 값이 증발하던 결함을 닫는다\n\nconfirmAndMaterialize 로직을 FactMaterializer 공용 컴포넌트로 추출해 가디언웹·\n온보딩·재질의 세 경로가 모두 같은 곳에서 memory/care_record 행을 쓰고\ncandidate.materialize(savedRowId) 까지 연결하도록 통일한다. care_record\n분기에서 attachSources 호출이 빠져 source_candidate_id 가 채워지지 않던\n결함도 함께 고친다 — 이 값이 비면 같은 candidate 가 두 번 실체화되어도\nUNIQUE 제약이 막아주지 못한다.\n",
+    "parent_ids": [
+      "2ed15ff096077fd0c50f23201dda0623a8577549"
+    ],
+    "short_id": "17ba6b61",
+    "title": "[BE](api) S15P11E102-258 온보딩·재질의 확정 답변을 memory·care_record 로 실체화한다 — 확인됐다는 표시만 남기고 값이 증발하던 결함을 닫는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/17ba6b6121cfc83e7c5e451da98ef6f418ade3a9"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T03:59:29.000+09:00",
+    "committed_date": "2026-08-05T03:59:29.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T03:59:29.000+09:00",
+    "extended_trailers": {},
+    "id": "2ed15ff096077fd0c50f23201dda0623a8577549",
+    "message": "[BE](schema) S15P11E102-261 기상·취침 시각과 만성 통증 부위·단골 병원을 개인값으로 채운다 — 개인차가 있어야 할 값이 전역 상수이거나 없던 문제를 닫는다\n\nV11 마이그레이션으로 app_user.wake_time·sleep_time·chronic_pain_area·\npreferred_hospital(전부 nullable) 을 추가한다. 만성 통증 부위와 단골 병원은\ncare_record 대신 app_user 의 단순 문자열 컬럼으로 둔다 —\nOnboardingMaterializer 가 아직 care_record 쓰기 경로를 갖지 못한 문제\n(S15P11E102-258) 에 걸리지 않고 이 티켓 하나로 끝내기 위해서다.\nchronic_pain_area 는 응급 판정(triage)에 절대 쓰지 않는다는 제약을 컬럼\n주석과 엔티티 문서에 명시했다 — 실제 판정 로직을 읽지 않게 고정하는\n회귀 테스트는 robot/ai_chat(AI 라인) 몫이라 이 브랜치 범위 밖이다.\n\nConversationContextResponse.SeniorProfile 에 네 필드를 추가하고\nbuildProfile() 에서 채운다. 값이 없으면 해당 줄만 조용히 빠지고 오류가\n나지 않는다(CLAUDE.md §8). 온보딩 질문 세트에 WAKE_TIME·SLEEP_TIME\n(PERSONALIZATION_CONSENT 게이트, 비민감)·CHRONIC_PAIN_AREA·\nPREFERRED_HOSPITAL(HEALTH_DATA_CONSENT 게이트, 민감+확인 필수이지만\napp_user 대상이라 확정 즉시 반영) 을 추가하고 OnboardingMaterializer 에\n분기를 더한다. validate-column-definition.py 의 required_codes, 컬럼정의서\nCSV 스냅샷(columns.csv), FlywayMigrationValidationTest 의 기대 버전 목록에\n\"11\" 을 반영한다.\n\n루틴 베이스라인(평소 패턴 학습) 자체는 이 티켓 범위 밖이다 — 컬럼만 채우고\n필터 구현은 남겨 둔다(jobs/ticks.py 의 기존 주석대로).\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "866199727444865f025b4a4b3380c35fc442fd12"
+    ],
+    "short_id": "2ed15ff0",
+    "title": "[BE](schema) S15P11E102-261 기상·취침 시각과 만성 통증 부위·단골 병원을 개인값으로 채운다 — 개인차가 있어야 할 값이 전역 상수이거나 없던 문제를 닫는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2ed15ff096077fd0c50f23201dda0623a8577549"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T03:41:18.000+09:00",
+    "committed_date": "2026-08-05T03:41:18.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T03:41:18.000+09:00",
+    "extended_trailers": {},
+    "id": "866199727444865f025b4a4b3380c35fc442fd12",
+    "message": "[BE](schema) S15P11E102-260 known_person 테이블을 신설한다 — 회피 대상 안전장치를 처음으로 작동시킨다\n\nV10 마이그레이션으로 known_person(이름·관계·is_deceased·동거 여부 등)을 신설하고,\nConversationContextService.extractAvoidTopics 의 권위를 conversation_preferences\njsonb 의 avoid_topics 문자열 목록에서 known_person 조회로 옮긴다. is_deceased 는\nTRUE/FALSE/NULL 세 값을 구분하며 NULL(모름)도 TRUE 와 동일하게 회피 대상으로\n취급한다. jsonb 경로는 known_person 이 전혀 없을 때만 쓰는 호환 폴백으로 남는다.\n\n보호자 앱용 명부 CRUD API(KnownPersonController/Service)를 추가한다 — 화면(FE)은\n별도 티켓(S15P11E102-327)이 맡는다. 김순자 시드에 사망 가족 1명(박정호)·생존\n가족 1명(김민수)을 추가해 \"말하지 않을 주제\" 섹션이 실제로 채워지는 경로를\n만든다. 컬럼정의서 스냅샷(tables.csv, 14→15)과 mvp-erd.md 를 갱신한다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a"
+    ],
+    "short_id": "86619972",
+    "title": "[BE](schema) S15P11E102-260 known_person 테이블을 신설한다 — 회피 대상 안전장치를 처음으로 작동시킨다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/866199727444865f025b4a4b3380c35fc442fd12"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T03:16:14.000+09:00",
+    "committed_date": "2026-08-05T03:16:14.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T03:16:14.000+09:00",
+    "extended_trailers": {},
+    "id": "5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a",
+    "message": "[BE](schema) S15P11E102-259 생년월일과 질환을 대화 문맥에 싣는다 — 프롬프트가 찾던 두 칸을 서버가 채운다\n\nrecord_type 이름표 오타부터 고친다: ConversationContextService 만\n\"CONDITION\"·\"SCHEDULE\" 이라는 존재하지 않는 값을 찾고 있었다(실제 값은\nHEALTH_CONDITION·PERSONAL_SCHEDULE). record_type 이 raw String 이라 컴파일러가\n막지 못했고 결과가 항상 0건이라 오류도 없었다.\n\nV9 마이그레이션으로 app_user.birth_date(nullable) 를 추가하고, 나이는 저장하지\n않고 조회 시점에 계산한다. ConversationContextResponse.SeniorProfile 에 age·\nconditions 를 추가했다 — conditions 는 동의된 HEALTH_CONDITION care_record 를\n정확 조회로 싣는다(CLAUDE.md §8, 벡터 검색 아님). 생년월일이 없으면 age 는\nnull 이고 오류는 나지 않는다.\n\n온보딩 질문 세트에 BIRTH_DATE(개인화 동의 게이트, 비민감, PREFERRED_NAME 과\n같은 모양)를 추가하고 OnboardingMaterializer 에 분기를 더했다.\nvalidate-column-definition.py 의 required_codes 와 컬럼정의서 CSV 스냅샷\n(257 이 만든 columns.csv)에도 이번 스키마 변경분을 반영했다.\nFlywayMigrationValidationTest 의 기대 버전 목록에 \"9\" 를 추가했다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "eab018e55b6b9451d7e08db3eb10136caf8ecbe9"
+    ],
+    "short_id": "5a8c1e6a",
+    "title": "[BE](schema) S15P11E102-259 생년월일과 질환을 대화 문맥에 싣는다 — 프롬프트가 찾던 두 칸을 서버가 채운다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5a8c1e6a7ef3f4082b92a5f834b57ee0e0cd6a9a"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T02:51:48.000+09:00",
+    "committed_date": "2026-08-05T02:51:48.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T02:51:48.000+09:00",
+    "extended_trailers": {},
+    "id": "eab018e55b6b9451d7e08db3eb10136caf8ecbe9",
+    "message": "[BE](docs) S15P11E102-257 컬럼정의서 스냅샷 CSV를 실제 스키마와 맞춘다 — 문지기 티켓의 1단계\n\nCSV(tables.csv, columns.csv)를 V1~V8 실제 마이그레이션 기준으로 정정한다.\ntables.csv에 occupancy_event(V3)·daily_activity_metric(V4) 2개 테이블을 추가해\n14개로 맞추고, columns.csv의 app_user에 quiet_hours_start/end·home_latitude/\nlongitude(V2) 4개 컬럼을 추가한다.\n\nxlsx 원본은 이 MR 범위 밖이다(전용 도구 없이 편집하면 깨질 위험이 커서 사람이\n별도로 처리한다). export-column-definition-csv.py는 xlsx→CSV 단방향이라\nxlsx를 고치지 않는 한 되돌려 쓰므로 실행하지 않았고, validate-column-\ndefinition.py는 CSV를 xlsx 파생값과 항상 비교하므로 xlsx가 갱신되기 전까지는\ntables.csv·columns.csv 불일치가 남는다 — 이는 알려진 상태이며 MR 본문에 기록한다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "69548bf63176e117b60fc31b7c85b1164491c168"
+    ],
+    "short_id": "eab018e5",
+    "title": "[BE](docs) S15P11E102-257 컬럼정의서 스냅샷 CSV를 실제 스키마와 맞춘다 — 문지기 티켓의 1단계",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/eab018e55b6b9451d7e08db3eb10136caf8ecbe9"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-04T21:23:54.000+09:00",
+    "committed_date": "2026-08-04T21:23:54.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-04T21:23:54.000+09:00",
+    "extended_trailers": {},
+    "id": "69548bf63176e117b60fc31b7c85b1164491c168",
+    "message": "Merge branch 'S15P11E102-310-be-가디언채널차단' into 'be-develop'\n\n[BE](infra) S15P11E102-310 가디언 채널과 Swagger 쓰기 노출을 막는다 — 무인증 DELETE 한 번으로 복약 스케줄이 지워지던 문을 닫는다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!190",
+    "parent_ids": [
+      "4e8b0f655cb797a05174ab4c99b55172d14b82bb",
+      "4ca88c3e72cd6c412b6a4ed4299f8e99fad2a322"
+    ],
+    "short_id": "69548bf6",
+    "title": "Merge branch 'S15P11E102-310-be-가디언채널차단' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/69548bf63176e117b60fc31b7c85b1164491c168"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-04T21:23:54.000+09:00",
+    "committed_date": "2026-08-04T21:23:54.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-04T21:23:54.000+09:00",
+    "extended_trailers": {},
+    "id": "4ca88c3e72cd6c412b6a4ed4299f8e99fad2a322",
+    "message": "[BE](infra) S15P11E102-310 가디언 채널과 Swagger 쓰기 노출을 막는다 — 무인증 DELETE 한 번으로 복약 스케줄이 지워지던 문을 닫는다\n",
+    "parent_ids": [
+      "3807f68dc13363cc1e4943ac6e477926ea72da5b"
+    ],
+    "short_id": "4ca88c3e",
+    "title": "[BE](infra) S15P11E102-310 가디언 채널과 Swagger 쓰기 노출을 막는다 — 무인증 DELETE 한 번으로 복약 스케줄이 지워지던 문을 닫는다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4ca88c3e72cd6c412b6a4ed4299f8e99fad2a322"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-04T21:23:45.000+09:00",
+    "committed_date": "2026-08-04T21:23:45.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-04T21:23:45.000+09:00",
+    "extended_trailers": {},
+    "id": "4e8b0f655cb797a05174ab4c99b55172d14b82bb",
+    "message": "Merge branch 'S15P11E102-308-be-의미검색스위치' into 'be-develop'\n\n[BE](infra) S15P11E102-308 의미 검색 컬렉션 생성을 동기화 스위치에서 분리한다 — 빈 검색보다 나쁜 것은 조용히 빈 검색인 상태다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!189",
+    "parent_ids": [
+      "5ec9b64ee7f396bfccefd284709d52d968b4987b",
+      "6c704d21ef860e94d2277a61f7c7139c15cc933f"
+    ],
+    "short_id": "4e8b0f65",
+    "title": "Merge branch 'S15P11E102-308-be-의미검색스위치' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4e8b0f655cb797a05174ab4c99b55172d14b82bb"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-04T21:23:45.000+09:00",
+    "committed_date": "2026-08-04T21:23:45.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-04T21:23:45.000+09:00",
+    "extended_trailers": {},
+    "id": "6c704d21ef860e94d2277a61f7c7139c15cc933f",
+    "message": "[BE](infra) S15P11E102-308 의미 검색 컬렉션 생성을 동기화 스위치에서 분리한다 — 빈 검색보다 나쁜 것은 조용히 빈 검색인 상태다\n",
+    "parent_ids": [
+      "3807f68dc13363cc1e4943ac6e477926ea72da5b"
+    ],
+    "short_id": "6c704d21",
+    "title": "[BE](infra) S15P11E102-308 의미 검색 컬렉션 생성을 동기화 스위치에서 분리한다 — 빈 검색보다 나쁜 것은 조용히 빈 검색인 상태다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6c704d21ef860e94d2277a61f7c7139c15cc933f"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-04T21:13:29.000+09:00",
+    "committed_date": "2026-08-04T21:13:29.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-04T21:13:29.000+09:00",
+    "extended_trailers": {},
+    "id": "5ec9b64ee7f396bfccefd284709d52d968b4987b",
+    "message": "Merge branch 'S15P11E102-307-be-로봇채널인증' into 'be-develop'\n\n[BE](infra) S15P11E102-307 로봇 채널에 인증을 건다 — 공개 도메인에서 어르신 정보가 무인증으로 나간다\n\nSee merge request s15-webmobile3-sub1/S15P11E102!188",
+    "parent_ids": [
+      "3807f68dc13363cc1e4943ac6e477926ea72da5b",
+      "60e7102960bbfff127dbca5ea4b7f9d647d48526"
+    ],
+    "short_id": "5ec9b64e",
+    "title": "Merge branch 'S15P11E102-307-be-로봇채널인증' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5ec9b64ee7f396bfccefd284709d52d968b4987b"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-08-04T21:13:29.000+09:00",
+    "committed_date": "2026-08-04T21:13:29.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-08-04T21:13:29.000+09:00",
+    "extended_trailers": {},
+    "id": "60e7102960bbfff127dbca5ea4b7f9d647d48526",
+    "message": "[BE](infra) S15P11E102-307 로봇 채널에 인증을 건다 — 공개 도메인에서 어르신 정보가 무인증으로 나간다\n",
+    "parent_ids": [
+      "3807f68dc13363cc1e4943ac6e477926ea72da5b"
+    ],
+    "short_id": "60e71029",
+    "title": "[BE](infra) S15P11E102-307 로봇 채널에 인증을 건다 — 공개 도메인에서 어르신 정보가 무인증으로 나간다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/60e7102960bbfff127dbca5ea4b7f9d647d48526"
+  }
+]

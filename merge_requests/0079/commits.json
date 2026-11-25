@@ -1,0 +1,509 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-28T11:29:17.000+09:00",
+    "committed_date": "2026-07-28T11:29:17.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-28T11:29:17.000+09:00",
+    "extended_trailers": {},
+    "id": "4187a2e2932c59da659927a5d748eaf07c568cc5",
+    "message": "Merge branch 'be/chore/S15P11E102-160-flyway-migration' into 'be-develop'\n\n[BE](chore) S15P11E102-160 Flyway 도입 및 초기 스키마 V1 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!78",
+    "parent_ids": [
+      "da666ec1cbd0d8e6cda82c380220a0e40379fb4c",
+      "98b2139cd231a4ccbe9e5e1211cf45119476fe0d"
+    ],
+    "short_id": "4187a2e2",
+    "title": "Merge branch 'be/chore/S15P11E102-160-flyway-migration' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4187a2e2932c59da659927a5d748eaf07c568cc5"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-28T11:23:42.000+09:00",
+    "committed_date": "2026-07-28T11:23:42.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-28T11:23:42.000+09:00",
+    "extended_trailers": {},
+    "id": "98b2139cd231a4ccbe9e5e1211cf45119476fe0d",
+    "message": "[BE](chore) S15P11E102-160 Flyway 도입 및 초기 스키마 V1 구성\n",
+    "parent_ids": [
+      "da666ec1cbd0d8e6cda82c380220a0e40379fb4c"
+    ],
+    "short_id": "98b2139c",
+    "title": "[BE](chore) S15P11E102-160 Flyway 도입 및 초기 스키마 V1 구성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/98b2139cd231a4ccbe9e5e1211cf45119476fe0d"
+  },
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "차서영",
+    "authored_date": "2026-07-28T09:06:48.000+09:00",
+    "committed_date": "2026-07-28T09:06:48.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "차서영",
+    "created_at": "2026-07-28T09:06:48.000+09:00",
+    "extended_trailers": {},
+    "id": "da666ec1cbd0d8e6cda82c380220a0e40379fb4c",
+    "message": "Merge branch 'S15P11E102-150-be-의료정보-raw데이터-저장용-임시-테이블-3-가지-생성' into 'be-develop'\n\n[BE](DB) S15P11E102-150 의료정보 raw 데이터 적재 스크립트 추가\n\nSee merge request s15-webmobile3-sub1/S15P11E102!75",
+    "parent_ids": [
+      "a9c86b1cbee2a6601e30eadfc30549af81e34199",
+      "ef0acff4552ced501c61b175ccb670b58b02b871"
+    ],
+    "short_id": "da666ec1",
+    "title": "Merge branch 'S15P11E102-150-be-의료정보-raw데이터-저장용-임시-테이블-3-가지-생성' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/da666ec1cbd0d8e6cda82c380220a0e40379fb4c"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-28T00:08:11.000+09:00",
+    "committed_date": "2026-07-28T00:08:11.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-28T00:08:11.000+09:00",
+    "extended_trailers": {},
+    "id": "ef0acff4552ced501c61b175ccb670b58b02b871",
+    "message": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 적재 스크립트 추가\n",
+    "parent_ids": [
+      "a9c86b1cbee2a6601e30eadfc30549af81e34199"
+    ],
+    "short_id": "ef0acff4",
+    "title": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 적재 스크립트 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ef0acff4552ced501c61b175ccb670b58b02b871"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T16:38:36.000+09:00",
+    "committed_date": "2026-07-27T16:38:36.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T16:38:36.000+09:00",
+    "extended_trailers": {},
+    "id": "a9c86b1cbee2a6601e30eadfc30549af81e34199",
+    "message": "Merge branch 'be/test/S15P11E102-142-homecoming-e2e' into 'be-develop'\n\n[BE](test) S15P11E102-142 귀가 시나리오 Mock E2E 통합 테스트\n\nSee merge request s15-webmobile3-sub1/S15P11E102!73",
+    "parent_ids": [
+      "64ffbadaf1065b58bca610bee217dc18f7972a4a",
+      "a09cf0bf318fef8be1b1838f68f37f130c4bd152"
+    ],
+    "short_id": "a9c86b1c",
+    "title": "Merge branch 'be/test/S15P11E102-142-homecoming-e2e' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a9c86b1cbee2a6601e30eadfc30549af81e34199"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T16:36:27.000+09:00",
+    "committed_date": "2026-07-27T16:36:27.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T16:36:27.000+09:00",
+    "extended_trailers": {},
+    "id": "a09cf0bf318fef8be1b1838f68f37f130c4bd152",
+    "message": "[BE](test) S15P11E102-142 귀가 시나리오 Mock E2E 통합 테스트\n",
+    "parent_ids": [
+      "64ffbadaf1065b58bca610bee217dc18f7972a4a"
+    ],
+    "short_id": "a09cf0bf",
+    "title": "[BE](test) S15P11E102-142 귀가 시나리오 Mock E2E 통합 테스트",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a09cf0bf318fef8be1b1838f68f37f130c4bd152"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T16:25:04.000+09:00",
+    "committed_date": "2026-07-27T16:25:04.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T16:25:04.000+09:00",
+    "extended_trailers": {},
+    "id": "64ffbadaf1065b58bca610bee217dc18f7972a4a",
+    "message": "Merge branch 'be/feat/S15P11E102-141-robot-observation' into 'be-develop'\n\n[BE](observation) S15P11E102-141 로봇 상태·환경 관찰 반영 및 모드 동반 전이\n\nSee merge request s15-webmobile3-sub1/S15P11E102!71",
+    "parent_ids": [
+      "c5ba25a6c558524ccfb4383d124ea96fb9e27d64",
+      "de7e7c06599f3dfa208231fb4c5d95a2376c983c"
+    ],
+    "short_id": "64ffbada",
+    "title": "Merge branch 'be/feat/S15P11E102-141-robot-observation' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/64ffbadaf1065b58bca610bee217dc18f7972a4a"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T16:24:46.000+09:00",
+    "committed_date": "2026-07-27T16:24:46.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T16:24:46.000+09:00",
+    "extended_trailers": {},
+    "id": "de7e7c06599f3dfa208231fb4c5d95a2376c983c",
+    "message": "[BE](observation) S15P11E102-141 로봇 상태·환경 관찰 반영 및 모드 동반 전이\n",
+    "parent_ids": [
+      "c5ba25a6c558524ccfb4383d124ea96fb9e27d64"
+    ],
+    "short_id": "de7e7c06",
+    "title": "[BE](observation) S15P11E102-141 로봇 상태·환경 관찰 반영 및 모드 동반 전이",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/de7e7c06599f3dfa208231fb4c5d95a2376c983c"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T15:41:20.000+09:00",
+    "committed_date": "2026-07-27T15:41:20.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T15:41:20.000+09:00",
+    "extended_trailers": {},
+    "id": "c5ba25a6c558524ccfb4383d124ea96fb9e27d64",
+    "message": "Merge branch 'be/feat/S15P11E102-140-homecoming-orchestration' into 'be-develop'\n\n[BE](scenario) S15P11E102-140 귀가 시나리오 오케스트레이션 구현\n\nSee merge request s15-webmobile3-sub1/S15P11E102!70",
+    "parent_ids": [
+      "a2901c04aebf5bb2c033cc1aa121e6f03031c0bd",
+      "0d00a312e380300ac6c6737c9811768c2f7e4638"
+    ],
+    "short_id": "c5ba25a6",
+    "title": "Merge branch 'be/feat/S15P11E102-140-homecoming-orchestration' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c5ba25a6c558524ccfb4383d124ea96fb9e27d64"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T15:39:53.000+09:00",
+    "committed_date": "2026-07-27T15:39:53.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T15:39:53.000+09:00",
+    "extended_trailers": {},
+    "id": "0d00a312e380300ac6c6737c9811768c2f7e4638",
+    "message": "[BE](scenario) S15P11E102-140 귀가 시나리오 오케스트레이션 구현\n",
+    "parent_ids": [
+      "a2901c04aebf5bb2c033cc1aa121e6f03031c0bd"
+    ],
+    "short_id": "0d00a312",
+    "title": "[BE](scenario) S15P11E102-140 귀가 시나리오 오케스트레이션 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0d00a312e380300ac6c6737c9811768c2f7e4638"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T14:56:10.000+09:00",
+    "committed_date": "2026-07-27T14:56:10.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T14:56:10.000+09:00",
+    "extended_trailers": {},
+    "id": "a2901c04aebf5bb2c033cc1aa121e6f03031c0bd",
+    "message": "Merge branch 'be/feat/S15P11E102-138-mqtt-idempotency' into 'be-develop'\n\n[BE](MQTT) S15P11E102-138 인바운드 메시지 eventId 멱등 처리 도입\n\nSee merge request s15-webmobile3-sub1/S15P11E102!69",
+    "parent_ids": [
+      "6fb3f5039535eda985ccf9722671006647ad1c58",
+      "3089fee38b0e2411c8f35728ad22c3fb9e981f66"
+    ],
+    "short_id": "a2901c04",
+    "title": "Merge branch 'be/feat/S15P11E102-138-mqtt-idempotency' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a2901c04aebf5bb2c033cc1aa121e6f03031c0bd"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T14:53:09.000+09:00",
+    "committed_date": "2026-07-27T14:53:09.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T14:53:09.000+09:00",
+    "extended_trailers": {},
+    "id": "3089fee38b0e2411c8f35728ad22c3fb9e981f66",
+    "message": "[BE](MQTT) S15P11E102-138 인바운드 메시지 eventId 멱등 처리 도입\n",
+    "parent_ids": [
+      "6fb3f5039535eda985ccf9722671006647ad1c58"
+    ],
+    "short_id": "3089fee3",
+    "title": "[BE](MQTT) S15P11E102-138 인바운드 메시지 eventId 멱등 처리 도입",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3089fee38b0e2411c8f35728ad22c3fb9e981f66"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T14:39:07.000+09:00",
+    "committed_date": "2026-07-27T14:39:07.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T14:39:07.000+09:00",
+    "extended_trailers": {},
+    "id": "6fb3f5039535eda985ccf9722671006647ad1c58",
+    "message": "Merge branch 'be/feat/S15P11E102-137-mqtt-inbound-routing' into 'be-develop'\n\n[BE](MQTT) S15P11E102-137 인바운드 메시지 핸들러 라우팅 도입\n\nSee merge request s15-webmobile3-sub1/S15P11E102!68",
+    "parent_ids": [
+      "6420200492624c7e86b812119f69297491cc9bf2",
+      "b826447af1828931badda8fa43ec97a06e69a3f0"
+    ],
+    "short_id": "6fb3f503",
+    "title": "Merge branch 'be/feat/S15P11E102-137-mqtt-inbound-routing' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6fb3f5039535eda985ccf9722671006647ad1c58"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T14:38:09.000+09:00",
+    "committed_date": "2026-07-27T14:38:09.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T14:38:09.000+09:00",
+    "extended_trailers": {},
+    "id": "b826447af1828931badda8fa43ec97a06e69a3f0",
+    "message": "[BE](MQTT) S15P11E102-137 인바운드 메시지 핸들러 라우팅 도입\n",
+    "parent_ids": [
+      "6420200492624c7e86b812119f69297491cc9bf2"
+    ],
+    "short_id": "b826447a",
+    "title": "[BE](MQTT) S15P11E102-137 인바운드 메시지 핸들러 라우팅 도입",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b826447af1828931badda8fa43ec97a06e69a3f0"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T12:22:30.000+09:00",
+    "committed_date": "2026-07-27T12:22:30.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T12:22:30.000+09:00",
+    "extended_trailers": {},
+    "id": "6420200492624c7e86b812119f69297491cc9bf2",
+    "message": "Merge branch 'be/feat/S15P11E102-139-scenario-state-machine' into 'be-develop'\n\n[BE](domain) S15P11E102-139 Scenario 상태 기계 도입 (HOMECOMING 전이)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!67",
+    "parent_ids": [
+      "270e945a44e7224a2ce82fd8901f3f9051695562",
+      "51b7dcf08a493732ae5ab2a2fefdddc352dd364b"
+    ],
+    "short_id": "64202004",
+    "title": "Merge branch 'be/feat/S15P11E102-139-scenario-state-machine' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6420200492624c7e86b812119f69297491cc9bf2"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T12:22:30.000+09:00",
+    "committed_date": "2026-07-27T12:22:30.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T12:22:30.000+09:00",
+    "extended_trailers": {},
+    "id": "51b7dcf08a493732ae5ab2a2fefdddc352dd364b",
+    "message": "[BE](domain) S15P11E102-139 Scenario 상태 기계 도입 (HOMECOMING 전이)\n",
+    "parent_ids": [
+      "270e945a44e7224a2ce82fd8901f3f9051695562"
+    ],
+    "short_id": "51b7dcf0",
+    "title": "[BE](domain) S15P11E102-139 Scenario 상태 기계 도입 (HOMECOMING 전이)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/51b7dcf08a493732ae5ab2a2fefdddc352dd364b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T12:21:25.000+09:00",
+    "committed_date": "2026-07-27T12:21:25.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T12:21:25.000+09:00",
+    "extended_trailers": {},
+    "id": "270e945a44e7224a2ce82fd8901f3f9051695562",
+    "message": "Merge branch 'be/fix/S15P11E102-127-openapi-docs-test' into 'be-develop'\n\n[BE](test) S15P11E102-127 OpenAPI 문서 테스트를 백엔드 API 그룹 설정에 맞게 갱신\n\nSee merge request s15-webmobile3-sub1/S15P11E102!66",
+    "parent_ids": [
+      "e92998e7eecf1f78e2a22e761f694a8d0a402118",
+      "438ab8782a600f6f9cc233d245e280b9c8629949"
+    ],
+    "short_id": "270e945a",
+    "title": "Merge branch 'be/fix/S15P11E102-127-openapi-docs-test' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/270e945a44e7224a2ce82fd8901f3f9051695562"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T12:14:26.000+09:00",
+    "committed_date": "2026-07-27T12:20:06.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T12:20:06.000+09:00",
+    "extended_trailers": {},
+    "id": "438ab8782a600f6f9cc233d245e280b9c8629949",
+    "message": "[BE](test) S15P11E102-127 OpenAPI 문서 테스트를 백엔드 API 그룹 설정에 맞게 갱신\n",
+    "parent_ids": [
+      "e92998e7eecf1f78e2a22e761f694a8d0a402118"
+    ],
+    "short_id": "438ab878",
+    "title": "[BE](test) S15P11E102-127 OpenAPI 문서 테스트를 백엔드 API 그룹 설정에 맞게 갱신",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/438ab8782a600f6f9cc233d245e280b9c8629949"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T11:37:40.000+09:00",
+    "committed_date": "2026-07-27T11:37:40.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T11:37:40.000+09:00",
+    "extended_trailers": {},
+    "id": "e92998e7eecf1f78e2a22e761f694a8d0a402118",
+    "message": "Merge branch 'be/feat/S15P11E102-129-final-entity' into 'be-develop'\n\n[BE](domain) S15P11E102-129 MVP ERD 기준 전체 JPA 엔티티 설계 완성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!64",
+    "parent_ids": [
+      "09ee5398f8f42c005bc91b06621485280022b9ba",
+      "f2da7f1d8f55c79533eae69f554c163a234401d3"
+    ],
+    "short_id": "e92998e7",
+    "title": "Merge branch 'be/feat/S15P11E102-129-final-entity' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e92998e7eecf1f78e2a22e761f694a8d0a402118"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T11:37:40.000+09:00",
+    "committed_date": "2026-07-27T11:37:40.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T11:37:40.000+09:00",
+    "extended_trailers": {},
+    "id": "f2da7f1d8f55c79533eae69f554c163a234401d3",
+    "message": "[BE](domain) S15P11E102-129 MVP ERD 기준 전체 JPA 엔티티 설계 완성\n",
+    "parent_ids": [
+      "09ee5398f8f42c005bc91b06621485280022b9ba"
+    ],
+    "short_id": "f2da7f1d",
+    "title": "[BE](domain) S15P11E102-129 MVP ERD 기준 전체 JPA 엔티티 설계 완성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f2da7f1d8f55c79533eae69f554c163a234401d3"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-27T09:36:35.000+09:00",
+    "committed_date": "2026-07-27T09:36:35.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T09:36:35.000+09:00",
+    "extended_trailers": {},
+    "id": "09ee5398f8f42c005bc91b06621485280022b9ba",
+    "message": "Merge branch 'S15P11E102-130-be-mqtt-구독-및-발행-스켈레톤-코드-작성' into 'be-develop'\n\n[BE](MQTT) S15P11E102-130 MQTT 구독 및 발행 스켈레톤 코드 작성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!60",
+    "parent_ids": [
+      "a2c18ba22e21bac4fe78497edea1146b4b950ccd",
+      "453dc8e0c1bfa3351360e5df1330d687c680bc1d"
+    ],
+    "short_id": "09ee5398",
+    "title": "Merge branch 'S15P11E102-130-be-mqtt-구독-및-발행-스켈레톤-코드-작성' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/09ee5398f8f42c005bc91b06621485280022b9ba"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-07-27T09:36:35.000+09:00",
+    "committed_date": "2026-07-27T09:36:35.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-27T09:36:35.000+09:00",
+    "extended_trailers": {},
+    "id": "453dc8e0c1bfa3351360e5df1330d687c680bc1d",
+    "message": "[BE](MQTT) S15P11E102-130 MQTT 구독 및 발행 스켈레톤 코드 작성\n",
+    "parent_ids": [
+      "b1dd4bffd89753b5d8d1ba1c1cca9e72d6b3c04d"
+    ],
+    "short_id": "453dc8e0",
+    "title": "[BE](MQTT) S15P11E102-130 MQTT 구독 및 발행 스켈레톤 코드 작성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/453dc8e0c1bfa3351360e5df1330d687c680bc1d"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-07-27T02:45:08.000+09:00",
+    "committed_date": "2026-07-27T02:45:08.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-07-27T02:45:08.000+09:00",
+    "extended_trailers": {},
+    "id": "a2c18ba22e21bac4fe78497edea1146b4b950ccd",
+    "message": "Merge branch 'S15P11E102-134-db-기억과-개인화-고도화를-위한-erd-재정의' into 'be-develop'\n\ndocs(db): [S15P11E102-134] 기억과 개인화 고도화를 위한 ERD 재정의\n\nSee merge request s15-webmobile3-sub1/S15P11E102!62",
+    "parent_ids": [
+      "393cd2a2fd2de740c4fd5f5feec4ecc9096ae9c6",
+      "34ce8989c782ee87d2e56040a3ce789fa4267d61"
+    ],
+    "short_id": "a2c18ba2",
+    "title": "Merge branch 'S15P11E102-134-db-기억과-개인화-고도화를-위한-erd-재정의' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a2c18ba22e21bac4fe78497edea1146b4b950ccd"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-07-27T02:45:08.000+09:00",
+    "committed_date": "2026-07-27T02:45:08.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-07-27T02:45:08.000+09:00",
+    "extended_trailers": {},
+    "id": "34ce8989c782ee87d2e56040a3ce789fa4267d61",
+    "message": "docs(db): [S15P11E102-134] 기억과 개인화 고도화를 위한 ERD 재정의\n",
+    "parent_ids": [
+      "393cd2a2fd2de740c4fd5f5feec4ecc9096ae9c6"
+    ],
+    "short_id": "34ce8989",
+    "title": "docs(db): [S15P11E102-134] 기억과 개인화 고도화를 위한 ERD 재정의",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/34ce8989c782ee87d2e56040a3ce789fa4267d61"
+  },
+  {
+    "author_email": "wdg0434@naver.com",
+    "author_name": "우동균",
+    "authored_date": "2026-07-27T01:55:59.000+09:00",
+    "committed_date": "2026-07-27T01:55:59.000+09:00",
+    "committer_email": "wdg0434@naver.com",
+    "committer_name": "우동균",
+    "created_at": "2026-07-27T01:55:59.000+09:00",
+    "extended_trailers": {},
+    "id": "393cd2a2fd2de740c4fd5f5feec4ecc9096ae9c6",
+    "message": "Merge branch 'S15P11E102-128-db-erd-최종에-대한-재정의-수정-작업-및-erd-cloud-기록' into 'be-develop'\n\ndocs(db): [S15P11E102-128] ERD 최종 재정의 및 ERD Cloud 기록\n\nSee merge request s15-webmobile3-sub1/S15P11E102!61",
+    "parent_ids": [
+      "b1dd4bffd89753b5d8d1ba1c1cca9e72d6b3c04d",
+      "a262aced493c1c22e421aa16e190f24a830cafac"
+    ],
+    "short_id": "393cd2a2",
+    "title": "Merge branch 'S15P11E102-128-db-erd-최종에-대한-재정의-수정-작업-및-erd-cloud-기록' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/393cd2a2fd2de740c4fd5f5feec4ecc9096ae9c6"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-27T01:45:06.000+09:00",
+    "committed_date": "2026-07-27T01:45:06.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-27T01:45:06.000+09:00",
+    "extended_trailers": {},
+    "id": "a262aced493c1c22e421aa16e190f24a830cafac",
+    "message": "docs(db): [S15P11E102-128] ERD 최종 재정의 및 ERD Cloud 기록\n",
+    "parent_ids": [
+      "7c01366394859939a1eb86f41e6236dfb1df70c9"
+    ],
+    "short_id": "a262aced",
+    "title": "docs(db): [S15P11E102-128] ERD 최종 재정의 및 ERD Cloud 기록",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a262aced493c1c22e421aa16e190f24a830cafac"
+  }
+]

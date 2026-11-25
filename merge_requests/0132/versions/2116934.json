@@ -1,0 +1,80 @@
+{
+  "base_commit_sha": "33e83a208c92d1c1cd722c7f54d0e716acd0acb6",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-08-02T15:19:51.000+09:00",
+      "committed_date": "2026-08-02T15:19:51.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-08-02T15:19:51.000+09:00",
+      "extended_trailers": {},
+      "id": "12205d58c993d27140dcafea5b34cf55d8efe9cd",
+      "message": "Merge branch 'be/feat/S15P11E102-224-docker-docs' into 'be-develop'\n\n[BE] S15P11E102-224 백엔드 Docker 빌드 docs/ 포함 수정\n\nSee merge request s15-webmobile3-sub1/S15P11E102!131",
+      "parent_ids": [
+        "33e83a208c92d1c1cd722c7f54d0e716acd0acb6",
+        "41dccb78fd6e5b6c0999cee0269802b9c643168e"
+      ],
+      "short_id": "12205d58",
+      "title": "Merge branch 'be/feat/S15P11E102-224-docker-docs' into 'be-develop'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/12205d58c993d27140dcafea5b34cf55d8efe9cd"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "설문혁",
+      "authored_date": "2026-08-02T15:19:51.000+09:00",
+      "committed_date": "2026-08-02T15:19:51.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "설문혁",
+      "created_at": "2026-08-02T15:19:51.000+09:00",
+      "extended_trailers": {},
+      "id": "41dccb78fd6e5b6c0999cee0269802b9c643168e",
+      "message": "[BE] S15P11E102-224 백엔드 Docker 빌드 docs/ 포함 수정\n",
+      "parent_ids": [
+        "33e83a208c92d1c1cd722c7f54d0e716acd0acb6"
+      ],
+      "short_id": "41dccb78",
+      "title": "[BE] S15P11E102-224 백엔드 Docker 빌드 docs/ 포함 수정",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/41dccb78fd6e5b6c0999cee0269802b9c643168e"
+    }
+  ],
+  "created_at": "2026-08-02T15:20:32.611+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,11 +2,15 @@ FROM eclipse-temurin:17-jdk-jammy AS builder\n \n WORKDIR /workspace\n \n-COPY gradlew settings.gradle build.gradle ./\n-COPY gradle ./gradle\n+# 빌드 컨텍스트가 레포 루트이므로 경로에 backend/ 접두가 붙는다.\n+COPY backend/gradlew backend/settings.gradle backend/build.gradle ./\n+COPY backend/gradle ./gradle\n RUN chmod +x gradlew && ./gradlew dependencies --no-daemon\n \n-COPY src ./src\n+COPY backend/src ./src\n+# 온보딩 질문셋 등 build.gradle 이 ${rootDir}/../docs 에서 읽는 문서 리소스.\n+# rootDir=/workspace 이므로 /workspace/../docs = /docs 위치에 놓는다.\n+COPY docs /docs\n RUN ./gradlew bootJar --no-daemon \\\n     && find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-plain.jar' \\\n        -exec cp '{}' build/libs/app.jar \\;\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/Dockerfile",
+      "old_path": "backend/Dockerfile",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -23,8 +23,8 @@ services:\n \n   backend:\n     build:\n-      context: ../backend\n-      dockerfile: Dockerfile\n+      context: ..\n+      dockerfile: backend/Dockerfile\n     image: bomi-backend:${BACKEND_IMAGE_TAG:-local}\n     container_name: bomi-backend\n     restart: unless-stopped\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "infra/compose.prod.yml",
+      "old_path": "infra/compose.prod.yml",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "12205d58c993d27140dcafea5b34cf55d8efe9cd",
+  "id": 2116934,
+  "merge_request_id": 917752,
+  "patch_id_sha": "3175089305698c6f853e9daf138ced9b4c6f1d7d",
+  "real_size": "2",
+  "start_commit_sha": "7443ab90f5441e3e9fecd0bfbfce80b3b3bae702",
+  "state": "collected"
+}

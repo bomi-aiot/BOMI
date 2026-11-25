@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T10:15:17.931+09:00",
+  "description": "## 📌 작업 내용\n\nS15P11E102-255의 나머지 절반입니다. 지금까지 `POST /api/v1/robot/fact-candidates`는 대화 소유권만 확인하고 전부 `CAPTURED` 상태로 큐에 쌓기만 했습니다 — \"요즘 손자가 놀러 온다\"와 \"이제 아침 약 안 먹어\"가 똑같이 취급됐고, 어느 쪽도 실제로 `memory`/`care_record`에 반영되지 않았습니다.\n\n이번 작업으로 입구에서 다음을 판정합니다.\n\n1. **targetDomain 검증** — `PROFILE`/`CARE_RELATIONSHIP`은 `FactMaterializer`가 쓸 최종 테이블이 없다고 이미 밝히고 있어(`Optional.empty()`), 대화 추출에서 이 도메인이 오면 400으로 즉시 거절합니다(호출부 설계 오류).\n2. **재시도 중복 방지** — 같은 (senior, source_message_id, fact_type) 조합이 이미 있으면 새로 만들지 않고 기존 행을 그대로 돌려줍니다. 로봇의 큐 flush는 at-least-once 제출을 전제하기 때문입니다.\n3. **동의 확인** — 개인화 동의가 기본 전제이고, 건강류/일정류 factType은 각각 건강·일정 동의도 요구합니다.\n4. **회피 대상 확인** — `known_person` 중 회피 대상(사망 또는 생존 미확인)의 이름이 제안값 텍스트에 언급되면 거절합니다.\n5. **하루 상한** — 어르신당 하루 50건을 넘으면 거절합니다(추출 프롬프트 오작동 안전판).\n6. **위험도 분류 → 자동 반영/확인 대기** — `MEMORY` 도메인은 항상 안전하다고 보고 곧장 `PRIVATE(본인만 보기)`로 실체화합니다. `CARE_RECORD`는 일정류(`APPOINTMENT`/`PERSONAL_SCHEDULE`)만 안전하다고 보고, 건강·복약류는 물론 목록에 없는 낯선 factType도 기본값은 \"확인 필요\"로 `NEEDS_CONFIRMATION`에 남겨 재질의·가디언웹 확인을 기다립니다.\n\n거절(동의/회피/상한)은 예외가 아니라 `REJECTED` 상태로 저장합니다 — 재시도 없는 큐 flush 루프가 같은 오류를 영원히 반복하는 것을 막기 위해서입니다(정상적인 비즈니스 판단과 호출부 설계 오류를 구분했습니다).\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 |\n| --- | --- |\n| `fact/application/FactRiskPolicy.java` (신규) | targetDomain·factType 조합의 안전 여부·소비 동의 종류를 판정하는 순수 함수 모음. `ConversationContextService`의 `HEALTH_RECORD_TYPES`/`SCHEDULE_RECORD_TYPES`와 같은 어휘를 씀 |\n| `fact/application/ConversationFactIntakeService.java` | targetDomain 검증, dedup 조회, 동의·회피·상한 게이트, 위험도 분류에 따른 confirm+materialize 또는 needsConfirmation 분기 추가. `AppUserRepository`/`KnownPersonRepository`/`FactMaterializer` 의존성 추가 |\n| `fact/repository/FactCandidateRepository.java` | `findBySeniorIdAndSourceMessageIdAndFactType`(dedup), `countBySeniorIdAndSourceTypeAndCreatedAtAfter`(하루 상한) 추가 |\n| `fact/web/RobotFactIntakeController.java`, `FactCandidateIntakeRequest.java` | Javadoc을 \"위험도 분류는 이 서비스의 몫이 아니다\"에서 실제 동작으로 정정 |\n| `db/migration/V13__add_fact_candidate_dedup_index.sql` (신규) | `(senior_id, source_message_id, fact_type)` 부분 유니크 인덱스 — 애플리케이션 레벨 dedup 조회의 동시성 경합에 대한 마지막 방어선. `source_message_id IS NOT NULL` 조건이라 온보딩 경로(NULL)는 영향 없음 |\n| `migration/FlywayMigrationValidationTest.java` | 기대 버전 목록에 `\"13\"` 추가 |\n| `fact/application/ConversationFactIntakeServiceTest.java` | 신규 게이트 전부(targetDomain 거절 2건, dedup 1건, 동의 거부 2건, 회피 대상 2건, 하루 상한 1건, 위험도 분류 4건, proposedValue 보존 1건) + 기존 소유권 검증 4건 유지, 총 17개 |\n\n## 🧪 테스트 내용\n\n```\ncd backend\n./gradlew.bat test\nBUILD SUCCESSFUL in 4m 10s\n```\n\nXML 리포트 집계: **389 tests, 0 failures, 0 errors, 0 skipped** (전체 스위트).\n\n이 작업이 건드린 클래스만 별도 확인:\n- `ConversationFactIntakeServiceTest`: 17 tests, 0 failures, 0 errors (신규 13건 포함)\n- `FlywayMigrationValidationTest`: 3 tests, 0 failures, 0 errors — V13까지 빈 PostgreSQL에 순서대로 적용되고 Hibernate `validate` 통과 확인\n\n## 📷 스크린샷\n\n해당 없음 (백엔드 로직·마이그레이션 변경, 화면 변경 없음).\n\n## ✅ 리뷰 요청 사항\n\n- `FactRiskPolicy`가 `CARE_RECORD`의 안전 판정을 \"일정류만 안전, 나머지(건강류 + 낯선 factType)는 전부 확인 필요\"로 좁게 잡은 것이 맞는지 봐주세요. 티켓 예시는 복약 변경만 들었지만, 목록에 없는 낯선 factType까지 안전하다고 가정하지 않는 쪽(기본값 보수적)을 택했습니다.\n- 거절(동의/회피/하루 상한)을 예외가 아니라 `REJECTED` 상태 저장으로 처리한 판단을 봐주세요 — 로봇 쪽 재시도 루프가 영구 실패를 반복하지 않게 하려는 목적이며, `targetDomain` 검증(호출부 설계 오류)만 여전히 400 예외입니다.\n- `mentionsAvoidedPerson`이 `ConversationContextService.extractAvoidTopics`를 재사용하지 않고 새로 작성한 것을 봐주세요 — 두 메서드가 하는 일이 \"회피 문구 목록 생성\"과 \"이 제안값이 회피 대상을 언급하는가\"로 다르고, 기존 메서드가 private이라 리팩터링 범위가 커질 것 같아 이번 범위에서는 분리했습니다.\n\n## 📝 참고 사항\n\n- 이 브랜치는 be-develop(255-be 포함 8개 티켓 모두 머지된 상태) 위에서 시작했습니다.\n- 로봇 쪽(`fact_client.py`)이 실제로 보내는 payload 형태(`{factType, content}`)가 이 엔드포인트가 요구하는 `FactCandidateIntakeRequest`(`targetDomain`/`operation`/`proposedValue` 등 포함)와 다르다는 것이 이전 255-ai MR에서 이미 UNVERIFIED로 남아 있었습니다 — 이번 작업은 그 계약이 맞다고 가정하고 서버 쪽 판정 로직만 완성했습니다. AI 라인에서 실제 페이로드를 이 계약에 맞추는 작업이 별도로 필요합니다(CLAUDE.md §25에 따라 이 워크트리에서는 robot/ai_chat을 건드리지 않았습니다).\n- Jira: S15P11E102-255",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "id": 922411,
+  "iid": 205,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "8cc7f972b638d9932ed8125f8d884c419b475e6e",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T10:19:28.377+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-05T10:15:19.064+09:00",
+  "project_id": 1373900,
+  "reference": "!205",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!205",
+    "relative": "!205",
+    "short": "!205"
+  },
+  "reviewers": [],
+  "sha": "f6b56d4dbec14e077deee992ff7eb7f9f2574676",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-255-be-위험도분류",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](fact) S15P11E102-255 위험도 분류·동의·회피 필터링을 사실 추출 입구에 붙인다 — 안전한 것만 곧장 반영한다",
+  "updated_at": "2026-08-06T04:05:52.461+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/205",
+  "work_in_progress": false
+}

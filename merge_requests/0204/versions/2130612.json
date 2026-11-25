@@ -1,0 +1,52 @@
+{
+  "base_commit_sha": "157a71126bc8c5dbac1940d38d182ffc227531dc",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T02:52:54.000+09:00",
+      "committed_date": "2026-08-05T09:22:48.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T09:22:48.000+09:00",
+      "extended_trailers": {},
+      "id": "e59cb9349aa7677b1fa2aa4aaa468847a40b2856",
+      "message": "[AI+BE](docs) S15P11E102-295 기여 문서를 실제 브랜치 구조에 맞춘다 — 없는 절차를 규정으로 남겨두지 않는다\n\nCONTRIBUTING.md 가 단일 develop 을 전제하던 것을 라인 4갈래(ai/be/fe/robot-develop,\n-main) 구조로 정정한다. clone 주소·PR 용어를 GitLab MR 로 바꾸고, 커밋 형식을\n[영역](카테고리) S15P11E102-<n> 제목 — 부제 로 교체한다. 한 라인 체크아웃 시 다른\n라인 소스가 untracked 로 보이는 것이 정상이라는 절을 신설한다 — 이걸 몰라서 실제\n브랜치 혼선 사고가 있었다. 브랜치 서식(경로형/슬러그형)은 라인별 실측 분포를 그대로\n두고 통일하지 않는다. 문서 머리에 CLAUDE.md §25 와의 권위 관계를 명시한다.\n",
+      "parent_ids": [
+        "79c487b1335300e92a08c84e07c374620048ea52"
+      ],
+      "short_id": "e59cb934",
+      "title": "[AI+BE](docs) S15P11E102-295 기여 문서를 실제 브랜치 구조에 맞춘다 — 없는 절차를 규정으로 남겨두지 않는다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e59cb9349aa7677b1fa2aa4aaa468847a40b2856"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T02:51:16.000+09:00",
+      "committed_date": "2026-08-05T09:19:44.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T09:19:44.000+09:00",
+      "extended_trailers": {},
+      "id": "79c487b1335300e92a08c84e07c374620048ea52",
+      "message": "[AI](infra) S15P11E102-294 CI 파이프라인이 존재하지 않는 경로를 정정한다 — robot/ai_chat 을 봐야 검사가 의미 있다\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "157a71126bc8c5dbac1940d38d182ffc227531dc"
+      ],
+      "short_id": "79c487b1",
+      "title": "[AI](infra) S15P11E102-294 CI 파이프라인이 존재하지 않는 경로를 정정한다 — robot/ai_chat 을 봐야 검사가 의미 있다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/79c487b1335300e92a08c84e07c374620048ea52"
+    }
+  ],
+  "created_at": "2026-08-05T09:23:28.274+09:00",
+  "diffs": [],
+  "head_commit_sha": "e59cb9349aa7677b1fa2aa4aaa468847a40b2856",
+  "id": 2130612,
+  "merge_request_id": 922276,
+  "patch_id_sha": "40fdf538f088e49cbdf32ed7421e958d29f2e818",
+  "real_size": "6",
+  "start_commit_sha": "157a71126bc8c5dbac1940d38d182ffc227531dc",
+  "state": "without_files"
+}

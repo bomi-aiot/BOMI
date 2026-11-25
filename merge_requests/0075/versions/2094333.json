@@ -1,0 +1,99 @@
+{
+  "base_commit_sha": "a9c86b1cbee2a6601e30eadfc30549af81e34199",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-07-28T00:08:11.000+09:00",
+      "committed_date": "2026-07-28T00:08:11.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-07-28T00:08:11.000+09:00",
+      "extended_trailers": {},
+      "id": "ef0acff4552ced501c61b175ccb670b58b02b871",
+      "message": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 적재 스크립트 추가\n",
+      "parent_ids": [
+        "a9c86b1cbee2a6601e30eadfc30549af81e34199"
+      ],
+      "short_id": "ef0acff4",
+      "title": "[BE](DB) S15P11E102-150 의료정보 raw 데이터 적재 스크립트 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ef0acff4552ced501c61b175ccb670b58b02b871"
+    }
+  ],
+  "created_at": "2026-07-28T00:11:20.998+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,97 @@\n+\\set ON_ERROR_STOP on\n+\n+BEGIN;\n+\n+DO $$\n+BEGIN\n+    IF to_regnamespace('public_data_raw') IS NOT NULL THEN\n+        RAISE EXCEPTION 'Target schema public_data_raw already exists; refusing to overwrite it';\n+    END IF;\n+\n+    IF to_regnamespace('public_data_raw_load_20260727') IS NOT NULL THEN\n+        RAISE EXCEPTION 'Stage schema public_data_raw_load_20260727 already exists; inspect it before retrying';\n+    END IF;\n+END\n+$$;\n+\n+CREATE SCHEMA public_data_raw_load_20260727;\n+\n+COMMENT ON SCHEMA public_data_raw_load_20260727 IS\n+    'One-time staging schema for 2026-07-27 hospital, drug permit, and pharmacy public data import';\n+\n+CREATE TABLE public_data_raw_load_20260727.hospital (\n+    addr text,\n+    cl_cd text,\n+    cl_cd_nm text,\n+    cmdc_gdr_cnt text,\n+    cmdc_intn_cnt text,\n+    cmdc_resdnt_cnt text,\n+    cmdc_sdr_cnt text,\n+    dety_gdr_cnt text,\n+    dety_intn_cnt text,\n+    dety_resdnt_cnt text,\n+    dety_sdr_cnt text,\n+    dr_tot_cnt text,\n+    emdong_nm text,\n+    estb_dd text,\n+    hosp_url text,\n+    mdept_gdr_cnt text,\n+    mdept_intn_cnt text,\n+    mdept_resdnt_cnt text,\n+    mdept_sdr_cnt text,\n+    pnurs_cnt text,\n+    post_no text,\n+    sggu_cd text,\n+    sggu_cd_nm text,\n+    sido_cd text,\n+    sido_cd_nm text,\n+    telno text,\n+    x_pos text,\n+    y_pos text,\n+    yadm_nm text,\n+    ykiho text\n+);\n+\n+CREATE TABLE public_data_raw_load_20260727.drug_permit (\n+    item_seq text,\n+    item_name text,\n+    item_eng_name text,\n+    entp_name text,\n+    entp_eng_name text,\n+    entp_seq text,\n+    entp_no text,\n+    item_permit_date text,\n+    induty text,\n+    prdlst_stdr_code text,\n+    spclty_pblc text,\n+    prduct_type text,\n+    prduct_prmisn_no text,\n+    item_ingr_name text,\n+    item_ingr_cnt text,\n+    big_prdt_img_url text,\n+    permit_kind_code text,\n+    cancel_date text,\n+    cancel_name text,\n+    edi_code text,\n+    bizrno text\n+);\n+\n+CREATE TABLE public_data_raw_load_20260727.pharmacy (\n+    addr text,\n+    cl_cd text,\n+    cl_cd_nm text,\n+    emdong_nm text,\n+    estb_dd text,\n+    post_no text,\n+    sggu_cd text,\n+    sggu_cd_nm text,\n+    sido_cd text,\n+    sido_cd_nm text,\n+    telno text,\n+    x_pos text,\n+    y_pos text,\n+    yadm_nm text,\n+    ykiho text\n+);\n+\n+COMMIT;\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "scripts/data-import/public-health/01_create_stage.sql",
+      "old_path": "scripts/data-import/public-health/01_create_stage.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,58 @@\n+\\set ON_ERROR_STOP on\n+\n+BEGIN;\n+\n+DO $$\n+DECLARE\n+    hospital_count bigint;\n+    drug_permit_count bigint;\n+    pharmacy_count bigint;\n+BEGIN\n+    IF to_regnamespace('public_data_raw') IS NOT NULL THEN\n+        RAISE EXCEPTION 'Target schema public_data_raw already exists; refusing to overwrite it';\n+    END IF;\n+\n+    IF to_regnamespace('public_data_raw_load_20260727') IS NULL THEN\n+        RAISE EXCEPTION 'Stage schema public_data_raw_load_20260727 does not exist';\n+    END IF;\n+\n+    SELECT count(*) INTO hospital_count\n+    FROM public_data_raw_load_20260727.hospital;\n+\n+    SELECT count(*) INTO drug_permit_count\n+    FROM public_data_raw_load_20260727.drug_permit;\n+\n+    SELECT count(*) INTO pharmacy_count\n+    FROM public_data_raw_load_20260727.pharmacy;\n+\n+    IF hospital_count <> 79777 THEN\n+        RAISE EXCEPTION 'Hospital row count mismatch: expected 79777, got %', hospital_count;\n+    END IF;\n+\n+    IF drug_permit_count <> 42952 THEN\n+        RAISE EXCEPTION 'Drug permit row count mismatch: expected 42952, got %', drug_permit_count;\n+    END IF;\n+\n+    IF pharmacy_count <> 25759 THEN\n+        RAISE EXCEPTION 'Pharmacy row count mismatch: expected 25759, got %', pharmacy_count;\n+    END IF;\n+END\n+$$;\n+\n+CREATE INDEX hospital_ykiho_idx\n+    ON public_data_raw_load_20260727.hospital (ykiho);\n+\n+CREATE INDEX drug_permit_item_seq_idx\n+    ON public_data_raw_load_20260727.drug_permit (item_seq);\n+\n+CREATE INDEX pharmacy_ykiho_idx\n+    ON public_data_raw_load_20260727.pharmacy (ykiho);\n+\n+ALTER SCHEMA public_data_raw_load_20260727\n+    RENAME TO public_data_raw;\n+\n+COMMIT;\n+\n+ANALYZE public_data_raw.hospital;\n+ANALYZE public_data_raw.drug_permit;\n+ANALYZE public_data_raw.pharmacy;\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "scripts/data-import/public-health/02_promote.sql",
+      "old_path": "scripts/data-import/public-health/02_promote.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,50 @@\n+\\set ON_ERROR_STOP on\n+\\pset pager off\n+\n+SELECT dataset, actual_rows, expected_rows, actual_rows = expected_rows AS matches\n+FROM (\n+    SELECT\n+        'hospital'::text AS dataset,\n+        count(*) AS actual_rows,\n+        79777::bigint AS expected_rows\n+    FROM public_data_raw.hospital\n+\n+    UNION ALL\n+\n+    SELECT\n+        'drug_permit',\n+        count(*),\n+        42952::bigint\n+    FROM public_data_raw.drug_permit\n+\n+    UNION ALL\n+\n+    SELECT\n+        'pharmacy',\n+        count(*),\n+        25759::bigint\n+    FROM public_data_raw.pharmacy\n+) counts\n+ORDER BY dataset;\n+\n+SELECT ykiho, yadm_nm, cl_cd, post_no\n+FROM public_data_raw.hospital\n+WHERE cl_cd = '01'\n+ORDER BY ykiho\n+LIMIT 3;\n+\n+SELECT ykiho, yadm_nm, post_no\n+FROM public_data_raw.pharmacy\n+WHERE post_no LIKE '0%'\n+ORDER BY ykiho\n+LIMIT 3;\n+\n+SELECT item_seq, item_name, item_permit_date, bizrno\n+FROM public_data_raw.drug_permit\n+ORDER BY item_seq\n+LIMIT 3;\n+\n+SELECT\n+    (SELECT count(*) FROM public_data_raw.hospital WHERE ykiho IS NULL OR ykiho = '') AS hospital_blank_ykiho,\n+    (SELECT count(*) FROM public_data_raw.pharmacy WHERE ykiho IS NULL OR ykiho = '') AS pharmacy_blank_ykiho,\n+    (SELECT count(*) FROM public_data_raw.drug_permit WHERE item_seq IS NULL OR item_seq = '') AS drug_blank_item_seq;\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "scripts/data-import/public-health/03_verify.sql",
+      "old_path": "scripts/data-import/public-health/03_verify.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,42 @@\n+#!/usr/bin/env bash\n+set -euo pipefail\n+\n+import_dir=\"/home/ubuntu/bomi/import/public-health-20260727\"\n+\n+if [[ \"$(realpath -- \"$import_dir\")\" != \"/home/ubuntu/bomi/import/public-health-20260727\" ]]; then\n+  echo \"Unexpected import directory: $import_dir\" >&2\n+  exit 1\n+fi\n+\n+docker exec -i bomi-postgres \\\n+  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+  < \"$import_dir/01_create_stage.sql\"\n+\n+docker exec -i bomi-postgres \\\n+  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+  -c \"\\copy public_data_raw_load_20260727.hospital FROM STDIN WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')\" \\\n+  < \"$import_dir/hospital.csv\"\n+\n+docker exec -i bomi-postgres \\\n+  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+  -c \"\\copy public_data_raw_load_20260727.drug_permit FROM STDIN WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')\" \\\n+  < \"$import_dir/drug_permit.csv\"\n+\n+docker exec -i bomi-postgres \\\n+  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+  -c \"\\copy public_data_raw_load_20260727.pharmacy FROM STDIN WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')\" \\\n+  < \"$import_dir/pharmacy.csv\"\n+\n+docker exec bomi-postgres \\\n+  psql -v ON_ERROR_STOP=1 -U bomi -d bomi \\\n+  -c \"\n+    SELECT 'hospital' AS dataset, count(*) AS actual_rows, 79777 AS expected_rows\n+    FROM public_data_raw_load_20260727.hospital\n+    UNION ALL\n+    SELECT 'drug_permit', count(*), 42952\n+    FROM public_data_raw_load_20260727.drug_permit\n+    UNION ALL\n+    SELECT 'pharmacy', count(*), 25759\n+    FROM public_data_raw_load_20260727.pharmacy\n+    ORDER BY dataset;\n+  \"\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "scripts/data-import/public-health/04_load_stage.sh",
+      "old_path": "scripts/data-import/public-health/04_load_stage.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,35 @@\n+# Public health data one-time import\n+\n+This runbook imports the 2026-07-27 hospital, drug permit, and pharmacy\n+spreadsheets into an isolated PostgreSQL schema without uploading the source\n+XLSX files to EC2.\n+\n+## Safety boundary\n+\n+- Source XLSX files are read only and stay on the local machine.\n+- EC2 receives three generated UTF-8 CSV files and these SQL scripts only.\n+- PostgreSQL is backed up before schema creation.\n+- Data is loaded into `public_data_raw_load_20260727` first.\n+- `02_promote.sql` refuses promotion unless all three row counts match.\n+- An existing `public_data_raw` schema is never overwritten.\n+- EC2 import files are removed only after final verification succeeds.\n+\n+## Expected source shape\n+\n+| Dataset | Source columns | Data rows |\n+| --- | ---: | ---: |\n+| Hospital | 30 | 79,777 |\n+| Drug permit | 21 | 42,952 |\n+| Pharmacy | 15 | 25,759 |\n+\n+All source columns use PostgreSQL `text` so codes, identifiers, postal codes,\n+and `YYYYMMDD` source values are not changed during the raw import.\n+\n+## EC2 temporary path\n+\n+```text\n+/home/ubuntu/bomi/import/public-health-20260727/\n+```\n+\n+After successful verification, remove only the seven known temporary files and\n+then remove the empty directory.\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "scripts/data-import/public-health/README.md",
+      "old_path": "scripts/data-import/public-health/README.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "ef0acff4552ced501c61b175ccb670b58b02b871",
+  "id": 2094333,
+  "merge_request_id": 909901,
+  "patch_id_sha": "90b6805facbc475397e8f2c64d29fcf98c976d50",
+  "real_size": "5",
+  "start_commit_sha": "a9c86b1cbee2a6601e30eadfc30549af81e34199",
+  "state": "collected"
+}

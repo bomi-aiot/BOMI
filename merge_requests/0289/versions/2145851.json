@@ -1,0 +1,79 @@
+{
+  "base_commit_sha": "9111171364ca20549ee4f74d333f1af942fe6252",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T08:02:48.000+09:00",
+      "committed_date": "2026-08-09T08:02:48.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T08:02:48.000+09:00",
+      "extended_trailers": {},
+      "id": "5ee4643a3d8f98cdcaec7eaf3f059848018d5f62",
+      "message": "fix(ai-chat): 무응답 후에도 추종 온습도 단계 진행\n",
+      "parent_ids": [
+        "48126ed9084a7becdde58421672da7cdf44449e0"
+      ],
+      "short_id": "5ee4643a",
+      "title": "fix(ai-chat): 무응답 후에도 추종 온습도 단계 진행",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5ee4643a3d8f98cdcaec7eaf3f059848018d5f62"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-09T07:49:04.000+09:00",
+      "committed_date": "2026-08-09T07:49:04.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-09T07:49:04.000+09:00",
+      "extended_trailers": {},
+      "id": "48126ed9084a7becdde58421672da7cdf44449e0",
+      "message": "fix(robot): lifecycle 점검 프로세스 고아 오인 방지\n",
+      "parent_ids": [
+        "9111171364ca20549ee4f74d333f1af942fe6252"
+      ],
+      "short_id": "48126ed9",
+      "title": "fix(robot): lifecycle 점검 프로세스 고아 오인 방지",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/48126ed9084a7becdde58421672da7cdf44449e0"
+    }
+  ],
+  "created_at": "2026-08-09T08:04:20.726+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -854,7 +854,9 @@ def _run_backend_conversation(\n     )\n     if (\n         command.intent == \"HOMECOMING_GREETING\"\n-        and result[1] == \"max_turns\"\n+        # 현관 인사에 답하지 않거나 작별 인사를 해도 귀가 시나리오의\n+        # 추종·온습도 단계는 계속 진행한다. 실패/취소만 중단한다.\n+        and result[1] in (\"max_turns\", \"no_speech\", \"farewell\")\n         and os.environ.get(\"HOMECOMING_FOLLOW_AMBIENT_PHASE\", \"false\").lower()\n             in (\"1\", \"true\", \"yes\")\n     ):\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_chat/src/bomi_ai_chat/bootstrap.py",
+      "old_path": "robot/ai_chat/src/bomi_ai_chat/bootstrap.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -19,6 +19,9 @@ bomi_cleanup() {\n     # pkill은 일치하는 프로세스가 없으면 1을 반환한다. 이미 깨끗한 상태는\n     # 실패가 아니므로 set -e를 쓰는 호출 스크립트에서도 계속 진행시킨다.\n     pkill -INT -f \"$LAUNCH_PATTERN\" 2>/dev/null || true\n+    # 이전 기동의 lifecycle 준비 확인이 timeout 자식으로 잠시 남으면\n+    # 프로세스 이름에 /amcl 이 포함되어 실제 AMCL 노드로 오인된다.\n+    pkill -f \"ros2 lifecycle get /\" 2>/dev/null || true\n     sleep 4\n     pkill -f \"$NODE_PATTERN\" 2>/dev/null || true\n     sleep 2\n@@ -47,5 +50,7 @@ bomi_release_devices() {\n \n # 정리 후에도 남은 것이 있으면 이름을 돌려준다(비어 있으면 깨끗).\n bomi_leftovers() {\n-    pgrep -a -f \"ros2 launch|$NODE_PATTERN\" 2>/dev/null | grep -v pgrep\n+    pgrep -a -f \"ros2 launch|$NODE_PATTERN\" 2>/dev/null \\\n+        | grep -v pgrep \\\n+        | grep -v \"ros2 lifecycle get /\"\n }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/scripts/lib/cleanup.sh",
+      "old_path": "robot/scripts/lib/cleanup.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "5ee4643a3d8f98cdcaec7eaf3f059848018d5f62",
+  "id": 2145851,
+  "merge_request_id": 927722,
+  "patch_id_sha": "a3ca36019c6bab2da091b6632c5684cc3a35f749",
+  "real_size": "2",
+  "start_commit_sha": "9111171364ca20549ee4f74d333f1af942fe6252",
+  "state": "collected"
+}

@@ -1,0 +1,73 @@
+{
+  "base_commit_sha": "28f74a1eb29e003f52fd38dd536518a96f0a7f0a",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T13:56:35.000+09:00",
+      "committed_date": "2026-08-05T14:09:59.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T14:09:59.000+09:00",
+      "extended_trailers": {},
+      "id": "776852056cccf540537bd32e4bdb8e2eff8b3e3f",
+      "message": "[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거\n\nT3 동의는 두 겹이다. 위(상위 동의)는 \"느낌을 가족과 나눠도 되는 범주인가\"이고,\n아래(개별 동의)는 \"이번 이야기를 전해도 되는가\"이다. 지금까지 로봇은 위쪽을 볼\n방법이 없어서, 이미 \"그런 건 묻지 말라\"고 설정해 둔 어르신에게도 45분 뒤\n\"가족분께 전해도 될까요\"를 던질 수 있었다 — 설정이 있으나 마나였다.\n\nSeniorProfile 에 guardianSharingConsentGranted 를 추가한다. 다른 동의 게이트와\n달리 boolean 을 그대로 노출하는데, 이 값은 걸러낼 내용이 있는 것이 아니라\n\"물어봐도 되는가\"라는 권한 자체이기 때문이다. 판정은 기존 isGranted 를 그대로\n써서, 명시적 GRANTED 만 통과하고 DENIED 와 기본값(NOT_REQUESTED)은 둘 다\n\"동의 아님\"으로 떨어진다.\n",
+      "parent_ids": [
+        "28f74a1eb29e003f52fd38dd536518a96f0a7f0a"
+      ],
+      "short_id": "77685205",
+      "title": "[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/776852056cccf540537bd32e4bdb8e2eff8b3e3f"
+    }
+  ],
+  "created_at": "2026-08-05T14:20:46.308+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -65,6 +65,15 @@ public record ConversationContextResponse(\n      *     shrugged off as \"chronic\" (CLAUDE.md §10).\n      * @param preferredHospital the clinic or pharmacy the senior actually goes to,\n      *     free-text. {@code null} when unset. Distinct from a nearby-clinic search.\n+     * @param guardianSharingConsentGranted whether the senior has explicitly granted\n+     *     T3 guardian-sharing consent (S15P11E102-253). The robot must not even\n+     *     <strong>ask</strong> \"may I tell your family?\" unless this is {@code true} —\n+     *     {@code false} covers both an explicit DENIED and the default NOT_REQUESTED,\n+     *     matching {@code ConversationContextService.isGranted}'s \"only explicit\n+     *     GRANTED passes\" rule. This is a permission gate, not content to filter: there\n+     *     is nothing to omit when consent is missing, so unlike the other\n+     *     consent-gated fields above, a boolean is exposed directly instead of an\n+     *     empty collection.\n      */\n     public record SeniorProfile(\n         UUID seniorId,\n@@ -80,7 +89,8 @@ public record ConversationContextResponse(\n         String wakeTime,\n         String sleepTime,\n         String chronicPainArea,\n-        String preferredHospital\n+        String preferredHospital,\n+        boolean guardianSharingConsentGranted\n     ) {}\n \n     /**\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/context/api/ConversationContextResponse.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/context/api/ConversationContextResponse.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -243,7 +243,8 @@ public class ConversationContextService {\n             senior.getWakeTime() == null ? null : senior.getWakeTime().toString(),\n             senior.getSleepTime() == null ? null : senior.getSleepTime().toString(),\n             senior.getChronicPainArea(),\n-            senior.getPreferredHospital()\n+            senior.getPreferredHospital(),\n+            isGranted(senior.getGuardianSharingConsentStatus())\n         );\n     }\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/context/application/ConversationContextService.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/context/application/ConversationContextService.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -258,6 +258,39 @@ class ConversationContextServiceTest {\n         assertThat(context.profile().preferredHospital()).isNull();\n     }\n \n+    // ── S15P11E102-253: 상위 동의 없이는 질문 자체를 만들지 않는다 ────────────\n+\n+    /** 명시적으로 GRANTED 인 경우만 로봇이 동의 질문을 만들어도 된다고 본다(완료 조건). */\n+    @Test\n+    void profileExposesGuardianSharingConsentWhenGranted() {\n+        senior.changeGuardianSharingConsent(ConsentStatus.GRANTED);\n+        appUserRepository.save(senior);\n+\n+        ConversationContextResponse context = contextService.assemble(\n+            senior.getId(), new ConversationContextRequest(\"\", null, null, null, false, null));\n+\n+        assertThat(context.profile().guardianSharingConsentGranted()).isTrue();\n+    }\n+\n+    /**\n+     * DENIED 와 기본값(NOT_REQUESTED) 둘 다 \"동의 아님\"으로 취급한다 — \"모르면\n+     * 동의로 본다\"가 이 값에서 가장 위험한 방향의 실수다({@code isGranted} 와\n+     * 같은 원칙).\n+     */\n+    @Test\n+    void profileTreatsDeniedAndNotRequestedAsNotGranted() {\n+        ConversationContextResponse defaultContext = contextService.assemble(\n+            senior.getId(), new ConversationContextRequest(\"\", null, null, null, false, null));\n+        assertThat(defaultContext.profile().guardianSharingConsentGranted()).isFalse();\n+\n+        senior.changeGuardianSharingConsent(ConsentStatus.DENIED);\n+        appUserRepository.save(senior);\n+\n+        ConversationContextResponse deniedContext = contextService.assemble(\n+            senior.getId(), new ConversationContextRequest(\"\", null, null, null, false, null));\n+        assertThat(deniedContext.profile().guardianSharingConsentGranted()).isFalse();\n+    }\n+\n     // ── S15P11E102-260: known_person 이 회피 대상의 새 출처 ──────────────────\n \n     /**\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/context/ConversationContextServiceTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/context/ConversationContextServiceTest.java",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "776852056cccf540537bd32e4bdb8e2eff8b3e3f",
+  "id": 2132892,
+  "merge_request_id": 922991,
+  "patch_id_sha": "0e4ec93fe3c946ea3cc63fe6ebcc556afa0a21b6",
+  "real_size": "3",
+  "start_commit_sha": "3366d8e525546312a8bf73ca7109c904ef851ced",
+  "state": "collected"
+}

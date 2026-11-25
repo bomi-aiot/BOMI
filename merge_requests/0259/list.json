@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-07T15:53:16.404+09:00",
+  "description": "## :pushpin: 작업 내용\n\n대화 데이터가 DB에 어떻게 저장되고 개인화에 쓰이는지 조사하다가, **시연과 무관하지만 조용히 깨져 있는 갭 네 건**을 찾았습니다. 넷 다 같은 성격입니다 — 코드는 완성되어 있는데 부르는 사람이 없어 한 번도 돈 적이 없고, 실패가 아니라 침묵이라 로그에도 남지 않았습니다.\n\n특히 **361·362는 새 기능이 아니라 \"완료 처리된 티켓의 미이행분\"입니다.** S15P11E102-254와 -211이 둘 다 완료로 닫혔지만, 각 티켓 본문이 명시적으로 요구한 `dailySummary()` cron과 발송 스케줄러가 실제로는 들어가지 않았습니다. 이대로 두면 다음 사람도 ERD 문서(§4)를 읽고 이미 동작한다고 믿습니다.\n\n| 티켓 | 무엇이 조용히 깨져 있었는가 |\n|----|-----------------|\n| S15P11E102-360 | 어르신이 \"다음 주 화요일 세 시에 병원 가\"라고 말해도 일정으로 등록되지 않습니다. 추출 분류가 다섯 가지뿐이라 약속이 \"일상 이야기\"로 떨어집니다 |\n| S15P11E102-361 | `ConversationSummary.forDay()` 호출자가 0건입니다. `summary_type=DAILY` 행이 한 번도 만들어진 적이 없습니다 |\n| S15P11E102-362 | `sendDailySummary()` 호출자가 0건입니다. 집계·중복방지·동의게이트가 전부 구현된 채 보호자는 한 번도 못 받았습니다 |\n| S15P11E102-363 | `raw_messages_expires_at`을 채우기만 하고 읽는 코드가 없습니다. \"30일 뒤 지운다\"가 지켜지는 것처럼 보이기만 했습니다 |\n\n**360은 백엔드를 한 줄도 건드리지 않습니다.** 서버는 이미 열려 있었습니다 — `FactRiskPolicy`가 `CARE_RECORD+APPOINTMENT`를 자동 반영 안전으로 판정하고, `CareRecordTime`이 `details.startsAt`을 `occurred_at`에 넣습니다. 로봇이 그 문으로 아무것도 안 보내고 있었을 뿐입니다.\n\nCLAUDE.md §7이 백엔드 수정을 금지하고 있어 **헌법을 함께 고쳤습니다.** 해제 조건 두 가지(커밋 규율 유지, 시연 경로 무접촉)를 §0에 명시했고, §7의 금지 항목은 지우지 않고 취소선으로 남겼습니다 — 지우면 왜 바뀌었는지가 사라집니다.\n\n## :mag: 주요 변경 사항\n\n커밋은 라인별로 나눴습니다(CLAUDE.md §0). `git cherry-pick <해시>` 하나로 `be-develop`·`ai-develop`에 환류됩니다.\n\n| 커밋 | 라인 | 내용 |\n|----|----|----|\n| `3c8f850` | AI | 360 — 프롬프트 `APPOINTMENT` 분류, 기준 시각 주입, 매핑표, `startsAt` 3중 검증 |\n| `8bbc216` | BE | 361·362·363 — 서비스 3개·스케줄러 2개 신설, 리뷰 지적 7건 반영 |\n| `c46c8ef` | 문서 | CLAUDE.md 백엔드 동결 해제 |\n| `09b40ad` | AI | 리베이스로 들어온 ruff 오류 1건 (푸시 게이트가 막혀 있었습니다) |\n| `67e6689` | BE | 365 후속 — `DoorOpenedHandler` 생성자 변경에 E2E 를 맞춤 (테스트 트리가 컴파일되지 않았습니다) |\n| `4eb25f4` | 문서 | PROGRESS.md 갱신 |\n\n| 파일 | 변경 |\n|----|----|\n| `fact_contract.py` | `APPOINTMENT` 매핑, 자바 `ISO_OFFSET_DATE_TIME`과 동일한 정규식, 과거·1년 초과 거절, `title`을 `content`에 흡수 |\n| `ticks.py` | 기준점을 발화가 말해진 시각(`created_at`)으로 — 틱이 도는 시각이 아닙니다 |\n| `DailyConversationSummaryService.java` | 신설. 어르신 현지 새벽 창, `OPEN`·봉인·탈퇴 제외 |\n| `DailySummaryScheduler.java` | 신설. 어르신 현지 아침 창 |\n| `ConversationRawPurgeService.java` | 신설. **기본값 꺼짐**, 실행당 상한, 논리 참조 먼저·발화 나중 |\n| `ConversationRepository.java` | `findPurgeable`에 `source_message_id` 축 방어 추가 |\n| `DashboardService.java` | 동의 없는 T2 알림을 활동 피드에서 제외 |\n\n**새 Flyway 마이그레이션 없습니다.**\n\n## :test_tube: 테스트 내용\n\n```\n백엔드   677 tests, 0 failed   (./gradlew test — BUILD SUCCESSFUL in 4m 23s)\nAI       838 passed in 20.51s  (pytest tests/)\nlint     All checks passed     (ruff check src tests)\n```\n\n리베이스 전에는 백엔드가 `675 tests, 5 failed`였습니다. 그 5건은 전부 `ComposeEnvironmentPassthroughTest`였고 원인은 `infra/compose.prod.yml`이 백엔드 env를 7개만 넘기는 선재 결함이었습니다(HEAD에서도 동일하게 실패). 리베이스로 들어온 `82525d5`가 그 파일을 복원해 함께 해결됐습니다.\n\n**적대적 리뷰를 별도로 돌려 blocker 1건·major 6건을 찾아 고쳤습니다.**\n\n| 등급 | 지적 | 대응 |\n|----|----|----|\n| blocker | Raw 삭제 선행조건이 `conversation_id` 축인데 실제 삭제는 `source_message_id` 축 — 재질의로 두 축이 갈라지면 확인 대기 중인 복약 후보의 원본 발화가 영구 삭제됩니다 | 두 축 모두 확인, 갈라진 상태를 재현하는 회귀 테스트 추가 |\n| major | 일간 요약이 `OPEN` 대화를 배제하지 않음 — 봉인은 종료 시점에만 세워지므로 \"우리끼리 얘기\"가 외부 LLM으로 나갈 수 있습니다 | `status <> OPEN` 추가 |\n| major | 일간 요약이 탈퇴한 어르신까지 순회 — 탈퇴 후 30일간 매일 원문이 밖으로 나갑니다 | `ACTIVE`만 순회, 틀린 자바독도 정정 |\n| major | 동의 없이 보류된 T2 알림이 보호자 대시보드에 그대로 노출 | 조회에 동의 게이트 추가 |\n| major | `startsAt` 검증이 파이썬 기준이라 서버가 못 읽는 값이 통과 (`+0900`, 공백 구분자 등) | 자바와 동일한 정규식, 4가지 형태 테스트 |\n| major | 상대 날짜 기준점이 틱 시각 — 큐가 밀리면 약속이 하루 밀립니다 | `created_at` 기준 |\n| major | 과거·먼 미래 `startsAt`에 검사 없음 | 거절 후 기억으로 강등 |\n\n## :camera: 스크린샷\n\n백엔드 배치·로봇 런타임 변경으로 화면 변경이 없습니다. 다만 `DashboardService`가 동의 없는 T2 알림을 활동 피드에서 빼므로, **동의하지 않은 어르신의 보호자 화면에서 \"하루 요약\" 카드가 보이지 않게 됩니다** — 의도된 변경입니다.\n\n## :white_check_mark: 리뷰 요청 사항\n\n1. **`ConversationRepository.findPurgeable`의 두 번째 `NOT EXISTS`** — 이번 blocker 수정의 핵심입니다. `source_message_id` 축 판정이 정말 모든 경로를 덮는지 봐주십시오. 이 잡은 되돌릴 수 없습니다.\n2. **`ConversationRawPurgeService`를 켜는 판단** — 기본값을 꺼짐으로 뒀습니다. 켤 시점과 절차(삭제 대상 건수를 SELECT로 먼저 확인)에 동의하시는지 확인 부탁드립니다.\n3. **`DashboardService` 변경의 부작용 범위** — 동의 게이트를 읽기 쪽에 넣었습니다. `recipient_guardian_id`로 거르지 않은 이유는 `NO_GUARDIAN` 경로(\"보호자가 연결되는 순간 보이게\")를 죽이지 않기 위해서인데, 이 판단이 맞는지 봐주십시오.\n4. **`67e6689`(365 후속)** — 제 티켓이 아닙니다. `doorEventService`에 `null`을 넘겼고 그 이유를 주석에 적었습니다. 365 담당자 확인이 필요합니다.\n5. **`fact_contract._MAX_APPOINTMENT_HORIZON = 365일`** — 1년으로 잡은 근거가 타당한지 봐주십시오.\n\n## :pencil: 참고 사항\n\n- **360은 실기(젯슨) 미검증입니다.** 로직은 테스트로 고정했지만, 모델이 실제로 어떤 형태의 `startsAt`을 뱉는지는 젯슨에서 처음 확인됩니다. 잘못된 형태는 전부 기억으로 강등되므로 실패 방향은 안전하지만, **강등만 계속되면 기능이 조용히 0%가 됩니다** — 실기에서 `fact_contract`의 warning 로그를 확인해 주십시오.\n- **363은 기본값이 꺼짐입니다.** 백업·소프트삭제·감사테이블이 없습니다.\n- **362의 중복 발송 방어는 단일 인스턴스 전제입니다.** `daily_activity_metric`에 대응 제약이 없어 2 replica·롤링 배포 중에는 두 번 발송될 수 있습니다. 새 마이그레이션이 필요해 이번 범위 밖이며, 자바독에 명시했습니다.\n- **`docs/architecture/*.html` 2개는 커밋하지 않았습니다.** 작업 중 트리에 나타났는데 제 에이전트 소행이 아닐 가능성이 높아(`/design PPT용으로 제작`과 제목이 일치) 출처가 확실해질 때까지 손대지 않았습니다.\n- 머지 대상은 `hotfix/scenario-integration`입니다. 라인별 `be-develop`·`ai-develop` 환류는 커밋 규율대로 개별 cherry-pick으로 진행하시면 됩니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 926598,
+  "iid": 259,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "6af06c054708b2ffc0b367d1b8259b7327ab8aec",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-07T15:53:20.922+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-07T15:53:20.654+09:00",
+  "project_id": 1373900,
+  "reference": "!259",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!259",
+    "relative": "!259",
+    "short": "!259"
+  },
+  "reviewers": [],
+  "sha": "4eb25f4220247b0c414e6c23f3d3aca15a0ba186",
+  "should_remove_source_branch": true,
+  "source_branch": "hotfix/S15P11E102-360-363-conversation-lifecycle-gaps",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "ac215d0e9be9f066d54eeee05ad4c882555e0893",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](memory) S15P11E102-360 자유 대화 약속 등록 — 어르신이 말한 약속이 일정으로 잡힌다",
+  "updated_at": "2026-08-07T15:53:21.685+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/259",
+  "work_in_progress": false
+}

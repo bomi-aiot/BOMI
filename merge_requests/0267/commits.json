@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-08T01:52:24.000+09:00",
+    "committed_date": "2026-08-08T01:52:24.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-08T01:52:24.000+09:00",
+    "extended_trailers": {},
+    "id": "a5fc452fff4d9494407127b8f3f400234950e973",
+    "message": "[FE](build) 운영 빌드에서 mock 비활성화\n\nS15P11E102-371. Vite 는 import.meta.env 를 빌드 타임에 정적 치환하므로 런타임 환경변수로는 mock 을 끌 수 없다. Dockerfile ARG 기본값으로 고정한다.\n\nUSE_MOCK_API 는 구현체를 고르고, GUARDIAN_API_AUTH_READY 는 HttpBomiService 의 assertGuardianApiReady() 게이트를 연다. 하나만 뒤집으면 전 화면이 빈다.\n\n롤백: --build-arg VITE_USE_MOCK_API=true\n",
+    "parent_ids": [
+      "23dd5bb1ce7dfb67a9cf199cb9c3388944970373"
+    ],
+    "short_id": "a5fc452f",
+    "title": "[FE](build) 운영 빌드에서 mock 비활성화",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a5fc452fff4d9494407127b8f3f400234950e973"
+  }
+]

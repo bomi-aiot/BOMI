@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-30T14:02:43.000+09:00",
+    "committed_date": "2026-07-30T14:02:43.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-30T14:02:43.000+09:00",
+    "extended_trailers": {},
+    "id": "19e88abc7831639584275e8b12ff22ef3d0d6621",
+    "message": "docs(ai-chat): align setup and operation guide with runtime\n",
+    "parent_ids": [
+      "2000ba7828cc87d3af05226da07ea117b941781e"
+    ],
+    "short_id": "19e88abc",
+    "title": "docs(ai-chat): align setup and operation guide with runtime",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/19e88abc7831639584275e8b12ff22ef3d0d6621"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-30T14:02:17.000+09:00",
+    "committed_date": "2026-07-30T14:02:17.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-30T14:02:17.000+09:00",
+    "extended_trailers": {},
+    "id": "2000ba7828cc87d3af05226da07ea117b941781e",
+    "message": "chore(ai-chat): remove unused medical ingestion code\n",
+    "parent_ids": [
+      "b78a9c88dfa917fab4a9d97e4830805bf4c2ee9f"
+    ],
+    "short_id": "2000ba78",
+    "title": "chore(ai-chat): remove unused medical ingestion code",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2000ba7828cc87d3af05226da07ea117b941781e"
+  }
+]

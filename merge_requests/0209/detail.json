@@ -1,0 +1,139 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "14",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T11:55:52.585+09:00",
+  "description": "Closes S15P11E102-312\n\n## :pushpin: 작업 내용\n\n`ai-develop` 을 pull 하는 과정에서 `graph/context.py`, `graph/build.py`, `main.py`, `tests/test_turn_end_to_end.py` 네 파일에서 충돌이 발생했습니다. 원인은 실행 취소가 아니라 설계 충돌이었습니다 — 제가 작업하던 전용 `\"medical\"` 인텐트 + `handle_medical` 방식(DB 조회 결과를 템플릿으로 그대로 답하는 방식)과, 이미 병합·테스트된 팀원의 S15P11E102-311 방식(`context_read` 가 의료/날씨 자료를 미리 조회해 \"참고 자료\"로 넣고, 일반 `info` 인텐트가 LLM 으로 자연스럽게 종합하는 방식)이 같은 자리를 다르게 채우고 있었습니다. 팀원 설계가 이미 병합·테스트된 상태였으므로 그쪽을 채택하고, 제 쪽의 `handle_medical` 과 관련 테스트를 걷어냈습니다.\n\n설계를 정리한 뒤 실제 대화로 재현해보니 두 가지 실측 버그가 나왔습니다.\n\n1. **인텐트 분류 버그**: \"부산 강서구 정형외과 찾아줘.\" 처럼 물음표나 정보성 어미가 없는 문장은, DB 조회가 성공해 `medical_hint=True` 가 와도 `classify_intent` 가 `companion` 으로 떨어뜨렸습니다. `_classify()` 가 `medical_hint` 를 물음표가 있을 때만 신뢰하고 있었기 때문입니다.\n2. **참고 자료를 쓰지 않는 버그**: 위 버그를 고친 뒤에도, DB 조회 결과에 \"남경의원, 누엘의원, 가덕한의원...\" 이 정확히 들어있는데 TTS 는 \"찾아드릴게요\" 로만 답했습니다. 원인은 프롬프트의 \"한 번에 한 가지만\" 지시와, 병원 2\\~3곳을 나열해야 하는 상황이 충돌한 것이었습니다. 사용자님이 주신 문구 그대로 `medical_stance.md` 절을 만들어 의료 조회 턴에만 붙였습니다.\n\n추가로 \"보미야\" 인식률 문제를 진단하던 중, 빔 고정(`BeamController`)이 `.env` 설정(`BEAM_FIX_ENABLED=0`)으로도 꺼져 있고, 애초에 그래프 런타임 (`_run_graph_runtime`)에는 연결조차 되어 있지 않고 `--legacy` 파이프라인에만 연결되어 있음을 확인했습니다. 실측 데이터 없이 임계값을 바꾸는 대신, 실패한 시도의 점수까지 남기는 진단 로그를 먼저 추가했습니다.\n\n## :mag: 주요 변경 사항\n\n| 파일 | 변경 내용 |\n|----|-------|\n| `graph/context.py` | S15P11E102-311 팀원 버전으로 교체(참고자료 설계 채택). `_classify()` 의 `medical_hint` 신뢰 조건 수정 — 물음표 여부와 무관하게 힌트가 있으면 그대로 믿음. 조회 문서 개수·내용을 남기는 진단 로그 추가 |\n| `graph/build.py` | `INTENTS` 에서 `\"medical\"` 제거 (여덟 개 → 일곱 개 핸들러) |\n| `graph/handlers.py` | `handle_medical()` 제거. `_generate()` 가 `build_prompt()` 호출 시 `is_medical` 을 전달하도록 배선. 참고 자료가 실제 프롬프트에 들어갔는지 남기는 진단 로그 추가 |\n| `prompts/builder.py` | `build_prompt()` 에 `is_medical: bool = False` 파라미터 추가 — info 인텐트이고 의료 조회였을 때만 `medical_stance.md` 를 덧붙임 |\n| `prompts/templates/medical_stance.md` | 신규. 병원·약국·의약품 안내 방식(실제 조회 결과 전달, 2\\~3개만 나열, 없는 정보는 추측 금지) |\n| `audio_io/wakeword.py` | 프레임마다 성공/실패 점수를 DEBUG 로 남기는 로그 추가 (임계값 튜닝을 위한 실측 데이터 확보 목적, 튜닝 자체는 이번 MR 범위 아님) |\n| `main.py` | 로깅 설정을 팀원의 `_setup_logging()` 으로 통합 |\n| `tests/test_reactive_turn.py` | `\"medical\"` 인텐트 전제였던 테스트 제거 |\n| `tests/test_turn_end_to_end.py` | 팀원의 날씨·의료 조회 테스트 섹션 채택 + 기존 회귀 테스트 유지 |\n| `tests/test_weather_medical_lookup.py` | 물음표 없는 의료 질문의 `medical_hint` 회귀 테스트 추가 |\n| `tests/test_prompt_builder.py` | `medical_stance.md` 가 의료 조회 턴에만 붙는지 검증하는 테스트 추가 |\n\n## :test_tube: 테스트 내용\n\n## :camera: 스크린샷\n\n백엔드·런타임 변경으로 화면 변경이 없습니다.\n\n## :white_check_mark: 리뷰 요청 사항\n\n- `graph/context.py` `_classify()` 의 `medical_hint` 신뢰 조건 (물음표 유무와 무관하게 힌트를 우선하는 판단이 맞는지) 확인 부탁드립니다.\n- `medical_stance.md` 를 `info` 인텐트 + `is_medical=True` 에만 붙이는 조건이 다른 정보성 질문(날씨, 복지제도 등)에 새지 않는지 `test_prompt_builder.py` 의 회귀 테스트로 확인했으나, 실제 대화로도 한 번 더 봐주시면 좋겠습니다.\n\n## :pencil: 참고 사항\n\n- **`llm/client.py` 의 `SYSTEM_PROMPT` 가 여전히 `medical_stance.md` 의 지시를 덮어쓸 수 있습니다.** `generate()` 가 자체 하드코딩된 `SYSTEM_PROMPT`(목록 금지, 80자 이내 규칙 포함)를 Gemini `system_instruction` 으로 보내고, `build_prompt()` 결과물은 낮은 우선순위인 `contents` 로만 들어갑니다. 이번 MR 의 `medical_stance.md` 가 완전한 해결책이 아닐 수 있다는 뜻이며, 별도 작업으로 분리했습니다 (위험도 검토는 마쳤으나 아직 착수 여부를 결정하지 않았습니다).\n- `test_bootstrap.py` 는 기존에 있던 무한루프 버그로 이번에도 건드리지 않고 제외했습니다 (이번 세션에서 발생한 문제 아님).\n- `test_naturalness_replay.py` 는 전체 스위트에 함께 넣으면 로컬 샌드박스 시간 제한(45초)에 걸려 제외했습니다 — 단독/소그룹 실행 시에는 전부 통과합니다. 코드 문제가 아니라 검증 환경 문제입니다.\n- \"보미야\" 인식률 임계값 튜닝은 이번 MR 범위가 아닙니다. 로그만 추가했으니, 실제 기기에서 방향/거리를 바꿔가며 `python -m bomi_ai_chat -v` 로 점수를 모아주시면 다음 작업에서 반영하겠습니다.\n- **이 MR 의 원격 브랜치 링크는 이 세션에서 확인하지 못했습니다** (`git ls-remote` 가 프록시 403 으로 막힘). MR 을 올리시기 전에 `git ls-remote --heads origin \"ai/refactor/S15P11E102-312-db-reconnection\"` 결과가 비어있지 않은지 직접 확인 부탁드립니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "83e3d903ac5b207c025743738b6e27df17bbba2d",
+    "head_sha": "d348e283990b8dc6793e110440f4a7a39dfc8e61",
+    "start_sha": "83e3d903ac5b207c025743738b6e27df17bbba2d"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 922687,
+  "iid": 209,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "11f216710210c76ce743285e18d92fd3e6544c7f",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T11:56:15.932+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+    "id": 30829,
+    "locked": false,
+    "name": "차서영",
+    "public_email": null,
+    "state": "active",
+    "username": "sherry107",
+    "web_url": "https://lab.ssafy.com/sherry107"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-05T11:55:54.586+09:00",
+  "project_id": 1373900,
+  "reference": "!209",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!209",
+    "relative": "!209",
+    "short": "!209"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/9f6fdc5293e13407c6f790dac6bba248a7df2b5767125a02a5751a65eb8de40b?s=80&d=identicon",
+      "id": 30829,
+      "locked": false,
+      "name": "차서영",
+      "public_email": null,
+      "state": "active",
+      "username": "sherry107",
+      "web_url": "https://lab.ssafy.com/sherry107"
+    }
+  ],
+  "sha": "d348e283990b8dc6793e110440f4a7a39dfc8e61",
+  "should_remove_source_branch": true,
+  "source_branch": "ai/refactor/S15P11E102-312-db-reconnection",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "80a7207d4570b51683227cb9f99e77f9cac0daf0",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI](chat) S15P11E102-311 날씨·의료 조회 그래프 대화 연결",
+  "updated_at": "2026-08-05T11:56:16.166+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/209",
+  "work_in_progress": false
+}

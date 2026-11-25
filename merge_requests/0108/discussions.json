@@ -1,0 +1,177 @@
+[
+  {
+    "id": "458210995b1e96400e7ef21c54c4eb9aea030eb9",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "requested review from @sherry107",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T17:22:54.626+09:00",
+        "id": 2705784,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916866,
+        "noteable_iid": 108,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T17:22:54.631+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "3f578a01405717eec27750fdd073b9d5e581ae94",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T17:22:54.646+09:00",
+        "id": 2705785,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916866,
+        "noteable_iid": 108,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T17:22:54.655+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "3031ad06627adad2e18db584553360bfb0295883",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "requested review from @abc1234568 and removed review request for @sherry107",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-01T13:24:26.113+09:00",
+        "id": 2706807,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916866,
+        "noteable_iid": 108,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-01T13:24:26.117+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "830c2a49624ce9b5fad7da291d54c406293c0c32",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit 5d59e70155a2d35dcbe5097a3754cf3443629791",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-01T13:54:07.980+09:00",
+        "id": 2706838,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916866,
+        "noteable_iid": 108,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-01T13:54:08.025+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "7fcbfc8d295d2f3d36c6c57d66689ef2c2ea0d64",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "```java\npublic void markAsNotification(NotificationTier tier, UUID recipientGuardianId) {\n    this.notificationTier = requireNonNull(tier, \"tier\");  // ← tier는 null 체크함\n    this.recipientGuardianId = recipientGuardianId;        // ← 얘는 null이어도 그냥 들어감\n} \n```\n\n이 코드에서 tier는 null 체크를 하지만 recipientGuardianId는 null이어도 들어가도록 되어있는데 의도한 것인지 검토바랍니다.\n\n```sql\n-- 컬럼은 NOT NULL인데, DB가 자동으로 채워주진 않음\ncreated_at  timestamptz  NOT NULL,   -- DEFAULT now() 가 없음\n```\n\n추가로 SQL에서 컬럼은 NOT NULL 제약 조건만 걸려있고, 자바 코드(Hibernate)를 통해 저장할 때만 시각이 채워지는데, DEFAULT now() 한 줄 추가하면 더 안정적일 거 같습니다.",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-01T14:03:11.460+09:00",
+        "id": 2706846,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916866,
+        "noteable_iid": 108,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": false,
+        "type": null,
+        "updated_at": "2026-08-01T14:03:11.460+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

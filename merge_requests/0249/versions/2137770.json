@@ -1,0 +1,33 @@
+{
+  "base_commit_sha": "5bafad7974834506b57b6903d1919effe933017d",
+  "commits": [
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-08-06T14:21:29.000+09:00",
+      "committed_date": "2026-08-06T14:21:29.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-08-06T14:21:29.000+09:00",
+      "extended_trailers": {},
+      "id": "2a48df2c4675a3339b0a7adb8862e2429015b84d",
+      "message": "feat(robot): [S15P11E102-358] MQTT 명령 기반 전진 통신 테스트 구현\n",
+      "parent_ids": [
+        "5bafad7974834506b57b6903d1919effe933017d"
+      ],
+      "short_id": "2a48df2c",
+      "title": "feat(robot): [S15P11E102-358] MQTT 명령 기반 전진 통신 테스트 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2a48df2c4675a3339b0a7adb8862e2429015b84d"
+    }
+  ],
+  "created_at": "2026-08-06T14:27:11.848+09:00",
+  "diffs": [],
+  "head_commit_sha": "2a48df2c4675a3339b0a7adb8862e2429015b84d",
+  "id": 2137770,
+  "merge_request_id": 924769,
+  "patch_id_sha": "19736e9e298980b49d688c33620ce62ed1d4a23c",
+  "real_size": "19",
+  "start_commit_sha": "5bafad7974834506b57b6903d1919effe933017d",
+  "state": "without_files"
+}

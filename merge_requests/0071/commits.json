@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T16:24:46.000+09:00",
+    "committed_date": "2026-07-27T16:24:46.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T16:24:46.000+09:00",
+    "extended_trailers": {},
+    "id": "de7e7c06599f3dfa208231fb4c5d95a2376c983c",
+    "message": "[BE](observation) S15P11E102-141 로봇 상태·환경 관찰 반영 및 모드 동반 전이\n",
+    "parent_ids": [
+      "c5ba25a6c558524ccfb4383d124ea96fb9e27d64"
+    ],
+    "short_id": "de7e7c06",
+    "title": "[BE](observation) S15P11E102-141 로봇 상태·환경 관찰 반영 및 모드 동반 전이",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/de7e7c06599f3dfa208231fb4c5d95a2376c983c"
+  }
+]

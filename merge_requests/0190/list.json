@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T21:06:54.474+09:00",
+  "description": "## 📌 작업 내용\n\n가디언웹 채널(`/api/v1/guardian`, `/memories`, `/care-records`, `/confirmation-requests`, `/elders`)과 공개 Swagger UI(`/docs/`)가 둘 다 무인증 상태였습니다. 특히 Swagger 는 `supported-submit-methods` 에 post·put·patch·delete 가 전부 켜져 있어서, 배포 문서 주소를 아는 사람이면 누구나 브라우저에서 \"Try it out → Execute\"만 눌러도 `DELETE /api/v1/care-records/medications/{id}`(어르신 복약 스케줄 삭제)를 그대로 실행할 수 있었습니다. 이 티켓은 그 문을 닫습니다.\n\n로봇 채널(`/api/v1/robot/**`, `/api/v1/seniors/**`)의 공유 비밀 인증은 별도 티켓(307)이 같은 시점에 병렬로 진행 중이며, 이번 작업과는 메커니즘을 섞지 않았습니다 — 가디언웹은 브라우저에서 직접 호출하는 SPA라 번들에 공유 비밀을 넣을 수 없기 때문에 애초에 같은 방식을 쓸 수 없습니다.\n\n**범위를 명확히 나눴습니다.** 완료 조건에 이미 \"세션·로그인 풀 구현은 범위 밖\"이라고 적혀 있어서, 이번 변경은 nginx `auth_basic` 을 이용한 **단기 완화**입니다. 진짜 가디언 로그인/세션 인증을 이번 스프린트에 넣을지는 사람이 결정할 문제로 남겨 둡니다.\n\n문서화 위치에 대해 한 가지 편차가 있습니다. 원래 안내는 `docs/carebot/PROGRESS.md §2.5` 였지만, 그 파일은 `ai-develop`/`ai-main`/`main` 라인에만 존재하고 이 티켓이 붙어 있는 `be-develop` 라인 워크트리에는 없습니다(`git ls-tree origin/be-develop` 로 직접 확인). CLAUDE.md §25를 따라 그 파일을 새로 만들지 않았고, 대신 이 진행 상황을 `infra/README.md`의 새 절과 이 MR 본문에 남겼습니다.\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 내용 |\n| --- | --- |\n| `backend/src/main/resources/application.yml` | `springdoc.swagger-ui.supported-submit-methods` 를 `[get, post, put, patch, delete]` 에서 `[get]` 하나로 제한. 문서(스키마)는 그대로 남고 쓰기 메서드의 \"Try it out\" 실행 버튼만 사라짐 |\n| `OpenApiDocumentationTest.java` | 기존 테스트가 `supportedSubmitMethods` 에 `post` 가 있어야 한다고 단언하고 있어 그대로면 깨짐 — GET 하나만 있어야 한다는 단언으로 교체. 응답 **본문**에서 write 메서드가 사라졌는지 + 문서 자체(스키마)는 남아있는지 동시에 확인하는 테스트 신규 추가 |\n| `infra/nginx/conf.d/bomi.conf` | 가디언 5개 접두사 전용 정규식 `location` 을 신설해 `auth_basic` 적용. 기존 `location /api/` 캐치올(로봇 채널 포함)은 그대로 둠 |\n| `infra/compose.prod.yml` | nginx 서비스에 htpasswd 볼륨 추가. 값이 없으면 compose 가 즉시 실패(무인증으로 조용히 뜨는 것보다 배포가 막히는 쪽을 선택) |\n| `infra/production.env.example` | `NGINX_GUARDIAN_HTPASSWD_FILE` 신규 필수 변수 + htpasswd 생성 명령 예시 추가. 자격 증명 값 자체는 절대 커밋하지 않음 |\n| `scripts/deploy/deploy-common.sh` | `initialize_deploy()` 에 `require_absolute_path NGINX_GUARDIAN_HTPASSWD_FILE` 추가 — 안 그러면 `ComposeEnvironmentPassthroughTest.everyBindMountSourceIsGuarded` 가 실패함(실제로 처음에는 빠뜨려서 로컬 테스트가 잡아냈습니다) |\n| `infra/README.md` | \"가디언 API 접근 제어 (S15P11E102-310)\" 절 신규 — htpasswd 생성 절차, 배포된 컨테이너가 이 설정을 실제로 마운트했는지 확인하는 절차, 상태 코드가 아니라 본문 기준의 curl 검증 절차 |\n\n## 🧪 테스트 내용\n\n```\ncd backend\n./gradlew test\n```\n\n**결과: `BUILD SUCCESSFUL`, 270 tests, 0 failures, 0 ignored (100%), 18.282s.**\n\n진행 중 한 번 빨간불이 있었습니다 — `ComposeEnvironmentPassthroughTest.everyBindMountSourceIsGuarded` 가 새 `NGINX_GUARDIAN_HTPASSWD_FILE` 바인드 마운트를 잡아냈습니다(`deploy-common.sh` 의 절대경로 검증 목록에 아직 없었기 때문). 해당 검증을 추가한 뒤 재실행해서 270 tests 전부 통과를 확인했습니다.\n\n`com.ssafy.bomi.docs.*` 만 별도로도 돌렸습니다: `BUILD SUCCESSFUL`.\n\n## 📷 스크린샷\n\n백엔드·인프라 설정 변경으로 화면 변경이 없습니다.\n\n## ✅ 리뷰 요청 사항\n\n- `infra/nginx/conf.d/bomi.conf` 의 정규식이 다섯 컨트롤러(`GuardianDashboardController`, `MemoryController`, `CareRecordController`, `ConfirmationRequestController`, `ElderProfileController`)의 `@RequestMapping` 과 정확히 일치하는지 봐 주세요. 원래 티켓 본문은 3개 접두어만 언급했지만, `backend/CLAUDE.md` §2 의 채널 표와 `application.yml` 의 `bomi-guardian` springdoc 그룹을 대조해 5개로 확장했습니다 — 스코프 확장이 맞는 판단인지 확인 부탁드립니다.\n- `supported-submit-methods` 를 GET **하나만** 남긴 것(로봇 채널이 아니라 Swagger UI 전역 설정이라 로봇 채널 문서에도 동일하게 적용됨)이 307 작업에 지장을 주지 않는지 확인 부탁드립니다.\n- `NGINX_GUARDIAN_HTPASSWD_FILE` 을 필수로 만들어서, htpasswd 파일을 준비하기 전까지는 운영 nginx 컨테이너 자체가 뜨지 않습니다. 배포 순서(이 MR 머지 → EC2 에서 htpasswd 파일 생성 → 배포)를 팀과 맞춰 주세요.\n\n## 📝 참고 사항\n\n- **이번 변경은 단기 완화이지, 완전한 가디언 인증이 아닙니다.** `auth_basic` 은 가디언 가족 구성원 전체가 공유하는 단일 자격 증명 모델이라 사용자별 구분·감사 로그가 없습니다. 세션/로그인 기반 인증을 언제 넣을지는 완료 조건에 명시된 대로 이 티켓에서 결정하지 않았습니다.\n- **nginx `nginx -t` 문법 검사를 로컬에서 실제로 돌리지 못했습니다.** 이 개발 환경에는 Docker 가 없고, 로컬 nginx 바이너리도 없습니다. 대신 `bomi.conf` 전체를 수동으로 다시 읽으며 중괄호·세미콜론 짝을 확인했습니다 — 이건 `nginx -t` 의 대체가 아니라 최선의 차선책입니다. **배포 전 `docker exec bomi-nginx nginx -t` 로 실제 문법 검사를 한 번은 꼭 돌려 주세요.**\n- **같은 이유로 \"실행 중인 컨테이너가 이 설정을 실제로 마운트했는지\"도 이 세션에서는 검증하지 못했습니다.** `infra/README.md` 에 확인 절차를 적어 뒀고, 배포 담당자가 실제 배포 후 그 절차를 실행해야 완료 조건이 완전히 충족됩니다. **이 부분은 UNVERIFIED 로 남겨둡니다 — 로직(코드·설정)은 검증했지만 실제 배포 환경 검증은 아직입니다.**\n- **가디언 경로에 대한 무인증 접근 차단 자체도 실행 중인 서버 없이는 curl 로 직접 확인하지 못했습니다.** Swagger 쪽은 자동화된 테스트로 검증했고, nginx 쪽은 설정 파일의 정합성을 손으로 대조하는 것으로 갈음했습니다.\n- `docs/carebot/PROGRESS.md` 는 `be-develop` 라인에 존재하지 않아 갱신하지 않았습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 921886,
+  "iid": 190,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "69548bf63176e117b60fc31b7c85b1164491c168",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T21:23:55.157+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-04T21:06:55.538+09:00",
+  "project_id": 1373900,
+  "reference": "!190",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!190",
+    "relative": "!190",
+    "short": "!190"
+  },
+  "reviewers": [],
+  "sha": "a408562f0693da0c0c19d5740233e01c588a9ee3",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-310-be-가디언채널차단",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "4ca88c3e72cd6c412b6a4ed4299f8e99fad2a322",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](infra) S15P11E102-310 가디언 채널과 Swagger 쓰기 노출을 막는다 — 무인증 DELETE 한 번으로 복약 스케줄이 지워지던 문을 닫는다",
+  "updated_at": "2026-08-06T04:05:12.740+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/190",
+  "work_in_progress": false
+}

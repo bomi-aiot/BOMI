@@ -1,0 +1,107 @@
+[
+  {
+    "id": "f9f564e480b5ec06214dc6ab1164d3d4e14c3d37",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-10T07:40:59.036+09:00",
+        "id": 2743869,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 928421,
+        "noteable_iid": 305,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-10T07:40:59.046+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "a2c87c9b60698c4146e64e836c2f2879f40dca43",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 16 commits\n\n<ul><li>dd861811...d91355f5 - 9 commits from branch <code>hotfix/scenario-integration</code></li><li>4f9a1755 - [BE](fix) 확인 요청·대시보드가 어르신의 말과 위급 알림을 잃던 경로 수정</li><li>bdd4e340 - [FE] 보호자 화면을 한 장으로 합치고 보호자의 말로 다시 씀</li><li>c19b8bc6 - [BE] 기억 중요도와 일정 중복 방지</li><li>44fb57d4 - [AI] 시나리오 대화 흐름 통합 개선</li><li>fd400fb4 - [ops] 시연 메모리 정리 스크립트 추가</li><li>daf36648 - [dev] 프론트엔드 원격 연동 실행 설정 추가</li><li>ac1f92f7 - [AI](fix) 리베이스 후 큐 실패 계약 정합화</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/305/diffs?diff_id=2147594&start_sha=dd8618111adc9999deecce9a5315d187a4da8a37)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-10T07:45:41.184+09:00",
+        "id": 2743870,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 928421,
+        "noteable_iid": 305,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-10T07:45:41.200+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "8f3d82bb9632bacc54ef98f07d878b0d90acc5b3",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit 825afdc4f9acb080d71312ac9ac476ca929f02c2",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-10T07:47:58.066+09:00",
+        "id": 2743871,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 928421,
+        "noteable_iid": 305,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-10T07:47:58.072+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

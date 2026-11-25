@@ -1,0 +1,496 @@
+[
+  {
+    "id": "1c5edf7c72f11e27838869fa1bcbe676f77ab47a",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "requested review from @abc1234568",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T16:24:55.651+09:00",
+        "id": 2705135,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T16:24:55.656+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "a96737294637c7e5c585a288f5f9e81bf1bd0bc8",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "assigned to @dyftjr0860",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T16:24:55.673+09:00",
+        "id": 2705136,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T16:24:55.681+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "dbe68541405027eaf6c551f745d055dd09f1580d",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "changed target branch from `main` to `ai-develop`",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T16:26:56.614+09:00",
+        "id": 2705156,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T16:26:56.619+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "5f7e19d13e6b8d544316a742ae9a48404018c787",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "marked the checklist item **린트 검사 완료** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T16:29:42.528+09:00",
+        "id": 2705193,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T16:29:42.534+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "9c3479553152f4a31b8524bfde0684d8bc232648",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "marked the checklist item **타입 검사 완료** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T16:29:43.338+09:00",
+        "id": 2705194,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T16:29:43.342+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ea1c9058a4fccfa492a08870c3b5a646bd2ebd96",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "marked the checklist item **한국어 docstring 검사 완료** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T16:29:44.107+09:00",
+        "id": 2705195,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T16:29:44.110+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "a46d7d5648bacfaac3a6b5c628f82e0e35cbacd2",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "marked the checklist item **단위 및 통합 테스트 완료** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T16:29:45.051+09:00",
+        "id": 2705196,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T16:29:45.055+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "bede1f312b78f84634c121caa8c178b431bca601",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "marked the checklist item **기존 사람 탐지·추적 기능 정상 동작 확인** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T16:29:49.517+09:00",
+        "id": 2705197,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T16:29:49.521+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "c59ee143c9688f7058d307325ffb08e063d1dce2",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "marked the checklist item **추종 방향 및 안전 정지 로직 회귀 테스트 확인** as completed",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T16:29:50.722+09:00",
+        "id": 2705198,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T16:29:50.727+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "620a1cbefe6f4b09179c4c7a3b2af537b02a99bc",
+    "individual_note": false,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "**\\[안전\\] 위치 계산 예외가 STOP으로 처리되지 않음**\n\n`update()`에서 상태를 TRACKING으로 먼저 확정한 뒤 위치를 계산하는데, `calculate_vision_position()`이 예외/None이면 예외가 그대로 밖으로 전파됩니다.\n\n- `follow.py`가 결과를 못 받아 STOP 안전 처리를 건너뜁니다.\n- 위치 계산 실패 프레임인데 상태는 이미 TRACKING으로 넘어가 있습니다.\n\n위치 계산을 try/except로 감싸 실패 시 STOP(NOT_DETECTED)으로 반환하는 게 좋을 것 같습니다.",
+        "commands_changes": {},
+        "commit_id": null,
+        "confidential": false,
+        "created_at": "2026-07-31T17:23:27.811+09:00",
+        "id": 2705794,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "position": {
+          "base_sha": "e96a701522fb39c34d833cb36637c0ad2ee49e41",
+          "head_sha": "3f13361a1f26b1a30e7ead2abd72b93d26def339",
+          "line_range": {
+            "end": {
+              "line_code": "746dbbf33855a00671e4f21981655716176daace_52_149",
+              "new_line": 149,
+              "old_line": null,
+              "type": "new"
+            },
+            "start": {
+              "line_code": "746dbbf33855a00671e4f21981655716176daace_52_149",
+              "new_line": 149,
+              "old_line": null,
+              "type": "new"
+            }
+          },
+          "new_line": 149,
+          "new_path": "robot/ai_vision/src/bomi_vision/tracking.py",
+          "old_line": null,
+          "old_path": "robot/ai_vision/src/bomi_vision/tracking.py",
+          "position_type": "text",
+          "start_sha": "7e94b06ebebb5a5edc5981165dd57527d0838cdc"
+        },
+        "project_id": 1373900,
+        "resolvable": true,
+        "resolved": true,
+        "resolved_at": "2026-07-31T17:46:03.480+09:00",
+        "resolved_by": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "suggestions": [],
+        "system": false,
+        "type": "DiffNote",
+        "updated_at": "2026-07-31T17:46:03.480+09:00"
+      }
+    ],
+    "resolvable": true,
+    "resolved": true
+  },
+  {
+    "id": "686ebafb1a4283aea5b690f7884663b551dd8859",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+          "id": 30865,
+          "locked": false,
+          "name": "설문혁",
+          "public_email": null,
+          "state": "active",
+          "username": "abc1234568",
+          "web_url": "https://lab.ssafy.com/abc1234568"
+        },
+        "body": "approved this merge request",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T17:23:28.122+09:00",
+        "id": 2705795,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T17:23:28.131+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "fe539ba2b8d11f3b9d0b4de6023674ac0affcb2a",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "resolved all threads",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T17:46:03.503+09:00",
+        "id": 2706033,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T17:46:03.506+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "ca66bbd69c546851595211a166c6b3f599953d21",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://secure.gravatar.com/avatar/80d314be3d0056ccea4493945cd70e6b7665e5e3fd84d38e74b11d2147acf0c2?s=80&d=identicon",
+          "id": 30812,
+          "locked": false,
+          "name": "김용석",
+          "public_email": null,
+          "state": "active",
+          "username": "dyftjr0860",
+          "web_url": "https://lab.ssafy.com/dyftjr0860"
+        },
+        "body": "mentioned in commit 4b05aa4a50e003cbae0a0aa3e13cadf769d54d4d",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-07-31T17:46:14.820+09:00",
+        "id": 2706039,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 916686,
+        "noteable_iid": 106,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-07-31T17:46:14.831+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

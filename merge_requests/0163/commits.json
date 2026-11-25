@@ -1,0 +1,136 @@
+[
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-04T11:55:49.000+09:00",
+    "committed_date": "2026-08-04T11:55:49.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-04T11:55:49.000+09:00",
+    "extended_trailers": {},
+    "id": "bd7f865ef66a5db2a2c2eb71c00a0a4e6e58461d",
+    "message": "Merge branch 'robot-develop' into 'robot/feat/S15P11E102-284-iot-raspberry-pi-ec2-mqtt-broker'\n\n# Conflicts:\n#   iot/raspberry-pi/README.md\n#   iot/raspberry-pi/zigbee2mqtt/.gitignore\n#   iot/raspberry-pi/zigbee2mqtt/README.md\n#   iot/raspberry-pi/zigbee2mqtt/compose.yaml\n#   iot/raspberry-pi/zigbee2mqtt/mosquitto/config/mosquitto.conf",
+    "parent_ids": [
+      "c193c6efca238f44b5c8896f0ccde84655dd9e7c",
+      "403fd9b975150de19b5c509dd56834e061a444b8"
+    ],
+    "short_id": "bd7f865e",
+    "title": "Merge branch 'robot-develop' into 'robot/feat/S15P11E102-284-iot-raspberry-pi-ec2-mqtt-broker'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bd7f865ef66a5db2a2c2eb71c00a0a4e6e58461d"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "조은채",
+    "authored_date": "2026-08-04T11:29:10.000+09:00",
+    "committed_date": "2026-08-04T11:29:10.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "조은채",
+    "created_at": "2026-08-04T11:29:10.000+09:00",
+    "extended_trailers": {},
+    "id": "c193c6efca238f44b5c8896f0ccde84655dd9e7c",
+    "message": "[IoT] fix: 문 PIR 이벤트 타입을 백엔드 계약에 맞게 수정\n",
+    "parent_ids": [
+      "0515135b292e7db94e913026bf232113d77daad3"
+    ],
+    "short_id": "c193c6ef",
+    "title": "[IoT] fix: 문 PIR 이벤트 타입을 백엔드 계약에 맞게 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c193c6efca238f44b5c8896f0ccde84655dd9e7c"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "givesilverstick",
+    "authored_date": "2026-08-03T23:16:53.000+09:00",
+    "committed_date": "2026-08-03T23:16:53.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "givesilverstick",
+    "created_at": "2026-08-03T23:16:53.000+09:00",
+    "extended_trailers": {},
+    "id": "0515135b292e7db94e913026bf232113d77daad3",
+    "message": "[IoT] test: MQTT 게이트웨이 설정 검사 및 Smoke Test 추가\n",
+    "parent_ids": [
+      "dab1bd8dde16c9749ff47baf649d4573f00674e3"
+    ],
+    "short_id": "0515135b",
+    "title": "[IoT] test: MQTT 게이트웨이 설정 검사 및 Smoke Test 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0515135b292e7db94e913026bf232113d77daad3"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "givesilverstick",
+    "authored_date": "2026-08-03T23:00:01.000+09:00",
+    "committed_date": "2026-08-03T23:00:01.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "givesilverstick",
+    "created_at": "2026-08-03T23:00:01.000+09:00",
+    "extended_trailers": {},
+    "id": "dab1bd8dde16c9749ff47baf649d4573f00674e3",
+    "message": "[IoT] feat: EC2 MQTT Broker Bridge 설정 추가\n",
+    "parent_ids": [
+      "fb8b91c42f1f806bb74448283f7008d6f9129f39"
+    ],
+    "short_id": "dab1bd8d",
+    "title": "[IoT] feat: EC2 MQTT Broker Bridge 설정 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/dab1bd8dde16c9749ff47baf649d4573f00674e3"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "givesilverstick",
+    "authored_date": "2026-08-03T22:56:30.000+09:00",
+    "committed_date": "2026-08-03T22:56:30.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "givesilverstick",
+    "created_at": "2026-08-03T22:56:30.000+09:00",
+    "extended_trailers": {},
+    "id": "fb8b91c42f1f806bb74448283f7008d6f9129f39",
+    "message": "[IoT] feat: MQTT 번역기 Docker 실행 환경 추가\n",
+    "parent_ids": [
+      "728e05184fd000d7df653c22b9db7be3b109aaf3"
+    ],
+    "short_id": "fb8b91c4",
+    "title": "[IoT] feat: MQTT 번역기 Docker 실행 환경 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fb8b91c42f1f806bb74448283f7008d6f9129f39"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "givesilverstick",
+    "authored_date": "2026-08-03T22:03:28.000+09:00",
+    "committed_date": "2026-08-03T22:03:28.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "givesilverstick",
+    "created_at": "2026-08-03T22:03:28.000+09:00",
+    "extended_trailers": {},
+    "id": "728e05184fd000d7df653c22b9db7be3b109aaf3",
+    "message": "[IoT] feat: Zigbee2MQTT 및 Mosquitto 게이트웨이 구성 추가\n",
+    "parent_ids": [
+      "27a67e4dc7262c1570e2230a4acb893d5e781085"
+    ],
+    "short_id": "728e0518",
+    "title": "[IoT] feat: Zigbee2MQTT 및 Mosquitto 게이트웨이 구성 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/728e05184fd000d7df653c22b9db7be3b109aaf3"
+  },
+  {
+    "author_email": "gcodms56@gmail.com",
+    "author_name": "givesilverstick",
+    "authored_date": "2026-08-03T21:40:34.000+09:00",
+    "committed_date": "2026-08-03T21:40:34.000+09:00",
+    "committer_email": "gcodms56@gmail.com",
+    "committer_name": "givesilverstick",
+    "created_at": "2026-08-03T21:40:34.000+09:00",
+    "extended_trailers": {},
+    "id": "27a67e4dc7262c1570e2230a4acb893d5e781085",
+    "message": "[IoT] refactor: Raspberry Pi MQTT 번역기 디렉터리 구조 정리\n",
+    "parent_ids": [
+      "62f9cf305b0ae77e642ad92fa919089b6f592ba9"
+    ],
+    "short_id": "27a67e4d",
+    "title": "[IoT] refactor: Raspberry Pi MQTT 번역기 디렉터리 구조 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/27a67e4dc7262c1570e2230a4acb893d5e781085"
+  }
+]

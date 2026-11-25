@@ -1,0 +1,33 @@
+{
+  "base_commit_sha": "e12af0e8c38eb921476a3353824047a88c6f541d",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-05T13:56:06.000+09:00",
+      "committed_date": "2026-08-05T13:56:06.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-05T13:56:06.000+09:00",
+      "extended_trailers": {},
+      "id": "be4fce2d0fba4afa6609351e1c7b753148fecd50",
+      "message": "[BE](schema) S15P11E102-330 be-develop 을 되살린다 — V9 를 두 브랜치가 동시에 점유했다\n\nS15P11E102-329 가 오래된 be-develop 위에서 만들어져 머지되면서 두 가지가 한꺼번에\n깨졌다. (1) V9__add_ai_conversation_runtime.sql 이 이미 있던\nV9__add_app_user_birth_date.sql(259) 과 번호를 다투어 Flyway 가 기동 자체를 거부했고\n(\"Found more than one migration with version 9\"), (2) 같은 머지가\nFlywayMigrationValidationTest 의 기대 목록을 \"1~8\" 로 되돌려 9~13 을 추가했던\n커밋들을 덮어썼다. 결과적으로 백엔드 테스트 401건 중 130건이 컨텍스트 로딩 단계에서\n실패하고 있었다.\n\n내용은 건드리지 않고 번호만 V14 로 옮긴다. 이 마이그레이션은 be-develop 이 기동에\n실패하는 동안 어디에도 성공적으로 적용된 적이 없어(체크섬 기록 없음) 재번호가\n안전하고, 반대로 V9 birth_date 는 259 머지 이후 이미 적용됐을 수 있어 건드리지\n않는다. 기대 목록도 실제 파일 수(14개)에 맞춰 복구하고, 같은 사고가 다시 나면\n이 단언이 잡아낸다는 근거를 주석에 남긴다.\n",
+      "parent_ids": [
+        "e12af0e8c38eb921476a3353824047a88c6f541d"
+      ],
+      "short_id": "be4fce2d",
+      "title": "[BE](schema) S15P11E102-330 be-develop 을 되살린다 — V9 를 두 브랜치가 동시에 점유했다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/be4fce2d0fba4afa6609351e1c7b753148fecd50"
+    }
+  ],
+  "created_at": "2026-08-05T14:03:57.784+09:00",
+  "diffs": [],
+  "head_commit_sha": "be4fce2d0fba4afa6609351e1c7b753148fecd50",
+  "id": 2132695,
+  "merge_request_id": 922990,
+  "patch_id_sha": "4988aaff4fb23e3c9a5aa9a10dde6b975b4d5bb2",
+  "real_size": "2",
+  "start_commit_sha": "7ddf5bd3b9c05825438a075b73a1380d489e1490",
+  "state": "without_files"
+}

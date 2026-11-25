@@ -1,0 +1,111 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-05T14:03:57.850+09:00",
+  "description": "## 📌 작업 내용\n\nS15P11E102-253 의 완료 조건 중 마지막 한 줄 — **\"상위 동의가 없는 어르신에게는 동의 질문 자체가 만들어지지 않습니다\"** — 을 위한 백엔드 절반입니다.\n\nT3 동의는 두 겹입니다.\n\n| 층 | 질문 | 저장 위치 |\n| --- | --- | --- |\n| 상위 동의 | \"느낌을 가족과 나눠도 되는 범주인가\" | `app_user.guardian_sharing_consent_status` |\n| 개별 동의 | \"이번 이야기를 전해도 되는가\" | 로봇이 대화로 확인 |\n\n지금까지 로봇은 **위쪽을 볼 방법이 없었습니다.** 대화 문맥 응답의 `SeniorProfile` 에 그 필드가 없어서, 이미 \"그런 건 묻지 말라\"고 설정해 둔 어르신에게도 정서 발화가 쌓이면 45분 뒤 \"가족분께 전해도 될까요\"를 던질 수 있었습니다 — 설정이 있으나 마나였습니다.\n\n## 🔍 주요 변경 사항\n\n| 파일 | 변경 |\n| --- | --- |\n| `context/api/ConversationContextResponse.java` | `SeniorProfile` 에 `boolean guardianSharingConsentGranted` 추가 |\n| `context/application/ConversationContextService.java` | `buildProfile` 이 기존 `isGranted(...)` 로 판정해 채움 |\n| `context/ConversationContextServiceTest.java` | GRANTED 노출 1건, DENIED·NOT_REQUESTED 둘 다 false 인 것 1건 |\n\n### 왜 boolean 을 그대로 노출하는가\n\n다른 동의 게이트(`conditions`, `careRecords`)는 동의가 없으면 **빈 목록**을 돌려줍니다 — 걸러낼 내용이 있기 때문입니다. 이 값은 성격이 다릅니다. 걸러낼 콘텐츠가 아니라 **\"물어봐도 되는가\"라는 권한 자체**라서, 숨길 것이 없고 로봇이 판단하려면 값 자체가 필요합니다.\n\n### 왜 명시적 GRANTED 만 통과인가\n\n기존 `isGranted` 를 그대로 씁니다. `DENIED` 는 물론 기본값 `NOT_REQUESTED`(아직 안 물어봄)도 `false` 로 떨어집니다. \"아직 안 물어봤으니 물어봐도 되겠지\"가 이 값에서 가장 위험한 방향의 실수입니다.\n\n## 🧪 테스트 내용\n\n```\ncd backend\n./gradlew.bat test\nBUILD SUCCESSFUL in 3m 55s\n```\n\nXML 리포트 집계: **408 tests, 0 failures, 0 errors, 0 skipped**\n\n이 티켓이 추가한 테스트만 별도 확인:\n```\nprofileExposesGuardianSharingConsentWhenGranted()      통과\nprofileTreatsDeniedAndNotRequestedAsNotGranted()       통과\n```\n\n## 📷 스크린샷\n\n해당 없음 (백엔드 API 응답 필드 추가).\n\n## ✅ 리뷰 요청 사항\n\n- `boolean` 을 그대로 노출한 판단(다른 동의 게이트의 \"빈 목록\" 방식과 다른 이유)이 납득되는지 봐주세요.\n- 필드 이름을 `guardianSharingConsentGranted`(상태가 아니라 판정 결과)로 둔 것이 맞는지 — `ConsentStatus` 를 그대로 내보내면 로봇이 4개 값의 의미를 알아야 하고, 그 해석이 서버·로봇 두 곳에 생깁니다.\n\n## 📝 참고 사항\n\n- **선행: `S15P11E102-330-be-마이그레이션번호충돌` 위에 쌓여 있습니다.** 지금 be-develop 은 V9 중복으로 백엔드 테스트 130건이 실패하는 상태라, 그 hotfix 가 먼저 머지돼야 이 MR 의 CI 도 초록이 됩니다.\n- 병행: `S15P11E102-253-ai-상위동의확인`(로봇 쪽에서 이 필드를 실제로 읽는 절반). 배포 순서는 백엔드 → 로봇입니다.\n- 실기 미검증 — 로직은 통합 테스트(EmbeddedPostgres)로만 확인했습니다.",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": false,
+  "has_conflicts": false,
+  "id": 922991,
+  "iid": 213,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": "856e3cf99b94956ce766caf3ee11d733985acd67",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-05T14:21:09.792+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-05T14:03:59.394+09:00",
+  "project_id": 1373900,
+  "reference": "!213",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!213",
+    "relative": "!213",
+    "short": "!213"
+  },
+  "reviewers": [],
+  "sha": "776852056cccf540537bd32e4bdb8e2eff8b3e3f",
+  "should_remove_source_branch": false,
+  "source_branch": "S15P11E102-253-be-상위동의",
+  "source_project_id": 1373900,
+  "squash": false,
+  "squash_commit_sha": null,
+  "squash_on_merge": false,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[BE](api) S15P11E102-253 상위 동의 여부를 대화 문맥에 싣는다 — 로봇이 물어도 되는지 판단할 근거",
+  "updated_at": "2026-08-06T04:04:03.708+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/213",
+  "work_in_progress": false
+}

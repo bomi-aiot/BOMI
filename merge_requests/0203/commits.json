@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T02:51:16.000+09:00",
+    "committed_date": "2026-08-05T09:19:44.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T09:19:44.000+09:00",
+    "extended_trailers": {},
+    "id": "79c487b1335300e92a08c84e07c374620048ea52",
+    "message": "[AI](infra) S15P11E102-294 CI 파이프라인이 존재하지 않는 경로를 정정한다 — robot/ai_chat 을 봐야 검사가 의미 있다\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "157a71126bc8c5dbac1940d38d182ffc227531dc"
+    ],
+    "short_id": "79c487b1",
+    "title": "[AI](infra) S15P11E102-294 CI 파이프라인이 존재하지 않는 경로를 정정한다 — robot/ai_chat 을 봐야 검사가 의미 있다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/79c487b1335300e92a08c84e07c374620048ea52"
+  }
+]

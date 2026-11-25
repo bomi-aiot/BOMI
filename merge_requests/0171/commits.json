@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-08-04T12:04:08.000+09:00",
+    "committed_date": "2026-08-04T12:04:08.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-08-04T12:04:08.000+09:00",
+    "extended_trailers": {},
+    "id": "96138e5d83e260d58894b84393cd923212df4a88",
+    "message": "merge: robot-develop 최신 변경 반영\n",
+    "parent_ids": [
+      "6e202e5af65e819c7c87d883afa7b3689ed683e9",
+      "403fd9b975150de19b5c509dd56834e061a444b8"
+    ],
+    "short_id": "96138e5d",
+    "title": "merge: robot-develop 최신 변경 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/96138e5d83e260d58894b84393cd923212df4a88"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-08-04T11:32:00.000+09:00",
+    "committed_date": "2026-08-04T11:32:42.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-08-04T11:32:42.000+09:00",
+    "extended_trailers": {},
+    "id": "6e202e5af65e819c7c87d883afa7b3689ed683e9",
+    "message": "feat: 조이스틱 SLAM 통합 시뮬레이션 실행 추가\n",
+    "parent_ids": [
+      "21664f95a6e7442d1ce0d93edaa96fabba7bf622"
+    ],
+    "short_id": "6e202e5a",
+    "title": "feat: 조이스틱 SLAM 통합 시뮬레이션 실행 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6e202e5af65e819c7c87d883afa7b3689ed683e9"
+  }
+]

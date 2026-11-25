@@ -1,0 +1,125 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+      "id": 30876,
+      "locked": false,
+      "name": "조은채",
+      "public_email": null,
+      "state": "active",
+      "username": "gcodms56",
+      "web_url": "https://lab.ssafy.com/gcodms56"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-03T23:13:10.311+09:00",
+  "description": "## :pushpin: 작업 내용\n\nRaspberry Pi에서 수신한 Zigbee 센서 데이터를 기존 MQTT Translator로 변환하고, 변환된 BOMI 계약 이벤트를 EC2 MQTT Broker로 전달하는 환경을 구성합니다.\n\nTranslator를 Docker Compose 서비스로 추가하고, Raspberry Pi의 로컬 Mosquitto와 EC2 운영 Mosquitto 사이에 TLS Bridge 설정을 추가했습니다.\n\n현재 Raspberry Pi 하드웨어 및 실제 MQTT 계정 인증 테스트가 남아 있어 Draft 상태로 생성합니다.\n\n## :mag: 주요 변경 사항\n\n### MQTT Translator Docker 환경 구성\n\n- 기존 MQTT Translator용 Dockerfile 추가\n- Docker 빌드 제외 파일 설정\n- Docker Compose에 `translator` 서비스 추가\n- Translator가 Compose 내부의 로컬 Mosquitto `mqtt:1883`에 연결하도록 구성\n- MQTT 호스트, 포트, QoS 및 인증정보를 환경변수로 설정할 수 있도록 개선\n- YAML 설정과 환경변수 간 우선순위 테스트 추가\n- 기존 센서 이벤트 변환 로직은 변경하지 않음\n\n### EC2 MQTT Broker Bridge 구성\n\n- Raspberry Pi 로컬 Mosquitto에 Bridge 설정 로딩 구성 추가\n- EC2 운영 Mosquitto 연결 예시 추가\n  - Host: `i15e102.p.ssafy.io`\n  - Port: `8883`\n  - TLS 서버 인증서 검증\n  - Username: `bomi-iot-gateway`\n- `bomi/v1/iot/+/events` 토픽만 EC2 Broker로 단방향 전달\n- QoS 1 적용\n- 원격 발행 메시지의 retain 비활성화\n- 실제 MQTT 비밀번호가 포함된 `bridge.conf`를 Git에서 제외\n- Bridge 설정 및 로그 확인 방법 문서화\n\n### EC2 MQTT Broker 설정 확인\n\n- 운영 Mosquitto 외부 TLS 포트 `8883` 확인\n- 사용자명·비밀번호 인증 적용 확인\n- IoT Gateway ACL 확인\n\n```conf\nuser bomi-iot-gateway\ntopic write bomi/v1/iot/+/events\n```\n\n* Let’s Encrypt 인증서 도메인 확인\n  * `i15e102.p.ssafy.io`\n* 클라이언트 인증서가 필요하지 않음을 확인\n\n## :test_tube: 테스트 내용\n\n* [x] 기존 MQTT Translator 단위 테스트\n\n`25 passed 1 skipped`\n\n* [x] `compose.yaml` YAML 문법 검사 완료\n* [x] Zigbee2MQTT 설정 예시 YAML 문법 검사 완료\n* [x] `git diff --check` 통과\n* [x] 실제 `bridge.conf`의 `.gitignore` 적용 확인\n* [x] EC2 `i15e102.p.ssafy.io:8883` TLS 연결 확인\n* [x] TLS 인증서 CN 및 SAN 도메인 일치 확인\n* [x] Mosquitto 공식 문서 기준 Bridge 및 TLS 설정 문법 확인\n* [x] Mosquitto Healthcheck 및 서비스 시작 순서 개선\n* [x] 실행 전 장치 설정 검사 스크립트 추가\n* [x] 가짜 도어 센서 Smoke Test 스크립트 추가\n* [x] Raspberry Pi에서 Docker Compose 빌드 및 실행\n* [x] Sonoff ZBDongle-P 장치 인식\n* [x] `bomi-iot-gateway` 실제 계정 인증\n* [x] 가짜 MQTT 메시지의 EC2 전달 확인\n* [x] 실제 도어/PIR 센서 E2E 테스트\n* [x] Backend 이벤트 수신 확인\n\n## :camera: 스크린샷\n\n화면 변경 사항 없음\n\nZigbee2MQTT 관리 화면은 Raspberry Pi와 같은 네트워크에서 다음 주소로 접속할 수 있습니다.\n\n`http://<RASPBERRY_PI_IP>:8080`\n\n## :white_check_mark: 리뷰 요청 사항\n\n* Translator Docker 구성과 로컬 Mosquitto 연결 방식이 적절한지 확인 부탁드립니다.\n* 로컬 Mosquitto Bridge를 통한 EC2 이벤트 전달 구조가 적절한지 확인 부탁드립니다.\n* `bomi/v1/iot/+/events`만 원격으로 전달하도록 토픽 범위가 제한되었는지 확인 부탁드립니다.\n* TLS 서버 인증서 검증 설정이 적절한지 확인 부탁드립니다.\n* 실제 MQTT 비밀번호와 장치 설정이 Git에서 충분히 제외되었는지 확인 부탁드립니다.\n* Raspberry Pi 실행 전 추가로 검증해야 할 설정이 있는지 확인 부탁드립니다.\n\n## :pencil: 참고 사항\n\n* 본 MR은 `S15P11E102-279`의 Zigbee2MQTT 및 로컬 Mosquitto 구성을 기반으로 하는 후속 작업입니다.\n* 현재 Target 브랜치는 `robot/feat/S15P11E102-279-iot-raspberry-pi-zigbee2mqtt`입니다.\n* 선행 MR이 `robot-develop`에 머지되면 본 MR의 Target도 `robot-develop`로 변경할 예정입니다.\n* 실제 MQTT 비밀번호는 Git, Jira 및 MR에 기록하지 않고 Raspberry Pi의 로컬 `bridge.conf`에만 설정합니다.\n* Mac 환경에 Docker가 없어 실제 Compose 실행 검증은 Raspberry Pi에서 진행해야 합니다.\n* Raspberry Pi 하드웨어 및 Backend E2E 검증 완료 후 Draft를 해제할 예정입니다.\n\nCloses S15P11E102-284",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 920106,
+  "iid": 163,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::feature"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "f6a9d103369c7f6a320f7cbf77ff0a950b850ef5",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T11:57:56.281+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+    "id": 30876,
+    "locked": false,
+    "name": "조은채",
+    "public_email": null,
+    "state": "active",
+    "username": "gcodms56",
+    "web_url": "https://lab.ssafy.com/gcodms56"
+  },
+  "milestone": null,
+  "prepared_at": "2026-08-03T23:13:11.441+09:00",
+  "project_id": 1373900,
+  "reference": "!163",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!163",
+    "relative": "!163",
+    "short": "!163"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+      "id": 30865,
+      "locked": false,
+      "name": "설문혁",
+      "public_email": null,
+      "state": "active",
+      "username": "abc1234568",
+      "web_url": "https://lab.ssafy.com/abc1234568"
+    }
+  ],
+  "sha": "bd7f865ef66a5db2a2c2eb71c00a0a4e6e58461d",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/feat/S15P11E102-284-iot-raspberry-pi-ec2-mqtt-broker",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "a757635cd459db3921ca3e1a6e61787733c0a6d8",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 17,
+    "count": 17
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[IoT](Raspberry Pi) S15P11E102-284 센서 이벤트 EC2 MQTT Broker 연동",
+  "updated_at": "2026-08-04T11:57:56.621+09:00",
+  "upvotes": 0,
+  "user_notes_count": 1,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/163",
+  "work_in_progress": false
+}

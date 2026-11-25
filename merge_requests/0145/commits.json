@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T17:40:34.000+09:00",
+    "committed_date": "2026-08-02T17:40:34.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T17:40:34.000+09:00",
+    "extended_trailers": {},
+    "id": "470de57817ad5b214a33b0a660276b8eac5f7c2c",
+    "message": "feat: 어르신 프로필 조회 API 구현 (GET /api/v1/elders/profile)\n\n- app_user 기반 기본정보(이름·호칭·동의·시간대·온보딩·대화설정) 반환\n- 스키마에 없는 건강정보·생년월일 등은 제외\n\nS15P11E102-229\n",
+    "parent_ids": [
+      "6b0fe370103cff0be44437a459ea194d24ccecd8"
+    ],
+    "short_id": "470de578",
+    "title": "feat: 어르신 프로필 조회 API 구현 (GET /api/v1/elders/profile)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/470de57817ad5b214a33b0a660276b8eac5f7c2c"
+  }
+]

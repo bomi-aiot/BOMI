@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-20T17:17:19.000+09:00",
+    "committed_date": "2026-07-20T17:17:19.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-20T17:17:19.000+09:00",
+    "extended_trailers": {},
+    "id": "4d31d3bffca6503357a7d106bf93605001289c29",
+    "message": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'ai-develop'\n\n[S15P11E102-61] AI 빌드 검증 Pipeline 기반 구성\n\nSee merge request s15-webmobile3-sub1/S15P11E102!12",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53",
+      "8bfb93d2b1b2610e07da8cc1386cf49fc081aea3"
+    ],
+    "short_id": "4d31d3bf",
+    "title": "Merge branch 'infra/feat/S15P11E102-61-domain-pipelines' into 'ai-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4d31d3bffca6503357a7d106bf93605001289c29"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-20T17:17:19.000+09:00",
+    "committed_date": "2026-07-20T17:17:19.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-20T17:17:19.000+09:00",
+    "extended_trailers": {},
+    "id": "8bfb93d2b1b2610e07da8cc1386cf49fc081aea3",
+    "message": "[S15P11E102-61] AI 빌드 검증 Pipeline 기반 구성\n",
+    "parent_ids": [
+      "cbfadd0da762c5f0301fc8d95a227c5da803ee53"
+    ],
+    "short_id": "8bfb93d2",
+    "title": "[S15P11E102-61] AI 빌드 검증 Pipeline 기반 구성",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8bfb93d2b1b2610e07da8cc1386cf49fc081aea3"
+  }
+]

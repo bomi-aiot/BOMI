@@ -1,0 +1,41 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-04T13:29:32.000+09:00",
+    "committed_date": "2026-08-04T13:29:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-04T13:29:32.000+09:00",
+    "extended_trailers": {},
+    "id": "3807f68dc13363cc1e4943ac6e477926ea72da5b",
+    "message": "Merge branch 'be/feat/S15P11E102-292-medication-reminder' into 'be-develop'\n\n[BE] IoT 미허용 이벤트(MOTION_DETECTED·DOOR_CLOSED) 수신 허용 + 시나리오 타임아웃 워치독\n\nSee merge request s15-webmobile3-sub1/S15P11E102!174",
+    "parent_ids": [
+      "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427",
+      "24386083338dba108db5bd6fde7c858abc9eab55"
+    ],
+    "short_id": "3807f68d",
+    "title": "Merge branch 'be/feat/S15P11E102-292-medication-reminder' into 'be-develop'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/3807f68dc13363cc1e4943ac6e477926ea72da5b"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-04T13:29:32.000+09:00",
+    "committed_date": "2026-08-04T13:29:32.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-04T13:29:32.000+09:00",
+    "extended_trailers": {},
+    "id": "24386083338dba108db5bd6fde7c858abc9eab55",
+    "message": "[BE] IoT 미허용 이벤트(MOTION_DETECTED·DOOR_CLOSED) 수신 허용 + 시나리오 타임아웃 워치독\n",
+    "parent_ids": [
+      "7e70eba533ecd8cf7a7f0ee8d1bb437c9f26e427"
+    ],
+    "short_id": "24386083",
+    "title": "[BE] IoT 미허용 이벤트(MOTION_DETECTED·DOOR_CLOSED) 수신 허용 + 시나리오 타임아웃 워치독",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/24386083338dba108db5bd6fde7c858abc9eab55"
+  }
+]

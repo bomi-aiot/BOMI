@@ -1,0 +1,52 @@
+{
+  "base_commit_sha": "f296d59e809fa894d2d5f53ea224dc7caf12a9bd",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-07T15:13:24.000+09:00",
+      "committed_date": "2026-08-07T15:13:24.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-07T15:13:24.000+09:00",
+      "extended_trailers": {},
+      "id": "68f2810af217a01202aad0fc63d03d0e5bbd67b1",
+      "message": "feat(core): 웨이포인트 기반 사람 탐색 순찰 구현\n",
+      "parent_ids": [
+        "bf67d565a24be6b7549a61293e9f693f326133fc"
+      ],
+      "short_id": "68f2810a",
+      "title": "feat(core): 웨이포인트 기반 사람 탐색 순찰 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/68f2810af217a01202aad0fc63d03d0e5bbd67b1"
+    },
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-07T14:04:29.000+09:00",
+      "committed_date": "2026-08-07T14:04:29.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-07T14:04:29.000+09:00",
+      "extended_trailers": {},
+      "id": "bf67d565a24be6b7549a61293e9f693f326133fc",
+      "message": "feat(robot): Streamlit 웨이포인트 편집 도구 추가\n",
+      "parent_ids": [
+        "f296d59e809fa894d2d5f53ea224dc7caf12a9bd"
+      ],
+      "short_id": "bf67d565",
+      "title": "feat(robot): Streamlit 웨이포인트 편집 도구 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/bf67d565a24be6b7549a61293e9f693f326133fc"
+    }
+  ],
+  "created_at": "2026-08-07T15:19:58.724+09:00",
+  "diffs": [],
+  "head_commit_sha": "68f2810af217a01202aad0fc63d03d0e5bbd67b1",
+  "id": 2142636,
+  "merge_request_id": 926361,
+  "patch_id_sha": "567d1fa52f5e9e13a6c3dc7a59440d732b85a264",
+  "real_size": "18",
+  "start_commit_sha": "f296d59e809fa894d2d5f53ea224dc7caf12a9bd",
+  "state": "without_files"
+}

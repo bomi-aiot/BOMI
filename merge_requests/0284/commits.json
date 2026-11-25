@@ -1,0 +1,118 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-09T01:55:23.000+09:00",
+    "committed_date": "2026-08-09T01:55:23.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-09T01:55:23.000+09:00",
+    "extended_trailers": {},
+    "id": "d19186f812e4fae9bb2fa3ca38f2ff495ef798d2",
+    "message": "merge: hotfix/scenario-integration 병합 — 안전 알림 카드 문구와 위급 토스트 감지를 유지한다\n\n충돌 세 군데 모두 HEAD 를 취했습니다. 상대편은 이 브랜치가 고치기 전의 문구(확인 실패 / 다시 조회해 주세요, 기록이 없다는 것이 ...)이고, 세 번째는 상대편에 해당 블록이 아예 없었습니다.\n",
+    "parent_ids": [
+      "c538dd041cdd23cb919ebb951c962a38a1f4c67d",
+      "9a72c57d793c9037174ec8b93758d8cf0e730837"
+    ],
+    "short_id": "d19186f8",
+    "title": "merge: hotfix/scenario-integration 병합 — 안전 알림 카드 문구와 위급 토스트 감지를 유지한다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d19186f812e4fae9bb2fa3ca38f2ff495ef798d2"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-09T01:49:23.000+09:00",
+    "committed_date": "2026-08-09T01:49:23.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-09T01:49:23.000+09:00",
+    "extended_trailers": {},
+    "id": "c538dd041cdd23cb919ebb951c962a38a1f4c67d",
+    "message": "feat: 위급 알림을 사유별로 표시하고 도착 즉시 토스트로 띄운다\n\n안전 알림 카드가 사유와 무관하게 고정 문구 한 줄만 그렸다. 백엔드는 사유별 문구를 만들어 보내고 있었는데 프론트 매퍼가 그 값을 버렸고, 정작 실기에서 가장 많이 나오는 reason=emergency 는 백엔드 switch 에도 없어 기본 문구로 떨어졌다. 양쪽을 잇고, emergency 는 confirmed_by 로 senior_reply 와 no_reply_to_safety_check 를 갈라 쓴다 - 보호자가 해야 할 일이 다르기 때문이다.\n\n새로 도착한 T1 은 화면 상단 중앙에 위급 토스트로 띄운다. 1초 폴링이라 존재 여부로 판정하면 매 초 다시 뜨므로, 이미 본 id 집합을 두고 신규만 알린다. 첫 응답은 기준선으로만 써서 화면을 여는 순간 지난 알림이 위급으로 튀어나오지 않게 한다.\n\nsafetyAlerts 의 null 판정을 recentActivities 가 배열로 왔는지로 바꾼다. 이전 판정은 T1 이 없는 평상시에도 화면에 조회 실패를 띄워 정상 상태를 오류처럼 보이게 했다. 안전 알림 카드의 두 안내 문구도 고친다 - 화면이 1초마다 스스로 하는 재조회를 사람에게 시키고 있었다.\n\nreset-demo.sql 에 지난 GUARDIAN_ALERT 를 COMPLETED 로 닫는 단계를 추가한다. status='ACTIVE' 가 카드의 유일한 필터라 어제 알림이 시연 첫 화면에 위급으로 떠 있었다.\n",
+    "parent_ids": [
+      "88ae353e9c38e5790540f91e15d03b6399b19d4a"
+    ],
+    "short_id": "c538dd04",
+    "title": "feat: 위급 알림을 사유별로 표시하고 도착 즉시 토스트로 띄운다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c538dd041cdd23cb919ebb951c962a38a1f4c67d"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-08T22:32:36.000+09:00",
+    "committed_date": "2026-08-08T22:32:36.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-08T22:32:36.000+09:00",
+    "extended_trailers": {},
+    "id": "88ae353e9c38e5790540f91e15d03b6399b19d4a",
+    "message": "Merge origin/hotfix/scenario-integration into S15P11E102-379\n\n379 작업이 통합 브랜치에 별도 커밋(1d9f5cd, f22610b)으로 먼저 들어가 있어 같은 파일을 양쪽에서 고친 형태가 됐다. 해결은 전부 이 브랜치(HEAD) 기준이다 — 여기에 378(네비 압축)과 380(안전 알림·폴링 확장)이 얹혀 있어 더 최신이다.\n\n자동 병합이 BomiHomePage 의 산책 버튼 파생값 블록(isWalking/walkAction/walkBusy/walkDisabled)을 두 번 이어붙였다. const 재선언이라 빌드가 죽으므로 하나를 지웠다 — 충돌 마커 밖이라 마커만 지우면 놓치는 자리다.\n\nAppLayout 의 DEMO_NAV_PATHS 는 /schedules 를 포함하는 쪽을 남긴다. 병원 일정 등록 결과를 웹에서 보여주기로 했다.\n",
+    "parent_ids": [
+      "ab32f5d87b65c10d870ed46d75709c06cbe2c8e8",
+      "d802907202ced3c6b22032257bc2e942b7184972"
+    ],
+    "short_id": "88ae353e",
+    "title": "Merge origin/hotfix/scenario-integration into S15P11E102-379",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/88ae353e9c38e5790540f91e15d03b6399b19d4a"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-08T22:21:26.000+09:00",
+    "committed_date": "2026-08-08T22:21:26.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-08T22:21:26.000+09:00",
+    "extended_trailers": {},
+    "id": "ab32f5d87b65c10d870ed46d75709c06cbe2c8e8",
+    "message": "[FE] S15P11E102-380 안전 알림을 보미와 집으로 옮기고 시연 동선 정리\n\n긴급 안전 알림 카드를 보미와 집의 실내 환경 옆에 신설한다. 보미가 통증·자해 신호를 감지해 올린 보호자 알림(care_record GUARDIAN_ALERT)이 여기 뜨며, 1초 폴링으로 몇 초 안에 카드가 붉게 바뀐다. 기존 대시보드의 긴급 배너는 화면 자체를 시연에서 쓰지 않기로 해 옮겨온 것이고, 전화 걸기 버튼은 뺐다.\n\nsafetyAlerts 는 null(조회 실패)과 빈 배열(성공했고 알림 없음)을 구분해 세 상태로 그린다 — 조회 실패를 알림 없음으로 보여주면 보호자가 안심해 버린다.\n\n폴링이 복약 응답과 확인 요청 목록도 갱신하도록 넓힌다. 대시보드 응답 하나가 이미 두 값을 담고 있어 요청 수는 그대로 탭당 1r/s 다. 이게 없으면 어르신이 약을 먹었다고 답해도 화면이 그대로라 조작자가 새로고침을 눌러야 했다.\n\n랜딩과 404 의 진입 경로를 /dashboard 에서 /bomi-home 으로 바꾼다 — 대시보드는 네비에서 뺀 화면이라 착지하면 사이드바에 없는 곳에 놓인다. 병원 일정 등록 결과를 보여줄 /schedules 는 다시 노출한다.\n",
+    "parent_ids": [
+      "b724083a3923331b218be8ad5ecc24cbc0fe51ed"
+    ],
+    "short_id": "ab32f5d8",
+    "title": "[FE] S15P11E102-380 안전 알림을 보미와 집으로 옮기고 시연 동선 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ab32f5d87b65c10d870ed46d75709c06cbe2c8e8"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-08T20:58:50.000+09:00",
+    "committed_date": "2026-08-08T20:58:50.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-08T20:58:50.000+09:00",
+    "extended_trailers": {},
+    "id": "b724083a3923331b218be8ad5ecc24cbc0fe51ed",
+    "message": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리\n\n네비게이션을 DEMO_NAV_PATHS 로 걸러 복약 관리·보미와 집·확인할 일 3개만 노출한다. 화면이 9개라 리허설 때 어디를 눌러야 하는지 매번 헤맸고, 시연 중 미완성 화면이 실수로 열릴 여지도 있었다. 라우트는 살려두어 주소창 접근은 유지된다(개발 중 확인용).\n\n복약 카드의 출처/수정 줄을 뺀다 — 값이 비어 의미가 없었다. 삭제로 미사용이 된 formatDate import 와 medicationSourceLabel 상수를 함께 지운다(noUnusedLocals 가 켜져 있어 남기면 tsc --noEmit 에서 빌드가 죽는다).\n",
+    "parent_ids": [
+      "f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+    ],
+    "short_id": "b724083a",
+    "title": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b724083a3923331b218be8ad5ecc24cbc0fe51ed"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-08T20:36:42.000+09:00",
+    "committed_date": "2026-08-08T20:36:42.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-08T20:36:42.000+09:00",
+    "extended_trailers": {},
+    "id": "f0aa0f8582524e9d24e571fcdfe0a250599a2987",
+    "message": "...\n",
+    "parent_ids": [
+      "aad8331409ab2ee27e54e0f7cb100e0a27295f99"
+    ],
+    "short_id": "f0aa0f85",
+    "title": "...",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+  }
+]

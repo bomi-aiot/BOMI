@@ -1,0 +1,142 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "21",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-22T17:49:16.485+09:00",
+  "description": "## :pushpin: 작업 내용\n\n* ROS 2 패키지 구조를 현재 구현 범위에 맞게 정리했습니다.\n* 기존 `bomi_core` 패키지명을 `core`로 변경하고, 패키지 내부 경로와 실행 진입점, 문서의 명칭을 함께 수정했습니다.\n\n## :mag: 주요 변경 사항\n\n* ROS 2 패키지명 변경\n  * `bomi_core` → `core`\n* Python 패키지 경로 변경\n  * `bomi_core/bomi_core` → `core/core`\n* `package.xml`, `setup.py`, `setup.cfg`의 패키지명과 설치 경로 수정\n* `status_publisher`, `mock_motor_driver`, `keyboard_teleop` 실행 진입점 변경\n* 아직 구현되지 않은 패키지의 빈 placeholder 디렉터리 제거\n  * `bomi_navigation`\n  * `bomi_mapping`\n  * `bomi_sensors`\n  * `bomi_communication`\n  * `bomi_scenario`\n* `robot/README.md`의 현재 패키지 구조와 실행 명령 수정\n\n## :test_tube: 테스트 내용\n\n* ROS 2 패키지 빌드\n* 설치된 실행 파일 확인\n* 상태 발행 노드 실행\n* turtlesim 키보드 제어 확인\n\n## :camera: 스크린샷\n\n## :white_check_mark: 리뷰 요청 사항\n\n* `bomi_core`에서 `core`로 변경한 패키지명이 적절한지 확인 부탁드립니다.\n* 저장소 내 기존 `bomi_core` 참조가 누락 없이 변경됐는지 확인 부탁드립니다.\n* 아직 구현되지 않은 패키지의 placeholder 디렉터리를 제거해도 되는지 확인 부탁드립니다.\n\n## :pencil: 참고 사항\n\n* 패키지명 변경으로 기존 실행 명령이 변경됩니다.\n\n```\n변경 전 ros2 run bomi_core keyboard_teleop\n변경 후ros2 run core keyboard_teleop\n```\n\n* 노드의 주행 명령 생성이나 토픽 동작은 변경하지 않았습니다.\n* 실제 로봇 하드웨어 연동은 이번 작업 범위에 포함되지 않습니다.\n\nCloses S15P11E102-83",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8",
+    "head_sha": "567df29a9394c18c25caa924c1e5d6e7a68baa80",
+    "start_sha": "e294eac3bc3ce3d4b274ef030e9daa03b7a80cd8"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 907369,
+  "iid": 39,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::robot",
+    "type::refactor"
+  ],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "b0e9af84fb0c46fdba9c8f9cf848f83379f460f1",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-23T10:47:53.376+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-07-22T17:49:18.930+09:00",
+  "project_id": 1373900,
+  "reference": "!39",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!39",
+    "relative": "!39",
+    "short": "!39"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/2f0c663c6b452eba4cf917326ccc4d3046b6322f6deeffd298848827f0135452?s=80&d=identicon",
+      "id": 30876,
+      "locked": false,
+      "name": "조은채",
+      "public_email": null,
+      "state": "active",
+      "username": "gcodms56",
+      "web_url": "https://lab.ssafy.com/gcodms56"
+    }
+  ],
+  "sha": "567df29a9394c18c25caa924c1e5d6e7a68baa80",
+  "should_remove_source_branch": true,
+  "source_branch": "robot/refactor/S15P11E102-83-robot-ros2-directory-structure",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "341835f6a2c9dcc4ecd3e5ef9e5e4f1b64569bed",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "robot-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT](ROS 2) S15P11E102-83 ROS 2 패키지 구조 정리",
+  "updated_at": "2026-07-23T10:47:53.663+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 2,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/39",
+  "work_in_progress": false
+}

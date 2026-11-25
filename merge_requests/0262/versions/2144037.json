@@ -1,0 +1,339 @@
+{
+  "base_commit_sha": "f296d59e809fa894d2d5f53ea224dc7caf12a9bd",
+  "commits": [
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T22:44:31.000+09:00",
+      "committed_date": "2026-08-07T22:44:31.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T22:44:31.000+09:00",
+      "extended_trailers": {},
+      "id": "d768492771811164663d78314ef2574286f9884c",
+      "message": "[ROBOT](map) bomi_real_18 지도와 현관·출발 실측 좌표\n\n2026-08-07 22:27 강의장에서 bomi_map.sh 로 다시 그린 지도다. 좌표는 그\n지도의 좌표계에서만 의미가 있으므로 한 커밋으로 묶는다 — 따로 넣으면\n어떤 좌표가 어떤 지도 것인지 되짚을 수 없다.\n\n- entrance: 현관 앞에 세우고 map->base_link TF 실측\n- sofa(LIVING_ROOM)·charging(DEFAULT): 출발 지점 좌표. 로봇이 실제로 서\n  있던 자리라 도달 가능성이 이미 증명된 지점이다\n- window: 옛 지도에서 온 미실측 값이라는 사실을 주석으로 남겼다. 참조하는\n  코드가 없어 값은 그대로 둔다\n\n세 좌표 모두 지도의 주행가능 셀 위에 있음을 확인했다(격자 143x88,\n주행가능 x[-2.73, +4.12] y[-2.13, +1.92]). 옛 지도에서 물려받은 좌표가\n지도 밖으로 나가 시나리오가 통째로 실패하던 문제의 재발 방지 확인이다.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "9caf3523d1e0bf6901c84d981e68f4faef4fe2a8"
+      ],
+      "short_id": "d7684927",
+      "title": "[ROBOT](map) bomi_real_18 지도와 현관·출발 실측 좌표",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d768492771811164663d78314ef2574286f9884c"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T16:54:03.000+09:00",
+      "committed_date": "2026-08-07T16:54:03.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T16:54:03.000+09:00",
+      "extended_trailers": {},
+      "id": "9caf3523d1e0bf6901c84d981e68f4faef4fe2a8",
+      "message": "[ROBOT](nav2) robot_radius 0.30 -> 0.20 실측 반영, 출발 좌표를 저장소에서 복구 가능하게\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "a963393c792547d9d46d1b4ecf61446818d35907"
+      ],
+      "short_id": "9caf3523",
+      "title": "[ROBOT](nav2) robot_radius 0.30 -> 0.20 실측 반영, 출발 좌표를 저장소에서 복구 가능하게",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9caf3523d1e0bf6901c84d981e68f4faef4fe2a8"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T16:36:39.000+09:00",
+      "committed_date": "2026-08-07T16:36:39.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T16:36:39.000+09:00",
+      "extended_trailers": {},
+      "id": "a963393c792547d9d46d1b4ecf61446818d35907",
+      "message": "[ROBOT](nav2) LIVING_ROOM·DEFAULT 좌표를 출발 지점으로 통일하고 재매핑 때 자동 갱신\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "a8d2e75842fb23a4608235a207036fbe68be8486"
+      ],
+      "short_id": "a963393c",
+      "title": "[ROBOT](nav2) LIVING_ROOM·DEFAULT 좌표를 출발 지점으로 통일하고 재매핑 때 자동 갱신",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a963393c792547d9d46d1b4ecf61446818d35907"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "강현",
+      "authored_date": "2026-08-07T14:30:31.000+09:00",
+      "committed_date": "2026-08-07T14:30:31.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "강현",
+      "created_at": "2026-08-07T14:30:31.000+09:00",
+      "extended_trailers": {},
+      "id": "a8d2e75842fb23a4608235a207036fbe68be8486",
+      "message": "Merge branch 'hotfix/scenario-integration' into 'robot/feat/S15P11E102-359-entrance-waypoint-nav2-verify'\n\n# Conflicts:\n#   robot/docs/entrance-waypoint-field-run.md\n#   robot/ros2_ws/src/core/config/room_waypoints.yaml\n#   robot/ros2_ws/src/core/core/goto_waypoint.py\n#   robot/scripts/bomi_goto.sh\n#   robot/scripts/bomi_map.sh\n#   robot/scripts/demo-goto.sh\n#   robot/scripts/demo-map.sh\n#   robot/scripts/lib/remote.sh",
+      "parent_ids": [
+        "f8b2275872897601ff8d668610d9604d9cf4385a",
+        "f296d59e809fa894d2d5f53ea224dc7caf12a9bd"
+      ],
+      "short_id": "a8d2e758",
+      "title": "Merge branch 'hotfix/scenario-integration' into 'robot/feat/S15P11E102-359-entrance-waypoint-nav2-verify'",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a8d2e75842fb23a4608235a207036fbe68be8486"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T13:52:46.000+09:00",
+      "committed_date": "2026-08-07T13:52:46.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T13:52:46.000+09:00",
+      "extended_trailers": {},
+      "id": "f8b2275872897601ff8d668610d9604d9cf4385a",
+      "message": "[ROBOT](nav2) 주행을 실패로 오판하던 3건 — AMCL 확인·대기 교착·종료 코드\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "1f7a4eedf422786e627e06ee3fe7570de689e9a8"
+      ],
+      "short_id": "f8b22758",
+      "title": "[ROBOT](nav2) 주행을 실패로 오판하던 3건 — AMCL 확인·대기 교착·종료 코드",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f8b2275872897601ff8d668610d9604d9cf4385a"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T12:13:56.000+09:00",
+      "committed_date": "2026-08-07T12:13:56.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T12:13:56.000+09:00",
+      "extended_trailers": {},
+      "id": "1f7a4eedf422786e627e06ee3fe7570de689e9a8",
+      "message": "[ROBOT](map) bomi_real_15 지도와 현관 실측 좌표 — Nav2 실주행 확인\n\n강의장(실측 2.73m x 2.21m)에서 자이로 영점 보정을 넣은 뒤 처음으로 회전\n겹침 없이 그려진 지도다. 저장된 지도는 2.95m x 2.35m로 벽 두께를 더한\n실측과 맞고, 방이 하나의 닫힌 사각형으로 벽선이 한 겹이다.\n\n현관 좌표는 로봇을 현관 앞에 세우고 slam_toolbox의 map->base_link TF를\n읽은 값이다. 좌표계가 이 지도 기준이므로 재매핑하면 무효가 된다.\n\n실주행 확인:\n\n  출발  -0.838, -1.136, 3.130 (직선거리 1.73m)\n  목표   0.412,  0.128, -0.208\n  도달   0.420,  0.050, -0.002   위치 오차 7.8cm, 38초\n\n경로 사전 검증에서 출발 cost=0 / 현관 cost=73으로 경로가 있었고,\n초기 위치 발행으로 AMCL이 수렴해 RViz의 2D Pose Estimate 없이 주행했다.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "6a3b8971fc3be8da30e140d4afb206e67a143032"
+      ],
+      "short_id": "1f7a4eed",
+      "title": "[ROBOT](map) bomi_real_15 지도와 현관 실측 좌표 — Nav2 실주행 확인",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1f7a4eedf422786e627e06ee3fe7570de689e9a8"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T12:13:38.000+09:00",
+      "committed_date": "2026-08-07T12:13:38.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T12:13:38.000+09:00",
+      "extended_trailers": {},
+      "id": "6a3b8971fc3be8da30e140d4afb206e67a143032",
+      "message": "[ROBOT](scripts) 로봇 IP 인자화와 모터 드라이버 건강검진, 자이로 진단 도구\n\nIP 고정값이 파일에 박혀 있어 네트워크가 바뀔 때마다 스크립트를 고쳐야 했다.\n--host 로 넘기게 하고 기본값을 강의장 와이파이(192.168.30.30)로 둔다.\n사용자명을 생략하면 ssafy를 붙이고, 순서는 지도 이름과 무관하다.\n\n건강검진(bomi_require_pico)을 추가한다. 1단계는 slam_toolbox만 확인하고\n모터 드라이버는 보지 않아서, pico_driver가 기동 중 죽어도 \"조이스틱으로\n지도를 그리세요\"를 그대로 출력했다. 조이스틱에서 /cmd_vel까지는 멀쩡하고\n그걸 받아 모터로 보낼 노드만 없는 상태라, 화면상 아무 이상이 없는데 로봇만\n안 움직였다. 프로세스 유무만으로는 이 상태를 놓치므로 구독자 수까지 본다.\n실패하면 로그에서 원인 줄만 뽑아 보여준다. 2단계도 같은 구멍이 있었다.\n없으면 Nav2가 경로까지 잘 뽑고 로봇만 제자리에 서서, 실패가 \"주행 실패\"로만\n보인다.\n\n진단 도구 두 개를 넣는다. 둘 다 읽기 전용이라 스택이 도는 중에 띄워도 된다.\n\n- calibrate_gyro.py : 제자리 회전을 재서 배율 보정 계수를 계산한다. 처음\n  방향으로 정확히 돌아와 멈추게 해서, 실제 회전각을 아는 상태로 비교한다.\n- check_yaw.py : 정지 표류와 주행 중 표류를 나눠 본다. 바닥 진동으로 생기는\n  바이어스는 정지 상태로는 안 걸러지므로 직진 검사를 따로 둔다.\n\n1단계에 laser_x/y/z 실측값(0.135, 0.0, 0.240)을 넘긴다. launch 기본값 0은\n임시값이라 그대로 두면 LiDAR가 회전 중심에 있다고 가정하게 된다. 지도 이름\n뒤의 인자는 ros2 launch로 그대로 넘어가므로, SLAM 설정을 바꿔가며 비교할 때\n파일을 고치고 colcon build를 다시 하지 않아도 된다.\n\nlib 아래 .sh를 통째로 배포한다. 파일을 새로 만들 때마다 목록에 추가하는 걸\n잊으면 로봇에서 source가 실패해 스크립트가 첫 줄부터 죽는다.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "f5d41ad40ce7078d21831e114b6c5a61e5792916"
+      ],
+      "short_id": "6a3b8971",
+      "title": "[ROBOT](scripts) 로봇 IP 인자화와 모터 드라이버 건강검진, 자이로 진단 도구",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/6a3b8971fc3be8da30e140d4afb206e67a143032"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T12:13:09.000+09:00",
+      "committed_date": "2026-08-07T12:13:09.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T12:13:09.000+09:00",
+      "extended_trailers": {},
+      "id": "f5d41ad40ce7078d21831e114b6c5a61e5792916",
+      "message": "[ROBOT](core) 자이로 영점 자동 보정 — 회전마다 지도가 겹치던 원인\n\n정지 상태에서 자이로가 초당 1.5555도(=93도/분)를 보고하고 있었다. EKF는\nyaw를 이 자이로 하나로만 만들므로(config/ekf.yaml의 imu0_config에서 vyaw만\ntrue), 40초짜리 제자리 회전이면 그것만으로 62도가 쌓인다. 로봇은 도는데\n지도는 더 돌았다고 믿어, 회전할 때마다 방이 10~20도씩 어긋난 채 겹쳤다.\n직진은 짧고 속도를 엔코더에서 얻으므로 멀쩡해 보였다.\n\n처음에는 배율 오차로 오인해 gyro_scale에 0.852를 넣었다. 같은 측정을 두 번\n하니 845도와 794도(둘 다 실제 720도)로 6% 어긋났고, 순수 배율이면 회차가\n달라도 비율이 같아야 하므로 배율이 아님이 드러났다. 오차가 회전량이 아니라\n시간에 비례했던 것이다. 그래서 gyro_scale은 1.0으로 되돌린다.\n\n값을 상수로 적지 않고 기동할 때마다 재는 이유는 재부팅과 온도마다 달라지기\n때문이다. 실측에서 -1.8092와 -1.8248도/초로 재현됐고, 보정 뒤 정지 표류는\n93.33도/분에서 0.63도/분으로 떨어졌다. 측정 중 로봇이 움직이면 잘못된 영점을\n박아 넣게 되므로, 표본이 흔들리면 보정을 건너뛰고 경고만 남긴다.\n\n함께 고친 것:\n\n- IMU 상태를 기동 첫 프레임에 남긴다. 지금까지는 \"정상->비정상\" 전환에만\n  에러를 찍어서, 재부팅 뒤 처음부터 비정상으로 뜨면 아무 로그도 없었다.\n  실제로 그 상태에서 /imu의 covariance[0]이 -1로 나가 EKF가 자이로를 통째로\n  버렸고, 원인을 찾는 데 오래 걸렸다.\n- Pico 핸드셰이크 앞에 빈 줄을 보내 앞 세션이 남긴 명령 조각을 끊는다.\n  조각에 S가 이어붙어 Pico가 ERR usage로 답하면 ACK가 영영 오지 않는다.\n  실패해도 죽지 않고 startup_attempts만큼 다시 건다.\n- bomi_navigation_real.launch.py가 x4_pro.launch.py에 laser_x/y/z를 넘긴다.\n  안 넘기면 기본값 0이라 AMCL이 회전에서 같은 오차를 먹는다.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "eb4ca37cec2136b4a8169dd19fd3c64d6cdd35c5"
+      ],
+      "short_id": "f5d41ad4",
+      "title": "[ROBOT](core) 자이로 영점 자동 보정 — 회전마다 지도가 겹치던 원인",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f5d41ad40ce7078d21831e114b6c5a61e5792916"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T03:16:05.000+09:00",
+      "committed_date": "2026-08-07T03:16:05.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T03:16:05.000+09:00",
+      "extended_trailers": {},
+      "id": "eb4ca37cec2136b4a8169dd19fd3c64d6cdd35c5",
+      "message": "[ROBOT](scripts) 시연용 2단계 스크립트 — 중복 실행·고아 프로세스·경로 미검증 방지\n",
+      "parent_ids": [
+        "4223a84f878e0b2dff223568bf758f8af4c76a89"
+      ],
+      "short_id": "eb4ca37c",
+      "title": "[ROBOT](scripts) 시연용 2단계 스크립트 — 중복 실행·고아 프로세스·경로 미검증 방지",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/eb4ca37cec2136b4a8169dd19fd3c64d6cdd35c5"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T02:18:02.000+09:00",
+      "committed_date": "2026-08-07T02:18:02.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T02:18:02.000+09:00",
+      "extended_trailers": {},
+      "id": "4223a84f878e0b2dff223568bf758f8af4c76a89",
+      "message": "[ROBOT](map) bomi_real_13 지도와 현관 실측 좌표 — Nav2 실주행 확인\n",
+      "parent_ids": [
+        "21759ce7ab2b46466be84f0a97e6c9322260906e"
+      ],
+      "short_id": "4223a84f",
+      "title": "[ROBOT](map) bomi_real_13 지도와 현관 실측 좌표 — Nav2 실주행 확인",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4223a84f878e0b2dff223568bf758f8af4c76a89"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T02:17:48.000+09:00",
+      "committed_date": "2026-08-07T02:17:48.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T02:17:48.000+09:00",
+      "extended_trailers": {},
+      "id": "21759ce7ab2b46466be84f0a97e6c9322260906e",
+      "message": "[ROBOT](core) robot_radius 0.31 -> 0.30, 모델 외접 반경 0.276 기준\n",
+      "parent_ids": [
+        "648748338f43b7c5abb4fc00fbe003c66e04736a"
+      ],
+      "short_id": "21759ce7",
+      "title": "[ROBOT](core) robot_radius 0.31 -> 0.30, 모델 외접 반경 0.276 기준",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/21759ce7ab2b46466be84f0a97e6c9322260906e"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T02:17:41.000+09:00",
+      "committed_date": "2026-08-07T02:17:41.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T02:17:41.000+09:00",
+      "extended_trailers": {},
+      "id": "648748338f43b7c5abb4fc00fbe003c66e04736a",
+      "message": "[ROBOT](core) 스캔 위생 노드가 이상 스캔을 처음 걸러낼 때 죽던 문제\n",
+      "parent_ids": [
+        "50a8bf080ca751e6f3caade5492ffc5708daf596"
+      ],
+      "short_id": "64874833",
+      "title": "[ROBOT](core) 스캔 위생 노드가 이상 스캔을 처음 걸러낼 때 죽던 문제",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/648748338f43b7c5abb4fc00fbe003c66e04736a"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T01:01:32.000+09:00",
+      "committed_date": "2026-08-07T01:01:32.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T01:01:32.000+09:00",
+      "extended_trailers": {},
+      "id": "50a8bf080ca751e6f3caade5492ffc5708daf596",
+      "message": "[ROBOT](docs) 현관 waypoint 실측·Nav2 주행 실기 절차 시트\n",
+      "parent_ids": [
+        "42fda7d4602ce1ce29f38f514f723baf4250e9f8"
+      ],
+      "short_id": "50a8bf08",
+      "title": "[ROBOT](docs) 현관 waypoint 실측·Nav2 주행 실기 절차 시트",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/50a8bf080ca751e6f3caade5492ffc5708daf596"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T01:00:29.000+09:00",
+      "committed_date": "2026-08-07T01:00:29.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T01:00:29.000+09:00",
+      "extended_trailers": {},
+      "id": "42fda7d4602ce1ce29f38f514f723baf4250e9f8",
+      "message": "Merge remote-tracking branch 'origin/hotfix/scenario-integration' into robot/feat/S15P11E102-359-entrance-waypoint-nav2-verify\n",
+      "parent_ids": [
+        "4333182dacc1640c70f4c9e1c036cb5ac26701c7",
+        "f7425705b486c0ad21f491ce3f6b0635cc526f2b"
+      ],
+      "short_id": "42fda7d4",
+      "title": "Merge remote-tracking branch 'origin/hotfix/scenario-integration' into robot/feat/S15P11E102-359-entrance-waypoint-nav2-verify",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/42fda7d4602ce1ce29f38f514f723baf4250e9f8"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T00:41:04.000+09:00",
+      "committed_date": "2026-08-07T00:41:04.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T00:41:04.000+09:00",
+      "extended_trailers": {},
+      "id": "4333182dacc1640c70f4c9e1c036cb5ac26701c7",
+      "message": "[ROBOT](bridge) launch에 waypoint_file 노출 — 좌표를 고쳐도 반영되지 않던 문제\n",
+      "parent_ids": [
+        "5eab2decb51de668260d74d7e468083ae27a8474"
+      ],
+      "short_id": "4333182d",
+      "title": "[ROBOT](bridge) launch에 waypoint_file 노출 — 좌표를 고쳐도 반영되지 않던 문제",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4333182dacc1640c70f4c9e1c036cb5ac26701c7"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T00:31:02.000+09:00",
+      "committed_date": "2026-08-07T00:31:02.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T00:31:02.000+09:00",
+      "extended_trailers": {},
+      "id": "5eab2decb51de668260d74d7e468083ae27a8474",
+      "message": "[ROBOT](bridge) LIVING_ROOM 목적지 복구 — 매핑표 누락으로 세 시나리오가 FAILED\n",
+      "parent_ids": [
+        "220f476192dc395858a26022be339af9a8bbcd56"
+      ],
+      "short_id": "5eab2dec",
+      "title": "[ROBOT](bridge) LIVING_ROOM 목적지 복구 — 매핑표 누락으로 세 시나리오가 FAILED",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5eab2decb51de668260d74d7e468083ae27a8474"
+    },
+    {
+      "author_email": "khyeon.dev@gmail.com",
+      "author_name": "kh",
+      "authored_date": "2026-08-07T00:24:57.000+09:00",
+      "committed_date": "2026-08-07T00:24:57.000+09:00",
+      "committer_email": "khyeon.dev@gmail.com",
+      "committer_name": "kh",
+      "created_at": "2026-08-07T00:24:57.000+09:00",
+      "extended_trailers": {},
+      "id": "220f476192dc395858a26022be339af9a8bbcd56",
+      "message": "feat(robot): [S15P11E102-359] 이름으로 한 지점만 주행하는 goto_waypoint 추가\n",
+      "parent_ids": [
+        "82cc31e7c92d412c0254b0c31dd954e337126a49"
+      ],
+      "short_id": "220f4761",
+      "title": "feat(robot): [S15P11E102-359] 이름으로 한 지점만 주행하는 goto_waypoint 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/220f476192dc395858a26022be339af9a8bbcd56"
+    }
+  ],
+  "created_at": "2026-08-07T22:45:12.060+09:00",
+  "diffs": [],
+  "head_commit_sha": "d768492771811164663d78314ef2574286f9884c",
+  "id": 2144037,
+  "merge_request_id": 927039,
+  "patch_id_sha": "cc983245c6c930129621acc15b971cf775ee8d35",
+  "real_size": "24",
+  "start_commit_sha": "6af06c054708b2ffc0b367d1b8259b7327ab8aec",
+  "state": "without_files"
+}

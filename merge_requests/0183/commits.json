@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-04T16:35:33.000+09:00",
+    "committed_date": "2026-08-04T17:19:30.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-04T17:19:30.000+09:00",
+    "extended_trailers": {},
+    "id": "21d8a58d97fc935cad50d1e9f4e68770c07519d1",
+    "message": "[AI](chat) S15P11E102-306 대화 연속성 결함을 고친다 — conversation_id 를 조건부로만 넘겨 체크포인트가 지워지지 않게 한다\n\ngraph/turn.py 가 매 턴 \"conversation_id\": conversation_id 를 무조건 입력에 실었는데,\n실런타임 호출부(bootstrap.py)는 이 인자를 넘기지 않아 값이 항상 None 이었다.\nstate.py 의 conversation_id 에는 reducer 가 없어(기본 LastValue 채널) 그 None 이\n체크포인터에 저장돼 있던 값을 매 턴 덮어썼다. 백엔드는 conversationId=null 을\n\"새 대화를 열어라\"로 해석하므로, 실제로는 발화마다 새 conversation 행이 생겼다 —\n\"최근 대화\" 문맥 조립이 항상 비어 있던 근본 원인이다. 테스트 대역 둘이 호출마다\n무조건 \"conversation-1\"을 돌려줘서 이 결함이 있어도 테스트는 계속 초록이었다.\n\n- graph/turn.py: conversation_id 를 값이 있을 때만 입력에 넣는다.\n- graph/ingress.py: note_interaction 에 _conversation_boundary 를 추가해, 유휴\n  시간이 policy.CONVERSATION_BOUNDARY_IDLE_SEC(30분)를 넘으면 conversation_id 를\n  명시적으로 비워 새 대화를 연다. door_event·backend_command·능동 발화 경로는\n  건드리지 않는다(트리거가 다르다).\n- backend_client/conversation_client.py, graph/build.py: record_turn 반환을\n  conversationId 단일 값에서 (conversationId, messageId)로 넓힌다. messageId 는\n  어르신 발화 행에 대해서만 state.last_message_id(신설)로 남는다 — 255 번의\n  FactCandidate.fromConversationMessage 가 sourceMessageId 로 요구한다.\n- jobs/scheduler.py: contract_tick 에 \"지금 이 대화\" id 를 등록 시점이 아니라 매\n  틱마다 localstore/runtime(신설 컬럼)에서 새로 읽어 넘긴다 — \"한 대화에 활성\n  후보 하나\" 규칙(CLAUDE.md §12)이 로봇 쪽에서도 성립하게 한다.\n- localstore/schema.py, runtime.py: runtime_state 에 conversation_id 컬럼 추가.\n- 테스트 대역(FakeConversationClient, RecordingConversationClient)을 서버와 같은\n  계약으로 바꾼다 — null-in 이면 새 id 발급, 아니면 에코.\n\n462 passed in 16.34s, ruff all clean.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "0f7170929553d63fc70e94525be909279e145d4a"
+    ],
+    "short_id": "21d8a58d",
+    "title": "[AI](chat) S15P11E102-306 대화 연속성 결함을 고친다 — conversation_id 를 조건부로만 넘겨 체크포인트가 지워지지 않게 한다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/21d8a58d97fc935cad50d1e9f4e68770c07519d1"
+  },
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-04T16:35:06.000+09:00",
+    "committed_date": "2026-08-04T16:35:06.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-04T16:35:06.000+09:00",
+    "extended_trailers": {},
+    "id": "0f7170929553d63fc70e94525be909279e145d4a",
+    "message": "[AI](test) S15P11E102-319 부트스트랩 오디오 대역의 무한 대기를 고친다 — 인자 하나가 빠지면 재시도가 영원한 침묵이 된다\n\n298 이 bootstrap.py 의 오디오 캡처 호출에 onset_timeout_seconds 인자를 추가했지만,\ntests/test_bootstrap.py 의 ScriptedAudioIn.capture()/FlakyAudio.capture() 대역은\n그 인자를 받지 않았다. 호출부와 대역의 시그니처가 어긋나 매 호출이 TypeError 로\n죽고, 그 예외를 삼키는 루프가 결과를 하나도 소비하지 못한 채 영원히 돌아\ntest_the_loop_puts_each_utterance_through_the_graph 가 무한 대기에 빠졌다.\n\nS15P11E102-306 브랜치가 298 이 머지된 뒤 갈라져서 이 결함을 그대로 물려받았고,\n306 의 테스트 게이트를 통과시키려면 먼저 고쳐야 했다. 306 자체의 변경과는\n무관하므로 별도 커밋·별도 티켓(319)으로 분리한다.\n\n두 대역의 capture(self, onset_timeout_seconds=None) 로 시그니처를 맞췄다.\n",
+    "parent_ids": [
+      "106b715a2964fa66a29d9aa5f11c7e2778257369"
+    ],
+    "short_id": "0f717092",
+    "title": "[AI](test) S15P11E102-319 부트스트랩 오디오 대역의 무한 대기를 고친다 — 인자 하나가 빠지면 재시도가 영원한 침묵이 된다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0f7170929553d63fc70e94525be909279e145d4a"
+  }
+]

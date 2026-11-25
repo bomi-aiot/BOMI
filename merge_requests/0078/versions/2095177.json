@@ -1,0 +1,86 @@
+{
+  "base_commit_sha": "da666ec1cbd0d8e6cda82c380220a0e40379fb4c",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-28T11:23:42.000+09:00",
+      "committed_date": "2026-07-28T11:23:42.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-28T11:23:42.000+09:00",
+      "extended_trailers": {},
+      "id": "98b2139cd231a4ccbe9e5e1211cf45119476fe0d",
+      "message": "[BE](chore) S15P11E102-160 Flyway 도입 및 초기 스키마 V1 구성\n",
+      "parent_ids": [
+        "da666ec1cbd0d8e6cda82c380220a0e40379fb4c"
+      ],
+      "short_id": "98b2139c",
+      "title": "[BE](chore) S15P11E102-160 Flyway 도입 및 초기 스키마 V1 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/98b2139cd231a4ccbe9e5e1211cf45119476fe0d"
+    }
+  ],
+  "created_at": "2026-07-28T11:29:03.965+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,225 @@\n+-- V1 : BOMI 초기 스키마 (현재 JPA 엔티티 기준)\n+--\n+-- 규약:\n+--  * 모든 PK는 애플리케이션 생성 UUID (GenerationType.UUID) → DB 기본값 없음.\n+--  * 연관관계는 raw UUID 논리 참조. 물리 FK는 두지 않음(엔티티 컨벤션과 일치).\n+--  * enum(@Enumerated STRING) → varchar, JSONB → jsonb, TEXT[] → varchar(255)[],\n+--    OffsetDateTime → timestamptz.\n+--  * embedding(VECTOR)/pgvector는 엔티티가 아직 매핑하지 않아 제외 → 후속 V2.\n+-- Hibernate ddl-auto=validate 로 엔티티↔스키마 정합을 검증한다.\n+\n+-- 사용자 ------------------------------------------------------------------\n+CREATE TABLE app_user (\n+    id                              uuid          NOT NULL,\n+    user_type                       varchar(30)   NOT NULL,\n+    name                            varchar(100)  NOT NULL,\n+    email                           varchar(255),\n+    preferred_name                  varchar(100),\n+    conversation_preferences        jsonb         NOT NULL,\n+    onboarding_status               varchar(30)   NOT NULL,\n+    time_zone                       varchar(50)   NOT NULL,\n+    personalization_consent_status  varchar(30)   NOT NULL,\n+    health_data_consent_status      varchar(30)   NOT NULL,\n+    schedule_consent_status         varchar(30)   NOT NULL,\n+    guardian_sharing_consent_status varchar(30)   NOT NULL,\n+    status                          varchar(30)   NOT NULL,\n+    created_at                      timestamptz   NOT NULL,\n+    updated_at                      timestamptz   NOT NULL,\n+    CONSTRAINT pk_app_user PRIMARY KEY (id)\n+);\n+\n+-- 로봇 --------------------------------------------------------------------\n+CREATE TABLE robot (\n+    id                      uuid          NOT NULL,\n+    senior_id               uuid,\n+    device_id               varchar(64),\n+    current_mode            varchar(30)   NOT NULL,\n+    ambient_temperature_c   numeric(5, 2),\n+    ambient_humidity_percent numeric(5, 2),\n+    ambient_observed_at     timestamptz,\n+    is_active               boolean       NOT NULL,\n+    CONSTRAINT pk_robot PRIMARY KEY (id),\n+    CONSTRAINT uq_robot_device_id UNIQUE (device_id)\n+);\n+\n+-- 돌봄 관계 ----------------------------------------------------------------\n+CREATE TABLE care_relationship (\n+    id                                          uuid          NOT NULL,\n+    senior_id                                   uuid          NOT NULL,\n+    guardian_id                                 uuid          NOT NULL,\n+    priority                                    varchar(30)   NOT NULL,\n+    status                                      varchar(30)   NOT NULL,\n+    connected_at                                timestamptz   NOT NULL,\n+    care_management_permission_status           varchar(30)   NOT NULL,\n+    care_management_permission_updated_at       timestamptz,\n+    care_management_permission_granted_by_user_id uuid,\n+    CONSTRAINT pk_care_relationship PRIMARY KEY (id)\n+);\n+\n+-- 온보딩 세션 --------------------------------------------------------------\n+CREATE TABLE onboarding_session (\n+    id                    uuid          NOT NULL,\n+    senior_id             uuid          NOT NULL,\n+    robot_id              uuid,\n+    question_set_version  varchar(50),\n+    started_channel       varchar(30)   NOT NULL,\n+    status                varchar(30)   NOT NULL,\n+    current_question_code varchar(100),\n+    started_at            timestamptz   NOT NULL,\n+    completed_at          timestamptz,\n+    ended_at              timestamptz,\n+    CONSTRAINT pk_onboarding_session PRIMARY KEY (id)\n+);\n+\n+-- 온보딩 답변 --------------------------------------------------------------\n+CREATE TABLE onboarding_answer (\n+    id                    uuid          NOT NULL,\n+    session_id            uuid          NOT NULL,\n+    question_code         varchar(100)  NOT NULL,\n+    answer_value          jsonb,\n+    answered_channel      varchar(30)   NOT NULL,\n+    respondent_user_id    uuid,\n+    source_conversation_id uuid,\n+    source_message_id     uuid,\n+    verification_status   varchar(30)   NOT NULL,\n+    confirmed_by_user_id  uuid,\n+    answered_at           timestamptz,\n+    confirmed_at          timestamptz,\n+    updated_at            timestamptz,\n+    CONSTRAINT pk_onboarding_answer PRIMARY KEY (id)\n+);\n+\n+-- 시나리오 ----------------------------------------------------------------\n+CREATE TABLE scenario (\n+    id                uuid          NOT NULL,\n+    senior_id         uuid          NOT NULL,\n+    robot_id          uuid          NOT NULL,\n+    external_event_id varchar(255),\n+    scenario_type     varchar(50)   NOT NULL,\n+    final_status      varchar(50)   NOT NULL,\n+    CONSTRAINT pk_scenario PRIMARY KEY (id)\n+);\n+\n+-- 대화 --------------------------------------------------------------------\n+CREATE TABLE conversation (\n+    id                      uuid          NOT NULL,\n+    senior_id               uuid          NOT NULL,\n+    scenario_id             uuid,\n+    status                  varchar(30)   NOT NULL,\n+    started_at              timestamptz,\n+    ended_at                timestamptz,\n+    raw_messages_expires_at timestamptz,\n+    CONSTRAINT pk_conversation PRIMARY KEY (id)\n+);\n+\n+-- 대화 메시지 --------------------------------------------------------------\n+CREATE TABLE conversation_message (\n+    id              uuid          NOT NULL,\n+    conversation_id uuid          NOT NULL,\n+    sequence_no     integer       NOT NULL,\n+    role            varchar(20)   NOT NULL,\n+    content         text          NOT NULL,\n+    occurred_at     timestamptz   NOT NULL,\n+    created_at      timestamptz   NOT NULL,\n+    CONSTRAINT pk_conversation_message PRIMARY KEY (id),\n+    CONSTRAINT uq_conversation_message_seq UNIQUE (conversation_id, sequence_no)\n+);\n+\n+-- 대화 요약 ----------------------------------------------------------------\n+CREATE TABLE conversation_summary (\n+    id                   uuid          NOT NULL,\n+    senior_id            uuid          NOT NULL,\n+    conversation_id      uuid,\n+    summary_type         varchar(30)   NOT NULL,\n+    period_started_at    timestamptz   NOT NULL,\n+    period_ended_at      timestamptz   NOT NULL,\n+    content              text          NOT NULL,\n+    source_message_count integer       NOT NULL,\n+    generated_at         timestamptz   NOT NULL,\n+    superseded_by_id     uuid,\n+    CONSTRAINT pk_conversation_summary PRIMARY KEY (id),\n+    CONSTRAINT uq_conversation_summary_period\n+        UNIQUE (senior_id, summary_type, period_started_at, period_ended_at)\n+);\n+\n+-- 사실 후보 ----------------------------------------------------------------\n+CREATE TABLE fact_candidate (\n+    id                        uuid          NOT NULL,\n+    senior_id                 uuid          NOT NULL,\n+    source_type               varchar(40)   NOT NULL,\n+    onboarding_answer_id      uuid,\n+    conversation_id           uuid,\n+    source_message_id         uuid,\n+    target_domain             varchar(40)   NOT NULL,\n+    fact_type                 varchar(80)   NOT NULL,\n+    operation                 varchar(20)   NOT NULL,\n+    target_entity_id          uuid,\n+    proposed_value            jsonb         NOT NULL,\n+    confirmed_value           jsonb,\n+    missing_fields            varchar(255)[] NOT NULL,\n+    risk_level                varchar(20)   NOT NULL,\n+    status                    varchar(40)   NOT NULL,\n+    clarification_reason      varchar(60),\n+    clarification_count       integer       NOT NULL,\n+    initiated_by_user_id      uuid,\n+    confirmed_by_user_id      uuid,\n+    requires_coordination     boolean       NOT NULL,\n+    coordination_status       varchar(50)   NOT NULL,\n+    senior_position           varchar(30)   NOT NULL,\n+    primary_guardian_decision varchar(50)   NOT NULL,\n+    primary_guardian_id       uuid,\n+    contact_attempt_count     integer       NOT NULL,\n+    last_contact_attempted_at timestamptz,\n+    unreachable_reason        varchar(50),\n+    coordination_deadline_at  timestamptz,\n+    coordination_completed_at timestamptz,\n+    coordination_note         text,\n+    materialized_target_id    uuid,\n+    materialized_at           timestamptz,\n+    created_at                timestamptz   NOT NULL,\n+    updated_at                timestamptz   NOT NULL,\n+    confirmed_at              timestamptz,\n+    expires_at                timestamptz,\n+    CONSTRAINT pk_fact_candidate PRIMARY KEY (id)\n+);\n+\n+-- 장기 기억 ----------------------------------------------------------------\n+CREATE TABLE memory (\n+    id                    uuid          NOT NULL,\n+    senior_id             uuid          NOT NULL,\n+    source_conversation_id uuid,\n+    source_summary_id     uuid,\n+    source_candidate_id   uuid,\n+    superseded_by_id      uuid,\n+    memory_type           varchar(50)   NOT NULL,\n+    content               text          NOT NULL,\n+    verification_status   varchar(30)   NOT NULL,\n+    lifecycle_status      varchar(30)   NOT NULL,\n+    visibility            varchar(30)   NOT NULL,\n+    keywords              varchar(255)[],\n+    importance            smallint,\n+    first_observed_at     timestamptz,\n+    last_confirmed_at     timestamptz,\n+    last_used_at          timestamptz,\n+    CONSTRAINT pk_memory PRIMARY KEY (id),\n+    CONSTRAINT uq_memory_source_candidate UNIQUE (source_candidate_id)\n+);\n+\n+-- 돌봄 기록 ----------------------------------------------------------------\n+CREATE TABLE care_record (\n+    id                    uuid          NOT NULL,\n+    senior_id             uuid          NOT NULL,\n+    parent_record_id      uuid,\n+    scenario_id           uuid,\n+    source_conversation_id uuid,\n+    source_message_id     uuid,\n+    recipient_guardian_id uuid,\n+    created_by_user_id    uuid,\n+    source_candidate_id   uuid,\n+    record_type           varchar(50)   NOT NULL,\n+    status                varchar(30)   NOT NULL,\n+    details               jsonb         NOT NULL,\n+    recurrence            jsonb,\n+    CONSTRAINT pk_care_record PRIMARY KEY (id),\n+    CONSTRAINT uq_care_record_source_candidate UNIQUE (source_candidate_id)\n+);\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/resources/db/migration/V1__init.sql",
+      "old_path": "backend/src/main/resources/db/migration/V1__init.sql",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -11,8 +11,14 @@ spring:\n     password: ${POSTGRES_PASSWORD:change-me}\n   jpa:\n     hibernate:\n-      ddl-auto: update\n+      # Flyway owns the schema; Hibernate only checks entity↔schema alignment.\n+      ddl-auto: validate\n     open-in-view: false\n+  flyway:\n+    enabled: true\n+    # Assumes a fresh (empty) database. If deploying onto an existing schema,\n+    # set this true so Flyway baselines the current state instead of failing.\n+    baseline-on-migrate: false\n management:\n   endpoints:\n     web:\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/resources/application.yml",
+      "old_path": "backend/src/main/resources/application.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -6,6 +6,10 @@\n # tests (e.g. OpenApiDocumentationTest). See notes on H2/PostgreSQL type\n # differences in the PR.\n spring:\n+  # H2 slice tests keep using Hibernate schema generation; Flyway (Postgres DDL)\n+  # must stay off here or it would run the Postgres-specific V1 against H2.\n+  flyway:\n+    enabled: false\n   datasource:\n     url: jdbc:h2:mem:bomi;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE\n     driver-class-name: org.h2.Driver\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/test/resources/application-datajpa.yml",
+      "old_path": "backend/src/test/resources/application-datajpa.yml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -19,6 +19,8 @@ dependencies {\n     implementation 'org.springframework.boot:spring-boot-starter-websocket'\n     implementation 'org.springframework.integration:spring-integration-mqtt'\n     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.17'\n+    implementation 'org.flywaydb:flyway-core'\n+    implementation 'org.flywaydb:flyway-database-postgresql'\n     runtimeOnly 'org.postgresql:postgresql'\n     compileOnly 'org.projectlombok:lombok'\n     annotationProcessor 'org.projectlombok:lombok'\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/build.gradle",
+      "old_path": "backend/build.gradle",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "98b2139cd231a4ccbe9e5e1211cf45119476fe0d",
+  "id": 2095177,
+  "merge_request_id": 910173,
+  "patch_id_sha": "b1455e7f833cea47637f2b3684d1cd84fcc9926b",
+  "real_size": "4",
+  "start_commit_sha": "da666ec1cbd0d8e6cda82c380220a0e40379fb4c",
+  "state": "collected"
+}

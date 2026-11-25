@@ -1,0 +1,170 @@
+{
+  "base_commit_sha": "89e98cfe1e488ff3bb0746a63266f324a23adc82",
+  "commits": [
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-27T09:34:28.000+09:00",
+      "committed_date": "2026-07-27T09:34:28.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-27T09:34:28.000+09:00",
+      "extended_trailers": {},
+      "id": "53a758947f1574902fab6e8f9d5dc1662ace307f",
+      "message": "docs(ai) : [S15P11E102-121] 사용자 위치값 검증 책임 명확화\n",
+      "parent_ids": [
+        "1e88aec63cfd2101b5717dc94ad1244cfcdfa6ef"
+      ],
+      "short_id": "53a75894",
+      "title": "docs(ai) : [S15P11E102-121] 사용자 위치값 검증 책임 명확화",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/53a758947f1574902fab6e8f9d5dc1662ace307f"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-26T20:06:59.000+09:00",
+      "committed_date": "2026-07-26T20:06:59.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-26T20:06:59.000+09:00",
+      "extended_trailers": {},
+      "id": "1e88aec63cfd2101b5717dc94ad1244cfcdfa6ef",
+      "message": "feat(ai): [S15P11E102-121] 사용자 위치 계산 및 비전 결과 생성\n",
+      "parent_ids": [
+        "89e98cfe1e488ff3bb0746a63266f324a23adc82"
+      ],
+      "short_id": "1e88aec6",
+      "title": "feat(ai): [S15P11E102-121] 사용자 위치 계산 및 비전 결과 생성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1e88aec63cfd2101b5717dc94ad1244cfcdfa6ef"
+    }
+  ],
+  "created_at": "2026-07-27T09:34:53.004+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,40 @@\n+# S15P11E102-121 사용자 위치 계산 및 비전 결과 생성\n+\n+## 목표\n+\n+사람 탐지 목록과 프레임 크기에서 사람 수 상태와 화면 기준 사용자 위치 결과를 생성하고 실시간 디버그 화면에 연결한다.\n+\n+## 입력과 출력 계약\n+\n+- 입력: `list[PersonDetection]`, 양의 정수 프레임 너비와 높이\n+- 출력: `VisionPositionResult`\n+- 0명은 `NOT_FOUND`, 한 명은 `USER_DETECTED`, 두 명 이상은 `MULTIPLE_PEOPLE`\n+- 위치는 한 명일 때만 제공하며 다중 인물 중 특정 사람을 선택하지 않는다.\n+\n+## 작업 범위\n+\n+- 화면 중심 좌표, 정규화 수평·수직 오프셋 계산\n+- 화면 대비 바운딩 박스 높이 비율 계산\n+- 사람 수 상태 결과 생성\n+- 기존 카메라 파이프라인과 디버그 화면 연결\n+- 순수 계산 단위 테스트와 README 갱신\n+\n+## 제외 범위\n+\n+ByteTrack, Track ID, 프레임 간 사용자 유지, 실제 거리와 3차원 좌표, 카메라 보정, 상태 히스테리시스, ROS2와 로봇 제어는 구현하지 않는다.\n+\n+## 계산 방식\n+\n+박스 좌표를 프레임 경계로 제한한 뒤 중심점과 화면 중심 기준 `[-1.0, 1.0]` 오프셋을 계산한다. `height_ratio`는 제한된 박스 높이를 프레임 높이로 나눈 화면 내 크기 비율이며 실제 거리가 아니다.\n+\n+## 테스트 계획\n+\n+중앙·좌우·상하 위치, 높이 비율, 0명·1명·다중 인물 상태, 잘못된 프레임 크기와 박스, 프레임 밖 좌표 제한을 외부 장비 없이 검증한다.\n+\n+## 완료 조건\n+\n+- [x] 도메인 계약과 순수 위치 계산 구현\n+- [x] 실시간 파이프라인과 표시 연결\n+- [x] 단위 테스트와 README 갱신\n+- [x] 전체 표준 검사 통과\n+- [x] 실제 카메라 수동 검증\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_vision/docs/plans/completed/S15P11E102-121-user-position-result.md",
+      "old_path": "robot/ai_vision/docs/plans/completed/S15P11E102-121-user-position-result.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -7,7 +7,11 @@ import cv2\n import numpy as np\n from numpy.typing import NDArray\n \n-from bomi_vision.domain import PersonDetection\n+from bomi_vision.domain import (\n+    PersonDetection,\n+    VisionPositionResult,\n+    VisionResultStatus,\n+)\n \n Frame = NDArray[np.uint8]\n \n@@ -59,12 +63,18 @@ class OpenCVDebugView:\n         \"\"\"\n         self._window_name = window_name\n \n-    def show(self, frame: Frame, detections: Sequence[PersonDetection]) -> bool:\n+    def show(\n+        self,\n+        frame: Frame,\n+        detections: Sequence[PersonDetection],\n+        result: VisionPositionResult,\n+    ) -> bool:\n         \"\"\"현재 프레임에 모든 사람의 박스와 신뢰도를 표시한다.\n \n         Args:\n             frame: 표시할 OpenCV BGR 이미지.\n             detections: 화면에 그릴 모든 사람 탐지 결과.\n+            result: 사람 수 상태와 한 명일 때의 화면 기준 위치.\n \n         Returns:\n             사용자가 ``q`` 키를 눌렀으면 ``False``, 아니면 ``True``.\n@@ -87,9 +97,42 @@ class OpenCVDebugView:\n                 2,\n                 cv2.LINE_AA,\n             )\n+        self._draw_position_result(frame, result)\n         cv2.imshow(self._window_name, frame)\n         return cv2.waitKey(1) & 0xFF != ord(\"q\")\n \n+    @staticmethod\n+    def _draw_position_result(\n+        frame: Frame,\n+        result: VisionPositionResult,\n+    ) -> None:\n+        \"\"\"상태와 사용 가능한 위치값을 디버그 프레임에 표시한다.\"\"\"\n+        lines = [f\"status: {result.status.value}\"]\n+        if result.status is VisionResultStatus.USER_DETECTED:\n+            if result.position is None:\n+                raise ValueError(\"Detected user result must include a position.\")\n+            lines.extend(\n+                [\n+                    f\"offset_x: {result.position.offset_x:.2f}\",\n+                    f\"offset_y: {result.position.offset_y:.2f}\",\n+                    f\"height_ratio: {result.position.height_ratio:.2f}\",\n+                ]\n+            )\n+        elif result.status is VisionResultStatus.MULTIPLE_PEOPLE:\n+            lines.append(f\"person_count: {result.person_count}\")\n+\n+        for line_index, line in enumerate(lines):\n+            cv2.putText(\n+                frame,\n+                line,\n+                (10, 25 + line_index * 24),\n+                cv2.FONT_HERSHEY_SIMPLEX,\n+                0.6,\n+                (255, 255, 255),\n+                2,\n+                cv2.LINE_AA,\n+            )\n+\n     def close(self) -> None:\n         \"\"\"이 프로세스가 생성한 모든 OpenCV 창을 닫는다.\"\"\"\n         cv2.destroyAllWindows()\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_vision/src/bomi_vision/adapters/opencv.py",
+      "old_path": "robot/ai_vision/src/bomi_vision/adapters/opencv.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,5 +1,15 @@\n \"\"\"외부 비전 라이브러리와 무관한 핵심 데이터 구조를 제공한다.\"\"\"\n \n from bomi_vision.domain.detection import PersonDetection\n+from bomi_vision.domain.position import (\n+    UserPosition,\n+    VisionPositionResult,\n+    VisionResultStatus,\n+)\n \n-__all__ = [\"PersonDetection\"]\n+__all__ = [\n+    \"PersonDetection\",\n+    \"UserPosition\",\n+    \"VisionPositionResult\",\n+    \"VisionResultStatus\",\n+]\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_vision/src/bomi_vision/domain/__init__.py",
+      "old_path": "robot/ai_vision/src/bomi_vision/domain/__init__.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,78 @@\n+\"\"\"화면 기준 사용자 위치와 사람 수에 따른 비전 결과 계약을 정의한다.\n+\n+이 모듈의 위치값은 카메라 프레임의 픽셀 좌표와 정규화 값이며,\n+실제 공간 좌표나 거리 정보를 의미하지 않는다.\n+\"\"\"\n+\n+from dataclasses import dataclass\n+from enum import Enum\n+\n+\n+class VisionResultStatus(str, Enum):\n+    \"\"\"현재 프레임의 사용자 탐지 결과 상태를 표현한다.\"\"\"\n+\n+    NOT_FOUND = \"not_found\"\n+    USER_DETECTED = \"user_detected\"\n+    MULTIPLE_PEOPLE = \"multiple_people\"\n+\n+\n+@dataclass(frozen=True)\n+class UserPosition:\n+    \"\"\"카메라 화면을 기준으로 계산한 사용자의 위치를 표현한다.\n+\n+    이 클래스는 계산된 위치값을 보관하는 순수 데이터 컨테이너이며,\n+    값의 유효 범위 검증은 위치 계산 함수에서 수행한다.\n+\n+    Attributes:\n+        center_x: 프레임에서 바운딩 박스 중심의 x 픽셀 좌표.\n+        center_y: 프레임에서 바운딩 박스 중심의 y 픽셀 좌표.\n+        offset_x: 화면 중심 기준 수평 위치. 계산 함수가 -1.0 이상 1.0 이하로 제한한다.\n+        offset_y: 화면 중심 기준 수직 위치. 계산 함수가 -1.0 이상 1.0 이하로 제한한다.\n+        height_ratio: 화면 높이 대비 바운딩 박스 높이 비율.\n+            계산 함수가 0.0 이상 1.0 이하로 제한한다.\n+    \"\"\"\n+\n+    center_x: float\n+    center_y: float\n+    offset_x: float\n+    offset_y: float\n+    height_ratio: float\n+\n+\n+@dataclass(frozen=True)\n+class VisionPositionResult:\n+    \"\"\"사람 수와 사용자 화면 위치 계산 결과를 표현한다.\n+\n+    사람이 한 명일 때만 ``position``을 제공한다. 사람이 없거나 두 명\n+    이상이면 특정 사용자를 선택하지 않고 ``None``을 사용한다.\n+    \"\"\"\n+\n+    status: VisionResultStatus\n+    person_count: int\n+    position: UserPosition | None\n+\n+    def __post_init__(self) -> None:\n+        \"\"\"상태, 사람 수, 위치 정보가 서로 일치하는지 검증한다.\n+\n+        Raises:\n+            ValueError: 상태별 결과 계약이 일치하지 않는 경우.\n+        \"\"\"\n+        valid = (\n+            (\n+                self.status is VisionResultStatus.NOT_FOUND\n+                and self.person_count == 0\n+                and self.position is None\n+            )\n+            or (\n+                self.status is VisionResultStatus.USER_DETECTED\n+                and self.person_count == 1\n+                and self.position is not None\n+            )\n+            or (\n+                self.status is VisionResultStatus.MULTIPLE_PEOPLE\n+                and self.person_count >= 2\n+                and self.position is None\n+            )\n+        )\n+        if not valid:\n+            raise ValueError(\"Vision position result does not match its status.\")\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_vision/src/bomi_vision/domain/position.py",
+      "old_path": "robot/ai_vision/src/bomi_vision/domain/position.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,6 +2,7 @@\n \n from bomi_vision.adapters.detection import UltralyticsPersonDetector\n from bomi_vision.adapters.opencv import OpenCVCamera, OpenCVDebugView\n+from bomi_vision.position import calculate_vision_position\n \n \n def run_person_detection(\n@@ -21,12 +22,22 @@ def run_person_detection(\n \n     Side Effects:\n         카메라를 읽고 화면을 표시하며, 종료 시 모든 자원을 정리한다.\n+\n+    Note:\n+        카메라에서 읽은 원본 프레임을 좌우 반전하지 않고 탐지, 위치 계산,\n+        디버그 표시에 동일하게 사용한다.\n     \"\"\"\n     try:\n         while True:\n             frame = camera.read()\n             detections = detector.detect(frame)\n-            if not view.show(frame, detections):\n+            frame_height, frame_width = frame.shape[:2]\n+            result = calculate_vision_position(\n+                detections,\n+                frame_width=frame_width,\n+                frame_height=frame_height,\n+            )\n+            if not view.show(frame, detections, result):\n                 break\n     finally:\n         camera.release()\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_vision/src/bomi_vision/application.py",
+      "old_path": "robot/ai_vision/src/bomi_vision/application.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,112 @@\n+\"\"\"사람 탐지 결과에서 화면 기준 사용자 위치와 상태를 계산한다.\n+\n+OpenCV 프레임 대신 탐지 결과와 프레임 크기만 입력받아 외부 모델이나\n+카메라 없이 계산 정책을 테스트할 수 있다.\n+\"\"\"\n+\n+from collections.abc import Sequence\n+import math\n+\n+from bomi_vision.domain import (\n+    PersonDetection,\n+    UserPosition,\n+    VisionPositionResult,\n+    VisionResultStatus,\n+)\n+\n+\n+def calculate_vision_position(\n+    detections: Sequence[PersonDetection],\n+    frame_width: int,\n+    frame_height: int,\n+) -> VisionPositionResult:\n+    \"\"\"사람 수를 분류하고 한 명일 때 화면 기준 위치를 계산한다.\n+\n+    바운딩 박스가 프레임 밖으로 일부 벗어나면 각 좌표를 프레임 경계로\n+    제한한 뒤 계산한다. 제한 후 너비나 높이가 사라지면 유효한 위치를\n+    만들 수 없으므로 예외를 발생시킨다.\n+\n+    Args:\n+        detections: 현재 프레임의 모든 사람 탐지 결과.\n+        frame_width: 픽셀 단위 프레임 너비.\n+        frame_height: 픽셀 단위 프레임 높이.\n+\n+    Returns:\n+        사람 수 상태와 선택 가능한 경우의 사용자 화면 위치.\n+\n+    Raises:\n+        ValueError: 프레임 크기나 한 명의 탐지 결과가 유효하지 않은 경우.\n+    \"\"\"\n+    _validate_frame_size(frame_width, frame_height)\n+    person_count = len(detections)\n+\n+    if person_count == 0:\n+        return VisionPositionResult(VisionResultStatus.NOT_FOUND, 0, None)\n+    if person_count >= 2:\n+        return VisionPositionResult(\n+            VisionResultStatus.MULTIPLE_PEOPLE,\n+            person_count,\n+            None,\n+        )\n+\n+    position = _calculate_user_position(\n+        detections[0],\n+        frame_width,\n+        frame_height,\n+    )\n+    return VisionPositionResult(VisionResultStatus.USER_DETECTED, 1, position)\n+\n+\n+def _validate_frame_size(frame_width: int, frame_height: int) -> None:\n+    \"\"\"위치 정규화의 분모로 사용할 프레임 크기를 검증한다.\"\"\"\n+    if isinstance(frame_width, bool) or not isinstance(frame_width, int):\n+        raise ValueError(\"Frame width must be a positive integer.\")\n+    if isinstance(frame_height, bool) or not isinstance(frame_height, int):\n+        raise ValueError(\"Frame height must be a positive integer.\")\n+    if frame_width <= 0:\n+        raise ValueError(\"Frame width must be greater than zero.\")\n+    if frame_height <= 0:\n+        raise ValueError(\"Frame height must be greater than zero.\")\n+\n+\n+def _calculate_user_position(\n+    detection: PersonDetection,\n+    frame_width: int,\n+    frame_height: int,\n+) -> UserPosition:\n+    \"\"\"한 사람의 박스를 프레임에 제한하고 정규화 위치를 계산한다.\"\"\"\n+    coordinates = (detection.x1, detection.y1, detection.x2, detection.y2)\n+    if not math.isfinite(detection.confidence) or not all(\n+        math.isfinite(value) for value in coordinates\n+    ):\n+        raise ValueError(\"Detection confidence and coordinates must be finite.\")\n+    if not 0.0 <= detection.confidence <= 1.0:\n+        raise ValueError(\"Detection confidence must be between 0.0 and 1.0.\")\n+    if detection.x2 <= detection.x1 or detection.y2 <= detection.y1:\n+        raise ValueError(\"Detection bounding box must have a positive width and height.\")\n+\n+    x1 = min(max(detection.x1, 0.0), float(frame_width))\n+    y1 = min(max(detection.y1, 0.0), float(frame_height))\n+    x2 = min(max(detection.x2, 0.0), float(frame_width))\n+    y2 = min(max(detection.y2, 0.0), float(frame_height))\n+    if x2 <= x1 or y2 <= y1:\n+        raise ValueError(\"Detection bounding box is outside the frame.\")\n+\n+    center_x = (x1 + x2) / 2.0\n+    center_y = (y1 + y2) / 2.0\n+    offset_x = _clamp_normalized((center_x - frame_width / 2.0) / (frame_width / 2.0))\n+    offset_y = _clamp_normalized((center_y - frame_height / 2.0) / (frame_height / 2.0))\n+    height_ratio = min(max((y2 - y1) / frame_height, 0.0), 1.0)\n+\n+    return UserPosition(\n+        center_x=center_x,\n+        center_y=center_y,\n+        offset_x=offset_x,\n+        offset_y=offset_y,\n+        height_ratio=height_ratio,\n+    )\n+\n+\n+def _clamp_normalized(value: float) -> float:\n+    \"\"\"부동소수점 오차를 포함한 정규화 값을 안전 범위로 제한한다.\"\"\"\n+    return min(max(value, -1.0), 1.0)\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_vision/src/bomi_vision/position.py",
+      "old_path": "robot/ai_vision/src/bomi_vision/position.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,116 @@\n+\"\"\"가짜 프레임 경계로 탐지부터 위치 결과 전달까지의 연결을 검증한다.\"\"\"\n+\n+from collections.abc import Sequence\n+from typing import cast\n+\n+import numpy as np\n+from numpy.typing import NDArray\n+import pytest\n+\n+from bomi_vision.adapters.detection import UltralyticsPersonDetector\n+from bomi_vision.adapters.opencv import OpenCVCamera, OpenCVDebugView\n+from bomi_vision.application import run_person_detection\n+from bomi_vision.domain import (\n+    PersonDetection,\n+    VisionPositionResult,\n+    VisionResultStatus,\n+)\n+\n+pytestmark = pytest.mark.integration\n+\n+Frame = NDArray[np.uint8]\n+\n+\n+class FakeDetector:\n+    \"\"\"모델 없이 정해진 사람 탐지 결과를 반환한다.\"\"\"\n+\n+    def __init__(self) -> None:\n+        \"\"\"탐지기에 전달된 프레임을 기록할 공간을 초기화한다.\"\"\"\n+        self.observed_frame: object | None = None\n+\n+    def detect(self, frame: object) -> list[PersonDetection]:\n+        \"\"\"프레임 중앙의 한 사람을 반환한다.\"\"\"\n+        self.observed_frame = frame\n+        return [PersonDetection(0.9, 270.0, 140.0, 370.0, 340.0)]\n+\n+\n+class FakeCamera:\n+    \"\"\"장비 없이 640x480 프레임과 해제 상태를 제공한다.\"\"\"\n+\n+    def __init__(self) -> None:\n+        \"\"\"좌우가 구분되는 원본 프레임과 해제 여부를 초기화한다.\"\"\"\n+        self.released = False\n+        self.frame = np.zeros((480, 640, 3), dtype=np.uint8)\n+        self.frame[:, 0, 0] = 10\n+        self.frame[:, -1, 0] = 200\n+\n+    def read(self) -> Frame:\n+        \"\"\"위치 계산에 필요한 크기를 가진 빈 프레임을 반환한다.\"\"\"\n+        return self.frame\n+\n+    def release(self) -> None:\n+        \"\"\"파이프라인의 카메라 정리 호출을 기록한다.\"\"\"\n+        self.released = True\n+\n+\n+class RecordingView:\n+    \"\"\"표시 대신 전달된 위치 결과와 종료 동작을 기록한다.\"\"\"\n+\n+    def __init__(self) -> None:\n+        \"\"\"결과와 종료 상태를 초기화한다.\"\"\"\n+        self.result: VisionPositionResult | None = None\n+        self.observed_frame: Frame | None = None\n+        self.closed = False\n+\n+    def show(\n+        self,\n+        frame: Frame,\n+        detections: Sequence[PersonDetection],\n+        result: VisionPositionResult,\n+    ) -> bool:\n+        \"\"\"첫 결과를 기록하고 반복을 종료한다.\"\"\"\n+        self.observed_frame = frame\n+        self.result = result\n+        return False\n+\n+    def close(self) -> None:\n+        \"\"\"파이프라인의 화면 정리 호출을 기록한다.\"\"\"\n+        self.closed = True\n+\n+\n+def test_pipeline_delivers_position_result_and_releases_resources() -> None:\n+    \"\"\"탐지 결과가 위치 결과로 전달되고 모든 자원이 정리된다.\"\"\"\n+    camera = FakeCamera()\n+    detector = FakeDetector()\n+    view = RecordingView()\n+\n+    run_person_detection(\n+        cast(UltralyticsPersonDetector, detector),\n+        cast(OpenCVCamera, camera),\n+        cast(OpenCVDebugView, view),\n+    )\n+\n+    assert view.result is not None\n+    assert view.result.status is VisionResultStatus.USER_DETECTED\n+    assert view.result.position is not None\n+    assert view.result.position.offset_x == pytest.approx(0.0)\n+    assert camera.released is True\n+    assert view.closed is True\n+\n+\n+def test_pipeline_uses_unflipped_camera_frame_for_detection_and_view() -> None:\n+    \"\"\"탐지와 디버그 표시가 좌우 반전하지 않은 동일 원본 프레임을 사용한다.\"\"\"\n+    camera = FakeCamera()\n+    detector = FakeDetector()\n+    view = RecordingView()\n+\n+    run_person_detection(\n+        cast(UltralyticsPersonDetector, detector),\n+        cast(OpenCVCamera, camera),\n+        cast(OpenCVDebugView, view),\n+    )\n+\n+    assert detector.observed_frame is camera.frame\n+    assert view.observed_frame is camera.frame\n+    assert camera.frame[0, 0, 0] == 10\n+    assert camera.frame[0, -1, 0] == 200\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_vision/tests/integration/test_position_pipeline.py",
+      "old_path": "robot/ai_vision/tests/integration/test_position_pipeline.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,199 @@\n+\"\"\"외부 모델과 카메라 없이 화면 기준 사용자 위치 계산을 검증한다.\"\"\"\n+\n+from dataclasses import replace\n+\n+import pytest\n+\n+from bomi_vision.domain import PersonDetection, VisionResultStatus\n+from bomi_vision.position import calculate_vision_position\n+\n+pytestmark = pytest.mark.unit\n+\n+FRAME_WIDTH = 640\n+FRAME_HEIGHT = 480\n+\n+\n+def detection(\n+    *,\n+    confidence: float = 0.9,\n+    x1: float = 270.0,\n+    y1: float = 140.0,\n+    x2: float = 370.0,\n+    y2: float = 340.0,\n+) -> PersonDetection:\n+    \"\"\"위치 계산 테스트용 사람 탐지 결과를 생성한다.\"\"\"\n+    return PersonDetection(confidence, x1, y1, x2, y2)\n+\n+\n+def test_centered_person_has_zero_offsets() -> None:\n+    \"\"\"화면 중앙에 있는 사람의 수평·수직 오프셋은 0에 가깝다.\"\"\"\n+    result = calculate_vision_position(\n+        [detection()],\n+        FRAME_WIDTH,\n+        FRAME_HEIGHT,\n+    )\n+\n+    assert result.position is not None\n+    assert result.position.offset_x == pytest.approx(0.0)\n+    assert result.position.offset_y == pytest.approx(0.0)\n+\n+\n+def test_camera_left_person_has_negative_horizontal_offset() -> None:\n+    \"\"\"원본 카메라 프레임 기준 실제 왼쪽 사람은 음수 오프셋을 갖는다.\"\"\"\n+    result = calculate_vision_position(\n+        [detection(x1=20.0, x2=120.0)],\n+        FRAME_WIDTH,\n+        FRAME_HEIGHT,\n+    )\n+\n+    assert result.position is not None\n+    assert result.position.offset_x < 0.0\n+\n+\n+def test_camera_right_person_has_positive_horizontal_offset() -> None:\n+    \"\"\"원본 카메라 프레임 기준 실제 오른쪽 사람은 양수 오프셋을 갖는다.\"\"\"\n+    result = calculate_vision_position(\n+        [detection(x1=520.0, x2=620.0)],\n+        FRAME_WIDTH,\n+        FRAME_HEIGHT,\n+    )\n+\n+    assert result.position is not None\n+    assert result.position.offset_x > 0.0\n+\n+\n+def test_upper_person_has_negative_vertical_offset() -> None:\n+    \"\"\"화면 위쪽 사람의 수직 오프셋은 음수다.\"\"\"\n+    result = calculate_vision_position(\n+        [detection(y1=20.0, y2=120.0)],\n+        FRAME_WIDTH,\n+        FRAME_HEIGHT,\n+    )\n+\n+    assert result.position is not None\n+    assert result.position.offset_y < 0.0\n+\n+\n+def test_lower_person_has_positive_vertical_offset() -> None:\n+    \"\"\"화면 아래쪽 사람의 수직 오프셋은 양수다.\"\"\"\n+    result = calculate_vision_position(\n+        [detection(y1=360.0, y2=460.0)],\n+        FRAME_WIDTH,\n+        FRAME_HEIGHT,\n+    )\n+\n+    assert result.position is not None\n+    assert result.position.offset_y > 0.0\n+\n+\n+def test_calculates_center_and_height_ratio() -> None:\n+    \"\"\"박스 중심 픽셀 좌표와 화면 대비 높이 비율을 계산한다.\"\"\"\n+    result = calculate_vision_position(\n+        [detection(x1=100.0, y1=120.0, x2=300.0, y2=360.0)],\n+        FRAME_WIDTH,\n+        FRAME_HEIGHT,\n+    )\n+\n+    assert result.position is not None\n+    assert result.position.center_x == pytest.approx(200.0)\n+    assert result.position.center_y == pytest.approx(240.0)\n+    assert result.position.height_ratio == pytest.approx(0.5)\n+\n+\n+def test_no_people_returns_not_found_without_position() -> None:\n+    \"\"\"사람이 없으면 위치 없이 찾지 못한 상태를 반환한다.\"\"\"\n+    result = calculate_vision_position([], FRAME_WIDTH, FRAME_HEIGHT)\n+\n+    assert result.status is VisionResultStatus.NOT_FOUND\n+    assert result.person_count == 0\n+    assert result.position is None\n+\n+\n+def test_one_person_returns_detected_position() -> None:\n+    \"\"\"한 명이면 사용자 탐지 상태와 계산된 위치를 반환한다.\"\"\"\n+    result = calculate_vision_position(\n+        [detection()],\n+        FRAME_WIDTH,\n+        FRAME_HEIGHT,\n+    )\n+\n+    assert result.status is VisionResultStatus.USER_DETECTED\n+    assert result.person_count == 1\n+    assert result.position is not None\n+\n+\n+def test_multiple_people_returns_no_representative_position() -> None:\n+    \"\"\"두 명 이상이면 특정 사람을 선택하지 않고 위치를 비운다.\"\"\"\n+    result = calculate_vision_position(\n+        [detection(), detection(x1=400.0, x2=500.0)],\n+        FRAME_WIDTH,\n+        FRAME_HEIGHT,\n+    )\n+\n+    assert result.status is VisionResultStatus.MULTIPLE_PEOPLE\n+    assert result.person_count == 2\n+    assert result.position is None\n+\n+\n+@pytest.mark.parametrize(\n+    (\"frame_width\", \"frame_height\"),\n+    [(0, FRAME_HEIGHT), (-1, FRAME_HEIGHT), (FRAME_WIDTH, 0), (FRAME_WIDTH, -1)],\n+)\n+def test_rejects_non_positive_frame_size(\n+    frame_width: int,\n+    frame_height: int,\n+) -> None:\n+    \"\"\"0 이하인 프레임 너비와 높이를 거부한다.\"\"\"\n+    with pytest.raises(ValueError, match=\"Frame\"):\n+        calculate_vision_position([detection()], frame_width, frame_height)\n+\n+\n+def test_person_detection_rejects_invalid_box_before_calculation() -> None:\n+    \"\"\"면적이 없는 박스는 기존 탐지 계약에서 먼저 거부한다.\"\"\"\n+    with pytest.raises(ValueError, match=\"positive width\"):\n+        detection(x1=100.0, x2=100.0)\n+\n+\n+def test_clamps_partially_outside_box_to_frame() -> None:\n+    \"\"\"프레임 밖으로 일부 벗어난 박스는 경계로 제한해 계산한다.\"\"\"\n+    outside_detection = replace(\n+        detection(),\n+        x1=0.0,\n+        y1=0.0,\n+        x2=700.0,\n+        y2=500.0,\n+    )\n+    result = calculate_vision_position(\n+        [outside_detection],\n+        FRAME_WIDTH,\n+        FRAME_HEIGHT,\n+    )\n+\n+    assert result.position is not None\n+    assert result.position.center_x == pytest.approx(FRAME_WIDTH / 2.0)\n+    assert result.position.center_y == pytest.approx(FRAME_HEIGHT / 2.0)\n+    assert result.position.offset_x == pytest.approx(0.0)\n+    assert result.position.offset_y == pytest.approx(0.0)\n+    assert result.position.height_ratio == pytest.approx(1.0)\n+\n+\n+def test_rejects_box_fully_outside_frame() -> None:\n+    \"\"\"경계 제한 후 면적이 사라지는 박스는 위치 계산을 거부한다.\"\"\"\n+    result_box = replace(detection(), x1=650.0, x2=700.0)\n+\n+    with pytest.raises(ValueError, match=\"outside the frame\"):\n+        calculate_vision_position([result_box], FRAME_WIDTH, FRAME_HEIGHT)\n+\n+\n+def test_normalized_values_remain_in_allowed_range() -> None:\n+    \"\"\"경계에 걸친 박스의 정규화 값과 높이 비율은 허용 범위를 지킨다.\"\"\"\n+    result = calculate_vision_position(\n+        [replace(detection(), x1=0.0, y1=0.0, x2=20.0, y2=20.0)],\n+        FRAME_WIDTH,\n+        FRAME_HEIGHT,\n+    )\n+\n+    assert result.position is not None\n+    assert -1.0 <= result.position.offset_x <= 1.0\n+    assert -1.0 <= result.position.offset_y <= 1.0\n+    assert 0.0 <= result.position.height_ratio <= 1.0\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_vision/tests/unit/test_position.py",
+      "old_path": "robot/ai_vision/tests/unit/test_position.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -4,7 +4,7 @@\n \n ## 현재 구현 범위\n \n-현재 노트북 카메라 영상에서 YOLO11로 사람을 탐지하고 바운딩 박스와 신뢰도를 표시할 수 있다. 사람 추적, 보호대상자 선택, 상태 판단 및 ROS2 연동은 아직 구현하지 않았다.\n+현재 노트북 카메라 영상에서 YOLO11로 사람을 탐지하고 바운딩 박스, 신뢰도와 화면 기준 위치를 표시할 수 있다. 사람 추적, 보호대상자 선택, 상태 머신 및 ROS2 연동은 아직 구현하지 않았다.\n \n ## 디렉터리 구조\n \n@@ -105,7 +105,11 @@ python -m bomi_vision.main --model yolo11n.pt --camera 0 --confidence 0.5\n \n 처음 실행하면 Ultralytics가 모델 가중치를 내려받을 수 있으며 인터넷 연결이 필요하다. 운영체제에서 노트북 카메라 접근 권한도 허용해야 한다. 화면에 탐지된 모든 사람의 박스와 신뢰도가 표시되며 `q` 키를 누르면 종료한다. 기본 카메라가 열리지 않으면 `--camera 1`처럼 다른 인덱스를 지정한다.\n \n-이번 기능은 사람 탐지만 수행한다. 사람 추적이나 보호대상자 선택은 포함하지 않으며, 여러 사람이 감지되면 특정 사용자를 임의로 선택하지 않고 모두 표시한다.\n+한 명의 사람이 탐지되면 바운딩 박스 중심을 기준으로 화면 내 위치를 계산한다. `offset_x`는 화면 왼쪽 -1.0, 중앙 0.0, 오른쪽 1.0을 의미하고 `offset_y`는 화면 위쪽 -1.0, 중앙 0.0, 아래쪽 1.0을 의미한다. `height_ratio`는 박스 높이가 화면 높이에서 차지하는 비율이며 실제 거리나 미터 단위 값이 아니다.\n+\n+사람이 없으면 `not_found`, 두 명 이상이면 `multiple_people` 상태를 표시한다. 사람 추적이나 보호대상자 선택은 포함하지 않으며, 여러 사람이 감지되면 모든 바운딩 박스는 표시하되 특정 사용자의 위치를 임의로 대표 결과로 선택하지 않는다.\n+\n+좌우 좌표는 미러 화면이 아닌 카메라에서 읽은 원본 프레임을 기준으로 한다. 원본 프레임의 왼쪽은 `offset_x < 0`, 중앙은 `offset_x ≈ 0`, 오른쪽은 `offset_x > 0`이다. 탐지, 위치 계산과 디버그 화면은 모두 좌우 반전하지 않은 같은 프레임을 사용한다.\n \n ### 문제 해결\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_vision/README.md",
+      "old_path": "robot/ai_vision/README.md",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "53a758947f1574902fab6e8f9d5dc1662ace307f",
+  "id": 2091113,
+  "merge_request_id": 908746,
+  "patch_id_sha": "97bc25e40f194ba654306e2364850a540d12cefe",
+  "real_size": "9",
+  "start_commit_sha": "89e98cfe1e488ff3bb0746a63266f324a23adc82",
+  "state": "collected"
+}

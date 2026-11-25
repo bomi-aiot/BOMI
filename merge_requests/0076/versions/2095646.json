@@ -1,0 +1,188 @@
+{
+  "base_commit_sha": "aafbce3a141908963e5554767a2f2f6228bc5590",
+  "commits": [
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-28T13:23:58.000+09:00",
+      "committed_date": "2026-07-28T13:23:58.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T13:23:58.000+09:00",
+      "extended_trailers": {},
+      "id": "ff269bbdeafc84c62cd4ecbeb0d9f970466975dd",
+      "message": "fix(robot): [S15P11E102-144] LiDAR 포트 설정 변경 가능하도록 개선\n",
+      "parent_ids": [
+        "318764500f822291a69ecbdb2e5f206c3f980aca"
+      ],
+      "short_id": "ff269bbd",
+      "title": "fix(robot): [S15P11E102-144] LiDAR 포트 설정 변경 가능하도록 개선",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ff269bbdeafc84c62cd4ecbeb0d9f970466975dd"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-28T12:15:25.000+09:00",
+      "committed_date": "2026-07-28T12:15:25.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T12:15:25.000+09:00",
+      "extended_trailers": {},
+      "id": "318764500f822291a69ecbdb2e5f206c3f980aca",
+      "message": "fix(robot): [S15P11E102-144] 빈 RViz 디렉터리 설치 대상 제외\n",
+      "parent_ids": [
+        "e183db48c4be874f912175f39f654b26713f10a1"
+      ],
+      "short_id": "31876450",
+      "title": "fix(robot): [S15P11E102-144] 빈 RViz 디렉터리 설치 대상 제외",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/318764500f822291a69ecbdb2e5f206c3f980aca"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-28T11:35:45.000+09:00",
+      "committed_date": "2026-07-28T11:35:45.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T11:35:45.000+09:00",
+      "extended_trailers": {},
+      "id": "e183db48c4be874f912175f39f654b26713f10a1",
+      "message": "fix(robot): [S15P11E102-144] LiDAR 설정 파일 Git 추적 예외 추가\n",
+      "parent_ids": [
+        "c0dd679bea5c813e941914b42a2d1d986eeb05af"
+      ],
+      "short_id": "e183db48",
+      "title": "fix(robot): [S15P11E102-144] LiDAR 설정 파일 Git 추적 예외 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e183db48c4be874f912175f39f654b26713f10a1"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-28T10:34:25.000+09:00",
+      "committed_date": "2026-07-28T10:34:25.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T10:34:25.000+09:00",
+      "extended_trailers": {},
+      "id": "c0dd679bea5c813e941914b42a2d1d986eeb05af",
+      "message": "feat(robot): [S15P11E102-144] YDLIDAR X4-PRO 연동 및 시각화 환경 구성\n",
+      "parent_ids": [
+        "c93af1454d1496f37d2b094b6e275507b9bd69a1"
+      ],
+      "short_id": "c0dd679b",
+      "title": "feat(robot): [S15P11E102-144] YDLIDAR X4-PRO 연동 및 시각화 환경 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c0dd679bea5c813e941914b42a2d1d986eeb05af"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-27T16:07:15.000+09:00",
+      "committed_date": "2026-07-27T16:07:15.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-27T16:07:15.000+09:00",
+      "extended_trailers": {},
+      "id": "c93af1454d1496f37d2b094b6e275507b9bd69a1",
+      "message": "chore(robot): [S15P11E102-144] YDLIDAR 드라이버 디렉터리 Git 추적 제외\n",
+      "parent_ids": [
+        "aafbce3a141908963e5554767a2f2f6228bc5590"
+      ],
+      "short_id": "c93af145",
+      "title": "chore(robot): [S15P11E102-144] YDLIDAR 드라이버 디렉터리 Git 추적 제외",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c93af1454d1496f37d2b094b6e275507b9bd69a1"
+    }
+  ],
+  "created_at": "2026-07-28T13:24:24.726+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,41 @@\n+# YDLIDAR X4-PRO 초기 실행 설정\n+#\n+# 현재 사용 중인 X4-PRO 실기기와 ROS 2 Humble 환경에서\n+# 정상적인 /scan 발행을 확인한 값이다.\n+#\n+# port:\n+#   기본 개발 환경에서는 /dev/ttyUSB0을 사용한다.\n+#   장치 번호가 달라지는 환경에서는 launch 인자 port:=... 로 덮어쓴다.\n+#\n+# baudrate:\n+#   현재 X4-PRO 연결에서 정상 통신을 확인한 값이다.\n+#\n+# sample_rate, range_min, range_max:\n+#   현재 센서 테스트에 사용하는 초기값이며,\n+#   실제 로봇 장착 및 장애물 감지 검증 후 조정할 수 있다.\n+\n+ydlidar_ros2_driver_node:\n+  ros__parameters:\n+    port: /dev/ttyUSB0\n+    frame_id: laser_frame\n+    ignore_array: \"\"\n+    baudrate: 128000\n+    lidar_type: 1\n+    device_type: 0\n+    isSingleChannel: true\n+    intensity: false\n+    intensity_bit: 0\n+    sample_rate: 5\n+    abnormal_check_count: 4\n+    fixed_resolution: true\n+    reversion: false\n+    inverted: false\n+    auto_reconnect: true\n+    support_motor_dtr: false\n+    angle_max: 180.0\n+    angle_min: -180.0\n+    range_max: 12.0\n+    range_min: 0.1\n+    frequency: 10.0\n+    invalid_range_is_inf: false\n+    debug: false\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ros2_ws/src/bomi_lidar/config/x4_pro.yaml",
+      "old_path": "robot/ros2_ws/src/bomi_lidar/config/x4_pro.yaml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,88 @@\n+\"\"\"BOMI의 YDLIDAR X4-PRO 드라이버와 임시 정적 TF를 함께 실행한다.\"\"\"\n+\n+from pathlib import Path\n+\n+from ament_index_python.packages import get_package_share_directory\n+from launch import LaunchDescription\n+from launch.actions import DeclareLaunchArgument\n+from launch.substitutions import LaunchConfiguration\n+from launch_ros.actions import Node\n+\n+\n+def generate_launch_description() -> LaunchDescription:\n+    \"\"\"X4-PRO 드라이버와 base_link 기준 LiDAR 좌표계를 실행한다.\n+\n+    입력:\n+        launch 인자 port를 통해 LiDAR 시리얼 장치 경로를 전달받는다.\n+\n+    출력:\n+        YDLIDAR 드라이버 노드와 base_link → laser_frame 정적 TF 노드를\n+        포함하는 LaunchDescription을 반환한다.\n+\n+    주의사항:\n+        정적 TF 좌표는 실제 로봇 장착 전 임시값이다.\n+        실제 장착 후 LiDAR 위치와 방향을 측정해 수정해야 한다.\n+    \"\"\"\n+\n+    # bomi_lidar 패키지의 설치 경로에서 X4-PRO 설정 파일을 찾는다.\n+    package_share = Path(get_package_share_directory(\"bomi_lidar\"))\n+    parameter_file = package_share / \"config\" / \"x4_pro.yaml\"\n+\n+    # 실행 시 변경 가능한 LiDAR 시리얼 포트 경로이다.\n+    # 별도 인자를 지정하지 않으면 /dev/ttyUSB0을 사용한다.\n+    lidar_port = LaunchConfiguration(\"port\")\n+\n+    # YDLIDAR X4-PRO 드라이버 노드이다.\n+    # YAML 설정을 먼저 적용하고 launch 인자로 전달된 port 값을 덮어쓴다.\n+    lidar_driver = Node(\n+        package=\"ydlidar_ros2_driver\",\n+        executable=\"ydlidar_ros2_driver_node\",\n+        name=\"ydlidar_ros2_driver_node\",\n+        output=\"screen\",\n+        parameters=[\n+            str(parameter_file),\n+            {\n+                \"port\": lidar_port,\n+            },\n+        ],\n+    )\n+\n+    # 실제 로봇에 장착하기 전이므로 LiDAR와 로봇 중심을 같은 위치로 가정한다.\n+    # 실제 장착 후 x, y, z, roll, pitch, yaw 값을 측정해 수정해야 한다.\n+    lidar_static_transform = Node(\n+        package=\"tf2_ros\",\n+        executable=\"static_transform_publisher\",\n+        name=\"laser_static_transform\",\n+        output=\"screen\",\n+        arguments=[\n+            \"--x\",\n+            \"0\",\n+            \"--y\",\n+            \"0\",\n+            \"--z\",\n+            \"0\",\n+            \"--roll\",\n+            \"0\",\n+            \"--pitch\",\n+            \"0\",\n+            \"--yaw\",\n+            \"0\",\n+            \"--frame-id\",\n+            \"base_link\",\n+            \"--child-frame-id\",\n+            \"laser_frame\",\n+        ],\n+    )\n+\n+    return LaunchDescription(\n+        [\n+            # LiDAR 포트를 실행 시 변경할 수 있도록 launch 인자를 선언한다.\n+            DeclareLaunchArgument(\n+                \"port\",\n+                default_value=\"/dev/ttyUSB0\",\n+                description=\"YDLIDAR가 연결된 시리얼 장치 경로\",\n+            ),\n+            lidar_driver,\n+            lidar_static_transform,\n+        ]\n+    )\n\\ No newline at end of file\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ros2_ws/src/bomi_lidar/launch/x4_pro.launch.py",
+      "old_path": "robot/ros2_ws/src/bomi_lidar/launch/x4_pro.launch.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,20 @@\n+cmake_minimum_required(VERSION 3.8)\n+project(bomi_lidar)\n+\n+# ROS 2 CMake 패키지 빌드 시스템을 사용한다.\n+find_package(ament_cmake REQUIRED)\n+\n+# LiDAR 실행 파일, 센서 설정 및 RViz 설정을 설치한다.\n+install(\n+  DIRECTORY\n+    launch\n+    config\n+  DESTINATION share/${PROJECT_NAME}\n+)\n+\n+if(BUILD_TESTING)\n+  find_package(ament_lint_auto REQUIRED)\n+  ament_lint_auto_find_test_dependencies()\n+endif()\n+\n+ament_package()\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ros2_ws/src/bomi_lidar/CMakeLists.txt",
+      "old_path": "robot/ros2_ws/src/bomi_lidar/CMakeLists.txt",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,24 @@\n+<?xml version=\"1.0\"?>\n+<?xml-model href=\"http://download.ros.org/schema/package_format3.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n+<package format=\"3\">\n+  <name>bomi_lidar</name>\n+  <version>0.0.0</version>\n+  <description>TODO: Package description</description>\n+  <maintainer email=\"ssafy@todo.todo\">ssafy</maintainer>\n+  <license>TODO: License declaration</license>\n+\n+  <buildtool_depend>ament_cmake</buildtool_depend>\n+\n+  <exec_depend>ament_index_python</exec_depend>\n+  <exec_depend>launch</exec_depend>\n+  <exec_depend>launch_ros</exec_depend>\n+  <exec_depend>tf2_ros</exec_depend>\n+  <exec_depend>ydlidar_ros2_driver</exec_depend>\n+\n+  <test_depend>ament_lint_auto</test_depend>\n+  <test_depend>ament_lint_common</test_depend>\n+\n+  <export>\n+    <build_type>ament_cmake</build_type>\n+  </export>\n+</package>\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ros2_ws/src/bomi_lidar/package.xml",
+      "old_path": "robot/ros2_ws/src/bomi_lidar/package.xml",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -2,3 +2,4 @@\n /ros2_ws/build/\n /ros2_ws/install/\n /ros2_ws/log/\n+ros2_ws/src/ydlidar_ros2_driver/\n\\ No newline at end of file\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/.gitignore",
+      "old_path": "robot/.gitignore",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -8,6 +8,7 @@ application-secret.yml\n !**/config/*.example.yaml\n !robot/ros2_ws/src/mapping/config/\n !robot/ros2_ws/src/mapping/config/slam_toolbox.yaml\n+!**/bomi_lidar/config/x4_pro.yaml\n *.pem\n *.key\n \n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": ".gitignore",
+      "old_path": ".gitignore",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "ff269bbdeafc84c62cd4ecbeb0d9f970466975dd",
+  "id": 2095646,
+  "merge_request_id": 910056,
+  "patch_id_sha": "1410b36a3fa381328ef7d12c4f3eed3912640c35",
+  "real_size": "6",
+  "start_commit_sha": "aafbce3a141908963e5554767a2f2f6228bc5590",
+  "state": "collected"
+}

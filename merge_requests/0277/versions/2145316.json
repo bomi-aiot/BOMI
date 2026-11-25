@@ -1,0 +1,170 @@
+{
+  "base_commit_sha": "d802907202ced3c6b22032257bc2e942b7184972",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T22:32:36.000+09:00",
+      "committed_date": "2026-08-08T22:32:36.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T22:32:36.000+09:00",
+      "extended_trailers": {},
+      "id": "88ae353e9c38e5790540f91e15d03b6399b19d4a",
+      "message": "Merge origin/hotfix/scenario-integration into S15P11E102-379\n\n379 작업이 통합 브랜치에 별도 커밋(1d9f5cd, f22610b)으로 먼저 들어가 있어 같은 파일을 양쪽에서 고친 형태가 됐다. 해결은 전부 이 브랜치(HEAD) 기준이다 — 여기에 378(네비 압축)과 380(안전 알림·폴링 확장)이 얹혀 있어 더 최신이다.\n\n자동 병합이 BomiHomePage 의 산책 버튼 파생값 블록(isWalking/walkAction/walkBusy/walkDisabled)을 두 번 이어붙였다. const 재선언이라 빌드가 죽으므로 하나를 지웠다 — 충돌 마커 밖이라 마커만 지우면 놓치는 자리다.\n\nAppLayout 의 DEMO_NAV_PATHS 는 /schedules 를 포함하는 쪽을 남긴다. 병원 일정 등록 결과를 웹에서 보여주기로 했다.\n",
+      "parent_ids": [
+        "ab32f5d87b65c10d870ed46d75709c06cbe2c8e8",
+        "d802907202ced3c6b22032257bc2e942b7184972"
+      ],
+      "short_id": "88ae353e",
+      "title": "Merge origin/hotfix/scenario-integration into S15P11E102-379",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/88ae353e9c38e5790540f91e15d03b6399b19d4a"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T22:21:26.000+09:00",
+      "committed_date": "2026-08-08T22:21:26.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T22:21:26.000+09:00",
+      "extended_trailers": {},
+      "id": "ab32f5d87b65c10d870ed46d75709c06cbe2c8e8",
+      "message": "[FE] S15P11E102-380 안전 알림을 보미와 집으로 옮기고 시연 동선 정리\n\n긴급 안전 알림 카드를 보미와 집의 실내 환경 옆에 신설한다. 보미가 통증·자해 신호를 감지해 올린 보호자 알림(care_record GUARDIAN_ALERT)이 여기 뜨며, 1초 폴링으로 몇 초 안에 카드가 붉게 바뀐다. 기존 대시보드의 긴급 배너는 화면 자체를 시연에서 쓰지 않기로 해 옮겨온 것이고, 전화 걸기 버튼은 뺐다.\n\nsafetyAlerts 는 null(조회 실패)과 빈 배열(성공했고 알림 없음)을 구분해 세 상태로 그린다 — 조회 실패를 알림 없음으로 보여주면 보호자가 안심해 버린다.\n\n폴링이 복약 응답과 확인 요청 목록도 갱신하도록 넓힌다. 대시보드 응답 하나가 이미 두 값을 담고 있어 요청 수는 그대로 탭당 1r/s 다. 이게 없으면 어르신이 약을 먹었다고 답해도 화면이 그대로라 조작자가 새로고침을 눌러야 했다.\n\n랜딩과 404 의 진입 경로를 /dashboard 에서 /bomi-home 으로 바꾼다 — 대시보드는 네비에서 뺀 화면이라 착지하면 사이드바에 없는 곳에 놓인다. 병원 일정 등록 결과를 보여줄 /schedules 는 다시 노출한다.\n",
+      "parent_ids": [
+        "b724083a3923331b218be8ad5ecc24cbc0fe51ed"
+      ],
+      "short_id": "ab32f5d8",
+      "title": "[FE] S15P11E102-380 안전 알림을 보미와 집으로 옮기고 시연 동선 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ab32f5d87b65c10d870ed46d75709c06cbe2c8e8"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T20:58:50.000+09:00",
+      "committed_date": "2026-08-08T20:58:50.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T20:58:50.000+09:00",
+      "extended_trailers": {},
+      "id": "b724083a3923331b218be8ad5ecc24cbc0fe51ed",
+      "message": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리\n\n네비게이션을 DEMO_NAV_PATHS 로 걸러 복약 관리·보미와 집·확인할 일 3개만 노출한다. 화면이 9개라 리허설 때 어디를 눌러야 하는지 매번 헤맸고, 시연 중 미완성 화면이 실수로 열릴 여지도 있었다. 라우트는 살려두어 주소창 접근은 유지된다(개발 중 확인용).\n\n복약 카드의 출처/수정 줄을 뺀다 — 값이 비어 의미가 없었다. 삭제로 미사용이 된 formatDate import 와 medicationSourceLabel 상수를 함께 지운다(noUnusedLocals 가 켜져 있어 남기면 tsc --noEmit 에서 빌드가 죽는다).\n",
+      "parent_ids": [
+        "f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+      ],
+      "short_id": "b724083a",
+      "title": "[FE] S15P11E102-378 시연 대본 화면만 남기고 정리",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b724083a3923331b218be8ad5ecc24cbc0fe51ed"
+    },
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-08-08T20:36:42.000+09:00",
+      "committed_date": "2026-08-08T20:36:42.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-08-08T20:36:42.000+09:00",
+      "extended_trailers": {},
+      "id": "f0aa0f8582524e9d24e571fcdfe0a250599a2987",
+      "message": "...\n",
+      "parent_ids": [
+        "aad8331409ab2ee27e54e0f7cb100e0a27295f99"
+      ],
+      "short_id": "f0aa0f85",
+      "title": "...",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f0aa0f8582524e9d24e571fcdfe0a250599a2987"
+    }
+  ],
+  "created_at": "2026-08-08T22:33:17.881+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -99,7 +99,7 @@ const ALL_MOBILE_NAV_ITEMS: readonly NavigationItem[] = [\n  * 시연 대본에 등장하는 화면만 네비게이션에 남긴다 (S15P11E102-378).\n  *\n  * 왜 — 화면이 9개라 리허설 때 어디를 눌러야 하는지 매번 헤맸다. 남기지 않은 화면은\n- * 대본 밖이거나(생활 기록·돌봄 계획·일정 관리) 쓰기가 아직 백엔드에 없다\n+ * 대본 밖이거나(생활 기록·돌봄 계획) 쓰기가 아직 백엔드에 없다\n  * (어르신 설정·공유된 생활 정보 — docs/backend-api-todo.md 2·3번).\n  *\n  * 라우트는 그대로 살려둔다. 주소창으로는 여전히 들어갈 수 있어서 개발 중 확인에\n@@ -113,6 +113,7 @@ const DEMO_NAV_PATHS: ReadonlySet<string> = new Set([\n   '/medications', // 1막 — 보호자가 복약 시각을 등록한다\n   '/bomi-home', // 2막 — 로봇 모드·실내 온습도를 1초 폴링으로 관제한다\n   '/confirmation-requests', // 3막 — 대화에서 AI 가 건진 사실을 보호자가 확정한다\n+  '/schedules', // 병원 일정 등록 — 등록 결과를 웹에서 보여주는 화면\n ]);\n \n const isDemoVisible = (item: NavigationItem): boolean =>\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/layouts/AppLayout.tsx",
+      "old_path": "frontend/src/layouts/AppLayout.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -41,7 +41,7 @@ export function BomiHomePage() {\n   if (isLoading && !dashboard) return <LoadingState label=\"보미와 집 정보를 확인하고 있어요\" rows={5} />\n   if (!dashboard) return <ErrorState description={dashboardError ?? undefined} onRetry={() => void refresh()} />\n \n-  const { robot, homeEnvironment } = dashboard\n+  const { robot, homeEnvironment, safetyAlerts } = dashboard\n \n   // 우선순위가 곧 의미다.\n   //   1. SAFE_STOP 은 무엇을 하던 중이었든 이긴다 — 안전 상태가 시나리오 이름에\n@@ -61,6 +61,9 @@ export function BomiHomePage() {\n       ? formatRelativeTime(robot.activeScenarioStartedAt)\n       : undefined\n   const environmentIsStale = isStale(homeEnvironment.lastObservedAt)\n+  // safetyAlerts 는 null(조회 실패)과 []( 성공했고 알림 없음)을 구분한다.\n+  // 조회 실패를 \"알림 없음\"으로 보여주면 보호자가 안심해 버린다 — 셋을 다르게 그린다.\n+  const hasUrgentAlert = Boolean(safetyAlerts && safetyAlerts.length > 0)\n \n   // 산책 버튼은 지금 상태에서 의미 있는 동작 하나만 보여준다.\n   //   산책 중이면 종료만, 대기 중이면 시작만. 둘 다 띄우면 발표자가 잘못 누른다.\n@@ -120,6 +123,46 @@ export function BomiHomePage() {\n           </p>\n         </Card>\n \n+        {/*\n+          긴급 안전 알림. 보미가 통증·자해 신호를 감지해 보호자에게 올린 것이\n+          여기 뜬다(care_record GUARDIAN_ALERT). 1초 폴링으로 갱신되므로\n+          어르신이 말한 지 몇 초 안에 이 카드가 붉게 바뀐다.\n+        */}\n+        <Card\n+          className={hasUrgentAlert ? 'safety-alert-card safety-alert-card--urgent' : 'safety-alert-card'}\n+          heading=\"안전 알림\"\n+          description=\"보미가 보호자에게 바로 알려야 한다고 판단한 것만 올라와요.\"\n+        >\n+          {safetyAlerts === null ? (\n+            <div className=\"unknown-state-panel\">\n+              <Badge tone=\"neutral\">확인 실패</Badge>\n+              <strong>긴급 알림을 확인하지 못했어요.</strong>\n+              <p>알림이 없다고 판단하지 않고 다시 조회해 주세요.</p>\n+            </div>\n+          ) : hasUrgentAlert ? (\n+            <div className=\"safety-alert-card__body\" role=\"alert\">\n+              <Badge tone=\"danger\">즉시 확인 필요</Badge>\n+              <strong>지금 직접 확인이 필요해요.</strong>\n+              <ul className=\"safety-alert-list\">\n+                {safetyAlerts.map((alert) => (\n+                  <li key={alert.id}>\n+                    <span>{alert.message}</span>\n+                    {alert.occurredAt ? (\n+                      <time dateTime={alert.occurredAt}>{formatRelativeTime(alert.occurredAt)}</time>\n+                    ) : null}\n+                  </li>\n+                ))}\n+              </ul>\n+            </div>\n+          ) : (\n+            <div className=\"safety-alert-card__body\">\n+              <Badge tone=\"success\">이상 없음</Badge>\n+              <strong>현재 도착한 긴급 알림은 없어요.</strong>\n+              <p>기록이 없다는 것이 아무 일도 없었다는 뜻은 아니에요.</p>\n+            </div>\n+          )}\n+        </Card>\n+\n       </section>\n     </div>\n   )\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/BomiHomePage.tsx",
+      "old_path": "frontend/src/pages/BomiHomePage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -101,7 +101,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {\n           variant=\"secondary\"\n           size=\"small\"\n           className=\"landing-header__cta\"\n-          onClick={() => onNavigate('/dashboard')}\n+          onClick={() => onNavigate('/bomi-home')}\n         >\n           보호자 웹 시작하기\n         </Button>\n@@ -128,7 +128,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {\n               <Button\n                 size=\"large\"\n                 className=\"landing-primary-cta\"\n-                onClick={() => onNavigate('/dashboard')}\n+                onClick={() => onNavigate('/bomi-home')}\n               >\n                 보호자 웹 만나보기\n               </Button>\n@@ -244,7 +244,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {\n             <Button\n               size=\"large\"\n               className=\"landing-primary-cta landing-final__cta\"\n-              onClick={() => onNavigate('/dashboard')}\n+              onClick={() => onNavigate('/bomi-home')}\n             >\n               보호자 웹 시작하기\n             </Button>\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/LandingPage.tsx",
+      "old_path": "frontend/src/pages/LandingPage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -9,7 +9,7 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {\n     <EmptyState\n       title=\"페이지를 찾을 수 없습니다\"\n       description=\"주소가 바뀌었거나 아직 제공되지 않는 메뉴입니다.\"\n-      action={<Button onClick={() => onNavigate('/dashboard')}>대시보드로 돌아가기</Button>}\n+      action={<Button onClick={() => onNavigate('/bomi-home')}>보미와 집으로 돌아가기</Button>}\n       symbol=\"404\"\n     />\n   )\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/pages/NotFoundPage.tsx",
+      "old_path": "frontend/src/pages/NotFoundPage.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -193,6 +193,12 @@ export function BomiProvider({ children }: BomiProviderProps) {\n     try {\n       const nextDashboard = await bomiService.getDashboard();\n       setDashboard(nextDashboard);\n+      // 대시보드 응답 하나가 복약 응답과 확인 요청까지 이미 담고 있다.\n+      // 이 값을 각 화면의 상태로 흘려보내면 요청 수를 늘리지 않고도\n+      // 복약 관리·확인할 일 화면이 같은 1초 주기로 살아난다.\n+      // (복약 \"목록\" 자체는 사람이 등록할 때만 바뀌므로 여기서 건드리지 않는다.)\n+      setMedicationResponses(nextDashboard.medicationResponses);\n+      setConfirmationRequests(nextDashboard.confirmationRequests);\n     } catch {\n       // 주 변경은 이미 성공했으므로 파생 요약 갱신 실패를 액션 실패로 되돌리지 않는다.\n       // 폴링에서도 같은 이유로 삼킨다 — 일시적 실패에 1초마다 에러를 띄우면\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/state/BomiContext.tsx",
+      "old_path": "frontend/src/state/BomiContext.tsx",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -3158,6 +3158,58 @@ body {\n   gap: 18px;\n }\n \n+/* 안전 알림 카드 — 보미와 집 그리드의 오른쪽 자리.\n+   평상시엔 다른 카드와 같은 톤이고, 알림이 있을 때만 붉은 테두리로 눈에 띈다. */\n+.safety-alert-card--urgent {\n+  border-color: var(--red-700);\n+  background: var(--red-50);\n+}\n+\n+.safety-alert-card__body {\n+  display: grid;\n+  gap: 8px;\n+  justify-items: start;\n+}\n+\n+.safety-alert-card__body strong {\n+  font-size: 0.98rem;\n+  line-height: 1.5;\n+}\n+\n+.safety-alert-card__body p {\n+  margin: 0;\n+  color: var(--ink-muted);\n+  font-size: 0.78rem;\n+  line-height: 1.6;\n+}\n+\n+.safety-alert-list {\n+  list-style: none;\n+  margin: 2px 0 0;\n+  padding: 0;\n+  display: grid;\n+  gap: 8px;\n+  width: 100%;\n+}\n+\n+.safety-alert-list li {\n+  display: flex;\n+  justify-content: space-between;\n+  align-items: baseline;\n+  gap: 12px;\n+  padding: 9px 12px;\n+  border-radius: 10px;\n+  background: var(--red-100);\n+  font-size: 0.86rem;\n+  line-height: 1.55;\n+}\n+\n+.safety-alert-list time {\n+  flex: none;\n+  color: var(--ink-muted);\n+  font-size: 0.74rem;\n+}\n+\n .today-summary-card {\n   background: linear-gradient(145deg, #fff, #f1f8f4);\n }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/styles.css",
+      "old_path": "frontend/src/styles.css",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "88ae353e9c38e5790540f91e15d03b6399b19d4a",
+  "id": 2145316,
+  "merge_request_id": 927512,
+  "patch_id_sha": "ef9d406d6733d6945a9c4635ee018a4ccc2cecd7",
+  "real_size": "6",
+  "start_commit_sha": "d802907202ced3c6b22032257bc2e942b7184972",
+  "state": "collected"
+}

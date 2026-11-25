@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-08-06T17:50:46.000+09:00",
+    "committed_date": "2026-08-06T17:50:46.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-08-06T17:50:46.000+09:00",
+    "extended_trailers": {},
+    "id": "f8e3a3a0272f47be241308e46e5ad21b15539176",
+    "message": "fix: 실물 사용자 추종 안전거리 설정 반영\n",
+    "parent_ids": [
+      "d5ca3a7ac9c39338f8502f139e2b335c99a3c253"
+    ],
+    "short_id": "f8e3a3a0",
+    "title": "fix: 실물 사용자 추종 안전거리 설정 반영",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/f8e3a3a0272f47be241308e46e5ad21b15539176"
+  },
+  {
+    "author_email": "koo9609@naver.com",
+    "author_name": "kooyunji",
+    "authored_date": "2026-08-06T10:38:11.000+09:00",
+    "committed_date": "2026-08-06T11:36:40.000+09:00",
+    "committer_email": "koo9609@naver.com",
+    "committer_name": "kooyunji",
+    "created_at": "2026-08-06T11:36:40.000+09:00",
+    "extended_trailers": {},
+    "id": "d5ca3a7ac9c39338f8502f139e2b335c99a3c253",
+    "message": "feat: 실제 로봇 사용자 추종 통합 launch 구현\n",
+    "parent_ids": [
+      "5bafad7974834506b57b6903d1919effe933017d"
+    ],
+    "short_id": "d5ca3a7a",
+    "title": "feat: 실제 로봇 사용자 추종 통합 launch 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d5ca3a7ac9c39338f8502f139e2b335c99a3c253"
+  }
+]

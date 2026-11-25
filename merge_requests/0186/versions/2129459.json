@@ -1,0 +1,52 @@
+{
+  "base_commit_sha": "ca674e0a1d960c5426b8677cb76bb64158bb4778",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T16:38:25.000+09:00",
+      "committed_date": "2026-08-04T21:38:50.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T21:38:50.000+09:00",
+      "extended_trailers": {},
+      "id": "7347cad9511f7fa74bdd831faf9184b9809886cb",
+      "message": "[AI](docs) S15P11E102-309 검증 문서 4종과 CLAUDE.md §20 을 현재 코드와 맞춘다 — 이미 끝난 일을 안 끝났다고 말하는 문서는 실패보다 나쁘다\n\nVERIFICATION.md §3 에서 이미 머지된 263·226·218·227·232 를 참조하던 항목을\n걷어내고(263/232/226/227 삭제, 218 은 \"완료됐지만 기본값이 꺼짐\"으로 정정),\n§0 에 백엔드 명령이 be-develop 전용이라는 전제를 명시했다. 존재하지 않던\n테스트 이름과 하드코딩된 V1~V5 마이그레이션 범위를\nFlywayMigrationValidationTest 자기참조로 바꿨다.\n\nREADING-ORDER.md 에 mvp-erd.md 가 be-develop 전용이라는 것과 bootstrap.py +\n232 이후 신규 모듈들을 추가했다. CONCEPTS.md 의 \"의미 검색이 없어서\"를\n\"꺼져 있어서\"로 정정했다. CLAUDE.md §20 의 \"아직 없음\" 구분선을 지우고 실제\n트리로 승격했다.\n\nHANDOFF.md 를 지우고 6곳의 참조를 docs/carebot/PROGRESS.md §2.2 로 옮겼다.\n스프린트 경위·선행조건 순서·자해 목록 검토 요구사항의 유래는 PROGRESS.md §8\n부록으로 보존했다. CLAUDE.md §26 과 pre-push-gate.sh 의 pytest 마커 설명을\n실측(norecursedirs + block_external_http 가 실제 격리를 담당)에 맞게\n정정했다.\n\ntest_bootstrap.py 의 오디오 스텁이 bootstrap.py(298)가 넘기는\nonset_timeout_seconds 를 받지 않아 무한 대기하던, 이 티켓 범위 밖의 사전\n존재 결함(S15P11E102-319)도 함께 고쳤다 — 안 그러면 게이트가 초록이 될 수\n없었다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "9be5cf5a2c36038b87b5fa550a9def87b3589ec6"
+      ],
+      "short_id": "7347cad9",
+      "title": "[AI](docs) S15P11E102-309 검증 문서 4종과 CLAUDE.md §20 을 현재 코드와 맞춘다 — 이미 끝난 일을 안 끝났다고 말하는 문서는 실패보다 나쁘다",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7347cad9511f7fa74bdd831faf9184b9809886cb"
+    },
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-04T16:39:09.000+09:00",
+      "committed_date": "2026-08-04T21:37:29.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-04T21:37:29.000+09:00",
+      "extended_trailers": {},
+      "id": "9be5cf5a2c36038b87b5fa550a9def87b3589ec6",
+      "message": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번\n\nclassify_intent는 \"근처 병원 어디야\", \"오늘 서울 날씨 어때\"를 이미 info로\n정확히 분류하지만, handle_info는 조회 능력이 없어 근거 없는 생성 한 번으로\n끝났다. medical_flow.handle_medical_query를 handle_info 안에서 그대로 부르면\n핸들러가 직접 I/O를 하게 되어 §23을 깨고, 생성 호출 예산(§16)도 흔들린다.\n\n조회를 context_read로 올리고 결과를 ctx[\"documents\"]에 담아, 이미 info\n인텐트에서 \"참고 자료\"로 렌더하는 prompts/builder.py 슬롯을 그대로 쓴다.\nhandle_info는 여전히 _generate() 한 번만 부르는 얇은 핸들러로 남는다.\n\n반응형 턴은 context_read 시점에 아직 intent가 없어(classify_intent가 다음\n노드), 정서·일정 표지만 먼저 거르고 의료 힌트 표지(병원·약국·진료과·상비약\n브랜드명)가 있을 때만 라우터를 부르는 사전 판정을 별도로 둔다. 이 판정 결과는\nstate[\"is_medical_query\"]에 남겨 classify_intent가 재사용하게 하고,\ncontext_read 자신은 그 값을 '읽지' 않는다 — 매 턴 가장 먼저 도는 노드라 그\n시점의 값은 지난 턴이 남긴 낡은 값이기 때문이다.\n\n도시 추출은 pipeline.py(legacy)에서 weather/client.py로 옮겨 두 경로가\n같은 구현을 공유한다. 조회 실패(API 에러 등)는 지어내지 말고 확인이 어렵다고\n답하거나 되물으라는 지시를 \"참고 자료\"로 남긴다.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+      "parent_ids": [
+        "ca674e0a1d960c5426b8677cb76bb64158bb4778"
+      ],
+      "short_id": "9be5cf5a",
+      "title": "[AI](chat) S15P11E102-311 날씨·의료 조회를 그래프에 잇는다 — 조회는 context_read, 답은 handle_info 한 번",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9be5cf5a2c36038b87b5fa550a9def87b3589ec6"
+    }
+  ],
+  "created_at": "2026-08-04T21:40:34.569+09:00",
+  "diffs": [],
+  "head_commit_sha": "7347cad9511f7fa74bdd831faf9184b9809886cb",
+  "id": 2129459,
+  "merge_request_id": 921882,
+  "patch_id_sha": "989496c3b055fb5da1fa10f3e9ca5434272e8221",
+  "real_size": "17",
+  "start_commit_sha": "ca674e0a1d960c5426b8677cb76bb64158bb4778",
+  "state": "without_files"
+}

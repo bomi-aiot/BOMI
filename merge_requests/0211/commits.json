@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T13:39:51.000+09:00",
+    "committed_date": "2026-08-05T13:39:51.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T13:39:51.000+09:00",
+    "extended_trailers": {},
+    "id": "fa0ebaf86de92c0992f8850fc5c3d54eff4f40c1",
+    "message": "[BE](infra) S15P11E102-329 Flyway V9 버전 충돌을 고친다 — 빈 DB에서 기동 자체가 안 되고 있었다\n\n329 가 V9__add_ai_conversation_runtime.sql 을 커밋했는데, 259 가 이미 V9(app_user.\nbirth_date)를 쓰고 있었다. Flyway 는 같은 버전 번호 두 개를 만나면 마이그레이션을\n찾는 단계에서 즉시 예외를 던진다.\n\n    FlywayException: Found more than one migration with version 9\n\n실행해서 확인한 실제 증상: FlywayMigrationValidationTest 의 세 테스트 전부가 context\nloading 단계에서 죽는다(BeanCreationException). 개별 assertion 이 실패하는 게 아니라\n스프링 컨텍스트 자체가 안 뜬다 — 즉 이 버전으로는 빈 PostgreSQL 에서 백엔드가 아예\n기동하지 못한다.\n\n259 의 V9(03:16 커밋)가 329 의 V9(10:55 커밋)보다 먼저다. 그리고 329 가 커밋된 시점에\n이미 V13 까지 순서대로 존재했으므로, 329 가 다음 빈 번호를 확인하지 않고 V9 를 다시\n쓴 것이다. 고치는 쪽은 329 — V14 로 옮긴다.\n\n## 덤으로 드러난 두 번째 회귀\n\n329 의 커밋 diff 를 보다가 FlywayMigrationValidationTest 의 버전 목록 assertion 이\n\"1\"..\"13\" 이던 것을 \"1\"..\"8\" 로 되돌린 것을 발견했다. 아마 리베이스 실수로 보인다.\nV9 충돌로 이 테스트 클래스 전체가 context loading 단계에서 죽어 있었기 때문에, 이\nassertion 자체가 한 번도 실행되지 않아 이 회귀도 함께 조용히 묻혀 있었다. \"1\"..\"14\"\n로 정정했다.\n\n## 검증\n\n    수정 전: FlywayMigrationValidationTest 3개 전부 FAILED\n             (FlywayException: Found more than one migration with version 9)\n    수정 후: BUILD SUCCESSFUL (해당 클래스)\n    전체 스위트: 406 tests, 0 failures, 0 errors, 0 skipped\n\n## 참고\n\nCLAUDE.md §19(Flyway 규칙: 적용된 파일 수정 금지, 새 버전 파일 추가) / 선행 커밋:\nS15P11E102-259(bb3dfd1 이전), S15P11E102-329(bb3dfd1) / S15P11E102-233 실기 점검\nMR 리뷰 중 발견 — 이 티켓 자체를 배포 전에 반드시 봐야 한다\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "e12af0e8c38eb921476a3353824047a88c6f541d"
+    ],
+    "short_id": "fa0ebaf8",
+    "title": "[BE](infra) S15P11E102-329 Flyway V9 버전 충돌을 고친다 — 빈 DB에서 기동 자체가 안 되고 있었다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/fa0ebaf86de92c0992f8850fc5c3d54eff4f40c1"
+  }
+]

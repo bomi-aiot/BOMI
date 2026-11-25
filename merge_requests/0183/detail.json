@@ -1,0 +1,128 @@
+{
+  "assignee": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+      "id": 30869,
+      "locked": false,
+      "name": "우동균",
+      "public_email": "",
+      "state": "active",
+      "username": "wdg0434",
+      "web_url": "https://lab.ssafy.com/wdg0434"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "blocking_discussions_resolved": true,
+  "changes_count": "13",
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-08-04T17:56:45.056+09:00",
+  "description": "\n#### 📌 작업 내용\n\n로봇이 방금 자기가 한 말과 어르신이 방금 한 말을 다음 턴에 기억하지 못하는 결함을 고쳤습니다. `graph/turn.py`가 매 턴 `\"conversation_id\": conversation_id`를 무조건 그래프 입력에 실었는데, 실런타임 호출부(`bootstrap.py`)는 이 인자를 넘기지 않아 값이 항상 `None`이었습니다. `state.py`의 `conversation_id`에는 reducer 가 없어(기본 LastValue 채널) 그 `None`이 체크포인터에 저장돼 있던 값을 매 턴 덮어썼습니다. 백엔드는 `conversationId=null`을 \"새 대화를 열어라\"로 해석하므로, 실제로는 **발화마다 새 conversation 행이 생기고 있었습니다** — \"최근 대화\" 문맥 조립이 항상 비어 있던 근본 원인입니다.\n\n같은 김에 대화 경계(유휴 임계값), `record_turn`의 `messageId` 반환, 스케줄러의 `contract_tick`이 \"지금 이 대화\"를 아는 문제까지 티켓 본문의 6개 작업 항목을 전부 반영했습니다.\n\n#### 🔍 주요 변경 사항\n\n* **graph/turn.py** — conversation_id 를 값이 있을 때만 입력에 넣습니다. 값이 없으면 키 자체를 빼서 LangGraph 가 체크포인트 값을 그대로 보존합니다.\n* **graph/ingress.py** — note_interaction 에 `_conversation_boundary` 헬퍼 추가. 마지막 상호작용 이후 `policy.CONVERSATION_BOUNDARY_IDLE_SEC`(30분)를 넘으면 새 대화를 엽니다. door_event·backend_command·능동 발화 경로는 영향 없음(회귀 확인 완료).\n* **policy.py** — CONVERSATION_BOUNDARY_IDLE_SEC 신설. 기존 CONVERSATION_IDLE_TIMEOUT_SEC(웨이크워드 리슨 세션 타임아웃, 15초)과 이름을 다르게 지었습니다 — 같은 이름을 쓰면 값이 서로 덮어써 리슨 세션이 30분으로 늘어나는 사고가 납니다.\n* **conversation_client.py, graph/build.py** — record_turn 반환을 단일값에서 (conversationId, messageId) 로 넓혔습니다. messageId 는 255번의 sourceMessageId 요구사항에 대응합니다.\n* **jobs/scheduler.py** — contract_tick 에 넘길 conversation_id 를 매 틱마다 localstore/runtime 에서 새로 읽는 래퍼를 추가했습니다.\n* **테스트 대역 교체** — 예전 대역은 호출마다 무조건 \"conversation-1\"을 돌려줘서 이 결함이 있어도 테스트가 계속 초록으로 보이는 함정이었습니다. 서버와 같은 계약으로 바꿨습니다.\n\n#### 🧪 테스트 내용\n\n`venv/Scripts/ruff.exe check src tests        -> All checks passed!\nvenv/Scripts/pytest.exe -q -m \"not integration and not manual\"  -> 462 passed in 16.34s`\n\n완료 조건을 그대로 테스트로 만들었습니다: 3턴 연속성, fetch_context 의 conversation_id 전달, 유휴 경계(SimClock 검증), messageId 상태 반영, 실제 HTTP 클라이언트의 튜플 파싱까지 전부 포함.\n\n#### 📷 스크린샷\n\nUI 변경이 없는 백엔드/로봇 런타임 로직 수정이라 해당 없습니다.\n\n#### ✅ 리뷰 요청 사항\n\n* CONVERSATION_BOUNDARY_IDLE_SEC = 30분은 실측 없이 잡은 추정값입니다.\n* \\_contract_tick_job 이 매 틱마다 localstore/runtime 을 읽는 설계가 기존 관례와 일관되는지 봐 주십시오.\n* messageId 를 어르신 발화 행에 대해서만 남기는 판단이 맞는지 확인 부탁드립니다.\n\n#### 📝 참고 사항\n\n* 백엔드가 아직 messageId 를 안 돌려줄 수 있습니다(255 선행 필요) — 실제 백엔드 응답으로는 UNVERIFIED.\n* test_bootstrap.py 에 이 티켓과 무관한 사전 결함 수정(S15P11E102-319)이 별도 커밋으로 포함돼 있습니다.\n* 실기(하드웨어) 검증은 하지 않았습니다.",
+  "detailed_merge_status": "not_open",
+  "diff_refs": {
+    "base_sha": "106b715a2964fa66a29d9aa5f11c7e2778257369",
+    "head_sha": "21d8a58d97fc935cad50d1e9f4e68770c07519d1",
+    "start_sha": "0c6f1d6bf9f695367dadc13a7f8985deabc60eb3"
+  },
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "first_contribution": false,
+  "first_deployed_to_production_at": null,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "head_pipeline": null,
+  "id": 921734,
+  "iid": 183,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "latest_build_finished_at": null,
+  "latest_build_started_at": null,
+  "merge_after": null,
+  "merge_commit_sha": "3d5532a34284f8cd95dce4977182f9224bdbbb41",
+  "merge_error": null,
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-08-04T17:56:58.469+09:00",
+  "merged_by": {
+    "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+    "id": 30869,
+    "locked": false,
+    "name": "우동균",
+    "public_email": "",
+    "state": "active",
+    "username": "wdg0434",
+    "web_url": "https://lab.ssafy.com/wdg0434"
+  },
+  "milestone": null,
+  "pipeline": null,
+  "prepared_at": "2026-08-04T17:56:46.585+09:00",
+  "project_id": 1373900,
+  "reference": "!183",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!183",
+    "relative": "!183",
+    "short": "!183"
+  },
+  "reviewers": [],
+  "sha": "21d8a58d97fc935cad50d1e9f4e68770c07519d1",
+  "should_remove_source_branch": true,
+  "source_branch": "S15P11E102-306-ai-대화연속성",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "8aab1298ff7c3ed19ef1383d0ed3ade1adbd5b8f",
+  "squash_on_merge": true,
+  "state": "merged",
+  "subscribed": false,
+  "target_branch": "ai-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[AI] S15P11E102-306 대화가 한 턴 만에 끝난다 — conversation_id 를 다음 턴으로 잇는다",
+  "updated_at": "2026-08-04T17:56:58.875+09:00",
+  "upvotes": 0,
+  "user": {
+    "can_merge": true
+  },
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/183",
+  "work_in_progress": false
+}

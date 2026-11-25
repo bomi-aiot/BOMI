@@ -1,0 +1,99 @@
+{
+  "base_commit_sha": "6dc3b0e5a3d78cd21f2ba924328aa96806d4a1a0",
+  "commits": [
+    {
+      "author_email": "gcodms56@gmail.com",
+      "author_name": "조은채",
+      "authored_date": "2026-08-08T02:37:44.000+09:00",
+      "committed_date": "2026-08-08T02:37:44.000+09:00",
+      "committer_email": "gcodms56@gmail.com",
+      "committer_name": "조은채",
+      "created_at": "2026-08-08T02:37:44.000+09:00",
+      "extended_trailers": {},
+      "id": "98642faefc9aa7b0ac2bb3ecdea1a21cd418628f",
+      "message": "feat(robot): 현관 센서 자동주행 및 순찰 실행 스크립트 추가\n",
+      "parent_ids": [
+        "6dc3b0e5a3d78cd21f2ba924328aa96806d4a1a0"
+      ],
+      "short_id": "98642fae",
+      "title": "feat(robot): 현관 센서 자동주행 및 순찰 실행 스크립트 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/98642faefc9aa7b0ac2bb3ecdea1a21cd418628f"
+    }
+  ],
+  "created_at": "2026-08-08T02:38:48.592+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -34,6 +34,30 @@ Nav2 목표가 실패하거나 거부되면 같은 waypoint를 `goal_retry_delay\n ros2 run core nav2_waypoint_patrol\n ```\n \n+Jetson 실기에서는 Nav2 시작, 초기 위치 입력, 순찰 노드 실행을 한 번에 처리하는\n+스크립트를 사용할 수 있습니다. 실행 중에는 다른 Nav2·MQTT 브리지·순찰\n+프로세스를 함께 띄우지 않습니다.\n+\n+```bash\n+cd ~/bomi\n+bash robot/scripts/run-waypoint-patrol.sh\n+```\n+\n+문 센서 이벤트를 EC2 백엔드와 MQTT로 받아 현관 이동 명령을 실행할 때는 다음\n+스크립트를 사용합니다. MQTT 비밀번호는 저장소에 기록하지 않고 현재 셸의\n+환경변수로 전달합니다.\n+\n+```bash\n+cd ~/bomi\n+export MQTT_PASSWORD='<bomi-jetson 비밀번호>'\n+bash robot/scripts/run-entrance-mqtt.sh\n+```\n+\n+두 스크립트 모두 `~/.bomi_demo_state`의 지도와 초기 위치를 사용하고, 소스 트리의\n+`ros2_ws/src/core/config/room_waypoints.yaml`을 직접 읽습니다. Streamlit으로\n+웨이포인트를 저장한 뒤 다시 빌드할 필요는 없습니다. 종료할 때는 `Ctrl+C`를\n+누르면 관련 주행 프로세스와 모터 명령을 정리합니다.\n+\n 다른 waypoint 파일을 사용하려면 다음처럼 파라미터를 넘깁니다.\n \n ```bash\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/docs/waypoint-patrol.md",
+      "old_path": "robot/docs/waypoint-patrol.md",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -11,7 +11,8 @@ LAUNCH_PATTERN=\"joystick_slam_robot|bomi_navigation_real|mapping_real\"\n NODE_PATTERN=\"slam_toolbox|ydlidar_ros2_driver_node|pico_driver|joy_linux\\\n |ekf_node|rviz2|teleop_node|scan_sanitizer|amcl|controller_server\\\n |planner_server|bt_navigator|map_server|behavior_server|velocity_smoother\\\n-|lifecycle_manager|waypoint_follower|smoother_server\"\n+|lifecycle_manager|waypoint_follower|smoother_server|mqtt_bridge\\\n+|nav2_robot_driver|nav2_waypoint_patrol\"\n \n bomi_cleanup() {\n     pkill -INT -f \"$LAUNCH_PATTERN\" 2>/dev/null\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/scripts/lib/cleanup.sh",
+      "old_path": "robot/scripts/lib/cleanup.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,104 @@\n+#!/usr/bin/env bash\n+# Nav2 기반 실기 실행 스크립트가 공통으로 사용하는 시작·종료 절차.\n+\n+set -euo pipefail\n+\n+BOMI_SCRIPT_DIR=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\n+BOMI_WS=$(cd \"$BOMI_SCRIPT_DIR/../ros2_ws\" && pwd)\n+BOMI_WAYPOINTS=\"$BOMI_WS/src/core/config/room_waypoints.yaml\"\n+BOMI_STATE=${BOMI_STATE:-$HOME/.bomi_demo_state}\n+BOMI_NAV_LOG=${BOMI_NAV_LOG:-/tmp/bomi_navigation.log}\n+BOMI_NAV_PGID=\"\"\n+\n+# shellcheck source=cleanup.sh\n+source \"$BOMI_SCRIPT_DIR/lib/cleanup.sh\"\n+# shellcheck source=health.sh\n+source \"$BOMI_SCRIPT_DIR/lib/health.sh\"\n+\n+bomi_navigation_finish() {\n+    if [ -n \"$BOMI_NAV_PGID\" ]; then\n+        kill -INT -- \"-$BOMI_NAV_PGID\" 2>/dev/null || true\n+        sleep 3\n+        kill -9 -- \"-$BOMI_NAV_PGID\" 2>/dev/null || true\n+    fi\n+    bomi_cleanup\n+}\n+\n+bomi_navigation_load_state() {\n+    if [ -f \"$BOMI_STATE\" ]; then\n+        # shellcheck source=/dev/null\n+        source \"$BOMI_STATE\"\n+    else\n+        # shellcheck source=../demo_defaults.sh\n+        source \"$BOMI_SCRIPT_DIR/demo_defaults.sh\"\n+        START=$(python3 \"$BOMI_SCRIPT_DIR/lib/read_waypoint.py\" \\\n+            \"$BOMI_WAYPOINTS\" \"$FALLBACK_START_WAYPOINT\")\n+    fi\n+\n+    : \"${MAP:?MAP이 설정되지 않았습니다. $BOMI_STATE 파일을 확인하세요.}\"\n+    : \"${START:?START가 설정되지 않았습니다. $BOMI_STATE 파일을 확인하세요.}\"\n+    read -r BOMI_START_X BOMI_START_Y BOMI_START_YAW <<<\"$START\"\n+    export BOMI_START_X BOMI_START_Y BOMI_START_YAW\n+\n+    BOMI_MAP_FILE=\"$BOMI_WS/src/mapping/maps/$MAP.yaml\"\n+    if [ ! -f \"$BOMI_MAP_FILE\" ]; then\n+        echo \"지도 파일이 없습니다: $BOMI_MAP_FILE\" >&2\n+        return 1\n+    fi\n+}\n+\n+bomi_navigation_start() {\n+    source /opt/ros/humble/setup.bash\n+    source \"$BOMI_WS/install/setup.bash\"\n+    cd \"$BOMI_WS\"\n+\n+    bomi_navigation_load_state\n+\n+    echo \"[1/4] 기존 ROS 2 주행 프로세스 정리\"\n+    bomi_cleanup\n+    local leftovers\n+    leftovers=$(bomi_leftovers || true)\n+    if [ -n \"$leftovers\" ]; then\n+        echo \"정리되지 않은 프로세스가 있습니다:\" >&2\n+        echo \"$leftovers\" >&2\n+        return 1\n+    fi\n+\n+    echo \"[2/4] Nav2 시작: $BOMI_MAP_FILE\"\n+    setsid ros2 launch core bomi_navigation_real.launch.py \\\n+        map:=\"$BOMI_MAP_FILE\" \\\n+        pico_port:=\"${PICO_PORT:-/dev/ttyACM0}\" \\\n+        lidar_port:=\"${LIDAR_PORT:-/dev/ttyUSB0}\" \\\n+        use_rviz:=false >\"$BOMI_NAV_LOG\" 2>&1 &\n+    BOMI_NAV_PGID=$!\n+\n+    local active=no\n+    for _ in $(seq 1 40); do\n+        case \"$(timeout 8 ros2 lifecycle get /amcl 2>&1 || true)\" in\n+            *\"active \"*) active=yes; break ;;\n+        esac\n+        sleep 3\n+    done\n+    if [ \"$active\" != yes ]; then\n+        echo \"AMCL이 활성화되지 않았습니다. 로그: $BOMI_NAV_LOG\" >&2\n+        return 1\n+    fi\n+    bomi_require_pico \"$BOMI_NAV_LOG\"\n+\n+    echo \"[3/4] 초기 위치 설정: $BOMI_START_X $BOMI_START_Y $BOMI_START_YAW\"\n+    timeout 40 python3 \"$BOMI_SCRIPT_DIR/lib/set_initpose.py\" \\\n+        \"$BOMI_START_X\" \"$BOMI_START_Y\" \"$BOMI_START_YAW\"\n+\n+    active=no\n+    for _ in $(seq 1 25); do\n+        case \"$(timeout 8 ros2 lifecycle get /bt_navigator 2>&1 || true)\" in\n+            *\"active \"*) active=yes; break ;;\n+        esac\n+        sleep 3\n+    done\n+    if [ \"$active\" != yes ]; then\n+        echo \"bt_navigator가 활성화되지 않았습니다. 로그: $BOMI_NAV_LOG\" >&2\n+        return 1\n+    fi\n+    echo \"[4/4] Nav2 준비 완료\"\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/scripts/lib/navigation_runtime.sh",
+      "old_path": "robot/scripts/lib/navigation_runtime.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,28 @@\n+#!/usr/bin/env bash\n+# EC2 MQTT 명령을 받아 ENTRANCE 등 백엔드 목적지로 이동한다.\n+\n+set -euo pipefail\n+\n+HERE=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\n+# shellcheck source=lib/navigation_runtime.sh\n+source \"$HERE/lib/navigation_runtime.sh\"\n+\n+: \"${MQTT_PASSWORD:?먼저 MQTT_PASSWORD 환경변수를 설정하세요.}\"\n+\n+trap 'echo; echo \"종료하며 로봇을 정지합니다.\"; bomi_navigation_finish' EXIT\n+trap 'exit 130' INT TERM HUP\n+\n+bomi_navigation_start\n+\n+echo \"문 센서 MQTT 자동 이동 대기 중 (종료: Ctrl+C)\"\n+ros2 launch bridge mqtt_bridge.launch.py \\\n+    driver_type:=nav2 \\\n+    robot_id:=\"${ROBOT_ID:-bomi-AA001}\" \\\n+    broker_host:=\"${MQTT_BROKER_HOST:-i15e102.p.ssafy.io}\" \\\n+    broker_port:=\"${MQTT_BROKER_PORT:-8883}\" \\\n+    use_tls:=true \\\n+    ca_certs:=\"${MQTT_CA_CERTS:-/etc/ssl/certs/ca-certificates.crt}\" \\\n+    username:=\"${MQTT_USERNAME:-bomi-jetson}\" \\\n+    password:=\"$MQTT_PASSWORD\" \\\n+    waypoint_file:=\"$BOMI_WAYPOINTS\" \\\n+    approach_enabled:=false\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/scripts/run-entrance-mqtt.sh",
+      "old_path": "robot/scripts/run-entrance-mqtt.sh",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,17 @@\n+#!/usr/bin/env bash\n+# room_waypoints.yaml의 현재 순서대로 반복 순찰한다.\n+\n+set -euo pipefail\n+\n+HERE=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\n+# shellcheck source=lib/navigation_runtime.sh\n+source \"$HERE/lib/navigation_runtime.sh\"\n+\n+trap 'echo; echo \"종료하며 로봇을 정지합니다.\"; bomi_navigation_finish' EXIT\n+trap 'exit 130' INT TERM HUP\n+\n+bomi_navigation_start\n+\n+echo \"웨이포인트 순찰 시작 (종료: Ctrl+C)\"\n+ros2 run core nav2_waypoint_patrol --ros-args \\\n+    -p waypoint_file:=\"$BOMI_WAYPOINTS\"\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/scripts/run-waypoint-patrol.sh",
+      "old_path": "robot/scripts/run-waypoint-patrol.sh",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "98642faefc9aa7b0ac2bb3ecdea1a21cd418628f",
+  "id": 2144288,
+  "merge_request_id": 927133,
+  "patch_id_sha": "efa6d9bfca13dc483294f6f19270f91c06669817",
+  "real_size": "5",
+  "start_commit_sha": "6dc3b0e5a3d78cd21f2ba924328aa96806d4a1a0",
+  "state": "collected"
+}

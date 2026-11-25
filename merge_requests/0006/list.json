@@ -1,0 +1,124 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": null,
+  "closed_by": null,
+  "created_at": "2026-07-20T15:30:09.034+09:00",
+  "description": "## 작업 내용\n\n- React/Vite Frontend 멀티스테이지 Dockerfile 구성\n- Frontend 정적 파일 제공용 Nginx 설정\n- Docker Compose에 Frontend 서비스 추가\n- 공용 Nginx의 `/` 요청을 Frontend 컨테이너로 연결\n- `/api/` 요청은 기존 Backend 연결 유지\n- SPA fallback 및 정적 자원 캐시 설정\n- Health Check, 자원 제한 및 보안 옵션 적용\n- Frontend 배포·검증 운영 문서 추가\n\n## 배포 검증\n\n- `bomi-frontend:6a7bf64` 이미지 빌드 성공\n- Frontend 컨테이너 healthy 확인\n- `https://i15e102.p.ssafy.io/` 웹 페이지 응답 확인\n- `https://i15e102.p.ssafy.io/api/health` Backend UP 확인\n- PostgreSQL, Backend, Frontend, Nginx 모두 healthy 확인\n- EC2 호스트의 5173 및 8080 포트 비공개 확인",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": false,
+  "id": 906422,
+  "iid": 6,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [
+    "component::be"
+  ],
+  "merge_after": null,
+  "merge_commit_sha": "dc7cd1e3fbc11fb50c163ebf235e4ded9f96b8c8",
+  "merge_status": "can_be_merged",
+  "merge_user": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": "2026-07-20T15:30:15.038+09:00",
+  "merged_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/cec2265435522c6d4573545351c9fd3aedf463e2faa8ac771bcbb03da4e673ca?s=80&d=identicon",
+    "id": 30865,
+    "locked": false,
+    "name": "설문혁",
+    "public_email": null,
+    "state": "active",
+    "username": "abc1234568",
+    "web_url": "https://lab.ssafy.com/abc1234568"
+  },
+  "milestone": null,
+  "prepared_at": "2026-07-20T15:30:10.458+09:00",
+  "project_id": 1373900,
+  "reference": "!6",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!6",
+    "relative": "!6",
+    "short": "!6"
+  },
+  "reviewers": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "sha": "6a7bf64577765392caf227e92b6ff1a3553a09be",
+  "should_remove_source_branch": true,
+  "source_branch": "be/feat/S15P11E102-58-frontend-docker",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": "6a7bf64577765392caf227e92b6ff1a3553a09be",
+  "squash_on_merge": true,
+  "state": "merged",
+  "target_branch": "be-develop",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "feat: [S15P11E102-58] Frontend Docker 컨테이너 및 Nginx 연동",
+  "updated_at": "2026-07-20T15:30:15.495+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/6",
+  "work_in_progress": false
+}

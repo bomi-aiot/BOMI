@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "khyeon.dev@gmail.com",
+    "author_name": "kh",
+    "authored_date": "2026-07-30T15:58:30.000+09:00",
+    "committed_date": "2026-07-30T15:58:30.000+09:00",
+    "committer_email": "khyeon.dev@gmail.com",
+    "committer_name": "kh",
+    "created_at": "2026-07-30T15:58:30.000+09:00",
+    "extended_trailers": {},
+    "id": "ffa28317405fc11e810de43138c496579644beeb",
+    "message": "feat(robot): [S15P11E102-194] Nav2 전역 경로 계획에 A* 적용\n",
+    "parent_ids": [
+      "5a6c5bca65ac8a9d71b3dd75991581f911a9dc65"
+    ],
+    "short_id": "ffa28317",
+    "title": "feat(robot): [S15P11E102-194] Nav2 전역 경로 계획에 A* 적용",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/ffa28317405fc11e810de43138c496579644beeb"
+  }
+]

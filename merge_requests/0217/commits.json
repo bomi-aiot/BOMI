@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T15:08:37.000+09:00",
+    "committed_date": "2026-08-05T15:08:37.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T15:08:37.000+09:00",
+    "extended_trailers": {},
+    "id": "72a4fcaf7e3ee37ae9a24034b36bcd2dd81140dd",
+    "message": "[BE](infra) S15P11E102-310 가디언 채널 auth_basic 을 임시로 끈다 — htpasswd 미준비로 배포가 막혀 있었다\n\nhtpasswd 파일이 운영 호스트에 아직 없는 상태에서 릴리즈를 진행해야 했다.\nNGINX_GUARDIAN_HTPASSWD_FILE 의 ${VAR:?...} 필수 선언을 살려 두면 파일이\n생기기 전까지 compose config 단계에서 배포 자체가 막혀 개발 단계의 병목이\n된다. bomi.conf 의 auth_basic 두 줄, compose.prod.yml 의 볼륨 마운트,\ndeploy-common.sh 의 require_absolute_path 를 모두 주석 처리하고\nproduction.env.example 과 infra/README.md 에 현재 무인증 상태와 되살리는\n절차를 남겼다.\n\n다섯 접두어(guardian, memories, care-records, confirmation-requests,\nelders)는 지금 공개 도메인에 무인증으로 열려 있다. 후속 티켓으로 남긴다.\n\nComposeEnvironmentPassthroughTest 8건, docs 패키지 17건 그린.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n",
+    "parent_ids": [
+      "2b4d7170492030adcec48511e3303071fd7ee0af"
+    ],
+    "short_id": "72a4fcaf",
+    "title": "[BE](infra) S15P11E102-310 가디언 채널 auth_basic 을 임시로 끈다 — htpasswd 미준비로 배포가 막혀 있었다",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/72a4fcaf7e3ee37ae9a24034b36bcd2dd81140dd"
+  }
+]

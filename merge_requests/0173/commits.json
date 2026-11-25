@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "sherry107@naver.com",
+    "author_name": "unknown",
+    "authored_date": "2026-08-04T12:08:19.000+09:00",
+    "committed_date": "2026-08-04T12:08:19.000+09:00",
+    "committer_email": "sherry107@naver.com",
+    "committer_name": "unknown",
+    "created_at": "2026-08-04T12:08:19.000+09:00",
+    "extended_trailers": {},
+    "id": "52b0374371e5f02990ddc1b9e700e8237aceb78b",
+    "message": "feat(ai): 웨이크워드 대화를 그래프 런타임에 연결(기억 유지)\n",
+    "parent_ids": [
+      "d369cb25b4e42698ea6204d9458e95bc36f4ece7"
+    ],
+    "short_id": "52b03743",
+    "title": "feat(ai): 웨이크워드 대화를 그래프 런타임에 연결(기억 유지)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/52b0374371e5f02990ddc1b9e700e8237aceb78b"
+  }
+]

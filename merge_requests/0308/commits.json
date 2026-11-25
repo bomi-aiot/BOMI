@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-10T08:01:50.000+09:00",
+    "committed_date": "2026-08-10T08:01:50.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-10T08:01:50.000+09:00",
+    "extended_trailers": {},
+    "id": "9b6b24d14bb1c85c44603c43ba80e3f681b85336",
+    "message": "fix: keep confirmation card below header\n",
+    "parent_ids": [
+      "c3353201d0499e9425a0d1d6c744ea2f1091e722"
+    ],
+    "short_id": "9b6b24d1",
+    "title": "fix: keep confirmation card below header",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/9b6b24d14bb1c85c44603c43ba80e3f681b85336"
+  }
+]

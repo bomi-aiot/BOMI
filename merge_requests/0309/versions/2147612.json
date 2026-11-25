@@ -1,0 +1,47 @@
+{
+  "base_commit_sha": "3711439f624e055d945c598bf4bae6e31085a46d",
+  "commits": [
+    {
+      "author_email": "wdg0434@gmail.com",
+      "author_name": "thisis-joe",
+      "authored_date": "2026-08-10T08:05:22.000+09:00",
+      "committed_date": "2026-08-10T08:05:22.000+09:00",
+      "committer_email": "wdg0434@gmail.com",
+      "committer_name": "thisis-joe",
+      "created_at": "2026-08-10T08:05:22.000+09:00",
+      "extended_trailers": {},
+      "id": "125defdde21252f98b93bf086fe93bf3f7c46383",
+      "message": "fix: restore confirmation scroll position\n",
+      "parent_ids": [
+        "3711439f624e055d945c598bf4bae6e31085a46d"
+      ],
+      "short_id": "125defdd",
+      "title": "fix: restore confirmation scroll position",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/125defdde21252f98b93bf086fe93bf3f7c46383"
+    }
+  ],
+  "created_at": "2026-08-10T08:05:36.404+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -47,8 +47,16 @@ const scrollToSection = (sectionId: string): void => {\n   if (!target) return\n   // 부드러운 스크롤을 쓰지 않는다 — 1초 폴링이 그 사이에 다시 렌더하면 애니메이션이\n   // 취소되고 화면이 제자리에 멈춘다. 실제로 그렇게 눌러도 아무 일이 없었다.\n-  // 도착점 여백은 .one-page__section 의 scroll-margin-top 이 맡는다(헤더가 sticky).\n-  target.scrollIntoView({ block: 'start' })\n+  // scrollIntoView + scroll-margin 조합은 새로고침 시 브라우저의 자동\n+  // 스크롤 복원에 다시 덮여쓰였다. 실제 sticky 헤더 높이를 측정해\n+  // 절대 좌표로 이동하면 화면 크기가 달라져도 카드가 헤더 뒤로 숨지 않는다.\n+  const header = document.querySelector<HTMLElement>('.app-header')\n+  const headerHeight = header?.getBoundingClientRect().height ?? 0\n+  const targetTop = target.getBoundingClientRect().top + window.scrollY\n+  window.scrollTo({\n+    top: Math.max(0, targetTop - headerHeight - 20),\n+    behavior: 'auto',\n+  })\n }\n \n interface GuardianExperienceProps {\n@@ -200,6 +208,14 @@ function GuardianExperience({ pathname, navigate }: GuardianExperienceProps) {\n function App() {\n   const { pathname, navigate } = useRoute()\n \n+  useEffect(() => {\n+    const previous = window.history.scrollRestoration\n+    window.history.scrollRestoration = 'manual'\n+    return () => {\n+      window.history.scrollRestoration = previous\n+    }\n+  }, [])\n+\n   useEffect(() => {\n     document.title =\n       ROUTE_TITLES[pathname] ??\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "frontend/src/App.tsx",
+      "old_path": "frontend/src/App.tsx",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "125defdde21252f98b93bf086fe93bf3f7c46383",
+  "id": 2147612,
+  "merge_request_id": 928428,
+  "patch_id_sha": "2429a4e747f453285eb443d07d6a66d06b2f93c4",
+  "real_size": "1",
+  "start_commit_sha": "3711439f624e055d945c598bf4bae6e31085a46d",
+  "state": "collected"
+}

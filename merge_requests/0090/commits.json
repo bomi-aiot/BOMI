@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-30T11:44:09.000+09:00",
+    "committed_date": "2026-07-30T11:44:09.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-30T11:44:09.000+09:00",
+    "extended_trailers": {},
+    "id": "b5293acd69e04293cb32625031b01bbb5cabeb32",
+    "message": "test(ai-chat): establish isolated automated test baseline\n",
+    "parent_ids": [
+      "386eebbe80f4761cac86e5b60bafda1cc45cd48b"
+    ],
+    "short_id": "b5293acd",
+    "title": "test(ai-chat): establish isolated automated test baseline",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b5293acd69e04293cb32625031b01bbb5cabeb32"
+  }
+]

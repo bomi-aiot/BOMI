@@ -1,0 +1,86 @@
+{
+  "base_commit_sha": "a904c3a50bd1f0bad335f6d755fc6ad4425881fc",
+  "commits": [
+    {
+      "author_email": "koo9609@naver.com",
+      "author_name": "kooyunji",
+      "authored_date": "2026-08-06T09:52:08.000+09:00",
+      "committed_date": "2026-08-06T09:52:08.000+09:00",
+      "committer_email": "koo9609@naver.com",
+      "committer_name": "kooyunji",
+      "created_at": "2026-08-06T09:52:08.000+09:00",
+      "extended_trailers": {},
+      "id": "1efccd0c1f7957100383487c9dbc9f5261054bdb",
+      "message": "feat: 사람 추종 결과 UDP 송신부 구현\n",
+      "parent_ids": [
+        "a904c3a50bd1f0bad335f6d755fc6ad4425881fc"
+      ],
+      "short_id": "1efccd0c",
+      "title": "feat: 사람 추종 결과 UDP 송신부 구현",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/1efccd0c1f7957100383487c9dbc9f5261054bdb"
+    }
+  ],
+  "created_at": "2026-08-07T14:27:44.562+09:00",
+  "diffs": [
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,107 @@\n+\"\"\"사람 추종 결과를 실제 로봇으로 UDP 전송하는 출력 어댑터.\"\"\"\n+\n+from collections.abc import Sequence\n+import json\n+import socket\n+from typing import Any\n+\n+from bomi_vision.adapters.opencv import Frame, OpenCVDebugView\n+from bomi_vision.domain import (\n+    FollowCommand,\n+    FollowCommandResult,\n+    TrackedPerson,\n+    TrackingResult,\n+    TrackingResultStatus,\n+)\n+\n+\n+class UdpFollowView(OpenCVDebugView):\n+    \"\"\"매 프레임의 사람 추종 결과를 UDP JSON으로 전송한다.\n+\n+    디버그 창 사용 여부와 관계없이 동일한 추적 결과를 로봇으로 전달한다.\n+    프로세스가 정상 종료될 때에는 마지막으로 정지 명령을 전송한다.\n+    \"\"\"\n+\n+    def __init__(\n+        self,\n+        host: str,\n+        port: int,\n+        *,\n+        show_window: bool = True,\n+        window_name: str = \"BOMI Person Tracking UDP\",\n+    ) -> None:\n+        \"\"\"UDP 목적지와 선택적 디버그 창을 초기화한다.\"\"\"\n+        if not isinstance(host, str) or not host.strip():\n+            raise ValueError(\"UDP host must not be empty.\")\n+        if isinstance(port, bool) or not isinstance(port, int):\n+            raise ValueError(\"UDP port must be an integer.\")\n+        if not 1 <= port <= 65535:\n+            raise ValueError(\"UDP port must be from 1 to 65535.\")\n+\n+        super().__init__(window_name)\n+        self._destination = (host.strip(), port)\n+        self._show_window = show_window\n+        self._socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n+        self._closed = False\n+\n+    def show(\n+        self,\n+        frame: Frame,\n+        tracked_people: Sequence[TrackedPerson],\n+        result: TrackingResult,\n+        follow_result: FollowCommandResult,\n+    ) -> bool:\n+        \"\"\"현재 추종 결과를 전송하고 필요하면 디버그 화면을 표시한다.\"\"\"\n+        if self._closed:\n+            raise RuntimeError(\"UDP follow view is already closed.\")\n+\n+        self._send_payload(\n+            {\n+                \"status\": result.status.value,\n+                \"command\": follow_result.command.value,\n+                \"track_id\": follow_result.track_id,\n+                \"reason\": follow_result.reason,\n+            }\n+        )\n+\n+        if not self._show_window:\n+            return True\n+\n+        return super().show(\n+            frame,\n+            tracked_people,\n+            result,\n+            follow_result,\n+        )\n+\n+    def close(self) -> None:\n+        \"\"\"마지막 정지 명령을 보낸 뒤 UDP 소켓과 화면을 정리한다.\"\"\"\n+        if self._closed:\n+            return\n+\n+        try:\n+            self._send_payload(\n+                {\n+                    \"status\": TrackingResultStatus.NOT_DETECTED.value,\n+                    \"command\": FollowCommand.STOP.value,\n+                    \"track_id\": None,\n+                    \"reason\": \"udp_sender_shutdown\",\n+                }\n+            )\n+        except OSError:\n+            # 종료 중 전송 실패가 원래 종료 원인을 가리지 않도록 한다.\n+            pass\n+        finally:\n+            self._closed = True\n+            self._socket.close()\n+            super().close()\n+\n+    def _send_payload(self, payload: dict[str, Any]) -> None:\n+        \"\"\"JSON 메시지 하나를 설정된 실제 로봇 주소로 전송한다.\"\"\"\n+        packet = json.dumps(\n+            payload,\n+            ensure_ascii=False,\n+            separators=(\",\", \":\"),\n+        ).encode(\"utf-8\")\n+\n+        self._socket.sendto(packet, self._destination)\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_vision/src/bomi_vision/adapters/udp.py",
+      "old_path": "robot/ai_vision/src/bomi_vision/adapters/udp.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,117 @@\n+\"\"\"BOMI 사람 추적 결과를 실제 로봇으로 UDP 전송한다.\"\"\"\n+\n+import argparse\n+import os\n+\n+from bomi_vision.adapters.opencv import OpenCVCamera\n+from bomi_vision.adapters.tracking import UltralyticsByteTracker\n+from bomi_vision.adapters.udp import UdpFollowView\n+from bomi_vision.application import run_person_tracking\n+from bomi_vision.follow import FollowCommandGenerator\n+from bomi_vision.main import build_parser\n+from bomi_vision.tracking import UserTrackingService\n+\n+DEFAULT_UDP_PORT = 5005\n+\n+\n+def parse_udp_port(value: str) -> int:\n+    \"\"\"유효한 UDP 포트 번호를 파싱한다.\"\"\"\n+    try:\n+        port = int(value)\n+    except ValueError as error:\n+        raise argparse.ArgumentTypeError(\n+            \"UDP port must be an integer.\"\n+        ) from error\n+\n+    if not 1 <= port <= 65535:\n+        raise argparse.ArgumentTypeError(\n+            \"UDP port must be from 1 to 65535.\"\n+        )\n+    return port\n+\n+\n+def build_udp_parser() -> argparse.ArgumentParser:\n+    \"\"\"기존 사람 추적 인자에 실제 로봇 UDP 설정을 추가한다.\"\"\"\n+    parser = build_parser()\n+    parser.description = (\n+        \"Track a person and send follow commands to the BOMI robot over UDP.\"\n+    )\n+    parser.add_argument(\n+        \"--host\",\n+        default=os.getenv(\"BOMI_ROBOT_HOST\"),\n+        help=(\n+            \"Jetson IP or hostname. \"\n+            \"It can also be set with BOMI_ROBOT_HOST.\"\n+        ),\n+    )\n+    parser.add_argument(\n+        \"--port\",\n+        default=DEFAULT_UDP_PORT,\n+        type=parse_udp_port,\n+        help=\"Jetson UDP receiver port (default: 5005).\",\n+    )\n+    parser.add_argument(\n+        \"--no-window\",\n+        action=\"store_true\",\n+        help=\"Send results without opening the OpenCV debug window.\",\n+    )\n+    return parser\n+\n+\n+def main() -> int:\n+    \"\"\"카메라 추적 결과를 실제 로봇으로 연속 전송한다.\"\"\"\n+    parser = build_udp_parser()\n+    args = parser.parse_args()\n+\n+    if not isinstance(args.host, str) or not args.host.strip():\n+        parser.error(\n+            \"--host or the BOMI_ROBOT_HOST environment variable is required.\"\n+        )\n+\n+    camera: OpenCVCamera | None = None\n+\n+    try:\n+        tracker = UltralyticsByteTracker(\n+            args.model,\n+            args.confidence,\n+            args.tracker,\n+        )\n+        tracking_service = UserTrackingService(\n+            lost_tolerance_frames=args.lost_tolerance_frames,\n+            multiple_confirm_frames=args.multiple_confirm_frames,\n+            single_recovery_frames=args.single_recovery_frames,\n+        )\n+        follow_command_generator = FollowCommandGenerator(\n+            args.horizontal_dead_zone,\n+            args.forward_threshold,\n+        )\n+        camera = OpenCVCamera(args.camera)\n+        output = UdpFollowView(\n+            args.host,\n+            args.port,\n+            show_window=not args.no_window,\n+        )\n+\n+        print(\n+            \"BOMI UDP tracking sender started: \"\n+            f\"destination={args.host}:{args.port}\"\n+        )\n+\n+        run_person_tracking(\n+            tracker,\n+            tracking_service,\n+            follow_command_generator,\n+            camera,\n+            output,\n+        )\n+    except (OSError, RuntimeError, ValueError) as error:\n+        print(f\"Error: {error}\")\n+        if camera is not None:\n+            camera.release()\n+        return 1\n+\n+    return 0\n+\n+\n+if __name__ == \"__main__\":\n+    raise SystemExit(main())\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_vision/src/bomi_vision/udp_main.py",
+      "old_path": "robot/ai_vision/src/bomi_vision/udp_main.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,125 @@\n+\"\"\"외부 장비 없이 사람 추종 결과의 UDP 전송 계약을 검증한다.\"\"\"\n+\n+import json\n+import socket\n+\n+import numpy as np\n+import pytest\n+\n+from bomi_vision.adapters.udp import UdpFollowView\n+from bomi_vision.domain import (\n+    FollowCommand,\n+    FollowCommandResult,\n+    TrackingResult,\n+    TrackingResultStatus,\n+)\n+\n+pytestmark = pytest.mark.unit\n+\n+\n+def open_local_receiver() -> socket.socket:\n+    \"\"\"테스트 프로세스 안에서 사용할 임시 UDP 수신 소켓을 생성한다.\"\"\"\n+    receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n+    receiver.bind((\"127.0.0.1\", 0))\n+    receiver.settimeout(2.0)\n+    return receiver\n+\n+\n+def receive_json(receiver: socket.socket) -> dict[str, object]:\n+    \"\"\"UDP 패킷 하나를 수신해 JSON 객체로 변환한다.\"\"\"\n+    packet, _ = receiver.recvfrom(4096)\n+    payload = json.loads(packet.decode(\"utf-8\"))\n+\n+    assert isinstance(payload, dict)\n+    return payload\n+\n+\n+def test_sends_follow_result_as_udp_json() -> None:\n+    \"\"\"사람 추종 상태와 희망 명령을 정해진 JSON 계약으로 전송한다.\"\"\"\n+    receiver = open_local_receiver()\n+    host, port = receiver.getsockname()\n+\n+    view = UdpFollowView(\n+        host,\n+        port,\n+        show_window=False,\n+    )\n+\n+    frame = np.zeros((10, 10, 3), dtype=np.uint8)\n+    tracking_result = TrackingResult(\n+        TrackingResultStatus.NOT_DETECTED,\n+        0,\n+        None,\n+        None,\n+    )\n+    follow_result = FollowCommandResult(\n+        FollowCommand.STOP,\n+        \"tracking_not_available\",\n+        None,\n+    )\n+\n+    try:\n+        keep_running = view.show(\n+            frame,\n+            [],\n+            tracking_result,\n+            follow_result,\n+        )\n+\n+        assert keep_running is True\n+        assert receive_json(receiver) == {\n+            \"status\": \"not_detected\",\n+            \"command\": \"stop\",\n+            \"track_id\": None,\n+            \"reason\": \"tracking_not_available\",\n+        }\n+    finally:\n+        view.close()\n+        receiver.close()\n+\n+\n+def test_close_sends_final_stop_packet() -> None:\n+    \"\"\"송신부 종료 시 실제 로봇에 마지막 정지 명령을 전송한다.\"\"\"\n+    receiver = open_local_receiver()\n+    host, port = receiver.getsockname()\n+\n+    view = UdpFollowView(\n+        host,\n+        port,\n+        show_window=False,\n+    )\n+\n+    try:\n+        view.close()\n+\n+        assert receive_json(receiver) == {\n+            \"status\": \"not_detected\",\n+            \"command\": \"stop\",\n+            \"track_id\": None,\n+            \"reason\": \"udp_sender_shutdown\",\n+        }\n+    finally:\n+        view.close()\n+        receiver.close()\n+\n+\n+@pytest.mark.parametrize(\n+    (\"host\", \"port\"),\n+    [\n+        (\"\", 5005),\n+        (\"   \", 5005),\n+        (\"127.0.0.1\", 0),\n+        (\"127.0.0.1\", 65536),\n+    ],\n+)\n+def test_rejects_invalid_destination(\n+    host: str,\n+    port: int,\n+) -> None:\n+    \"\"\"비어 있는 주소와 허용 범위 밖의 UDP 포트를 거부한다.\"\"\"\n+    with pytest.raises(ValueError):\n+        UdpFollowView(\n+            host,\n+            port,\n+            show_window=False,\n+        )\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "robot/ai_vision/tests/unit/test_udp.py",
+      "old_path": "robot/ai_vision/tests/unit/test_udp.py",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -142,3 +142,6 @@ warn_unused_ignores = true\n show_error_codes = true\n pretty = true\n strict_equality = true\n+\n+[project.scripts]\n+bomi-vision-udp = \"bomi_vision.udp_main:main\"\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "robot/ai_vision/pyproject.toml",
+      "old_path": "robot/ai_vision/pyproject.toml",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "1efccd0c1f7957100383487c9dbc9f5261054bdb",
+  "id": 2142307,
+  "merge_request_id": 924218,
+  "patch_id_sha": "baa92216eb83f2204c21df9cb670e6de951ffb07",
+  "real_size": "4",
+  "start_commit_sha": "f296d59e809fa894d2d5f53ea224dc7caf12a9bd",
+  "state": "collected"
+}

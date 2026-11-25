@@ -1,0 +1,201 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-08-02T14:42:54.000+09:00",
+    "committed_date": "2026-08-02T14:42:54.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-08-02T14:42:54.000+09:00",
+    "extended_trailers": {},
+    "id": "7d5601743d167f384c64023b54b26fed00e6c30e",
+    "message": "chore: be-main을 be-develop에 동기화 (squash divergence 해소)\n",
+    "parent_ids": [
+      "7e1937e6b45c7ce832f47be6254694b0e6f086a7",
+      "59a52d9c10eb3d3a435758a0e38c7a4343d6ec83"
+    ],
+    "short_id": "7d560174",
+    "title": "chore: be-main을 be-develop에 동기화 (squash divergence 해소)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/7d5601743d167f384c64023b54b26fed00e6c30e"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-01T16:54:28.000+09:00",
+    "committed_date": "2026-08-01T16:54:28.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-01T16:54:28.000+09:00",
+    "extended_trailers": {},
+    "id": "59a52d9c10eb3d3a435758a0e38c7a4343d6ec83",
+    "message": "Merge branch 'be-develop' into 'be-main'\n\n[BE] S15P11E102-221 P0 가디언 API 구현 (대시보드·확인요청)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!114",
+    "parent_ids": [
+      "724e4a252e98a0acb26cbc6f6cf5852dcab7b361",
+      "4499cdf463e348f9fbe411cec302aecdaec2cb04"
+    ],
+    "short_id": "59a52d9c",
+    "title": "Merge branch 'be-develop' into 'be-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/59a52d9c10eb3d3a435758a0e38c7a4343d6ec83"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-08-01T16:54:28.000+09:00",
+    "committed_date": "2026-08-01T16:54:28.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-08-01T16:54:28.000+09:00",
+    "extended_trailers": {},
+    "id": "4499cdf463e348f9fbe411cec302aecdaec2cb04",
+    "message": "[BE] S15P11E102-221 P0 가디언 API 구현 (대시보드·확인요청)\n",
+    "parent_ids": [
+      "724e4a252e98a0acb26cbc6f6cf5852dcab7b361"
+    ],
+    "short_id": "4499cdf4",
+    "title": "[BE] S15P11E102-221 P0 가디언 API 구현 (대시보드·확인요청)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/4499cdf463e348f9fbe411cec302aecdaec2cb04"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-30T16:36:11.000+09:00",
+    "committed_date": "2026-07-30T16:36:11.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-30T16:36:11.000+09:00",
+    "extended_trailers": {},
+    "id": "724e4a252e98a0acb26cbc6f6cf5852dcab7b361",
+    "message": "Merge branch 'be-develop' into 'be-main'\n\n[BE] CDCI를 위한 be-main 머지\n\nSee merge request s15-webmobile3-sub1/S15P11E102!102",
+    "parent_ids": [
+      "8fa9a95c3c4820b1758e89fe26d5f4f7628972e4",
+      "44e2942adb5f484a6fe9ac8d263999c3b63bbdeb"
+    ],
+    "short_id": "724e4a25",
+    "title": "Merge branch 'be-develop' into 'be-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/724e4a252e98a0acb26cbc6f6cf5852dcab7b361"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-28T23:12:07.000+09:00",
+    "committed_date": "2026-07-28T23:12:07.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-28T23:12:07.000+09:00",
+    "extended_trailers": {},
+    "id": "8fa9a95c3c4820b1758e89fe26d5f4f7628972e4",
+    "message": "Merge branch 'be-develop' into 'be-main'\n\n[INFRA](MQTT) S15P11E102-131 백엔드 MQTT 브로커 연결 활성화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!85",
+    "parent_ids": [
+      "a6c750daf3247bdeeb3c78bf1ee6291634e8e15c",
+      "bd6dcba1e1d8410851e0b6eb11a86dad7ffe113d"
+    ],
+    "short_id": "8fa9a95c",
+    "title": "Merge branch 'be-develop' into 'be-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8fa9a95c3c4820b1758e89fe26d5f4f7628972e4"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-28T11:34:41.000+09:00",
+    "committed_date": "2026-07-28T11:34:41.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-28T11:34:41.000+09:00",
+    "extended_trailers": {},
+    "id": "a6c750daf3247bdeeb3c78bf1ee6291634e8e15c",
+    "message": "Merge branch 'be-develop' into 'be-main'\n\n[BE] S15P11E102-160 be-develop → be-main 배포 (Flyway 스키마 마이그레이션 도입)\n\nSee merge request s15-webmobile3-sub1/S15P11E102!79",
+    "parent_ids": [
+      "769ab66b05b31411995896c6f72e3e35f4e82b61",
+      "4187a2e2932c59da659927a5d748eaf07c568cc5"
+    ],
+    "short_id": "a6c750da",
+    "title": "Merge branch 'be-develop' into 'be-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/a6c750daf3247bdeeb3c78bf1ee6291634e8e15c"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-26T22:36:59.000+09:00",
+    "committed_date": "2026-07-26T22:36:59.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-26T22:36:59.000+09:00",
+    "extended_trailers": {},
+    "id": "769ab66b05b31411995896c6f72e3e35f4e82b61",
+    "message": "Merge branch 'be-develop' into 'be-main'\n\n[CDCI] 배포 확인을 위한 MR\n\nSee merge request s15-webmobile3-sub1/S15P11E102!59",
+    "parent_ids": [
+      "898dbd85325d8df09a6e93175bea8526b8ea7d8e",
+      "b1dd4bffd89753b5d8d1ba1c1cca9e72d6b3c04d"
+    ],
+    "short_id": "769ab66b",
+    "title": "Merge branch 'be-develop' into 'be-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/769ab66b05b31411995896c6f72e3e35f4e82b61"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-26T22:20:34.000+09:00",
+    "committed_date": "2026-07-26T22:20:34.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-26T22:20:34.000+09:00",
+    "extended_trailers": {},
+    "id": "898dbd85325d8df09a6e93175bea8526b8ea7d8e",
+    "message": "Merge branch 'be-develop' into 'be-main'\n\n[CDCI] 배포 확인을 위한 MR\n\nSee merge request s15-webmobile3-sub1/S15P11E102!57",
+    "parent_ids": [
+      "d991701b6d55e2ec7863529cacf15775a5434449",
+      "7c01366394859939a1eb86f41e6236dfb1df70c9"
+    ],
+    "short_id": "898dbd85",
+    "title": "Merge branch 'be-develop' into 'be-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/898dbd85325d8df09a6e93175bea8526b8ea7d8e"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-26T21:44:11.000+09:00",
+    "committed_date": "2026-07-26T21:44:11.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-26T21:44:11.000+09:00",
+    "extended_trailers": {},
+    "id": "d991701b6d55e2ec7863529cacf15775a5434449",
+    "message": "Merge branch 'be-develop' into 'be-main'\n\n[BE] be-develop → be-main 배포 파이프라인 검증\n\nSee merge request s15-webmobile3-sub1/S15P11E102!55",
+    "parent_ids": [
+      "e76776f6505473a18cbd38e01e985c667ef5c21a",
+      "a927076ae1be8dfd3434927d3af03e4c2915e97b"
+    ],
+    "short_id": "d991701b",
+    "title": "Merge branch 'be-develop' into 'be-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/d991701b6d55e2ec7863529cacf15775a5434449"
+  },
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "설문혁",
+    "authored_date": "2026-07-22T17:41:05.000+09:00",
+    "committed_date": "2026-07-22T17:41:05.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "설문혁",
+    "created_at": "2026-07-22T17:41:05.000+09:00",
+    "extended_trailers": {},
+    "id": "e76776f6505473a18cbd38e01e985c667ef5c21a",
+    "message": "Merge branch 'be-develop' into 'be-main'\n\n[INFRA](Jenkins) S15P11E102-72 배포 조건 수정 및 브랜치 이력 동기화\n\nSee merge request s15-webmobile3-sub1/S15P11E102!38",
+    "parent_ids": [
+      "caeba4b22a6d59693e594cd138b2e7563485258b",
+      "59bdea5e9f3d01592924a309c72eaa3bbb5c4e06"
+    ],
+    "short_id": "e76776f6",
+    "title": "Merge branch 'be-develop' into 'be-main'",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e76776f6505473a18cbd38e01e985c667ef5c21a"
+  }
+]

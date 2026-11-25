@@ -1,0 +1,90 @@
+{
+  "base_commit_sha": "aafbce3a141908963e5554767a2f2f6228bc5590",
+  "commits": [
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-28T12:15:25.000+09:00",
+      "committed_date": "2026-07-28T12:15:25.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T12:15:25.000+09:00",
+      "extended_trailers": {},
+      "id": "318764500f822291a69ecbdb2e5f206c3f980aca",
+      "message": "fix(robot): [S15P11E102-144] 빈 RViz 디렉터리 설치 대상 제외\n",
+      "parent_ids": [
+        "e183db48c4be874f912175f39f654b26713f10a1"
+      ],
+      "short_id": "31876450",
+      "title": "fix(robot): [S15P11E102-144] 빈 RViz 디렉터리 설치 대상 제외",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/318764500f822291a69ecbdb2e5f206c3f980aca"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-28T11:35:45.000+09:00",
+      "committed_date": "2026-07-28T11:35:45.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T11:35:45.000+09:00",
+      "extended_trailers": {},
+      "id": "e183db48c4be874f912175f39f654b26713f10a1",
+      "message": "fix(robot): [S15P11E102-144] LiDAR 설정 파일 Git 추적 예외 추가\n",
+      "parent_ids": [
+        "c0dd679bea5c813e941914b42a2d1d986eeb05af"
+      ],
+      "short_id": "e183db48",
+      "title": "fix(robot): [S15P11E102-144] LiDAR 설정 파일 Git 추적 예외 추가",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/e183db48c4be874f912175f39f654b26713f10a1"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-28T10:34:25.000+09:00",
+      "committed_date": "2026-07-28T10:34:25.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-28T10:34:25.000+09:00",
+      "extended_trailers": {},
+      "id": "c0dd679bea5c813e941914b42a2d1d986eeb05af",
+      "message": "feat(robot): [S15P11E102-144] YDLIDAR X4-PRO 연동 및 시각화 환경 구성\n",
+      "parent_ids": [
+        "c93af1454d1496f37d2b094b6e275507b9bd69a1"
+      ],
+      "short_id": "c0dd679b",
+      "title": "feat(robot): [S15P11E102-144] YDLIDAR X4-PRO 연동 및 시각화 환경 구성",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c0dd679bea5c813e941914b42a2d1d986eeb05af"
+    },
+    {
+      "author_email": "dyftjr0860@gmail.com",
+      "author_name": "김용석",
+      "authored_date": "2026-07-27T16:07:15.000+09:00",
+      "committed_date": "2026-07-27T16:07:15.000+09:00",
+      "committer_email": "dyftjr0860@gmail.com",
+      "committer_name": "김용석",
+      "created_at": "2026-07-27T16:07:15.000+09:00",
+      "extended_trailers": {},
+      "id": "c93af1454d1496f37d2b094b6e275507b9bd69a1",
+      "message": "chore(robot): [S15P11E102-144] YDLIDAR 드라이버 디렉터리 Git 추적 제외\n",
+      "parent_ids": [
+        "aafbce3a141908963e5554767a2f2f6228bc5590"
+      ],
+      "short_id": "c93af145",
+      "title": "chore(robot): [S15P11E102-144] YDLIDAR 드라이버 디렉터리 Git 추적 제외",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/c93af1454d1496f37d2b094b6e275507b9bd69a1"
+    }
+  ],
+  "created_at": "2026-07-28T12:15:37.951+09:00",
+  "diffs": [],
+  "head_commit_sha": "318764500f822291a69ecbdb2e5f206c3f980aca",
+  "id": 2095309,
+  "merge_request_id": 910056,
+  "patch_id_sha": "7f1495cd6c2a00da5ddf4bdc5c94c455763c9f95",
+  "real_size": "6",
+  "start_commit_sha": "aafbce3a141908963e5554767a2f2f6228bc5590",
+  "state": "without_files"
+}

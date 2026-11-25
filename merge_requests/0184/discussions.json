@@ -1,0 +1,142 @@
+[
+  {
+    "id": "3dfd429d8d9fe60e15ddd2fec3afc31ed82e5bea",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "assigned to @wdg0434",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T17:57:24.188+09:00",
+        "id": 2722315,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921738,
+        "noteable_iid": 184,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T17:57:24.196+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "3967362463e2260aa12711a64af58bfe1b08dbeb",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "<p>changed title from <code class=\"idiff\">[AI](<span class=\"idiff left deletion\">test</span>) S15P11E102-3<span class=\"idiff right deletion\">19 부트스트랩 오디오 대역의 무한 대기를 고친다 — 인자 하나가 빠지면 재시도가 영원한 침묵이 된</span>다</code> to <code class=\"idiff\">[AI](<span class=\"idiff left addition\">infra</span>) S15P11E102-3<span class=\"idiff right addition\">07 로봇 채널 인증 헤더 배선 — 네 클라이언트가 세션 한 곳에서 공유 시크릿을 얹는</span>다</code></p>",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T21:01:51.295+09:00",
+        "id": 2722758,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921738,
+        "noteable_iid": 184,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T21:01:51.299+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "9d7d0bb5709fc6a778fd7d2405705a80f88d2439",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "added 8 commits\n\n<ul><li>ce2c511d...3d5532a3 - 6 commits from branch <code>ai-develop</code></li><li>b8a12dd6 - [AI](test) S15P11E102-319 298 낙진을 고친다 — test_bootstrap.py 가 끝나지 않던 것</li><li>852eb0d7 - [AI](infra) S15P11E102-307 로봇 채널 인증 헤더 배선 — 네 클라이언트가 세션 한 곳에서 공유 시크릿을 얹는다</li></ul>\n\n[Compare with previous version](/s15-webmobile3-sub1/S15P11E102/-/merge_requests/184/diffs?diff_id=2129423&start_sha=ce2c511dc86b6f4ea12dac3b8904ceb1af577d95)",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T21:29:22.095+09:00",
+        "id": 2722868,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921738,
+        "noteable_iid": 184,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T21:29:22.098+09:00"
+      }
+    ],
+    "resolvable": false
+  },
+  {
+    "id": "917c01e7b6f6cd9e19f83e01f89e14facaac307b",
+    "individual_note": true,
+    "notes": [
+      {
+        "author": {
+          "avatar_url": "https://lab.ssafy.com/uploads/-/system/user/avatar/30869/avatar.png",
+          "id": 30869,
+          "locked": false,
+          "name": "우동균",
+          "public_email": "",
+          "state": "active",
+          "username": "wdg0434",
+          "web_url": "https://lab.ssafy.com/wdg0434"
+        },
+        "body": "mentioned in commit 1f7e0eaaad9bd81c07368e4935cd7b26efd7df17",
+        "commands_changes": {},
+        "confidential": false,
+        "created_at": "2026-08-04T21:36:04.008+09:00",
+        "id": 2722897,
+        "imported": false,
+        "imported_from": "none",
+        "internal": false,
+        "noteable_id": 921738,
+        "noteable_iid": 184,
+        "noteable_type": "MergeRequest",
+        "project_id": 1373900,
+        "resolvable": false,
+        "system": true,
+        "type": null,
+        "updated_at": "2026-08-04T21:36:04.012+09:00"
+      }
+    ],
+    "resolvable": false
+  }
+]

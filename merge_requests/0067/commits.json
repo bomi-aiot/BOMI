@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-27T12:06:18.000+09:00",
+    "committed_date": "2026-07-27T12:06:18.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-27T12:06:18.000+09:00",
+    "extended_trailers": {},
+    "id": "2a9d0b941d8bb17b28f23ecd9602c5058c5ecbe7",
+    "message": "[BE](domain) S15P11E102-139 Scenario 상태 기계 도입 (HOMECOMING 전이 규칙)\n",
+    "parent_ids": [
+      "e92998e7eecf1f78e2a22e761f694a8d0a402118"
+    ],
+    "short_id": "2a9d0b94",
+    "title": "[BE](domain) S15P11E102-139 Scenario 상태 기계 도입 (HOMECOMING 전이 규칙)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/2a9d0b941d8bb17b28f23ecd9602c5058c5ecbe7"
+  }
+]

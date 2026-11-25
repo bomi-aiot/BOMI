@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-07-31T11:51:02.000+09:00",
+    "committed_date": "2026-07-31T11:51:02.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-07-31T11:51:02.000+09:00",
+    "extended_trailers": {},
+    "id": "31dce64e816b0cbb5378a2cdcb5b8febeffe94ed",
+    "message": "fix(git) [S15P11E102-199] gitignore 빌드산출물 영역 추가\n",
+    "parent_ids": [
+      "0074b3be236de34907cf2c91f47b275d12613bf4"
+    ],
+    "short_id": "31dce64e",
+    "title": "fix(git) [S15P11E102-199] gitignore 빌드산출물 영역 추가",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/31dce64e816b0cbb5378a2cdcb5b8febeffe94ed"
+  }
+]

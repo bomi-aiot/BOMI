@@ -1,0 +1,73 @@
+{
+  "base_commit_sha": "6420200492624c7e86b812119f69297491cc9bf2",
+  "commits": [
+    {
+      "author_email": "abc1234568@naver.com",
+      "author_name": "Seol-Munhyeok",
+      "authored_date": "2026-07-27T14:38:09.000+09:00",
+      "committed_date": "2026-07-27T14:38:09.000+09:00",
+      "committer_email": "abc1234568@naver.com",
+      "committer_name": "Seol-Munhyeok",
+      "created_at": "2026-07-27T14:38:09.000+09:00",
+      "extended_trailers": {},
+      "id": "b826447af1828931badda8fa43ec97a06e69a3f0",
+      "message": "[BE](MQTT) S15P11E102-137 인바운드 메시지 핸들러 라우팅 도입\n",
+      "parent_ids": [
+        "6420200492624c7e86b812119f69297491cc9bf2"
+      ],
+      "short_id": "b826447a",
+      "title": "[BE](MQTT) S15P11E102-137 인바운드 메시지 핸들러 라우팅 도입",
+      "trailers": {},
+      "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/b826447af1828931badda8fa43ec97a06e69a3f0"
+    }
+  ],
+  "created_at": "2026-07-27T14:39:01.638+09:00",
+  "diffs": [
+    {
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -1,29 +1,51 @@\n package com.ssafy.bomi.mqtt.inbound;\n \n+import java.util.List;\n import org.slf4j.Logger;\n import org.slf4j.LoggerFactory;\n import org.springframework.stereotype.Component;\n \n /**\n- * Extension point for MQTT business handlers.\n+ * Routes validated inbound MQTT messages to the {@link MqttMessageHandler}s that\n+ * declare support for them.\n  *\n- * <p>This ticket only verifies and exposes the transport boundary. Scenario\n- * transitions, persistence and idempotency are intentionally implemented by\n- * follow-up handlers.</p>\n+ * <p>All handler beans are injected; on dispatch this finds every handler whose\n+ * {@link MqttMessageHandler#supports(MqttInboundMessage)} returns {@code true}\n+ * and delegates. Messages with no matching handler are logged and safely ignored\n+ * (they were already validated and acknowledged at the transport boundary).</p>\n+ *\n+ * <p>Scope: this ticket wires routing only. Concrete handlers, scenario\n+ * transitions, persistence and idempotency are implemented by follow-up\n+ * tickets.</p>\n  */\n @Component\n public class MqttInboundDispatcher {\n \n     private static final Logger log = LoggerFactory.getLogger(MqttInboundDispatcher.class);\n \n+    private final List<MqttMessageHandler> handlers;\n+\n+    public MqttInboundDispatcher(List<MqttMessageHandler> handlers) {\n+        this.handlers = List.copyOf(handlers);\n+    }\n+\n     public void dispatch(MqttInboundMessage message) {\n-        log.info(\n-            \"MQTT message accepted: category={}, topic={}, eventId={}, type={}, occurredAt={}\",\n-            message.category(),\n-            message.topic(),\n-            message.eventId(),\n-            message.type(),\n-            message.occurredAt()\n-        );\n+        List<MqttMessageHandler> matched = handlers.stream()\n+            .filter(handler -> handler.supports(message))\n+            .toList();\n+\n+        if (matched.isEmpty()) {\n+            log.info(\n+                \"No MQTT handler for message; ignoring: category={}, type={}, eventId={}\",\n+                message.category(),\n+                message.type(),\n+                message.eventId()\n+            );\n+            return;\n+        }\n+\n+        for (MqttMessageHandler handler : matched) {\n+            handler.handle(message);\n+        }\n     }\n }\n",
+      "generated_file": false,
+      "new_file": false,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/mqtt/inbound/MqttInboundDispatcher.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/mqtt/inbound/MqttInboundDispatcher.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,24 @@\n+package com.ssafy.bomi.mqtt.inbound;\n+\n+/**\n+ * Business handler for a validated inbound MQTT message.\n+ *\n+ * <p>Each handler declares which messages it is interested in via\n+ * {@link #supports(MqttInboundMessage)} — typically by\n+ * {@link MqttInboundMessage#category()} and/or {@link MqttInboundMessage#type()}\n+ * — and processes them in {@link #handle(MqttInboundMessage)}. Implementations\n+ * should keep their {@code supports} predicates disjoint so a message maps to a\n+ * single handler; the {@link MqttInboundDispatcher} nonetheless delegates to\n+ * every matching handler.</p>\n+ *\n+ * <p>This ticket only wires the routing. Concrete handlers (scenario\n+ * orchestration, etc.) and idempotency are added by follow-up tickets.</p>\n+ */\n+public interface MqttMessageHandler {\n+\n+    /** Returns {@code true} if this handler should process the given message. */\n+    boolean supports(MqttInboundMessage message);\n+\n+    /** Processes a message that {@link #supports(MqttInboundMessage)} accepted. */\n+    void handle(MqttInboundMessage message);\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/main/java/com/ssafy/bomi/mqtt/inbound/MqttMessageHandler.java",
+      "old_path": "backend/src/main/java/com/ssafy/bomi/mqtt/inbound/MqttMessageHandler.java",
+      "renamed_file": false,
+      "too_large": false
+    },
+    {
+      "a_mode": "0",
+      "b_mode": "100644",
+      "collapsed": false,
+      "deleted_file": false,
+      "diff": "@@ -0,0 +1,83 @@\n+package com.ssafy.bomi.mqtt.inbound;\n+\n+import static org.assertj.core.api.Assertions.assertThat;\n+\n+import com.ssafy.bomi.mqtt.topic.MqttInboundCategory;\n+import java.time.OffsetDateTime;\n+import java.util.ArrayList;\n+import java.util.List;\n+import org.junit.jupiter.api.Test;\n+\n+/**\n+ * Pure unit tests for {@link MqttInboundDispatcher} routing (no Spring context).\n+ */\n+class MqttInboundDispatcherTest {\n+\n+    private MqttInboundMessage message(MqttInboundCategory category, String type) {\n+        return new MqttInboundMessage(\n+            category, \"bomi/v1/topic\", \"src-01\", \"evt-01\", type, OffsetDateTime.now(), 1, false, null);\n+    }\n+\n+    /** Test handler that records the messages it receives and matches by category. */\n+    private static final class RecordingHandler implements MqttMessageHandler {\n+        private final MqttInboundCategory supported;\n+        private final List<MqttInboundMessage> received = new ArrayList<>();\n+\n+        RecordingHandler(MqttInboundCategory supported) {\n+            this.supported = supported;\n+        }\n+\n+        @Override\n+        public boolean supports(MqttInboundMessage message) {\n+            return message.category() == supported;\n+        }\n+\n+        @Override\n+        public void handle(MqttInboundMessage message) {\n+            received.add(message);\n+        }\n+    }\n+\n+    @Test\n+    void routesOnlyToMatchingHandler() {\n+        RecordingHandler iot = new RecordingHandler(MqttInboundCategory.IOT_EVENT);\n+        RecordingHandler result = new RecordingHandler(MqttInboundCategory.ROBOT_RESULT);\n+        MqttInboundDispatcher dispatcher = new MqttInboundDispatcher(List.of(iot, result));\n+\n+        dispatcher.dispatch(message(MqttInboundCategory.IOT_EVENT, \"DOOR_OPENED\"));\n+\n+        assertThat(iot.received).hasSize(1);\n+        assertThat(iot.received.get(0).type()).isEqualTo(\"DOOR_OPENED\");\n+        assertThat(result.received).isEmpty();\n+    }\n+\n+    @Test\n+    void deliversToEveryMatchingHandler() {\n+        RecordingHandler a = new RecordingHandler(MqttInboundCategory.ROBOT_STATUS);\n+        RecordingHandler b = new RecordingHandler(MqttInboundCategory.ROBOT_STATUS);\n+        MqttInboundDispatcher dispatcher = new MqttInboundDispatcher(List.of(a, b));\n+\n+        dispatcher.dispatch(message(MqttInboundCategory.ROBOT_STATUS, \"NAVIGATION_STATUS\"));\n+\n+        assertThat(a.received).hasSize(1);\n+        assertThat(b.received).hasSize(1);\n+    }\n+\n+    @Test\n+    void ignoresMessageWhenNoHandlerMatches() {\n+        RecordingHandler iot = new RecordingHandler(MqttInboundCategory.IOT_EVENT);\n+        MqttInboundDispatcher dispatcher = new MqttInboundDispatcher(List.of(iot));\n+\n+        // No handler for ROBOT_RESULT — must not throw, must not deliver anywhere.\n+        dispatcher.dispatch(message(MqttInboundCategory.ROBOT_RESULT, \"NAVIGATION_RESULT\"));\n+\n+        assertThat(iot.received).isEmpty();\n+    }\n+\n+    @Test\n+    void toleratesEmptyHandlerList() {\n+        MqttInboundDispatcher dispatcher = new MqttInboundDispatcher(List.of());\n+        // Should simply log-and-ignore without throwing.\n+        dispatcher.dispatch(message(MqttInboundCategory.ROBOT_EVENT, \"ONBOARDING_ANSWER_CAPTURED\"));\n+    }\n+}\n",
+      "generated_file": false,
+      "new_file": true,
+      "new_path": "backend/src/test/java/com/ssafy/bomi/mqtt/inbound/MqttInboundDispatcherTest.java",
+      "old_path": "backend/src/test/java/com/ssafy/bomi/mqtt/inbound/MqttInboundDispatcherTest.java",
+      "renamed_file": false,
+      "too_large": false
+    }
+  ],
+  "head_commit_sha": "b826447af1828931badda8fa43ec97a06e69a3f0",
+  "id": 2092584,
+  "merge_request_id": 909346,
+  "patch_id_sha": "c17906079a84894bc94f93c74632c7063936729d",
+  "real_size": "3",
+  "start_commit_sha": "6420200492624c7e86b812119f69297491cc9bf2",
+  "state": "collected"
+}

@@ -1,0 +1,102 @@
+{
+  "assignee": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "assignees": [
+    {
+      "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+      "id": 30856,
+      "locked": false,
+      "name": "강현",
+      "public_email": null,
+      "state": "active",
+      "username": "khyeon.dev",
+      "web_url": "https://lab.ssafy.com/khyeon.dev"
+    }
+  ],
+  "author": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "blocking_discussions_resolved": true,
+  "closed_at": "2026-08-09T04:03:05.853+09:00",
+  "closed_by": {
+    "avatar_url": "https://secure.gravatar.com/avatar/f6b00514f22fbf0851d5713d2e17a009d912537b5c9a5bf4d3cfb2f5eb21c559?s=80&d=identicon",
+    "id": 30856,
+    "locked": false,
+    "name": "강현",
+    "public_email": null,
+    "state": "active",
+    "username": "khyeon.dev",
+    "web_url": "https://lab.ssafy.com/khyeon.dev"
+  },
+  "created_at": "2026-08-09T04:00:45.647+09:00",
+  "description": "\n## :pushpin: 작업 내용\n\n* \"보미야\"라고 부르면 로봇이 소리 방향으로 돌아 사용자를 찾고, 앞까지 다가와 멈춘다.\n\n## :mag: 주요 변경 사항\n\n**소리 방향 (ai_chat)**\n\n* 화자 방향을 잘못된 레지스터에서 읽고 있었다. `AEC_AZIMUTH_VALUES`(빔포머 상태) 대신 `AUDIO_MGR_SELECTED_AZIMUTHS`(화자 DoA)를 쓴다.\n* xvf_host 출력 파싱 시 장치 배너의 숫자(`VID: 10374 PID: 26`)가 섞여 인덱스가 밀리던 버그 수정. 배너가 나올 때만 틀려서 방향이 간헐적으로 반대였다.\n* 고정 빔 2개가 공장 초기값(둘 다 0도)이라 방향이 갈리지 않았다. 기동 시 좌/우로 벌려 설정한다.\n* 방향은 말하는 동안에만 정확하므로 계속 표본을 모으고, 서로 일치할 때만 쓴다. 일치하지 않으면 방향 없이 전체 탐색으로 넘어간다(엉뚱한 방향으로 확신 방지).\n\n**탐색·접근 (core)**\n\n* 카메라가 종아리 높이라 비전으로는 거리 판단이 불가(박스가 항상 화면에 잘려 height_ratio 0.98\\~1.00). 접근 정지를 LiDAR 기준으로 전환.\n* 도착하면 추종을 끄고 그 자리에 머문다(대화 중 재정렬·재접근 방지).\n* 짧은 미검출(프레임의 20%)에 정지를 내보내지 않아 접근이 끊기지 않는다.\n* 가속 제한으로 접근 동작을 부드럽게.\n* 힌트 회전 중에는 정면의 다른 사람을 인정하지 않는다(부른 사람에게 간다).\n* 탐색 시작 전 남은 낡은 비전 결과를 발견으로 오인하던 버그 수정.\n\n**실행 편의 (scripts)**\n\n* `run-wake-search.sh` 원클릭 실행 추가. 시작 전 프로세스·카메라 점유 자동 정리, pico/카메라 기동 확인, 로그 고정 경로.\n* 고아 ai_vision 프로세스가 카메라를 붙잡아 다음 실행이 통째로 죽던 문제 해결.\n\n## :test_tube: 테스트 내용\n\n* 로컬 테스트 완료\n* 기존 기능 정상 동작 확인\n* 빌드 성공 확인\n\n## :camera: 스크린샷\n\n화면 변경이 있다면 첨부해주세요.\n\n## :white_check_mark: 리뷰 요청 사항\n\n* 중점적으로 확인했으면 하는 부분을 작성해주세요.\n\n## :pencil: 참고 사항\n\n추가로 공유할 내용이나 테스트하지 못한 항목을 작성해주세요.\n\nCloses S15P11E102-368",
+  "detailed_merge_status": "not_open",
+  "discussion_locked": null,
+  "downvotes": 0,
+  "draft": false,
+  "force_remove_source_branch": true,
+  "has_conflicts": true,
+  "id": 927687,
+  "iid": 286,
+  "imported": false,
+  "imported_from": "none",
+  "labels": [],
+  "merge_after": null,
+  "merge_commit_sha": null,
+  "merge_status": "cannot_be_merged",
+  "merge_user": null,
+  "merge_when_pipeline_succeeds": false,
+  "merged_at": null,
+  "merged_by": null,
+  "milestone": null,
+  "prepared_at": "2026-08-09T04:00:46.253+09:00",
+  "project_id": 1373900,
+  "reference": "!286",
+  "references": {
+    "full": "s15-webmobile3-sub1/S15P11E102!286",
+    "relative": "!286",
+    "short": "!286"
+  },
+  "reviewers": [],
+  "sha": "ee16ca76d5ebd2706ba1580e121358d858372d8b",
+  "should_remove_source_branch": null,
+  "source_branch": "robot/fix/S15P11E102-368-start-conversation-mqtt-wiring",
+  "source_project_id": 1373900,
+  "squash": true,
+  "squash_commit_sha": null,
+  "squash_on_merge": true,
+  "state": "closed",
+  "target_branch": "hotfix/scenario-integration",
+  "target_project_id": 1373900,
+  "task_completion_status": {
+    "completed_count": 0,
+    "count": 0
+  },
+  "time_stats": {
+    "human_time_estimate": null,
+    "human_total_time_spent": null,
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "title": "[ROBOT+AI] S15P11E102-376 \"보미야\" 호출 시 사용자 방향 탐색·접근·정지",
+  "updated_at": "2026-08-09T04:03:05.839+09:00",
+  "upvotes": 0,
+  "user_notes_count": 0,
+  "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/merge_requests/286",
+  "work_in_progress": false
+}

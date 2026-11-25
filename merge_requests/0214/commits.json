@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "wdg0434@gmail.com",
+    "author_name": "thisis-joe",
+    "authored_date": "2026-08-05T14:01:29.000+09:00",
+    "committed_date": "2026-08-05T14:01:29.000+09:00",
+    "committer_email": "wdg0434@gmail.com",
+    "committer_name": "thisis-joe",
+    "created_at": "2026-08-05T14:01:29.000+09:00",
+    "extended_trailers": {},
+    "id": "8969b1204ef5b60b5fea2460e61524a116634c83",
+    "message": "[AI](dialogue) S15P11E102-253 상위 동의가 없으면 동의 질문 자체를 만들지 않는다 — 253 의 마지막 완료 조건\n\n253 본작업은 이 항목을 \"백엔드가 guardianSharingConsentGranted 를 실어줘야 판단할 수\n있다\"며 BE 별도 티켓으로 남겨 뒀다. 그 필드가 생겼으므로 consent_tick 에 두 번째\n게이트를 붙인다.\n\n값은 문맥 캐시에서 읽는다. 이 틱은 배경 작업이라 백엔드를 직접 부르면 네트워크가\n끊긴 동안 틱이 통째로 멈춘다. 캐시가 없거나, 필드가 없거나(구버전 응답), False 면\n전부 묻지 않는다 — 동의 여부를 모르는 채로 \"가족분께 전해도 될까요\"를 던지는 것이,\n물어볼 기회를 한 번 놓치는 것보다 훨씬 나쁜 실패다.\n\n기존 T3 테스트 두 파일에 상위 동의를 심는 autouse 픽스처를 넣었다. 없으면 그\n테스트들이 \"동의가 없어서 0건\"으로 통과해, 정작 검증하려던 문턱·봉인·자연스러운\n창 판정이 무력화된 것을 아무도 모르게 된다.\n",
+    "parent_ids": [
+      "09df52e9aed3fc52814730b9d573572362e45157"
+    ],
+    "short_id": "8969b120",
+    "title": "[AI](dialogue) S15P11E102-253 상위 동의가 없으면 동의 질문 자체를 만들지 않는다 — 253 의 마지막 완료 조건",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/8969b1204ef5b60b5fea2460e61524a116634c83"
+  }
+]

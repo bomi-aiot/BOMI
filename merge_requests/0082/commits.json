@@ -1,0 +1,40 @@
+[
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-28T17:05:50.000+09:00",
+    "committed_date": "2026-07-28T17:05:50.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-28T17:05:50.000+09:00",
+    "extended_trailers": {},
+    "id": "347b2a21982855f5ca460314cdd4db9b29ad7a75",
+    "message": "feat(robot): [S15P11E102-162] LiDAR 전방 장애물 거리 측정 구현\n",
+    "parent_ids": [
+      "5b4d203d8eb7b0c5792d5cc45456fc25d440ffb3"
+    ],
+    "short_id": "347b2a21",
+    "title": "feat(robot): [S15P11E102-162] LiDAR 전방 장애물 거리 측정 구현",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/347b2a21982855f5ca460314cdd4db9b29ad7a75"
+  },
+  {
+    "author_email": "dyftjr0860@gmail.com",
+    "author_name": "김용석",
+    "authored_date": "2026-07-28T15:22:12.000+09:00",
+    "committed_date": "2026-07-28T15:22:12.000+09:00",
+    "committer_email": "dyftjr0860@gmail.com",
+    "committer_name": "김용석",
+    "created_at": "2026-07-28T15:22:12.000+09:00",
+    "extended_trailers": {},
+    "id": "5b4d203d8eb7b0c5792d5cc45456fc25d440ffb3",
+    "message": "fix(robot): [S15P11E102-144] X4-PRO 공식 측정 범위에 맞게 거리 설정 수정\n",
+    "parent_ids": [
+      "6e963d359cf5d534dc5e9482af96c75fd0d46563"
+    ],
+    "short_id": "5b4d203d",
+    "title": "fix(robot): [S15P11E102-144] X4-PRO 공식 측정 범위에 맞게 거리 설정 수정",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/5b4d203d8eb7b0c5792d5cc45456fc25d440ffb3"
+  }
+]

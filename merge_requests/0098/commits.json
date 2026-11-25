@@ -1,0 +1,21 @@
+[
+  {
+    "author_email": "abc1234568@naver.com",
+    "author_name": "Seol-Munhyeok",
+    "authored_date": "2026-07-30T15:28:35.000+09:00",
+    "committed_date": "2026-07-30T15:28:35.000+09:00",
+    "committer_email": "abc1234568@naver.com",
+    "committer_name": "Seol-Munhyeok",
+    "created_at": "2026-07-30T15:28:35.000+09:00",
+    "extended_trailers": {},
+    "id": "0dd8fa2da22c85ed3d1ed3fc4c3936e3a86b5eb1",
+    "message": "fix(be): NAVIGATION_RESULT status 기반 실패 처리 + 문서 status 통일 (S15P11E102-192)\n",
+    "parent_ids": [
+      "543d7b9ec6bd40fb10761d152f7dcb639b20b37d"
+    ],
+    "short_id": "0dd8fa2d",
+    "title": "fix(be): NAVIGATION_RESULT status 기반 실패 처리 + 문서 status 통일 (S15P11E102-192)",
+    "trailers": {},
+    "web_url": "https://lab.ssafy.com/s15-webmobile3-sub1/S15P11E102/-/commit/0dd8fa2da22c85ed3d1ed3fc4c3936e3a86b5eb1"
+  }
+]
