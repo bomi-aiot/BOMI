@@ -613,10 +613,10 @@ def test_weather_lookup_failure_leads_to_an_honest_reply_not_fabrication(wired):
     assert "확인이 어렵다" in llm.prompts[0] or "지어내지" in llm.prompts[0]
 
 
-def test_medical_question_renders_reference_material_through_the_graph(
+def test_drug_question_renders_reference_material_through_the_graph(
     wired, monkeypatch,
 ):
-    """(완료 조건) 의료 질문의 프롬프트에도 '참고 자료' 섹션이 실제로 렌더된다.
+    """의약품 질문의 프롬프트에도 '참고 자료' 섹션이 실제로 렌더된다.
 
     이 테스트의 관심사는 조회 문서 전달이므로, 의도 규칙 자체는 대역으로 분리한다.
     """
@@ -625,16 +625,16 @@ def test_medical_question_renders_reference_material_through_the_graph(
     monkeypatch.setattr(context_node, "_is_medical", lambda text: True)
     monkeypatch.setattr(
         context_node, "handle_medical_query",
-        lambda text: "서울대병원은 종로구에 있습니다.")
+        lambda text: "타이레놀의 허가 정보를 확인했습니다.")
 
-    run_user_turn(app, SENIOR, "근처 병원 어디야")
+    run_user_turn(app, SENIOR, "타이레놀 정보 알려줘")
 
     assert llm.calls == 1, "의료 조회(function-calling)가 있어도 응답 생성은 1회다"
     assert "참고 자료" in llm.prompts[0]
-    assert "서울대병원" in llm.prompts[0]
+    assert "타이레놀의 허가 정보를 확인했습니다." in llm.prompts[0]
 
 
-def test_medical_lookup_failure_leads_to_an_honest_reply_not_fabrication(
+def test_drug_lookup_failure_leads_to_an_honest_reply_not_fabrication(
     wired, monkeypatch,
 ):
     """(완료 조건) 의료 조회 실패도 예외를 던지지 않고 솔직히 답한다."""
@@ -647,7 +647,7 @@ def test_medical_lookup_failure_leads_to_an_honest_reply_not_fabrication(
 
     monkeypatch.setattr(context_node, "handle_medical_query", boom)
 
-    state = run_user_turn(app, SENIOR, "근처 병원 어디야")
+    state = run_user_turn(app, SENIOR, "타이레놀 정보 알려줘")
 
     assert state["final_utterance"]
     assert llm.calls == 1

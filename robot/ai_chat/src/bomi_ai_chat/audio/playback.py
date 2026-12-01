@@ -65,6 +65,7 @@ class SpeechPlayback:
         self._spoken_count = 0
         self._cancelled = False
         self._finished = threading.Event()
+        self._done_callbacks: list[Callable[[SpeechPlayback], None]] = []
         self._thread = threading.Thread(target=self._run, name="tts-playback", daemon=True)
 
     def start(self) -> SpeechPlayback:
@@ -100,7 +101,26 @@ class SpeechPlayback:
         finally:
             if self._echo_guard is not None:
                 self._echo_guard.mark_playback_stopped()
-            self._finished.set()
+            with self._lock:
+                self._finished.set()
+                callbacks = self._done_callbacks
+                self._done_callbacks = []
+            for callback in callbacks:
+                self._notify_done(callback)
+
+    def add_done_callback(self, callback: Callable[[SpeechPlayback], None]) -> None:
+        """재생이 끝나면 콜백을 실행한다. 이미 끝났으면 즉시 실행한다."""
+        with self._lock:
+            if not self._finished.is_set():
+                self._done_callbacks.append(callback)
+                return
+        self._notify_done(callback)
+
+    def _notify_done(self, callback: Callable[[SpeechPlayback], None]) -> None:
+        try:
+            callback(self)
+        except Exception:  # noqa: BLE001 - 재생 완료 후속 처리의 오류를 격리한다.
+            logger.exception("playback completion callback failed")
 
     def cancel(self) -> None:
         """양보한다. 현재 문장을 끝으로 멈춘다.
@@ -135,6 +155,16 @@ class SpeechPlayback:
     @property
     def is_done(self) -> bool:
         return self._finished.is_set()
+
+    @property
+    def completed_successfully(self) -> bool:
+        """취소나 오류 없이 요청한 문장을 모두 재생했는지 알려준다."""
+        with self._lock:
+            return (
+                self._finished.is_set()
+                and not self._cancelled
+                and self._spoken_count == len(self._sentences)
+            )
 
     def wait(self, timeout: float | None = None) -> bool:
         """재생이 끝날 때까지 기다린다. 테스트 전용.

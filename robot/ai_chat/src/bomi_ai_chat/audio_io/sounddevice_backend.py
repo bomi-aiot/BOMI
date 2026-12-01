@@ -6,6 +6,7 @@ import io
 import math
 import queue
 import wave
+from threading import Lock
 
 import numpy as np
 import sounddevice as sd
@@ -13,6 +14,9 @@ import sounddevice as sd
 from .base import AudioInput, AudioOutput
 
 AudioDevice = int | str | None
+
+_OUTPUT_LOCKS: dict[AudioDevice, Lock] = {}
+_OUTPUT_LOCKS_GUARD = Lock()
 
 
 def _resolve_input_device(device: AudioDevice) -> AudioDevice:
@@ -251,13 +255,17 @@ class SoundDeviceAudioOutput(AudioOutput):
         self.device = device
 
     def play(self, audio_bytes: bytes) -> None:
+        """WAV를 재생하고 장치가 남은 버퍼까지 재생한 뒤 반환한다."""
         buffer = io.BytesIO(audio_bytes)
         with wave.open(buffer, "rb") as wav_file:
             if wav_file.getsampwidth() != 2:
                 raise ValueError("16-bit PCM WAV만 재생할 수 있습니다.")
             channels = wav_file.getnchannels()
             sample_rate = wav_file.getframerate()
-            frames = wav_file.readframes(wav_file.getnframes())
+            frame_count = wav_file.getnframes()
+            frames = wav_file.readframes(frame_count)
+            if not frames or len(frames) != frame_count * channels * 2:
+                raise ValueError("재생할 PCM WAV 프레임이 없거나 잘렸습니다.")
             data = np.frombuffer(frames, dtype=np.int16)
             if channels > 1:
                 data = data.reshape(-1, channels)
@@ -265,6 +273,12 @@ class SoundDeviceAudioOutput(AudioOutput):
         # 이름으로 지정한 경우 현재 인덱스로 변환(재연결로 번호가 바뀌어도 자동 대응).
         # 입력 캡처가 _resolve_input_device 로 하는 것과 대칭이다.
         device = _resolve_output_device(self.device)
+        try:
+            device_info = sd.query_devices(device, kind="output")
+        except Exception:
+            device_info = {}
+        # 기본 출력과 명시한 인덱스가 같은 스피커면 같은 락을 써야 한다.
+        device = device_info.get("index", device)
 
         # 일부 출력 장치(예: USB 스피커의 raw ALSA hw 노드)는 자신이 고정한
         # 샘플레이트에서만 열리고, TTS가 돌려준 WAV의 실제 레이트로는 열리지
@@ -275,15 +289,26 @@ class SoundDeviceAudioOutput(AudioOutput):
         # _resample_int16 자체가 1차원 배열만 받는다.
         if channels == 1:
             try:
-                target_sample_rate = int(sd.query_devices(device)["default_samplerate"])
-            except Exception:
+                target_sample_rate = int(device_info.get("default_samplerate", sample_rate))
+            except (TypeError, ValueError, OverflowError):
                 target_sample_rate = sample_rate
             if target_sample_rate > 0 and target_sample_rate != sample_rate:
                 data = _resample_int16(data, sample_rate, target_sample_rate)
                 sample_rate = target_sample_rate
 
-        try:
-            sd.play(data, samplerate=sample_rate, device=device)
-            sd.wait()
-        finally:
-            sd.stop()
+        with _OUTPUT_LOCKS_GUARD:
+            device_lock = _OUTPUT_LOCKS.setdefault(device, Lock())
+
+        # sd.play/wait/stop은 프로세스의 같은 재생 핸들을 공유한다. 발화마다 독립
+        # 스트림을 사용해 다른 발화가 이 버퍼를 중단해도 성공으로 오인하는 일을 막는다.
+        with device_lock:
+            stream = sd.OutputStream(
+                samplerate=sample_rate, device=device, channels=channels, dtype="int16",
+            )
+            try:
+                stream.start()
+                if stream.write(data):
+                    raise RuntimeError("audio playback underflow")
+                stream.stop(ignore_errors=False)
+            finally:
+                stream.close(ignore_errors=False)

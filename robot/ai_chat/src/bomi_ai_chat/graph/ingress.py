@@ -165,6 +165,7 @@ def note_interaction(state: ConvState) -> dict:
         "occupancy": "HOME",
         "occupancy_observed_at": now,
         "is_backchannel": False,
+        "facility_prompt_id": None,
         # 이번 턴에 새로 분류하도록 강제한다.
         #
         # ★ 이게 없으면 어르신은 대화 내내 첫 질문의 분류에 갇힌다
@@ -238,8 +239,11 @@ def note_interaction(state: ConvState) -> dict:
 
     text = state.get("user_input", "")
     duration = state.get("user_input_duration_sec", 0.0)
+    senior_id = state.get("senior_id") or ""
+    handle = output.TTS_HANDLES.get(senior_id)
+    facility_question_finished = state.get("facility_prompt_id") and handle is not None and handle.is_done
 
-    if _is_backchannel(text, duration):
+    if not facility_question_finished and _is_backchannel(text, duration):
         # 계속 말한다. 여기서 턴이 끝나므로 재생에는 손대지 않는다.
         # 재생이 사실은 이미 끝났더라도 맞장구는 응답이 필요 없는 턴이므로
         # 여기서 끝내는 것이 여전히 옳다.
@@ -257,8 +261,6 @@ def note_interaction(state: ConvState) -> dict:
     #   통계를 믿을 수 없게 된다 (docs/natural-conversation/current-state-audit.md B1).
     #   진행 상황의 권위는 재생 핸들이므로(§13), 핸들이 없거나 이미 끝났으면 여기서
     #   상태를 바로잡고 '끼어들기가 아니라' 평범한 턴으로 진행한다.
-    senior_id = state.get("senior_id") or ""
-    handle = output.TTS_HANDLES.get(senior_id)
     if handle is None or handle.is_done:
         output.clear_speech_state(senior_id)
         out["speaking"] = False

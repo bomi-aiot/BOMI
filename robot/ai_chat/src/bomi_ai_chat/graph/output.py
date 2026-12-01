@@ -34,6 +34,7 @@ import logging
 import re
 
 from bomi_ai_chat import policy
+from bomi_ai_chat.localstore.facility_delivery import FacilityPromptDelivery
 from bomi_ai_chat.state import ConvState
 from bomi_ai_chat.turn_timer import current_stage
 
@@ -220,7 +221,7 @@ def response_shaper(state: ConvState) -> dict:
     return {"sentences": sentences, "final_utterance": " ".join(sentences)}
 
 
-def emit(state: ConvState) -> dict:
+def emit(state: ConvState, *, facility_delivery: FacilityPromptDelivery | None = None) -> dict:
     """말하기를 시작한다. 재생이 끝날 때까지 기다리지 '않는다'.
 
     무엇을 하는가
@@ -259,6 +260,9 @@ def emit(state: ConvState) -> dict:
           (CLAUDE.md §18).
     """
     sentences = state.get("sentences") or []
+    senior_id = state.get("senior_id") or "unknown"
+    if facility_delivery is not None:
+        facility_delivery.clear_last_prompt(senior_id)
 
     # 실제 재생기가 붙어 있을 때도(로봇/노트북 실행) 분류·응답이 콘솔에 보이도록
     # 남긴다. '모든' 발화 경로가 emit 으로 수렴하므로, 여기 한 줄이면
@@ -274,7 +278,6 @@ def emit(state: ConvState) -> dict:
         # barge-in 로직이 존재하지 않는 재생을 끊으려 든다.
         return {"speaking": False, "spoken_prefix": ""}
 
-    senior_id = state.get("senior_id") or "unknown"
     player = _player()
     if player is None:
         # 재생기가 없는 환경(테스트, 오디오 장치 없는 개발 PC)에서는 조용히 넘어간다.
@@ -291,8 +294,23 @@ def emit(state: ConvState) -> dict:
     # 핸들을 여기 보관하는 것이 barge-in 복구의 전제다. note_interaction 이
     # 이 핸들에게 "어디까지 말했나"를 묻는다 — state 가 아니라. state 는 그래프
     # 실행 시점의 스냅샷이라 재생이 진행된 만큼 이미 낡아 있다.
+    prompt_id = state.get("facility_prompt_id")
+    completed = None
+    if facility_delivery is not None and prompt_id:
+        # 종료 턴이나 길이 제한으로 질문이 잘리면, 목록을 들었다는 가정으로
+        # 다음 답을 연결할 수 없다. 모든 문장이 실제 출력과 일치해야 한다.
+        if sentences == split_sentences(state.get("response") or ""):
+            completed = facility_delivery.begin_prompt(senior_id, prompt_id)
+
     with current_stage("tts_dispatch"):
-        TTS_HANDLES[senior_id] = player.speak_async(sentences)
+        handle = player.speak_async(sentences)
+        TTS_HANDLES[senior_id] = handle
+    if completed is not None:
+        register = getattr(handle, "add_done_callback", None)
+        if callable(register):
+            register(completed)
+        else:
+            completed(handle)
 
     # 이번 발화가 무엇이었는지 남긴다. 잘렸을 때 나머지를 원래 우선순위로 되돌리려면
     # 우선순위와 origin 을 알아야 하는데, 재생 핸들은 그것을 모른다.

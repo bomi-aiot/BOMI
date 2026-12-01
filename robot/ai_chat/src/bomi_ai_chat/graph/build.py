@@ -41,8 +41,10 @@ from langgraph.graph import END, START, StateGraph
 
 from bomi_ai_chat import policy
 from bomi_ai_chat.graph import context, handlers, ingress, output, triage
+from bomi_ai_chat.graph.facility_dialogue import FacilityDialogue
 from bomi_ai_chat.graph.gate import proactive_gate, route_gate
-from bomi_ai_chat.localstore.db import runtime_db_path
+from bomi_ai_chat.localstore.db import open_facility_delivery_db, runtime_db_path
+from bomi_ai_chat.localstore.facility_delivery import FacilityPromptDelivery
 from bomi_ai_chat.state import ConvState
 
 logger = logging.getLogger(__name__)
@@ -413,6 +415,44 @@ def build_graph(checkpoint_path: str | None = None):
         with 블록을 벗어나면 연결을 닫는다. 이 프로세스는 몇 시간 동안 살아 있어야
         하므로 연결을 직접 소유한다.
     """
+    path = checkpoint_path if checkpoint_path is not None else str(runtime_db_path())
+    parent_saver = SqliteSaver(sqlite3.connect(path, check_same_thread=False))
+    facility = FacilityDialogue(SqliteSaver(sqlite3.connect(path, check_same_thread=False)))
+    delivery = FacilityPromptDelivery(open_facility_delivery_db(path))
+
+    def read_context(state: ConvState) -> dict:
+        """안전 분기를 지난 일반 턴에서 시설 조회를 이어가거나 문맥을 읽는다."""
+        senior_id = state.get("senior_id") or ""
+        if (
+            senior_id
+            and state.get("trigger_type") == "user_utterance"
+            and not state.get("closing_turn")
+            and state.get("intent") not in {"onboarding", "clarification", "emotional", "schedule"}
+        ):
+            reply = facility.turn(
+                senior_id,
+                state.get("user_input") or "",
+                last_prompt_id=delivery.last_prompt_id(senior_id),
+                delivered_prompt_id=lambda: delivery.delivered_prompt_id(senior_id),
+            )
+            if reply is not None:
+                return {
+                    "intent": "info",
+                    "ctx": {},
+                    "ctx_is_cached": False,
+                    "retrieval_status": {},
+                    "terse": False,
+                    "facility_response": True,
+                    "facility_prompt_id": reply.prompt_id,
+                    "response": reply.response,
+                }
+        if senior_id:
+            delivery.clear_last_prompt(senior_id)
+        return {**context.context_read(state), "facility_response": False, "facility_prompt_id": None}
+
+    def route_context(state: ConvState) -> str:
+        return "response_shaper" if state.get("facility_response") else context.route_intent(state)
+
     g = StateGraph(ConvState)
 
     # ── 노드 ─────────────────────────────────────────────────────────────────
@@ -423,13 +463,13 @@ def build_graph(checkpoint_path: str | None = None):
     g.add_node("safety_triage", triage.safety_triage)
     g.add_node("safety_confirm", triage.safety_confirm)
     g.add_node("escalation", triage.escalation)
-    g.add_node("context_read", context.context_read)
+    g.add_node("context_read", read_context)
     g.add_node("classify_intent", context.classify_intent)
     for name in INTENTS:
         g.add_node(f"handle_{name}", getattr(handlers, f"handle_{name}"))
     g.add_node("response_shaper", output.response_shaper)
     g.add_node("memory_write", memory_write)
-    g.add_node("emit", output.emit)
+    g.add_node("emit", lambda state: output.emit(state, facility_delivery=delivery))
 
     # ── 진입: 네 경로 ────────────────────────────────────────────────────────
     g.add_conditional_edges(
@@ -490,8 +530,8 @@ def build_graph(checkpoint_path: str | None = None):
     g.add_edge("classify_intent", "context_read")
     g.add_conditional_edges(
         "context_read",
-        context.route_intent,
-        {f"handle_{n}": f"handle_{n}" for n in INTENTS},
+        route_context,
+        {**{f"handle_{n}": f"handle_{n}" for n in INTENTS}, "response_shaper": "response_shaper"},
     )
     for name in INTENTS:
         g.add_edge(f"handle_{name}", "response_shaper")
@@ -518,9 +558,7 @@ def build_graph(checkpoint_path: str | None = None):
     #   그래프를 호출하는 스레드가 하나가 아니다. emit 의 재생은 그래프 실행보다
     #   오래 살고(§13), 침묵 틱과 현관 감시는 스케줄러 스레드에서 돌아온다(§15).
     #   기본값(True)이면 그때 sqlite3 가 ProgrammingError 를 던진다.
-    path = checkpoint_path if checkpoint_path is not None else str(runtime_db_path())
-    conn = sqlite3.connect(path, check_same_thread=False)
-    return g.compile(checkpointer=SqliteSaver(conn))
+    return g.compile(checkpointer=parent_saver)
 
 
 def thread(senior_id: str) -> dict:
