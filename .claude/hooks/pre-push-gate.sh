@@ -20,6 +20,15 @@
 # 출력  통과 → exit 0 (조용히). 거부 → exit 2 + stderr.
 set -uo pipefail
 
+# 진짜 git push 가 아니면 즉시 통과.
+#   settings.json 의 `if: Bash(git push*)` 는 반복문·$( ) 가 섞인 복합 명령에서
+#   보수적으로 '일치'로 처리돼, push 와 무관한 명령까지 이 훅이 돌았다(GitHub 이전 후
+#   팀원들의 merge·조회 명령이 막힌 원인). 훅 입력(JSON)의 명령 문자열을 직접 확인한다.
+HOOK_INPUT="$(cat 2>/dev/null || true)"
+if [[ -n "$HOOK_INPUT" ]] && ! grep -qE 'git[[:space:]]+([^|;&]*[[:space:]])?push' <<<"$HOOK_INPUT"; then
+  exit 0
+fi
+
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 AI_DIR="$REPO_ROOT/robot/ai_chat"
 RUFF="$AI_DIR/venv/Scripts/ruff.exe"; [[ -x "$RUFF" ]] || RUFF="$AI_DIR/venv/bin/ruff"
@@ -60,6 +69,13 @@ resolve_base() {
       ;;
   esac
 
+  # 3) GitHub 이전 후 브랜치 이름이 `<GitHub아이디>/<이름>` 형태라 라인을 못 뽑는다.
+  #    그때는 origin/main 을 기준으로 삼는다 — 매번 무조건 검사로 떨어지지 않도록.
+  if git rev-parse --verify --quiet origin/main >/dev/null 2>&1; then
+    printf 'origin/main'
+    return 0
+  fi
+
   return 1
 }
 
@@ -91,8 +107,9 @@ if [[ $NEEDS_GATE -eq 0 ]]; then
 fi
 
 [[ -x "$RUFF" && -x "$PYTEST" ]] || {
-  echo "[pre-push-gate] venv tooling missing under $AI_DIR/venv; cannot verify. Run the gates manually before pushing." >&2
-  exit 2
+  # venv 가 없는 팀원(파이썬 라인이 아닌 사람 포함)의 push 를 막지 않는다. 경고만 남긴다.
+  echo "[pre-push-gate] WARNING: venv tooling missing under $AI_DIR/venv; ruff/pytest skipped. Run the gates manually." >&2
+  exit 0
 }
 
 FAILED=""
