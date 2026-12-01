@@ -41,10 +41,10 @@ from langgraph.graph import END, START, StateGraph
 
 from bomi_ai_chat import policy
 from bomi_ai_chat.graph import context, handlers, ingress, output, triage
-from bomi_ai_chat.graph.facility_delivery import FacilityPromptDelivery
 from bomi_ai_chat.graph.facility_dialogue import FacilityDialogue
 from bomi_ai_chat.graph.gate import proactive_gate, route_gate
-from bomi_ai_chat.localstore.db import runtime_db_path
+from bomi_ai_chat.localstore.db import open_facility_delivery_db, runtime_db_path
+from bomi_ai_chat.localstore.facility_delivery import FacilityPromptDelivery
 from bomi_ai_chat.state import ConvState
 
 logger = logging.getLogger(__name__)
@@ -418,7 +418,7 @@ def build_graph(checkpoint_path: str | None = None):
     path = checkpoint_path if checkpoint_path is not None else str(runtime_db_path())
     parent_saver = SqliteSaver(sqlite3.connect(path, check_same_thread=False))
     facility = FacilityDialogue(SqliteSaver(sqlite3.connect(path, check_same_thread=False)))
-    delivery = FacilityPromptDelivery(sqlite3.connect(path, check_same_thread=False))
+    delivery = FacilityPromptDelivery(open_facility_delivery_db(path))
 
     def read_context(state: ConvState) -> dict:
         """안전 분기를 지난 일반 턴에서 시설 조회를 이어가거나 문맥을 읽는다."""
@@ -427,13 +427,13 @@ def build_graph(checkpoint_path: str | None = None):
             senior_id
             and state.get("trigger_type") == "user_utterance"
             and not state.get("closing_turn")
-            and state.get("intent") not in {"onboarding", "clarification"}
+            and state.get("intent") not in {"onboarding", "clarification", "emotional", "schedule"}
         ):
             reply = facility.turn(
                 senior_id,
                 state.get("user_input") or "",
                 last_prompt_id=delivery.last_prompt_id(senior_id),
-                delivered_prompt_id=delivery.delivered_prompt_id(senior_id),
+                delivered_prompt_id=lambda: delivery.delivered_prompt_id(senior_id),
             )
             if reply is not None:
                 return {
@@ -441,6 +441,7 @@ def build_graph(checkpoint_path: str | None = None):
                     "ctx": {},
                     "ctx_is_cached": False,
                     "retrieval_status": {},
+                    "terse": False,
                     "facility_response": True,
                     "facility_prompt_id": reply.prompt_id,
                     "response": reply.response,

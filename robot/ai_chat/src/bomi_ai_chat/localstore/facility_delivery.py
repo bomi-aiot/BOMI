@@ -7,6 +7,8 @@ import sqlite3
 from collections.abc import Callable
 from threading import Lock
 
+from bomi_ai_chat.localstore.schema import ensure_facility_delivery_schema
+
 logger = logging.getLogger(__name__)
 
 
@@ -16,13 +18,10 @@ class FacilityPromptDelivery:
     def __init__(self, connection: sqlite3.Connection) -> None:
         self._connection = connection
         self._lock = Lock()
+        self._storage_lock = Lock()
         self._last: dict[str, str] = {}
         self._latest_attempt: dict[str, object] = {}
-        with connection:
-            connection.execute(
-                "CREATE TABLE IF NOT EXISTS facility_prompt_delivery "
-                "(senior_id TEXT PRIMARY KEY, prompt_id TEXT NOT NULL)"
-            )
+        ensure_facility_delivery_schema(connection)
 
     def last_prompt_id(self, senior_id: str) -> str | None:
         """이 프로세스에서 직전에 재생을 요청한 의료기관 질문을 반환한다."""
@@ -32,7 +31,7 @@ class FacilityPromptDelivery:
     def delivered_prompt_id(self, senior_id: str) -> str | None:
         """마지막으로 재생이 확인된 질문을 재시작 후에도 읽는다."""
         try:
-            with self._lock:
+            with self._storage_lock:
                 row = self._connection.execute(
                     "SELECT prompt_id FROM facility_prompt_delivery WHERE senior_id = ?",
                     (senior_id,),
@@ -60,9 +59,11 @@ class FacilityPromptDelivery:
             if not _played_all(handle):
                 return
             try:
-                with self._lock:
-                    if self._latest_attempt.get(senior_id) is not attempt:
-                        return
+                with self._storage_lock:
+                    # 안전 응답의 음성 출력은 재생 확인 DB의 쓰기 잠금을 기다리지 않는다.
+                    with self._lock:
+                        if self._latest_attempt.get(senior_id) is not attempt:
+                            return
                     with self._connection:
                         self._connection.execute(
                             "INSERT INTO facility_prompt_delivery (senior_id, prompt_id) "

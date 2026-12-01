@@ -16,6 +16,16 @@ from __future__ import annotations
 
 import sqlite3
 
+
+def ensure_facility_delivery_schema(connection: sqlite3.Connection) -> None:
+    """로컬 시설 대화의 마지막 재생 확인 기록을 초기화한다."""
+    with connection:
+        connection.execute(
+            "CREATE TABLE IF NOT EXISTS facility_prompt_delivery "
+            "(senior_id TEXT PRIMARY KEY, prompt_id TEXT NOT NULL)"
+        )
+
+
 # 운영 상태 DB ---------------------------------------------------------------
 
 # 어르신 한 명당 한 행. 재부팅을 넘어 살아남아야 하는 스칼라 값들이다.

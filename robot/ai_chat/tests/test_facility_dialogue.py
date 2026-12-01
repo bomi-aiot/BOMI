@@ -1,9 +1,11 @@
 """시설 조회의 지역 답변과 후보 선택을 실제 대화 그래프에서 검증한다."""
 
+import sqlite3
 import subprocess
 import sys
 from contextlib import contextmanager
 from pathlib import Path
+from threading import Event, Thread
 
 import pytest
 import requests
@@ -15,6 +17,7 @@ from bomi_ai_chat.graph import context as context_node
 from bomi_ai_chat.graph.turn import run_user_turn
 from bomi_ai_chat.llm import medical_flow
 from bomi_ai_chat.localstore import db
+from bomi_ai_chat.localstore.facility_delivery import FacilityPromptDelivery
 
 SENIOR = "senior-facility"
 PHARMACIES = [
@@ -178,6 +181,33 @@ def test_facility_follows_location_then_spoken_ordinal(facility_chat):
     assert calls == [(None, "서울 강서구")]
 
 
+def test_terse_backend_greeting_does_not_truncate_facility_questions(facility_chat):
+    reopen, calls, player, _weather = facility_chat
+    app = reopen()
+    app.invoke({
+        "trigger_type": "backend_command",
+        "senior_id": SENIOR,
+        "command": {"text": "어서 오세요.", "terse": True},
+    }, build.thread(SENIOR))
+
+    _offer_candidates(app, calls, player)
+    run_user_turn(app, SENIOR, "두 번째요")
+
+    assert PHARMACIES[1]["addr"] in player.spoken[-1]
+    assert calls == [(None, "서울 강서구")]
+
+
+def test_completed_facility_question_accepts_short_affirmative(facility_chat, monkeypatch):
+    reopen, _calls, player, _weather = facility_chat
+    monkeypatch.setattr(medical_flow, "find_pharmacies", lambda **kwargs: PHARMACIES[:1])
+    app = reopen()
+    run_user_turn(app, SENIOR, "서울 강서구 약국 찾아줘")
+
+    run_user_turn(app, SENIOR, "네", duration_sec=0.3)
+
+    assert PHARMACIES[0]["addr"] in player.spoken[-1]
+
+
 @pytest.mark.parametrize("phase", ["location", "selection"])
 def test_restart_and_weather_continue_pending_facility_request(tmp_path, phase):
     for process_phase in (f"{phase}_offer", f"{phase}_resume"):
@@ -200,6 +230,116 @@ def test_ambiguous_district_waits_for_city_before_searching(facility_chat):
 
     assert calls == [(None, "서울 강서구")]
     assert "나래약국" in player.spoken[-1]
+
+
+@pytest.mark.parametrize(("answer", "region"), [
+    ("광주광역시요", "광주광역시"),
+    ("제주시요", "제주시"),
+    ("부산 해운대요", "부산 해운대구"),
+])
+def test_location_answer_preserves_the_municipality(facility_chat, answer, region):
+    reopen, calls, _player, _weather = facility_chat
+    app = reopen()
+    run_user_turn(app, SENIOR, "약국 찾아줘")
+    run_user_turn(app, SENIOR, answer)
+
+    assert calls == [(None, region)]
+
+
+def test_qualified_region_change_after_weather_searches_new_area(facility_chat):
+    reopen, calls, player, _weather = facility_chat
+    app = reopen()
+    _offer_candidates(app, calls, player)
+    run_user_turn(app, SENIOR, "오늘 서울 날씨 어때요?")
+    run_user_turn(app, SENIOR, "아까 약국은 서울 마포구로 찾아줘")
+
+    assert calls == [(None, "서울 강서구"), (None, "서울 마포구")]
+
+
+@pytest.mark.parametrize("answer", ["두 번째 주소를 알려주세요", "나래약국 주소 좀 알려주세요"])
+def test_natural_candidate_answer_uses_previously_spoken_row(facility_chat, answer):
+    reopen, calls, player, _weather = facility_chat
+    app = reopen()
+    _offer_candidates(app, calls, player)
+    run_user_turn(app, SENIOR, answer)
+
+    assert PHARMACIES[1]["addr"] in player.spoken[-1]
+    assert calls == [(None, "서울 강서구")]
+
+
+def test_invalid_model_facility_name_never_widens_to_area_search(facility_chat, monkeypatch):
+    reopen, calls, player, _weather = facility_chat
+    monkeypatch.setattr(medical_flow, "parse_medical_request", lambda text: (
+        "find_medical_facility", {"facility_type": "약국", "region": "서울 강서구", "facility_name": ["특정약국"]},
+    ))
+    app = reopen()
+    run_user_turn(app, SENIOR, "특정약국 전화번호 알려줘")
+
+    assert calls == []
+    assert "정확히 확인하지 못했습니다" in player.spoken[-1]
+
+
+def test_attached_facility_name_is_not_replaced_by_region(facility_chat, monkeypatch):
+    reopen, calls, _player, _weather = facility_chat
+    monkeypatch.setattr(medical_flow, "parse_medical_request", lambda text: (
+        "find_medical_facility", {"facility_type": "약국", "facility_name": "서울약국"},
+    ))
+    app = reopen()
+    run_user_turn(app, SENIOR, "서울약국 전화번호 알려줘")
+
+    assert calls == [("서울약국", None)]
+
+
+@pytest.mark.parametrize(("utterance", "intent"), [
+    ("병원 근처에서 혼자라 외로워", "emotional"),
+    ("병원 근처에서 친구와 약속 있어", "schedule"),
+])
+def test_facility_words_do_not_override_ordinary_intent(facility_chat, utterance, intent):
+    reopen, calls, _player, _weather = facility_chat
+    state = run_user_turn(reopen(), SENIOR, utterance)
+
+    assert state["intent"] == intent
+    assert calls == []
+
+
+def test_safety_output_does_not_wait_for_facility_receipt(facility_chat, tmp_path):
+    _reopen, _calls, player, _weather = facility_chat
+    path = tmp_path / "receipts.sqlite"
+    connection = sqlite3.connect(path, check_same_thread=False, timeout=3)
+    competing = sqlite3.connect(path)
+    delivery = FacilityPromptDelivery(connection)
+    write_started = Event()
+    output_requested = Event()
+
+    def trace(statement):
+        if statement.startswith("INSERT INTO facility_prompt_delivery"):
+            write_started.set()
+
+    connection.set_trace_callback(trace)
+    playback = FacilityPlayback(["시설 질문"], complete=True)
+    completed = delivery.begin_prompt(SENIOR, "facility-prompt")
+    writer = Thread(target=completed, args=(playback,))
+
+    def speak_safety():
+        output.emit({"senior_id": SENIOR, "sentences": ["가족분께 연락드릴까요?"]},
+                    facility_delivery=delivery)
+        output_requested.set()
+
+    speaker = Thread(target=speak_safety)
+    competing.execute("BEGIN IMMEDIATE")
+    try:
+        writer.start()
+        assert write_started.wait(1)
+        speaker.start()
+        assert output_requested.wait(1)
+        assert player.spoken[-1] == "가족분께 연락드릴까요?"
+    finally:
+        competing.rollback()
+        competing.close()
+        writer.join(3)
+        if speaker.ident is not None:
+            speaker.join(3)
+        connection.close()
 
 
 def test_same_name_hospitals_are_identifiable_by_location(facility_chat):

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Callable
 from dataclasses import dataclass
 from threading import Lock
 from typing import Any, Literal, TypedDict
@@ -23,9 +23,23 @@ _FACILITY_TOOL = "find_medical_facility"
 _ORDINALS = ("첫 번째", "두 번째", "세 번째")
 _NUMBERS = {"첫": 1, "한": 1, "두": 2, "둘": 2, "세": 3, "셋": 3, "네": 4, "넷": 4, "다섯": 5}
 _NUMBER = re.compile(r"(?P<number>\d{1,2}|첫|한|두|둘|세|셋|네|넷|다섯)\s*(?:번째|번)")
+_SELECTION_TAIL = re.compile(
+    r"(?:이요|요|이에요|예요|입니다|맞아요)?"
+    r"|(?:거|것|곳)(?:이요|요|으로|로)?"
+    r"|(?:걸로|으로|로)(?:요|해줘|해주세요)?"
+    r"|(?:의)?(?:주소|전화번호|위치)(?:는|를|을|요)?(?:좀)?(?:알려(?:줘|주세요|줘요)|말해(?:줘|주세요))?"
+    r"|(?:좀)?알려(?:줘|주세요|줘요)"
+)
 _REFERENCE = re.compile(r"(?:아까\s*말한|전에\s*말한|아까|방금|이전(?:에)?)\s*")
 _TOPIC_PARTICLE = r"[은는이가을를](?=[ ,]|$)"
-_LOOKUP_WORDS = ("찾아", "어디", "알려", "주소", "전화번호", "위치", "가까", "근처", "주변")
+_LOOKUP_REQUEST = re.compile(
+    r"찾아(?:봐)?(?:줘요?|주세요|주실래요)?$"
+    r"|검색해(?:줘요?|주세요)$"
+    r"|알려(?:줘요?|주세요|줄래요?|주실래요)$"
+    r"|어디(?:쯤)?(?:야|요|예요|죠|지|일까요?|에?(?:있어(?:요)?|있나요|있을까요?))?$"
+    r"|(?:주소|위치|전화번호)(?:는|가|를)?(?:뭐야|뭐예요|뭔가요|궁금해요|알고싶어요|(?:좀)?(?:이요|요))$"
+    r"|있(?:나요|을까요)$"
+)
 _OTHER_TOPICS = ("날씨", "우산", "일기예보", "예약", "영업시간", "문 여")
 _DRUG_TOPICS = (
     "복용", "부작용", "먹어도", "같이 먹", "성분", "효능", "용량", "이 약", "그 약",
@@ -45,7 +59,12 @@ _CITY_WORDS = (
 _CITY = re.compile(rf"({'|'.join(_CITY_WORDS)})(?:특별자치[시도]|특별시|광역시|[시도])?$")
 _ADMIN_AREA = re.compile(r"[가-힣]{1,10}(?:시|구|군|읍|면|동)$")
 _UNQUALIFIED_DISTRICTS = frozenset({"강서구", "중구", "동구", "서구", "남구", "북구", "고성군"})
-_NON_LOCATIONS = frozenset({"친구", "식구", "누구", "연구", "축구", "야구", "우리동", "아무동"})
+_AMBIGUOUS_REGIONS = _UNQUALIFIED_DISTRICTS | {"광주"}
+_DISTRICT_ALIASES = {"부산": {"해운대": "해운대구"}, "서울": {"마포": "마포구"}}
+_NON_LOCATIONS = frozenset({
+    "친구", "식구", "누구", "연구", "축구", "야구", "우리동", "아무동", "잠시", "다시", "혹시", "역시",
+    "한시", "두시", "세시", "몇시",
+})
 
 
 class _Candidate(TypedDict):
@@ -58,11 +77,15 @@ class _State(TypedDict, total=False):
     kind: str
     region: str | None
     facility_name: str | None
+    needs_region: bool
     stage: Literal["region", "selection", "search", "done"]
     response: str
     candidates: list[_Candidate]
     prompt_id: str | None
     expires_at: float
+
+
+_DeliveryReceipt = Callable[[], str | None] | str | None
 
 
 @dataclass(frozen=True)
@@ -77,6 +100,16 @@ def _compact(text: str) -> str:
     return re.sub(r"[\s,?.!]+", "", text).casefold()
 
 
+def _region_needs_city(region: str | None) -> bool:
+    if not region:
+        return False
+    return region in _AMBIGUOUS_REGIONS or region.startswith("광주 ")
+
+
+def _was_delivered(prompt_id: str | None, receipt: _DeliveryReceipt) -> bool:
+    return prompt_id is not None and (receipt() if callable(receipt) else receipt) == prompt_id
+
+
 def _clean_region(text: str, previous_region: str | None = None) -> str | None:
     """발화에서 시·도와 구·군을 유지하고 해석이 어려운 지역은 보류한다."""
     text = text.strip(" ,.!?")
@@ -84,16 +117,20 @@ def _clean_region(text: str, previous_region: str | None = None) -> str | None:
     text = re.sub(r"\s*(?:찾아(?:봐|줘|주세요)?|검색해(?:줘|주세요)?|바꿔(?:줘|주세요)?)\s*$", "", text)
     text = re.sub(r"(?:이요|이에요|예요|입니다|요)$", "", text.strip())
     direction = text.rstrip().endswith(("쪽으로", "쪽", "근처", "주변"))
-    text = re.sub(r"(?:에서|쪽으로|쪽|근처|주변|으로|에)$", "", text.strip())
+    text = re.sub(r"(?:에서|쪽으로|쪽|근처|주변|으로|로|에)$", "", text.strip())
     words = text.split()
     if not words or len(words) > 4 or any(word in _NON_LOCATIONS for word in words):
         return None
 
     first = _CITY.fullmatch(words[0])
     if first:
-        if not all(_ADMIN_AREA.fullmatch(word) for word in words[1:]):
+        if words[0] == "광주":
             return None
-        return " ".join([first.group(1), *words[1:]])
+        aliases = _DISTRICT_ALIASES.get(first.group(1), {})
+        districts = [aliases.get(word, word) for word in words[1:]]
+        if not all(_ADMIN_AREA.fullmatch(word) for word in districts):
+            return None
+        return " ".join([words[0], *districts])
     if len(words) > 1 and all(_ADMIN_AREA.fullmatch(word) for word in words):
         if words[0].endswith("시"):
             return " ".join(words)
@@ -101,11 +138,14 @@ def _clean_region(text: str, previous_region: str | None = None) -> str | None:
         word = words[0]
         previous_city = _CITY.fullmatch(previous_region.split()[0]) if previous_region else None
         if word in _UNQUALIFIED_DISTRICTS:
-            return f"{previous_city.group(1)} {word}" if previous_city else None
+            return f"{previous_city.group()} {word}" if previous_city else None
         return word
-    if previous_region and direction and len(words) == 1 and re.fullmatch(r"[가-힣]{2,6}", words[0]):
-        if words[0] not in {"그쪽", "저쪽", "이쪽", "거기", "우리", "여기"}:
-            return f"{previous_region.split()[0]} {words[0]}"
+    if previous_region and direction and len(words) == 1:
+        previous_city = _CITY.fullmatch(previous_region.split()[0])
+        if previous_city:
+            district = _DISTRICT_ALIASES.get(previous_city.group(1), {}).get(words[0])
+            if district:
+                return f"{previous_city.group()} {district}"
     return None
 
 
@@ -211,11 +251,13 @@ def _ask_region(state: _State) -> _State:
 def _wait_for_reply(state: _State) -> _State:
     reply = interrupt({"stage": state["stage"], "prompt_id": state["prompt_id"]})
     if "region" in reply:
-        return {"stage": "search", "region": reply["region"], "prompt_id": None}
+        return {"stage": "search", "region": reply["region"], "prompt_id": None, "needs_region": False}
     return _finish(_details(state["kind"], state["candidates"][reply["index"]]))
 
 
 def _first_step(state: _State) -> Literal["ask_region", "search"]:
+    if state.get("needs_region"):
+        return "ask_region"
     return "search" if state.get("region") or state.get("facility_name") else "ask_region"
 
 
@@ -240,47 +282,60 @@ def _facility_kind(text: str) -> str | None:
 
 
 def _new_request(text: str, kind: str) -> _State | None:
-    if text.strip(" .!?") != kind and not any(word in text for word in _LOOKUP_WORDS):
+    compact = _compact(text)
+    if compact != kind and not _LOOKUP_REQUEST.search(compact):
         return None
     prefix, _, suffix = text.partition(kind)
     relative = _compact(prefix) in _RELATIVE_PREFIXES
-    area = re.sub(rf"^{_TOPIC_PARTICLE}\s*", "", suffix) if relative else prefix
-    region = _clean_region(area)
-    if region or relative or _compact(prefix) in _UNQUALIFIED_DISTRICTS:
-        return {"kind": kind, "region": region, "facility_name": None}
+    separated = bool(prefix) and prefix[-1].isspace()
+    if relative or separated:
+        area = re.sub(rf"^{_TOPIC_PARTICLE}\s*", "", suffix) if relative else prefix
+        region = _clean_region(area)
+        if region or relative or _region_needs_city(" ".join(prefix.split())):
+            return {"kind": kind, "region": region, "facility_name": None}
 
     parsed = medical_flow.parse_medical_request(text)
     if isinstance(parsed, str):
         return {"kind": kind, "response": parsed, "stage": "done"}
     tool, args = parsed
-    if tool != _FACILITY_TOOL:
+    if tool == "check_pill_info":
         return None
-    if not isinstance(args, Mapping):
+    if tool != _FACILITY_TOOL:
         return {"kind": kind, "response": medical_flow.INVALID_TOOL_MESSAGE, "stage": "done"}
-    parsed_region = _text_field(args.get("region"))
-    if parsed_region in medical_flow.RELATIVE_LOCATION_TERMS or parsed_region in _UNQUALIFIED_DISTRICTS:
-        parsed_region = None
-    return {"kind": kind, "region": parsed_region, "facility_name": _text_field(args.get("facility_name"))}
+    try:
+        parsed_kind, parsed_region, facility_name = medical_flow.validate_facility_search(args)
+    except medical_flow.ToolArgumentError:
+        return {"kind": kind, "response": medical_flow.INVALID_TOOL_MESSAGE, "stage": "done"}
+    if parsed_kind != kind:
+        return {"kind": kind, "response": medical_flow.INVALID_TOOL_MESSAGE, "stage": "done"}
+
+    ambiguous = _region_needs_city(parsed_region)
+    return {
+        "kind": kind, "region": None if ambiguous else parsed_region,
+        "facility_name": facility_name, "needs_region": ambiguous,
+    }
 
 
 def _choice(text: str, candidates: list[_Candidate], kind: str) -> int | None:
     number = _NUMBER.match(text)
     if number:
-        remainder = _compact(text[number.end():])
-        if not remainder or re.fullmatch(
-            rf"(?:{kind})?(?:이요|요|으로|로|거|곳)?(?:주소|전화번호)?(?:알려줘|알려주세요|로해줘)?", remainder,
-        ):
+        remainder = _compact(text[number.end():]).removeprefix(kind)
+        if _SELECTION_TAIL.fullmatch(remainder):
             value = number.group("number")
             return (int(value) if value.isdecimal() else _NUMBERS[value]) - 1
 
-    candidate_name = re.sub(r"(?:주소|전화번호)?\s*(?:알려(?:줘|주세요)?|이요|요|예요|입니다)$", "", text.strip(" .!?"))
-    names = [i for i, candidate in enumerate(candidates) if _compact(candidate["name"]) == _compact(candidate_name)]
+    compact = _compact(text)
+    names = []
+    for index, candidate in enumerate(candidates):
+        name = _compact(candidate["name"])
+        if compact.startswith(name) and _SELECTION_TAIL.fullmatch(compact[len(name):]):
+            names.append(index)
     if len(names) == 1:
         return names[0]
     if names:
         # 번호로 구별할 수 있게 같은 목록을 다시 들려준다.
         return -1
-    if len(candidates) == 1 and _compact(text) in {"네", "예", "맞아요", "네맞아요", "거기요", "그곳"}:
+    if len(candidates) == 1 and compact in {"네", "예", "맞아요", "네맞아요", "거기요", "그곳"}:
         return 0
     return None
 
@@ -304,7 +359,7 @@ class FacilityDialogue:
         self._lock = Lock()
 
     def turn(
-        self, senior_id: str, text: str, *, last_prompt_id: str | None, delivered_prompt_id: str | None,
+        self, senior_id: str, text: str, *, last_prompt_id: str | None, delivered_prompt_id: _DeliveryReceipt,
     ) -> FacilityTurn | None:
         """시설 요청을 시작하거나 알맞은 대기 질문만 재개한다."""
         text = text.strip()
@@ -337,7 +392,7 @@ class FacilityDialogue:
 
     def _follow_up(
         self, state: _State, text: str, kind: str | None, last_prompt_id: str | None,
-        delivered_prompt_id: str | None, config: RunnableConfig,
+        delivered_prompt_id: _DeliveryReceipt, config: RunnableConfig,
     ) -> FacilityTurn | None:
         prompt_id = state["prompt_id"]
         immediate = prompt_id == last_prompt_id
@@ -359,16 +414,21 @@ class FacilityDialogue:
         reply = re.sub(rf"^{state['kind']}(?:{_TOPIC_PARTICLE})?\s*[, ]*", "", reply)
         region_text = re.sub(rf"\s+{state['kind']}(?:으로|로)?(?=[ ,]|$)", "", reply)
         region = _clean_region(region_text, state.get("region") if amendment else None)
-        if region and (state["stage"] == "region" or amendment):
-            return self._invoke(Command(resume={"region": region}), config) if delivered_prompt_id == prompt_id else replay
+        if region and state["stage"] == "region":
+            if not _was_delivered(prompt_id, delivered_prompt_id):
+                return replay
+            return self._invoke(Command(resume={"region": region}), config)
+        if region and (amendment or explicit) and region != state.get("region"):
+            return self._invoke(Command(resume={"region": region}), config)
 
         if state["stage"] == "selection":
             index = _choice(reply, state["candidates"], state["kind"])
             if index is not None:
-                if not 0 <= index < len(state["candidates"]) or delivered_prompt_id != prompt_id:
+                if not 0 <= index < len(state["candidates"]) or not _was_delivered(prompt_id, delivered_prompt_id):
                     return replay
                 return self._invoke(Command(resume={"index": index}), config)
-        if explicit or amendment or _compact(reply).removesuffix("요") in _UNQUALIFIED_DISTRICTS:
+        uncertain_region = " ".join(region_text.strip(" ,.!?").removesuffix("요").split())
+        if explicit or amendment or _region_needs_city(uncertain_region):
             return replay
         return None
 

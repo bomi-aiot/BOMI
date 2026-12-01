@@ -186,7 +186,10 @@ def _deduplicate_rows(
     return unique_rows
 
 
-def _execute_facility_tool(args: Mapping[str, Any]) -> dict:
+def validate_facility_search(args: Any) -> tuple[str, str | None, str | None]:
+    """시설 종류·지역·이름을 검증하고 조회에 쓸 값을 반환한다."""
+    if not isinstance(args, Mapping):
+        raise ToolArgumentError("도구 인자는 객체여야 합니다.")
     unexpected = set(args) - {"facility_type", "region", "facility_name"}
     if unexpected:
         raise ToolArgumentError("지원하지 않는 시설 검색 인자가 있습니다.")
@@ -203,6 +206,11 @@ def _execute_facility_tool(args: Mapping[str, Any]) -> dict:
         and _normalized_term(facility_name) in GENERIC_FACILITY_NAMES
     ):
         facility_name = None
+    return facility_type, region, facility_name
+
+
+def _execute_facility_tool(args: Mapping[str, Any]) -> dict:
+    facility_type, region, facility_name = validate_facility_search(args)
     if not region and not facility_name:
         return {
             "status": "needs_location",

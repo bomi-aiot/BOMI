@@ -62,7 +62,7 @@ def audio_cache_dir() -> Path:
     return path
 
 
-def _configure(connection: sqlite3.Connection, *, durable: bool) -> None:
+def _configure(connection: sqlite3.Connection, *, durable: bool, busy_timeout_ms: int = 5000) -> None:
     """새 연결에 저널 모드와 내구성 정책을 적용한다.
 
     인자
@@ -80,7 +80,7 @@ def _configure(connection: sqlite3.Connection, *, durable: bool) -> None:
     )
     # 다른 틱이 쓰는 중이면 즉시 실패하지 말고 잠깐 기다린다. 스케줄러 틱과 대화
     # 턴이 겹치는 것은 정상이고, 그때 예외를 던지면 알림 적재가 실패한다.
-    connection.execute("PRAGMA busy_timeout = 5000")
+    connection.execute(f"PRAGMA busy_timeout = {busy_timeout_ms:d}")
     connection.execute("PRAGMA foreign_keys = ON")
 
 
@@ -118,6 +118,13 @@ def outbox_db() -> sqlite3.Connection:
 def runtime_db_path() -> Path:
     """LangGraph checkpointer 가 쓸 파일 경로. 연결을 만들지는 않는다."""
     return localstore_dir() / RUNTIME_DB_NAME
+
+
+def open_facility_delivery_db(path: str) -> sqlite3.Connection:
+    """오디오 재생 확인은 늦으면 다음 턴에서 다시 물을 수 있으므로 짧게 기다린다."""
+    connection = sqlite3.connect(path, check_same_thread=False)
+    _configure(connection, durable=False, busy_timeout_ms=200)
+    return connection
 
 
 def close_all() -> None:

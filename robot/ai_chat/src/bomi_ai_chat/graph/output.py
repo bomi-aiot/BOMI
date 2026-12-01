@@ -34,7 +34,7 @@ import logging
 import re
 
 from bomi_ai_chat import policy
-from bomi_ai_chat.graph.facility_delivery import FacilityPromptDelivery
+from bomi_ai_chat.localstore.facility_delivery import FacilityPromptDelivery
 from bomi_ai_chat.state import ConvState
 from bomi_ai_chat.turn_timer import current_stage
 
