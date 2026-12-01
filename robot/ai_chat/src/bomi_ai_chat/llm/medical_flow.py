@@ -569,7 +569,8 @@ def _tool_result_message(name: str, tool_result: dict) -> str:
     return FALLBACK_MESSAGE
 
 
-def handle_medical_query(user_text: str) -> str:
+def parse_medical_request(user_text: str) -> tuple[str, Any] | str:
+    """사용자 발화에서 의료 도구와 인자를 추출하거나 실패 안내를 반환한다."""
     contents = [{"role": "user", "parts": [{"text": user_text}]}]
 
     try:
@@ -589,6 +590,16 @@ def handle_medical_query(user_text: str) -> str:
 
     name = function_call.get("name")
     args = function_call.get("args", {})
+    return name if isinstance(name, str) else "", args
+
+
+def handle_medical_query(user_text: str) -> str:
+    """한 턴 의료 조회를 실행해 음성 안내 문구를 반환한다."""
+    request = parse_medical_request(user_text)
+    if isinstance(request, str):
+        return request
+
+    name, args = request
     LOGGER.info("의료 도구 호출: %s", name)
     tool_result = execute_tool(name, args)
-    return _tool_result_message(name if isinstance(name, str) else "", tool_result)
+    return _tool_result_message(name, tool_result)
