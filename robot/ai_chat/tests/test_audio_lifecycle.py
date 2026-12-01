@@ -4,6 +4,8 @@ import importlib
 import io
 import sys
 import wave
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 from types import ModuleType
 
 import pytest
@@ -38,6 +40,38 @@ class FailingInputStream:
         return False  # 예외를 삼키지 않는다
 
 
+class PlaybackStream:
+    """한 발화에 독립적으로 열린 출력 스트림 대역."""
+
+    def __init__(self, *, failure_stage=None):
+        self.failure_stage = failure_stage
+        self.calls = []
+
+    def start(self):
+        self.calls.append("start")
+        if self.failure_stage == "start":
+            raise RuntimeError("playback failed to start")
+
+    def write(self, data):
+        self.calls.append("write")
+        assert data == b"\x00\x00" * 10
+        if self.failure_stage == "write":
+            raise RuntimeError("playback failed during write")
+        return self.failure_stage == "underflow"
+
+    def stop(self, *, ignore_errors):
+        self.calls.append("stop")
+        assert ignore_errors is False
+        if self.failure_stage == "stop":
+            raise RuntimeError("playback failed during drain")
+
+    def close(self, *, ignore_errors):
+        self.calls.append("close")
+        assert ignore_errors is False
+        if self.failure_stage == "close":
+            raise RuntimeError("playback failed during close")
+
+
 def wav_bytes():
     buffer = io.BytesIO()
     with wave.open(buffer, "wb") as wav_file:
@@ -63,9 +97,7 @@ def backend_module(monkeypatch):
 
     fake_sounddevice = ModuleType("sounddevice")
     fake_sounddevice.InputStream = None
-    fake_sounddevice.play = None
-    fake_sounddevice.wait = None
-    fake_sounddevice.stop = None
+    fake_sounddevice.OutputStream = None
     # S15P11E102-214 가 이름으로 장치를 찾는 경로를 넣으면서 query_devices 와
     # query_hostapis 가 필요해졌다. 여기서 검증하려는 것은 스트림 수명주기이지 장치
     # 탐색이 아니므로, 이름으로 찾는 테스트가 통과하도록 장치 하나를 노출한다.
@@ -218,38 +250,97 @@ def test_microphone_stream_closes_when_capture_body_fails(monkeypatch, backend_m
     assert stream.closed is True
 
 
-@pytest.mark.parametrize("failure_stage", [None, "play", "wait"])
-def test_speaker_is_stopped_after_success_or_failure(
+@pytest.mark.parametrize(
+    ("failure_stage", "expected_calls"),
+    [
+        (None, ["start", "write", "stop", "close"]),
+        ("start", ["start", "close"]),
+        ("write", ["start", "write", "close"]),
+        ("underflow", ["start", "write", "close"]),
+        ("stop", ["start", "write", "stop", "close"]),
+        ("close", ["start", "write", "stop", "close"]),
+    ],
+)
+def test_speaker_drains_own_stream_and_closes_it_after_success_or_failure(
     monkeypatch,
     backend_module,
     failure_stage,
+    expected_calls,
 ):
-    calls = []
+    stream = PlaybackStream(failure_stage=failure_stage)
+    options = []
 
-    def play(data, samplerate, device):
-        calls.append(("play", samplerate, device))
-        if failure_stage == "play":
-            raise RuntimeError("playback failed")
+    def open_stream(**kwargs):
+        options.append(kwargs)
+        return stream
 
-    def wait():
-        calls.append(("wait",))
-        if failure_stage == "wait":
-            raise RuntimeError("playback failed")
-
-    monkeypatch.setattr(backend_module.sd, "play", play)
-    monkeypatch.setattr(backend_module.sd, "wait", wait)
-    monkeypatch.setattr(
-        backend_module.sd,
-        "stop",
-        lambda: calls.append(("stop",)),
-    )
+    monkeypatch.setattr(backend_module.sd, "OutputStream", open_stream)
 
     output = backend_module.SoundDeviceAudioOutput(device=2)
     if failure_stage:
-        with pytest.raises(RuntimeError, match="playback failed"):
+        with pytest.raises(RuntimeError, match="playback failed|underflow"):
             output.play(wav_bytes())
     else:
         output.play(wav_bytes())
 
-    assert calls[0] == ("play", 16000, 2)
-    assert calls[-1] == ("stop",)
+    assert options == [{"samplerate": 16000, "device": 2, "channels": 1, "dtype": "int16"}]
+    assert stream.calls == expected_calls
+
+
+def test_speaker_serializes_streams_for_default_and_explicit_same_device(
+    monkeypatch, backend_module,
+):
+    """다른 출력을 시작해도 같은 장치의 기존 발화를 끊지 않는다."""
+    first_writing = Event()
+    release_first = Event()
+    second_entered_play = Event()
+    second_opening = Event()
+    streams = []
+
+    class HeldStream(PlaybackStream):
+        def write(self, data):
+            first_writing.set()
+            assert release_first.wait(2)
+            return super().write(data)
+
+    def open_stream(**kwargs):
+        assert kwargs["device"] == 2
+        if streams:
+            second_opening.set()
+            stream = PlaybackStream()
+        else:
+            stream = HeldStream()
+        streams.append(stream)
+        return stream
+
+    def query_devices(device, kind):
+        if device == 2:
+            second_entered_play.set()
+        assert kind == "output"
+        return {"index": 2, "default_samplerate": 16000}
+
+    monkeypatch.setattr(backend_module.sd, "OutputStream", open_stream)
+    monkeypatch.setattr(backend_module.sd, "query_devices", query_devices)
+    first = backend_module.SoundDeviceAudioOutput(device=None)
+    second = backend_module.SoundDeviceAudioOutput(device=2)
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        first_play = workers.submit(first.play, wav_bytes())
+        try:
+            assert first_writing.wait(2)
+            second_play = workers.submit(second.play, wav_bytes())
+            assert second_entered_play.wait(2)
+            assert not second_opening.wait(0.05)
+        finally:
+            release_first.set()
+        first_play.result(timeout=2)
+        second_play.result(timeout=2)
+
+    assert [stream.calls for stream in streams] == [["start", "write", "stop", "close"]] * 2
+
+
+@pytest.mark.parametrize("valid_frames", [0, 3])
+def test_speaker_rejects_wav_with_missing_frames(backend_module, valid_frames):
+    truncated = wav_bytes()[: 44 + 2 * valid_frames]
+    output = backend_module.SoundDeviceAudioOutput(device=2)
+    with pytest.raises(ValueError, match="프레임이 없거나 잘렸습니다"):
+        output.play(truncated)
