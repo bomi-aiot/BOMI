@@ -45,25 +45,28 @@ _DRUG_TOPICS = (
     "복용", "부작용", "먹어도", "같이 먹", "성분", "효능", "용량", "이 약", "그 약",
     "재고", "파는", "살 수",
 )
+_DRUG_PROVENANCE = re.compile(
+    r"(?:약국|병원|의원)\s*(?:에서|서)\s*(?:산(?!책)|받은|사\s*온|처방|조제|구매|구입)"
+)
 _AMENDMENT = re.compile(r"(?:말고|아니고|아니라|^아니[ ,]+)\s*")
 _RELATIVE_PREFIXES = frozenset({
     "", "근처", "주변", "가까운", "가까이", "집근처", "동네",
     "여기근처", "우리동네", "우리동네근처", "이근처", "여기",
 })
-_CITY_WORDS = (
-    "서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "제주", "수원",
-    "성남", "고양", "용인", "창원", "청주", "천안", "전주", "포항", "춘천", "원주",
+_UPPER_REGIONS = (
+    "서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "제주",
     "경기", "강원", "충청북", "충청남", "전라북", "전라남", "경상북", "경상남",
     "충북", "충남", "전북", "전남", "경북", "경남",
 )
+_CITY_WORDS = (*_UPPER_REGIONS, "수원", "성남", "고양", "용인", "창원", "청주", "천안", "전주", "포항", "춘천", "원주")
 _CITY = re.compile(rf"({'|'.join(_CITY_WORDS)})(?:특별자치[시도]|특별시|광역시|[시도])?$")
-_ADMIN_AREA = re.compile(r"[가-힣]{1,10}(?:시|구|군|읍|면|동)$")
-_UNQUALIFIED_DISTRICTS = frozenset({"강서구", "중구", "동구", "서구", "남구", "북구", "고성군"})
-_AMBIGUOUS_REGIONS = _UNQUALIFIED_DISTRICTS | {"광주"}
+_PARENT_AREA = re.compile(r"[가-힣]{1,10}[시군구]$")
+_LOCAL_AREA = re.compile(r"[가-힣0-9·]{1,12}[읍면동]$")
 _DISTRICT_ALIASES = {"부산": {"해운대": "해운대구"}, "서울": {"마포": "마포구"}}
+_BARE_ALIASES = frozenset(alias for areas in _DISTRICT_ALIASES.values() for alias in areas)
 _NON_LOCATIONS = frozenset({
     "친구", "식구", "누구", "연구", "축구", "야구", "우리동", "아무동", "잠시", "다시", "혹시", "역시",
-    "한시", "두시", "세시", "몇시",
+    "한시", "두시", "세시", "몇시", "운동", "이동", "감동", "활동", "화면", "수면",
 })
 
 
@@ -100,10 +103,47 @@ def _compact(text: str) -> str:
     return re.sub(r"[\s,?.!]+", "", text).casefold()
 
 
-def _region_needs_city(region: str | None) -> bool:
-    if not region:
+def _region_words(text: str) -> tuple[list[str], bool]:
+    text = text.strip(" ,.!?")
+    text = re.sub(r"\s*(?:에서|에)\s*있는$", "", text)
+    text = re.sub(r"\s*(?:찾아(?:봐|줘|주세요)?|검색해(?:줘|주세요)?|바꿔(?:줘|주세요)?)\s*$", "", text)
+    text = re.sub(r"(?:이요|이에요|예요|입니다|요)$", "", text.strip())
+    direction = text.rstrip().endswith(("쪽으로", "쪽", "근처", "주변"))
+    text = re.sub(r"(?:에서|쪽으로|쪽|근처|주변|으로|로|에)$", "", text.strip())
+    return text.split(), direction
+
+
+def _has_municipal_parent(top: str, city: str) -> bool:
+    return city not in _UPPER_REGIONS or top in {"광주시", "제주시"}
+
+
+def _parent_area(word: str) -> bool:
+    return bool(_PARENT_AREA.fullmatch(word)) and not word.endswith(("지구", "특구"))
+
+
+def _is_area(word: str) -> bool:
+    return _parent_area(word) or bool(_LOCAL_AREA.fullmatch(word))
+
+
+def _region_needs_city(text: str) -> bool:
+    words, _ = _region_words(text)
+    if not words or any(word in _NON_LOCATIONS for word in words):
         return False
-    return region in _AMBIGUOUS_REGIONS or region.startswith("광주 ")
+    top, *areas = words
+    city = _CITY.fullmatch(top)
+    aliases = _DISTRICT_ALIASES.get(city.group(1), {}) if city else {}
+    areas = [aliases.get(area, area) for area in areas]
+    if not all(_is_area(area) for area in areas):
+        return False
+    if top == "광주" or top in _BARE_ALIASES or _LOCAL_AREA.fullmatch(top):
+        return True
+    if city and not _has_municipal_parent(top, city.group(1)):
+        for area in areas:
+            if _parent_area(area):
+                return False
+            if _LOCAL_AREA.fullmatch(area):
+                return True
+    return not city and _parent_area(top) and not top.endswith("시")
 
 
 def _was_delivered(prompt_id: str | None, receipt: _DeliveryReceipt) -> bool:
@@ -111,46 +151,32 @@ def _was_delivered(prompt_id: str | None, receipt: _DeliveryReceipt) -> bool:
 
 
 def _clean_region(text: str, previous_region: str | None = None) -> str | None:
-    """발화에서 시·도와 구·군을 유지하고 해석이 어려운 지역은 보류한다."""
-    text = text.strip(" ,.!?")
-    text = re.sub(r"\s*(?:에서|에)\s*있는$", "", text)
-    text = re.sub(r"\s*(?:찾아(?:봐|줘|주세요)?|검색해(?:줘|주세요)?|바꿔(?:줘|주세요)?)\s*$", "", text)
-    text = re.sub(r"(?:이요|이에요|예요|입니다|요)$", "", text.strip())
-    direction = text.rstrip().endswith(("쪽으로", "쪽", "근처", "주변"))
-    text = re.sub(r"(?:에서|쪽으로|쪽|근처|주변|으로|로|에)$", "", text.strip())
-    words = text.split()
+    """시·도와 시·군·구를 유지하고 상위 지역을 생략한 읍·면·동은 보류한다."""
+    words, direction = _region_words(text)
     if not words or len(words) > 4 or any(word in _NON_LOCATIONS for word in words):
         return None
 
-    first = _CITY.fullmatch(words[0])
-    if first:
-        if words[0] == "광주":
-            return None
-        aliases = _DISTRICT_ALIASES.get(first.group(1), {})
-        districts = [aliases.get(word, word) for word in words[1:]]
-        if not all(_ADMIN_AREA.fullmatch(word) for word in districts):
-            return None
-        return " ".join([words[0], *districts])
-    if len(words) > 1 and all(_ADMIN_AREA.fullmatch(word) for word in words):
-        if words[0].endswith("시"):
-            return " ".join(words)
-    if len(words) == 1 and _ADMIN_AREA.fullmatch(words[0]):
-        word = words[0]
-        previous_city = _CITY.fullmatch(previous_region.split()[0]) if previous_region else None
-        if word in _UNQUALIFIED_DISTRICTS:
-            return f"{previous_city.group()} {word}" if previous_city else None
-        return word
+    top, *areas = words
     if previous_region and direction and len(words) == 1:
         previous_city = _CITY.fullmatch(previous_region.split()[0])
         if previous_city:
-            district = _DISTRICT_ALIASES.get(previous_city.group(1), {}).get(words[0])
+            district = _DISTRICT_ALIASES.get(previous_city.group(1), {}).get(top)
             if district:
                 return f"{previous_city.group()} {district}"
-    return None
+    if _region_needs_city(text):
+        return None
+    city = _CITY.fullmatch(top)
+    if not city and not (_parent_area(top) and top.endswith("시")):
+        return None
+    aliases = _DISTRICT_ALIASES.get(city.group(1), {}) if city else {}
+    areas = [aliases.get(area, area) for area in areas]
+    if not all(_is_area(area) for area in areas):
+        return None
+    return " ".join([top, *areas])
 
 
 def _region_prompt(kind: str) -> str:
-    return f"어느 지역의 {kind}을 찾으세요? 시나 도부터 말씀해 주세요."
+    return f"어느 지역의 {kind}을 찾으세요? 시나 도와 구나 군을 함께 말씀해 주세요."
 
 
 def _pending(stage: Literal["region", "selection"], response: str) -> _State:
@@ -291,7 +317,7 @@ def _new_request(text: str, kind: str) -> _State | None:
     if relative or separated:
         area = re.sub(rf"^{_TOPIC_PARTICLE}\s*", "", suffix) if relative else prefix
         region = _clean_region(area)
-        if region or relative or _region_needs_city(" ".join(prefix.split())):
+        if region or relative or _region_needs_city(area):
             return {"kind": kind, "region": region, "facility_name": None}
 
     parsed = medical_flow.parse_medical_request(text)
@@ -309,10 +335,10 @@ def _new_request(text: str, kind: str) -> _State | None:
     if parsed_kind != kind:
         return {"kind": kind, "response": medical_flow.INVALID_TOOL_MESSAGE, "stage": "done"}
 
-    ambiguous = _region_needs_city(parsed_region)
+    region = _clean_region(parsed_region) if parsed_region else None
+    needs_region = bool(parsed_region and not region)
     return {
-        "kind": kind, "region": None if ambiguous else parsed_region,
-        "facility_name": facility_name, "needs_region": ambiguous,
+        "kind": kind, "region": region, "facility_name": facility_name, "needs_region": needs_region,
     }
 
 
@@ -363,7 +389,7 @@ class FacilityDialogue:
     ) -> FacilityTurn | None:
         """시설 요청을 시작하거나 알맞은 대기 질문만 재개한다."""
         text = text.strip()
-        if not text or any(word in text for word in (*_OTHER_TOPICS, *_DRUG_TOPICS)):
+        if not text or _DRUG_PROVENANCE.search(text) or any(word in text for word in (*_OTHER_TOPICS, *_DRUG_TOPICS)):
             return None
         kind = _facility_kind(text)
         if not kind and not last_prompt_id:
@@ -427,8 +453,7 @@ class FacilityDialogue:
                 if not 0 <= index < len(state["candidates"]) or not _was_delivered(prompt_id, delivered_prompt_id):
                     return replay
                 return self._invoke(Command(resume={"index": index}), config)
-        uncertain_region = " ".join(region_text.strip(" ,.!?").removesuffix("요").split())
-        if explicit or amendment or _region_needs_city(uncertain_region):
+        if explicit or amendment or _region_needs_city(region_text):
             return replay
         return None
 

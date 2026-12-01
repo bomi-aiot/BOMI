@@ -246,6 +246,30 @@ def test_location_answer_preserves_the_municipality(facility_chat, answer, regio
     assert calls == [(None, region)]
 
 
+@pytest.mark.parametrize("answer", ["서울 신사동요", "중앙동요", "해운대요"])
+def test_incomplete_neighborhood_asks_for_a_qualified_area(facility_chat, answer):
+    reopen, calls, player, _weather = facility_chat
+    app = reopen()
+    run_user_turn(app, SENIOR, "약국 찾아줘")
+    run_user_turn(app, SENIOR, answer)
+
+    assert calls == []
+    assert "지역" in player.spoken[-1]
+    run_user_turn(app, SENIOR, "서울 강남구 신사동요")
+    assert calls == [(None, "서울 강남구 신사동")]
+
+
+def test_model_cannot_bypass_a_missing_parent_district(facility_chat, monkeypatch):
+    reopen, calls, player, _weather = facility_chat
+    monkeypatch.setattr(medical_flow, "parse_medical_request", lambda text: (
+        "find_medical_facility", {"facility_type": "약국", "region": "서울 신사동"},
+    ))
+    run_user_turn(reopen(), SENIOR, "약국 찾고 싶은 곳은 서울 신사동이야. 알려줘")
+
+    assert calls == []
+    assert "지역" in player.spoken[-1]
+
+
 def test_qualified_region_change_after_weather_searches_new_area(facility_chat):
     reopen, calls, player, _weather = facility_chat
     app = reopen()
@@ -300,6 +324,23 @@ def test_facility_words_do_not_override_ordinary_intent(facility_chat, utterance
 
     assert state["intent"] == intent
     assert calls == []
+
+
+def test_facility_provenance_does_not_override_drug_lookup(facility_chat, monkeypatch):
+    reopen, calls, player, _weather = facility_chat
+    medical_lookup_calls = []
+
+    def lookup_drug(text):
+        medical_lookup_calls.append(text)
+        return "허가 정보를 준비했습니다."
+
+    monkeypatch.setattr(context_node, "handle_medical_query", lookup_drug)
+    text = "약국에서 산 타이레놀 정보 알려줘"
+    run_user_turn(reopen(), SENIOR, text)
+
+    assert medical_lookup_calls == [text]
+    assert calls == []
+    assert "지역" not in player.spoken[-1]
 
 
 def test_safety_output_does_not_wait_for_facility_receipt(facility_chat, tmp_path):
