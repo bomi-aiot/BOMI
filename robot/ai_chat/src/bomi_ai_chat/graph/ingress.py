@@ -165,6 +165,7 @@ def note_interaction(state: ConvState) -> dict:
         "occupancy": "HOME",
         "occupancy_observed_at": now,
         "is_backchannel": False,
+        "facility_prompt_id": None,
         # 이번 턴에 새로 분류하도록 강제한다.
         #
         # ★ 이게 없으면 어르신은 대화 내내 첫 질문의 분류에 갇힌다

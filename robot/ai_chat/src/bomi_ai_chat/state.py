@@ -334,6 +334,8 @@ class ConvState(TypedDict, total=False):
 
     # ── 출력 (§14) ──
     response: str
+    facility_response: bool
+    facility_prompt_id: str | None
     # 문장 단위로 쪼갠 출력. 문장 경계가 곧 안전한 중단 지점이고, 그래서 같은 분할이
     # TTS 속도 조절과 barge-in 복구에 동시에 쓰인다 (§13).
     sentences: list[str]
